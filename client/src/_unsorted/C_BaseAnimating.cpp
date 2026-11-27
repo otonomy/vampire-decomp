@@ -478,6 +478,244 @@ bool C_BaseAnimating::vfunc142()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100919c0 size=0x80f
+#include "C_BaseAnimating.h"
+#include "CVProfile.h"
+#include "CUnknown100c7f30.h"
+#include "matrix3x4_t.h"
+#include "Quaternion.h"
+#include "ConVar.h"
+#include "ehandle.h"
+#include "engineclient.h"
+#include "Tier1.h"
+#include <string.h>
+
+extern CVProfile *g_101e3138;	// g_VProfCurrentProfile
+extern void (*g_101e312c)(bool);	// vtune
+extern void (*g_101e3114)(const char *pMsg, ...);	// Warning
+extern ConVar g_1049bf28;	// cl_SetupAllBones
+extern ConVar g_10499848;	// bone axes debug
+extern int g_1049c4d4;	// g_iModelBoneCounter
+
+struct StudioHdrSB
+{
+	int m_unk0;
+	int m_unk4[0xa4 / 4];
+	Vector m_vecA8;	// 0xa8
+	int m_unkb4[(0xe4 - 0xb4) / 4];
+	int flags;	// 0xe4
+	int m_unke8;
+	int m_unkec;
+	int numbones;	// 0xf0
+};
+
+struct StatClock
+{
+	virtual double GetTime();
+};
+
+int sub_1008d9d0(StudioHdrSB *hdr, int sequence);
+char *sub_100ad7a0();
+void sub_101094b0(const QAngle &angles, const Vector &origin, matrix3x4_t &matrix);	// AngleMatrix
+void sub_10107f80(const Vector &in, const matrix3x4_t &matrix, Vector &out);	// VectorTransform
+void sub_10108430(const matrix3x4_t &in, matrix3x4_t &out);	// MatrixCopy
+void sub_10108510(const matrix3x4_t &in, int column, Vector &out);	// MatrixGetColumn
+void sub_10107eb0(const matrix3x4_t &in, QAngle &angles);	// MatrixAngles
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
+void sub_100dfc60(const Vector &start, const Vector &end, int r, int g, int b, bool noDepthTest, float duration);	// debug line
+
+struct CCycleCountSB
+{
+	unsigned __int64 m_Int64;
+	CCycleCountSB() { m_Int64 = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov		ecx, pSample
+			rdtsc
+			mov		[ecx],		eax
+			mov		[ecx+4],	edx
+		}
+	}
+};
+
+struct BoneBitListSB
+{
+	CUnknown100c7f30 m_set;
+	unsigned int m_more[10];
+};
+
+static inline void VProfExitScope()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		CVProfNode *node = p->m_pCurNode;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0)
+		{
+			CCycleCountSB cnt;
+			cnt.Sample();
+			node->m_CurFrameTime.v = cnt.m_Int64 - node->m_CurFrameTime.v;
+			node->m_TotalTime += node->m_CurFrameTime;
+			CVProfile *g = g_101e3138;
+			g->m_nDepth--;
+			if (g->m_Stack[g->m_nDepth] != g->m_Stack[g->m_nDepth + 1])
+			{
+				if (g->m_bEnabled && g->m_Stack[g->m_nDepth + 1] == g->m_nCurBudget)
+					g_101e312c(false);
+			}
+		}
+		if (node->m_nRecursions == 0)
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+bool C_BaseAnimating::SetupBones(matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4)
+{
+	g_101e3138->EnterScope("C_BaseAnimating::SetupBones", 0, "Client Animation", false);
+
+	if (!sub_100923a0())
+		g_101e311c("*** ERROR: Bone access not allowed\n");
+
+	StudioHdrSB *hdr = (StudioHdrSB *)sub_1008f900(-1);
+	if (!hdr)
+	{
+		g_101e3138->ExitScope();
+		return false;
+	}
+	if (hdr->numbones <= 0)
+	{
+		g_101e3138->ExitScope();
+		return false;
+	}
+
+	if (g_1049bf28.GetInt())
+		boneMask |= 0xfffc;
+
+	if (*(int *)((char *)this + 0x4c) == 0x1e || *(int *)((char *)this + 0x4c) == 0x1f)
+		boneMask |= 0xfffc;
+
+	if (*(int *)((char *)this + 0x6dc) != g_1049c4d4)
+	{
+		*(int *)((char *)this + 0x6ec) = 0;
+		*(int *)((char *)this + 0x6f0) = 0;
+	}
+
+	Vector *pOrigin = (Vector *)a4;
+	matrix3x4_t parentTransform;
+	if (pOrigin)
+	{
+		if (sub_1008d9d0(hdr, *(int *)((char *)this + 0x63c)))
+		{
+			sub_101094b0(GetRenderAngles(), GetRenderOrigin(), parentTransform);
+			sub_10107f80(hdr->m_vecA8, parentTransform, *pOrigin);
+		}
+		else
+		{
+			Vector mins, maxs;
+			GetRenderBoundsWorldspace(mins, maxs);
+			*pOrigin = (mins + maxs) * 0.5f;
+		}
+	}
+
+	if ((*(int *)((char *)this + 0x6ec) & boneMask) != boneMask)
+	{
+		char *stats = sub_100ad7a0();
+		StatClock *clock = *(StatClock **)(stats + 0x308);
+		if (clock)
+			*(double *)(stats + 0x208) = clock->GetTime();
+
+		if (!pOrigin)
+			sub_101094b0(GetRenderAngles(), GetRenderOrigin(), parentTransform);
+
+		int oldReadableBones = *(int *)((char *)this + 0x6ec);
+		*(int *)((char *)this + 0x6f0) = oldReadableBones | boneMask;
+		*(int *)((char *)this + 0x6ec) = *(int *)((char *)this + 0x6f0);
+
+		if (hdr->flags & 0x10)
+		{
+			sub_10108430(parentTransform, **(matrix3x4_t **)((char *)this + 0x6e8));
+		}
+		else
+		{
+			Vector pos[350];
+			Quaternion q[350];
+			BoneBitListSB boneComputed;
+			boneComputed.m_set.m_count = 0;
+			if (oldReadableBones)
+				boneComputed.m_set.sub_1008e2c0((CUnknown100c7f30Hdr *)hdr, boneMask, oldReadableBones);
+			else
+				boneComputed.m_set.sub_1008e230((CUnknown100c7f30Hdr *)hdr, boneMask);
+			vfunc130((const CBitVecWords *)&boneComputed, pos, q);
+			vfunc123(pos, q, parentTransform, (const StudioBoneMask *)&boneComputed);
+		}
+
+		stats = sub_100ad7a0();
+		clock = *(StatClock **)(stats + 0x308);
+		if (clock)
+			*(double *)(stats + 0x130) += clock->GetTime() - *(double *)(stats + 0x208);
+	}
+
+	if (pBoneToWorldOut && g_10499848.GetInt())
+	{
+		int i = (int)(engine->Time(0) * 8.0) & 7;
+		for (matrix3x4_t *pMat = &pBoneToWorldOut[i]; i < nMaxBones; i += 8, pMat += 8)
+		{
+			Vector origin;
+			sub_10108510(*pMat, 3, origin);
+			QAngle angles;
+			sub_10107eb0(*pMat, angles);
+			Vector forward, right, up;
+			sub_101090a0(angles, &forward, &right, &up);
+			forward = origin + forward * 6.0f;
+			right = origin + right * 6.0f;
+			up = origin + up * 6.0f;
+			sub_100dfc60(origin, forward, 0xff, 0, 0, true, 0);
+			sub_100dfc60(origin, right, 0, 0xff, 0, true, 0);
+			sub_100dfc60(origin, up, 0, 0, 0xff, true, 0);
+		}
+	}
+
+	*(int *)((char *)this + 0x6dc) = g_1049c4d4;
+
+	if (*(int *)((char *)this + 0x4c) == 0x1f)
+	{
+		char *pLeader = *(char **)((char *)this + 0x3f0);
+		if (pLeader && ((CBaseHandle *)(pLeader + 0x10a0))->Get())
+		{
+			char *pEnt = (char *)((CBaseHandle *)(pLeader + 0x10a0))->Get();
+			C_BaseAnimating *pFollow = *(C_BaseAnimating **)(pEnt + 0x3f0);
+			if (pFollow && *(int *)((char *)pFollow + 0x4c) == 0x1f &&
+				((CBaseHandle *)((char *)pFollow + 0x10a0))->Get() == this)
+			{
+				((IClientRenderable *)pFollow)->SetupBones(0, 0, boneMask, currentTime, 0);
+			}
+		}
+	}
+
+	if (pBoneToWorldOut)
+	{
+		int count = *(int *)((char *)this + 0x734);
+		if (nMaxBones >= count)
+		{
+			memcpy(pBoneToWorldOut, *(matrix3x4_t **)((char *)this + 0x728), sizeof(matrix3x4_t) * count);
+		}
+		else
+		{
+			g_101e3114("SetupBones: invalid bone array size (%d - needs %d)\n", nMaxBones, count);
+			VProfExitScope();
+			return false;
+		}
+	}
+
+	VProfExitScope();
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10092810 size=0xbb
 #include "C_BaseAnimating.h"
 #include "Vector.h"
