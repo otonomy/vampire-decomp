@@ -27461,6 +27461,263 @@ void sub_10047980(Vector &position, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10048760 size=0x884
+#include "engineclient.h"
+#include "Vector.h"
+#include "CSmartPtr.h"
+
+extern "C" int rand(void);
+void *__cdecl operator new(unsigned int);
+
+struct SP_10048760
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char m_pad37;
+	float m_flRollDelta;	// 0x38
+};
+
+struct TP_10048760
+{
+	char pad[0x18];
+	float m_flDieTime;	// 0x18
+	float m_flLifetime;	// 0x1c
+	Vector m_vecVelocity;	// 0x20
+	float m_flLength;	// 0x2c
+	float m_flWidth;	// 0x30
+	float m_flColor[4];	// 0x34
+};
+
+struct DLight_10048760
+{
+	int m_unk0;
+	Vector origin;	// 0x04
+	float radius;	// 0x10
+	unsigned char r, g, b, exponent;	// 0x14
+	float die;	// 0x18
+};
+
+union MatHandle_10048760
+{
+	void *p;
+	char c;
+};
+
+struct Emit_10048760
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual void Setup(const Vector &, const Vector *, float, float, float, float, float, int);
+	char m_pad[0xe0 - 4];
+	float m_flGravity;	// 0xe0
+	void sub_10117fd0();
+	void sub_10117fe0();
+	void sub_10118080(const Vector &origin);
+	void *sub_101180b0(const char *name);
+	void *sub_101180c0(int size, void *mat, const Vector &offset);
+	Emit_10048760 *sub_10045eb0(const char *name);
+};
+
+extern CSmartPtr<Emit_10048760> sub_10118160(const char *name);
+
+static inline Emit_10048760 *CreateTrail_10048760(const char *name)
+{
+	Emit_10048760 *p = (Emit_10048760 *)operator new(0xf4);
+	return p ? p->sub_10045eb0(name) : 0;
+}
+
+void sub_10048760(Vector &origin, Vector &normal)
+{
+	Vector offset = origin + (normal * 2.0f);
+	Vector dir;
+	int i;
+
+	CSmartPtr<Emit_10048760> pSmokeEmitter = sub_10118160("FX_ConcussiveExplosion 1");
+	pSmokeEmitter->sub_10118080(offset);
+	MatHandle_10048760 hSphereMaterial;
+	hSphereMaterial.c = (char)(int)pSmokeEmitter->sub_101180b0("particle/particle_noisesphere");
+
+	for (i = 0; i < 16; i++)
+	{
+		SP_10048760 *pParticle = (SP_10048760 *)pSmokeEmitter->sub_101180c0(0x3c, hSphereMaterial.p, offset);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(0.2f, 0.4f);
+		pParticle->m_uchStartSize = enginerandom->RandomInt(4, 8);
+		pParticle->m_uchEndSize = enginerandom->RandomInt(32, 64);
+
+		dir[0] = enginerandom->RandomFloat(-1.0f, 1.0f);
+		dir[1] = enginerandom->RandomFloat(-1.0f, 1.0f);
+		dir[2] = enginerandom->RandomFloat(-1.0f, 1.0f);
+
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(64.0f, 128.0f);
+		pParticle->m_uchStartAlpha = enginerandom->RandomInt(64, 128);
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-4, 4);
+
+		int colorRamp = enginerandom->RandomFloat(235, 255);
+		pParticle->m_uchColor[0] = colorRamp;
+		pParticle->m_uchColor[1] = colorRamp;
+		pParticle->m_uchColor[2] = colorRamp;
+	}
+
+	for (i = 0; i < 2; i++)
+	{
+		SP_10048760 *pParticle = (SP_10048760 *)pSmokeEmitter->sub_101180c0(0x3c, hSphereMaterial.p, offset);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 2.0f);
+		pParticle->m_uchStartSize = enginerandom->RandomInt(32, 64);
+		pParticle->m_uchEndSize = enginerandom->RandomInt(100, 128);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(16.0f, 32.0f);
+
+		pParticle->m_uchStartAlpha = enginerandom->RandomInt(32, 64);
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+
+		int colorRamp = enginerandom->RandomFloat(235, 255);
+		pParticle->m_uchColor[0] = colorRamp;
+		pParticle->m_uchColor[1] = colorRamp;
+		pParticle->m_uchColor[2] = colorRamp;
+	}
+
+	CSmartPtr<Emit_10048760> pSimple = sub_10118160("FX_ConcussiveExplosion 2");
+	pSimple->sub_10118080(offset);
+
+	SP_10048760 *pParticle = (SP_10048760 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/blueflare1"), offset);
+	if (pParticle)
+	{
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = 0.1f;
+		pParticle->m_vecVelocity.Init();
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+		pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = 128;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = 16;
+		pParticle->m_uchEndSize = 64;
+	}
+
+	pParticle = (SP_10048760 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/blueflare1"), offset);
+	if (pParticle)
+	{
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = 0.2f;
+		pParticle->m_vecVelocity.Init();
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+		pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = 32;
+		pParticle->m_uchStartAlpha = 64;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = 64;
+		pParticle->m_uchEndSize = 128;
+	}
+
+	DLight_10048760 *dl = (DLight_10048760 *)effects->CL_AllocDlight(0);
+	dl->origin = offset;
+	dl->r = dl->g = dl->b = 64;
+	dl->radius = enginerandom->RandomFloat(128, 256);
+	dl->die = engine->Time(0) + 0.1;
+
+	TP_10048760 *pTrailParticle;
+	CSmartPtr<Emit_10048760> pSparkEmitter = CreateTrail_10048760("FX_ConcussiveExplosion 3");
+	MatHandle_10048760 hMaterial;
+	int numSparks;
+
+	if (pSparkEmitter)
+	{
+		hMaterial.c = (char)(int)pSparkEmitter->sub_101180b0("effects/blueflare1");
+		pSparkEmitter->sub_10118080(offset);
+		pSparkEmitter->m_flGravity = 0.0f;
+
+		numSparks = enginerandom->RandomInt(16, 32);
+		for (i = 0; i < numSparks; i++)
+		{
+			pTrailParticle = (TP_10048760 *)pSparkEmitter->sub_101180c0(0x44, hMaterial.p, offset);
+			if (pTrailParticle == 0)
+				return;
+
+			pTrailParticle->m_flLifetime = 0.0f;
+
+			dir[0] = rand() * 6.103702e-5f - 1.0f;
+			dir[1] = rand() * 6.103702e-5f - 1.0f;
+			dir[2] = rand() * 6.103702e-5f - 1.0f;
+
+			pTrailParticle->m_flWidth = enginerandom->RandomFloat(1.0f, 2.0f);
+			pTrailParticle->m_flLength = enginerandom->RandomFloat(0.01f, 0.1f);
+			pTrailParticle->m_flDieTime = enginerandom->RandomFloat(0.1f, 0.2f);
+
+			pTrailParticle->m_vecVelocity = dir * enginerandom->RandomFloat(800, 1000);
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.0f);
+			pTrailParticle->m_flColor[0] = colorRamp;
+			pTrailParticle->m_flColor[1] = colorRamp;
+			pTrailParticle->m_flColor[2] = 1.0f;
+			pTrailParticle->m_flColor[3] = 1.0f;
+		}
+	}
+
+	CSmartPtr<Emit_10048760> pCollisionEmitter = CreateTrail_10048760("FX_ConcussiveExplosion 4");
+
+	if (pCollisionEmitter)
+	{
+		pCollisionEmitter->Setup(offset, 0, 0, 384.0f, 1800.0f, -400, 0.3f, 4);
+		pCollisionEmitter->sub_10118080(offset);
+
+		numSparks = enginerandom->RandomInt(8, 16);
+		hMaterial.c = (char)(int)pCollisionEmitter->sub_101180b0("effects/blueflare1");
+
+		for (i = 0; i < numSparks; i++)
+		{
+			pTrailParticle = (TP_10048760 *)pCollisionEmitter->sub_101180c0(0x44, hMaterial.p, offset);
+			if (pTrailParticle == 0)
+				return;
+
+			pTrailParticle->m_flLifetime = 0.0f;
+
+			dir[0] = rand() * 6.103702e-5f - 1.0f;
+			dir[1] = rand() * 6.103702e-5f - 1.0f;
+			dir[2] = rand() * 6.103702e-5f - 1.0f;
+			dir[2] = enginerandom->RandomFloat(0.0f, 0.75f);
+
+			pTrailParticle->m_flWidth = enginerandom->RandomFloat(1.0f, 2.0f);
+			pTrailParticle->m_flLength = enginerandom->RandomFloat(0.01f, 0.1f);
+			pTrailParticle->m_flDieTime = enginerandom->RandomFloat(0.2f, 1.0f);
+
+			pTrailParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128, 512);
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.0f);
+			pTrailParticle->m_flColor[0] = colorRamp;
+			pTrailParticle->m_flColor[1] = colorRamp;
+			pTrailParticle->m_flColor[2] = 1.0f;
+			pTrailParticle->m_flColor[3] = 1.0f;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10048ff0 size=0x1
 void sub_10048ff0()
 {
