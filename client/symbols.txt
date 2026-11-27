@@ -2095,6 +2095,7 @@
 0x1002d710 func   ?sub_1002d710@CUnknown1002d710@@QAEHH@Z CUnknown1002d710::sub_1002d710
 0x1002d720 func   ?vfunc0@ClientEffectRegister@PrecacheEffectImpacts@@UAEX_N@Z PrecacheEffectImpacts::ClientEffectRegister::vfunc0
 0x1002d7b0 func   ?sub_1002d7b0@@YAXAAVVector@@0@Z sub_1002d7b0
+0x1002dce0 func   ?sub_1002dce0@@YAXABVVector@@PAUTrace_1002dce0@@DH@Z sub_1002dce0
 0x1002e6e0 func   ?sub_1002e6e0@CUnknown1002e6e0@@QAEPAXH@Z CUnknown1002e6e0::sub_1002e6e0
 0x1002e710 func   ??_GCFleckParticles@@UAEPAXI@Z ??_GCFleckParticles@@UAEPAXI@Z
 0x1002ebc0 func   ?sub_1002ebc0@@YAXXZ sub_1002ebc0

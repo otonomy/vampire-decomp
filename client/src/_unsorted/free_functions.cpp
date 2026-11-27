@@ -19461,6 +19461,203 @@ void sub_1002d7b0(Vector &origin, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002dce0 size=0x9f2
+#include "engineclient.h"
+#include "Vector.h"
+
+#define FX_MIN(a, b) (((a) < (b)) ? (a) : (b))
+#define FX_MAX(a, b) (((a) > (b)) ? (a) : (b))
+
+struct FleckP_1002dce0
+{
+	char pad[0x18];
+	unsigned char m_uchColor[3];
+	unsigned char m_uchSize;
+	float m_flRoll;
+	float m_flRollDelta;
+	float m_flDieTime;
+	float m_flLifetime;
+	Vector m_vecVelocity;
+};
+struct SimpleP_1002dce0
+{
+	char pad[0x18];
+	Vector m_vecVelocity;
+	float m_flRoll;
+	float m_flDieTime;
+	float m_flLifetime;
+	unsigned char m_uchColor[3];
+	unsigned char m_uchStartAlpha;
+	unsigned char m_uchEndAlpha;
+	unsigned char m_uchStartSize;
+	unsigned char m_uchEndSize;
+	char m_pad37;
+	float m_flRollDelta;
+};
+struct Trace_1002dce0
+{
+	Vector startpos;
+	Vector endpos;
+	Vector normal;
+};
+struct Collision_1002dce0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void Setup(const Vector &origin, const Vector *dir, float angularSpread, float minSpeed, float maxSpeed, float gravity, float dampen);
+};
+struct Emit_1002dce0
+{
+	Emit_1002dce0 *sub_1002e6e0(const char *name);
+	void sub_10118080(const Vector &origin);
+	char sub_101180b0(const char *name);
+	void *sub_101180c0(int size, char mat, const Vector &offset);
+	void sub_10117fe0();
+	char pad[0x78];
+	Collision_1002dce0 m_ParticleCollision;
+};
+struct Ptr_1002dce0
+{
+	Emit_1002dce0 *m_p;
+	void sub_1002f630(Emit_1002dce0 *p);
+	~Ptr_1002dce0() { if (m_p) m_p->sub_10117fe0(); }
+	Emit_1002dce0 *operator->() const { return m_p; }
+};
+extern void sub_10118160(Ptr_1002dce0 *out, const char *name);
+void *__cdecl operator new(unsigned int);
+
+// GetColorForSurface: defined earlier in the game's file (here only so VC6 sees that it keeps no pointer)
+void sub_1002d8f0(Trace_1002dce0 *tr, Vector *color)
+{
+	color->x = tr->endpos.x;
+	color->y = tr->endpos.y;
+	color->z = tr->endpos.z;
+}
+
+// TARGET: sub_1002dce0
+void sub_1002dce0(const Vector &origin, Trace_1002dce0 *tr, char materialType, int iScale)
+{
+	Vector spawnOffset = tr->endpos + (tr->normal * 1.0f);
+	Emit_1002dce0 *pNew = (Emit_1002dce0 *)operator new(0xec);
+	Emit_1002dce0 *pCreated = pNew ? pNew->sub_1002e6e0("FX_DebrisFlecks") : 0;
+	Ptr_1002dce0 fleckEmitter;
+	fleckEmitter.m_p = 0;
+	fleckEmitter.sub_1002f630(pCreated);
+	if (!fleckEmitter.m_p)
+		return;
+	fleckEmitter->sub_10118080(spawnOffset);
+	float flMaxSpeed = 128.0f * iScale;
+	float flAngularSpray = FX_MAX(0.2, 0.6f - ((float)iScale * 0.2f));
+	fleckEmitter->m_ParticleCollision.Setup(spawnOffset, &tr->normal, flAngularSpray, 64.0f, flMaxSpeed, 800.0f, 0.3f);
+	char hMaterial[2];
+	hMaterial[0] = fleckEmitter->sub_101180b0("effects/fleck_cement1");
+	hMaterial[1] = fleckEmitter->sub_101180b0("effects/fleck_cement2");
+	Vector dir;
+	float colorRamp;
+	Vector fleckColor;
+	sub_1002d8f0(tr, &fleckColor);
+	int numFlecks = enginerandom->RandomInt(4, 16);
+	int i;
+	for (i = 0; i < numFlecks; i++)
+	{
+		FleckP_1002dce0 *pFleck = (FleckP_1002dce0 *)fleckEmitter->sub_101180c0(0x38, hMaterial[enginerandom->RandomInt(0, 1)], spawnOffset);
+		if (pFleck == 0)
+			break;
+		pFleck->m_flLifetime = 0.0f;
+		pFleck->m_flDieTime = 3.0f;
+		dir[0] = tr->normal[0] + enginerandom->RandomFloat(-flAngularSpray, flAngularSpray);
+		dir[1] = tr->normal[1] + enginerandom->RandomFloat(-flAngularSpray, flAngularSpray);
+		dir[2] = tr->normal[2] + enginerandom->RandomFloat(-flAngularSpray, flAngularSpray);
+		pFleck->m_uchSize = enginerandom->RandomInt(1, 2);
+		pFleck->m_vecVelocity = dir * (enginerandom->RandomFloat(64.0f, flMaxSpeed) * (3 - pFleck->m_uchSize));
+		pFleck->m_flRoll = enginerandom->RandomFloat(0, 360);
+		pFleck->m_flRollDelta = enginerandom->RandomFloat(0, 360);
+		colorRamp = enginerandom->RandomFloat(0.75f, 1.25f);
+		pFleck->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+		pFleck->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+		pFleck->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+	}
+
+	Ptr_1002dce0 pSimple;
+	sub_10118160(&pSimple, "FX_DebrisFlecks");
+	if (!pSimple.m_p)
+		return;
+	Vector offset = tr->endpos + (tr->normal * 2.0f);
+	pSimple->sub_10118080(offset);
+	hMaterial[0] = pSimple->sub_101180b0("particle/particle_smokegrenade");
+	SimpleP_1002dce0 *pParticle;
+	if (materialType != 'F')
+	{
+		for (i = 0; i < 2; i++)
+		{
+			pParticle = (SimpleP_1002dce0 *)pSimple->sub_101180c0(0x3c, hMaterial[0], offset);
+			if (pParticle == 0)
+				break;
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = 1.0f;
+			dir[0] = tr->normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[1] = tr->normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[2] = tr->normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			pParticle->m_uchStartSize = enginerandom->RandomInt(2, 4);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 8.0f;
+			pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(2.0f, 24.0f) * (i + 1);
+			pParticle->m_vecVelocity[2] -= enginerandom->RandomFloat(8.0f, 32.0f) * (i + 1);
+			pParticle->m_uchStartAlpha = enginerandom->RandomInt(100, 200);
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_flRoll = enginerandom->RandomFloat(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-1.0f, 1.0f);
+			colorRamp = enginerandom->RandomFloat(0.5f, 1.25f);
+			pParticle->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+		}
+		for (i = 0; i < 4; i++)
+		{
+			pParticle = (SimpleP_1002dce0 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/blood"), offset);
+			if (pParticle == 0)
+				break;
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(0.25f, 0.5f);
+			dir[0] = tr->normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[1] = tr->normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[2] = tr->normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			pParticle->m_uchStartSize = enginerandom->RandomInt(1, 4);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 4.0f;
+			pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(8.0f, 32.0f);
+			pParticle->m_vecVelocity[2] -= enginerandom->RandomFloat(8.0f, 64.0f);
+			pParticle->m_uchStartAlpha = 255;
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_flRoll = enginerandom->RandomFloat(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+			colorRamp = enginerandom->RandomFloat(0.5f, 1.25f);
+			pParticle->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+		}
+	}
+	pParticle = (SimpleP_1002dce0 *)pSimple->sub_101180c0(0x3c, hMaterial[0], offset);
+	if (pParticle != 0)
+	{
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 1.5f);
+		dir[0] = tr->normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[1] = tr->normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[2] = tr->normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		pParticle->m_uchStartSize = enginerandom->RandomInt(4, 8);
+		pParticle->m_uchEndSize = pParticle->m_uchStartSize * 4.0f;
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(2.0f, 24.0f);
+		pParticle->m_vecVelocity[2] = enginerandom->RandomFloat(-2.0f, 2.0f);
+		pParticle->m_uchStartAlpha = enginerandom->RandomInt(100, 200);
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(0, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+		colorRamp = enginerandom->RandomFloat(0.5f, 1.25f);
+		pParticle->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+		pParticle->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+		pParticle->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002e6e0 size=0x21
 namespace lifted {
 extern char g_1022555c;
