@@ -70298,6 +70298,89 @@ ClassMapEntry *CClassMap::sub_100ce920(unsigned short i)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ce980 size=0x8ab
+#include "CUtlRBTree148.h"
+
+// CUtlRBTree::RemoveRebalance (tier1 utlrbtree.h), 0x94-byte nodes
+void CUtlRBTree148::sub_100ce980(unsigned short elem)
+{
+	while (elem != m_Root && Color(elem) == 1)
+	{
+		unsigned short parent = Parent(elem);
+
+		if (elem == LeftChild(parent))
+		{
+			unsigned short sibling = RightChild(parent);
+			if (Color(sibling) == 0)
+			{
+				SetColor(sibling, 1);
+				SetColor(parent, 0);
+				RotLeft(parent);
+				parent = Parent(elem);
+				sibling = RightChild(parent);
+			}
+			if (Color(LeftChild(sibling)) == 1 && Color(RightChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					SetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (Color(RightChild(sibling)) == 1)
+				{
+					SetColor(LeftChild(sibling), 1);
+					SetColor(sibling, 0);
+					RotRight(sibling);
+					parent = Parent(elem);
+					sibling = RightChild(parent);
+				}
+				SetNodeColor(sibling, NodeColor(parent));
+				SetColor(parent, 1);
+				SetColor(RightChild(sibling), 1);
+				RotLeft(parent);
+				elem = m_Root;
+			}
+		}
+		else
+		{
+			unsigned short sibling = LeftChild(parent);
+			if (Color(sibling) == 0)
+			{
+				SetColor(sibling, 1);
+				SetColor(parent, 0);
+				RotRight(parent);
+				parent = Parent(elem);
+				sibling = LeftChild(parent);
+			}
+			if (Color(RightChild(sibling)) == 1 && Color(LeftChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					SetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (Color(LeftChild(sibling)) == 1)
+				{
+					SetColor(RightChild(sibling), 1);
+					SetColor(sibling, 0);
+					RotLeft(sibling);
+					parent = Parent(elem);
+					sibling = LeftChild(parent);
+				}
+				SetNodeColor(sibling, NodeColor(parent));
+				SetColor(parent, 1);
+				SetColor(LeftChild(sibling), 1);
+				sub_100cf300(parent);
+				elem = m_Root;
+			}
+		}
+	}
+	SetColor(elem, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cf230 size=0xc3
 #include "CUtlRBTree148.h"
 bool CUtlRBTree148::sub_100cf230(unsigned short i) const
