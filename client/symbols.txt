@@ -2994,6 +2994,7 @@
 0x100511b0 func   ?vfunc114@CHealthAnkh@@UAEXH@Z CHealthAnkh::vfunc114
 0x100511d0 func   ?vfunc115@CHealthAnkh@@UAEXH@Z CHealthAnkh::vfunc115
 0x10051210 func   ?vfunc107@CHealthAnkh@@UAE_NXZ CHealthAnkh::vfunc107
+0x10051240 func   ?vfunc98@CHealthAnkh@@UAEXXZ CHealthAnkh::vfunc98
 0x10051ad0 func   ?vfunc97@CHealthAnkh@@UAEXXZ CHealthAnkh::vfunc97
 0x10051ae0 func   ?sub_10051ae0@XKey1c@@QAEXD@Z XKey1c::sub_10051ae0
 0x10051b20 func   ?sub_10051b20@@YGXH@Z sub_10051b20

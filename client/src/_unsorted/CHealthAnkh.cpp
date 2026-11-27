@@ -95,6 +95,136 @@ bool CHealthAnkh::vfunc107()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10051240 size=0x887
+#include "CHealthAnkh.h"
+#include "CHUDSprite.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+
+int sub_100cd0f0();
+int sub_100cd100();
+float sub_100cd9e0(float, float, float, float);
+
+#define YRES(y) ((y) * ((float)sub_100cd0f0() / 768.0))
+#define XRES(x) ((x) * ((float)sub_100cd100() / 1024.0))
+
+void CHealthAnkh::vfunc98()
+{
+	if (!vfunc107())
+		return;
+	if (!m_unk1a0)
+	{
+		m_unk1a0 = new CHUDSprite("hud/new_ui/healthbarframe", 0, 0x4c, 0x80, 0x2f4, 0x80, 0x400);
+		m_unk1a4 = new CHUDSprite("hud/new_ui/healthbarfillbg", 0, 0, 0x40, 0x200, 0x40, 0x200);
+		m_unk1a8 = new CHUDSprite("hud/new_ui/healthbariconbg", 0, 0, 0x80, 0x80, 0x80, 0x80);
+		m_unk1ac = new CHUDSprite("hud/new_ui/healthbar/healthbar", 0, 0, 0x40, 0x200, 0x40, 0x200);
+	}
+	if (!C_BasePlayer::GetLocalPlayer())
+	{
+		vfunc5_hud(false);
+		return;
+	}
+	int wide, tall;
+	sub_101a98c0(&wide, &tall);
+	float frametime = engine->vfunc41(1);
+
+	if (m_unk18d && m_unk188 < 255)
+		m_unk188 = (int)sub_100cd9e0((float)m_unk188, 255.0f, frametime, 127.5f);
+	else if (m_unk18d)
+		m_unk18d = 0;
+	else if (m_unk18e && m_unk188 > 0)
+		m_unk188 = (int)sub_100cd9e0((float)m_unk188, 0.0f, frametime, 127.5f);
+	else if (m_unk18e)
+		m_unk18e = 0;
+	else if (m_unk18c)
+		m_unk188 = 255;
+	else
+		m_unk188 = 0;
+
+	m_unk188 = m_unk188 > 255 ? 255 : (m_unk188 < 0 ? 0 : m_unk188);
+
+	if (m_unk198 < 0)
+		m_unk198 = m_unk190;
+	else if (m_unk198 < m_unk190)
+	{
+		m_unk198 += 3;
+		if (m_unk198 > m_unk190)
+			m_unk198 = m_unk190;
+	}
+	else if (m_unk198 > m_unk190)
+	{
+		m_unk198 -= 3;
+		if (m_unk198 < m_unk190)
+			m_unk198 = m_unk190;
+	}
+
+	m_unk1a4->sub_10059b70(0, (int)(sub_100cd0f0() - YRES(555)),
+		(int)XRES(64), (int)YRES(512), m_unk188);
+	m_unk1a8->sub_10059b70(0, (int)(sub_100cd0f0() - YRES(130)),
+		(int)XRES(128), (int)YRES(128), m_unk188);
+
+	if (m_unk188)
+	{
+		int colors[3][3] = { { 0x7c, 0xee, 0xff }, { 0x6f, 0x97, 0x9c }, { 0xff, 0x29, 0x16 } };
+		int from, to, frac;
+		if (m_unk198 > 50)
+		{
+			from = 0;
+			to = 1;
+			frac = m_unk198 * 2 - 100;
+		}
+		else
+		{
+			from = 1;
+			to = 2;
+			frac = m_unk198 * 2;
+		}
+		int rect[4];
+		rect[0] = 46;
+		rect[1] = 21;
+		int r = colors[to][0] + (colors[from][0] - colors[to][0]) * frac / 100;
+		int g = colors[to][1] + (colors[from][1] - colors[to][1]) * frac / 100;
+		int b = colors[to][2] + (colors[from][2] - colors[to][2]) * frac / 100;
+
+		int hi, lo;
+		if (m_unk190 < m_unk198)
+		{
+			hi = m_unk198;
+			lo = m_unk190;
+		}
+		else
+		{
+			hi = m_unk190;
+			lo = m_unk198;
+		}
+
+		int y = (int)(YRES(421) - YRES(421) * hi * 0.01);
+		if (m_unk190 != m_unk198)
+		{
+			rect[3] = 467 - lo * 421 / 100;
+			rect[2] = 467 - hi * 421 / 100;
+			m_unk1ac->sub_1005cda0((int)XRES(18), (int)(YRES(259) + y), (int)XRES(25), (int)(YRES(421) - y),
+				rect, r, 255, b, m_unk188);
+		}
+		if (m_unk194 > 0)
+		{
+			int extra = m_unk194;
+			int h = (int)(YRES(421) * extra * 0.01);
+			rect[3] = 467 - hi * 421 / 100;
+			rect[2] = rect[3] - extra * 421 / 100;
+			m_unk1ac->sub_1005cda0((int)XRES(18), (int)(YRES(259) + y - h), (int)XRES(25), h,
+				rect, 255, 0xb5, 0x1c, m_unk188);
+		}
+		y = (int)(YRES(421) - YRES(421) * lo * 0.01);
+		rect[3] = 467;
+		rect[2] = 467 - lo * 421 / 100;
+		m_unk1ac->sub_1005cda0((int)XRES(18), (int)(YRES(259) + y), (int)XRES(25), (int)(YRES(421) - y),
+			rect, r, g, b, m_unk188);
+	}
+	m_unk1a0->sub_10059b70(0, 12, (int)XRES(128), sub_100cd0f0() - 12, m_unk188);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10051ad0 size=0x1
 #include "CHealthAnkh.h"
 void CHealthAnkh::vfunc97()
