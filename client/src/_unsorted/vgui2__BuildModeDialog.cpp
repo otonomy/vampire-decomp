@@ -215,6 +215,256 @@ vgui2::BuildModeDialog::~BuildModeDialog()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c3ca0 size=0x871
+#include "vgui2__BuildModeDialog.h"
+#include "vgui2__Label.h"
+#include "vgui2__ComboBox.h"
+#include "vgui2__TextEntry.h"
+#include "utlvector.h"
+
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+extern "C" int __cdecl strcmp(const char *, const char *);
+extern "C" char *__cdecl strncpy(char *, const char *, unsigned int);
+#pragma intrinsic(strcmp)
+
+const char *sub_101c3c10(const char **ppString);
+
+#define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); \
+	virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
+
+struct VSurface
+{
+	V10(a) V10(b) V10(c)
+	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
+	virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8();
+	virtual void GetScreenSize(int &wide, int &tall);
+};
+VSurface *sub_101ac8d0();
+
+// BuildModeDialog's slots 118 (Frame::SetTitle) and 146 (UpdateControlData)
+struct VBuildModeDialog
+{
+	V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) V10(h) V10(i) V10(j) V10(k)
+	virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3(); virtual void l4();
+	virtual void l5(); virtual void l6(); virtual void l7();
+	virtual void SetTitle(const char *title, bool surfaceTitle);
+	virtual void l9();
+	V10(m) V10(n)
+	virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5();
+	virtual void UpdateControlData(vgui2::Panel *panel);
+};
+
+// ComboBox's slot 176 (AddItem)
+struct VComboBox
+{
+	V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) V10(h) V10(i) V10(j) V10(k) V10(l) V10(m) V10(n) V10(o) V10(p) V10(q)
+	virtual void r0(); virtual void r1(); virtual void r2(); virtual void r3(); virtual void r4(); virtual void r5();
+	virtual int AddItem(const char *text, int data);
+};
+
+namespace vgui2
+{
+struct BMControls : public Panel
+{
+	virtual void s107(); virtual void AddItem(Panel *label, Panel *edit); virtual void s109(); virtual void s110();
+	virtual void s111(); virtual void s112(); virtual void s113(); virtual void SetSizeV(int w, int h);
+	virtual void s115(); virtual void MoveScrollBarToTop();
+};
+
+struct BMPanelItem
+{
+	Label *m_EditLabel;
+	TextEntry *m_EditPanel;
+	ComboBox *m_pCombo;
+	char m_szName[64];
+	int m_iType;
+};
+
+struct BMPanelList
+{
+	CUtlVector<BMPanelItem> m_PanelList;
+	int m_unk14;
+	BMControls *m_pControls;
+
+	void AddItem(Label *label, TextEntry *edit, ComboBox *combo, const char *name, int type)
+	{
+		BMPanelItem item;
+		item.m_EditLabel = label;
+		item.m_EditPanel = edit;
+		strncpy(item.m_szName, name, sizeof(item.m_szName) - 1);
+		item.m_szName[sizeof(item.m_szName) - 1] = 0;
+		item.m_iType = type;
+		item.m_pCombo = combo;
+		m_PanelList.AddToTail(item);
+	}
+};
+
+struct BMClassMap
+{
+	int m_unk0;
+	int m_unk4;
+	const char *m_pszName;
+	BMClassMap *m_pNext;
+};
+
+struct BMBuildGroup
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual const char *GetResourceName();
+};
+
+struct S
+{
+	bool sub_101aab80();
+};
+}
+
+#define FLD(type, ofs) (*(type *)((char *)this + (ofs)))
+#define SX(v) ((v) * (sw / 1024.0))
+#define SY(v) ((v) * (sh / 768.0))
+
+using namespace vgui2;
+
+void BuildModeDialog::vfunc145(Panel *controlToEdit)
+{
+	int sw, sh;
+	sub_101ac8d0()->GetScreenSize(sw, sh);
+
+	if (FLD(Panel *, 0xe4) == controlToEdit) {
+		if (FLD(Panel *, 0xe4))
+			((VBuildModeDialog *)this)->UpdateControlData(FLD(Panel *, 0xe4));
+		return;
+	}
+	if (!controlToEdit)
+		return;
+	if (FLD(Panel *, 0xe4))
+		sub_101c3bb0();
+	FLD(Panel *, 0xe4) = controlToEdit;
+
+	const char *controlDesc = (const char *)controlToEdit->vfunc77();
+
+	int x = (int)SX(20.0);
+	int y = (int)SY(35.0);
+	int x2 = (int)SX(120.0);
+	FLD(BMPanelList *, 0xe8)->m_pControls->sub_101a9890(x, y);
+	FLD(BMPanelList *, 0xe8)->m_pControls->SetSizeV((int)SX(250.0), (int)SY(245.0));
+	y = SY(245.0) + y;
+	FLD(BMPanelList *, 0xe8)->m_pControls->MoveScrollBarToTop();
+	y = SY(5.0) + y;
+
+	while (1) {
+		const char *dataType = sub_101c3c10(&controlDesc);
+		if (*dataType == 0)
+			break;
+
+		int datat = 0;
+		if (!_strcmpi(dataType, "int"))
+			datat = 0;
+		else if (!_strcmpi(dataType, "alignment"))
+			datat = 3;
+		else if (!_strcmpi(dataType, "autoresize"))
+			datat = 4;
+		else if (!_strcmpi(dataType, "corner"))
+			datat = 5;
+
+		const char *fieldName = sub_101c3c10(&controlDesc);
+
+		Label *label = new (Panel::operator new(0xb8)) Label(this, 0, fieldName);
+		label->sub_101a98f0((int)SX(100.0), (int)SY(24.0));
+		label->vfunc111(5);
+
+		TextEntry *edit = 0;
+		ComboBox *editCombo = 0;
+		if (datat == 3) {
+			editCombo = new (Panel::operator new(0x138)) ComboBox(this, 0, 9, false);
+			((VComboBox *)editCombo)->AddItem("north-west", -1);
+			((VComboBox *)editCombo)->AddItem("north", -1);
+			((VComboBox *)editCombo)->AddItem("north-east", -1);
+			((VComboBox *)editCombo)->AddItem("west", -1);
+			((VComboBox *)editCombo)->AddItem("center", -1);
+			((VComboBox *)editCombo)->AddItem("east", -1);
+			((VComboBox *)editCombo)->AddItem("south-west", -1);
+			((VComboBox *)editCombo)->AddItem("south", -1);
+			((VComboBox *)editCombo)->AddItem("south-east", -1);
+			edit = editCombo;
+		} else if (datat == 4) {
+			editCombo = new (Panel::operator new(0x138)) ComboBox(this, 0, 4, false);
+			((VComboBox *)editCombo)->AddItem("0 - no auto-resize", -1);
+			((VComboBox *)editCombo)->AddItem("1 - resize right", -1);
+			((VComboBox *)editCombo)->AddItem("2 - resize down", -1);
+			((VComboBox *)editCombo)->AddItem("3 - down & right", -1);
+			edit = editCombo;
+		} else if (datat == 5) {
+			editCombo = new (Panel::operator new(0x138)) ComboBox(this, 0, 4, false);
+			((VComboBox *)editCombo)->AddItem("0 - top-left", -1);
+			((VComboBox *)editCombo)->AddItem("1 - top-right", -1);
+			((VComboBox *)editCombo)->AddItem("2 - bottom-left", -1);
+			((VComboBox *)editCombo)->AddItem("3 - bottom-right", -1);
+			edit = editCombo;
+		} else {
+			edit = new (Panel::operator new(0x128)) TextEntry(this, 0);
+		}
+
+		edit->vfunc33((int)this);
+		edit->vfunc41((int)this);
+
+		FLD(BMPanelList *, 0xe8)->AddItem(label, edit, editCombo, fieldName, datat);
+		FLD(BMPanelList *, 0xe8)->m_pControls->AddItem(label, edit);
+	}
+
+	BMClassMap *map = (BMClassMap *)controlToEdit->vfunc102();
+	FLD(Panel *, 0xec)->sub_101a9890(x2, y);
+	for (; map; map = map->m_pNext) {
+		if (!strcmp(map->m_pszName, "Label")) {
+			FLD(Panel *, 0xec)->vfunc46(1);
+			break;
+		}
+		FLD(Panel *, 0xec)->vfunc46(0);
+	}
+
+	int yy = SY(5.0) + (y + 25);
+	FLD(Label *, 0x118)->sub_101a9950(x, yy, (x2 - x) - SX(10.0), SY(24.0));
+	FLD(Label *, 0x118)->vfunc111(5);
+	FLD(Panel *, 0x11c)->sub_101a9890(x2, yy);
+
+	int px, py;
+	yy += 25;
+	FLD(Panel *, 0x10c)->sub_101a98c0(&px, &py);
+	FLD(Panel *, 0x10c)->sub_101a9890(px, yy);
+	int w, h;
+	FLD(Panel *, 0x10c)->sub_101a9920(&w, &h);
+	FLD(Panel *, 0x114)->sub_101a9890(px + w, yy);
+	yy += 25;
+	FLD(Panel *, 0xf8)->sub_101a9890(px, yy);
+	FLD(Panel *, 0xf0)->sub_101a9890(SX(60.0) + px, yy);
+	FLD(Panel *, 0xf4)->sub_101a9890(SX(120.0) + px, yy);
+	yy += 30;
+	FLD(Panel *, 0xfc)->sub_101a9890(px, yy);
+	if (((S *)controlToEdit)->sub_101aab80())
+		FLD(Panel *, 0xfc)->vfunc46(1);
+	else
+		FLD(Panel *, 0xfc)->vfunc46(0);
+	yy += 30;
+	FLD(Panel *, 0x100)->sub_101a9890(px, yy);
+	FLD(Panel *, 0x100)->vfunc46(1);
+	FLD(Panel *, 0x100)->sub_101a9920(&w, &h);
+	FLD(Panel *, 0x104)->sub_101a9890(SX(5.0) + (w + px), yy);
+	FLD(Panel *, 0x104)->vfunc46(1);
+	yy += 25;
+	sub_101a98f0(SX(165.0) + x2, SY(40.0) + yy);
+
+	((VBuildModeDialog *)this)->UpdateControlData(FLD(Panel *, 0xe4));
+
+	if (FLD(BMBuildGroup *, 0x120)->GetResourceName())
+		((VBuildModeDialog *)this)->SetTitle(FLD(BMBuildGroup *, 0x120)->GetResourceName(), true);
+	else
+		((VBuildModeDialog *)this)->SetTitle("Unnamed dialog", true);
+
+	FLD(Panel *, 0xf4)->vfunc46(0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c4600 size=0x1ad
 #include "vgui2__BuildModeDialog.h"
 
