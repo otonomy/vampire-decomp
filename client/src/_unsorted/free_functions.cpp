@@ -93708,6 +93708,141 @@ const CUtlRBTree20::Links_t &CUtlRBTree20::sub_10112840(unsigned short i) const
 }
 // END FUNCTION
 
+// FUNCTION: 0x101128a0 size=0x829
+#include "CUtlRBTree20.h"
+
+struct RBRemove20
+{
+	static __forceinline void SetLeft(CUtlRBTree20 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Left = v; }
+	static __forceinline void SetRight(CUtlRBTree20 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Right = v; }
+	static __forceinline void SetParent(CUtlRBTree20 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Parent = v; }
+	static __forceinline void SetColor(CUtlRBTree20 *t, unsigned short i, int c) { t->m_pElements[i].m_Links.m_Tag = (unsigned short)c; }
+	static __forceinline bool IsRed(CUtlRBTree20 *t, unsigned short i) { return t->sub_10112840(i).m_Tag == 0; }
+	static __forceinline bool IsBlack(CUtlRBTree20 *t, unsigned short i) { return t->sub_10112840(i).m_Tag == 1; }
+
+	static __forceinline void RotateLeft(CUtlRBTree20 *t, unsigned short elem)
+	{
+		unsigned short rightchild = t->sub_10112840(elem).m_Right;
+		SetRight(t, elem, t->sub_10112840(rightchild).m_Left);
+		if (t->sub_10112840(rightchild).m_Left != CUtlRBTree20::InvalidIndex())
+			SetParent(t, t->sub_10112840(rightchild).m_Left, elem);
+		if (rightchild != CUtlRBTree20::InvalidIndex())
+			SetParent(t, rightchild, t->sub_10112840(elem).m_Parent);
+		if (elem != t->m_Root)
+		{
+			if (t->sub_10112780(elem))
+				SetLeft(t, t->sub_10112840(elem).m_Parent, rightchild);
+			else
+				SetRight(t, t->sub_10112840(elem).m_Parent, rightchild);
+		}
+		else
+			t->m_Root = rightchild;
+		SetLeft(t, rightchild, elem);
+		if (elem != CUtlRBTree20::InvalidIndex())
+			SetParent(t, elem, rightchild);
+	}
+
+	static __forceinline void RotateRight(CUtlRBTree20 *t, unsigned short elem)
+	{
+		unsigned short leftchild = t->sub_10112840(elem).m_Left;
+		SetLeft(t, elem, t->sub_10112840(leftchild).m_Right);
+		if (t->sub_10112840(leftchild).m_Right != CUtlRBTree20::InvalidIndex())
+			SetParent(t, t->sub_10112840(leftchild).m_Right, elem);
+		if (leftchild != CUtlRBTree20::InvalidIndex())
+			SetParent(t, leftchild, t->sub_10112840(elem).m_Parent);
+		if (elem != t->m_Root)
+		{
+			if (t->sub_10111690(elem))
+				SetRight(t, t->sub_10112840(elem).m_Parent, leftchild);
+			else
+				SetLeft(t, t->sub_10112840(elem).m_Parent, leftchild);
+		}
+		else
+			t->m_Root = leftchild;
+		SetRight(t, leftchild, elem);
+		if (elem != CUtlRBTree20::InvalidIndex())
+			SetParent(t, elem, leftchild);
+	}
+};
+
+void CUtlRBTree20::sub_101128a0(unsigned short elem)
+{
+	while (elem != m_Root && RBRemove20::IsBlack(this, elem))
+	{
+		unsigned short parent = sub_10112840(elem).m_Parent;
+		if (elem == sub_10112840(parent).m_Left)
+		{
+			unsigned short sibling = sub_10112840(parent).m_Right;
+			if (RBRemove20::IsRed(this, sibling))
+			{
+				RBRemove20::SetColor(this, sibling, 1);
+				RBRemove20::SetColor(this, parent, 0);
+				RBRemove20::RotateLeft(this, parent);
+				parent = sub_10112840(elem).m_Parent;
+				sibling = sub_10112840(parent).m_Right;
+			}
+			if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Left) && RBRemove20::IsBlack(this, sub_10112840(sibling).m_Right))
+			{
+				if (sibling != InvalidIndex())
+					RBRemove20::SetColor(this, sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Right))
+				{
+					RBRemove20::SetColor(this, sub_10112840(sibling).m_Left, 1);
+					RBRemove20::SetColor(this, sibling, 0);
+					RBRemove20::RotateRight(this, sibling);
+					parent = sub_10112840(elem).m_Parent;
+					sibling = sub_10112840(parent).m_Right;
+				}
+				RBRemove20::SetColor(this, sibling, sub_10112840(parent).m_Tag);
+				RBRemove20::SetColor(this, parent, 1);
+				RBRemove20::SetColor(this, sub_10112840(sibling).m_Right, 1);
+				RBRemove20::RotateLeft(this, parent);
+				elem = m_Root;
+			}
+		}
+		else
+		{
+			unsigned short sibling = sub_10112840(parent).m_Left;
+			if (RBRemove20::IsRed(this, sibling))
+			{
+				RBRemove20::SetColor(this, sibling, 1);
+				RBRemove20::SetColor(this, parent, 0);
+				RBRemove20::RotateRight(this, parent);
+				parent = sub_10112840(elem).m_Parent;
+				sibling = sub_10112840(parent).m_Left;
+			}
+			if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Right) && RBRemove20::IsBlack(this, sub_10112840(sibling).m_Left))
+			{
+				if (sibling != InvalidIndex())
+					RBRemove20::SetColor(this, sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Left))
+				{
+					RBRemove20::SetColor(this, sub_10112840(sibling).m_Right, 1);
+					RBRemove20::SetColor(this, sibling, 0);
+					RBRemove20::RotateLeft(this, sibling);
+					parent = sub_10112840(elem).m_Parent;
+					sibling = sub_10112840(parent).m_Left;
+				}
+				RBRemove20::SetColor(this, sibling, sub_10112840(parent).m_Tag);
+				RBRemove20::SetColor(this, parent, 1);
+				RBRemove20::SetColor(this, sub_10112840(sibling).m_Left, 1);
+				sub_10113be0(parent);
+				elem = m_Root;
+			}
+		}
+	}
+	RBRemove20::SetColor(this, elem, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101130d0 size=0xb9
 #include "CUtlRBTree16.h"
 
