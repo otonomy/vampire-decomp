@@ -108275,6 +108275,89 @@ void CUtlRBTree232::sub_10131f80(int elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10132460 size=0x8c5
+#include "CUtlRBTree232.h"
+
+// CUtlRBTree::RemoveRebalance (tier1 utlrbtree.h), 232-byte nodes, every rotation inlined
+void CUtlRBTree232::sub_10132460(int elem)
+{
+	while (elem != m_Root && RbColor(elem) == 1)
+	{
+		int parent = RbParent(elem);
+
+		if (elem == RbLeftChild(parent))
+		{
+			int sibling = RbRightChild(parent);
+			if (RbColor(sibling) == 0)
+			{
+				RbSetColor(sibling, 1);
+				RbSetColor(parent, 0);
+				RbRotateLeft(parent);
+				parent = RbParent(elem);
+				sibling = RbRightChild(parent);
+			}
+			if (RbColor(RbLeftChild(sibling)) == 1 && RbColor(RbRightChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					RbSetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RbColor(RbRightChild(sibling)) == 1)
+				{
+					RbSetColor(RbLeftChild(sibling), 1);
+					RbSetColor(sibling, 0);
+					RbRotateRight(sibling);
+					parent = RbParent(elem);
+					sibling = RbRightChild(parent);
+				}
+				RbSetColor(sibling, RbColor(parent));
+				RbSetColor(parent, 1);
+				RbSetColor(RbRightChild(sibling), 1);
+				RbRotateLeft(parent);
+				elem = m_Root;
+			}
+		}
+		else
+		{
+			int sibling = RbLeftChild(parent);
+			if (RbColor(sibling) == 0)
+			{
+				RbSetColor(sibling, 1);
+				RbSetColor(parent, 0);
+				RbRotateRight(parent);
+				parent = RbParent(elem);
+				sibling = RbLeftChild(parent);
+			}
+			if (RbColor(RbRightChild(sibling)) == 1 && RbColor(RbLeftChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					RbSetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RbColor(RbLeftChild(sibling)) == 1)
+				{
+					RbSetColor(RbRightChild(sibling), 1);
+					RbSetColor(sibling, 0);
+					RbRotateLeft(sibling);
+					parent = RbParent(elem);
+					sibling = RbLeftChild(parent);
+				}
+				RbSetColor(sibling, RbColor(parent));
+				RbSetColor(parent, 1);
+				RbSetColor(RbLeftChild(sibling), 1);
+				RbRotateRight(parent);
+				elem = m_Root;
+			}
+		}
+	}
+	RbSetColor(elem, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10132d30 size=0x7c
 #include "CUnknown101b90a0.h"
 
