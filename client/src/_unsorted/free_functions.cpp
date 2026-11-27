@@ -27348,6 +27348,321 @@ void sub_100468f0(Vector &position, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10046fb0 size=0x9ca
+#include "engineclient.h"
+#include "Vector.h"
+#include "CSmartPtr.h"
+#include "ConVar.h"
+
+void *__cdecl operator new(unsigned int);
+
+struct TP_10046fb0
+{
+	char pad[0x18];
+	float m_flDieTime;	// 0x18
+	float m_flLifetime;	// 0x1c
+	Vector m_vecVelocity;	// 0x20
+	float m_flLength;	// 0x2c
+	float m_flWidth;	// 0x30
+	float m_flColor[4];	// 0x34
+};
+
+struct FP_10046fb0
+{
+	char pad[0x18];
+	unsigned char m_uchColor[3];	// 0x18
+	unsigned char m_uchSize;	// 0x1b
+	int m_pad1c;
+	int m_pad20;
+	float m_flDieTime;	// 0x24
+	float m_flLifetime;	// 0x28
+	Vector m_vecVelocity;	// 0x2c
+};
+
+struct SP_10046fb0
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char m_pad37;
+	float m_flRollDelta;	// 0x38
+};
+
+struct DLight_10046fb0
+{
+	int m_unk0;
+	Vector origin;	// 0x04
+	float radius;	// 0x10
+	unsigned char r, g, b, exponent;	// 0x14
+	float die;	// 0x18
+};
+
+union MatHandle_10046fb0
+{
+	void *p;
+	char c;
+};
+
+struct Emit_10046fb0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual void Setup(const Vector &, const Vector *, float, float, float, float, float, int);
+	char m_pad[0xe0 - 4];
+	float m_flGravity;	// 0xe0
+	int m_pade4;
+	int m_pade8;
+	int m_nFlags;	// 0xec
+	void sub_10117fd0();
+	void sub_10117fe0();
+	void sub_10118080(const Vector &origin);
+	void *sub_101180b0(const char *name);
+	void *sub_101180c0(int size, void *mat, const Vector &offset);
+	Emit_10046fb0 *sub_10045eb0(const char *name);
+	Emit_10046fb0 *sub_1002e6e0(const char *name);
+};
+
+struct TrailPtr_10046fb0
+{
+	Emit_10046fb0 *m_p;
+	TrailPtr_10046fb0(Emit_10046fb0 *p) { m_p = 0; sub_10049000(p); }
+	~TrailPtr_10046fb0() { if (m_p) m_p->sub_10117fe0(); }
+	void sub_10049000(Emit_10046fb0 *p);
+	Emit_10046fb0 *operator->() const { return m_p; }
+};
+
+struct FleckPtr_10046fb0
+{
+	Emit_10046fb0 *m_p;
+	FleckPtr_10046fb0(Emit_10046fb0 *p) { m_p = 0; sub_1002f630(p); }
+	~FleckPtr_10046fb0() { if (m_p) m_p->sub_10117fe0(); }
+	void sub_1002f630(Emit_10046fb0 *p);
+	Emit_10046fb0 *operator->() const { return m_p; }
+};
+
+extern CSmartPtr<Emit_10046fb0> sub_10118160(const char *name);
+extern ConVar g_105fb298;
+
+static inline Emit_10046fb0 *CreateTrail_10046fb0(const char *name)
+{
+	Emit_10046fb0 *p = (Emit_10046fb0 *)operator new(0xf4);
+	return p ? p->sub_10045eb0(name) : 0;
+}
+
+static inline Emit_10046fb0 *CreateFleck_10046fb0(const char *name)
+{
+	Emit_10046fb0 *p = (Emit_10046fb0 *)operator new(0xec);
+	return p ? p->sub_1002e6e0(name) : 0;
+}
+
+void sub_10046fb0(const Vector &pos, const Vector &normal, bool bExplosive)
+{
+	Vector offset = pos + (normal * 2.0f);
+
+	TrailPtr_10046fb0 pSparkEmitter = CreateTrail_10046fb0("FX_EnergySplash 1");
+	FleckPtr_10046fb0 pFleckEmitter = CreateFleck_10046fb0("FX_EnergySplash 2");
+
+	if (!pSparkEmitter.m_p || !pFleckEmitter.m_p)
+		return;
+
+	MatHandle_10046fb0 hMaterial;
+	hMaterial.c = (char)(int)pSparkEmitter->sub_101180b0("effects/energysplash");
+
+	pSparkEmitter->Setup(offset, &normal, 0.7f, 128.0f, 160.0f, 800.0f, 0.3f, 1);
+	pSparkEmitter->sub_10118080(offset);
+
+	Vector dir;
+	int numSparks = enginerandom->RandomInt(2, 4);
+
+	TP_10046fb0 *pParticle;
+	int i;
+	for (i = 0; i < numSparks; i++)
+	{
+		pParticle = (TP_10046fb0 *)pSparkEmitter->sub_101180c0(sizeof(TP_10046fb0), hMaterial.p, offset);
+		if (pParticle == 0)
+			break;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flWidth = enginerandom->RandomFloat(5.0f, 10.0f);
+		pParticle->m_flLength = enginerandom->RandomFloat(0.05f, 0.1f);
+		pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 2.0f);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128.0f, 160.0f);
+
+		pParticle->m_flColor[0] = 1.0f;
+		pParticle->m_flColor[1] = 1.0f;
+		pParticle->m_flColor[2] = 1.0f;
+		pParticle->m_flColor[3] = 1.0f;
+	}
+
+	hMaterial.c = (char)(int)pFleckEmitter->sub_101180b0("effects/energyball");
+	numSparks = enginerandom->RandomInt(2, 4);
+	FP_10046fb0 *pBallParticle;
+
+	pFleckEmitter->Setup(offset, &normal, 0.7f, 128.0f, 160.0f, 800.0f, 0.3f, 0);
+	pFleckEmitter->sub_10118080(offset);
+
+	for (i = 0; i < numSparks; i++)
+	{
+		pBallParticle = (FP_10046fb0 *)pFleckEmitter->sub_101180c0(sizeof(FP_10046fb0), hMaterial.p, offset);
+		if (pBallParticle == 0)
+			break;
+
+		pBallParticle->m_flLifetime = 0.0f;
+		pBallParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 2.0f);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		pBallParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128.0f, 160.0f);
+
+		pBallParticle->m_uchColor[0] = 255;
+		pBallParticle->m_uchColor[1] = 255;
+		pBallParticle->m_uchColor[2] = 255;
+
+		pBallParticle->m_uchSize = enginerandom->RandomFloat(1, 3);
+	}
+
+	CSmartPtr<Emit_10046fb0> pSparkEmitter2 = CreateTrail_10046fb0("FX_EnergySplash 3");
+	if (!pSparkEmitter2)
+		return;
+
+	hMaterial.c = (char)(int)pSparkEmitter2->sub_101180b0("effects/energysplash");
+
+	pSparkEmitter2->sub_10118080(offset);
+	pSparkEmitter2->m_flGravity = 400.0f;
+	pSparkEmitter2->m_nFlags |= 1;
+
+	numSparks = enginerandom->RandomInt(8, 16);
+
+	for (i = 0; i < numSparks; i++)
+	{
+		pParticle = (TP_10046fb0 *)pSparkEmitter2->sub_101180c0(sizeof(TP_10046fb0), hMaterial.p, offset);
+		if (pParticle == 0)
+			break;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flWidth = enginerandom->RandomFloat(2.0f, 4.0f);
+		pParticle->m_flLength = enginerandom->RandomFloat(0.02f, 0.03f);
+		pParticle->m_flDieTime = enginerandom->RandomFloat(0.1f, 0.2f);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128.0f, 160.0f);
+
+		pParticle->m_flColor[0] = 1.0f;
+		pParticle->m_flColor[1] = 1.0f;
+		pParticle->m_flColor[2] = 1.0f;
+		pParticle->m_flColor[3] = 1.0f;
+	}
+
+	CSmartPtr<Emit_10046fb0> pSimple = sub_10118160("FX_EnergySplash 4");
+	pSimple->sub_10118080(offset);
+
+	SP_10046fb0 *sParticle = (SP_10046fb0 *)pSimple->sub_101180c0(sizeof(SP_10046fb0), pSimple->sub_101180b0("sprites/rico1"), offset);
+	if (sParticle)
+	{
+		sParticle->m_flLifetime = 0.0f;
+		sParticle->m_flDieTime = 0.2f;
+
+		sParticle->m_vecVelocity.Init();
+
+		sParticle->m_uchColor[0] = 128;
+		sParticle->m_uchColor[1] = 128;
+		sParticle->m_uchColor[2] = 255;
+		sParticle->m_uchStartAlpha = enginerandom->RandomInt(128, 255);
+		sParticle->m_uchEndAlpha = 0;
+		sParticle->m_uchStartSize = enginerandom->RandomInt(32, 64);
+		sParticle->m_uchEndSize = 0;
+		sParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		sParticle->m_flRollDelta = enginerandom->RandomFloat(1.0f, 4.0f);
+	}
+
+	Vector sOffs;
+
+	sOffs[0] = offset[0] + enginerandom->RandomFloat(-4.0f, 4.0f);
+	sOffs[1] = offset[1] + enginerandom->RandomFloat(-4.0f, 4.0f);
+	sOffs[2] = offset[2];
+
+	sParticle = (SP_10046fb0 *)pSimple->sub_101180c0(sizeof(SP_10046fb0), pSimple->sub_101180b0("particle/particle_noisesphere"), sOffs);
+	if (sParticle)
+	{
+		sParticle->m_flLifetime = 0.0f;
+		sParticle->m_flDieTime = 1.0f;
+
+		sParticle->m_vecVelocity.Init();
+
+		sParticle->m_vecVelocity[2] = 16.0f;
+
+		sParticle->m_vecVelocity[0] = enginerandom->RandomFloat(-16.0f, 16.0f);
+		sParticle->m_vecVelocity[1] = enginerandom->RandomFloat(-16.0f, 16.0f);
+
+		sParticle->m_uchColor[0] = 140;
+		sParticle->m_uchColor[1] = 170;
+		sParticle->m_uchColor[2] = 220;
+		sParticle->m_uchStartAlpha = enginerandom->RandomInt(64, 96);
+		sParticle->m_uchEndAlpha = 0;
+		sParticle->m_uchStartSize = enginerandom->RandomInt(4, 8);
+		sParticle->m_uchEndSize = sParticle->m_uchStartSize * 4.0f;
+		sParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		sParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+	}
+
+	if (g_105fb298.GetInt())
+	{
+		DLight_10046fb0 *dl = (DLight_10046fb0 *)effects->CL_AllocDlight(0);
+
+		dl->origin = offset;
+		dl->r = dl->g = dl->b = 250;
+		dl->radius = enginerandom->RandomFloat(16, 32);
+		dl->die = engine->Time(0) + 0.001;
+	}
+
+	if (bExplosive)
+	{
+		Vector dir;
+		Vector normal(0, 0, 1);
+
+		CSmartPtr<Emit_10046fb0> pSmokeEmitter = sub_10118160("FX_EnergySplash 4");
+		pSmokeEmitter->sub_10118080(offset);
+		MatHandle_10046fb0 hSphereMaterial;
+		hSphereMaterial.c = (char)(int)pSmokeEmitter->sub_101180b0("particle/particle_noisesphere");
+		SP_10046fb0 *pParticle = (SP_10046fb0 *)pSmokeEmitter->sub_101180c0(sizeof(SP_10046fb0), hSphereMaterial.p, offset);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = 0.25f;
+		pParticle->m_uchStartSize = 32;
+		pParticle->m_uchEndSize = 128;
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.4f, 0.4f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.4f, 0.4f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(0, 0.6f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(2.0f, 24.0f);
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+		pParticle->m_uchColor[0] = 128;
+		pParticle->m_uchColor[1] = 255;
+		pParticle->m_uchColor[2] = 128;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10047980 size=0x2fc
 #include "engineclient.h"
 #include "Vector.h"
