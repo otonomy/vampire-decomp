@@ -3949,6 +3949,7 @@
 0x10091860 func   ?sub_10091860@C_BaseAnimating@@QAE_NHAAVVector@@AAVQAngle@@AAUmatrix3x4_t@@@Z C_BaseAnimating::sub_10091860
 0x10091910 func   ?sub_10091910@C_BaseAnimating@@QAE_NHH@Z C_BaseAnimating::sub_10091910
 0x10091960 func   ?vfunc142@C_BaseAnimating@@UAE_NXZ C_BaseAnimating::vfunc142
+0x100919c0 func   ?SetupBones@C_BaseAnimating@@UAE_NPAUmatrix3x4_t@@HHMH@Z C_BaseAnimating::SetupBones
 0x100921d0 func   ?sub_100921d0@Ent_100921d0@@QAEPAXXZ Ent_100921d0::sub_100921d0
 0x100922c0 func   ?sub_100922c0@CUnknown100922c0@@QAEHXZ CUnknown100922c0::sub_100922c0
 0x100923a0 func   ?sub_100923a0@CUnknown100923a0@@QAEDXZ CUnknown100923a0::sub_100923a0
