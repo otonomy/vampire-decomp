@@ -73880,6 +73880,171 @@ void CUnknown100d3f70::sub_100d3f70()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d45a0 size=0x167
+extern "C" __declspec(dllimport) void *Plat_Alloc(unsigned int);
+extern "C" __declspec(dllimport) void *Plat_Realloc(void *, unsigned int);
+
+template <class T>
+class CUtlMem_100d45a0
+{
+public:
+	T *Base() { return m_pMemory; }
+	T &operator[](int i) { return Base()[i]; }
+	bool IsExternallyAllocated() const { return m_nGrowSize == -1; }
+	void EnsureCapacity(int num)
+	{
+		if (m_nAllocationCount >= num)
+			return;
+		if (IsExternallyAllocated())
+			return;
+		m_nAllocationCount = num;
+		if (m_pMemory)
+			m_pMemory = (T *)Plat_Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
+		else
+			m_pMemory = (T *)Plat_Alloc(m_nAllocationCount * sizeof(T));
+	}
+
+	T *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+};
+
+template <class T, class I>
+class CUtlLinkedList_100d45a0
+{
+public:
+	struct ListElem_t
+	{
+		T m_Element;
+		I m_Previous;
+		I m_Next;
+	};
+
+	CUtlMem_100d45a0<ListElem_t> m_Memory;
+	I m_Head;
+	I m_Tail;
+	I m_FirstFree;
+	I m_ElementCount;
+	I m_MaxElementIndex;
+	ListElem_t *m_pElements;
+
+	static I InvalidIndex() { return (I)~0; }
+	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
+	void EnsureCapacity(int num)
+	{
+		m_Memory.EnsureCapacity(num);
+		ResetDbgInfo();
+	}
+	T &operator[](I i) { return m_Memory[i].m_Element; }
+	I sub_100d8fa0(bool multithreaded);
+	void sub_100d8e00(I before, I elem);
+	I AddToTail()
+	{
+		I elem = sub_100d8fa0(false);
+		sub_100d8e00(InvalidIndex(), elem);
+		return elem;
+	}
+};
+
+template <class T, class I>
+class CUtlMultiList_100d45a0
+{
+public:
+	typedef I ListHandle_t;
+	struct ListElem_t
+	{
+		T m_Element;
+		I m_Previous;
+		I m_Next;
+	};
+	struct List_t
+	{
+		I m_Head;
+		I m_Tail;
+		I m_Count;
+	};
+
+	CUtlMem_100d45a0<ListElem_t> m_Memory;
+	CUtlLinkedList_100d45a0<List_t, I> m_List;
+	I *m_pElementList;
+	I m_FirstFree;
+	I m_TotalElements;
+	I m_MaxElementIndex;
+	ListElem_t *m_pElements;
+
+	static I InvalidIndex() { return (I)~0; }
+	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
+	void EnsureCapacity(int num)
+	{
+		m_Memory.EnsureCapacity(num);
+		ResetDbgInfo();
+	}
+	ListHandle_t CreateList()
+	{
+		ListHandle_t l = m_List.AddToTail();
+		m_List[l].m_Head = m_List[l].m_Tail = InvalidIndex();
+		m_List[l].m_Count = 0;
+		return l;
+	}
+};
+
+struct TexInfo_100d45a0 { char m_pad[6]; };
+struct FragInfo_100d45a0 { char m_pad[12]; };
+
+struct Class_100d48a0
+{
+	void *m_TexturePage;
+	CUtlLinkedList_100d45a0<TexInfo_100d45a0, unsigned short> m_Textures;
+	CUtlMultiList_100d45a0<FragInfo_100d45a0, unsigned short> m_Fragments;
+	unsigned short m_Cache[9];
+	unsigned short m_Blocks[16];
+	unsigned int m_CurrentFrame;
+
+	void sub_100d4710();
+	void sub_100d48a0(int j);
+	void sub_100d45a0();
+};
+
+// TARGET: Class_100d48a0::sub_100d45a0
+void Class_100d48a0::sub_100d45a0()
+{
+	sub_100d4710();
+
+	m_Textures.EnsureCapacity(256);
+	m_Fragments.EnsureCapacity(256);
+
+	m_Blocks[0] = 4;
+	m_Blocks[1] = 5;
+	m_Blocks[2] = 6;
+	m_Blocks[3] = 6;
+	m_Blocks[4] = 7;
+	m_Blocks[5] = 7;
+	m_Blocks[6] = 7;
+	m_Blocks[7] = 7;
+	m_Blocks[8] = 7;
+	m_Blocks[9] = 7;
+	m_Blocks[10] = 8;
+	m_Blocks[11] = 8;
+	m_Blocks[12] = 8;
+	m_Blocks[13] = 8;
+	m_Blocks[14] = 8;
+	m_Blocks[15] = 8;
+
+	int i;
+	for (i = 0; i <= 8; ++i)
+	{
+		m_Cache[i] = m_Fragments.CreateList();
+	}
+
+	for (i = 0; i < 16; ++i)
+	{
+		sub_100d48a0(i);
+	}
+
+	m_CurrentFrame = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d48a0 size=0x21c
 #include "CMem16_t.h"
 
