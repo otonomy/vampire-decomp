@@ -96387,6 +96387,116 @@ void PMgr::sub_10116f00(PNode *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10116f40 size=0x1bb
+#include "CMeshBuilder.h"
+
+struct PMeshV
+{
+	virtual void Lock(int, int, void *);
+	virtual void Unlock(int, int, void *);
+	virtual void v2();
+	virtual void v3();
+	virtual void GenerateSequentialIndexBuffer(void *, int, int);
+	virtual void GenerateQuadIndexBuffer(void *, int, int);
+	virtual void GeneratePolygonIndexBuffer(void *, int, int);
+	virtual void GenerateLineStripIndexBuffer(void *, int, int);
+	virtual void GenerateLineLoopIndexBuffer(void *, int, int);
+	virtual void v9();
+	virtual void SetPrimitiveType(int);
+	virtual void v11();
+	virtual void Draw(int, int);
+	virtual void v13();
+	virtual void v14();
+	virtual void v15();
+	virtual void v16();
+	virtual void ModifyEnd(void *);
+};
+
+struct PBuilderV
+{
+	char pad0[0x3c];
+	int m_n3c;
+	char pad40[0x7c - 0x40];
+	void *m_pIdx;
+	PMeshV *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertexCount;
+	int m_MaxIndexCount;
+	int m_VertexCount;
+	int m_IndexCount;
+	int m_pad98[2];
+	int m_Type;
+	bool m_bGenerateIndices;
+
+	inline void End(bool bSpewData, bool bDraw)
+	{
+		if (m_bGenerateIndices)
+		{
+			int n = m_VertexCount;
+			if (m_Type == 7)
+				n = n * 6 / 4;
+			else if (m_Type == 6)
+				n = n * 3 - 6;
+			else if (m_Type == 4)
+				n = n * 2 - 2;
+			else if (m_Type == 5)
+				n = n * 2;
+			m_IndexCount = n;
+
+			if (m_Type == 7)
+				m_pMesh->GenerateQuadIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type == 6)
+				m_pMesh->GeneratePolygonIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type == 4)
+				m_pMesh->GenerateLineStripIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type == 5)
+				m_pMesh->GenerateLineLoopIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type != 0)
+				m_pMesh->GenerateSequentialIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+		}
+		if (m_VertexCount > 0)
+			m_pMesh->ModifyEnd(this);
+		m_pMesh->Unlock(m_VertexCount, m_IndexCount, this);
+		if (bDraw)
+			m_pMesh->Draw(-1, 0);
+	}
+
+	inline void Begin(PMeshV *pMesh, int type, int numPrimitives)
+	{
+		m_pMesh = pMesh;
+		m_bModify = false;
+		m_MaxVertexCount = numPrimitives * 4;
+		m_MaxIndexCount = numPrimitives * 6;
+		m_IndexCount = 0;
+		m_VertexCount = 0;
+		m_bGenerateIndices = true;
+		m_Type = type;
+		m_pMesh->SetPrimitiveType(2);
+		m_pMesh->Lock(m_MaxVertexCount, m_MaxIndexCount, this);
+		((CMeshBuilder *)this)->sub_100422e0();
+	}
+};
+
+struct PBindingV_10116f40
+{
+	void sub_10116f40(bool bOnlySimulate, PMeshV *pMesh, PBuilderV *b, int &count);
+};
+
+// TARGET: PBindingV_10116f40::sub_10116f40
+void PBindingV_10116f40::sub_10116f40(bool bOnlySimulate, PMeshV *pMesh, PBuilderV *b, int &count)
+{
+	if (++count >= 200)
+	{
+		if (!bOnlySimulate)
+		{
+			b->End(false, true);
+			b->Begin(pMesh, 7, 800);
+		}
+		count = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10117100 size=0x157
 #include "CParticleEffectBinding.h"
 
