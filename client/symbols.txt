@@ -255,6 +255,7 @@
 0x10006d60 func   ?sub_10006d60@CUnknown10006d60@@QAEPAXH@Z CUnknown10006d60::sub_10006d60
 0x10006d70 func   ?vfunc246@C_WeaponRanged_Animalism@@UAEHHHH@Z C_WeaponRanged_Animalism::vfunc246
 0x10006dc0 func   ??0C_WeaponRanged_Animalism@@QAE@XZ C_WeaponRanged_Animalism::C_WeaponRanged_Animalism
+0x10006e30 func   ?OnDataChanged@C_WeaponRanged_Targeted@@UAEXH@Z C_WeaponRanged_Targeted::OnDataChanged
 0x10006f90 func   ??_GC_WeaponRanged_Animalism@@UAEPAXI@Z ??_GC_WeaponRanged_Animalism@@UAEPAXI@Z
 0x10006fb0 func   ??0C_WeaponRanged_Dementation@@QAE@XZ C_WeaponRanged_Dementation::C_WeaponRanged_Dementation
 0x10007020 func   ??_GC_WeaponRanged_Dementation@@UAEPAXI@Z ??_GC_WeaponRanged_Dementation@@UAEPAXI@Z
