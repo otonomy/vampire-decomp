@@ -97,7 +97,7 @@ public:
 	virtual void vfunc70();
 	virtual void vfunc71();
 	virtual bool vfunc72(const Vector &, const Vector &);	// slot 72; seen as IsBoxVisible 1
-	virtual void vfunc73();
+	virtual bool vfunc73();
 	virtual void vfunc74();
 	virtual void vfunc75();
 	virtual void vfunc76();
