@@ -2520,6 +2520,7 @@
 0x1003cf20 func   ?sub_1003cf20@CTempEnts@@QAEPAXPBX0@Z CTempEnts::sub_1003cf20
 0x1003cfe0 func   ?vfunc18@CTempEnts@@UAEXPAVC_LocalTempEntity@@M@Z CTempEnts::vfunc18
 0x1003d260 func   ?sub_1003d260@@YGHPAUTEnt@@@Z sub_1003d260
+0x1003d300 func   ?vfunc2@CTempEnts@@UAEXXZ CTempEnts::vfunc2
 0x1003d440 func   ?vfunc0@CTempEnts@@UAEXXZ CTempEnts::vfunc0
 0x1003d5e0 func   ?vfunc1@CTempEnts@@UAEXXZ CTempEnts::vfunc1
 0x1003d610 func   ?vfunc22@CTempEnts@@UAEHHHH@Z CTempEnts::vfunc22
