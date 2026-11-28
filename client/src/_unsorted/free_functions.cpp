@@ -142328,6 +142328,70 @@ void CNetGraphPanel_10169900::sub_10169900(vrect_t *rect, int width, int *x, int
 }
 // END FUNCTION
 
+// FUNCTION: 0x10169ab0 size=0x162
+#include "CNetGraphPanel.h"
+
+struct ConVar_10169ab0
+{
+	virtual void v0();
+	virtual bool IsCommand() const;
+	int m_pad[9];
+	float m_fValue;
+};
+
+extern ConVar_10169ab0 *g_105fadb4;
+
+static inline float NetScaleGetFloat()
+{
+	return g_105fadb4->IsCommand() ? 0.0f : g_105fadb4->m_fValue;
+}
+
+struct vrect_t
+{
+	int x, y, width, height;
+	vrect_t *pnext;
+};
+
+// TARGET: CNetGraphPanel::sub_10169ab0
+void CNetGraphPanel::sub_10169ab0(int x, int y, int maxmsgbytes)
+{
+	int starty;
+	int ystep;
+	vrect_t rcHatch;
+
+	unsigned char colorminor[3];
+	unsigned char color[3];
+
+	ystep = (int)(10.0 / NetScaleGetFloat());
+	ystep = (ystep > 1) ? ystep : 1;
+
+	rcHatch.y = y;
+	rcHatch.height = 1;
+	rcHatch.x = x;
+	rcHatch.width = 4;
+
+	color[0] = 0;
+	color[1] = 200;
+	color[2] = 0;
+
+	colorminor[0] = 63;
+	colorminor[1] = 63;
+	colorminor[2] = 0;
+
+	for (starty = rcHatch.y; rcHatch.y > 0 && ((starty - rcHatch.y) * NetScaleGetFloat() < (maxmsgbytes + 50)); rcHatch.y -= ystep)
+	{
+		if (!((int)((starty - rcHatch.y) * NetScaleGetFloat()) % 50))
+		{
+			sub_1016a550((NGState *)&rcHatch, color, 255);
+		}
+		else if (ystep > 5)
+		{
+			sub_1016a550((NGState *)&rcHatch, colorminor, 200);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10169c20 size=0x5e
 #include "CNetGraphPanel.h"
 
