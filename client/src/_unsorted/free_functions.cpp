@@ -156763,6 +156763,68 @@ void CViewRender::sub_10199cc0(void *pInfo, void *pRenderList, bool bA, bool bC,
 }
 // END FUNCTION
 
+// FUNCTION: 0x1019a7d0 size=0x177
+#include "CViewRender.h"
+#include "ScopeTrace.h"
+#include "engineclient.h"
+
+struct ITexView_1019a7d0
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual int GetWidth();	// slot 3
+	virtual int GetHeight();	// slot 4
+};
+ITexView_1019a7d0 *sub_101988f0();
+ITexView_1019a7d0 *sub_101987e0();
+
+// TARGET: CViewRender::sub_1019a7d0
+void CViewRender::sub_1019a7d0(CViewSetup &view, float waterZ, int flags)
+{
+	ScopeTrace st("CViewRender::SetRenderTargetAndView", g_102de300);
+	float spread = 5.0f;
+	float origWaterHeight = waterZ;
+	if (flags & 0x1000)
+	{
+		waterZ += spread;
+	}
+	else
+	{
+		waterZ -= spread;
+	}
+	if (flags & 1)
+	{
+		ITexView_1019a7d0 *pTexture = sub_101988f0();
+		materials->vfunc97(waterZ);
+		materials->vfunc93(waterZ);
+		if (pTexture)
+		{
+			view.width = pTexture->GetWidth();
+			view.height = pTexture->GetHeight();
+			materials->vfunc33((int)pTexture);
+		}
+	}
+	else if (flags & 2)
+	{
+		ITexView_1019a7d0 *pTexture = sub_101987e0();
+		materials->vfunc97(waterZ);
+		materials->vfunc93(waterZ);
+		if (pTexture)
+		{
+			view.width = pTexture->GetWidth();
+			view.height = pTexture->GetHeight();
+			view.angles[0] = -view.angles[0];
+			view.angles[2] = -view.angles[2];
+			view.origin[2] -= 2.0f * (view.origin[2] - origWaterHeight);
+			materials->vfunc33((int)pTexture);
+		}
+	}
+	else
+	{
+		materials->vfunc33(*(int *)((char *)this + 0x454));
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1019a950 size=0x22b
 #include "CViewRender.h"
 #include "ScopeTrace.h"
