@@ -4584,6 +4584,7 @@
 0x100ad720 func   ?sub_100ad720@@YGHH@Z sub_100ad720
 0x100ad790 func   ?sub_100ad790@@YAHXZ sub_100ad790
 0x100ad7a0 func   ?sub_100ad7a0@@YAHXZ sub_100ad7a0
+0x100ad7b0 func   ?sub_100ad7b0@C_ClientStatsView@@QAEXPAUIClientStatsTextDisplay@@H@Z C_ClientStatsView::sub_100ad7b0
 0x100adb90 func   ?vfunc6@C_ClientStats@@UAEHXZ C_ClientStats::vfunc6
 0x100adba0 func   ?vfunc7@C_ClientStats@@UAEHH@Z C_ClientStats::vfunc7
 0x100adbb0 func   ?sub_100adbb0@@YAHXZ sub_100adbb0
