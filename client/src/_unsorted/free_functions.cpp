@@ -19680,6 +19680,84 @@ void sub_1002ebc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002f480 size=0x1ac
+#include "engineclient.h"
+#include "Vector.h"
+
+struct SP_1002f480
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char pad37;
+	float m_flRollDelta;	// 0x38
+};
+struct Emit_1002f480
+{
+	void sub_10118080(const Vector &origin);
+	char sub_101180b0(const char *name);
+	SP_1002f480 *sub_101180c0(int size, char mat, const Vector &offset);
+	void sub_10117fe0();
+};
+struct Ptr_1002f480
+{
+	Emit_1002f480 *m_p;
+	Emit_1002f480 *operator->() const { return m_p; }
+	~Ptr_1002f480() { if (m_p) m_p->sub_10117fe0(); }
+};
+extern void sub_10118160(Ptr_1002f480 *out, const char *name);
+
+static inline float RandomFloat_1002f480(float a, float b) { return enginerandom->RandomFloat(a, b); }
+static inline int RandomInt_1002f480(int a, int b) { return enginerandom->RandomInt(a, b); }
+
+// TARGET: sub_1002f480
+void sub_1002f480(Vector &origin, Vector &normal)
+{
+	Ptr_1002f480 pSimple;
+	sub_10118160(&pSimple, "FX_Blood");
+	pSimple->sub_10118080(origin);
+
+	char hMaterial = pSimple->sub_101180b0("effects/blood2");
+
+	Vector dir;
+	dir[0] = normal[0] + RandomFloat_1002f480(-1.0f, 1.0f);
+	dir[1] = normal[1] + RandomFloat_1002f480(-1.0f, 1.0f);
+	dir[2] = normal[2] + RandomFloat_1002f480(-1.0f, 1.0f);
+	VectorNormalize(dir);
+
+	for (int i = 0; i < 4; i++)
+	{
+		SP_1002f480 *pParticle = pSimple->sub_101180c0(0x3c, hMaterial, origin);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = RandomFloat_1002f480(0.5f, 0.9f);
+		float speed = RandomFloat_1002f480(4.0f, 16.0f) * i;
+		pParticle->m_vecVelocity = dir * speed;
+		pParticle->m_vecVelocity[2] += RandomFloat_1002f480(4.0f, 8.0f);
+		pParticle->m_uchColor[0] = 255;
+		pParticle->m_uchColor[1] = 0;
+		pParticle->m_uchColor[2] = 0;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = 2;
+		pParticle->m_uchEndSize = 8;
+		pParticle->m_flRoll = RandomInt_1002f480(0, 360);
+		pParticle->m_flRollDelta = RandomFloat_1002f480(-4.0f, 4.0f);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002f630 size=0x25
 namespace lifted {
 struct C10117fd0 { int sub_10117fd0(); };

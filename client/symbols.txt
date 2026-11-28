@@ -2102,6 +2102,7 @@
 0x1002f2c0 func   ?vfunc10@CDustParticle@@UAEMPAUSimpleParticleAux_t@@M@Z CDustParticle::vfunc10
 0x1002f430 func   ?vfunc8@CDustParticle@@QAEMPAUPartT@@M@Z CDustParticle::vfunc8
 0x1002f460 func   ??_GCDustParticle@@UAEPAXI@Z ??_GCDustParticle@@UAEPAXI@Z
+0x1002f480 func   ?sub_1002f480@@YAXAAVVector@@0@Z sub_1002f480
 0x1002f630 func   ?sub_1002f630@CUnknown1002f630@@QAEXH@Z CUnknown1002f630::sub_1002f630
 0x1002f6c0 func   ?ClientClassInit@@YAHPAUignored@DT_SmokeStackLightInfo@@@Z ClientClassInit
 0x1002f780 func   ?vfunc16@C_SmokeStack@@UAEHXZ C_SmokeStack::vfunc16
