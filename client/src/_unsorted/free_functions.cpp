@@ -81172,6 +81172,93 @@ void CHud::sub_100f09d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f0ae0 size=0x202
+#include "CHUDSprite.h"
+#include "CVStatInfo_t.h"
+
+extern "C" char *strchr(const char *, int);
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+extern "C" int memcmp(const void *, const void *, unsigned int);
+#pragma intrinsic(memcmp)
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+const char *sub_100ccea0(const char *fmt, const char *arg);
+
+struct IMatSys {
+	virtual void v0();
+	virtual void v1();
+	virtual void *vfunc2(const char *);
+};
+extern IMatSys *g_102bc800;
+
+struct wrect_t {
+	int left, right, top, bottom;
+};
+
+struct HudEntry {
+	char name[0x80];
+	void *mat;
+	CHUDSprite *sprite;
+	wrect_t rect;
+};
+
+struct HudIconList {
+	char pad[0x54];
+	HudEntry *m_pEntries;
+	char pad2[0x64 - 0x58];
+	int m_nCount;
+	int pad68;
+	int m_nMax;
+	HudEntry *sub_100f0ae0(const char *name, const wrect_t *rect);
+};
+
+// TARGET: HudIconList::sub_100f0ae0
+HudEntry *HudIconList::sub_100f0ae0(const char *name, const wrect_t *rect)
+{
+	CHUDSprite *pSprite;
+	void *pMat;
+
+	if (!strchr(name, '/'))
+	{
+		pMat = g_102bc800->vfunc2(sub_100ccea0("sprites/%s.vmt", name));
+		pSprite = 0;
+	}
+	else
+	{
+		pSprite = new CHUDSprite(name, rect->left, rect->top, rect->right, rect->bottom, rect->right, rect->bottom);
+		pMat = 0;
+	}
+
+	for (int i = 0; i < m_nCount; i++)
+	{
+		if (pMat == m_pEntries[i].mat && pMat)
+		{
+			if (!memcmp(rect, &m_pEntries[i].rect, sizeof(wrect_t)))
+			{
+				delete pSprite;
+				return &m_pEntries[i];
+			}
+		}
+		if (!pMat && m_pEntries[i].sprite && !_strcmpi(name, ((CVStatInfo_t *)m_pEntries[i].sprite)->sub_1005d750()))
+		{
+			delete pSprite;
+			return &m_pEntries[i];
+		}
+	}
+
+	if (m_nCount >= m_nMax)
+		return 0;
+
+	m_pEntries[m_nCount].mat = pMat;
+	m_pEntries[m_nCount].sprite = pSprite;
+	m_pEntries[m_nCount].rect = *rect;
+	m_pEntries[m_nCount].name[0] = 0;
+	Q_strncpy(m_pEntries[m_nCount].name, name, sizeof(m_pEntries[m_nCount].name));
+	m_nCount++;
+
+	return &m_pEntries[m_nCount - 1];
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f0cf0 size=0x1a2
 // TARGET: ?sub_100f0cf0@CHud@@QAEXXZ
 extern "C" void free(void *);
