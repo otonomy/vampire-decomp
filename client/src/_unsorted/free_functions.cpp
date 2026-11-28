@@ -43871,6 +43871,81 @@ void C_BaseEntity::sub_1007eb60()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007ebe0 size=0x1f4
+#include "C_BasePlayer.h"
+#include "CGlobalVarsBase.h"
+#include "CBaseEntityList.h"
+#include "Vector.h"
+
+class Vt_1007ebe0 : public C_BaseEntity
+{
+public:
+	virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123();
+	virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127();
+	virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131();
+	virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135();
+	virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+	virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+	virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147();
+	virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151();
+};
+
+struct View_1007ebe0
+{
+	char m_pad0[0xb4];
+	Vector m_absVelocity;	// 0xb4
+	char m_pad1[0x640 - 0xc0];
+	float m_fl640;
+	char m_pad2[0xfd8 - 0x644];
+	float m_flfd8;
+	char m_pad3[0x10e0 - 0xfdc];
+	unsigned int m_hEntity;
+	char m_b10e4;
+};
+
+// TARGET: C_BasePlayer::sub_1007ebe0
+void C_BasePlayer::sub_1007ebe0(C_BaseEntity *pEntity)
+{
+	View_1007ebe0 *v = (View_1007ebe0 *)this;
+	if (pEntity == g_pEntityList->sub_1007aca0(&v->m_hEntity))
+		return;
+
+	if (v->m_flfd8 < gpGlobals->curtime)
+	{
+		sub_1009fa70();
+		if (v->m_absVelocity.Length() > 100.0f)
+			v->m_flfd8 = gpGlobals->curtime + 1.0;
+	}
+	sub_1009fa70();
+	Vector vel;
+	vel = v->m_absVelocity;
+	vel.z *= 0.45;
+	if (!v->m_b10e4)
+	{
+		if (vel.Length() <= 60.0f)
+			v->m_b10e4 = 1;
+	}
+	if (sub_100a2450() & 1)
+	{
+		sub_1009fa70();
+		Vector s;
+		s.x = v->m_absVelocity.x * 0.8f;
+		s.y = v->m_absVelocity.y * 0.8f;
+		s.z = v->m_absVelocity.z * 0.8f;
+		sub_100a2220(s);
+	}
+	else
+		((Vt_1007ebe0 *)this)->v151();
+	sub_1009fa70();
+	double f = v->m_absVelocity.Length() * 0.005;
+	v->m_fl640 = (float)f;
+	if (f > 1.0)
+		v->m_fl640 = 1.0f;
+	else if (f < 0.5)
+		v->m_fl640 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007ede0 size=0xd6
 #include "C_BasePlayer.h"
 #include "Vector.h"
