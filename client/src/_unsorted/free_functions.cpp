@@ -490,6 +490,93 @@ void __stdcall sub_10002200(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10002210 size=0x180
+#include "CViewRender.h"
+#include "CViewSetup.h"
+#include "engineclient.h"
+#include "Vector.h"
+#include "QAngle.h"
+
+struct CShot_10002210
+{
+	char pad[0x20];
+	unsigned int m_nFlags;
+};
+
+struct CUnknown10001f20 { CShot_10002210 *sub_10001f20(); };
+extern CViewRender g_105fbf38;
+
+inline const Vector &CurrentViewOrigin() { return ((CViewSetup *)g_105fbf38.vfunc14())->origin; }
+inline const QAngle &CurrentViewAngles() { return ((CViewSetup *)g_105fbf38.vfunc14())->angles; }
+
+struct CineCamView_10002210
+{
+	char pad0[0x410];
+	Vector m_vec410;   // 0x410
+	char pad41c[0x428 - 0x41c];
+	QAngle m_ang428;   // 0x428
+	char pad434[0x460 - 0x434];
+	int m_n460;        // 0x460
+	int m_n464;        // 0x464
+	Vector m_vec468;   // 0x468
+	QAngle m_ang474;   // 0x474
+	int m_n480;        // 0x480
+	Vector m_vec484;   // 0x484
+	float m_fl490;     // 0x490
+	int m_n494;        // 0x494
+	int m_n498;        // 0x498
+	int m_n49c;        // 0x49c
+	char m_c4a0;       // 0x4a0
+	bool m_b4a1;       // 0x4a1
+	bool m_b4a2;       // 0x4a2
+	char m_c4a3;       // 0x4a3
+	float m_fl4a4;     // 0x4a4
+	float m_fl4a8[3];  // 0x4a8..0x4b3
+	Vector m_vec4b4;   // 0x4b4
+	bool m_b4c0;       // 0x4c0
+	bool m_b4c1[3];    // 0x4c1..0x4c3
+
+	void sub_10002210();
+};
+
+// TARGET: CineCamView_10002210::sub_10002210
+void CineCamView_10002210::sub_10002210()
+{
+	unsigned int flags = ((CUnknown10001f20 *)this)->sub_10001f20()->m_nFlags;
+	if ((flags & 2) && !(flags & 1))
+	{
+		m_vec468 = CurrentViewOrigin();
+		m_ang474 = CurrentViewAngles();
+		m_vec484 = CurrentViewOrigin();
+	}
+	else
+	{
+		m_vec468 = m_vec410;
+		m_ang474 = m_ang428;
+		m_vec484 = m_vec410;
+	}
+	m_b4c0 = true;
+	m_fl490 = engine->Time(0);
+	m_n498 = m_n460;
+	m_vec4b4 = m_vec468;
+	m_fl4a4 = 0.0f;
+	for (int i = 0; i < 3; i++)
+	{
+		m_fl4a8[i] = 0.0f;
+		m_b4c1[i] = false;
+	}
+	if (flags & 0x80)
+	{
+		m_b4a2 = false;
+		m_b4a1 = true;
+	}
+	else
+	{
+		m_b4a2 = false;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10002390 size=0x129
 #include "Vector.h"
 #include "QAngle.h"
