@@ -67347,6 +67347,81 @@ int CSoundList::sub_100c1bc0(const T64 &src)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c1c80 size=0x14a
+#define PCD_LPF_CTOR
+#include "engineclient.h"
+#include "C_RecipientFilter.h"
+#include "CKeyValuesX.h"
+
+struct interval_t { float start; float range; };
+float sub_101070a0(const interval_t &);
+
+struct IEngineSoundX
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual void EmitSound(IRecipientFilter &filter, int iEntIndex, int iChannel, const char *pSample, float flVolume, float flAttenuation, int iFlags, int iPitch, const Vector *pOrigin, const Vector *pDirection, bool bUpdatePositions, float soundtime);
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void EmitAmbientSound(const char *pSample, float flVolume, int iPitch, int flags, float soundtime);
+};
+
+struct randomsound_t
+{
+	Vector position;		// 0x00
+	float nextPlayTime;		// 0x0c
+	interval_t time;		// 0x10
+	interval_t volume;		// 0x18
+	interval_t pitch;		// 0x20
+	interval_t soundlevel;	// 0x28
+	float masterVolume;		// 0x30
+	int waveCount;			// 0x34
+	bool isAmbient;			// 0x38
+	char pad39[3];
+	CKeyValuesX *pWaves;	// 0x3c
+};
+
+struct C_SoundscapeSystem_100c1c80
+{
+	void sub_100c1c80(const randomsound_t &sound);
+};
+
+// TARGET: C_SoundscapeSystem_100c1c80::sub_100c1c80
+void C_SoundscapeSystem_100c1c80::sub_100c1c80(const randomsound_t &sound)
+{
+	int waveId = enginerandom->RandomInt(0, sound.waveCount - 1);
+	CKeyValuesX *pWaves = sound.pWaves;
+	while (waveId > 0 && pWaves)
+	{
+		pWaves = pWaves->sub_101283b0();
+		waveId--;
+	}
+	if (!pWaves)
+		return;
+
+	const char *pWaveName = pWaves->sub_10128590(0, "");
+	if (!pWaveName)
+		return;
+
+	if (sound.isAmbient)
+	{
+		((IEngineSoundX *)enginesound)->EmitAmbientSound(
+			pWaveName,
+			sound.masterVolume * sub_101070a0(sound.volume),
+			(int)sub_101070a0(sound.pitch),
+			0, 0.0f);
+	}
+	else
+	{
+		CLocalPlayerFilter filter;
+		((IEngineSoundX *)enginesound)->EmitSound(
+			filter, 0, 6, pWaveName,
+			sound.masterVolume * sub_101070a0(sound.volume),
+			sub_101070a0(sound.soundlevel),
+			0, (int)sub_101070a0(sound.pitch),
+			&sound.position, 0, true, 0.0f);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c1dd0 size=0x9d
 #include "C_SoundscapeSystem.h"
 float sub_101070a0(float *);
