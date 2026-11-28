@@ -153099,6 +153099,38 @@ void CViewRender::sub_1018fb70(int nIndex)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018fcb0 size=0x1c5
+#include "CViewRender.h"
+#include "ScopeTrace.h"
+#include "ConVar.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include <math.h>
+
+extern ConVar g_105fc7f8;
+extern ConVar g_105fbea0;
+extern ConVar g_105fbdc0;
+extern ConVar g_105fc640;
+extern ConVar g_105fc5f8;
+extern ConVar g_105fbd78;
+
+// TARGET: CViewRender::sub_1018fcb0
+void CViewRender::sub_1018fcb0(int nIndex)
+{
+	ScopeTrace st("CViewRender::CalcViewModelAngle", g_102de300);
+	float *pVM = (float *)vfunc6(nIndex);
+	if (!pVM)
+		return;
+	float flTime = (float)engine->Time(0);
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (pPlayer && pPlayer->sub_100a7890())
+		return;
+	pVM[4] -= sin(g_105fc7f8.GetFloat() * flTime) * g_105fbea0.GetFloat() * 4.0;
+	pVM[2] -= sin(g_105fbdc0.GetFloat() * flTime) * (g_105fc640.GetFloat() * 0.5) * 4.0;
+	pVM[3] -= sin(g_105fc5f8.GetFloat() * flTime) * g_105fbd78.GetFloat() * 4.0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018fe80 size=0x143
 #include "CViewRender.h"
 #include "ScopeTrace.h"
