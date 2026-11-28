@@ -32928,6 +32928,64 @@ int CHUDSprite::sub_100593e0(const wrect_100593e0 *a, const wrect_100593e0 *b, w
 }
 // END FUNCTION
 
+// FUNCTION: 0x100594b0 size=0x169
+#include "CHUDSprite.h"
+#include "ScopeTrace.h"
+
+struct wrect_100593e0
+{
+	int left, right, top, bottom;
+};
+
+struct IHudMatDim
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual int GetMappingWidth();
+	virtual int GetMappingHeight();
+};
+
+// TARGET: CHUDSprite::sub_100594b0
+void CHUDSprite::sub_100594b0(float *pfLeft, float *pfRight, float *pfTop, float *pfBottom, int *pw, int *ph, void *rect)
+{
+	ScopeTrace st("CHUDSprite::AdjustSubRect", g_102de300);
+	wrect_100593e0 rc;
+	float f;
+
+	rc.left = m_unk08;
+	rc.top = m_unk0c;
+	rc.right = m_unk08 + *pw;
+	rc.bottom = m_unk0c + *ph;
+
+	wrect_100593e0 *prcSubRect = (wrect_100593e0 *)rect;
+	if (prcSubRect)
+	{
+		prcSubRect->left += m_unk08;
+		prcSubRect->right += m_unk08;
+		prcSubRect->top += m_unk0c;
+		prcSubRect->bottom += m_unk0c;
+		sub_100593e0(prcSubRect, &rc, &rc);
+	}
+
+	*pw = rc.right - rc.left;
+	*ph = rc.bottom - rc.top;
+
+	if (m_unk18 < 0)
+		m_unk18 = ((IHudMatDim *)m_unk04)->GetMappingWidth();
+	f = 1.0 / (float)m_unk18;
+	*pfLeft = ((float)rc.left + 0.5) * f;
+	*pfRight = ((float)rc.right - 0.5) * f;
+
+	if (m_unk1c < 0)
+		m_unk1c = ((IHudMatDim *)m_unk04)->GetMappingHeight();
+	f = 1.0 / (float)m_unk1c;
+	*pfTop = ((float)rc.top + 0.5) * f;
+	*pfBottom = ((float)rc.bottom - 0.5) * f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10059af0 size=0x79
 #include "CMeshBuilder.h"
 
