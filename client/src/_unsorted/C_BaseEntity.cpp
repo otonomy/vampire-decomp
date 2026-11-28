@@ -1808,6 +1808,51 @@ float C_BaseEntity::vfunc28()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a3010 size=0x1be
+#include "C_BaseEntity.h"
+#include "SpatializationInfo_t.h"
+#include "engineclient.h"
+
+// TARGET: C_BaseEntity::GetSoundSpatialization
+bool C_BaseEntity::GetSoundSpatialization(SpatializationInfo_t &info)
+{
+	if (entindex() == 0)
+		return true;
+	if (*(char *)((char *)this + 0x40c))
+	{
+		static Vector s_vFar(4096.0f, 4096.0f, 4096.0f);
+		if (info.pOrigin)
+			*info.pOrigin = s_vFar;
+		if (info.pflRadius)
+			*info.pflRadius = 1.0f;
+		return true;
+	}
+	if (IsDormant())
+		return false;
+	const model_t *pModel = GetModel();
+	if (!pModel)
+		return true;
+	if (info.pflRadius)
+		*info.pflRadius = 1.0f;
+	if (info.pOrigin)
+	{
+		*info.pOrigin = vfunc11();
+		if (modelinfo->GetModelType(pModel) == 1)
+		{
+			Vector maxs, mins, center;
+			modelinfo->vfunc3((int)pModel, &mins.x, &maxs.x);
+			VectorAdd(mins, maxs, center);
+			VectorScale(center, 0.5f, center);
+			*info.pOrigin += center;
+		}
+	}
+	QAngle *pAngles = info.pAngles;
+	if (pAngles)
+		*pAngles = GetAbsAngles();
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a32d0 size=0x6
 #include "C_BaseEntity.h"
 namespace lifted {
