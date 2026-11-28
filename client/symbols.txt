@@ -4712,6 +4712,7 @@
 0x100b5640 func   ?sub_100b5640@FireView@@QAEXXZ FireView::sub_100b5640
 0x100b56b0 func   ?sub_100b56b0@@YADXZ sub_100b56b0
 0x100b56c0 func   ?sub_100b56c0@C_FireSmoke@@QAEXXZ C_FireSmoke::sub_100b56c0
+0x100b5920 func   ?vfunc1@CFireOverlay@@UAE_NXZ CFireOverlay::vfunc1
 0x100b5b20 func   ??_GCFireOverlay@@UAEPAXI@Z ??_GCFireOverlay@@UAEPAXI@Z
 0x100b5b40 func   ?sub_100b5b40@@YIXPAUC_FireSmokeView@@H@Z sub_100b5b40
 0x100b5d00 func   ?sub_100b5d00@C_FireSmoke@@QAEXXZ C_FireSmoke::sub_100b5d00
