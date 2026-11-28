@@ -61687,6 +61687,69 @@ template <> int ClientClassInit<DT_FuncParticle::ignored>(DT_FuncParticle::ignor
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b33d0 size=0x18c
+#include "Vector.h"
+#include "Tier1.h"
+
+__declspec(dllimport) void __cdecl DevMsg(const char *, ...);
+
+struct FPPart { float m00, m04, m08, m0c, m10, m14, m18, m1c, m20, m24, m28; int m2c; };
+struct FPBox { float v[4]; Vector mins; Vector maxs; float rest[15]; };
+struct FPEnt { char pad[0x428]; float m428; float m42c, m430, m434, m438, m43c; char pad2[0x470 - 0x440]; FPBox *m470; char pad3[0x47c - 0x474]; int m47c; char pad4[0x4c0 - 0x480]; float m4c0; };
+struct Col { signed char r, g, b, a; };
+
+static inline Vector MulVec(const Vector &a, const Vector &b)
+{
+	Vector res;
+	res.x = a[0] * b.x;
+	res.y = b.y * a[1];
+	res.z = a.z * b.z;
+	return res;
+}
+
+static inline Vector AddVec(const Vector &a, const Vector &b)
+{
+	Vector res;
+	res.x = a[0] + b.x;
+	res.y = a.y + b.y;
+	res.z = a[2] + b.z;
+	return res;
+}
+
+// TARGET: sub_100b33d0
+void sub_100b33d0(Vector *out, int a1, int a2, FPPart *p, bool randomize, int a5, FPEnt *ent)
+{
+	if (!ent)
+		return;
+	Col c;
+	c.a = 0;
+	if (randomize)
+	{
+		int (*rnd)(int, int) = g_101e31a4;
+		c.r = (signed char)rnd(0, 99);
+		c.g = (signed char)rnd(0, 99);
+		c.b = (signed char)rnd(0, 99);
+		p->m2c = *(int *)&c;
+		p->m00 = ent->m42c * p->m00;
+		p->m04 = ent->m430 * p->m04;
+		p->m08 = ent->m434 * p->m08;
+		p->m10 = ent->m438 * p->m10;
+		p->m20 = ent->m43c * p->m20;
+	}
+	p->m28 = ent->m4c0 * ent->m428;
+	*(int *)&c = p->m2c;
+	Vector color(c.r * 0.01f, c.g * 0.01f, c.b * 0.01f);
+	if (ent->m47c != 1)
+	{
+		DevMsg("C_FuncParticle::FuncParticleCallback() particle has no bones\n");
+		return;
+	}
+	FPBox b = *ent->m470;
+	Vector scaled = MulVec(color, b.maxs - b.mins);
+	*out = AddVec(scaled, b.mins);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b3560 size=0x5c
 #include "C_EnvParticle.h"
 
