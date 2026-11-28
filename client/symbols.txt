@@ -3379,6 +3379,7 @@
 0x10065610 func   ?vfunc7@CVMainMenuInterface@@UAE_NXZ CVMainMenuInterface::vfunc7
 0x10065660 func   ?sub_10065660@@YAHXZ sub_10065660
 0x100656a0 func   ?sub_100656a0@@YAXXZ sub_100656a0
+0x10065700 func   ??0CVMainMenu@@QAE@H@Z CVMainMenu::CVMainMenu
 0x10065840 func   ??_GCVMainMenu@@UAEPAXI@Z ??_GCVMainMenu@@UAEPAXI@Z
 0x10065860 func   ??1CVMainMenu@@UAE@XZ CVMainMenu::~CVMainMenu
 0x10065950 func   ?sub_10065950@CVMainMenu@@QAEXXZ CVMainMenu::sub_10065950
