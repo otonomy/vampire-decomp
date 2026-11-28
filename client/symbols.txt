@@ -5358,6 +5358,7 @@
 0x100cfd80 func   ?vfunc2@CClientThinkList@@UAEXXZ CClientThinkList::vfunc2
 0x100cfd90 func   ?vfunc3@CClientThinkList@@UAEXXZ CClientThinkList::vfunc3
 0x100cfdc0 func   ?sub_100cfdc0@CClientThinkList_100cfdc0@@QAEXXZ CClientThinkList_100cfdc0::sub_100cfdc0
+0x100cfea0 func   ?sub_100cfea0@CClientThinkList_100cfea0@@QAEXVCBaseHandle@@M@Z CClientThinkList_100cfea0::sub_100cfea0
 0x100d00e0 func   ?vfunc0@CClientThinkList@@UAE_NXZ CClientThinkList::vfunc0
 0x100d00f0 func   ?vfunc1@CClientThinkList@@UAEXXZ CClientThinkList::vfunc1
 0x100d0100 func   ?vfunc4@CClientThinkList@@UAEXXZ CClientThinkList::vfunc4

@@ -71874,6 +71874,145 @@ void CClientThinkList_100cfdc0::sub_100cfdc0()
 // TARGET: ?sub_100cfdc0@CClientThinkList_100cfdc0@@QAEXXZ
 // END FUNCTION
 
+// FUNCTION: 0x100cfea0 size=0x15a
+#include "engineclient.h"
+#include "CBaseHandle.h"
+#include "CClientThinkList.h"
+#include "IClientThinkable.h"
+#include "utlmemory.h"
+
+extern "C" __declspec(dllimport) void Error(const char *, ...);
+
+struct ThinkHolder_100cfea0
+{
+	virtual void vfunc0();
+	virtual void vfunc1(CBaseHandle h);
+};
+
+class CClientEntityList_100cfea0
+{
+public:
+	IClientThinkable *sub_100d0e20(CBaseHandle hEnt);
+	char m_pad[0x1803c];
+	ThinkHolder_100cfea0 m_Holder;
+};
+
+extern CClientEntityList_100cfea0 *sub_1009e230();
+
+struct ThinkEntry_t
+{
+	CBaseHandle m_hEnt;
+	float m_flNextClientThink;
+	float m_flLastClientThink;
+};
+
+struct ThinkEntryNode_t
+{
+	ThinkEntry_t m_Element;
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+class ThinkEntryList_t
+{
+public:
+	ThinkEntryNode_t *m_pMemory;
+	int m_allocationCount;
+	int m_growSize;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+	unsigned short m_pad16;
+	ThinkEntryNode_t *m_pElements;
+
+	void sub_100d05d0(int);
+	void sub_100d04a0(unsigned short, unsigned short);
+
+	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+	ThinkEntryNode_t &InternalElement(unsigned short i) { return m_pMemory[i]; }
+	ThinkEntry_t &Element(unsigned short i) { return m_pMemory[i].m_Element; }
+	ThinkEntry_t &operator[](unsigned short i) { return m_pMemory[i].m_Element; }
+	void ResetDbgInfo() { m_pElements = m_pMemory; }
+
+	unsigned short AllocInternal(bool multilist = false)
+	{
+		unsigned short elem;
+		if (m_FirstFree == InvalidIndex())
+		{
+			if (m_TotalElements == m_allocationCount)
+				sub_100d05d0(1);
+			elem = m_TotalElements;
+			++m_TotalElements;
+			if (elem == InvalidIndex())
+			{
+				Error("CUtlLinkedList overflow!\n");
+			}
+		}
+		else
+		{
+			elem = m_FirstFree;
+			m_FirstFree = InternalElement(m_FirstFree).m_Next;
+		}
+		if (!multilist)
+			InternalElement(elem).m_Next = InternalElement(elem).m_Previous = elem;
+		else
+			InternalElement(elem).m_Next = InternalElement(elem).m_Previous = InvalidIndex();
+		ResetDbgInfo();
+		return elem;
+	}
+
+	unsigned short InsertBefore(unsigned short before)
+	{
+		unsigned short newNode = AllocInternal();
+		sub_100d04a0(before, newNode);
+		Construct(&Element(newNode));
+		return newNode;
+	}
+
+	unsigned short AddToTail()
+	{
+		return InsertBefore(InvalidIndex());
+	}
+};
+
+class CClientThinkList_100cfea0
+{
+public:
+	int m_pad0;
+	ThinkEntryList_t m_ThinkEntries;
+	void sub_100d0000(CBaseHandle h);
+	void sub_100cfea0(CBaseHandle hEnt, float flNextTime);
+	ThinkEntry_t *GetThinkEntry(void *hThink) { return &m_ThinkEntries[(unsigned long)hThink]; }
+};
+
+// TARGET: CClientThinkList_100cfea0::sub_100cfea0
+void CClientThinkList_100cfea0::sub_100cfea0(CBaseHandle hEnt, float flNextTime)
+{
+	if (flNextTime == -1.0f)
+	{
+		sub_100d0000(hEnt);
+	}
+	else
+	{
+		IClientThinkable *pThink = sub_1009e230()->sub_100d0e20(hEnt);
+		sub_1009e230()->m_Holder.vfunc1(hEnt);
+		if (pThink)
+		{
+			void *hThink = pThink->GetThinkHandle();
+			if (hThink == (void *)0xffff)
+			{
+				hThink = (void *)m_ThinkEntries.AddToTail();
+				pThink->SetThinkHandle(hThink);
+				GetThinkEntry(hThink)->m_hEnt = hEnt;
+			}
+			GetThinkEntry(hThink)->m_flNextClientThink = flNextTime;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d0140 size=0x16e
 #include "engineclient.h"
 #include "CBaseHandle.h"
