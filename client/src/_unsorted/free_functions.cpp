@@ -158997,6 +158997,50 @@ VMatrix *VMatrix::sub_101a2010(VMatrix &out) const
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a20c0 size=0x1c2
+#include "VMatrix.h"
+
+inline unsigned long &FloatBits(vec_t &f)
+{
+	return *reinterpret_cast<unsigned long *>(&f);
+}
+
+inline unsigned long const &FloatBits(vec_t const &f)
+{
+	return *reinterpret_cast<unsigned long const *>(&f);
+}
+
+inline vec_t BitsToFloat(unsigned long i)
+{
+	return *reinterpret_cast<vec_t *>(&i);
+}
+
+inline float FloatMakePositive(vec_t f)
+{
+	return BitsToFloat(FloatBits(f) & 0x7FFFFFFF);
+}
+
+struct VMatrixView : VMatrix
+{
+	int sub_101a20c0() const;
+};
+
+// TARGET: VMatrixView::sub_101a20c0
+int VMatrixView::sub_101a20c0() const
+{
+	Vector &v1 = (Vector &)m[0][0];
+	Vector &v2 = (Vector &)m[1][0];
+	Vector &v3 = (Vector &)m[2][0];
+	return
+		FloatMakePositive(1 - v1.Length()) < 0.01f &&
+		FloatMakePositive(1 - v2.Length()) < 0.01f &&
+		FloatMakePositive(1 - v3.Length()) < 0.01f &&
+		FloatMakePositive(v1.Dot(v2)) < 0.01f &&
+		FloatMakePositive(v1.Dot(v3)) < 0.01f &&
+		FloatMakePositive(v2.Dot(v3)) < 0.01f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a2290 size=0x157
 #include "QAngle.h"
 #include "VMatrix.h"
