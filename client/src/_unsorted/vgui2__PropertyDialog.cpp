@@ -116,6 +116,77 @@ int vgui2::PropertyDialog::vfunc148()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b6e90 size=0x1a9
+#include "vgui2__PropertyDialog.h"
+
+struct ISurf_101b6e90
+{
+	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
+	virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5(); virtual void t6(); virtual void t7(); virtual void t8(); virtual void t9();
+	virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9();
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+	virtual void GetScreenSize(int &wide, int &tall);	// slot 39
+};
+ISurf_101b6e90 *sub_101ac8d0();
+
+class CUnknown101a9950
+{
+public:
+	void sub_101a9950(int x, int y, int wide, int tall);
+};
+
+struct IVisible_101b6e90
+{
+	virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9();
+	virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3(); virtual void x4(); virtual void x5(); virtual void x6(); virtual void x7(); virtual void x8(); virtual void x9();
+	virtual void y0(); virtual void y1();
+	virtual bool IsVisible();	// slot 22
+};
+
+#define S(n) virtual void z##n();
+#define S10(p) S(p##0) S(p##1) S(p##2) S(p##3) S(p##4) S(p##5) S(p##6) S(p##7) S(p##8) S(p##9)
+struct PropDlgVTable
+{
+	S10(0) S10(1) S10(2) S10(3) S10(4) S10(5) S10(6) S10(7) S10(8) S10(9)
+	S10(10) S10(11) S10(12) S10(13) S(140)
+	virtual void GetClientArea(int &x, int &y, int &wide, int &tall);	// slot 141 (+0x234)
+};
+
+struct PropDlgView
+{
+	char pad[0xe4];
+	void *m_pSheet;		// 0xe4
+	void *m_pOk;		// 0xe8
+	void *m_pCancel;	// 0xec
+	int m_nBottom;		// 0xf0
+};
+
+// TARGET: vgui2::PropertyDialog::vfunc101
+void vgui2::PropertyDialog::vfunc101()
+{
+	PropDlgView *v = (PropDlgView *)this;
+	sub_101b88c0();
+	int x, y, wide, tall;
+	((PropDlgVTable *)this)->GetClientArea(x, y, wide, tall);
+	((CUnknown101a9950 *)v->m_pSheet)->sub_101a9950(x, y, wide, tall - v->m_nBottom);
+	int sw, sh;
+	sub_101ac8d0()->GetScreenSize(sw, sh);
+	if (((IVisible_101b6e90 *)v->m_pCancel)->IsVisible())
+	{
+		double sy = sh * (1.0 / 768.0);
+		double sx = sw * (1.0 / 1024.0);
+		((CUnknown101a9950 *)v->m_pCancel)->sub_101a9950((int)((x + wide) - 80.0 * sx), (int)((y + tall) - 28.0 * sy), (int)(72.0 * sx), (int)(24.0 * sy));
+	}
+	if (((IVisible_101b6e90 *)v->m_pOk)->IsVisible())
+	{
+		double sy = sh * (1.0 / 768.0);
+		double sx = sw * (1.0 / 1024.0);
+		((CUnknown101a9950 *)v->m_pOk)->sub_101a9950((int)((x + wide) - 160.0 * sx), (int)((y + tall) - 28.0 * sy), (int)(72.0 * sx), (int)(24.0 * sy));
+	}
+	vfunc6();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b7040 size=0x61
 #include "vgui2__PropertyDialog.h"
 namespace lifted {
