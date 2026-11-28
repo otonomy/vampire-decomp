@@ -1,6 +1,47 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10065700 size=0x13d
+#include "CVMainMenu.h"
+#include "engineclient.h"
+#include "Tier1.h"
+
+struct SchemeMgr_10065700 { virtual int v0(); virtual int LoadScheme(const char *name); };
+SchemeMgr_10065700 *sub_101ac8c0();
+extern unsigned char g_103ef034[4];
+
+// TARGET: CVMainMenu::CVMainMenu
+CVMainMenu::CVMainMenu(int parent)
+	: CBasePanel(parent, (int)"VMainMenu")
+{
+	vfunc64(1);
+	vfunc63(1);
+	g_103ef034[0] = 0;
+	g_103ef034[1] = 0;
+	g_103ef034[2] = 0;
+	g_103ef034[3] = 0xff;
+	vfunc50(*(int *)g_103ef034);
+	int scheme = sub_101ac8c0()->LoadScheme("Resource/VampireScheme.res");
+	if (scheme == 0)
+		g_101e311c("Error loading '%s'\n", "Resource/VampireScheme.res");
+	else
+		sub_101aa230((void *)scheme);
+	m_n190 = -1;
+	m_p300 = 0;
+	sub_10067540(false);
+	sub_10067030();
+	materials->vfunc41();
+	m_f2d8 = 0.0f;
+	m_f2e0 = 0.0f;
+	m_f2dc = 255.0f;
+	m_unk2e8 = -1;
+	m_n440 = 0;
+	sub_101aa0a0(1);
+	m_b444 = false;
+	m_unk2e4 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10065840 size=0x1e
 #include "CVMainMenu.h"
 
