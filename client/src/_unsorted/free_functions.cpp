@@ -51534,6 +51534,75 @@ int __cdecl sub_10090790(const char *name, NameStruct *pStruct)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100907f0 size=0x158
+#include <math.h>
+#include "Vector.h"
+
+struct matrix3x4_view { float m[12]; };
+void sub_10108450(const matrix3x4_view *pIn, matrix3x4_view *pOut);
+void sub_10108a50(const matrix3x4_view *pIn1, const matrix3x4_view *pIn2, matrix3x4_view *pOut);
+void sub_10107e40(const matrix3x4_view *pMatrix, float *pQuat, Vector &pPos);
+
+struct StudioBone100907f0
+{
+	int sznameindex;
+	int parent;
+	char pad[0xa0 - 8];
+};
+
+struct StudioHdr100907f0
+{
+	char m_pad[0xf0];
+	int numbones;		// 0xf0
+	int boneindex;		// 0xf4
+	StudioBone100907f0 *pBone(int i) const { return (StudioBone100907f0 *)((char *)this + boneindex) + i; }
+};
+
+struct BoneAccessor100907f0 { matrix3x4_view *m_pBones; };
+
+struct BoneInfo100907f0
+{
+	float m_flDist;		// 0x00
+	Vector m_pos;		// 0x04
+	float m_quat[4];	// 0x10
+	float m_pad[2];		// 0x20..0x28
+};
+
+// TARGET: sub_100907f0
+void __cdecl sub_100907f0(BoneAccessor100907f0 *pBones, StudioHdr100907f0 *pHdr, BoneInfo100907f0 *pInfo)
+{
+	int n = pHdr->numbones;
+	int i;
+	for (i = 0; i < n; i++)
+		pInfo[i].m_flDist = 0.0f;
+
+	for (i = 0; i < n; i++)
+	{
+		int parent = pHdr->pBone(i)->parent;
+		if (parent < 0)
+		{
+			sub_10107e40(&pBones->m_pBones[i], pInfo[i].m_quat, pInfo[i].m_pos);
+		}
+		else
+		{
+			matrix3x4_view inv, local;
+			sub_10108450(&pBones->m_pBones[parent], &inv);
+			sub_10108a50(&inv, &pBones->m_pBones[i], &local);
+			sub_10107e40(&local, pInfo[i].m_quat, pInfo[i].m_pos);
+			float d = pInfo[i].m_pos.LengthSqr();
+			if (d > pInfo[parent].m_flDist)
+				pInfo[parent].m_flDist = d;
+		}
+	}
+
+	for (i = 0; i < n; i++)
+	{
+		if (pInfo[i].m_flDist > 0.0f)
+			pInfo[i].m_flDist = (float)sqrt(pInfo[i].m_flDist);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10090b70 size=0x1b6
 #include "C_BaseAnimating.h"
 #include "CGlobalVarsBase.h"
