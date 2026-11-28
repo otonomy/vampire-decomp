@@ -13,5 +13,5 @@ public:
 	virtual bool vfunc188();
 	virtual int vfunc246(int, int, int);
 private:
-	char m_pad0014[0x9a8 - 0x14];
+	char m_pad0014[0x9a8 - sizeof(C_WeaponRanged_Targeted)];
 };
