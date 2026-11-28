@@ -9,5 +9,5 @@ public:
 	C_WeaponRanged_Dementation();
 	virtual int vfunc16();
 private:
-	char m_pad0014[0x9a8 - 0x14];
+	char m_pad0014[0x9a8 - sizeof(C_WeaponRanged_Targeted)];
 };
