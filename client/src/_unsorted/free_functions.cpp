@@ -146108,6 +146108,71 @@ void CharEditEquipPanel::sub_10179c40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10179e40 size=0x19e
+#include "CharEditEquipPanel.h"
+#include "vgui2__Label.h"
+#include "vgui2__TextEntry.h"
+#include "CUnknown101ed170.h"
+
+struct SchemeColor
+{
+	SchemeColor() {}
+	int m_raw;
+};
+struct SchemeView
+{
+	virtual void a0(); virtual void a1(); virtual void a2();
+	virtual void *vfunc3(const char *pszName);
+	virtual void a4(); virtual void a5();
+	virtual SchemeColor vfunc6(const char *pszName);
+};
+
+struct RecordList_105e85f4
+{
+	int m_nAlloc;
+	int m_nCount;
+	CUnknown101ed170 **m_pItems;
+	int Count() const { return m_nCount; }
+	CUnknown101ed170 *Element(int i) const { return m_pItems[i]; }
+};
+extern RecordList_105e85f4 g_105e85f4;
+extern int g_105fb5e4;
+extern int g_105fb5ec;
+extern int g_105fb5f0;
+
+const char *sub_1017af70(int id, int index);
+const char *sub_1017b000(int id, int index);
+
+static inline CUnknown101ed170 *FindRecord(int id)
+{
+	for (int i = 0; i < g_105e85f4.Count(); i++)
+	{
+		if (g_105e85f4.Element(i)->m_id == id)
+			return g_105e85f4.Element(i);
+	}
+	static CUnknown101ed170 s_default(-1);
+	return &s_default;
+}
+
+#define F(type, off) (*(type *)((char *)this + (off)))
+
+// TARGET: CharEditEquipPanel::sub_10179e40
+void CharEditEquipPanel::sub_10179e40()
+{
+	if (g_105fb5ec > 0 && g_105e85f4.Count() > 0)
+	{
+		SchemeView *pScheme = (SchemeView *)((vgui2::Panel *)this)->sub_101ac830();
+		g_105fb5e4 = g_105fb5e4 - ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+		g_105fb5ec = g_105fb5ec - 1;
+		g_105fb5e4 = g_105fb5e4 + ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+		F(vgui2::Label *, 0x80)->vfunc108(sub_1017af70(g_105fb5f0, g_105fb5ec));
+		F(vgui2::Label *, 0x80)->vfunc51(pScheme->vfunc6("VDesHeaderText").m_raw);
+		F(vgui2::TextEntry *, 0x84)->vfunc107(sub_1017b000(g_105fb5f0, g_105fb5ec));
+		sub_1017a5c0();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017a5c0 size=0x70
 #include <stdio.h>
 #include <string.h>
