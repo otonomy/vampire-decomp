@@ -9974,6 +9974,7 @@
 0x101a5cd0 func   ??4CValRecord@@QAEAAU0@ABU0@@Z ??4CValRecord@@QAEAAU0@ABU0@@Z
 0x101a6760 func   ?sub_101a6760@@YA_NPBG0@Z sub_101a6760
 0x101a6780 func   ?sub_101a6780@CUtlRBTreeBig@@QAEGPBX@Z CUtlRBTreeBig::sub_101a6780
+0x101a6890 func   ?sub_101a6890@CUtlRBTreeBig_101a6890@@QAEGG_N@Z CUtlRBTreeBig_101a6890::sub_101a6890
 0x101a6a00 func   ?sub_101a6a00@CUtlRBTreeBig@@QAEXPBXAAGAA_N@Z CUtlRBTreeBig::sub_101a6a00
 0x101a6b10 func   ?sub_101a6b10@@YAXPAG0@Z sub_101a6b10
 0x101a6b40 func   ?sub_101a6b40@CUtlRBTreeBig@@QAEAAULinks_t@1@G@Z CUtlRBTreeBig::sub_101a6b40

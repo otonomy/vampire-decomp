@@ -161757,6 +161757,110 @@ unsigned short CUtlRBTreeBig::sub_101a6780(const void *search)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a6890 size=0x169
+#include "utlmemory.h"
+
+void __stdcall sub_10001000(void *p, int size, int count, void *ctor);
+void sub_101a58a0();
+
+class CUtlRBTreeBig_101a6890
+{
+public:
+	enum NodeColor_t { RED = 0, BLACK };
+
+	struct Links_t
+	{
+		unsigned short m_Left;
+		unsigned short m_Right;
+		unsigned short m_Parent;
+		unsigned short m_Tag;
+	};
+
+	struct Elem_t
+	{
+		unsigned short m_Key;
+		char m_Pad0002[0x238e4 - 2];
+		char m_Arr[3 * 0xec84];
+		char m_Pad2[0x5f31c - 0x238e4 - 3 * 0xec84];
+		Elem_t() : m_Key(0xffff)
+		{
+			sub_10001000(m_Arr, 0xec84, 3, sub_101a58a0);
+		}
+	};
+
+	struct Node_t : public Links_t
+	{
+		Elem_t m_Data;
+	};
+
+	void *m_LessFunc;
+	CUtlMemory<Node_t> m_Elements;
+	unsigned short m_Root;
+	unsigned short m_NumElements;
+	unsigned short m_FirstFree;
+	unsigned short m_TotalElements;
+
+	static unsigned short InvalidIndex() { return 0xffff; }
+
+	const Links_t &sub_101a6b40(unsigned short i) const;
+	void sub_101a6ba0(unsigned short i);
+
+	Links_t &Links(unsigned short i) { return m_Elements[i]; }
+	unsigned short RightChild(unsigned short i) const { return sub_101a6b40(i).m_Right; }
+
+	unsigned short NewNode()
+	{
+		unsigned short newElem;
+		if (m_FirstFree == InvalidIndex())
+		{
+			if (m_Elements.NumAllocated() == m_TotalElements)
+				m_Elements.Grow();
+			newElem = m_TotalElements++;
+		}
+		else
+		{
+			newElem = m_FirstFree;
+			m_FirstFree = RightChild(m_FirstFree);
+		}
+		Construct(&m_Elements[newElem].m_Data);
+		return newElem;
+	}
+
+	void LinkToParent(unsigned short i, unsigned short parent, bool isLeft)
+	{
+		Links_t &elem = Links(i);
+		elem.m_Parent = parent;
+		elem.m_Left = elem.m_Right = InvalidIndex();
+		elem.m_Tag = RED;
+
+		if (parent != InvalidIndex())
+		{
+			if (isLeft)
+				Links(parent).m_Left = i;
+			else
+				Links(parent).m_Right = i;
+		}
+		else
+		{
+			m_Root = i;
+		}
+
+		sub_101a6ba0(i);
+	}
+
+	unsigned short sub_101a6890(unsigned short parent, bool leftchild);
+};
+
+// TARGET: CUtlRBTreeBig_101a6890::sub_101a6890
+unsigned short CUtlRBTreeBig_101a6890::sub_101a6890(unsigned short parent, bool leftchild)
+{
+	unsigned short i = NewNode();
+	LinkToParent(i, parent, leftchild);
+	++m_NumElements;
+	return i;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a6a00 size=0x10e
 #include "utlrbtree.h"
 #include "CUtlRBTreeBig.h"
