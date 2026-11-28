@@ -43808,6 +43808,52 @@ int sub_1007e4b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007e960 size=0x1fd
+#include "C_BaseEntity.h"
+#include "CTraceFilterSimple.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "ConVar.h"
+#include "engineclient.h"
+
+struct ArgV { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual int vfunc7(); };
+extern ConVar g_103edd98;
+void sub_101659b0(void *, void *, int, int, int, int, float);
+
+#define S(n) virtual void s##n();
+#define S10(p) S(p##0) S(p##1) S(p##2) S(p##3) S(p##4) S(p##5) S(p##6) S(p##7) S(p##8) S(p##9)
+struct EntSlots { S10(0) S10(1) S10(2) S10(3) S10(4) S10(5) S10(6) S10(7) S10(8) S10(9) S10(10) S10(11) S10(12) S10(13) S(140) S(141) S(142) S(143) S(144) S(145) S(146) S(147) S(148) virtual void s149(CGameTrace *, int); };
+struct EntOrigin { S10(0) S10(1) S10(2) S10(3) S(40) S(41) S(42) virtual const Vector &vfunc43(); };
+
+static __forceinline void UTIL_TraceLine(const Vector &vecAbsStart, const Vector &vecAbsEnd, unsigned int mask, const void *ignore, int collisionGroup, CGameTrace *ptr)
+{
+	Ray_t ray;
+	ray.InitInline(vecAbsStart, vecAbsEnd);
+	CTraceFilterSimple traceFilter;
+	traceFilter.sub_1004b5c0(ignore, collisionGroup);
+	enginetrace->vfunc4((int)&ray, mask, &traceFilter, (int)ptr);
+	if (g_103edd98.GetBool())
+		sub_101659b0(&ptr->m_startpos, &ptr->m_endpos, 0xff, 0, 0, 1, -1.0f);
+}
+
+// TARGET: C_BaseEntity::sub_1007e960
+void C_BaseEntity::sub_1007e960(void *pArg)
+{
+	if (((ArgV *)((char *)pArg + 0xc))->vfunc7() & 8)
+		return;
+	sub_1009fa70();
+	CGameTrace tr;
+	Vector dir = *(Vector *)((char *)this + 0xb4);
+	VectorNormalize(dir);
+	Vector off = dir * 32.0f;
+	const Vector &org = ((EntOrigin *)this)->vfunc43();
+	Vector start;
+	start = org - off;
+	UTIL_TraceLine(start, start + dir * 64.0f, 0x400b, this, 0, &tr);
+	((EntSlots *)this)->s149(&tr, 0x40);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007eb60 size=0x7b
 #include "CGlobalVarsBase.h"
 #include "C_BaseEntity.h"
