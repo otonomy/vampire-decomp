@@ -31185,6 +31185,42 @@ void sub_10054cb0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10054e20 size=0x141
+#include "CHudDialog.h"
+#include "ScopeTrace.h"
+#include "utlvector.h"
+#include <string.h>
+
+struct DialogHistEntry
+{
+	int a;
+	char *text;
+};
+
+// TARGET: CHudDialog::sub_10054e20
+void CHudDialog::sub_10054e20()
+{
+	ScopeTrace st("CHudDialog::ClearHistory", g_102de300);
+	memset(m_iOptionA, 0, sizeof(m_iOptionA));
+	memset(m_szItems, 0, sizeof(m_szItems));
+	memset(m_iItemFlags, 0, sizeof(m_iItemFlags));
+	memset(m_szText, 0, sizeof(m_szText));
+	memset(m_szOptions, 0, sizeof(m_szOptions));
+	memset(m_iItemType, 0, sizeof(m_iItemType));
+	memset(m_iOptionB, 0, sizeof(m_iOptionB));
+	memset(m_iOptionA, 0, sizeof(m_iOptionA));
+	m_nItems = 0;
+	m_nOptions = 0;
+	while (m_n184 != 0)
+	{
+		CUtlVector<DialogHistEntry> &hist = *(CUtlVector<DialogHistEntry> *)&m_n178;
+		delete hist[0].text;
+		hist.Remove(0);
+	}
+	sub_10054bd0(0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10055360 size=0x8b
 #include "CHudDialog.h"
 #include "ScopeTrace.h"
