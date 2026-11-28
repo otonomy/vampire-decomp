@@ -5,4 +5,6 @@
 
 class C_WeaponRanged_Targeted : public C_BaseCombatWeapon
 {
+public:
+	virtual void OnDataChanged(int updateType);
 };
