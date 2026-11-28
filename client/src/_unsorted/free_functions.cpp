@@ -82175,6 +82175,75 @@ int sub_100f18c0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f1a10 size=0x19f
+#include "engineclient.h"
+#include "ConVar.h"
+
+struct Color_100f1a10
+{
+	unsigned char _color[4];
+	Color_100f1a10() {}
+	Color_100f1a10(int r, int g, int b, int a) { _color[0] = r; _color[1] = g; _color[2] = b; _color[3] = a; }
+};
+
+struct Surface_100f1a10
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void DrawSetColor(Color_100f1a10 c);
+	virtual void v11();
+	virtual void DrawFilledRect(int x0, int y0, int x1, int y1);
+	virtual void DrawOutlinedRect(int x0, int y0, int x1, int y1);
+};
+Surface_100f1a10 *sub_101ac8d0();
+
+struct Sub170_100f1a10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual bool vfunc6(); };
+struct Ent_100f1a10 { char m_pad[0x170]; };
+Ent_100f1a10 *sub_1004dc30();
+
+extern ConVar g_105faa30;
+
+struct VR_100f1a10 { bool sub_10192850(); float sub_10192870(); };
+extern VR_100f1a10 g_105fbf38;
+
+struct Chat_100f1a10 { void sub_100f2600(); };
+
+struct PanelView_100f1a10
+{
+	char m_pad[0x84];
+	int m84;
+	int m88;
+	int m8c;
+	void sub_100f1a10();
+};
+
+// TARGET: PanelView_100f1a10::sub_100f1a10
+void PanelView_100f1a10::sub_100f1a10()
+{
+	if (!m8c || !m88)
+		return;
+	if (sub_1004dc30() && ((Sub170_100f1a10 *)((char *)sub_1004dc30() + 0x170))->vfunc6())
+		return;
+
+	static ConVar *s_hidevgui = cvar->FindVar("v_hidevgui");
+	if (s_hidevgui && s_hidevgui->GetBool())
+	{
+		((Chat_100f1a10 *)((char *)this - 0x10))->sub_100f2600();
+	}
+	else if (!g_105faa30.GetBool())
+	{
+		((Chat_100f1a10 *)((char *)this - 0x10))->sub_100f2600();
+	}
+	else if (g_105fbf38.sub_10192850())
+	{
+		float f = g_105fbf38.sub_10192870();
+		sub_101ac8d0()->DrawSetColor(Color_100f1a10(0, 0, 0, (int)(f * 255.0f)));
+		sub_101ac8d0()->DrawFilledRect(m84, 0, m88 + m84, m8c);
+		sub_101ac8d0()->DrawSetColor(Color_100f1a10(200, 200, 240, (int)(f * 127.0f)));
+		sub_101ac8d0()->DrawOutlinedRect(m84, 0, m88 + m84, m8c);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f1e20 size=0xbc
 #pragma auto_inline(off)
 struct CUnknown100f1850 { char pad[0xbc]; float m_bc; float sub_100f1850(); };

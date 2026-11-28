@@ -6051,6 +6051,7 @@
 0x100f18f0 func   ??0CHudChat@@QAE@H@Z CHudChat::CHudChat
 0x100f19d0 func   ??_GCHudChat@@UAEPAXI@Z ??_GCHudChat@@UAEPAXI@Z
 0x100f19f0 func   ??1CHudChat@@UAE@XZ CHudChat::~CHudChat
+0x100f1a10 func   ?sub_100f1a10@PanelView_100f1a10@@QAEXXZ PanelView_100f1a10::sub_100f1a10
 0x100f1e20 func   ?sub_100f1e20@@YAHPAPAUChatItem@@0@Z sub_100f1e20
 0x100f1ee0 func   ?sub_100f1ee0@CChatLineGroupView@@QAEHHPBDH@Z CChatLineGroupView::sub_100f1ee0
 0x100f2060 func   ?sub_100f2060@CChatLineGroupView@@QAEXHHHPAD@Z CChatLineGroupView::sub_100f2060
