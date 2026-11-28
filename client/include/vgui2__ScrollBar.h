@@ -10,6 +10,7 @@ class ScrollBar : public vgui2::Panel
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the base slots the game's vtable fills with ScrollBar's own function
+    ScrollBar(Panel *parent, const char *name, bool bVertical);
     virtual void vfunc11(int, int);
     virtual bool vfunc62(char);
     virtual bool vfunc63(char);
