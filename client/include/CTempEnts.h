@@ -11,6 +11,7 @@ class CTempEnts : public ITempEnts
 public:
 	CTempEnts();
 	void sub_1003cd80();
+	int sub_1003d260(void *);
 	void sub_1003ce90(void *, int);
 	void sub_1003cee0();
 	void *sub_1003cf20(const void *, const void *);
