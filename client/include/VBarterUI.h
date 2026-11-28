@@ -23,7 +23,9 @@ public:
 	int m_unk4e4;
 	bool m_b4e8;
 	VBarterUI(int a);
+	struct VBarterPt { int x, y; };
 	void sub_1016cfc0(int x, int y);
+	void sub_1016cfc0(VBarterPt pt);
 	virtual ~VBarterUI();
 	void sub_1016cdc0();
 	void sub_1016b790();
