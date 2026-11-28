@@ -9841,6 +9841,7 @@
 0x10199590 func   ?vfunc11@CViewRender@@UAEPADXZ CViewRender::vfunc11
 0x101995a0 func   ?vfunc12@CViewRender@@UAEPADXZ CViewRender::vfunc12
 0x101995b0 func   ?sub_101995b0@VView384@@QAEDXZ VView384::sub_101995b0
+0x101995e0 func   ?sub_101995e0@@YAXPAUSortEnt@@H@Z sub_101995e0
 0x101997e0 func   ?sub_101997e0@CViewRender_101997e0@@QAEXAAUWorldListInfo_t@@AAUCRenderList@@_N@Z CViewRender_101997e0::sub_101997e0
 0x10199910 func   ?sub_10199910@CViewRender@@QAEXPAX0_N1@Z CViewRender::sub_10199910
 0x10199b40 func   ?sub_10199b40@@YGXHHI@Z sub_10199b40

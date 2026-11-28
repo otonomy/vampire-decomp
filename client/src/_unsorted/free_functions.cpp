@@ -155946,6 +155946,63 @@ void CViewRenderDV::sub_10198fa0(const CViewSetupView &view, bool drawViewmodel)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101995e0 size=0x1af
+#include "ScopeTrace.h"
+#include "Vector.h"
+
+struct SortBounds { Vector mins; Vector maxs; };
+struct SortEnt { int a; int b; SortBounds *bounds; };
+
+extern Vector g_10618f7c;
+extern Vector g_10619854;
+
+namespace block_101995e0
+{
+Vector *sub_10198d30() { return &g_10618f7c; }
+Vector *sub_10198d50() { return &g_10619854; }
+}
+using namespace block_101995e0;
+
+// TARGET: sub_101995e0
+void sub_101995e0(SortEnt *ents, int count)
+{
+	ScopeTrace st("::SortEntities", g_102de300);
+	float dist[4096];
+	int i;
+	for (i = 0; i < count; i++)
+	{
+		Vector *org = sub_10198d30();
+		Vector *fwd = sub_10198d50();
+		SortBounds *b = ents[i].bounds;
+		Vector d = Vector((b->maxs.x + b->mins.x) * 0.5f, (b->maxs.y + b->mins.y) * 0.5f, (b->maxs.z + b->mins.z) * 0.5f) - *org;
+		dist[i] = DotProduct(d, *fwd);
+	}
+	int gap = 4;
+	do
+	{
+		for (i = 0; i < count - gap; i += gap)
+		{
+			if (dist[i] > dist[i + gap])
+			{
+				SortEnt *q = &ents[i + gap];
+				SortEnt *p = &ents[i];
+				float f = dist[i];
+				SortEnt t = *p;
+				*p = *q;
+				*q = t;
+				dist[i] = dist[i + gap];
+				dist[i + gap] = f;
+				if (i == 0)
+					i = -gap;
+				else
+					i -= gap << 1;
+			}
+		}
+		gap >>= 1;
+	} while (gap);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101997e0 size=0x129
 #include <string.h>
 #include "ScopeTrace.h"
