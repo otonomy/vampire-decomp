@@ -4444,6 +4444,7 @@
 0x100a5520 func   ?sub_100a5520@CUnknown100a5520@@QAEHH@Z CUnknown100a5520::sub_100a5520
 0x100a5540 func   ??1C_BasePlayer@@UAE@XZ C_BasePlayer::~C_BasePlayer
 0x100a56b0 func   ?vfunc0@CPlayerLocalPredictedData@@UAEPAXD@Z CPlayerLocalPredictedData::vfunc0
+0x100a56d0 func   ?vfunc19@C_BasePlayer@@UAEXXZ C_BasePlayer::vfunc19
 0x100a58a0 func   ?vfunc177@C_BasePlayer@@UAEXXZ C_BasePlayer::vfunc177
 0x100a58b0 func   ?vfunc119@C_BasePlayer@@UAEXH@Z C_BasePlayer::vfunc119
 0x100a5900 func   ?sub_100a5900@@YIXPADH@Z sub_100a5900
