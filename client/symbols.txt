@@ -7634,6 +7634,7 @@
 0x10138bb0 func   ?sub_10138bb0@@YAXXZ sub_10138bb0
 0x10138bc0 func   ?sub_10138bc0@CView@@QAEHXZ CView::sub_10138bc0
 0x10138bd0 func   ?sub_10138bd0@SymMap@@QAEGIH@Z SymMap::sub_10138bd0
+0x10138cb0 func   ?sub_10138cb0@SymMap_10138cb0@@QAEHPBD@Z SymMap_10138cb0::sub_10138cb0
 0x101390c0 func   ?sub_101390c0@CUnknown10249fc0@@QAEHG@Z CUnknown10249fc0::sub_101390c0
 0x10139150 func   ?sub_10139150@NodeHolder@@QAEHG@Z NodeHolder::sub_10139150
 0x101391d0 func   ?sub_101391d0@@YIXPAUCTreeHolder1024a120@@@Z sub_101391d0

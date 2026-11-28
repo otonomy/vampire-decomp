@@ -111860,6 +111860,76 @@ unsigned short SymMap::sub_10138bd0(unsigned int key, int value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10138cb0 size=0x169
+#include "CUtlRBTree16.h"
+#include "CUnknown1024b370.h"
+
+struct Sym_10138cb0
+{
+	unsigned short m_Id;
+	Sym_10138cb0() : m_Id(0xffff) {}
+	Sym_10138cb0(const Sym_10138cb0 &o) : m_Id(o.m_Id) {}
+	Sym_10138cb0 &operator=(const Sym_10138cb0 &o) { m_Id = o.m_Id; return *this; }
+};
+
+struct SymTable_10138cb0
+{
+	Sym_10138cb0 sub_1013d520(const char *pString);
+};
+
+struct DictElement_10138cb0
+{
+	Sym_10138cb0 key;
+	int elem;
+};
+
+class SymDict_10138cb0
+{
+public:
+	CUtlRBTree16At<0x105e5d8c> m_Elements;
+	SymTable_10138cb0 m_Syms;
+
+	unsigned short Find(const char *pName)
+	{
+		DictElement_10138cb0 node;
+		node.key = m_Syms.sub_1013d520(pName);
+		unsigned short i = m_Elements.m_Root;
+		while (i != 0xffff)
+		{
+			if (m_Elements.m_LessFunc(&node, &m_Elements.m_pElements[i].m_Data))
+				i = m_Elements.sub_101397f0(i).m_Left;
+			else if (m_Elements.m_LessFunc(&m_Elements.m_pElements[i].m_Data, &node))
+				i = m_Elements.Links(i).m_Right;
+			else
+				break;
+		}
+		return i;
+	}
+
+	bool IsValidIndex(unsigned short i) const
+	{
+		return m_Elements.Links(i).m_Left != i;
+	}
+};
+
+class SymMap_10138cb0
+{
+public:
+	SymDict_10138cb0 *m_pDict;
+
+	int sub_10138cb0(const char *name);
+};
+
+// TARGET: SymMap_10138cb0::sub_10138cb0
+int SymMap_10138cb0::sub_10138cb0(const char *name)
+{
+	unsigned short i = m_pDict->Find(name);
+	if (m_pDict->IsValidIndex(i))
+		return *(int *)((char *)&m_pDict->m_Elements.m_pElements[i] + 0xc);
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101390c0 size=0x89
 #include "utlrbtree.h"
 #include "CUnknown10249fc0.h"
