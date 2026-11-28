@@ -71219,6 +71219,110 @@ bool sub_100ce3d0(const unsigned short *a, const unsigned short *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ce3f0 size=0x16d
+#include "utlmemory.h"
+
+class CUtlRBTree148_100ce3f0
+{
+public:
+	enum NodeColor_t { RED = 0, BLACK };
+
+	struct Links_t
+	{
+		unsigned short m_Left;
+		unsigned short m_Right;
+		unsigned short m_Parent;
+		unsigned short m_Tag;
+	};
+
+	struct Elem_t
+	{
+		unsigned short m_Key;
+		char m_Pad2[2];
+		char m_MapName[128];
+		void *m_Factory;
+		int m_Size;
+		Elem_t() : m_Key(0xffff)
+		{
+			m_MapName[0] = 0;
+			m_Factory = 0;
+			m_Size = -1;
+		}
+	};
+
+	struct Node_t : public Links_t
+	{
+		Elem_t m_Data;
+	};
+
+	void *m_LessFunc;
+	CUtlMemory<Node_t> m_Elements;
+	unsigned short m_Root;
+	unsigned short m_NumElements;
+	unsigned short m_FirstFree;
+	unsigned short m_TotalElements;
+
+	static unsigned short InvalidIndex() { return 0xffff; }
+
+	const Links_t &sub_100ce920(unsigned short i) const;
+	void sub_100cf4e0(unsigned short i);
+
+	Links_t &Links(unsigned short i) { return m_Elements[i]; }
+	unsigned short RightChild(unsigned short i) const { return sub_100ce920(i).m_Right; }
+
+	unsigned short NewNode()
+	{
+		unsigned short newElem;
+		if (m_FirstFree == InvalidIndex())
+		{
+			if (m_Elements.NumAllocated() == m_TotalElements)
+				m_Elements.Grow();
+			newElem = m_TotalElements++;
+		}
+		else
+		{
+			newElem = m_FirstFree;
+			m_FirstFree = RightChild(m_FirstFree);
+		}
+		Construct(&m_Elements[newElem].m_Data);
+		return newElem;
+	}
+
+	void LinkToParent(unsigned short i, unsigned short parent, bool isLeft)
+	{
+		Links_t &elem = Links(i);
+		elem.m_Parent = parent;
+		elem.m_Left = elem.m_Right = InvalidIndex();
+		elem.m_Tag = RED;
+
+		if (parent != InvalidIndex())
+		{
+			if (isLeft)
+				Links(parent).m_Left = i;
+			else
+				Links(parent).m_Right = i;
+		}
+		else
+		{
+			m_Root = i;
+		}
+
+		sub_100cf4e0(i);
+	}
+
+	unsigned short sub_100ce3f0(unsigned short parent, bool leftchild);
+};
+
+// TARGET: CUtlRBTree148_100ce3f0::sub_100ce3f0
+unsigned short CUtlRBTree148_100ce3f0::sub_100ce3f0(unsigned short parent, bool leftchild)
+{
+	unsigned short i = NewNode();
+	LinkToParent(i, parent, leftchild);
+	++m_NumElements;
+	return i;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ce560 size=0x388
 #include "CClassMap.h"
 
