@@ -108425,6 +108425,36 @@ int CUnknown1012e570::sub_1012e570()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012e580 size=0x144
+#include "utlvector.h"
+#include "engineclient.h"
+
+struct SndE_1012e580 {
+	int m_n0;
+	int m_filter;
+};
+
+struct SndEmitter_1012e580 {
+	int sub_1012e580(CUtlVector<SndE_1012e580> *pVec, int filter);
+};
+
+// TARGET: SndEmitter_1012e580::sub_1012e580
+int SndEmitter_1012e580::sub_1012e580(CUtlVector<SndE_1012e580> *pVec, int filter)
+{
+	int count = pVec->Count();
+	if (count <= 0)
+		return -1;
+	CUtlVector<int> matches;
+	for (int i = 0; i < count; i++) {
+		if ((*pVec)[i].m_filter == filter)
+			matches.AddToTail(i);
+	}
+	if (matches.Count() >= 1)
+		return matches[enginerandom->RandomInt(0, matches.Count() - 1)];
+	return enginerandom->RandomInt(0, count - 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012e940 size=0x28
 #include "CUnknown101b3730.h"
 // TARGET: CUnknown101b3730::sub_1012e940
