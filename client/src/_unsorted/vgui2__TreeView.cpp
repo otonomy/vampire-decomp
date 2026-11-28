@@ -668,6 +668,157 @@ void vgui2::TreeView::vfunc11(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bde70 size=0x158
+#include "vgui2__TreeView.h"
+#include "utlvector.h"
+
+struct PanelV121
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
+	virtual void SetText(const char *);	// slot 27 (+0x6c)
+	virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+	virtual void InvalidateLayout(bool layoutNow = false, bool reloadScheme = false);	// slot 57 (+0xe4)
+};
+
+struct ScrollV121
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21();
+	virtual bool IsVisible();	// slot 22 (+0x58)
+	virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+	virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+	virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106();
+	virtual void SetValue(int value);	// slot 107 (+0x1ac)
+	virtual int GetValue();				// slot 108 (+0x1b0)
+	virtual void v109(); virtual void v110();
+	virtual int GetRangeWindow();		// slot 111 (+0x1bc)
+};
+
+struct CTreeNode_101bdfd0
+{
+	char m_pad00[0x60];
+	CTreeNode_101bdfd0 *m_pParent;	// 0x60
+	char m_pad64[4];
+	PanelV121 *m_pExpandImage;		// 0x68
+	char m_pad6c[4];
+	bool m_bExpand;					// 0x70
+	char m_pad71[3];
+	CUtlVector<CTreeNode_101bdfd0 *> m_Children;	// 0x74..0x84
+	PanelV121 *m_pTreeView;			// 0x88
+
+	int GetChildrenCount() { return m_Children.Count(); }
+
+	int sub_101bdcf0()
+	{
+		int count = 1;
+		if (m_bExpand)
+		{
+			for (int i = 0; i < m_Children.Count(); i++)
+			{
+				count += m_Children[i]->sub_101bdcf0();
+			}
+		}
+		return count;
+	}
+
+	int sub_101bdfd0();
+
+	int CountVisibleIndex()
+	{
+		int nCount = 1;
+		if (m_pParent)
+		{
+			for (int i = 0; i < m_pParent->GetChildrenCount(); i++)
+			{
+				if (m_pParent->m_Children[i] == this)
+					break;
+				nCount += m_pParent->m_Children[i]->sub_101bdcf0();
+			}
+			return nCount + m_pParent->sub_101bdfd0();
+		}
+		else
+			return nCount;
+	}
+
+	void SetNodeExpanded(bool bExpanded)
+	{
+		m_bExpand = bExpanded;
+		if (m_bExpand)
+			m_pExpandImage->SetText("-");
+		else
+			m_pExpandImage->SetText("+");
+		m_pTreeView->InvalidateLayout();
+	}
+};
+
+int pcd_emit_101bdcf0(CTreeNode_101bdfd0 *n)
+{
+	return n->sub_101bdcf0();
+}
+
+struct TreeNodeEntry
+{
+	CTreeNode_101bdfd0 *m_pNode;
+	int m_a;
+	int m_b;
+};
+
+struct TreeViewMem
+{
+	char m_pad[0x5c];
+	ScrollV121 *_vbar;		// 0x5c
+	char m_pad60[0x78 - 0x60];
+	TreeNodeEntry *m_NodeList;	// 0x78
+};
+
+// TARGET: vgui2::TreeView::vfunc121
+void vgui2::TreeView::vfunc121(int itemIndex)
+{
+	TreeViewMem *p = (TreeViewMem *)this;
+	CTreeNode_101bdfd0 *pNode = p->m_NodeList[itemIndex].m_pNode;
+	CTreeNode_101bdfd0 *pParent = pNode->m_pParent;
+	while (pParent)
+	{
+		if (!pParent->m_bExpand)
+		{
+			pParent->SetNodeExpanded(true);
+		}
+		pParent = pParent->m_pParent;
+	}
+
+	vfunc101();
+
+	if (!p->_vbar->IsVisible())
+		return;
+
+	int visibleIndex = pNode->CountVisibleIndex() - 1;
+	int range = p->_vbar->GetRangeWindow();
+	int vbarPos = p->_vbar->GetValue();
+
+	if (visibleIndex < vbarPos)
+	{
+		p->_vbar->SetValue(visibleIndex);
+	}
+	else if (visibleIndex + 1 > vbarPos + range)
+	{
+		p->_vbar->SetValue(visibleIndex + 1 - range);
+	}
+	((PanelV121 *)this)->InvalidateLayout();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101be080 size=0x5e
 #include "vgui2__TreeView.h"
 
