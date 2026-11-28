@@ -66826,6 +66826,70 @@ int __stdcall sub_100c0350(int type, int value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c04d0 size=0x154
+#include "C_RopeKeyframe.h"
+#include <stdlib.h>
+
+inline float RemapVal(float val, float A, float B, float C, float D)
+{
+	return C + (D - C) * (val - A) / (B - A);
+}
+
+static inline void VectorLerpIdx(const Vector &src1, const Vector &src2, vec_t t, Vector &dest)
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+
+// TARGET: C_RopeKeyframe::sub_100c04d0
+bool C_RopeKeyframe::sub_100c04d0()
+{
+	if (!(m_RopeFlags & 8))
+		return 0;
+
+	if (m_b411)
+		return true;
+
+	m_bPrevEndPointPos[0] = sub_100c0700(0, m_vPrevEndPointPos[0]);
+	if (!m_bPrevEndPointPos[0])
+		return false;
+
+	m_bPrevEndPointPos[1] = sub_100c0700(1, m_vPrevEndPointPos[1]);
+	if (!m_bPrevEndPointPos[1])
+		m_vPrevEndPointPos[1] = m_vPrevEndPointPos[0];
+
+	const Vector &vStart = m_vPrevEndPointPos[0];
+	const Vector &vAttached = m_vPrevEndPointPos[1];
+
+	m_RopePhysics.sub_10128b30(0, (CSimplePhysics::IHelper *)((char *)this + 0x6e0));
+	sub_100bf1a0();
+	m_RopePhysics.sub_10128ad0();
+
+	for (int i = 0; i < m_RopePhysics.NumNodes(); i++)
+	{
+		CRopeNode *pNode = m_RopePhysics.GetNode(i);
+		float t = (float)i / (m_RopePhysics.NumNodes() - 1);
+
+		VectorLerpIdx(vStart, vAttached, t, pNode->m_vPos);
+		pNode->m_vPrevPos = pNode->m_vPos;
+	}
+
+	if (m_RopeFlags & 0x40)
+	{
+		sub_100bf360(5);
+	}
+
+	sub_100c08b0();
+	sub_100c03b0();
+
+	m_flTimeToNextGust = RemapVal((float)rand(), 0, RAND_MAX, 1, 3);
+	m_b411 = 1;
+
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c0630 size=0xc1
 #include "C_RopeKeyframe.h"
 #include "QAngle.h"
