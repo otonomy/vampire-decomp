@@ -52067,6 +52067,106 @@ void C_BaseAnimating::sub_100948d0(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10094930 size=0x1e1
+#include "C_BaseAnimating.h"
+#include "CGlobalVarsBase.h"
+#include "matrix3x4_t.h"
+#include "QAngle.h"
+#include "Vector.h"
+
+#define F(T,off) (*(T*)((char*)this+(off)))
+
+struct CollView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual int GetSolid();
+};
+
+struct CBoneAccessor
+{
+	const C_BaseAnimating *m_pAnimating;
+	matrix3x4_t *m_pBones;
+	int m_ReadableBones;
+	int m_WritableBones;
+};
+
+void *sub_10125690(void *, void *, void *, int, CBoneAccessor *, void *, float);
+void sub_101094b0(const QAngle &, const Vector &, matrix3x4_t *);
+
+struct ActView
+{
+	int sub_10095bc0(const char *);
+};
+
+extern int g_1049c4d4;
+
+namespace block_10094930
+{
+	struct CBaseAnimUnit : C_BaseAnimating
+	{
+		void sub_100922c0();
+	};
+	void CBaseAnimUnit::sub_100922c0()
+	{
+		*(int *)((char *)this + 0x6dc) = g_1049c4d4 - 1;
+		*(int *)((char *)this + 0x6e0) = g_1049c4d4 - 1;
+	}
+}
+using namespace block_10094930;
+
+// TARGET: C_BaseAnimating::sub_10094930
+void C_BaseAnimating::sub_10094930()
+{
+	void *pStudioHdr = (void *)sub_1008f900(-1);
+	if (!pStudioHdr)
+		return;
+	if (F(int, 0x6b0))
+		return;
+	if (F(char, 0x6b8))
+		return;
+
+	F(char, 0x6b8) = 1;
+	F(Vector, 0x6bc) = *(Vector *)&vfunc52();
+	F(Vector, 0x6c8) = *(Vector *)&vfunc53();
+
+	int oldSolid = ((CollView *)((char *)this + 0xc))->GetSolid();
+	sub_1009fc60(4, 0);
+
+	F(float, 0x640) = 1.0f;
+
+	matrix3x4_t bones[350];
+	float flTime = gpGlobals->curtime - 0.1f;
+	vfunc73();
+	SetupBones(bones, 0x15e, 0xfffc, flTime, 0);
+
+	((CBaseAnimUnit *)this)->sub_100922c0();
+	vfunc73();
+	SetupBones(0, -1, 0xfffc, gpGlobals->curtime, 0);
+
+	CBoneAccessor prevBones;
+	prevBones.m_pAnimating = 0;
+	prevBones.m_pBones = bones;
+
+	void *pRag = sub_10125690(this, pStudioHdr, &F(int, 0x514), F(int, 0x520), &prevBones, &F(char, 0x6e4), gpGlobals->curtime - flTime);
+	F(void *, 0x6b0) = pRag;
+
+	if (F(char, 0x6d4) && pRag)
+	{
+		matrix3x4_t mat;
+		sub_101094b0(GetAbsAngles(), GetAbsOrigin(), &mat);
+		vfunc134(*(int *)((char *)pStudioHdr + 0xf0), mat, &F(char, 0x6e4));
+	}
+
+	sub_1009fc60(oldSolid, 0);
+
+	F(int, 0x638) = F(int, 0x63c);
+	F(int, 0x63c) = ((ActView *)this)->sub_10095bc0("ACT_DIERAGDOLL");
+	F(int, 0x634) = F(int, 0x63c);
+	F(float, 0x640) = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10094ec0 size=0x18
 namespace lifted {
 int sub_1008cc60(int, int);
