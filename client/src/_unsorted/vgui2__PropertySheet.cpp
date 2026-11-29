@@ -189,6 +189,39 @@ void vgui2::PropertySheet::vfunc111(const char *s, int a, char flag)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c8840 size=0x8c
+#include "vgui2__PropertySheet.h"
+
+extern void *sub_101b6840(unsigned int size);
+
+struct KV_101c8840 {
+	KV_101c8840 *sub_101b5670(const char *name);
+};
+
+struct IVGui_101c8840 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void PostMessage(int target, void *params, int from, float delaySeconds);
+};
+extern IVGui_101c8840 *sub_101ac8f0();
+
+void vgui2::PropertySheet::vfunc114()
+{
+	for (int i = 0; i < *(int *)((char *)this + 0x58); i++)
+	{
+		KV_101c8840 *msg = (KV_101c8840 *)sub_101b6840(0x1c);
+		if (msg)
+			msg = msg->sub_101b5670("ResetData");
+		else
+			msg = 0;
+		vgui2::Panel *p = (i >= 0 && i < *(int *)((char *)this + 0x58)) ? ((vgui2::Panel **)*(void **)((char *)this + 0x60))[i] : 0;
+		sub_101ac8f0()->PostMessage(p->vfunc0(), msg, vfunc0(), 0.0f);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c89f0 size=0x4
 #include "vgui2__PropertySheet.h"
 int vgui2::PropertySheet::vfunc112()
