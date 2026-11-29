@@ -69605,6 +69605,20 @@ int sub_100c8e30()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c8e90 size=0x39
+#define PCDECOMP_C_VGUISCREEN_OUTLINE_CTOR
+#include "C_VGuiScreen.h"
+
+IClientNetworkable *_C_VGuiScreen_CreateObject(int entnum, int serialNum)
+{
+	C_VGuiScreen *pRet = new C_VGuiScreen;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c8f30 size=0x11e
 #include "RecvTable.h"
 extern RecvTable g_104a5424;
