@@ -11,6 +11,14 @@ int C_WeaponRanged_Dementation::vfunc16()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10006470 size=0x3
+#include "C_WeaponRanged_Dementation.h"
+int C_WeaponRanged_Dementation::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10007020 size=0x1e
 #include "C_WeaponRanged_Dementation.h"
 
