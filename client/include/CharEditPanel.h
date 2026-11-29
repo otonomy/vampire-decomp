@@ -44,4 +44,6 @@ public:
 	void vfunc3();	// as in VHCheckButton (transplant)
 	void vfunc7();	// as in VHCheckButton (transplant)
 	void vfunc4();	// as in CharEditPanel (transplant)
+public:
+    virtual bool vfunc9();
 };
