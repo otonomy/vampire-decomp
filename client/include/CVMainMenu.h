@@ -5,15 +5,25 @@
 #include "CBasePanel.h"
 #include "utlvector.h"
 
+struct CVMenuSub318
+{
+	char m_pad[0x90];
+	bool m_bActive;
+	char m_pad91[3];
+	CVMenuSub318() { m_bActive = false; }
+};
+
 class CVMainMenu : public CBasePanel
 {
 public:
+	CVMainMenu(int parent);
 	virtual ~CVMainMenu();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CVMainMenu's own function
 	virtual void vfunc97();
 	virtual void vfunc98();
 	void sub_10066250();
+	void sub_10067030();
 	void sub_10067540(bool);
 	void sub_10067450();
 	int sub_10067850();
@@ -48,5 +58,10 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_n30c;
 	int m_n310;
 	int m_n314;
-	char m_pad318[0x5b4 - 0x318];
+	CVMenuSub318 m_sub318;
+	CVMenuSub318 m_sub3ac;
+	int m_n440;
+	bool m_b444;
+	char m_unk445; char m_unk446; char m_unk447;
+	char m_pad448[0x5b4 - 0x448];
 };

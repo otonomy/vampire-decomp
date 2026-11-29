@@ -185,6 +185,121 @@ C_BasePlayer::~C_BasePlayer()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a56d0 size=0x1c1
+#include "C_BasePlayer.h"
+#include "CCollisionProperty.h"
+#include "CGlobalVarsBase.h"
+#include "ConVar.h"
+
+extern ConVar g_104df818;
+void sub_100aac90();
+
+struct Blk_100a56d0
+{
+	int a, b, c, d;
+	Blk_100a56d0(int a_, int b_, int c_, int d_) : a(a_), b(b_), c(c_), d(d_) {}
+};
+
+struct CColView_100a56d0 : CCollisionProperty
+{
+	void AddSolidFlags(int flags) { sub_100432a0(m_unk44 | flags); }
+};
+
+struct CPlrView_100a56d0
+{
+	char p0[0x20];
+	Blk_100a56d0 m_blk20; // 0x20
+	char p30[0x1c];
+	int m_4c; // 0x4c
+	char p50[0x24];
+	int m_74; // 0x74
+	char p78[0x0c];
+	int m_84; // 0x84
+	int m_88; // 0x88
+	char p8c[0x10];
+	float m_9c; // 0x9c
+	char pa0[0xf0];
+	CColView_100a56d0 m_Collision; // 0x190..0x1d8
+	char p1d8[0x63c - 0x1d8];
+	int m_63c; // 0x63c
+	char p640[0xfd8 - 0x640];
+	float m_fd8; // 0xfd8
+	char pfdc[0x14e4 - 0xfdc];
+	int m_14e4; // 0x14e4
+	int m_14e8; // 0x14e8
+	char p14ec[0x1624 - 0x14ec];
+	int m_1624; // 0x1624
+	int m_1628; // 0x1628
+	char p162c[0x1690 - 0x162c];
+	int m_1690; // 0x1690
+	char p1694[0x16a4 - 0x1694];
+	int m_16a4; // 0x16a4
+	char p16a8[0x1704 - 0x16a8];
+	int m_1704; // 0x1704
+	char p1708[0x1730 - 0x1708];
+	bool m_1730; // 0x1730
+	char p1731[0x0f];
+	float m_1740; // 0x1740
+	bool m_1744; // 0x1744
+	char p1745[0x1884 - 0x1745];
+	int m_1884; // 0x1884
+	char p1888[0x18cc - 0x1888];
+	int m_18cc; // 0x18cc
+	char p18d0[0x1990 - 0x18d0];
+	int m_1990; // 0x1990
+
+	void sub_100a2460();
+};
+
+// TARGET: C_BasePlayer::vfunc19
+void C_BasePlayer::vfunc19()
+{
+	CPlrView_100a56d0 *v = (CPlrView_100a56d0 *)this;
+	v->m_1884 = 0;
+	v->m_1730 = true;
+	v->m_1740 = g_104df818.GetFloat();
+	v->m_1744 = true;
+	v->m_1990 = 100;
+	v->m_84 = 2;
+	v->m_Collision.sub_10043230(2);
+	v->m_Collision.AddSolidFlags(0x10);
+	sub_1009fc60(3, 0);
+	v->m_18cc = 0;
+	v->sub_100a2460();
+	sub_100a23f0(0x80);
+	sub_100a23f0(0x10000);
+	v->m_9c = 1.0f;
+	v->m_74 &= 0x20;
+	v->m_88 = 0;
+	v->m_1690 = 0;
+	v->m_16a4 = 0;
+	v->m_4c = 0;
+	v->m_fd8 = gpGlobals->curtime;
+	m_unk14e4 = 0;
+	m_h14e8.m_Index = 0xffffffff;
+	int &r1704 = v->m_1704;
+	r1704 = 0;
+	v->m_63c = sub_10095b90(1, -1, -1);
+	if (sub_100a2450() & 2)
+	{
+		Vector maxs(16.0f, 16.0f, 36.0f);
+		Vector mins(-16.0f, -16.0f, 0.0f);
+		sub_100a2850(&mins, &maxs);
+	}
+	else
+	{
+		Vector maxs(16.0f, 16.0f, 72.0f);
+		Vector mins(-16.0f, -16.0f, 0.0f);
+		sub_100a2850(&mins, &maxs);
+	}
+	vfunc21();
+	v->m_blk20 = Blk_100a56d0(0, 0, 0, -1);
+	v->m_1624 = 0;
+	v->m_1628 = 1;
+	sub_100aac90();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a58a0 size=0x9
 #include "C_BasePlayer.h"
 void C_BasePlayer::vfunc177() { IsTransparent(); }

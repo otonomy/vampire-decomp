@@ -47,6 +47,17 @@ CDiscipline::CDiscipline(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004ea60 size=0x1e
+#include "CDiscipline.h"
+
+CDiscipline *pcd_emit_1004ea60(const CDiscipline &other)
+{
+    return new CDiscipline(other);
+}
+
+// TARGET: ??_GCDiscipline@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1004ea80 size=0x75
 #include "CDiscipline.h"
 // TARGET: ??1CDiscipline@@UAE@XZ
@@ -177,5 +188,12 @@ void CDiscipline::vfunc98()
 	}
 	for (int i = 0; i < g_103ede80; i++)
 		pDrop->sub_10059620(x + g_103ede48[i], y + g_103ede5c[i], m_n190, m_n194);
+}
+// END FUNCTION
+
+// FUNCTION: 0x1004f700 size=0x1
+#include "CDiscipline.h"
+void CDiscipline::vfunc97()
+{
 }
 // END FUNCTION

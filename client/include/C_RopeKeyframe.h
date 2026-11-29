@@ -27,6 +27,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     void sub_100bf360(float dt);	// the rope simulation step (stand-in CFx100bf360::sub_100bf360)
     bool sub_100c04d0();
     void sub_100c03b0();
+    void sub_100bf1a0();
+    void sub_100c08b0();
     virtual void ClientThink();	// IClientThinkable slot 0 (0x100bf3f0)
     // the base slots the game's vtable fills with C_RopeKeyframe's own function
     virtual int vfunc15();

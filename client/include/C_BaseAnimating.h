@@ -57,6 +57,8 @@ public:
 	int sub_10095990(int a, int b, int *p);
 	virtual ~C_BaseAnimating();
 	virtual void DoAnimationEvents();	// IClientRenderable slot 17
+	virtual bool SetupBones(matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4);	// IClientRenderable slot 15
+	bool sub_100923a0();	// IsBoneAccessAllowed
 	virtual void OnDataChanged(int updateType);
 	void sub_10094930();
 	void sub_10090b70(struct EntView_10090b70 *pEnt);

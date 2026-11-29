@@ -1,5 +1,5 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "modules": [
   {
    "name": "vampire.dll",
@@ -9,7 +9,7 @@
   {
    "name": "client.dll",
    "code": 1973229,
-   "done": 0.715165724348711
+   "done": 0.7415818278321369
   },
   {
    "name": "GameUI.dll",
@@ -236,30 +236,30 @@
  "client": [
   {
    "name": "no file yet",
-   "cpp": 768907,
+   "cpp": 795035,
    "asm": 14579,
-   "open": 298153,
-   "n_cpp": 7565,
+   "open": 272025,
+   "n_cpp": 7649,
    "n_asm": 46,
-   "n_open": 722
+   "n_open": 638
   },
   {
    "name": "cl_dll",
-   "cpp": 302240,
-   "asm": 10298,
-   "open": 158667,
-   "n_cpp": 2849,
-   "n_asm": 14,
-   "n_open": 356
+   "cpp": 316595,
+   "asm": 12361,
+   "open": 142250,
+   "n_cpp": 2899,
+   "n_asm": 15,
+   "n_open": 306
   },
   {
    "name": "game_shared",
-   "cpp": 55050,
+   "cpp": 55435,
    "asm": 0,
-   "open": 24953,
-   "n_cpp": 432,
+   "open": 24568,
+   "n_cpp": 436,
    "n_asm": 0,
-   "n_open": 62
+   "n_open": 58
   },
   {
    "name": "_init",
@@ -272,12 +272,12 @@
   },
   {
    "name": "vgui2/controls",
-   "cpp": 7815,
+   "cpp": 9976,
    "asm": 0,
-   "open": 2997,
-   "n_cpp": 35,
+   "open": 836,
+   "n_cpp": 36,
    "n_asm": 0,
-   "n_open": 3
+   "n_open": 2
   },
   {
    "name": "cl_dll/hl2_hud",

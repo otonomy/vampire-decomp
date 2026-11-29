@@ -179,3 +179,79 @@ void CLabelHeader::vfunc118()
 // TARGET: ??_GCLabelHeader@@UAEPAXI@Z
 CLabelHeader *pcd_emit_10171330() { return new CLabelHeader(0, 0, 0); }
 // END FUNCTION
+
+// FUNCTION: 0x1018ce30 size=0x1a6
+#include "CLabelHeader.h"
+
+struct ColorV
+{
+	unsigned char c[4];
+	ColorV() {}
+	ColorV(int r, int g, int b, int a) { c[0] = r; c[1] = g; c[2] = b; c[3] = a; }
+};
+
+struct IImg_1018ce30
+{
+	virtual void Paint();
+	virtual void SetPos(int x, int y);
+	virtual void GetSize(int *wide, int *tall);
+	virtual void SetColor(int col);
+	virtual void v4(); virtual void v5();
+	virtual void GetContentSize(int *a, int *b);
+};
+
+struct Holder_1018ce30 : IImg_1018ce30
+{
+	char m_pad[0x1c];
+	IImg_1018ce30 *m_p20;
+	IImg_1018ce30 *GetImage(int i) { return i ? m_p20 : (IImg_1018ce30 *)this; }
+};
+
+struct LabelFields_1018ce30
+{
+	char m_pad0[0xb8];
+	Holder_1018ce30 *m_pDual;
+	int m_unkbc;
+	int m_nOffset;
+	char m_padc4[8];
+	bool m_bUseFgColor;
+};
+
+// TARGET: CLabelHeader::vfunc98
+void CLabelHeader::vfunc98()
+{
+	LabelFields_1018ce30 *f = (LabelFields_1018ce30 *)this;
+	ColorV fg;
+	vfunc53((int)&fg);
+	int wide, tall;
+	int px, py;
+	f->m_pDual->GetSize(&wide, &tall);
+	sub_1018d000(wide, tall, &px, &py);
+	f->m_pDual->SetPos(px, py);
+	int cw, ch;
+	f->m_pDual->m_p20->GetContentSize(&cw, &ch);
+	f->m_pDual->m_p20->SetPos(f->m_nOffset, ch);
+	f->m_pDual->Paint();
+	IImg_1018ce30 *img = (IImg_1018ce30 *)vfunc127();
+	if (img)
+	{
+		ColorV tmp;
+		int c = *(int *)vfunc53((int)&tmp);
+		if (f->m_bUseFgColor)
+			img->SetColor(c);
+		img->GetSize(&wide, &tall);
+		sub_1018d000(wide, tall, &px, &py);
+		img->SetPos(px, py);
+		img->Paint();
+	}
+	unsigned char *pc = (unsigned char *)&fg;
+	int a = pc[3], b = pc[2], g = pc[1], r = pc[0];
+	ColorV c2(r, g, b, a);
+	Label::vfunc51(*(int *)&c2);
+	ColorV c3(r, g, b, a);
+	int cv = *(int *)&c3;
+	f->m_pDual->GetImage(0)->SetColor(cv);
+	f->m_pDual->GetImage(1)->SetColor(cv);
+	vfunc6();
+}
+// END FUNCTION

@@ -3,6 +3,7 @@
 // the destructor is slot 20 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "CManagedHudElement.h"
+#include "CHUDSprite.h"
 
 class CBloodBarChild { public: virtual ~CBloodBarChild(); };
 class CBloodBar : public CManagedHudElement
@@ -26,9 +27,10 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_n184;
 	int m_n188;
 	int m_n18c;
-	char m_pad0190[0x198 - 0x190];
+	int m_n190;
+	int m_n194;
 	int m_n198;
-	int m_n19c;
+	float m_n19c;	// 0x19c: the bar's alpha (eased towards 255 / 0)
 	char m_b1a0;
 	char m_b1a1;
 	char m_b1a2;
@@ -36,18 +38,19 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_1004c780();
 	void sub_101a9890(int, int);
 	void sub_101a98f0(int, int);
-	CBloodBarChild *m_p1a4;
+	CHUDSprite *m_p1a4;
 	int m_unk1a8;
-	CBloodBarChild *m_p1ac;
-	CBloodBarChild *m_p1b0;
-	CBloodBarChild *m_p1b4;
-	CBloodBarChild *m_p1b8;
-	CBloodBarChild *m_p1bc;
-	CBloodBarChild *m_p1c0;
-	CBloodBarChild *m_p1c4;
-	CBloodBarChild *m_p1c8;
-	int m_n1cc;
-	int m_n1d0;
+	CHUDSprite *m_p1ac;
+	CHUDSprite *m_p1b0;
+	CHUDSprite *m_p1b4;
+	CHUDSprite *m_p1b8;
+	CHUDSprite *m_p1bc;
+	CHUDSprite *m_p1c0;
+	CHUDSprite *m_p1c4;
+	CHUDSprite *m_p1c8;
+	CHUDSprite *m_n1cc;
+	CHUDSprite *m_n1d0;
+	void sub_1004d300();
 	float m_flTime1d4;
 	int m_n1d8;
 	void sub_1004d460();

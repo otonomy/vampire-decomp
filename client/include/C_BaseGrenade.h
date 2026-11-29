@@ -29,5 +29,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc159(int);
 	virtual int vfunc160(int);
 	void sub_1007efb0();
-	char m_pad0014[0x10f8 - 0x14];
+	char m_pad0b80[0x10f8 - 0xb80];
 };

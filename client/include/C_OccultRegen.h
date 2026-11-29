@@ -7,4 +7,7 @@ class C_OccultRegen : public C_BaseCombatWeapon
 public:
 	virtual int vfunc16();
 	virtual ~C_OccultRegen() {}
+public:
+    virtual int vfunc15();
+    virtual int vfunc17();
 };

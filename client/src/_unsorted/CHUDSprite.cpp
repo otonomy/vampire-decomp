@@ -173,6 +173,21 @@ int CHudSprite::vfunc2(const char *pszName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f3930 size=0x19
+#include "IHudSprite.h"
+namespace lifted {
+int __stdcall sub_100f3d50(int);
+}
+int CHudSprite::vfunc3(int a0)
+{
+    int t0 = lifted::sub_100f3d50(a0);
+    if (t0 != 0) {
+        return *(int *)((char *)t0 + 8);
+    }
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3950 size=0x26
 #include "IHudSprite.h"
 struct V3d50 { El3d50 *sub_100f3d50(int); };
@@ -221,6 +236,29 @@ void CHudSprite::vfunc6(int a1, int r, int g, int b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f3a10 size=0x4a
+#include "IHudSprite.h"
+namespace lifted {
+int sub_100cd0f0();
+int sub_100cd100();
+struct C10136f60 { int sub_10136f60(int); };
+struct C10136ff0 { int sub_10136ff0(int, int, int, int); };
+}
+void CHudSprite::vfunc8(int a0, int a1, int a2, int a3)
+{
+    if ((*(int *)((char *)this + 0x38)) != 0) {
+        int t0 = lifted::sub_100cd100();
+        if (a1 < t0) {
+            int t1 = lifted::sub_100cd0f0();
+            if (a2 < t1) {
+                ((lifted::C10136f60 *)(*(int *)((char *)this + 0x38)))->sub_10136f60(0);
+                ((lifted::C10136ff0 *)(*(int *)((char *)this + 0x38)))->sub_10136ff0(a0, a1, a2, a3);
+            }
+        }
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3a60 size=0x54
 #include "IHudSprite.h"
 
@@ -258,6 +296,29 @@ void CHudSprite::vfunc9(int a1, int x, int y, int a4, int a5, int a6)
 		return;
 	m_pSprite->sub_10136f60(false);
 	m_pSprite->sub_10137850(a1, x, y, a4, a5, a6);
+}
+// END FUNCTION
+
+// FUNCTION: 0x100f3b20 size=0x4a
+#include "IHudSprite.h"
+namespace lifted {
+int sub_100cd0f0();
+int sub_100cd100();
+struct C10136f60 { int sub_10136f60(int); };
+struct C10136ff0 { int sub_10136ff0(int, int, int, int); };
+}
+void CHudSprite::vfunc11(int a0, int a1, int a2, int a3)
+{
+    if ((*(int *)((char *)this + 0x38)) != 0) {
+        int t0 = lifted::sub_100cd100();
+        if (a1 < t0) {
+            int t1 = lifted::sub_100cd0f0();
+            if (a2 < t1) {
+                ((lifted::C10136f60 *)(*(int *)((char *)this + 0x38)))->sub_10136f60(0);
+                ((lifted::C10136ff0 *)(*(int *)((char *)this + 0x38)))->sub_10136ff0(a0, a1, a2, a3);
+            }
+        }
+    }
 }
 // END FUNCTION
 
@@ -338,6 +399,17 @@ void CHudSprite::vfunc14(int a1, int x, int y, int a4, int a5, int a6)
 		return;
 	m_pSprite->sub_10136f60(true);
 	m_pSprite->sub_10137850(a1, x, y, a4, a5, a6);
+}
+// END FUNCTION
+
+// FUNCTION: 0x100f3ce0 size=0x1f
+#include "IHudSprite.h"
+namespace lifted {
+int sub_10136cb0(int, int, int, int);
+}
+int CHudSprite::vfunc15(int a0, int a1, int a2, int a3)
+{
+    return lifted::sub_10136cb0(a0, a1, a2, a3);
 }
 // END FUNCTION
 

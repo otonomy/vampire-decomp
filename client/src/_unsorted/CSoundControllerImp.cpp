@@ -358,6 +358,28 @@ void CSoundControllerImp::vfunc9(void *pSound)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10134cf0 size=0x16
+#include "CSoundControllerImp.h"
+namespace lifted {
+struct C10133960 { int sub_10133960(int, int); };
+}
+int CSoundControllerImp::vfunc10(int a0, int a1, int a2)
+{
+    return ((lifted::C10133960 *)a0)->sub_10133960(a1, a2);
+}
+// END FUNCTION
+
+// FUNCTION: 0x10134d10 size=0x16
+#include "CSoundControllerImp.h"
+namespace lifted {
+struct C10133980 { int sub_10133980(int, int); };
+}
+int CSoundControllerImp::vfunc11(int a0, int a1, int a2)
+{
+    return ((lifted::C10133980 *)a0)->sub_10133980(a1, a2);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10134d30 size=0xc
 struct CSndView101339f0 { void sub_101339f0(); };
 // TARGET: sub_10134d30
@@ -370,6 +392,17 @@ void __fastcall sub_10133a00(void *self);
 void __stdcall sub_10134d40(void *p)
 {
 	sub_10133a00(p);
+}
+// END FUNCTION
+
+// FUNCTION: 0x10134d50 size=0x11
+#include "CSoundControllerImp.h"
+namespace lifted {
+struct C101339c0 { int sub_101339c0(int); };
+}
+int CSoundControllerImp::vfunc12(int a0, int a1)
+{
+    return ((lifted::C101339c0 *)a0)->sub_101339c0(a1);
 }
 // END FUNCTION
 

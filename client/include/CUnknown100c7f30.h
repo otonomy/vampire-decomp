@@ -16,4 +16,5 @@ public:
 	unsigned int m_bits[1];
 
 	void sub_1008e230(CUnknown100c7f30Hdr *hdr, unsigned int mask);
+	void sub_1008e2c0(CUnknown100c7f30Hdr *hdr, unsigned int mask, unsigned int oldMask);
 };

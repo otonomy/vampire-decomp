@@ -25,7 +25,7 @@ int C_DynamicProp::vfunc15()
 
 // VC6 writes C_DynamicProp's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-C_DynamicProp *pcd_emit_100bd8e0() { return new C_DynamicProp; }
+C_DynamicProp *pcd_emit_100bd8e0(const C_DynamicProp &other) { return new C_DynamicProp(other); }
 
 // TARGET: ??_GC_DynamicProp@@UAEPAXI@Z
 // END FUNCTION

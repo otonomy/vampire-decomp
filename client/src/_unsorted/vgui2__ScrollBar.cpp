@@ -1,6 +1,77 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101beb90 size=0x1d8
+#include "vgui2__ScrollBar.h"
+#include "vgui2__Button.h"
+
+extern char vt_102532d4[];
+
+struct SBSlider {
+	SBSlider *sub_101c9df0(int, int, int);
+};
+
+using namespace vgui2;
+
+class SBButton : public Button
+{
+public:
+	SBButton(Panel *parent, const char *panelName, const char *text)
+		: Button((int)parent, (int)panelName, (int)text)
+	{
+		*(void **)this = vt_102532d4;
+	}
+	static void *operator new(unsigned int) { return Panel::operator new(0xf0); }
+};
+
+struct SBFields
+{
+	char pad[0x58];
+	Button *_button[2];
+	void *_slider;
+	int _buttonPressedScrollValue;
+	int _scrollDelayMessageTime;
+	bool _respond;
+};
+
+// TARGET: vgui2::ScrollBar::ScrollBar
+ScrollBar::ScrollBar(Panel *parent, const char *name, bool bVertical) : Panel(parent, name)
+{
+	SBFields *f = (SBFields *)this;
+	f->_slider = 0;
+	f->_button[0] = 0;
+	f->_button[1] = 0;
+	f->_scrollDelayMessageTime = 400;
+	f->_respond = true;
+
+	if (bVertical)
+	{
+		void *m = Panel::operator new(0x8c);
+		SBSlider *s = m ? ((SBSlider *)m)->sub_101c9df0(0, 0, 1) : 0;
+		vfunc116((int)s);
+		vfunc114(new SBButton(0, 0, "t"), 0);
+		vfunc114(new SBButton(0, 0, "u"), 1);
+		f->_button[0]->vfunc112(0, 1);
+		f->_button[1]->vfunc112(0, -1);
+	}
+	else
+	{
+		void *m = Panel::operator new(0x8c);
+		SBSlider *s = m ? ((SBSlider *)m)->sub_101c9df0(0, 0, 0) : 0;
+		vfunc116((int)s);
+		vfunc114(new SBButton(0, 0, "w"), 0);
+		vfunc114(new SBButton(0, 0, "4"), 1);
+		f->_button[0]->vfunc112(0, -1);
+		f->_button[1]->vfunc112(0, -1);
+	}
+	Panel::vfunc62(1);
+	Panel::vfunc63(0);
+	Panel::vfunc64(1);
+	vfunc118(20);
+	vfunc119();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101beee0 size=0x1e
 #include "vgui2__ScrollBar.h"
 

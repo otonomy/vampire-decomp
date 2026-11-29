@@ -11,6 +11,7 @@ public:
 	CClientEntityList();
 	void sub_100d0b40();
 	~CClientEntityList();
+	void *vfunc2(char);
 	class C_BaseEntity *sub_100d0dc0(CBaseHandle h);	// GetBaseEntityFromHandle
 
 	// the SDK's CBaseEntityList::FirstHandle / NextHandle (inline): the live list's handles in order

@@ -9,5 +9,8 @@ public:
 	virtual int vfunc16();
 	C_WeaponRanged_Thaumaturgy();
 private:
-	char m_pad0014[0x9a8 - 0x14];
+	char m_pad0014[0x9a8 - sizeof(C_WeaponRanged_Targeted)];
+public:
+    virtual int vfunc15();
+    virtual int vfunc17();
 };

@@ -31,7 +31,10 @@ public:
 	const Links_t &sub_10112840(unsigned short i) const;	// "CUtlRBTree::Links" out of line (with the sentinel static)
 	unsigned short sub_10110fb0(unsigned short i);
 	void sub_10113a20(unsigned short elem);
-	void sub_10113be0(unsigned short elem);
+	void sub_10113be0(unsigned short elem);	// "CUtlRBTree::RotateRight"
+	bool sub_10112780(unsigned short i) const;	// "CUtlRBTree::IsLeftChild"
+	bool sub_10111690(unsigned short i) const;	// "CUtlRBTree::IsRightChild"
+	void sub_101128a0(unsigned short elem);	// "CUtlRBTree::RemoveRebalance" (RotateLeft / RotateRight inlined but the last)
 };
 
 // the instance's sentinel is the function-local static of Links(), placed at the game's address

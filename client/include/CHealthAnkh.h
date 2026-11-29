@@ -23,5 +23,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_101a98f0(int, int);
 	int m_unk174; int m_unk178; int m_unk17c; int m_unk180; int m_unk184; int m_unk188;
 	char m_unk18c; char m_unk18d; char m_unk18e; char m_unk18f;
-	int m_unk190; int m_unk194; int m_unk198; int m_unk19c; int m_unk1a0; int m_unk1a4; int m_unk1a8; int m_unk1ac;
+	int m_unk190; int m_unk194; int m_unk198; int m_unk19c; class CHUDSprite *m_unk1a0; class CHUDSprite *m_unk1a4; class CHUDSprite *m_unk1a8; class CHUDSprite *m_unk1ac;
 };

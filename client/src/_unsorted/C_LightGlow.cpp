@@ -9,6 +9,14 @@ const char *sub_100bc6d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bc6e0 size=0x3
+#include "C_LightGlow.h"
+int C_LightGlow::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bc900 size=0x2b
 #include "C_LightGlow.h"
 // TARGET: ??_GC_LightGlow@@UAEPAXI@Z

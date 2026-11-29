@@ -1,6 +1,17 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10029540 size=0x1e
+#include "ClientModeHLNormal.h"
+
+ClientModeHLNormal::Viewport *pcd_emit_10029540(const ClientModeHLNormal::Viewport &other)
+{
+    return new ClientModeHLNormal::Viewport(other);
+}
+
+// TARGET: ??_GViewport@ClientModeHLNormal@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10029560 size=0x1
 #include "ClientModeHLNormal.h"
 

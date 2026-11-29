@@ -15,6 +15,24 @@ void CClientThinkList::vfunc3()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cfda0 size=0x1e
+#include "CClientThinkList.h"
+
+class CClientThinkList_100cfdc0
+{
+public:
+	void sub_100cfdc0();
+};
+
+void *CClientThinkList::vfunc8(char flags)
+{
+	((CClientThinkList_100cfdc0 *)this)->sub_100cfdc0();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d00e0 size=0x3
 #include "CClientThinkList.h"
 bool CClientThinkList::vfunc0()

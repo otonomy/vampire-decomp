@@ -10,6 +10,7 @@ class CViewRender : public IViewRender
 {
 public:
     void sub_1019ac50(bool, int, int);
+    void sub_1019a7d0(CViewSetup &view, float waterZ, int flags);
     bool sub_1019ef20(int arg);
     char sub_10198e70();
     void sub_101997e0(struct VWInfo *, struct VRList *, bool);

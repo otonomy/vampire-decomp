@@ -29,6 +29,14 @@ int C_Sprite::vfunc16()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10135d90 size=0x3
+#include "C_Sprite.h"
+int C_Sprite::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10136040 size=0x1c5
 #include "C_Sprite.h"
 #include "CCollisionProperty.h"

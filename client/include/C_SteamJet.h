@@ -18,7 +18,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc16();
 	virtual void OnDataChanged(int updateType);
 	void sub_10031d80();	// UpdateLightingRamp
-	char m_pad0018[0x470 - 0x18];
+	char m_pad046c[0x470 - 0x46c];
 	float m_Speed;		// 0x470
 	int m_unk474;
 	int m_unk478;

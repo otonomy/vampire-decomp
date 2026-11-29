@@ -11,6 +11,14 @@ int C_VGuiScreen::vfunc16()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c8e20 size=0x3
+#include "C_VGuiScreen.h"
+int C_VGuiScreen::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c9060 size=0xa0
 #include "C_VGuiScreen.h"
 

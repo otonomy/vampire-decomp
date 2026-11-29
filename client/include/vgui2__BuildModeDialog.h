@@ -27,7 +27,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc92(int);
 	virtual int vfunc102();
 	// the slots BuildModeDialog adds to its base's vtable: 145-148, vfuncK at slot K
-	virtual void vfunc145();
+	virtual void vfunc145(vgui2::Panel *controlToEdit);	// "BuildModeDialog::SetActiveControl" (ret 4; 0x101c3ca0)
 	virtual void vfunc146(int);
 	virtual int vfunc147();
 	virtual KeyValues *vfunc148();

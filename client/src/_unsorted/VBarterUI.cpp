@@ -120,3 +120,11 @@ void VBarterUI::sub_1016edf0()
 	sub_1016b790();
 }
 // END FUNCTION
+
+// FUNCTION: 0x10170c90 size=0x7
+#include "VBarterUI.h"
+bool VBarterUI::vfunc10()
+{
+    return *(bool *)((char *)this + 0x4d8);
+}
+// END FUNCTION

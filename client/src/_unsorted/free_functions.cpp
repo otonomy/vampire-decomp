@@ -490,6 +490,93 @@ void __stdcall sub_10002200(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10002210 size=0x180
+#include "CViewRender.h"
+#include "CViewSetup.h"
+#include "engineclient.h"
+#include "Vector.h"
+#include "QAngle.h"
+
+struct CShot_10002210
+{
+	char pad[0x20];
+	unsigned int m_nFlags;
+};
+
+struct CUnknown10001f20 { CShot_10002210 *sub_10001f20(); };
+extern CViewRender g_105fbf38;
+
+inline const Vector &CurrentViewOrigin() { return ((CViewSetup *)g_105fbf38.vfunc14())->origin; }
+inline const QAngle &CurrentViewAngles() { return ((CViewSetup *)g_105fbf38.vfunc14())->angles; }
+
+struct CineCamView_10002210
+{
+	char pad0[0x410];
+	Vector m_vec410;   // 0x410
+	char pad41c[0x428 - 0x41c];
+	QAngle m_ang428;   // 0x428
+	char pad434[0x460 - 0x434];
+	int m_n460;        // 0x460
+	int m_n464;        // 0x464
+	Vector m_vec468;   // 0x468
+	QAngle m_ang474;   // 0x474
+	int m_n480;        // 0x480
+	Vector m_vec484;   // 0x484
+	float m_fl490;     // 0x490
+	int m_n494;        // 0x494
+	int m_n498;        // 0x498
+	int m_n49c;        // 0x49c
+	char m_c4a0;       // 0x4a0
+	bool m_b4a1;       // 0x4a1
+	bool m_b4a2;       // 0x4a2
+	char m_c4a3;       // 0x4a3
+	float m_fl4a4;     // 0x4a4
+	float m_fl4a8[3];  // 0x4a8..0x4b3
+	Vector m_vec4b4;   // 0x4b4
+	bool m_b4c0;       // 0x4c0
+	bool m_b4c1[3];    // 0x4c1..0x4c3
+
+	void sub_10002210();
+};
+
+// TARGET: CineCamView_10002210::sub_10002210
+void CineCamView_10002210::sub_10002210()
+{
+	unsigned int flags = ((CUnknown10001f20 *)this)->sub_10001f20()->m_nFlags;
+	if ((flags & 2) && !(flags & 1))
+	{
+		m_vec468 = CurrentViewOrigin();
+		m_ang474 = CurrentViewAngles();
+		m_vec484 = CurrentViewOrigin();
+	}
+	else
+	{
+		m_vec468 = m_vec410;
+		m_ang474 = m_ang428;
+		m_vec484 = m_vec410;
+	}
+	m_b4c0 = true;
+	m_fl490 = engine->Time(0);
+	m_n498 = m_n460;
+	m_vec4b4 = m_vec468;
+	m_fl4a4 = 0.0f;
+	for (int i = 0; i < 3; i++)
+	{
+		m_fl4a8[i] = 0.0f;
+		m_b4c1[i] = false;
+	}
+	if (flags & 0x80)
+	{
+		m_b4a2 = false;
+		m_b4a1 = true;
+	}
+	else
+	{
+		m_b4a2 = false;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10002390 size=0x129
 #include "Vector.h"
 #include "QAngle.h"
@@ -18963,6 +19050,19 @@ int sub_1002c1c0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002c220 size=0x36
+#include "C_BaseTempEntity.h"
+
+IClientNetworkable *_C_BaseTempEntity_CreateObject(int entnum, int serialNum)
+{
+	C_BaseTempEntity *pRet = new C_BaseTempEntity;
+	if (!pRet)
+		return 0;
+	pRet->vfunc12(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002c2c0 size=0x50
 #include "RecvTable.h"
 extern RecvTable g_102ead40;
@@ -19461,6 +19561,203 @@ void sub_1002d7b0(Vector &origin, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002dce0 size=0x9f2
+#include "engineclient.h"
+#include "Vector.h"
+
+#define FX_MIN(a, b) (((a) < (b)) ? (a) : (b))
+#define FX_MAX(a, b) (((a) > (b)) ? (a) : (b))
+
+struct FleckP_1002dce0
+{
+	char pad[0x18];
+	unsigned char m_uchColor[3];
+	unsigned char m_uchSize;
+	float m_flRoll;
+	float m_flRollDelta;
+	float m_flDieTime;
+	float m_flLifetime;
+	Vector m_vecVelocity;
+};
+struct SimpleP_1002dce0
+{
+	char pad[0x18];
+	Vector m_vecVelocity;
+	float m_flRoll;
+	float m_flDieTime;
+	float m_flLifetime;
+	unsigned char m_uchColor[3];
+	unsigned char m_uchStartAlpha;
+	unsigned char m_uchEndAlpha;
+	unsigned char m_uchStartSize;
+	unsigned char m_uchEndSize;
+	char m_pad37;
+	float m_flRollDelta;
+};
+struct Trace_1002dce0
+{
+	Vector startpos;
+	Vector endpos;
+	Vector normal;
+};
+struct Collision_1002dce0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void Setup(const Vector &origin, const Vector *dir, float angularSpread, float minSpeed, float maxSpeed, float gravity, float dampen);
+};
+struct Emit_1002dce0
+{
+	Emit_1002dce0 *sub_1002e6e0(const char *name);
+	void sub_10118080(const Vector &origin);
+	char sub_101180b0(const char *name);
+	void *sub_101180c0(int size, char mat, const Vector &offset);
+	void sub_10117fe0();
+	char pad[0x78];
+	Collision_1002dce0 m_ParticleCollision;
+};
+struct Ptr_1002dce0
+{
+	Emit_1002dce0 *m_p;
+	void sub_1002f630(Emit_1002dce0 *p);
+	~Ptr_1002dce0() { if (m_p) m_p->sub_10117fe0(); }
+	Emit_1002dce0 *operator->() const { return m_p; }
+};
+extern void sub_10118160(Ptr_1002dce0 *out, const char *name);
+void *__cdecl operator new(unsigned int);
+
+// GetColorForSurface: defined earlier in the game's file (here only so VC6 sees that it keeps no pointer)
+void sub_1002d8f0(Trace_1002dce0 *tr, Vector *color)
+{
+	color->x = tr->endpos.x;
+	color->y = tr->endpos.y;
+	color->z = tr->endpos.z;
+}
+
+// TARGET: sub_1002dce0
+void sub_1002dce0(const Vector &origin, Trace_1002dce0 *tr, char materialType, int iScale)
+{
+	Vector spawnOffset = tr->endpos + (tr->normal * 1.0f);
+	Emit_1002dce0 *pNew = (Emit_1002dce0 *)operator new(0xec);
+	Emit_1002dce0 *pCreated = pNew ? pNew->sub_1002e6e0("FX_DebrisFlecks") : 0;
+	Ptr_1002dce0 fleckEmitter;
+	fleckEmitter.m_p = 0;
+	fleckEmitter.sub_1002f630(pCreated);
+	if (!fleckEmitter.m_p)
+		return;
+	fleckEmitter->sub_10118080(spawnOffset);
+	float flMaxSpeed = 128.0f * iScale;
+	float flAngularSpray = FX_MAX(0.2, 0.6f - ((float)iScale * 0.2f));
+	fleckEmitter->m_ParticleCollision.Setup(spawnOffset, &tr->normal, flAngularSpray, 64.0f, flMaxSpeed, 800.0f, 0.3f);
+	char hMaterial[2];
+	hMaterial[0] = fleckEmitter->sub_101180b0("effects/fleck_cement1");
+	hMaterial[1] = fleckEmitter->sub_101180b0("effects/fleck_cement2");
+	Vector dir;
+	float colorRamp;
+	Vector fleckColor;
+	sub_1002d8f0(tr, &fleckColor);
+	int numFlecks = enginerandom->RandomInt(4, 16);
+	int i;
+	for (i = 0; i < numFlecks; i++)
+	{
+		FleckP_1002dce0 *pFleck = (FleckP_1002dce0 *)fleckEmitter->sub_101180c0(0x38, hMaterial[enginerandom->RandomInt(0, 1)], spawnOffset);
+		if (pFleck == 0)
+			break;
+		pFleck->m_flLifetime = 0.0f;
+		pFleck->m_flDieTime = 3.0f;
+		dir[0] = tr->normal[0] + enginerandom->RandomFloat(-flAngularSpray, flAngularSpray);
+		dir[1] = tr->normal[1] + enginerandom->RandomFloat(-flAngularSpray, flAngularSpray);
+		dir[2] = tr->normal[2] + enginerandom->RandomFloat(-flAngularSpray, flAngularSpray);
+		pFleck->m_uchSize = enginerandom->RandomInt(1, 2);
+		pFleck->m_vecVelocity = dir * (enginerandom->RandomFloat(64.0f, flMaxSpeed) * (3 - pFleck->m_uchSize));
+		pFleck->m_flRoll = enginerandom->RandomFloat(0, 360);
+		pFleck->m_flRollDelta = enginerandom->RandomFloat(0, 360);
+		colorRamp = enginerandom->RandomFloat(0.75f, 1.25f);
+		pFleck->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+		pFleck->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+		pFleck->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+	}
+
+	Ptr_1002dce0 pSimple;
+	sub_10118160(&pSimple, "FX_DebrisFlecks");
+	if (!pSimple.m_p)
+		return;
+	Vector offset = tr->endpos + (tr->normal * 2.0f);
+	pSimple->sub_10118080(offset);
+	hMaterial[0] = pSimple->sub_101180b0("particle/particle_smokegrenade");
+	SimpleP_1002dce0 *pParticle;
+	if (materialType != 'F')
+	{
+		for (i = 0; i < 2; i++)
+		{
+			pParticle = (SimpleP_1002dce0 *)pSimple->sub_101180c0(0x3c, hMaterial[0], offset);
+			if (pParticle == 0)
+				break;
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = 1.0f;
+			dir[0] = tr->normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[1] = tr->normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[2] = tr->normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			pParticle->m_uchStartSize = enginerandom->RandomInt(2, 4);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 8.0f;
+			pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(2.0f, 24.0f) * (i + 1);
+			pParticle->m_vecVelocity[2] -= enginerandom->RandomFloat(8.0f, 32.0f) * (i + 1);
+			pParticle->m_uchStartAlpha = enginerandom->RandomInt(100, 200);
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_flRoll = enginerandom->RandomFloat(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-1.0f, 1.0f);
+			colorRamp = enginerandom->RandomFloat(0.5f, 1.25f);
+			pParticle->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+		}
+		for (i = 0; i < 4; i++)
+		{
+			pParticle = (SimpleP_1002dce0 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/blood"), offset);
+			if (pParticle == 0)
+				break;
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(0.25f, 0.5f);
+			dir[0] = tr->normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[1] = tr->normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[2] = tr->normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			pParticle->m_uchStartSize = enginerandom->RandomInt(1, 4);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 4.0f;
+			pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(8.0f, 32.0f);
+			pParticle->m_vecVelocity[2] -= enginerandom->RandomFloat(8.0f, 64.0f);
+			pParticle->m_uchStartAlpha = 255;
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_flRoll = enginerandom->RandomFloat(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+			colorRamp = enginerandom->RandomFloat(0.5f, 1.25f);
+			pParticle->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+		}
+	}
+	pParticle = (SimpleP_1002dce0 *)pSimple->sub_101180c0(0x3c, hMaterial[0], offset);
+	if (pParticle != 0)
+	{
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 1.5f);
+		dir[0] = tr->normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[1] = tr->normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[2] = tr->normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		pParticle->m_uchStartSize = enginerandom->RandomInt(4, 8);
+		pParticle->m_uchEndSize = pParticle->m_uchStartSize * 4.0f;
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(2.0f, 24.0f);
+		pParticle->m_vecVelocity[2] = enginerandom->RandomFloat(-2.0f, 2.0f);
+		pParticle->m_uchStartAlpha = enginerandom->RandomInt(100, 200);
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(0, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+		colorRamp = enginerandom->RandomFloat(0.5f, 1.25f);
+		pParticle->m_uchColor[0] = FX_MIN(1.0f, fleckColor[0] * colorRamp) * 255.0f;
+		pParticle->m_uchColor[1] = FX_MIN(1.0f, fleckColor[1] * colorRamp) * 255.0f;
+		pParticle->m_uchColor[2] = FX_MIN(1.0f, fleckColor[2] * colorRamp) * 255.0f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002e6e0 size=0x21
 namespace lifted {
 extern char g_1022555c;
@@ -19480,6 +19777,84 @@ void * CUnknown1002e6e0::sub_1002e6e0(int a0)
 // FUNCTION: 0x1002ebc0 size=0x1
 void sub_1002ebc0()
 {
+}
+// END FUNCTION
+
+// FUNCTION: 0x1002f480 size=0x1ac
+#include "engineclient.h"
+#include "Vector.h"
+
+struct SP_1002f480
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char pad37;
+	float m_flRollDelta;	// 0x38
+};
+struct Emit_1002f480
+{
+	void sub_10118080(const Vector &origin);
+	char sub_101180b0(const char *name);
+	SP_1002f480 *sub_101180c0(int size, char mat, const Vector &offset);
+	void sub_10117fe0();
+};
+struct Ptr_1002f480
+{
+	Emit_1002f480 *m_p;
+	Emit_1002f480 *operator->() const { return m_p; }
+	~Ptr_1002f480() { if (m_p) m_p->sub_10117fe0(); }
+};
+extern void sub_10118160(Ptr_1002f480 *out, const char *name);
+
+static inline float RandomFloat_1002f480(float a, float b) { return enginerandom->RandomFloat(a, b); }
+static inline int RandomInt_1002f480(int a, int b) { return enginerandom->RandomInt(a, b); }
+
+// TARGET: sub_1002f480
+void sub_1002f480(Vector &origin, Vector &normal)
+{
+	Ptr_1002f480 pSimple;
+	sub_10118160(&pSimple, "FX_Blood");
+	pSimple->sub_10118080(origin);
+
+	char hMaterial = pSimple->sub_101180b0("effects/blood2");
+
+	Vector dir;
+	dir[0] = normal[0] + RandomFloat_1002f480(-1.0f, 1.0f);
+	dir[1] = normal[1] + RandomFloat_1002f480(-1.0f, 1.0f);
+	dir[2] = normal[2] + RandomFloat_1002f480(-1.0f, 1.0f);
+	VectorNormalize(dir);
+
+	for (int i = 0; i < 4; i++)
+	{
+		SP_1002f480 *pParticle = pSimple->sub_101180c0(0x3c, hMaterial, origin);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = RandomFloat_1002f480(0.5f, 0.9f);
+		float speed = RandomFloat_1002f480(4.0f, 16.0f) * i;
+		pParticle->m_vecVelocity = dir * speed;
+		pParticle->m_vecVelocity[2] += RandomFloat_1002f480(4.0f, 8.0f);
+		pParticle->m_uchColor[0] = 255;
+		pParticle->m_uchColor[1] = 0;
+		pParticle->m_uchColor[2] = 0;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = 2;
+		pParticle->m_uchEndSize = 8;
+		pParticle->m_flRoll = RandomInt_1002f480(0, 360);
+		pParticle->m_flRollDelta = RandomFloat_1002f480(-4.0f, 4.0f);
+	}
 }
 // END FUNCTION
 
@@ -20386,6 +20761,19 @@ extern char g_102eb748;
 int sub_10032720()
 {
     return (int)&lifted::g_102eb748;
+}
+// END FUNCTION
+
+// FUNCTION: 0x10032780 size=0x36
+#include "C_TEBaseBeam.h"
+
+IClientNetworkable *_C_TEBaseBeam_CreateObject(int entnum, int serialNum)
+{
+	C_TEBaseBeam *pRet = new C_TEBaseBeam;
+	if (!pRet)
+		return 0;
+	pRet->vfunc12(entnum, serialNum);
+	return pRet;
 }
 // END FUNCTION
 
@@ -23954,6 +24342,19 @@ int sub_1003dd60()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003ddc0 size=0x36
+#include "C_TEParticleSystem.h"
+
+IClientNetworkable *_C_TEParticleSystem_CreateObject(int entnum, int serialNum)
+{
+	C_TEParticleSystem *pRet = new C_TEParticleSystem;
+	if (!pRet)
+		return 0;
+	pRet->vfunc12(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003de60 size=0x8f
 #include "RecvTable.h"
 extern RecvTable g_103eaf70;
@@ -27348,6 +27749,321 @@ void sub_100468f0(Vector &position, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10046fb0 size=0x9ca
+#include "engineclient.h"
+#include "Vector.h"
+#include "CSmartPtr.h"
+#include "ConVar.h"
+
+void *__cdecl operator new(unsigned int);
+
+struct TP_10046fb0
+{
+	char pad[0x18];
+	float m_flDieTime;	// 0x18
+	float m_flLifetime;	// 0x1c
+	Vector m_vecVelocity;	// 0x20
+	float m_flLength;	// 0x2c
+	float m_flWidth;	// 0x30
+	float m_flColor[4];	// 0x34
+};
+
+struct FP_10046fb0
+{
+	char pad[0x18];
+	unsigned char m_uchColor[3];	// 0x18
+	unsigned char m_uchSize;	// 0x1b
+	int m_pad1c;
+	int m_pad20;
+	float m_flDieTime;	// 0x24
+	float m_flLifetime;	// 0x28
+	Vector m_vecVelocity;	// 0x2c
+};
+
+struct SP_10046fb0
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char m_pad37;
+	float m_flRollDelta;	// 0x38
+};
+
+struct DLight_10046fb0
+{
+	int m_unk0;
+	Vector origin;	// 0x04
+	float radius;	// 0x10
+	unsigned char r, g, b, exponent;	// 0x14
+	float die;	// 0x18
+};
+
+union MatHandle_10046fb0
+{
+	void *p;
+	char c;
+};
+
+struct Emit_10046fb0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual void Setup(const Vector &, const Vector *, float, float, float, float, float, int);
+	char m_pad[0xe0 - 4];
+	float m_flGravity;	// 0xe0
+	int m_pade4;
+	int m_pade8;
+	int m_nFlags;	// 0xec
+	void sub_10117fd0();
+	void sub_10117fe0();
+	void sub_10118080(const Vector &origin);
+	void *sub_101180b0(const char *name);
+	void *sub_101180c0(int size, void *mat, const Vector &offset);
+	Emit_10046fb0 *sub_10045eb0(const char *name);
+	Emit_10046fb0 *sub_1002e6e0(const char *name);
+};
+
+struct TrailPtr_10046fb0
+{
+	Emit_10046fb0 *m_p;
+	TrailPtr_10046fb0(Emit_10046fb0 *p) { m_p = 0; sub_10049000(p); }
+	~TrailPtr_10046fb0() { if (m_p) m_p->sub_10117fe0(); }
+	void sub_10049000(Emit_10046fb0 *p);
+	Emit_10046fb0 *operator->() const { return m_p; }
+};
+
+struct FleckPtr_10046fb0
+{
+	Emit_10046fb0 *m_p;
+	FleckPtr_10046fb0(Emit_10046fb0 *p) { m_p = 0; sub_1002f630(p); }
+	~FleckPtr_10046fb0() { if (m_p) m_p->sub_10117fe0(); }
+	void sub_1002f630(Emit_10046fb0 *p);
+	Emit_10046fb0 *operator->() const { return m_p; }
+};
+
+extern CSmartPtr<Emit_10046fb0> sub_10118160(const char *name);
+extern ConVar g_105fb298;
+
+static inline Emit_10046fb0 *CreateTrail_10046fb0(const char *name)
+{
+	Emit_10046fb0 *p = (Emit_10046fb0 *)operator new(0xf4);
+	return p ? p->sub_10045eb0(name) : 0;
+}
+
+static inline Emit_10046fb0 *CreateFleck_10046fb0(const char *name)
+{
+	Emit_10046fb0 *p = (Emit_10046fb0 *)operator new(0xec);
+	return p ? p->sub_1002e6e0(name) : 0;
+}
+
+void sub_10046fb0(const Vector &pos, const Vector &normal, bool bExplosive)
+{
+	Vector offset = pos + (normal * 2.0f);
+
+	TrailPtr_10046fb0 pSparkEmitter = CreateTrail_10046fb0("FX_EnergySplash 1");
+	FleckPtr_10046fb0 pFleckEmitter = CreateFleck_10046fb0("FX_EnergySplash 2");
+
+	if (!pSparkEmitter.m_p || !pFleckEmitter.m_p)
+		return;
+
+	MatHandle_10046fb0 hMaterial;
+	hMaterial.c = (char)(int)pSparkEmitter->sub_101180b0("effects/energysplash");
+
+	pSparkEmitter->Setup(offset, &normal, 0.7f, 128.0f, 160.0f, 800.0f, 0.3f, 1);
+	pSparkEmitter->sub_10118080(offset);
+
+	Vector dir;
+	int numSparks = enginerandom->RandomInt(2, 4);
+
+	TP_10046fb0 *pParticle;
+	int i;
+	for (i = 0; i < numSparks; i++)
+	{
+		pParticle = (TP_10046fb0 *)pSparkEmitter->sub_101180c0(sizeof(TP_10046fb0), hMaterial.p, offset);
+		if (pParticle == 0)
+			break;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flWidth = enginerandom->RandomFloat(5.0f, 10.0f);
+		pParticle->m_flLength = enginerandom->RandomFloat(0.05f, 0.1f);
+		pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 2.0f);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128.0f, 160.0f);
+
+		pParticle->m_flColor[0] = 1.0f;
+		pParticle->m_flColor[1] = 1.0f;
+		pParticle->m_flColor[2] = 1.0f;
+		pParticle->m_flColor[3] = 1.0f;
+	}
+
+	hMaterial.c = (char)(int)pFleckEmitter->sub_101180b0("effects/energyball");
+	numSparks = enginerandom->RandomInt(2, 4);
+	FP_10046fb0 *pBallParticle;
+
+	pFleckEmitter->Setup(offset, &normal, 0.7f, 128.0f, 160.0f, 800.0f, 0.3f, 0);
+	pFleckEmitter->sub_10118080(offset);
+
+	for (i = 0; i < numSparks; i++)
+	{
+		pBallParticle = (FP_10046fb0 *)pFleckEmitter->sub_101180c0(sizeof(FP_10046fb0), hMaterial.p, offset);
+		if (pBallParticle == 0)
+			break;
+
+		pBallParticle->m_flLifetime = 0.0f;
+		pBallParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 2.0f);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		pBallParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128.0f, 160.0f);
+
+		pBallParticle->m_uchColor[0] = 255;
+		pBallParticle->m_uchColor[1] = 255;
+		pBallParticle->m_uchColor[2] = 255;
+
+		pBallParticle->m_uchSize = enginerandom->RandomFloat(1, 3);
+	}
+
+	CSmartPtr<Emit_10046fb0> pSparkEmitter2 = CreateTrail_10046fb0("FX_EnergySplash 3");
+	if (!pSparkEmitter2)
+		return;
+
+	hMaterial.c = (char)(int)pSparkEmitter2->sub_101180b0("effects/energysplash");
+
+	pSparkEmitter2->sub_10118080(offset);
+	pSparkEmitter2->m_flGravity = 400.0f;
+	pSparkEmitter2->m_nFlags |= 1;
+
+	numSparks = enginerandom->RandomInt(8, 16);
+
+	for (i = 0; i < numSparks; i++)
+	{
+		pParticle = (TP_10046fb0 *)pSparkEmitter2->sub_101180c0(sizeof(TP_10046fb0), hMaterial.p, offset);
+		if (pParticle == 0)
+			break;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flWidth = enginerandom->RandomFloat(2.0f, 4.0f);
+		pParticle->m_flLength = enginerandom->RandomFloat(0.02f, 0.03f);
+		pParticle->m_flDieTime = enginerandom->RandomFloat(0.1f, 0.2f);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.7f, 0.7f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128.0f, 160.0f);
+
+		pParticle->m_flColor[0] = 1.0f;
+		pParticle->m_flColor[1] = 1.0f;
+		pParticle->m_flColor[2] = 1.0f;
+		pParticle->m_flColor[3] = 1.0f;
+	}
+
+	CSmartPtr<Emit_10046fb0> pSimple = sub_10118160("FX_EnergySplash 4");
+	pSimple->sub_10118080(offset);
+
+	SP_10046fb0 *sParticle = (SP_10046fb0 *)pSimple->sub_101180c0(sizeof(SP_10046fb0), pSimple->sub_101180b0("sprites/rico1"), offset);
+	if (sParticle)
+	{
+		sParticle->m_flLifetime = 0.0f;
+		sParticle->m_flDieTime = 0.2f;
+
+		sParticle->m_vecVelocity.Init();
+
+		sParticle->m_uchColor[0] = 128;
+		sParticle->m_uchColor[1] = 128;
+		sParticle->m_uchColor[2] = 255;
+		sParticle->m_uchStartAlpha = enginerandom->RandomInt(128, 255);
+		sParticle->m_uchEndAlpha = 0;
+		sParticle->m_uchStartSize = enginerandom->RandomInt(32, 64);
+		sParticle->m_uchEndSize = 0;
+		sParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		sParticle->m_flRollDelta = enginerandom->RandomFloat(1.0f, 4.0f);
+	}
+
+	Vector sOffs;
+
+	sOffs[0] = offset[0] + enginerandom->RandomFloat(-4.0f, 4.0f);
+	sOffs[1] = offset[1] + enginerandom->RandomFloat(-4.0f, 4.0f);
+	sOffs[2] = offset[2];
+
+	sParticle = (SP_10046fb0 *)pSimple->sub_101180c0(sizeof(SP_10046fb0), pSimple->sub_101180b0("particle/particle_noisesphere"), sOffs);
+	if (sParticle)
+	{
+		sParticle->m_flLifetime = 0.0f;
+		sParticle->m_flDieTime = 1.0f;
+
+		sParticle->m_vecVelocity.Init();
+
+		sParticle->m_vecVelocity[2] = 16.0f;
+
+		sParticle->m_vecVelocity[0] = enginerandom->RandomFloat(-16.0f, 16.0f);
+		sParticle->m_vecVelocity[1] = enginerandom->RandomFloat(-16.0f, 16.0f);
+
+		sParticle->m_uchColor[0] = 140;
+		sParticle->m_uchColor[1] = 170;
+		sParticle->m_uchColor[2] = 220;
+		sParticle->m_uchStartAlpha = enginerandom->RandomInt(64, 96);
+		sParticle->m_uchEndAlpha = 0;
+		sParticle->m_uchStartSize = enginerandom->RandomInt(4, 8);
+		sParticle->m_uchEndSize = sParticle->m_uchStartSize * 4.0f;
+		sParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		sParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+	}
+
+	if (g_105fb298.GetInt())
+	{
+		DLight_10046fb0 *dl = (DLight_10046fb0 *)effects->CL_AllocDlight(0);
+
+		dl->origin = offset;
+		dl->r = dl->g = dl->b = 250;
+		dl->radius = enginerandom->RandomFloat(16, 32);
+		dl->die = engine->Time(0) + 0.001;
+	}
+
+	if (bExplosive)
+	{
+		Vector dir;
+		Vector normal(0, 0, 1);
+
+		CSmartPtr<Emit_10046fb0> pSmokeEmitter = sub_10118160("FX_EnergySplash 4");
+		pSmokeEmitter->sub_10118080(offset);
+		MatHandle_10046fb0 hSphereMaterial;
+		hSphereMaterial.c = (char)(int)pSmokeEmitter->sub_101180b0("particle/particle_noisesphere");
+		SP_10046fb0 *pParticle = (SP_10046fb0 *)pSmokeEmitter->sub_101180c0(sizeof(SP_10046fb0), hSphereMaterial.p, offset);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = 0.25f;
+		pParticle->m_uchStartSize = 32;
+		pParticle->m_uchEndSize = 128;
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.4f, 0.4f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.4f, 0.4f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(0, 0.6f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(2.0f, 24.0f);
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+		pParticle->m_uchColor[0] = 128;
+		pParticle->m_uchColor[1] = 255;
+		pParticle->m_uchColor[2] = 128;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10047980 size=0x2fc
 #include "engineclient.h"
 #include "Vector.h"
@@ -27458,6 +28174,263 @@ void sub_10047980(Vector &position, Vector &normal)
 		pSimple.m_p->sub_10117fe0();
 	if (sparkEmitter.m_p)
 		sparkEmitter.m_p->sub_10117fe0();
+}
+// END FUNCTION
+
+// FUNCTION: 0x10048760 size=0x884
+#include "engineclient.h"
+#include "Vector.h"
+#include "CSmartPtr.h"
+
+extern "C" int rand(void);
+void *__cdecl operator new(unsigned int);
+
+struct SP_10048760
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char m_pad37;
+	float m_flRollDelta;	// 0x38
+};
+
+struct TP_10048760
+{
+	char pad[0x18];
+	float m_flDieTime;	// 0x18
+	float m_flLifetime;	// 0x1c
+	Vector m_vecVelocity;	// 0x20
+	float m_flLength;	// 0x2c
+	float m_flWidth;	// 0x30
+	float m_flColor[4];	// 0x34
+};
+
+struct DLight_10048760
+{
+	int m_unk0;
+	Vector origin;	// 0x04
+	float radius;	// 0x10
+	unsigned char r, g, b, exponent;	// 0x14
+	float die;	// 0x18
+};
+
+union MatHandle_10048760
+{
+	void *p;
+	char c;
+};
+
+struct Emit_10048760
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual void Setup(const Vector &, const Vector *, float, float, float, float, float, int);
+	char m_pad[0xe0 - 4];
+	float m_flGravity;	// 0xe0
+	void sub_10117fd0();
+	void sub_10117fe0();
+	void sub_10118080(const Vector &origin);
+	void *sub_101180b0(const char *name);
+	void *sub_101180c0(int size, void *mat, const Vector &offset);
+	Emit_10048760 *sub_10045eb0(const char *name);
+};
+
+extern CSmartPtr<Emit_10048760> sub_10118160(const char *name);
+
+static inline Emit_10048760 *CreateTrail_10048760(const char *name)
+{
+	Emit_10048760 *p = (Emit_10048760 *)operator new(0xf4);
+	return p ? p->sub_10045eb0(name) : 0;
+}
+
+void sub_10048760(Vector &origin, Vector &normal)
+{
+	Vector offset = origin + (normal * 2.0f);
+	Vector dir;
+	int i;
+
+	CSmartPtr<Emit_10048760> pSmokeEmitter = sub_10118160("FX_ConcussiveExplosion 1");
+	pSmokeEmitter->sub_10118080(offset);
+	MatHandle_10048760 hSphereMaterial;
+	hSphereMaterial.c = (char)(int)pSmokeEmitter->sub_101180b0("particle/particle_noisesphere");
+
+	for (i = 0; i < 16; i++)
+	{
+		SP_10048760 *pParticle = (SP_10048760 *)pSmokeEmitter->sub_101180c0(0x3c, hSphereMaterial.p, offset);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(0.2f, 0.4f);
+		pParticle->m_uchStartSize = enginerandom->RandomInt(4, 8);
+		pParticle->m_uchEndSize = enginerandom->RandomInt(32, 64);
+
+		dir[0] = enginerandom->RandomFloat(-1.0f, 1.0f);
+		dir[1] = enginerandom->RandomFloat(-1.0f, 1.0f);
+		dir[2] = enginerandom->RandomFloat(-1.0f, 1.0f);
+
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(64.0f, 128.0f);
+		pParticle->m_uchStartAlpha = enginerandom->RandomInt(64, 128);
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-4, 4);
+
+		int colorRamp = enginerandom->RandomFloat(235, 255);
+		pParticle->m_uchColor[0] = colorRamp;
+		pParticle->m_uchColor[1] = colorRamp;
+		pParticle->m_uchColor[2] = colorRamp;
+	}
+
+	for (i = 0; i < 2; i++)
+	{
+		SP_10048760 *pParticle = (SP_10048760 *)pSmokeEmitter->sub_101180c0(0x3c, hSphereMaterial.p, offset);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 2.0f);
+		pParticle->m_uchStartSize = enginerandom->RandomInt(32, 64);
+		pParticle->m_uchEndSize = enginerandom->RandomInt(100, 128);
+
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(16.0f, 32.0f);
+
+		pParticle->m_uchStartAlpha = enginerandom->RandomInt(32, 64);
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+
+		int colorRamp = enginerandom->RandomFloat(235, 255);
+		pParticle->m_uchColor[0] = colorRamp;
+		pParticle->m_uchColor[1] = colorRamp;
+		pParticle->m_uchColor[2] = colorRamp;
+	}
+
+	CSmartPtr<Emit_10048760> pSimple = sub_10118160("FX_ConcussiveExplosion 2");
+	pSimple->sub_10118080(offset);
+
+	SP_10048760 *pParticle = (SP_10048760 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/blueflare1"), offset);
+	if (pParticle)
+	{
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = 0.1f;
+		pParticle->m_vecVelocity.Init();
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+		pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = 128;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = 16;
+		pParticle->m_uchEndSize = 64;
+	}
+
+	pParticle = (SP_10048760 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/blueflare1"), offset);
+	if (pParticle)
+	{
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = 0.2f;
+		pParticle->m_vecVelocity.Init();
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+		pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = 32;
+		pParticle->m_uchStartAlpha = 64;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = 64;
+		pParticle->m_uchEndSize = 128;
+	}
+
+	DLight_10048760 *dl = (DLight_10048760 *)effects->CL_AllocDlight(0);
+	dl->origin = offset;
+	dl->r = dl->g = dl->b = 64;
+	dl->radius = enginerandom->RandomFloat(128, 256);
+	dl->die = engine->Time(0) + 0.1;
+
+	TP_10048760 *pTrailParticle;
+	CSmartPtr<Emit_10048760> pSparkEmitter = CreateTrail_10048760("FX_ConcussiveExplosion 3");
+	MatHandle_10048760 hMaterial;
+	int numSparks;
+
+	if (pSparkEmitter)
+	{
+		hMaterial.c = (char)(int)pSparkEmitter->sub_101180b0("effects/blueflare1");
+		pSparkEmitter->sub_10118080(offset);
+		pSparkEmitter->m_flGravity = 0.0f;
+
+		numSparks = enginerandom->RandomInt(16, 32);
+		for (i = 0; i < numSparks; i++)
+		{
+			pTrailParticle = (TP_10048760 *)pSparkEmitter->sub_101180c0(0x44, hMaterial.p, offset);
+			if (pTrailParticle == 0)
+				return;
+
+			pTrailParticle->m_flLifetime = 0.0f;
+
+			dir[0] = rand() * 6.103702e-5f - 1.0f;
+			dir[1] = rand() * 6.103702e-5f - 1.0f;
+			dir[2] = rand() * 6.103702e-5f - 1.0f;
+
+			pTrailParticle->m_flWidth = enginerandom->RandomFloat(1.0f, 2.0f);
+			pTrailParticle->m_flLength = enginerandom->RandomFloat(0.01f, 0.1f);
+			pTrailParticle->m_flDieTime = enginerandom->RandomFloat(0.1f, 0.2f);
+
+			pTrailParticle->m_vecVelocity = dir * enginerandom->RandomFloat(800, 1000);
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.0f);
+			pTrailParticle->m_flColor[0] = colorRamp;
+			pTrailParticle->m_flColor[1] = colorRamp;
+			pTrailParticle->m_flColor[2] = 1.0f;
+			pTrailParticle->m_flColor[3] = 1.0f;
+		}
+	}
+
+	CSmartPtr<Emit_10048760> pCollisionEmitter = CreateTrail_10048760("FX_ConcussiveExplosion 4");
+
+	if (pCollisionEmitter)
+	{
+		pCollisionEmitter->Setup(offset, 0, 0, 384.0f, 1800.0f, -400, 0.3f, 4);
+		pCollisionEmitter->sub_10118080(offset);
+
+		numSparks = enginerandom->RandomInt(8, 16);
+		hMaterial.c = (char)(int)pCollisionEmitter->sub_101180b0("effects/blueflare1");
+
+		for (i = 0; i < numSparks; i++)
+		{
+			pTrailParticle = (TP_10048760 *)pCollisionEmitter->sub_101180c0(0x44, hMaterial.p, offset);
+			if (pTrailParticle == 0)
+				return;
+
+			pTrailParticle->m_flLifetime = 0.0f;
+
+			dir[0] = rand() * 6.103702e-5f - 1.0f;
+			dir[1] = rand() * 6.103702e-5f - 1.0f;
+			dir[2] = rand() * 6.103702e-5f - 1.0f;
+			dir[2] = enginerandom->RandomFloat(0.0f, 0.75f);
+
+			pTrailParticle->m_flWidth = enginerandom->RandomFloat(1.0f, 2.0f);
+			pTrailParticle->m_flLength = enginerandom->RandomFloat(0.01f, 0.1f);
+			pTrailParticle->m_flDieTime = enginerandom->RandomFloat(0.2f, 1.0f);
+
+			pTrailParticle->m_vecVelocity = dir * enginerandom->RandomFloat(128, 512);
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.0f);
+			pTrailParticle->m_flColor[0] = colorRamp;
+			pTrailParticle->m_flColor[1] = colorRamp;
+			pTrailParticle->m_flColor[2] = 1.0f;
+			pTrailParticle->m_flColor[3] = 1.0f;
+		}
+	}
 }
 // END FUNCTION
 
@@ -30251,6 +31224,42 @@ void sub_10054cb0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10054e20 size=0x141
+#include "CHudDialog.h"
+#include "ScopeTrace.h"
+#include "utlvector.h"
+#include <string.h>
+
+struct DialogHistEntry
+{
+	int a;
+	char *text;
+};
+
+// TARGET: CHudDialog::sub_10054e20
+void CHudDialog::sub_10054e20()
+{
+	ScopeTrace st("CHudDialog::ClearHistory", g_102de300);
+	memset(m_iOptionA, 0, sizeof(m_iOptionA));
+	memset(m_szItems, 0, sizeof(m_szItems));
+	memset(m_iItemFlags, 0, sizeof(m_iItemFlags));
+	memset(m_szText, 0, sizeof(m_szText));
+	memset(m_szOptions, 0, sizeof(m_szOptions));
+	memset(m_iItemType, 0, sizeof(m_iItemType));
+	memset(m_iOptionB, 0, sizeof(m_iOptionB));
+	memset(m_iOptionA, 0, sizeof(m_iOptionA));
+	m_nItems = 0;
+	m_nOptions = 0;
+	while (m_n184 != 0)
+	{
+		CUtlVector<DialogHistEntry> &hist = *(CUtlVector<DialogHistEntry> *)&m_n178;
+		delete hist[0].text;
+		hist.Remove(0);
+	}
+	sub_10054bd0(0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10055360 size=0x8b
 #include "CHudDialog.h"
 #include "ScopeTrace.h"
@@ -31991,6 +33000,64 @@ int CHUDSprite::sub_100593e0(const wrect_100593e0 *a, const wrect_100593e0 *b, w
 	if (out->m2 < out->m3)
 		return 1;
 	return 0;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100594b0 size=0x169
+#include "CHUDSprite.h"
+#include "ScopeTrace.h"
+
+struct wrect_100593e0
+{
+	int left, right, top, bottom;
+};
+
+struct IHudMatDim
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual int GetMappingWidth();
+	virtual int GetMappingHeight();
+};
+
+// TARGET: CHUDSprite::sub_100594b0
+void CHUDSprite::sub_100594b0(float *pfLeft, float *pfRight, float *pfTop, float *pfBottom, int *pw, int *ph, void *rect)
+{
+	ScopeTrace st("CHUDSprite::AdjustSubRect", g_102de300);
+	wrect_100593e0 rc;
+	float f;
+
+	rc.left = m_unk08;
+	rc.top = m_unk0c;
+	rc.right = m_unk08 + *pw;
+	rc.bottom = m_unk0c + *ph;
+
+	wrect_100593e0 *prcSubRect = (wrect_100593e0 *)rect;
+	if (prcSubRect)
+	{
+		prcSubRect->left += m_unk08;
+		prcSubRect->right += m_unk08;
+		prcSubRect->top += m_unk0c;
+		prcSubRect->bottom += m_unk0c;
+		sub_100593e0(prcSubRect, &rc, &rc);
+	}
+
+	*pw = rc.right - rc.left;
+	*ph = rc.bottom - rc.top;
+
+	if (m_unk18 < 0)
+		m_unk18 = ((IHudMatDim *)m_unk04)->GetMappingWidth();
+	f = 1.0 / (float)m_unk18;
+	*pfLeft = ((float)rc.left + 0.5) * f;
+	*pfRight = ((float)rc.right - 0.5) * f;
+
+	if (m_unk1c < 0)
+		m_unk1c = ((IHudMatDim *)m_unk04)->GetMappingHeight();
+	f = 1.0 / (float)m_unk1c;
+	*pfTop = ((float)rc.top + 0.5) * f;
+	*pfBottom = ((float)rc.bottom - 0.5) * f;
 }
 // END FUNCTION
 
@@ -43039,6 +44106,52 @@ int sub_1007e4b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007e960 size=0x1fd
+#include "C_BaseEntity.h"
+#include "CTraceFilterSimple.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "ConVar.h"
+#include "engineclient.h"
+
+struct ArgV { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual int vfunc7(); };
+extern ConVar g_103edd98;
+void sub_101659b0(void *, void *, int, int, int, int, float);
+
+#define S(n) virtual void s##n();
+#define S10(p) S(p##0) S(p##1) S(p##2) S(p##3) S(p##4) S(p##5) S(p##6) S(p##7) S(p##8) S(p##9)
+struct EntSlots { S10(0) S10(1) S10(2) S10(3) S10(4) S10(5) S10(6) S10(7) S10(8) S10(9) S10(10) S10(11) S10(12) S10(13) S(140) S(141) S(142) S(143) S(144) S(145) S(146) S(147) S(148) virtual void s149(CGameTrace *, int); };
+struct EntOrigin { S10(0) S10(1) S10(2) S10(3) S(40) S(41) S(42) virtual const Vector &vfunc43(); };
+
+static __forceinline void UTIL_TraceLine(const Vector &vecAbsStart, const Vector &vecAbsEnd, unsigned int mask, const void *ignore, int collisionGroup, CGameTrace *ptr)
+{
+	Ray_t ray;
+	ray.InitInline(vecAbsStart, vecAbsEnd);
+	CTraceFilterSimple traceFilter;
+	traceFilter.sub_1004b5c0(ignore, collisionGroup);
+	enginetrace->vfunc4((int)&ray, mask, &traceFilter, (int)ptr);
+	if (g_103edd98.GetBool())
+		sub_101659b0(&ptr->m_startpos, &ptr->m_endpos, 0xff, 0, 0, 1, -1.0f);
+}
+
+// TARGET: C_BaseEntity::sub_1007e960
+void C_BaseEntity::sub_1007e960(void *pArg)
+{
+	if (((ArgV *)((char *)pArg + 0xc))->vfunc7() & 8)
+		return;
+	sub_1009fa70();
+	CGameTrace tr;
+	Vector dir = *(Vector *)((char *)this + 0xb4);
+	VectorNormalize(dir);
+	Vector off = dir * 32.0f;
+	const Vector &org = ((EntOrigin *)this)->vfunc43();
+	Vector start;
+	start = org - off;
+	UTIL_TraceLine(start, start + dir * 64.0f, 0x400b, this, 0, &tr);
+	((EntSlots *)this)->s149(&tr, 0x40);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007eb60 size=0x7b
 #include "CGlobalVarsBase.h"
 #include "C_BaseEntity.h"
@@ -43053,6 +44166,81 @@ void C_BaseEntity::sub_1007eb60()
 		float *s = (float *)((char *)this + 0xb4);
 		sub_100a2220(Vector(s[0] * 0.5f, s[1] * 0.5f, s[2] * 0.5f));
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x1007ebe0 size=0x1f4
+#include "C_BasePlayer.h"
+#include "CGlobalVarsBase.h"
+#include "CBaseEntityList.h"
+#include "Vector.h"
+
+class Vt_1007ebe0 : public C_BaseEntity
+{
+public:
+	virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123();
+	virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127();
+	virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131();
+	virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135();
+	virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139();
+	virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+	virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147();
+	virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151();
+};
+
+struct View_1007ebe0
+{
+	char m_pad0[0xb4];
+	Vector m_absVelocity;	// 0xb4
+	char m_pad1[0x640 - 0xc0];
+	float m_fl640;
+	char m_pad2[0xfd8 - 0x644];
+	float m_flfd8;
+	char m_pad3[0x10e0 - 0xfdc];
+	unsigned int m_hEntity;
+	char m_b10e4;
+};
+
+// TARGET: C_BasePlayer::sub_1007ebe0
+void C_BasePlayer::sub_1007ebe0(C_BaseEntity *pEntity)
+{
+	View_1007ebe0 *v = (View_1007ebe0 *)this;
+	if (pEntity == g_pEntityList->sub_1007aca0(&v->m_hEntity))
+		return;
+
+	if (v->m_flfd8 < gpGlobals->curtime)
+	{
+		sub_1009fa70();
+		if (v->m_absVelocity.Length() > 100.0f)
+			v->m_flfd8 = gpGlobals->curtime + 1.0;
+	}
+	sub_1009fa70();
+	Vector vel;
+	vel = v->m_absVelocity;
+	vel.z *= 0.45;
+	if (!v->m_b10e4)
+	{
+		if (vel.Length() <= 60.0f)
+			v->m_b10e4 = 1;
+	}
+	if (sub_100a2450() & 1)
+	{
+		sub_1009fa70();
+		Vector s;
+		s.x = v->m_absVelocity.x * 0.8f;
+		s.y = v->m_absVelocity.y * 0.8f;
+		s.z = v->m_absVelocity.z * 0.8f;
+		sub_100a2220(s);
+	}
+	else
+		((Vt_1007ebe0 *)this)->v151();
+	sub_1009fa70();
+	double f = v->m_absVelocity.Length() * 0.005;
+	v->m_fl640 = (float)f;
+	if (f > 1.0)
+		v->m_fl640 = 1.0f;
+	else if (f < 0.5)
+		v->m_fl640 = 0;
 }
 // END FUNCTION
 
@@ -43156,6 +44344,19 @@ extern char g_104867c8;
 int sub_1007f300()
 {
     return (int)&lifted::g_104867c8;
+}
+// END FUNCTION
+
+// FUNCTION: 0x1007f360 size=0x39
+#include "C_BaseParticleEntity.h"
+
+IClientNetworkable *_C_BaseParticleEntity_CreateObject(int entnum, int serialNum)
+{
+	C_BaseParticleEntity *pRet = new C_BaseParticleEntity;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
 }
 // END FUNCTION
 
@@ -50421,6 +51622,75 @@ int __cdecl sub_10090790(const char *name, NameStruct *pStruct)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100907f0 size=0x158
+#include <math.h>
+#include "Vector.h"
+
+struct matrix3x4_view { float m[12]; };
+void sub_10108450(const matrix3x4_view *pIn, matrix3x4_view *pOut);
+void sub_10108a50(const matrix3x4_view *pIn1, const matrix3x4_view *pIn2, matrix3x4_view *pOut);
+void sub_10107e40(const matrix3x4_view *pMatrix, float *pQuat, Vector &pPos);
+
+struct StudioBone100907f0
+{
+	int sznameindex;
+	int parent;
+	char pad[0xa0 - 8];
+};
+
+struct StudioHdr100907f0
+{
+	char m_pad[0xf0];
+	int numbones;		// 0xf0
+	int boneindex;		// 0xf4
+	StudioBone100907f0 *pBone(int i) const { return (StudioBone100907f0 *)((char *)this + boneindex) + i; }
+};
+
+struct BoneAccessor100907f0 { matrix3x4_view *m_pBones; };
+
+struct BoneInfo100907f0
+{
+	float m_flDist;		// 0x00
+	Vector m_pos;		// 0x04
+	float m_quat[4];	// 0x10
+	float m_pad[2];		// 0x20..0x28
+};
+
+// TARGET: sub_100907f0
+void __cdecl sub_100907f0(BoneAccessor100907f0 *pBones, StudioHdr100907f0 *pHdr, BoneInfo100907f0 *pInfo)
+{
+	int n = pHdr->numbones;
+	int i;
+	for (i = 0; i < n; i++)
+		pInfo[i].m_flDist = 0.0f;
+
+	for (i = 0; i < n; i++)
+	{
+		int parent = pHdr->pBone(i)->parent;
+		if (parent < 0)
+		{
+			sub_10107e40(&pBones->m_pBones[i], pInfo[i].m_quat, pInfo[i].m_pos);
+		}
+		else
+		{
+			matrix3x4_view inv, local;
+			sub_10108450(&pBones->m_pBones[parent], &inv);
+			sub_10108a50(&inv, &pBones->m_pBones[i], &local);
+			sub_10107e40(&local, pInfo[i].m_quat, pInfo[i].m_pos);
+			float d = pInfo[i].m_pos.LengthSqr();
+			if (d > pInfo[parent].m_flDist)
+				pInfo[parent].m_flDist = d;
+		}
+	}
+
+	for (i = 0; i < n; i++)
+	{
+		if (pInfo[i].m_flDist > 0.0f)
+			pInfo[i].m_flDist = (float)sqrt(pInfo[i].m_flDist);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10090b70 size=0x1b6
 #include "C_BaseAnimating.h"
 #include "CGlobalVarsBase.h"
@@ -51174,6 +52444,106 @@ void C_BaseAnimating::sub_100948d0(int a)
 	*(Block10 *)((char *)this + 0x478) = *(Block10 *)((char *)this + 0x420);
 	*(int *)((char *)this + 0x474) = *(int *)((char *)this + 0x41c);
 	*(Block10 *)((char *)this + 0x4a0) = *(Block10 *)((char *)this + 0x448);
+}
+// END FUNCTION
+
+// FUNCTION: 0x10094930 size=0x1e1
+#include "C_BaseAnimating.h"
+#include "CGlobalVarsBase.h"
+#include "matrix3x4_t.h"
+#include "QAngle.h"
+#include "Vector.h"
+
+#define F(T,off) (*(T*)((char*)this+(off)))
+
+struct CollView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual int GetSolid();
+};
+
+struct CBoneAccessor
+{
+	const C_BaseAnimating *m_pAnimating;
+	matrix3x4_t *m_pBones;
+	int m_ReadableBones;
+	int m_WritableBones;
+};
+
+void *sub_10125690(void *, void *, void *, int, CBoneAccessor *, void *, float);
+void sub_101094b0(const QAngle &, const Vector &, matrix3x4_t *);
+
+struct ActView
+{
+	int sub_10095bc0(const char *);
+};
+
+extern int g_1049c4d4;
+
+namespace block_10094930
+{
+	struct CBaseAnimUnit : C_BaseAnimating
+	{
+		void sub_100922c0();
+	};
+	void CBaseAnimUnit::sub_100922c0()
+	{
+		*(int *)((char *)this + 0x6dc) = g_1049c4d4 - 1;
+		*(int *)((char *)this + 0x6e0) = g_1049c4d4 - 1;
+	}
+}
+using namespace block_10094930;
+
+// TARGET: C_BaseAnimating::sub_10094930
+void C_BaseAnimating::sub_10094930()
+{
+	void *pStudioHdr = (void *)sub_1008f900(-1);
+	if (!pStudioHdr)
+		return;
+	if (F(int, 0x6b0))
+		return;
+	if (F(char, 0x6b8))
+		return;
+
+	F(char, 0x6b8) = 1;
+	F(Vector, 0x6bc) = *(Vector *)&vfunc52();
+	F(Vector, 0x6c8) = *(Vector *)&vfunc53();
+
+	int oldSolid = ((CollView *)((char *)this + 0xc))->GetSolid();
+	sub_1009fc60(4, 0);
+
+	F(float, 0x640) = 1.0f;
+
+	matrix3x4_t bones[350];
+	float flTime = gpGlobals->curtime - 0.1f;
+	vfunc73();
+	SetupBones(bones, 0x15e, 0xfffc, flTime, 0);
+
+	((CBaseAnimUnit *)this)->sub_100922c0();
+	vfunc73();
+	SetupBones(0, -1, 0xfffc, gpGlobals->curtime, 0);
+
+	CBoneAccessor prevBones;
+	prevBones.m_pAnimating = 0;
+	prevBones.m_pBones = bones;
+
+	void *pRag = sub_10125690(this, pStudioHdr, &F(int, 0x514), F(int, 0x520), &prevBones, &F(char, 0x6e4), gpGlobals->curtime - flTime);
+	F(void *, 0x6b0) = pRag;
+
+	if (F(char, 0x6d4) && pRag)
+	{
+		matrix3x4_t mat;
+		sub_101094b0(GetAbsAngles(), GetAbsOrigin(), &mat);
+		vfunc134(*(int *)((char *)pStudioHdr + 0xf0), mat, &F(char, 0x6e4));
+	}
+
+	sub_1009fc60(oldSolid, 0);
+
+	F(int, 0x638) = F(int, 0x63c);
+	F(int, 0x63c) = ((ActView *)this)->sub_10095bc0("ACT_DIERAGDOLL");
+	F(int, 0x634) = F(int, 0x63c);
+	F(float, 0x640) = 0;
 }
 // END FUNCTION
 
@@ -52297,6 +53667,19 @@ extern char g_1049c4fc;
 int sub_10097380()
 {
     return (int)&lifted::g_1049c4fc;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100973e0 size=0x39
+#include "C_BaseAnimatingOverlay.h"
+
+IClientNetworkable *_C_BaseAnimatingOverlay_CreateObject(int entnum, int serialNum)
+{
+	C_BaseAnimatingOverlay *pRet = new C_BaseAnimatingOverlay;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
 }
 // END FUNCTION
 
@@ -58230,6 +59613,101 @@ float __fastcall sub_100aa6d0(C_BasePlayer *pThis)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100aa720 size=0x1af
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "engineclient.h"
+#include "ehandle.h"
+
+void __cdecl sub_10186e20(C_BasePlayer *, bool);
+
+namespace block_100aa720
+{
+	struct CWpnPair
+	{
+		int m_type;
+		int m_val;
+		void sub_100a5280(int v);
+		void sub_100a5290(int v);
+		inline int GetType() const { return m_type; }
+	};
+
+	struct CPlayerUnit : C_BasePlayer
+	{
+		int sub_100aa450();
+	};
+	int CPlayerUnit::sub_100aa450() { return *(int *)((char *)this + 0x1628); }
+}
+using namespace block_100aa720;
+
+struct CPlayerView_100aa720
+{
+	char pad0[0x1614];
+	CWpnPair m_Pair[2];
+	int m_nPair;
+	char pad1628[0x1a08 - 0x1628];
+	CBaseHandle m_hActiveWeapon;
+	inline C_BaseCombatWeapon *GetActiveWeapon() const { return (C_BaseCombatWeapon *)m_hActiveWeapon.Get(); }
+};
+
+// TARGET: C_BasePlayer::sub_100aa720
+void C_BasePlayer::sub_100aa720()
+{
+	CPlayerView_100aa720 *pv = (CPlayerView_100aa720 *)this;
+	if (!((CPlayerUnit *)this)->sub_100aa450())
+	{
+		if (!vfunc148())
+			return;
+		vfunc168((int)vfunc148());
+		int group = 0;
+		int slot = 0;
+		if (vfunc167())
+		{
+			sub_10186e20(this, false);
+			group = vfunc167()->vfunc220();
+			slot = vfunc167()->vfunc221() + 1;
+			if (group >= 3)
+			{
+				group = 0;
+				slot = 0;
+				pv->m_Pair[0].sub_100a5280(1);
+			}
+		}
+		int pass = 0;
+		do
+		{
+			for (; group < 3; slot = 0, group++)
+			{
+				for (; slot < 7; slot++)
+				{
+					C_BaseCombatWeapon *w = vfunc166(group, slot, 0);
+					if (w && w->vfunc176())
+					{
+						vfunc168((int)w);
+						sub_10186e20(this, false);
+						vfunc157(true);
+						return;
+					}
+				}
+			}
+			group = 0;
+			pass++;
+		} while (pass <= 1);
+		pv->m_Pair[pv->m_nPair].sub_100a5290(0);
+		vfunc168((int)vfunc165(pv->m_Pair[pv->m_nPair].GetType() - 1, 0));
+		if (pv->GetActiveWeapon())
+		{
+			sub_10186e20(this, false);
+			vfunc157(true);
+		}
+	}
+	else
+	{
+		engine->vfunc27("VLastDiscipline_Next", 1);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100aaab0 size=0xf1
 #include "CGlobalVarsBase.h"
 #include "CVDmg_t.h"
@@ -60521,6 +61999,69 @@ template <> int ClientClassInit<DT_FuncParticle::ignored>(DT_FuncParticle::ignor
 	};
 	RecvTable.Construct(RecvProps+1, sizeof(RecvProps) / sizeof(RecvProp) - 1, pRecvTableName);
 	return 1;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100b33d0 size=0x18c
+#include "Vector.h"
+#include "Tier1.h"
+
+__declspec(dllimport) void __cdecl DevMsg(const char *, ...);
+
+struct FPPart { float m00, m04, m08, m0c, m10, m14, m18, m1c, m20, m24, m28; int m2c; };
+struct FPBox { float v[4]; Vector mins; Vector maxs; float rest[15]; };
+struct FPEnt { char pad[0x428]; float m428; float m42c, m430, m434, m438, m43c; char pad2[0x470 - 0x440]; FPBox *m470; char pad3[0x47c - 0x474]; int m47c; char pad4[0x4c0 - 0x480]; float m4c0; };
+struct Col { signed char r, g, b, a; };
+
+static inline Vector MulVec(const Vector &a, const Vector &b)
+{
+	Vector res;
+	res.x = a[0] * b.x;
+	res.y = b.y * a[1];
+	res.z = a.z * b.z;
+	return res;
+}
+
+static inline Vector AddVec(const Vector &a, const Vector &b)
+{
+	Vector res;
+	res.x = a[0] + b.x;
+	res.y = a.y + b.y;
+	res.z = a[2] + b.z;
+	return res;
+}
+
+// TARGET: sub_100b33d0
+void sub_100b33d0(Vector *out, int a1, int a2, FPPart *p, bool randomize, int a5, FPEnt *ent)
+{
+	if (!ent)
+		return;
+	Col c;
+	c.a = 0;
+	if (randomize)
+	{
+		int (*rnd)(int, int) = g_101e31a4;
+		c.r = (signed char)rnd(0, 99);
+		c.g = (signed char)rnd(0, 99);
+		c.b = (signed char)rnd(0, 99);
+		p->m2c = *(int *)&c;
+		p->m00 = ent->m42c * p->m00;
+		p->m04 = ent->m430 * p->m04;
+		p->m08 = ent->m434 * p->m08;
+		p->m10 = ent->m438 * p->m10;
+		p->m20 = ent->m43c * p->m20;
+	}
+	p->m28 = ent->m4c0 * ent->m428;
+	*(int *)&c = p->m2c;
+	Vector color(c.r * 0.01f, c.g * 0.01f, c.b * 0.01f);
+	if (ent->m47c != 1)
+	{
+		DevMsg("C_FuncParticle::FuncParticleCallback() particle has no bones\n");
+		return;
+	}
+	FPBox b = *ent->m470;
+	Vector scaled = MulVec(color, b.maxs - b.mins);
+	*out = AddVec(scaled, b.mins);
 }
 // END FUNCTION
 
@@ -63972,6 +65513,20 @@ int sub_100bc6f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bc750 size=0x39
+#define PCDECOMP_C_LIGHTGLOW_CTOR
+#include "C_LightGlow.h"
+
+IClientNetworkable *_C_LightGlow_CreateObject(int entnum, int serialNum)
+{
+	C_LightGlow *pRet = new C_LightGlow;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bc7f0 size=0xa4
 #include "RecvTable.h"
 extern RecvTable g_104a304c;
@@ -64335,6 +65890,19 @@ extern char g_104a3a08;
 int sub_100bd720()
 {
     return (int)&lifted::g_104a3a08;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100bd780 size=0x39
+#include "C_DynamicProp.h"
+
+IClientNetworkable *_C_DynamicProp_CreateObject(int entnum, int serialNum)
+{
+	C_DynamicProp *pRet = new C_DynamicProp;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
 }
 // END FUNCTION
 
@@ -65386,6 +66954,70 @@ int __stdcall sub_100c0350(int type, int value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c04d0 size=0x154
+#include "C_RopeKeyframe.h"
+#include <stdlib.h>
+
+inline float RemapVal(float val, float A, float B, float C, float D)
+{
+	return C + (D - C) * (val - A) / (B - A);
+}
+
+static inline void VectorLerpIdx(const Vector &src1, const Vector &src2, vec_t t, Vector &dest)
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+
+// TARGET: C_RopeKeyframe::sub_100c04d0
+bool C_RopeKeyframe::sub_100c04d0()
+{
+	if (!(m_RopeFlags & 8))
+		return 0;
+
+	if (m_b411)
+		return true;
+
+	m_bPrevEndPointPos[0] = sub_100c0700(0, m_vPrevEndPointPos[0]);
+	if (!m_bPrevEndPointPos[0])
+		return false;
+
+	m_bPrevEndPointPos[1] = sub_100c0700(1, m_vPrevEndPointPos[1]);
+	if (!m_bPrevEndPointPos[1])
+		m_vPrevEndPointPos[1] = m_vPrevEndPointPos[0];
+
+	const Vector &vStart = m_vPrevEndPointPos[0];
+	const Vector &vAttached = m_vPrevEndPointPos[1];
+
+	m_RopePhysics.sub_10128b30(0, (CSimplePhysics::IHelper *)((char *)this + 0x6e0));
+	sub_100bf1a0();
+	m_RopePhysics.sub_10128ad0();
+
+	for (int i = 0; i < m_RopePhysics.NumNodes(); i++)
+	{
+		CRopeNode *pNode = m_RopePhysics.GetNode(i);
+		float t = (float)i / (m_RopePhysics.NumNodes() - 1);
+
+		VectorLerpIdx(vStart, vAttached, t, pNode->m_vPos);
+		pNode->m_vPrevPos = pNode->m_vPos;
+	}
+
+	if (m_RopeFlags & 0x40)
+	{
+		sub_100bf360(5);
+	}
+
+	sub_100c08b0();
+	sub_100c03b0();
+
+	m_flTimeToNextGust = RemapVal((float)rand(), 0, RAND_MAX, 1, 3);
+	m_b411 = 1;
+
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c0630 size=0xc1
 #include "C_RopeKeyframe.h"
 #include "QAngle.h"
@@ -65904,6 +67536,81 @@ int CSoundList::sub_100c1bc0(const T64 &src)
 	double t = sub_101070a0(&src.m_d[0]) * 0.5;
 	base[idx].m_flTime = engine->Time(0) + t;
 	return idx;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100c1c80 size=0x14a
+#define PCD_LPF_CTOR
+#include "engineclient.h"
+#include "C_RecipientFilter.h"
+#include "CKeyValuesX.h"
+
+struct interval_t { float start; float range; };
+float sub_101070a0(const interval_t &);
+
+struct IEngineSoundX
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual void EmitSound(IRecipientFilter &filter, int iEntIndex, int iChannel, const char *pSample, float flVolume, float flAttenuation, int iFlags, int iPitch, const Vector *pOrigin, const Vector *pDirection, bool bUpdatePositions, float soundtime);
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void EmitAmbientSound(const char *pSample, float flVolume, int iPitch, int flags, float soundtime);
+};
+
+struct randomsound_t
+{
+	Vector position;		// 0x00
+	float nextPlayTime;		// 0x0c
+	interval_t time;		// 0x10
+	interval_t volume;		// 0x18
+	interval_t pitch;		// 0x20
+	interval_t soundlevel;	// 0x28
+	float masterVolume;		// 0x30
+	int waveCount;			// 0x34
+	bool isAmbient;			// 0x38
+	char pad39[3];
+	CKeyValuesX *pWaves;	// 0x3c
+};
+
+struct C_SoundscapeSystem_100c1c80
+{
+	void sub_100c1c80(const randomsound_t &sound);
+};
+
+// TARGET: C_SoundscapeSystem_100c1c80::sub_100c1c80
+void C_SoundscapeSystem_100c1c80::sub_100c1c80(const randomsound_t &sound)
+{
+	int waveId = enginerandom->RandomInt(0, sound.waveCount - 1);
+	CKeyValuesX *pWaves = sound.pWaves;
+	while (waveId > 0 && pWaves)
+	{
+		pWaves = pWaves->sub_101283b0();
+		waveId--;
+	}
+	if (!pWaves)
+		return;
+
+	const char *pWaveName = pWaves->sub_10128590(0, "");
+	if (!pWaveName)
+		return;
+
+	if (sound.isAmbient)
+	{
+		((IEngineSoundX *)enginesound)->EmitAmbientSound(
+			pWaveName,
+			sound.masterVolume * sub_101070a0(sound.volume),
+			(int)sub_101070a0(sound.pitch),
+			0, 0.0f);
+	}
+	else
+	{
+		CLocalPlayerFilter filter;
+		((IEngineSoundX *)enginesound)->EmitSound(
+			filter, 0, 6, pWaveName,
+			sound.masterVolume * sub_101070a0(sound.volume),
+			sub_101070a0(sound.soundlevel),
+			0, (int)sub_101070a0(sound.pitch),
+			&sound.position, 0, true, 0.0f);
+	}
 }
 // END FUNCTION
 
@@ -67911,6 +69618,20 @@ int sub_100c8e30()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c8e90 size=0x39
+#define PCDECOMP_C_VGUISCREEN_OUTLINE_CTOR
+#include "C_VGuiScreen.h"
+
+IClientNetworkable *_C_VGuiScreen_CreateObject(int entnum, int serialNum)
+{
+	C_VGuiScreen *pRet = new C_VGuiScreen;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c8f30 size=0x11e
 #include "RecvTable.h"
 extern RecvTable g_104a5424;
@@ -69906,6 +71627,110 @@ bool sub_100ce3d0(const unsigned short *a, const unsigned short *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ce3f0 size=0x16d
+#include "utlmemory.h"
+
+class CUtlRBTree148_100ce3f0
+{
+public:
+	enum NodeColor_t { RED = 0, BLACK };
+
+	struct Links_t
+	{
+		unsigned short m_Left;
+		unsigned short m_Right;
+		unsigned short m_Parent;
+		unsigned short m_Tag;
+	};
+
+	struct Elem_t
+	{
+		unsigned short m_Key;
+		char m_Pad2[2];
+		char m_MapName[128];
+		void *m_Factory;
+		int m_Size;
+		Elem_t() : m_Key(0xffff)
+		{
+			m_MapName[0] = 0;
+			m_Factory = 0;
+			m_Size = -1;
+		}
+	};
+
+	struct Node_t : public Links_t
+	{
+		Elem_t m_Data;
+	};
+
+	void *m_LessFunc;
+	CUtlMemory<Node_t> m_Elements;
+	unsigned short m_Root;
+	unsigned short m_NumElements;
+	unsigned short m_FirstFree;
+	unsigned short m_TotalElements;
+
+	static unsigned short InvalidIndex() { return 0xffff; }
+
+	const Links_t &sub_100ce920(unsigned short i) const;
+	void sub_100cf4e0(unsigned short i);
+
+	Links_t &Links(unsigned short i) { return m_Elements[i]; }
+	unsigned short RightChild(unsigned short i) const { return sub_100ce920(i).m_Right; }
+
+	unsigned short NewNode()
+	{
+		unsigned short newElem;
+		if (m_FirstFree == InvalidIndex())
+		{
+			if (m_Elements.NumAllocated() == m_TotalElements)
+				m_Elements.Grow();
+			newElem = m_TotalElements++;
+		}
+		else
+		{
+			newElem = m_FirstFree;
+			m_FirstFree = RightChild(m_FirstFree);
+		}
+		Construct(&m_Elements[newElem].m_Data);
+		return newElem;
+	}
+
+	void LinkToParent(unsigned short i, unsigned short parent, bool isLeft)
+	{
+		Links_t &elem = Links(i);
+		elem.m_Parent = parent;
+		elem.m_Left = elem.m_Right = InvalidIndex();
+		elem.m_Tag = RED;
+
+		if (parent != InvalidIndex())
+		{
+			if (isLeft)
+				Links(parent).m_Left = i;
+			else
+				Links(parent).m_Right = i;
+		}
+		else
+		{
+			m_Root = i;
+		}
+
+		sub_100cf4e0(i);
+	}
+
+	unsigned short sub_100ce3f0(unsigned short parent, bool leftchild);
+};
+
+// TARGET: CUtlRBTree148_100ce3f0::sub_100ce3f0
+unsigned short CUtlRBTree148_100ce3f0::sub_100ce3f0(unsigned short parent, bool leftchild)
+{
+	unsigned short i = NewNode();
+	LinkToParent(i, parent, leftchild);
+	++m_NumElements;
+	return i;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ce560 size=0x388
 #include "CClassMap.h"
 
@@ -70038,6 +71863,89 @@ ClassMapEntry *CClassMap::sub_100ce920(unsigned short i)
 {
 	static ClassMapLinks s_Sentinel = { ClassMapInvalidIndex(), ClassMapInvalidIndex(), ClassMapInvalidIndex(), 1 };
 	return (i != ClassMapInvalidIndex()) ? &m_pElements[i] : (ClassMapEntry *)&s_Sentinel;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100ce980 size=0x8ab
+#include "CUtlRBTree148.h"
+
+// CUtlRBTree::RemoveRebalance (tier1 utlrbtree.h), 0x94-byte nodes
+void CUtlRBTree148::sub_100ce980(unsigned short elem)
+{
+	while (elem != m_Root && Color(elem) == 1)
+	{
+		unsigned short parent = Parent(elem);
+
+		if (elem == LeftChild(parent))
+		{
+			unsigned short sibling = RightChild(parent);
+			if (Color(sibling) == 0)
+			{
+				SetColor(sibling, 1);
+				SetColor(parent, 0);
+				RotLeft(parent);
+				parent = Parent(elem);
+				sibling = RightChild(parent);
+			}
+			if (Color(LeftChild(sibling)) == 1 && Color(RightChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					SetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (Color(RightChild(sibling)) == 1)
+				{
+					SetColor(LeftChild(sibling), 1);
+					SetColor(sibling, 0);
+					RotRight(sibling);
+					parent = Parent(elem);
+					sibling = RightChild(parent);
+				}
+				SetNodeColor(sibling, NodeColor(parent));
+				SetColor(parent, 1);
+				SetColor(RightChild(sibling), 1);
+				RotLeft(parent);
+				elem = m_Root;
+			}
+		}
+		else
+		{
+			unsigned short sibling = LeftChild(parent);
+			if (Color(sibling) == 0)
+			{
+				SetColor(sibling, 1);
+				SetColor(parent, 0);
+				RotRight(parent);
+				parent = Parent(elem);
+				sibling = LeftChild(parent);
+			}
+			if (Color(RightChild(sibling)) == 1 && Color(LeftChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					SetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (Color(LeftChild(sibling)) == 1)
+				{
+					SetColor(RightChild(sibling), 1);
+					SetColor(sibling, 0);
+					RotLeft(sibling);
+					parent = Parent(elem);
+					sibling = LeftChild(parent);
+				}
+				SetNodeColor(sibling, NodeColor(parent));
+				SetColor(parent, 1);
+				SetColor(LeftChild(sibling), 1);
+				sub_100cf300(parent);
+				elem = m_Root;
+			}
+		}
+	}
+	SetColor(elem, 1);
 }
 // END FUNCTION
 
@@ -70314,6 +72222,145 @@ void CClientThinkList_100cfdc0::sub_100cfdc0()
 }
 
 // TARGET: ?sub_100cfdc0@CClientThinkList_100cfdc0@@QAEXXZ
+// END FUNCTION
+
+// FUNCTION: 0x100cfea0 size=0x15a
+#include "engineclient.h"
+#include "CBaseHandle.h"
+#include "CClientThinkList.h"
+#include "IClientThinkable.h"
+#include "utlmemory.h"
+
+extern "C" __declspec(dllimport) void Error(const char *, ...);
+
+struct ThinkHolder_100cfea0
+{
+	virtual void vfunc0();
+	virtual void vfunc1(CBaseHandle h);
+};
+
+class CClientEntityList_100cfea0
+{
+public:
+	IClientThinkable *sub_100d0e20(CBaseHandle hEnt);
+	char m_pad[0x1803c];
+	ThinkHolder_100cfea0 m_Holder;
+};
+
+extern CClientEntityList_100cfea0 *sub_1009e230();
+
+struct ThinkEntry_t
+{
+	CBaseHandle m_hEnt;
+	float m_flNextClientThink;
+	float m_flLastClientThink;
+};
+
+struct ThinkEntryNode_t
+{
+	ThinkEntry_t m_Element;
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+class ThinkEntryList_t
+{
+public:
+	ThinkEntryNode_t *m_pMemory;
+	int m_allocationCount;
+	int m_growSize;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+	unsigned short m_pad16;
+	ThinkEntryNode_t *m_pElements;
+
+	void sub_100d05d0(int);
+	void sub_100d04a0(unsigned short, unsigned short);
+
+	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+	ThinkEntryNode_t &InternalElement(unsigned short i) { return m_pMemory[i]; }
+	ThinkEntry_t &Element(unsigned short i) { return m_pMemory[i].m_Element; }
+	ThinkEntry_t &operator[](unsigned short i) { return m_pMemory[i].m_Element; }
+	void ResetDbgInfo() { m_pElements = m_pMemory; }
+
+	unsigned short AllocInternal(bool multilist = false)
+	{
+		unsigned short elem;
+		if (m_FirstFree == InvalidIndex())
+		{
+			if (m_TotalElements == m_allocationCount)
+				sub_100d05d0(1);
+			elem = m_TotalElements;
+			++m_TotalElements;
+			if (elem == InvalidIndex())
+			{
+				Error("CUtlLinkedList overflow!\n");
+			}
+		}
+		else
+		{
+			elem = m_FirstFree;
+			m_FirstFree = InternalElement(m_FirstFree).m_Next;
+		}
+		if (!multilist)
+			InternalElement(elem).m_Next = InternalElement(elem).m_Previous = elem;
+		else
+			InternalElement(elem).m_Next = InternalElement(elem).m_Previous = InvalidIndex();
+		ResetDbgInfo();
+		return elem;
+	}
+
+	unsigned short InsertBefore(unsigned short before)
+	{
+		unsigned short newNode = AllocInternal();
+		sub_100d04a0(before, newNode);
+		Construct(&Element(newNode));
+		return newNode;
+	}
+
+	unsigned short AddToTail()
+	{
+		return InsertBefore(InvalidIndex());
+	}
+};
+
+class CClientThinkList_100cfea0
+{
+public:
+	int m_pad0;
+	ThinkEntryList_t m_ThinkEntries;
+	void sub_100d0000(CBaseHandle h);
+	void sub_100cfea0(CBaseHandle hEnt, float flNextTime);
+	ThinkEntry_t *GetThinkEntry(void *hThink) { return &m_ThinkEntries[(unsigned long)hThink]; }
+};
+
+// TARGET: CClientThinkList_100cfea0::sub_100cfea0
+void CClientThinkList_100cfea0::sub_100cfea0(CBaseHandle hEnt, float flNextTime)
+{
+	if (flNextTime == -1.0f)
+	{
+		sub_100d0000(hEnt);
+	}
+	else
+	{
+		IClientThinkable *pThink = sub_1009e230()->sub_100d0e20(hEnt);
+		sub_1009e230()->m_Holder.vfunc1(hEnt);
+		if (pThink)
+		{
+			void *hThink = pThink->GetThinkHandle();
+			if (hThink == (void *)0xffff)
+			{
+				hThink = (void *)m_ThinkEntries.AddToTail();
+				pThink->SetThinkHandle(hThink);
+				GetThinkEntry(hThink)->m_hEnt = hEnt;
+			}
+			GetThinkEntry(hThink)->m_flNextClientThink = flNextTime;
+		}
+	}
+}
 // END FUNCTION
 
 // FUNCTION: 0x100d0140 size=0x16e
@@ -71470,6 +73517,139 @@ unsigned short LS100d1e10::sub_100d1e10(unsigned short h)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d2220 size=0x167
+#include "CClientLeafSystem.h"
+
+struct BucketListElem8
+{
+	int m_Element;
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+struct ElementListElem12
+{
+	int m_Bucket;
+	unsigned short m_ElementListIndex;
+	unsigned short m_Pad;
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+struct CLinkedList8
+{
+	BucketListElem8 *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+	unsigned short m_Pad;
+	BucketListElem8 *m_pElements;
+
+	void sub_100d3a80(unsigned short elem);
+	unsigned short Next(unsigned short i) const { return m_pMemory[i].m_Next; }
+	void Free(unsigned short elem)
+	{
+		sub_100d3a80(elem);
+		BucketListElem8 &internalElem = m_pMemory[elem];
+		internalElem.m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
+};
+
+struct CLinkedList12
+{
+	ElementListElem12 *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+	unsigned short m_Pad;
+	ElementListElem12 *m_pElements;
+
+	bool sub_100d3ea0(unsigned short elem) const;
+	unsigned short Next(unsigned short i) const { return m_pMemory[i].m_Next; }
+	static unsigned short InvalidIndex() { return 0xffff; }
+
+	void Unlink(unsigned short elem)
+	{
+		if (sub_100d3ea0(elem))
+		{
+			ElementListElem12 *pBase = m_pMemory;
+			ElementListElem12 *pOldElem = &pBase[elem];
+
+			if (pOldElem->m_Previous != 0xffff)
+			{
+				pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+			}
+			else
+			{
+				m_Head = pOldElem->m_Next;
+			}
+
+			if (pOldElem->m_Next != 0xffff)
+			{
+				pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+			}
+			else
+			{
+				m_Tail = pOldElem->m_Previous;
+			}
+
+			pOldElem->m_Previous = pOldElem->m_Next = elem;
+			--m_ElementCount;
+		}
+	}
+
+	void Free(unsigned short elem)
+	{
+		Unlink(elem);
+		ElementListElem12 &internalElem = m_pMemory[elem];
+		internalElem.m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
+};
+
+struct CBidirectionalSetView
+{
+	CLinkedList8 m_ElementsInBucket;
+	CLinkedList12 m_BucketsUsedByElement;
+	unsigned short &(*m_FirstBucket)(int);
+	unsigned short &(*m_FirstElement)(int);
+
+	void RemoveElement(int element)
+	{
+		unsigned short i = m_FirstBucket(element);
+		while (i != m_BucketsUsedByElement.InvalidIndex())
+		{
+			int bucket = m_BucketsUsedByElement.m_pMemory[i].m_Bucket;
+			unsigned short elementListIndex = m_BucketsUsedByElement.m_pMemory[i].m_ElementListIndex;
+
+			if (elementListIndex == m_FirstElement(bucket))
+				m_FirstElement(bucket) = m_ElementsInBucket.Next(elementListIndex);
+			m_ElementsInBucket.Free(elementListIndex);
+
+			unsigned short prevNode = i;
+			i = m_BucketsUsedByElement.Next(i);
+			m_BucketsUsedByElement.Free(prevNode);
+		}
+		m_FirstBucket(element) = m_BucketsUsedByElement.InvalidIndex();
+	}
+};
+
+// TARGET: CClientLeafSystem::sub_100d2220
+void CClientLeafSystem::sub_100d2220(int handle)
+{
+	((CBidirectionalSetView *)((char *)this + 0x98))->RemoveElement(handle);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d27e0 size=0x17
 namespace lifted {
 struct C100d2560 { int sub_100d2560(int, int); };
@@ -72186,6 +74366,171 @@ struct CUnknown100d3f70 { void sub_100d3f70(); };
 void CUnknown100d3f70::sub_100d3f70()
 {
     *(int *)this = (int)&lifted::g_102346cc;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100d45a0 size=0x167
+extern "C" __declspec(dllimport) void *Plat_Alloc(unsigned int);
+extern "C" __declspec(dllimport) void *Plat_Realloc(void *, unsigned int);
+
+template <class T>
+class CUtlMem_100d45a0
+{
+public:
+	T *Base() { return m_pMemory; }
+	T &operator[](int i) { return Base()[i]; }
+	bool IsExternallyAllocated() const { return m_nGrowSize == -1; }
+	void EnsureCapacity(int num)
+	{
+		if (m_nAllocationCount >= num)
+			return;
+		if (IsExternallyAllocated())
+			return;
+		m_nAllocationCount = num;
+		if (m_pMemory)
+			m_pMemory = (T *)Plat_Realloc(m_pMemory, m_nAllocationCount * sizeof(T));
+		else
+			m_pMemory = (T *)Plat_Alloc(m_nAllocationCount * sizeof(T));
+	}
+
+	T *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+};
+
+template <class T, class I>
+class CUtlLinkedList_100d45a0
+{
+public:
+	struct ListElem_t
+	{
+		T m_Element;
+		I m_Previous;
+		I m_Next;
+	};
+
+	CUtlMem_100d45a0<ListElem_t> m_Memory;
+	I m_Head;
+	I m_Tail;
+	I m_FirstFree;
+	I m_ElementCount;
+	I m_MaxElementIndex;
+	ListElem_t *m_pElements;
+
+	static I InvalidIndex() { return (I)~0; }
+	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
+	void EnsureCapacity(int num)
+	{
+		m_Memory.EnsureCapacity(num);
+		ResetDbgInfo();
+	}
+	T &operator[](I i) { return m_Memory[i].m_Element; }
+	I sub_100d8fa0(bool multithreaded);
+	void sub_100d8e00(I before, I elem);
+	I AddToTail()
+	{
+		I elem = sub_100d8fa0(false);
+		sub_100d8e00(InvalidIndex(), elem);
+		return elem;
+	}
+};
+
+template <class T, class I>
+class CUtlMultiList_100d45a0
+{
+public:
+	typedef I ListHandle_t;
+	struct ListElem_t
+	{
+		T m_Element;
+		I m_Previous;
+		I m_Next;
+	};
+	struct List_t
+	{
+		I m_Head;
+		I m_Tail;
+		I m_Count;
+	};
+
+	CUtlMem_100d45a0<ListElem_t> m_Memory;
+	CUtlLinkedList_100d45a0<List_t, I> m_List;
+	I *m_pElementList;
+	I m_FirstFree;
+	I m_TotalElements;
+	I m_MaxElementIndex;
+	ListElem_t *m_pElements;
+
+	static I InvalidIndex() { return (I)~0; }
+	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
+	void EnsureCapacity(int num)
+	{
+		m_Memory.EnsureCapacity(num);
+		ResetDbgInfo();
+	}
+	ListHandle_t CreateList()
+	{
+		ListHandle_t l = m_List.AddToTail();
+		m_List[l].m_Head = m_List[l].m_Tail = InvalidIndex();
+		m_List[l].m_Count = 0;
+		return l;
+	}
+};
+
+struct TexInfo_100d45a0 { char m_pad[6]; };
+struct FragInfo_100d45a0 { char m_pad[12]; };
+
+struct Class_100d48a0
+{
+	void *m_TexturePage;
+	CUtlLinkedList_100d45a0<TexInfo_100d45a0, unsigned short> m_Textures;
+	CUtlMultiList_100d45a0<FragInfo_100d45a0, unsigned short> m_Fragments;
+	unsigned short m_Cache[9];
+	unsigned short m_Blocks[16];
+	unsigned int m_CurrentFrame;
+
+	void sub_100d4710();
+	void sub_100d48a0(int j);
+	void sub_100d45a0();
+};
+
+// TARGET: Class_100d48a0::sub_100d45a0
+void Class_100d48a0::sub_100d45a0()
+{
+	sub_100d4710();
+
+	m_Textures.EnsureCapacity(256);
+	m_Fragments.EnsureCapacity(256);
+
+	m_Blocks[0] = 4;
+	m_Blocks[1] = 5;
+	m_Blocks[2] = 6;
+	m_Blocks[3] = 6;
+	m_Blocks[4] = 7;
+	m_Blocks[5] = 7;
+	m_Blocks[6] = 7;
+	m_Blocks[7] = 7;
+	m_Blocks[8] = 7;
+	m_Blocks[9] = 7;
+	m_Blocks[10] = 8;
+	m_Blocks[11] = 8;
+	m_Blocks[12] = 8;
+	m_Blocks[13] = 8;
+	m_Blocks[14] = 8;
+	m_Blocks[15] = 8;
+
+	int i;
+	for (i = 0; i <= 8; ++i)
+	{
+		m_Cache[i] = m_Fragments.CreateList();
+	}
+
+	for (i = 0; i < 16; ++i)
+	{
+		sub_100d48a0(i);
+	}
+
+	m_CurrentFrame = 0;
 }
 // END FUNCTION
 
@@ -80320,6 +82665,93 @@ void CHud::sub_100f09d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f0ae0 size=0x202
+#include "CHUDSprite.h"
+#include "CVStatInfo_t.h"
+
+extern "C" char *strchr(const char *, int);
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+extern "C" int memcmp(const void *, const void *, unsigned int);
+#pragma intrinsic(memcmp)
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+const char *sub_100ccea0(const char *fmt, const char *arg);
+
+struct IMatSys {
+	virtual void v0();
+	virtual void v1();
+	virtual void *vfunc2(const char *);
+};
+extern IMatSys *g_102bc800;
+
+struct wrect_t {
+	int left, right, top, bottom;
+};
+
+struct HudEntry {
+	char name[0x80];
+	void *mat;
+	CHUDSprite *sprite;
+	wrect_t rect;
+};
+
+struct HudIconList {
+	char pad[0x54];
+	HudEntry *m_pEntries;
+	char pad2[0x64 - 0x58];
+	int m_nCount;
+	int pad68;
+	int m_nMax;
+	HudEntry *sub_100f0ae0(const char *name, const wrect_t *rect);
+};
+
+// TARGET: HudIconList::sub_100f0ae0
+HudEntry *HudIconList::sub_100f0ae0(const char *name, const wrect_t *rect)
+{
+	CHUDSprite *pSprite;
+	void *pMat;
+
+	if (!strchr(name, '/'))
+	{
+		pMat = g_102bc800->vfunc2(sub_100ccea0("sprites/%s.vmt", name));
+		pSprite = 0;
+	}
+	else
+	{
+		pSprite = new CHUDSprite(name, rect->left, rect->top, rect->right, rect->bottom, rect->right, rect->bottom);
+		pMat = 0;
+	}
+
+	for (int i = 0; i < m_nCount; i++)
+	{
+		if (pMat == m_pEntries[i].mat && pMat)
+		{
+			if (!memcmp(rect, &m_pEntries[i].rect, sizeof(wrect_t)))
+			{
+				delete pSprite;
+				return &m_pEntries[i];
+			}
+		}
+		if (!pMat && m_pEntries[i].sprite && !_strcmpi(name, ((CVStatInfo_t *)m_pEntries[i].sprite)->sub_1005d750()))
+		{
+			delete pSprite;
+			return &m_pEntries[i];
+		}
+	}
+
+	if (m_nCount >= m_nMax)
+		return 0;
+
+	m_pEntries[m_nCount].mat = pMat;
+	m_pEntries[m_nCount].sprite = pSprite;
+	m_pEntries[m_nCount].rect = *rect;
+	m_pEntries[m_nCount].name[0] = 0;
+	Q_strncpy(m_pEntries[m_nCount].name, name, sizeof(m_pEntries[m_nCount].name));
+	m_nCount++;
+
+	return &m_pEntries[m_nCount - 1];
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f0cf0 size=0x1a2
 // TARGET: ?sub_100f0cf0@CHud@@QAEXXZ
 extern "C" void free(void *);
@@ -80839,6 +83271,75 @@ int sub_100f18c0()
         return ((lifted::C100f18f0 *)t0)->sub_100f18f0((int)&lifted::g_102b931c);
     }
     return 0;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100f1a10 size=0x19f
+#include "engineclient.h"
+#include "ConVar.h"
+
+struct Color_100f1a10
+{
+	unsigned char _color[4];
+	Color_100f1a10() {}
+	Color_100f1a10(int r, int g, int b, int a) { _color[0] = r; _color[1] = g; _color[2] = b; _color[3] = a; }
+};
+
+struct Surface_100f1a10
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void DrawSetColor(Color_100f1a10 c);
+	virtual void v11();
+	virtual void DrawFilledRect(int x0, int y0, int x1, int y1);
+	virtual void DrawOutlinedRect(int x0, int y0, int x1, int y1);
+};
+Surface_100f1a10 *sub_101ac8d0();
+
+struct Sub170_100f1a10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual bool vfunc6(); };
+struct Ent_100f1a10 { char m_pad[0x170]; };
+Ent_100f1a10 *sub_1004dc30();
+
+extern ConVar g_105faa30;
+
+struct VR_100f1a10 { bool sub_10192850(); float sub_10192870(); };
+extern VR_100f1a10 g_105fbf38;
+
+struct Chat_100f1a10 { void sub_100f2600(); };
+
+struct PanelView_100f1a10
+{
+	char m_pad[0x84];
+	int m84;
+	int m88;
+	int m8c;
+	void sub_100f1a10();
+};
+
+// TARGET: PanelView_100f1a10::sub_100f1a10
+void PanelView_100f1a10::sub_100f1a10()
+{
+	if (!m8c || !m88)
+		return;
+	if (sub_1004dc30() && ((Sub170_100f1a10 *)((char *)sub_1004dc30() + 0x170))->vfunc6())
+		return;
+
+	static ConVar *s_hidevgui = cvar->FindVar("v_hidevgui");
+	if (s_hidevgui && s_hidevgui->GetBool())
+	{
+		((Chat_100f1a10 *)((char *)this - 0x10))->sub_100f2600();
+	}
+	else if (!g_105faa30.GetBool())
+	{
+		((Chat_100f1a10 *)((char *)this - 0x10))->sub_100f2600();
+	}
+	else if (g_105fbf38.sub_10192850())
+	{
+		float f = g_105fbf38.sub_10192870();
+		sub_101ac8d0()->DrawSetColor(Color_100f1a10(0, 0, 0, (int)(f * 255.0f)));
+		sub_101ac8d0()->DrawFilledRect(m84, 0, m88 + m84, m8c);
+		sub_101ac8d0()->DrawSetColor(Color_100f1a10(200, 200, 240, (int)(f * 127.0f)));
+		sub_101ac8d0()->DrawOutlinedRect(m84, 0, m88 + m84, m8c);
+	}
 }
 // END FUNCTION
 
@@ -93708,6 +96209,141 @@ const CUtlRBTree20::Links_t &CUtlRBTree20::sub_10112840(unsigned short i) const
 }
 // END FUNCTION
 
+// FUNCTION: 0x101128a0 size=0x829
+#include "CUtlRBTree20.h"
+
+struct RBRemove20
+{
+	static __forceinline void SetLeft(CUtlRBTree20 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Left = v; }
+	static __forceinline void SetRight(CUtlRBTree20 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Right = v; }
+	static __forceinline void SetParent(CUtlRBTree20 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Parent = v; }
+	static __forceinline void SetColor(CUtlRBTree20 *t, unsigned short i, int c) { t->m_pElements[i].m_Links.m_Tag = (unsigned short)c; }
+	static __forceinline bool IsRed(CUtlRBTree20 *t, unsigned short i) { return t->sub_10112840(i).m_Tag == 0; }
+	static __forceinline bool IsBlack(CUtlRBTree20 *t, unsigned short i) { return t->sub_10112840(i).m_Tag == 1; }
+
+	static __forceinline void RotateLeft(CUtlRBTree20 *t, unsigned short elem)
+	{
+		unsigned short rightchild = t->sub_10112840(elem).m_Right;
+		SetRight(t, elem, t->sub_10112840(rightchild).m_Left);
+		if (t->sub_10112840(rightchild).m_Left != CUtlRBTree20::InvalidIndex())
+			SetParent(t, t->sub_10112840(rightchild).m_Left, elem);
+		if (rightchild != CUtlRBTree20::InvalidIndex())
+			SetParent(t, rightchild, t->sub_10112840(elem).m_Parent);
+		if (elem != t->m_Root)
+		{
+			if (t->sub_10112780(elem))
+				SetLeft(t, t->sub_10112840(elem).m_Parent, rightchild);
+			else
+				SetRight(t, t->sub_10112840(elem).m_Parent, rightchild);
+		}
+		else
+			t->m_Root = rightchild;
+		SetLeft(t, rightchild, elem);
+		if (elem != CUtlRBTree20::InvalidIndex())
+			SetParent(t, elem, rightchild);
+	}
+
+	static __forceinline void RotateRight(CUtlRBTree20 *t, unsigned short elem)
+	{
+		unsigned short leftchild = t->sub_10112840(elem).m_Left;
+		SetLeft(t, elem, t->sub_10112840(leftchild).m_Right);
+		if (t->sub_10112840(leftchild).m_Right != CUtlRBTree20::InvalidIndex())
+			SetParent(t, t->sub_10112840(leftchild).m_Right, elem);
+		if (leftchild != CUtlRBTree20::InvalidIndex())
+			SetParent(t, leftchild, t->sub_10112840(elem).m_Parent);
+		if (elem != t->m_Root)
+		{
+			if (t->sub_10111690(elem))
+				SetRight(t, t->sub_10112840(elem).m_Parent, leftchild);
+			else
+				SetLeft(t, t->sub_10112840(elem).m_Parent, leftchild);
+		}
+		else
+			t->m_Root = leftchild;
+		SetRight(t, leftchild, elem);
+		if (elem != CUtlRBTree20::InvalidIndex())
+			SetParent(t, elem, leftchild);
+	}
+};
+
+void CUtlRBTree20::sub_101128a0(unsigned short elem)
+{
+	while (elem != m_Root && RBRemove20::IsBlack(this, elem))
+	{
+		unsigned short parent = sub_10112840(elem).m_Parent;
+		if (elem == sub_10112840(parent).m_Left)
+		{
+			unsigned short sibling = sub_10112840(parent).m_Right;
+			if (RBRemove20::IsRed(this, sibling))
+			{
+				RBRemove20::SetColor(this, sibling, 1);
+				RBRemove20::SetColor(this, parent, 0);
+				RBRemove20::RotateLeft(this, parent);
+				parent = sub_10112840(elem).m_Parent;
+				sibling = sub_10112840(parent).m_Right;
+			}
+			if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Left) && RBRemove20::IsBlack(this, sub_10112840(sibling).m_Right))
+			{
+				if (sibling != InvalidIndex())
+					RBRemove20::SetColor(this, sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Right))
+				{
+					RBRemove20::SetColor(this, sub_10112840(sibling).m_Left, 1);
+					RBRemove20::SetColor(this, sibling, 0);
+					RBRemove20::RotateRight(this, sibling);
+					parent = sub_10112840(elem).m_Parent;
+					sibling = sub_10112840(parent).m_Right;
+				}
+				RBRemove20::SetColor(this, sibling, sub_10112840(parent).m_Tag);
+				RBRemove20::SetColor(this, parent, 1);
+				RBRemove20::SetColor(this, sub_10112840(sibling).m_Right, 1);
+				RBRemove20::RotateLeft(this, parent);
+				elem = m_Root;
+			}
+		}
+		else
+		{
+			unsigned short sibling = sub_10112840(parent).m_Left;
+			if (RBRemove20::IsRed(this, sibling))
+			{
+				RBRemove20::SetColor(this, sibling, 1);
+				RBRemove20::SetColor(this, parent, 0);
+				RBRemove20::RotateRight(this, parent);
+				parent = sub_10112840(elem).m_Parent;
+				sibling = sub_10112840(parent).m_Left;
+			}
+			if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Right) && RBRemove20::IsBlack(this, sub_10112840(sibling).m_Left))
+			{
+				if (sibling != InvalidIndex())
+					RBRemove20::SetColor(this, sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RBRemove20::IsBlack(this, sub_10112840(sibling).m_Left))
+				{
+					RBRemove20::SetColor(this, sub_10112840(sibling).m_Right, 1);
+					RBRemove20::SetColor(this, sibling, 0);
+					RBRemove20::RotateLeft(this, sibling);
+					parent = sub_10112840(elem).m_Parent;
+					sibling = sub_10112840(parent).m_Left;
+				}
+				RBRemove20::SetColor(this, sibling, sub_10112840(parent).m_Tag);
+				RBRemove20::SetColor(this, parent, 1);
+				RBRemove20::SetColor(this, sub_10112840(sibling).m_Left, 1);
+				sub_10113be0(parent);
+				elem = m_Root;
+			}
+		}
+	}
+	RBRemove20::SetColor(this, elem, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101130d0 size=0xb9
 #include "CUtlRBTree16.h"
 
@@ -93727,6 +96363,141 @@ const CUtlRBTree16::Links_t &CUtlRBTree16::sub_10113190(unsigned short i) const
 {
 	static Links_t s_Sentinel = { InvalidIndex(), InvalidIndex(), InvalidIndex(), 1 };
 	return i != InvalidIndex() ? m_pElements[i].m_Links : s_Sentinel;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101131f0 size=0x824
+#include "CUtlRBTree16.h"
+
+struct RBRemove16
+{
+	static __forceinline void SetLeft(CUtlRBTree16 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Left = v; }
+	static __forceinline void SetRight(CUtlRBTree16 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Right = v; }
+	static __forceinline void SetParent(CUtlRBTree16 *t, unsigned short i, unsigned short v) { t->m_pElements[i].m_Links.m_Parent = v; }
+	static __forceinline void SetColor(CUtlRBTree16 *t, unsigned short i, int c) { t->m_pElements[i].m_Links.m_Tag = (unsigned short)c; }
+	static __forceinline bool IsRed(CUtlRBTree16 *t, unsigned short i) { return t->sub_10113190(i).m_Tag == 0; }
+	static __forceinline bool IsBlack(CUtlRBTree16 *t, unsigned short i) { return t->sub_10113190(i).m_Tag == 1; }
+
+	static __forceinline void RotateLeft(CUtlRBTree16 *t, unsigned short elem)
+	{
+		unsigned short rightchild = t->sub_10113190(elem).m_Right;
+		SetRight(t, elem, t->sub_10113190(rightchild).m_Left);
+		if (t->sub_10113190(rightchild).m_Left != CUtlRBTree16::InvalidIndex())
+			SetParent(t, t->sub_10113190(rightchild).m_Left, elem);
+		if (rightchild != CUtlRBTree16::InvalidIndex())
+			SetParent(t, rightchild, t->sub_10113190(elem).m_Parent);
+		if (elem != t->m_Root)
+		{
+			if (t->sub_101130d0(elem))
+				SetLeft(t, t->sub_10113190(elem).m_Parent, rightchild);
+			else
+				SetRight(t, t->sub_10113190(elem).m_Parent, rightchild);
+		}
+		else
+			t->m_Root = rightchild;
+		SetLeft(t, rightchild, elem);
+		if (elem != CUtlRBTree16::InvalidIndex())
+			SetParent(t, elem, rightchild);
+	}
+
+	static __forceinline void RotateRight(CUtlRBTree16 *t, unsigned short elem)
+	{
+		unsigned short leftchild = t->sub_10113190(elem).m_Left;
+		SetLeft(t, elem, t->sub_10113190(leftchild).m_Right);
+		if (t->sub_10113190(leftchild).m_Right != CUtlRBTree16::InvalidIndex())
+			SetParent(t, t->sub_10113190(leftchild).m_Right, elem);
+		if (leftchild != CUtlRBTree16::InvalidIndex())
+			SetParent(t, leftchild, t->sub_10113190(elem).m_Parent);
+		if (elem != t->m_Root)
+		{
+			if (t->sub_10114560(elem))
+				SetRight(t, t->sub_10113190(elem).m_Parent, leftchild);
+			else
+				SetLeft(t, t->sub_10113190(elem).m_Parent, leftchild);
+		}
+		else
+			t->m_Root = leftchild;
+		SetRight(t, leftchild, elem);
+		if (elem != CUtlRBTree16::InvalidIndex())
+			SetParent(t, elem, leftchild);
+	}
+};
+
+void CUtlRBTree16::sub_101131f0(unsigned short elem)
+{
+	while (elem != m_Root && RBRemove16::IsBlack(this, elem))
+	{
+		unsigned short parent = sub_10113190(elem).m_Parent;
+		if (elem == sub_10113190(parent).m_Left)
+		{
+			unsigned short sibling = sub_10113190(parent).m_Right;
+			if (RBRemove16::IsRed(this, sibling))
+			{
+				RBRemove16::SetColor(this, sibling, 1);
+				RBRemove16::SetColor(this, parent, 0);
+				RBRemove16::RotateLeft(this, parent);
+				parent = sub_10113190(elem).m_Parent;
+				sibling = sub_10113190(parent).m_Right;
+			}
+			if (RBRemove16::IsBlack(this, sub_10113190(sibling).m_Left) && RBRemove16::IsBlack(this, sub_10113190(sibling).m_Right))
+			{
+				if (sibling != InvalidIndex())
+					RBRemove16::SetColor(this, sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RBRemove16::IsBlack(this, sub_10113190(sibling).m_Right))
+				{
+					RBRemove16::SetColor(this, sub_10113190(sibling).m_Left, 1);
+					RBRemove16::SetColor(this, sibling, 0);
+					RBRemove16::RotateRight(this, sibling);
+					parent = sub_10113190(elem).m_Parent;
+					sibling = sub_10113190(parent).m_Right;
+				}
+				RBRemove16::SetColor(this, sibling, sub_10113190(parent).m_Tag);
+				RBRemove16::SetColor(this, parent, 1);
+				RBRemove16::SetColor(this, sub_10113190(sibling).m_Right, 1);
+				RBRemove16::RotateLeft(this, parent);
+				elem = m_Root;
+			}
+		}
+		else
+		{
+			unsigned short sibling = sub_10113190(parent).m_Left;
+			if (RBRemove16::IsRed(this, sibling))
+			{
+				RBRemove16::SetColor(this, sibling, 1);
+				RBRemove16::SetColor(this, parent, 0);
+				RBRemove16::RotateRight(this, parent);
+				parent = sub_10113190(elem).m_Parent;
+				sibling = sub_10113190(parent).m_Left;
+			}
+			if (RBRemove16::IsBlack(this, sub_10113190(sibling).m_Right) && RBRemove16::IsBlack(this, sub_10113190(sibling).m_Left))
+			{
+				if (sibling != InvalidIndex())
+					RBRemove16::SetColor(this, sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RBRemove16::IsBlack(this, sub_10113190(sibling).m_Left))
+				{
+					RBRemove16::SetColor(this, sub_10113190(sibling).m_Right, 1);
+					RBRemove16::SetColor(this, sibling, 0);
+					RBRemove16::RotateLeft(this, sibling);
+					parent = sub_10113190(elem).m_Parent;
+					sibling = sub_10113190(parent).m_Left;
+				}
+				RBRemove16::SetColor(this, sibling, sub_10113190(parent).m_Tag);
+				RBRemove16::SetColor(this, parent, 1);
+				RBRemove16::SetColor(this, sub_10113190(sibling).m_Left, 1);
+				sub_10113f60(parent);
+				elem = m_Root;
+			}
+		}
+	}
+	RBRemove16::SetColor(this, elem, 1);
 }
 // END FUNCTION
 
@@ -94957,6 +97728,116 @@ void PMgr::sub_10116f00(PNode *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10116f40 size=0x1bb
+#include "CMeshBuilder.h"
+
+struct PMeshV
+{
+	virtual void Lock(int, int, void *);
+	virtual void Unlock(int, int, void *);
+	virtual void v2();
+	virtual void v3();
+	virtual void GenerateSequentialIndexBuffer(void *, int, int);
+	virtual void GenerateQuadIndexBuffer(void *, int, int);
+	virtual void GeneratePolygonIndexBuffer(void *, int, int);
+	virtual void GenerateLineStripIndexBuffer(void *, int, int);
+	virtual void GenerateLineLoopIndexBuffer(void *, int, int);
+	virtual void v9();
+	virtual void SetPrimitiveType(int);
+	virtual void v11();
+	virtual void Draw(int, int);
+	virtual void v13();
+	virtual void v14();
+	virtual void v15();
+	virtual void v16();
+	virtual void ModifyEnd(void *);
+};
+
+struct PBuilderV
+{
+	char pad0[0x3c];
+	int m_n3c;
+	char pad40[0x7c - 0x40];
+	void *m_pIdx;
+	PMeshV *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertexCount;
+	int m_MaxIndexCount;
+	int m_VertexCount;
+	int m_IndexCount;
+	int m_pad98[2];
+	int m_Type;
+	bool m_bGenerateIndices;
+
+	inline void End(bool bSpewData, bool bDraw)
+	{
+		if (m_bGenerateIndices)
+		{
+			int n = m_VertexCount;
+			if (m_Type == 7)
+				n = n * 6 / 4;
+			else if (m_Type == 6)
+				n = n * 3 - 6;
+			else if (m_Type == 4)
+				n = n * 2 - 2;
+			else if (m_Type == 5)
+				n = n * 2;
+			m_IndexCount = n;
+
+			if (m_Type == 7)
+				m_pMesh->GenerateQuadIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type == 6)
+				m_pMesh->GeneratePolygonIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type == 4)
+				m_pMesh->GenerateLineStripIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type == 5)
+				m_pMesh->GenerateLineLoopIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+			else if (m_Type != 0)
+				m_pMesh->GenerateSequentialIndexBuffer(m_pIdx, m_IndexCount, m_n3c);
+		}
+		if (m_VertexCount > 0)
+			m_pMesh->ModifyEnd(this);
+		m_pMesh->Unlock(m_VertexCount, m_IndexCount, this);
+		if (bDraw)
+			m_pMesh->Draw(-1, 0);
+	}
+
+	inline void Begin(PMeshV *pMesh, int type, int numPrimitives)
+	{
+		m_pMesh = pMesh;
+		m_bModify = false;
+		m_MaxVertexCount = numPrimitives * 4;
+		m_MaxIndexCount = numPrimitives * 6;
+		m_IndexCount = 0;
+		m_VertexCount = 0;
+		m_bGenerateIndices = true;
+		m_Type = type;
+		m_pMesh->SetPrimitiveType(2);
+		m_pMesh->Lock(m_MaxVertexCount, m_MaxIndexCount, this);
+		((CMeshBuilder *)this)->sub_100422e0();
+	}
+};
+
+struct PBindingV_10116f40
+{
+	void sub_10116f40(bool bOnlySimulate, PMeshV *pMesh, PBuilderV *b, int &count);
+};
+
+// TARGET: PBindingV_10116f40::sub_10116f40
+void PBindingV_10116f40::sub_10116f40(bool bOnlySimulate, PMeshV *pMesh, PBuilderV *b, int &count)
+{
+	if (++count >= 200)
+	{
+		if (!bOnlySimulate)
+		{
+			b->End(false, true);
+			b->Begin(pMesh, 7, 800);
+		}
+		count = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10117100 size=0x157
 #include "CParticleEffectBinding.h"
 
@@ -95100,6 +97981,20 @@ bool CParticleMgr::sub_10117400(int nItems, void *pMaterialSystem)
 		return false;
 	sub_100b4560();
 	return true;
+}
+// END FUNCTION
+
+// FUNCTION: 0x10117580 size=0x14
+namespace lifted {
+struct C1010e3e0 { int sub_1010e3e0(int); };
+}
+struct CUnknown10117580 { int sub_10117580(int); };
+int CUnknown10117580::sub_10117580(int a0)
+{
+    if ((*(int *)((char *)this + 0x1ac)) == 0) {
+        return 0;
+    }
+    return ((lifted::C1010e3e0 *)(*(int *)((char *)this + 0x1ac)))->sub_1010e3e0(a0);
 }
 // END FUNCTION
 
@@ -105686,6 +108581,36 @@ int CUnknown1012e570::sub_1012e570()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012e580 size=0x144
+#include "utlvector.h"
+#include "engineclient.h"
+
+struct SndE_1012e580 {
+	int m_n0;
+	int m_filter;
+};
+
+struct SndEmitter_1012e580 {
+	int sub_1012e580(CUtlVector<SndE_1012e580> *pVec, int filter);
+};
+
+// TARGET: SndEmitter_1012e580::sub_1012e580
+int SndEmitter_1012e580::sub_1012e580(CUtlVector<SndE_1012e580> *pVec, int filter)
+{
+	int count = pVec->Count();
+	if (count <= 0)
+		return -1;
+	CUtlVector<int> matches;
+	for (int i = 0; i < count; i++) {
+		if ((*pVec)[i].m_filter == filter)
+			matches.AddToTail(i);
+	}
+	if (matches.Count() >= 1)
+		return matches[enginerandom->RandomInt(0, matches.Count() - 1)];
+	return enginerandom->RandomInt(0, count - 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012e940 size=0x28
 #include "CUnknown101b3730.h"
 // TARGET: CUnknown101b3730::sub_1012e940
@@ -107662,6 +110587,89 @@ void CUtlRBTree232::sub_10131f80(int elem)
 		}
 	}
 	SetColor(this, m_Root, 1);
+}
+// END FUNCTION
+
+// FUNCTION: 0x10132460 size=0x8c5
+#include "CUtlRBTree232.h"
+
+// CUtlRBTree::RemoveRebalance (tier1 utlrbtree.h), 232-byte nodes, every rotation inlined
+void CUtlRBTree232::sub_10132460(int elem)
+{
+	while (elem != m_Root && RbColor(elem) == 1)
+	{
+		int parent = RbParent(elem);
+
+		if (elem == RbLeftChild(parent))
+		{
+			int sibling = RbRightChild(parent);
+			if (RbColor(sibling) == 0)
+			{
+				RbSetColor(sibling, 1);
+				RbSetColor(parent, 0);
+				RbRotateLeft(parent);
+				parent = RbParent(elem);
+				sibling = RbRightChild(parent);
+			}
+			if (RbColor(RbLeftChild(sibling)) == 1 && RbColor(RbRightChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					RbSetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RbColor(RbRightChild(sibling)) == 1)
+				{
+					RbSetColor(RbLeftChild(sibling), 1);
+					RbSetColor(sibling, 0);
+					RbRotateRight(sibling);
+					parent = RbParent(elem);
+					sibling = RbRightChild(parent);
+				}
+				RbSetColor(sibling, RbColor(parent));
+				RbSetColor(parent, 1);
+				RbSetColor(RbRightChild(sibling), 1);
+				RbRotateLeft(parent);
+				elem = m_Root;
+			}
+		}
+		else
+		{
+			int sibling = RbLeftChild(parent);
+			if (RbColor(sibling) == 0)
+			{
+				RbSetColor(sibling, 1);
+				RbSetColor(parent, 0);
+				RbRotateRight(parent);
+				parent = RbParent(elem);
+				sibling = RbLeftChild(parent);
+			}
+			if (RbColor(RbRightChild(sibling)) == 1 && RbColor(RbLeftChild(sibling)) == 1)
+			{
+				if (sibling != InvalidIndex())
+					RbSetColor(sibling, 0);
+				elem = parent;
+			}
+			else
+			{
+				if (RbColor(RbLeftChild(sibling)) == 1)
+				{
+					RbSetColor(RbRightChild(sibling), 1);
+					RbSetColor(sibling, 0);
+					RbRotateLeft(sibling);
+					parent = RbParent(elem);
+					sibling = RbLeftChild(parent);
+				}
+				RbSetColor(sibling, RbColor(parent));
+				RbSetColor(parent, 1);
+				RbSetColor(RbLeftChild(sibling), 1);
+				RbRotateRight(parent);
+				elem = m_Root;
+			}
+		}
+	}
+	RbSetColor(elem, 1);
 }
 // END FUNCTION
 
@@ -109680,6 +112688,76 @@ unsigned short SymMap::sub_10138bd0(unsigned int key, int value)
 	}
 	*(int *)((char *)t->m_pElements + n * 16 + 12) = value;
 	return n;
+}
+// END FUNCTION
+
+// FUNCTION: 0x10138cb0 size=0x169
+#include "CUtlRBTree16.h"
+#include "CUnknown1024b370.h"
+
+struct Sym_10138cb0
+{
+	unsigned short m_Id;
+	Sym_10138cb0() : m_Id(0xffff) {}
+	Sym_10138cb0(const Sym_10138cb0 &o) : m_Id(o.m_Id) {}
+	Sym_10138cb0 &operator=(const Sym_10138cb0 &o) { m_Id = o.m_Id; return *this; }
+};
+
+struct SymTable_10138cb0
+{
+	Sym_10138cb0 sub_1013d520(const char *pString);
+};
+
+struct DictElement_10138cb0
+{
+	Sym_10138cb0 key;
+	int elem;
+};
+
+class SymDict_10138cb0
+{
+public:
+	CUtlRBTree16At<0x105e5d8c> m_Elements;
+	SymTable_10138cb0 m_Syms;
+
+	unsigned short Find(const char *pName)
+	{
+		DictElement_10138cb0 node;
+		node.key = m_Syms.sub_1013d520(pName);
+		unsigned short i = m_Elements.m_Root;
+		while (i != 0xffff)
+		{
+			if (m_Elements.m_LessFunc(&node, &m_Elements.m_pElements[i].m_Data))
+				i = m_Elements.sub_101397f0(i).m_Left;
+			else if (m_Elements.m_LessFunc(&m_Elements.m_pElements[i].m_Data, &node))
+				i = m_Elements.Links(i).m_Right;
+			else
+				break;
+		}
+		return i;
+	}
+
+	bool IsValidIndex(unsigned short i) const
+	{
+		return m_Elements.Links(i).m_Left != i;
+	}
+};
+
+class SymMap_10138cb0
+{
+public:
+	SymDict_10138cb0 *m_pDict;
+
+	int sub_10138cb0(const char *name);
+};
+
+// TARGET: SymMap_10138cb0::sub_10138cb0
+int SymMap_10138cb0::sub_10138cb0(const char *name)
+{
+	unsigned short i = m_pDict->Find(name);
+	if (m_pDict->IsValidIndex(i))
+		return *(int *)((char *)&m_pDict->m_Elements.m_pElements[i] + 0xc);
+	return -1;
 }
 // END FUNCTION
 
@@ -126293,6 +129371,19 @@ int sub_10151d20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10151d80 size=0x39
+#include "C_VampireProjectile.h"
+
+IClientNetworkable *_C_VampireProjectile_CreateObject(int entnum, int serialNum)
+{
+	C_VampireProjectile *pRet = new C_VampireProjectile;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10151e20 size=0x103
 #include "RecvTable.h"
 extern RecvTable g_105e8704;
@@ -131176,6 +134267,110 @@ void IntList10157d70::sub_10157d70(int unused, int value)
 					m_data[i] = m_data[m_count - 1];
 				m_count--;
 				return;
+			}
+		}
+	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x10157dc0 size=0x149
+#include "CUnknown101f0e50.h"
+#include "CVTraitEffectGroup_t.h"
+#include "StatOwner2.h"
+#include "CVStatInfo_t.h"
+#include "CHudInfoBar.h"
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+struct CUnknown10156970 { int m_pad[4]; int m_f10; bool sub_10156970(); };
+bool CUnknown10156970::sub_10156970() { return m_f10 == 0; }
+
+struct StatInfoView_10157dc0
+{
+	char m_pad[0x104];
+	unsigned int m_flags;
+	bool HasFlag4() const { return (m_flags & 0x10) != 0; }
+};
+
+extern CUnknown101f0e50 g_105f8b98;
+CHudInfoBar *sub_100561f0();
+void sub_100aabb0(CVDmgBlock16_t *, int, const char *);
+StatInfoView_10157dc0 *__fastcall sub_10160d50(int *);
+
+struct CHolder { char pad[0x3f8]; int m_n3f8; };
+
+// TARGET: sub_10157dc0
+void __stdcall sub_10157dc0(CHolder *pOwner, int nIndex)
+{
+	if (nIndex != -1 && pOwner && pOwner->m_n3f8) {
+		int n = g_105f8b98.sub_10157c20(nIndex)->m_nEffects;
+		for (int i = 0; i < n; i++) {
+			CVTraitEffect_t *e = g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i);
+			const char *s = 0;
+			if (e->m_nDisplayOverride != -1)
+				s = (const char *)g_105f93c0.sub_1015f2f0("UIHudFeedbackOverrideStrs")->sub_1015ecd0(e->m_nDisplayOverride);
+			if (e->m_rec.m_a >= 0 && e->m_rec.m_a <= 4) {
+				StatInfoView_10157dc0 *p = sub_10160d50((int *)e);
+				if (p && p->HasFlag4()) {
+					CVTraitEffect_t *e2 = g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i);
+					if (!((CUnknown10156970 *)e2)->sub_10156970()) {
+						char buf[0x200];
+						Q_snprintf(buf, 0x1ff, "%s", g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i)->sub_10156d40(s));
+						sub_100561f0()->vfunc115(0x1b, (int)buf);
+					} else
+						sub_100aabb0(&e2->m_rec, 0x1b, s);
+				}
+			}
+		}
+	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x10157f10 size=0x149
+#include "CUnknown101f0e50.h"
+#include "CVTraitEffectGroup_t.h"
+#include "StatOwner2.h"
+#include "CVStatInfo_t.h"
+#include "CHudInfoBar.h"
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+struct CUnknown10156970 { int m_pad[4]; int m_f10; bool sub_10156970(); };
+bool CUnknown10156970::sub_10156970() { return m_f10 == 0; }
+
+struct StatInfoView_10157f10
+{
+	char m_pad[0x104];
+	unsigned int m_flags;
+	bool HasFlag4() const { return (m_flags & 0x10) != 0; }
+};
+
+extern CUnknown101f0e50 g_105f8b98;
+CHudInfoBar *sub_100561f0();
+void sub_100aabb0(CVDmgBlock16_t *, int, const char *);
+StatInfoView_10157f10 *__fastcall sub_10160d50(int *);
+
+struct CHolder { char pad[0x3f8]; int m_n3f8; };
+
+// TARGET: sub_10157f10
+void __stdcall sub_10157f10(CHolder *pOwner, int nIndex)
+{
+	if (nIndex != -1 && pOwner && pOwner->m_n3f8) {
+		int n = g_105f8b98.sub_10157c20(nIndex)->m_nEffects;
+		for (int i = 0; i < n; i++) {
+			CVTraitEffect_t *e = g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i);
+			const char *s = 0;
+			if (e->m_nDisplayOverride != -1)
+				s = (const char *)g_105f93c0.sub_1015f2f0("UIHudFeedbackOverrideStrs")->sub_1015ecd0(e->m_nDisplayOverride);
+			if (e->m_rec.m_a >= 0 && e->m_rec.m_a <= 4) {
+				StatInfoView_10157f10 *p = sub_10160d50((int *)e);
+				if (p && p->HasFlag4()) {
+					CVTraitEffect_t *e2 = g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i);
+					if (!((CUnknown10156970 *)e2)->sub_10156970()) {
+						char buf[0x200];
+						Q_snprintf(buf, 0x1ff, "%s", g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i)->sub_10156d40(s));
+						sub_100561f0()->vfunc115(0x1c, (int)buf);
+					} else
+						sub_100aabb0(&e2->m_rec, 0x1c, s);
+				}
 			}
 		}
 	}
@@ -139783,6 +142978,70 @@ void CNetGraphPanel_10169900::sub_10169900(vrect_t *rect, int width, int *x, int
 }
 // END FUNCTION
 
+// FUNCTION: 0x10169ab0 size=0x162
+#include "CNetGraphPanel.h"
+
+struct ConVar_10169ab0
+{
+	virtual void v0();
+	virtual bool IsCommand() const;
+	int m_pad[9];
+	float m_fValue;
+};
+
+extern ConVar_10169ab0 *g_105fadb4;
+
+static inline float NetScaleGetFloat()
+{
+	return g_105fadb4->IsCommand() ? 0.0f : g_105fadb4->m_fValue;
+}
+
+struct vrect_t
+{
+	int x, y, width, height;
+	vrect_t *pnext;
+};
+
+// TARGET: CNetGraphPanel::sub_10169ab0
+void CNetGraphPanel::sub_10169ab0(int x, int y, int maxmsgbytes)
+{
+	int starty;
+	int ystep;
+	vrect_t rcHatch;
+
+	unsigned char colorminor[3];
+	unsigned char color[3];
+
+	ystep = (int)(10.0 / NetScaleGetFloat());
+	ystep = (ystep > 1) ? ystep : 1;
+
+	rcHatch.y = y;
+	rcHatch.height = 1;
+	rcHatch.x = x;
+	rcHatch.width = 4;
+
+	color[0] = 0;
+	color[1] = 200;
+	color[2] = 0;
+
+	colorminor[0] = 63;
+	colorminor[1] = 63;
+	colorminor[2] = 0;
+
+	for (starty = rcHatch.y; rcHatch.y > 0 && ((starty - rcHatch.y) * NetScaleGetFloat() < (maxmsgbytes + 50)); rcHatch.y -= ystep)
+	{
+		if (!((int)((starty - rcHatch.y) * NetScaleGetFloat()) % 50))
+		{
+			sub_1016a550((NGState *)&rcHatch, color, 255);
+		}
+		else if (ystep > 5)
+		{
+			sub_1016a550((NGState *)&rcHatch, colorminor, 200);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10169c20 size=0x5e
 #include "CNetGraphPanel.h"
 
@@ -144243,6 +147502,71 @@ void CharEditEquipPanel::sub_10179c40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10179e40 size=0x19e
+#include "CharEditEquipPanel.h"
+#include "vgui2__Label.h"
+#include "vgui2__TextEntry.h"
+#include "CUnknown101ed170.h"
+
+struct SchemeColor
+{
+	SchemeColor() {}
+	int m_raw;
+};
+struct SchemeView
+{
+	virtual void a0(); virtual void a1(); virtual void a2();
+	virtual void *vfunc3(const char *pszName);
+	virtual void a4(); virtual void a5();
+	virtual SchemeColor vfunc6(const char *pszName);
+};
+
+struct RecordList_105e85f4
+{
+	int m_nAlloc;
+	int m_nCount;
+	CUnknown101ed170 **m_pItems;
+	int Count() const { return m_nCount; }
+	CUnknown101ed170 *Element(int i) const { return m_pItems[i]; }
+};
+extern RecordList_105e85f4 g_105e85f4;
+extern int g_105fb5e4;
+extern int g_105fb5ec;
+extern int g_105fb5f0;
+
+const char *sub_1017af70(int id, int index);
+const char *sub_1017b000(int id, int index);
+
+static inline CUnknown101ed170 *FindRecord(int id)
+{
+	for (int i = 0; i < g_105e85f4.Count(); i++)
+	{
+		if (g_105e85f4.Element(i)->m_id == id)
+			return g_105e85f4.Element(i);
+	}
+	static CUnknown101ed170 s_default(-1);
+	return &s_default;
+}
+
+#define F(type, off) (*(type *)((char *)this + (off)))
+
+// TARGET: CharEditEquipPanel::sub_10179e40
+void CharEditEquipPanel::sub_10179e40()
+{
+	if (g_105fb5ec > 0 && g_105e85f4.Count() > 0)
+	{
+		SchemeView *pScheme = (SchemeView *)((vgui2::Panel *)this)->sub_101ac830();
+		g_105fb5e4 = g_105fb5e4 - ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+		g_105fb5ec = g_105fb5ec - 1;
+		g_105fb5e4 = g_105fb5e4 + ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+		F(vgui2::Label *, 0x80)->vfunc108(sub_1017af70(g_105fb5f0, g_105fb5ec));
+		F(vgui2::Label *, 0x80)->vfunc51(pScheme->vfunc6("VDesHeaderText").m_raw);
+		F(vgui2::TextEntry *, 0x84)->vfunc107(sub_1017b000(g_105fb5f0, g_105fb5ec));
+		sub_1017a5c0();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017a5c0 size=0x70
 #include <stdio.h>
 #include <string.h>
@@ -145108,6 +148432,103 @@ void CharEditInfoPanel::sub_1017bb10()
         ((void **)((char *)this + 0xb4))[i] = NULL;
     CM(void *, 0xc8) = NULL;
     sub_1018c8f0(this, &CM(void *, 0xc8), "Accept", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(6), 0x38d, 0x273, 0x63, 0x1b);
+}
+// END FUNCTION
+
+// FUNCTION: 0x1017bf40 size=0x1f4
+#include "CharEditInfoPanel.h"
+#include "C_BasePlayer.h"
+#include "C_BaseVCombatCharacter.h"
+#include "CStatDefault3List.h"
+#include "CVStatInfoList_t.h"
+#include "CUnknown101f0e50.h"
+#include "StatOwner2.h"
+#include "CUnknown10202ba0.h"
+#include "CUnit101d5e00.h"
+#include "ConVar.h"
+
+extern "C" int sprintf(char *, const char *, ...);
+extern CStatDefault3List g_105e74fc;
+extern CVStatInfoList_t g_105f9220;
+extern CUnknown101f0e50 g_105e8544;
+extern char g_102de300[];
+extern const char *g_105e8554;
+extern ConVar g_105fb2e0;
+extern "C" const char *sub_1015f680(int);
+
+struct Widget
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+	virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+	virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+	virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+	virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+	virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+	virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+	virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+	virtual void v105(); virtual void v106();
+	virtual void SetText(const char *s);
+	virtual void SetLine(const char *s);
+};
+
+struct ScoreView
+{
+	char pad[0x80];
+	Widget *m80, *m84, *m88, *m8c, *m90, *m94;
+};
+
+static inline const char *Or(const char *const &s) { return s ? s : g_102de300; }
+
+// TARGET: CharEditInfoPanel::sub_1017bf40
+void CharEditInfoPanel::sub_1017bf40()
+{
+	ScoreView *self = (ScoreView *)this;
+	C_BaseVCombatCharacter *p = (C_BaseVCombatCharacter *)C_BasePlayer::GetLocalPlayer();
+	if (!p)
+		return;
+	char buf[0x50];
+	if (p->sub_1008eb70())
+	{
+		const char *t = Or(*(const char **)((char *)g_105f9220.sub_1015cfe0(10) + 0x14));
+		sprintf(buf, "%s: %s", t, g_105e74fc.sub_1013ffa0(p->sub_1008ebb0()));
+	}
+	else
+	{
+		sprintf(buf, "%s: %s", ((CUnknown10202ba0 *)g_105f93c0.sub_1015f2f0("UIMiscStrs"))->sub_1015ecd0(4), g_105e74fc.sub_1013ffa0(p->sub_1008ebb0()));
+	}
+	self->m80->SetLine(buf);
+	self->m84->SetText(Or(*(const char **)((char *)g_105e74fc.sub_10140000(p->sub_1008ebb0()) + 0x14)));
+	self->m88->SetText(Or(*(const char **)((char *)g_105e74fc.sub_10140000(p->sub_1008ebb0()) + 0x18)));
+	if (g_105fb2e0.GetBool())
+	{
+		const char *n = Or(g_105e8554);
+		sprintf(buf, "%s: %s", n, sub_1015f680(*(int *)((char *)p + 0x14c0)));
+		self->m8c->SetLine(buf);
+		int id = *(int *)((char *)p + 0x14c0);
+		if (id != -1)
+		{
+			self->m90->SetText(Or(*(const char **)((char *)g_105e8544.sub_1014e6d0(id) + 0x10)));
+			self->m94->SetText(Or(*(const char **)((char *)g_105e8544.sub_1014e6d0(*(int *)((char *)p + 0x14c0)) + 0x14)));
+		}
+		else
+		{
+			self->m90->SetText(g_102de300);
+			self->m94->SetText(g_102de300);
+		}
+	}
 }
 // END FUNCTION
 
@@ -150050,6 +153471,19 @@ int CUnknown1018b350::sub_1018b350(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018bc30 size=0xf
+namespace lifted {
+struct C1018b010 { int sub_1018b010(int); };
+}
+struct CUnknown1018bc30 { void sub_1018bc30(int); };
+void CUnknown1018bc30::sub_1018bc30(int a0)
+{
+    if ((*(int *)((char *)this + 0x58)) != 0) {
+        ((lifted::C1018b010 *)(*(int *)((char *)this + 0x58)))->sub_1018b010(a0); return;
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018bc40 size=0xf
 struct SB { void sub_1018afa0(int); };
 struct CView { char pad[0x58]; SB *m58; void sub_1018bc40(int); };
@@ -151486,6 +154920,38 @@ void CViewRender::sub_1018fb70(int nIndex)
 		sub_10108fd0(lastFacing, 5.0 * engine->vfunc41(0), vDifference, lastFacing);
 		sub_10108fd0(vm->m_vOrigin, 5.0f, vDifference * -1.0f, vm->m_vOrigin);
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x1018fcb0 size=0x1c5
+#include "CViewRender.h"
+#include "ScopeTrace.h"
+#include "ConVar.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include <math.h>
+
+extern ConVar g_105fc7f8;
+extern ConVar g_105fbea0;
+extern ConVar g_105fbdc0;
+extern ConVar g_105fc640;
+extern ConVar g_105fc5f8;
+extern ConVar g_105fbd78;
+
+// TARGET: CViewRender::sub_1018fcb0
+void CViewRender::sub_1018fcb0(int nIndex)
+{
+	ScopeTrace st("CViewRender::CalcViewModelAngle", g_102de300);
+	float *pVM = (float *)vfunc6(nIndex);
+	if (!pVM)
+		return;
+	float flTime = (float)engine->Time(0);
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (pPlayer && pPlayer->sub_100a7890())
+		return;
+	pVM[4] -= sin(g_105fc7f8.GetFloat() * flTime) * g_105fbea0.GetFloat() * 4.0;
+	pVM[2] -= sin(g_105fbdc0.GetFloat() * flTime) * (g_105fc640.GetFloat() * 0.5) * 4.0;
+	pVM[3] -= sin(g_105fc5f8.GetFloat() * flTime) * g_105fbd78.GetFloat() * 4.0;
 }
 // END FUNCTION
 
@@ -154194,6 +157660,63 @@ void CViewRenderDV::sub_10198fa0(const CViewSetupView &view, bool drawViewmodel)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101995e0 size=0x1af
+#include "ScopeTrace.h"
+#include "Vector.h"
+
+struct SortBounds { Vector mins; Vector maxs; };
+struct SortEnt { int a; int b; SortBounds *bounds; };
+
+extern Vector g_10618f7c;
+extern Vector g_10619854;
+
+namespace block_101995e0
+{
+Vector *sub_10198d30() { return &g_10618f7c; }
+Vector *sub_10198d50() { return &g_10619854; }
+}
+using namespace block_101995e0;
+
+// TARGET: sub_101995e0
+void sub_101995e0(SortEnt *ents, int count)
+{
+	ScopeTrace st("::SortEntities", g_102de300);
+	float dist[4096];
+	int i;
+	for (i = 0; i < count; i++)
+	{
+		Vector *org = sub_10198d30();
+		Vector *fwd = sub_10198d50();
+		SortBounds *b = ents[i].bounds;
+		Vector d = Vector((b->maxs.x + b->mins.x) * 0.5f, (b->maxs.y + b->mins.y) * 0.5f, (b->maxs.z + b->mins.z) * 0.5f) - *org;
+		dist[i] = DotProduct(d, *fwd);
+	}
+	int gap = 4;
+	do
+	{
+		for (i = 0; i < count - gap; i += gap)
+		{
+			if (dist[i] > dist[i + gap])
+			{
+				SortEnt *q = &ents[i + gap];
+				SortEnt *p = &ents[i];
+				float f = dist[i];
+				SortEnt t = *p;
+				*p = *q;
+				*q = t;
+				dist[i] = dist[i + gap];
+				dist[i + gap] = f;
+				if (i == 0)
+					i = -gap;
+				else
+					i -= gap << 1;
+			}
+		}
+		gap >>= 1;
+	} while (gap);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101997e0 size=0x129
 #include <string.h>
 #include "ScopeTrace.h"
@@ -154493,6 +158016,68 @@ void CViewRender::sub_10199cc0(void *pInfo, void *pRenderList, bool bA, bool bC,
 				}
 			}
 		}
+	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x1019a7d0 size=0x177
+#include "CViewRender.h"
+#include "ScopeTrace.h"
+#include "engineclient.h"
+
+struct ITexView_1019a7d0
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual int GetWidth();	// slot 3
+	virtual int GetHeight();	// slot 4
+};
+ITexView_1019a7d0 *sub_101988f0();
+ITexView_1019a7d0 *sub_101987e0();
+
+// TARGET: CViewRender::sub_1019a7d0
+void CViewRender::sub_1019a7d0(CViewSetup &view, float waterZ, int flags)
+{
+	ScopeTrace st("CViewRender::SetRenderTargetAndView", g_102de300);
+	float spread = 5.0f;
+	float origWaterHeight = waterZ;
+	if (flags & 0x1000)
+	{
+		waterZ += spread;
+	}
+	else
+	{
+		waterZ -= spread;
+	}
+	if (flags & 1)
+	{
+		ITexView_1019a7d0 *pTexture = sub_101988f0();
+		materials->vfunc97(waterZ);
+		materials->vfunc93(waterZ);
+		if (pTexture)
+		{
+			view.width = pTexture->GetWidth();
+			view.height = pTexture->GetHeight();
+			materials->vfunc33((int)pTexture);
+		}
+	}
+	else if (flags & 2)
+	{
+		ITexView_1019a7d0 *pTexture = sub_101987e0();
+		materials->vfunc97(waterZ);
+		materials->vfunc93(waterZ);
+		if (pTexture)
+		{
+			view.width = pTexture->GetWidth();
+			view.height = pTexture->GetHeight();
+			view.angles[0] = -view.angles[0];
+			view.angles[2] = -view.angles[2];
+			view.origin[2] -= 2.0f * (view.origin[2] - origWaterHeight);
+			materials->vfunc33((int)pTexture);
+		}
+	}
+	else
+	{
+		materials->vfunc33(*(int *)((char *)this + 0x454));
 	}
 }
 // END FUNCTION
@@ -157355,6 +160940,50 @@ VMatrix *VMatrix::sub_101a2010(VMatrix &out) const
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a20c0 size=0x1c2
+#include "VMatrix.h"
+
+inline unsigned long &FloatBits(vec_t &f)
+{
+	return *reinterpret_cast<unsigned long *>(&f);
+}
+
+inline unsigned long const &FloatBits(vec_t const &f)
+{
+	return *reinterpret_cast<unsigned long const *>(&f);
+}
+
+inline vec_t BitsToFloat(unsigned long i)
+{
+	return *reinterpret_cast<vec_t *>(&i);
+}
+
+inline float FloatMakePositive(vec_t f)
+{
+	return BitsToFloat(FloatBits(f) & 0x7FFFFFFF);
+}
+
+struct VMatrixView : VMatrix
+{
+	int sub_101a20c0() const;
+};
+
+// TARGET: VMatrixView::sub_101a20c0
+int VMatrixView::sub_101a20c0() const
+{
+	Vector &v1 = (Vector &)m[0][0];
+	Vector &v2 = (Vector &)m[1][0];
+	Vector &v3 = (Vector &)m[2][0];
+	return
+		FloatMakePositive(1 - v1.Length()) < 0.01f &&
+		FloatMakePositive(1 - v2.Length()) < 0.01f &&
+		FloatMakePositive(1 - v3.Length()) < 0.01f &&
+		FloatMakePositive(v1.Dot(v2)) < 0.01f &&
+		FloatMakePositive(v1.Dot(v3)) < 0.01f &&
+		FloatMakePositive(v2.Dot(v3)) < 0.01f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a2290 size=0x157
 #include "QAngle.h"
 #include "VMatrix.h"
@@ -159281,6 +162910,110 @@ unsigned short CUtlRBTreeBig::sub_101a6780(const void *search)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a6890 size=0x169
+#include "utlmemory.h"
+
+void __stdcall sub_10001000(void *p, int size, int count, void *ctor);
+void sub_101a58a0();
+
+class CUtlRBTreeBig_101a6890
+{
+public:
+	enum NodeColor_t { RED = 0, BLACK };
+
+	struct Links_t
+	{
+		unsigned short m_Left;
+		unsigned short m_Right;
+		unsigned short m_Parent;
+		unsigned short m_Tag;
+	};
+
+	struct Elem_t
+	{
+		unsigned short m_Key;
+		char m_Pad0002[0x238e4 - 2];
+		char m_Arr[3 * 0xec84];
+		char m_Pad2[0x5f31c - 0x238e4 - 3 * 0xec84];
+		Elem_t() : m_Key(0xffff)
+		{
+			sub_10001000(m_Arr, 0xec84, 3, sub_101a58a0);
+		}
+	};
+
+	struct Node_t : public Links_t
+	{
+		Elem_t m_Data;
+	};
+
+	void *m_LessFunc;
+	CUtlMemory<Node_t> m_Elements;
+	unsigned short m_Root;
+	unsigned short m_NumElements;
+	unsigned short m_FirstFree;
+	unsigned short m_TotalElements;
+
+	static unsigned short InvalidIndex() { return 0xffff; }
+
+	const Links_t &sub_101a6b40(unsigned short i) const;
+	void sub_101a6ba0(unsigned short i);
+
+	Links_t &Links(unsigned short i) { return m_Elements[i]; }
+	unsigned short RightChild(unsigned short i) const { return sub_101a6b40(i).m_Right; }
+
+	unsigned short NewNode()
+	{
+		unsigned short newElem;
+		if (m_FirstFree == InvalidIndex())
+		{
+			if (m_Elements.NumAllocated() == m_TotalElements)
+				m_Elements.Grow();
+			newElem = m_TotalElements++;
+		}
+		else
+		{
+			newElem = m_FirstFree;
+			m_FirstFree = RightChild(m_FirstFree);
+		}
+		Construct(&m_Elements[newElem].m_Data);
+		return newElem;
+	}
+
+	void LinkToParent(unsigned short i, unsigned short parent, bool isLeft)
+	{
+		Links_t &elem = Links(i);
+		elem.m_Parent = parent;
+		elem.m_Left = elem.m_Right = InvalidIndex();
+		elem.m_Tag = RED;
+
+		if (parent != InvalidIndex())
+		{
+			if (isLeft)
+				Links(parent).m_Left = i;
+			else
+				Links(parent).m_Right = i;
+		}
+		else
+		{
+			m_Root = i;
+		}
+
+		sub_101a6ba0(i);
+	}
+
+	unsigned short sub_101a6890(unsigned short parent, bool leftchild);
+};
+
+// TARGET: CUtlRBTreeBig_101a6890::sub_101a6890
+unsigned short CUtlRBTreeBig_101a6890::sub_101a6890(unsigned short parent, bool leftchild)
+{
+	unsigned short i = NewNode();
+	LinkToParent(i, parent, leftchild);
+	++m_NumElements;
+	return i;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a6a00 size=0x10e
 #include "utlrbtree.h"
 #include "CUtlRBTreeBig.h"
@@ -160357,6 +164090,65 @@ void vgui2::Panel::sub_101a9810(const char *pszName)
 		pName = (char *)::operator new(strlen(pszName) + 1);
 		strcpy(pName, pszName);
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x101a9890 size=0x2a
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void SetPos(int vpanel, int x, int y);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+void vgui2::Panel::sub_101a9890(int x, int y)
+{
+	sub_101ac900()->SetPos(vfunc0(), x, y);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101a98f0 size=0x2a
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void SetSize(int vpanel, int wide, int tall);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+void vgui2::Panel::sub_101a98f0(int wide, int tall)
+{
+	sub_101ac900()->SetSize(vfunc0(), wide, tall);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101a9920 size=0x2a
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void GetSize(int vpanel, int *wide, int *tall);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+void vgui2::Panel::sub_101a9920(int *wide, int *tall)
+{
+	sub_101ac900()->GetSize(vfunc0(), wide, tall);
 }
 // END FUNCTION
 

@@ -22,6 +22,14 @@ void __stdcall sub_100286b0(int)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100286c0 size=0x3
+#include "CDefaultClientRenderable.h"
+unsigned int * CDefaultClientRenderable::vfunc1()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100286e0 size=0x3
 #include "CDefaultClientRenderable.h"
 

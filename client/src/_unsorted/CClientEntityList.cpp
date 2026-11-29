@@ -12,6 +12,18 @@ CClientEntityList::CClientEntityList()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d0a70 size=0x1e
+#include "CClientEntityList.h"
+
+void *CClientEntityList::vfunc2(char flags)
+{
+	this->~CClientEntityList();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d0a90 size=0xaa
 #include "CClientEntityList.h"
 extern void (*g_101e30fc)(void *);

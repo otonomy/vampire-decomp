@@ -1,6 +1,17 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100066d0 size=0x6
+#include "C_WeaponRanged_Domination.h"
+namespace lifted {
+extern char g_10272138;
+}
+int C_WeaponRanged_Domination::vfunc17()
+{
+    return (int)&lifted::g_10272138;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10006730 size=0x6
 #include "C_WeaponRanged_Domination.h"
 
@@ -8,6 +19,14 @@
 int C_WeaponRanged_Domination::vfunc16()
 {
 	return (int)"C_WeaponRanged_Domination";
+}
+// END FUNCTION
+
+// FUNCTION: 0x10006740 size=0x3
+#include "C_WeaponRanged_Domination.h"
+int C_WeaponRanged_Domination::vfunc15()
+{
+    return 0;
 }
 // END FUNCTION
 

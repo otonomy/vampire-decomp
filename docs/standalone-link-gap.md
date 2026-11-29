@@ -972,6 +972,384 @@ three lost one.
   QAngle, so two readers hold a QAngle). 2,612 readers; the first judging left 2: the dial above and a call that
   CBaseCombatCharacter's member `sub_10139610` hid (now `::sub_10139610`).
 
+## Package 3c: the standalone link closes (2026-11-20, 8145d50c0 .. e9c785a83)
+
+After the RTTI audit the chain measured **3 unresolved** names and 869 wrong vtable words, 135 distinct
+(standalone-20261120-151440.json). The third name was new: `?vfunc4@CBaseTempEntity@@UAEXAAVCRecipientFilter@@M@Z`.
+Under the real base chains CTEExplosion and CTEDust now emit their vtables, and each has its own slot 4, so the
+placeholder had two game words and canon could not alias it.
+
+**The measurement was too strict.** A VC6 experiment (scratchpad `dtorexp/t1.cpp`) showed how vtables name their
+deleting destructor:
+- Every vtable names `??_EX` (the vector deleting destructor) as a **weak external** whose default is `??_GX`.
+- The object defines `??_GX` as a COMDAT.
+- Only a TU that does `new X[n]` defines `??_EX` strongly, and then the vtable takes it. This is why the game has
+  ??_E in a few classes and ??_G everywhere else.
+
+`slotdiff2.py` follows the weak default the way link.exe does. It also follows compiler thunks to their targets, on
+both sides: vtordisp (`$4PPPPPPPM@A@`) and adjustor (`W<n>`) spellings on ours, and the game's
+`sub ecx, [ecx-4]` / `sub|add ecx, imm8` + jmp through the jump stub. Before any fix this took 869 -> 431 words and
+135 -> 117 distinct; 18 of the "deleting destructor" slots were already right.
+
+The fixes were four edit_contexts batches; all 18,977 functions still match after each:
+
+| Batch | What | Readers judged |
+|---|---|---|
+| S1 (8145d50c0, rename ad09fa3be) | the two destructors and CBaseTempEntity's slot 4 (below) | 39 |
+| S2a (e8a2d8b34) | 33 own slots, each declared with its base slot's signature (the overload fallback) | 3,999 |
+| S2b (ade5444b0) | the sound classes' slots in the initializer units' vtables | 131 |
+| S2c (e9c785a83) | VKeyValues overrides all 21 IKeyValues slots | 13 |
+
+- **CAI_Expresser** (S1).
+  - The game's scalar deleting destructor 0x10312e80 inlines an *implicit* destructor: m_Sub's clean-up
+    (sub_10311500), then the tree memory's CUtlMemory purge, then CAI_Component's inline destructor.
+  - The header drops `virtual ~CAI_Expresser();` and gives CAI_ExpresserSub and CAI_ExpresserMem those destructors.
+  - The compiler's ??_G is then the game's function (`rtti/probe_dtor.py`: the judge on the compiler-emitted ??_G,
+    score 0). A user-declared inline destructor adds a vptr store at its start (score 4).
+  - 0x10312e80 got the second name `??_GCAI_Expresser@@UAEPAXI@Z`; the block keeps the plain vfunc0.
+- **CUnknown101f0960** (S1).
+  - The destructor is inline: `sub_101d8250(&m_sub08)`, the out-of-line destructor of the member at +8.
+  - The game's vector deleting destructor 0x101f0cb0 has no caller (no call, jump or pointer to it or to its stub
+    0x10012fc1): a dead COMDAT.
+  - With an inline destructor, VC6 expands `delete[]` with the `??_I` iterator instead of calling ??_E.
+- **CBaseTempEntity slot 4** (S1). CTEExplosion and CTEDust declare `virtual void vfunc4(CRecipientFilter &, float)`;
+  the plain vfunc4 of each stays.
+- **S2a**, the 33 own slots, all declared with the base slot's signature and defined nowhere:
+
+  | Class | Slots |
+  |---|---|
+  | CBaseAnimating (CBaseAnimating_ext.h) | slot 100 (15 derived vtables) |
+  | CWeaponThrown_Chang_Energy_Ball | 142, 230 |
+  | CWeaponPhysCannon | 80, 82 |
+  | CHLPlayerMove | 1, 2 |
+  | CMultiplayRules | 24 |
+  | CSingleplayRules | 27 |
+  | CAI_Navigator | sink0 and sink2..7 |
+  | CNotifyList | OnEntityCreated (initializer view) |
+
+  The name-count dials moved again: 0x100532b0 is now 10 (0..19 match) and 0x1016fa90 43 (37..50 match).
+- **The sound classes** (S2b).
+  - The problem: CSoundControllerImp has two bases, CSoundEnvelopeController and CAutoGameSystem, and both have a
+    `vfunc0` and a `vfunc1`. One declaration would override both bases' slots.
+  - The envelope controller's slots 0 and 1 take Source's names (2004 SDK soundenvelope.h): SystemReset and
+    SystemUpdate. Nothing else read those two names.
+  - The initializer view of CSoundControllerImp then declares SystemReset, SystemUpdate, vfunc12, vfunc16, and
+    CAutoGameSystem's vfunc4 and vfunc7.
+  - CSoundEmitterSystem declares CAutoGameSystem's slots 0..2.
+- **VKeyValues** (S2c).
+  - The game's IKeyValues-part vtable is 21 vtordisp thunks (0x101f30f0 .. 0x101f3230), each jumping to a VKeyValues
+    function matched under a view name.
+  - The class declared only kv0. It now declares kv1..kv20 with IKeyValues' signatures. VC6 emits the thunks, and
+    canon's vtordisp rule binds their targets.
+
+**Result** (b1/chain_20261120b.sh, standalone-20261120-154124.json):
+- link.exe **exit 0**: 0 unresolved, 0 duplicates, 0 other errors, 0 warnings. There are 14,548 aliases and no
+  vtable name with conflicting slots.
+- Wrong vtable words are down to 342, **51 distinct**:
+  - 48 deleting destructors. Our objects' own ??_G COMDAT sits where the game's slot holds its hand-matched one
+    (vfuncN / sub_ / view names): the same job, our bytes.
+  - IPhysicsCollisionEvent 1 and 2: empty inline bodies where the game has `__purecall`.
+  - CSoundEmitterSystem's ??_E adjustor thunk.
+
+Byte-exact deleting destructors would mean, for each of the 48 classes:
+1. Write the destructor so that the compiler's ??_G equals the game's (`rtti/probe_dtor.py` checks it).
+2. Give the game's function the second name ??_GX (as above, and as CAI_Navigator / CMoveHelperServer before).
+
+Link audit after the four batches: **0 errors**, 5,224 warnings (link-audit-20261120-154423.json).
+
+## Package 4: exports, entry point, first standalone load (2026-11-20)
+
+**What the game's DLL has that ours lacked** (scratchpad `p4/pecmp.py`, `p4/exports.py`, `p4/entry.py`):
+- **Exports.** vampire.dll exports 591 names, ordinals 1..591 in name order (what link.exe makes from /EXPORT
+  directives, with no ordinals asked for).
+  - 559 are this DLL's functions, all matched in `src/_unsorted/free_functions.cpp` as `extern "C" T *name()`: the
+    entity factories the engine finds by class name (HL1-style), and CreateInterface.
+  - 32 are SafeDisc data blocks (`CDAPFN0506_*SECURE_BASE_<n>Encode/Decode`, 0x88 bytes each in `.data` from
+    0x106af550), dead in 1.2. Not exported yet: `pcdecomp data` has no label at those addresses, and ml 6.15 cannot
+    write a `.drectve` section (`SEGMENT INFO` is a syntax error), so they need a data-tool change (package 4b).
+- **Entry point.** The game's entry 0x10433843 is LIBC's `_DllMainCRTStartup`, which calls `_DllMain@12` through the
+  jump stub 0x1000a5dd: the game's 0x1012c5b0 (matched as sub_1012c5b0; on DLL_PROCESS_ATTACH it calls
+  sub_1013d0e0(2.2f, 2.2f, 0, 2, 1, 1, 1, 1) and keeps hInstance). Without that name our link took LIBC's default
+  DllMain (it imports DisableThreadLibraryCalls; the game does not).
+- **Unreferenced code.** The game was linked incrementally (it has an ILT), which keeps every function. Our link used
+  the default /OPT:REF and dropped everything nothing called: .text was 0x28a4c4 bytes against the game's 0x443ea7.
+
+**The fixes:**
+- rename_symbol: 0x1012c5b0 -> `_DllMain@12` (vtmb 1b241fb8c).
+- One edit_contexts save (vtmb a32227714, scratchpad `rtti/fix_exp1.py`; 562 blocks judged again, all 18,977 still
+  match; 0x1012c5b0's name followed to `_DllMain@12`):
+  - A new `include/platform.h` with tier0 platform.h's spelling only
+    (`#define DLL_EXPORT extern "C" __declspec( dllexport )`, public/tier0/platform.h).
+  - The 559 definitions become `DLL_EXPORT T *name()` and include it. dllexport adds a /EXPORT directive to the object
+    and changes no code (judged: score 0).
+  - The DllMain block defines `extern "C" int __stdcall DllMain(...)`.
+  - Two matching scaffolds no longer build anything at load (below).
+- The standalone link adds /OPT:NOREF.
+- The first save of those 562 blocks failed: edit_contexts wrote the 9 MB free_functions.cpp once per block, and the
+  225th open for write got EINVAL (a scanner mapping the file just written), then the restore did too. The file was put
+  back from git byte for byte (the database had rolled back). pcdecomp branch `save-batch` (eba3cdd, not merged) writes
+  each file once and retries a refused write; the save above ran with it.
+
+**Result** (b1/chain_20261120c.sh, standalone-20261120-162526.json, `p4/check_sa.py`):
+- link.exe exit 0 (0 unresolved, 0 duplicates, 0 warnings); wrong vtable words 342, 51 distinct, as before.
+- 559 exports in the game's name order, each running the game function it names (by the map's object). The 32
+  SafeDisc names are the only difference.
+- The entry point is LIBC's `_DllMainCRTStartup` (the game's bytes), and the `_DllMain@12` it calls is ours
+  (b1012c5b0.obj).
+- Imports: 179 = the game's 179, the same names. LIBC's default DllMain is gone, and the 8 imports only the dropped code
+  used are back.
+- Sections: .text 0x3339ba (the game 0x443ea7, with its ILT and incremental padding), .rdata 0xe663d (0xedd12),
+  .data 0x528fd0 (0x4bfa78). sa.dll is 7,217,152 bytes.
+- Link audit after the save: 0 errors (link-audit-20261120-162823.json); coverage: .text matched 3,049,414 bytes,
+  open 0.
+
+**C++ initializers** (`p4/xcu.py`: the game's `__xc_a..__xc_z` from `_cinit`'s pushes against sa.map's):
+- The game runs 2,389 initializers. Ours run the same 2,389 from the initializer objects, **in the same order** (the
+  link order is the address order, as in the game), plus 17 from block objects.
+- The 17 are matching scaffolds: a global whose class makes the compiler emit a deleting destructor or a member
+  pointer (`DummyFilter g_dummy;`, `g_linksForce = &X::Links;`). 15 touch only themselves.
+- Two linked themselves into the game's lists at load:
+  - `DummyPredictionSystem g_dummyPredictionSystem` (0x10059db0): IPredictionSystem's constructor puts it in
+    g_pPredictionSystems.
+  - `CWeaponList g_weaponListX` (0x10250340): CAutoGameSystem's constructor makes it a second weapon-list game
+    system.
+  - Both blocks now build the object in a function nothing calls (`return new DummyPredictionSystem;`; a local object
+    is optimized away for the first). Both still match.
+
+**Load test without the game** (`p4/harness/harness.c`, VC6):
+- The harness `LoadLibrary`s a vampire.dll with the game's Bin on PATH, so DllMain and every C++ initializer run.
+- It looks up exports, asks CreateInterface for every interface version the DLL names, then `FreeLibrary` (global
+  destructors). An access violation is reported with its offset.
+- The game's DLL: loads, 5 interfaces (ServerGameDLL002, ServerGameEnts001, ServerGameClients002, GameMovement001,
+  IEffects001), frees cleanly.
+- The 15:40 standalone DLL (no exports yet): loads and frees cleanly.
+- The package 4 DLL: loads, the same 5 interfaces, frees cleanly. Its initializer table: the game's 2,389 in the game's
+  order, plus 15 scaffolds.
+
+**The user's loader patches vampire.dll at the game's addresses.**
+- The copy folder's Vampire_hy.exe (the Advanced EXE loader) and its vtmb-tweaks.vtm plugin write into vampire.dll at
+  fixed RVAs after it loads. With the user's settings the 11-18 memdiff found 12 runs in .text/.rdata: 11 from
+  vtmb-tweaks (each behind its own ini flag, written without checking the old bytes) and 1 from the loader (0x1f463c).
+  The loader also has `.data` patches (for example 0x571ee8 for "Stop Trash Dumps", 0x5b06b4 and 0x5b06e0 for
+  "Terminal Emails"; scratchpad `p4/loaderflags.py`).
+- The standalone DLL's layout is not the game's, so those writes land in the middle of other code or data.
+- An in-game test therefore needs those patches off for the test: a mod folder whose `cfg/loader.ini` turns the
+  vampire.dll fixes off, vtmb-tweaks off for the run. A memdiff of every section, with the game's own DLL, then shows
+  that nothing writes into vampire.dll. Byte-exact layout removes the problem.
+
+### The in-game test (2026-11-20)
+
+**How the game is started for a test** (scratchpad `launch/try_vamp.ps1 -Dll steam|sa [-Map] [-Close] [-Catch]
+[-Watch RVA]`, in the user's copy folder, everything put back afterwards):
+- A mod folder does not work: with `-game vampire_sa` the engine sees none of Vampire's `pack*.vpk` ("Engine Error:
+  DSP_LoadPresetFile: unable to open 'scripts/dsp_presets.txt'"). Without its own `cl_dlls\client.dll` the loader
+  even crashes first (Vampire_hy.exe+0xf3e6: its path splitter 0x40e270 returns NULL for a path with fewer than two
+  separators and strncpy 0x40f350 copies from it).
+- So the test runs as the game itself (`-game vampire`), with the DLL under test copied over `Vampire\dlls\vampire.dll`
+  (the 11-18b linked build is put back afterwards) and the loader's per-game ini `Vampire\cfg\loader.ini` ("Used
+  mod-specific INI file"): the player's loader.ini with the 7 fixes that write into vampire.dll off (Stop Trash Dumps,
+  Terminal Emails, FOV Reset Fix, Non-Solid Ragdolls, Fix Terminals Quit, Floats For Female Fix, Fix Claws Stats).
+- vtmb-tweaks.vtm writes two jumps into vampire.dll even with every flag of its ini off (memdiff: 0x100d2dc1 and
+  0x10239e01, 5 bytes each), so it is renamed for the run. The game's own DLL then runs to sm_hub_1 with 0 runs of
+  changed bytes in vampire.dll (memdiff of every section after 20 s).
+- **The game crashes in client.dll+0x1555d7 when PATH is long.** client.dll's 0x10155540 (a name lookup) copies a piece
+  of PATH into a 64-byte stack buffer without a bound; the loader puts `<game>\bin\;<game>\;` in front of the PATH it
+  gets, and the user's PATH (~2,900 characters) overwrites the function's out-pointers. Starting Vampire_hy.exe directly
+  with `PATH=%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem` avoids it (the 11-18 "launches from a tool
+  shell crash" were this).
+
+**First standalone run: engine.dll+0x400f0 at 4 s.**
+- The engine's cvar list (head [0x20a3f45c]) ended in 1: listwatch.py (read-only, walks the list every 50 ms) found
+  `vdebug_wpn_anims_cycle` (the ConVar g_107520a0) with m_pNext = 1, and FindVar('cl_v_geometric_detail') read 1+4.
+- watch.exe (VC6, a 4-byte write watchpoint DR0 on vampire.dll+0x67f100 in every thread) logged the writers: the
+  ConVar's constructor, SetNext(0), the engine's Register (the right link), then engine.dll 0x2005fbc3 and 0x2005fd29
+  with esi/ebp = the SendTable g_1075196c at 0x1067f0e8: the engine storing its +0x18.
+- include/SendTable.h declared SendTable without data members, so each of the 273 SendTable objects had 4 bytes of room
+  in our layout (the hybrids never showed it: there every object sits at its game address).
+- Fix (vtmb 6e9f05880, scratchpad `rtti/fix_sendtable.py`, 542 readers judged again, all 18,977 still match): the SDK's
+  members (public/dt_send.h), 0x1c bytes: m_pProps, m_nProps, m_pNetTableName, m_pPrecalc,
+  m_bInitialized, m_nWriteSpawnCount, m_nDataTableProxies. Construct (0x10247240) stores pProps, nProps, the name, 0,
+  false, -1, 0 at +0x00 .. +0x18, and 146 of the game's SendTable objects lie 0x1c apart, none closer.
+- The same kind of overlap can hide behind other classes: `p4/objsizes.py` lists 187 classes whose smallest gap between
+  game objects is larger than their room in our layout (most are one object seen through several views, where the gap
+  includes unnamed data). It matters where something uses the object with a bigger layout than its definition: the
+  engine (as here) or a matched function's view of the same address. Byte-exact layout removes this as well.
+
+**Second run (SendTable fixed): EIP 0 at 20 s, in CStringPool::sub_101bf860.** The pool's tree called its less
+function through 0.
+- The pool is CGameStringPool g_109eed28 + 4, but matched code names it as a global of its own, g_109eed2c (as
+  CStringPool, CUnkTree12 and char). `pcdecomp bss` defined g_109eed2c as separate zero storage, so the constructor
+  filled the tree inside g_109eed28 while Find read the other copy. The hybrids never showed this: there every name
+  sits at its game address, so B = A + 4 is the same byte in both views.
+- `p4/inside.py` (the map: game addresses defined apart although they lie inside another defined object) found 642,
+  558 of them from bss_bss.obj (ConVar's +4 self pointer, temp entity fields, CAI_ClassScheduleIdSpace members, ...).
+- **Chain step `inner.py`** (between canon and sa_relink, on the standalone object copies, never the judge's cache):
+  for every bss name B inside an initializer or block object A (A < B < A + A's size in its object), B's definition
+  in bss_bss.obj becomes static and A's object gets a public symbol B at A's value + (B - A), so the linker resolves
+  every spelling of B into A. It is sound because all code is matched: a write to B's bytes is code that writes the
+  same game address in the game. 534 names moved into 356 objects (ConVar 233, CAI_ClassScheduleIdSpace 118, ...).
+  Three initializer names inside another initializer object are only listed (two C++ objects, which one is too big
+  is not known): CPhysSaveRestoreBlockHandler g_106bda60 +0xa0, CTEWorldDecal g_106c751c +0x1c, CEntityListSystem
+  g_107036a4 +0xc (CEntityTouchManager g_107036b0).
+
+**Third run (inner names): an access violation at 17 s in the pool's less function** (sub_101bf550+0xa, reading an
+unreadable string pointer, called from CStringPool::sub_101bf860 with esi = the pool).
+- include/CGameStringPool.h gave CStringPool a 0x10-byte pad, but its code is a whole CUtlRBTree<., unsigned short>,
+  0x18 bytes (root, count, first free and total at +0x10 .. +0x16). CHLSharedGameRules g_109eed4c sat on the tree's
+  root and counts. The game's second pool (0x1074e9a0) lies 0x18 before the next name.
+- objsizes.py had missed it: the inner name at +4 cut CGameStringPool's game gap to 4. With inner names ignored as
+  boundaries (`objsizes.py MAP --inner`) it lists 284 classes, CStringPool among them (room 0x10, gap >= 0x18).
+- Fix (scratchpad `rtti/fix_stringpool.py`, 10 readers judged again, all 18,977 still match): the pad is 0x18.
+- **Chain step `pad.py`** (after inner.py) as the safety net for the rest: only static storage takes its size from our
+  headers (operator new sizes and stack frames are immediates in matched code), so for every initializer or block
+  object that is the last symbol of its uninitialized section, the section grows to the object's game gap (the
+  distance to the next game address any object defines; inner names do not count). `p4/padscan.py` measured 1,004 such
+  objects, 0x4165d bytes more bss; 6 short objects followed by another symbol (PcdGuarded objects and their guard)
+  stay as they are. The headers still need the real sizes; pad.py only keeps the next object out of the way.
+- watch.exe as a debugger changes the game's heap (a run under it crashed in client.dll+0x1555d7 reading baadf00d,
+  which plain runs never do): use it for one question at a time and read that crash as the debugger's.
+
+**Fourth run (pad.py): engine.dll+0x5fc27 after the intro.** The cause was a neighbour reached by distance.
+- sub_102482f0 (the KeyValues file cache) writes its files at `(char *)&g_10856fa8 - g_105c530c`: the cache is the
+  1 MB that ends at g_10856fa8, inside g_10754fa8's game extent. No relocation shows this, only adjacency.
+- `pcdecomp bss` had put the plain items in one `.bss` in VC6's own order, so the cache landed on sub_10098120's
+  static SendProps.
+- Fix (pcdecomp branch bss-order, NOT merged; the chain reads a cache copy of its bss.cpp, SA_BSS_DIR):
+  - every bss item gets its own `.bss$<addr>0` section, and the linker sorts them by name, so they lie in game
+    address order;
+  - fillers in `.bss$<addr>1` keep back-to-back items as far apart as in the game;
+  - the filler sizes follow VC6's section alignment (measured: 8 for 64 bytes and more or for 8-byte scalars, else 4).
+  - 527 of 576 back-to-back pairs are now exact. The other 49 are 1- and 2-byte flags at addresses that are not
+    4-aligned, plus the item right after each.
+- The intro screens are not a hang: the logo movies (Vampire\media\*.bik) are long, and the player clicks through
+  them. `try_vamp.ps1 -SkipIntro` renames the four movies for the run and puts their names back afterwards.
+
+**Fifth and sixth runs: Pool::sub_1013dc60+0x4a, reading 1** (8 s with -SkipIntro). The KeyValues pool g_1073d280's
+free-list head (+0x1c) held 1.
+- First suspect: the deleting destructors.
+  - The game's VKeyValues deleting destructor 0x101f3080 (reached through the vtordisp thunk 0x101f3070) gives the
+    object back to the pool.
+  - Our compiler's ??_GVKeyValues calls LIBC's operator delete (free) instead. So the 48 "same job" deleting
+    destructors are not always the same job.
+  - Chain step `slotfix.py` (scratchpad; after the link, on the cache's sa.dll only): each wrong vtable word from
+    slotdiff2 now points at our copy of the function in the game's slot. 49 words; 1 skipped, CSoundEmitterSystem's
+    adjustor 0x101b20f0, which has no function of its own.
+  - The crash stayed the same, so this was not its cause. The step stays until byte-exact deleting destructors
+    replace it.
+- watch.exe on pool+0x1c logged 1,599 writes; `p4/watchsum.py` summarises them. All but one were the pool's own
+  allocations and block carvings. Write 1,599 stored 1 from sub_101f14a0 (CUnknown101f10e0::sub_101f14a0, the
+  vdata\system\Reaction.txt loader), with this = g_1073a9a0.
+- **The cause: g_1073a9a0 is 0x4c bytes in the game, 0x1c in ours.**
+  - The loader writes the object through a 0x4c-byte view: the modifier names `string_t[6]` at +0x1c and their
+    lengths `int[6]` at +0x34.
+  - Matched code elsewhere names those two arrays as globals of their own: g_1073a9bc / g_1073a9c0
+    (`const char *[]`) and g_1073a9d4 (`int[]`). The next name after the object is g_1073a9ec, at +0x4c.
+  - In our layout CUnknown101f0e50 (7 dwords) is followed by the pool, so `m_lens[1] = 1` lands on the pool's
+    free-list head, and the arrays' readers see the separate bss copies.
+- This is the CStringPool class of bug again: an object smaller in our headers than in the game, whose inside names
+  look like separate globals. inner.py cannot see them, because our room ends before them. pad.py cannot either,
+  because a name follows the object at our end.
+- The general fix is the bss-order layout extended to the C++ objects: the initializer and block objects' own
+  `.bss` sections renamed to `.bss$<addr>0` and placed among the bss items at the game's distances. A too-small
+  object then has the game's room, and its inside names fall on the same bytes as the object's members, as in the
+  game. The header fix for this object comes on top of that: CUnknown101f0e50 is 0x4c bytes.
+
+**The layout step (chain i, scratchpad `layout.py` + `layout_check.py`).** It runs after inner.py, in place of
+pad.py, on the bss-order branch's `lay_out`.
+- Entries: 2,924 (542 bss items, 2,382 object sections), 0x106b8548-0x109f362c.
+- Fillers: 1,191 (0x274ec3 bytes) in obj/gaps.obj. 45 entries are misplaced (`lay_out`'s word) and 8 are bigger than
+  their game room.
+- Left in the plain `.bss`: 517 sections with no address (function-local statics, guards), 350 COMDAT or named
+  sections, and 1 whose addresses disagree (i10321ee0: two PcdGuarded objects).
+- sa_relink: link.exe exit 0. layout_check:
+  - 0 entries away from their planned offset;
+  - 2,878 of 2,923 back-to-back game neighbours as far apart as in the game;
+  - g_1073a9a0 + 0x1c = g_1073a9bc, as in the game.
+
+**Seventh run: the pool crash is gone; next a call into data at 0x466a6000** (9 s, crash log 19.16.12).
+- The call was `call [eax+0x5d0]` in CWeaponPhysCannon::vfunc180 (0x1040db60), which calls slot 372 through a view.
+- The game's CWeaponPhysCannon vtable (0x1051538c) has 373 slots; slot 372 is its own 0x10411440. Ours has 372,
+  because CWeaponPhysCannon.h does not declare that slot. So the word read was the float constant linked after our
+  table (`__real@466a6000`, 15000.0f).
+- slotdiff2 cannot see this, because it compares only the words we emit. Scratchpad `vtlen.py` compares lengths:
+  37 of the 292 vtables our objects emit are shorter than the game's, and none is longer. Examples:
+  - CBaseEntity, CBaseToggle, CBeam, CSun: 134 of 241;
+  - CBaseTrigger and the triggers: 134 of 251;
+  - CBaseButton and CFunc_LOD: 224 of 241;
+  - CTempEntsSystem: 1 of 44; CWorld: 232 of 242.
+  Every class whose table our objects do not emit gets the game's full table from the data package.
+- Chain step `vtfull.py` (after vtlen, before sa_relink) writes obj/vtfull.obj:
+  - one `.rdata` COMDAT per short table, with VC6's selection for /GR vtables, LARGEST (6);
+  - in it, the emitting object's words (weak externals copied with their defaults), then each missing slot as the
+    name our link defines for the game's function there.
+  - link.exe keeps the largest copy, so it keeps ours.
+- The header fix comes later: declare each class's own tail slots (the vtable rule in CLAUDE.md), so that the
+  objects themselves emit the game's length.
+
+**Eighth run (vtfull.obj): a call into CSoundEmitterSystemBase's RTTI locator** (11 s, crash log 19.29.58).
+- sub_101b14d0 calls slot 3 of the sound emitter system g_1072be18 (`push this; call [ecx+0xc]`; the game's slot is
+  the cdecl varargs `vfunc3@CSoundEmitterSystem@@QAAXPBDZZ`).
+- Our table at offset 0 has 3 slots, so the word read was the locator of the next table.
+- vtlen had not compared it because of a naming difference:
+  - VC6 names a class's offset-0 table after its first base when the class has several:
+    `??_7CSoundEmitterSystem@@6BCSoundEmitterSystemBase@@@`.
+  - pcdecomp's RTTI view names the same table `??_7CSoundEmitterSystem@@6B@`.
+- vtlen.py and slotdiff2.py now take the game's `6B@` table for such a name, provided our objects do not emit `6B@`
+  themselves and only one of our names claims it. IKeyValues claims it twice (virtual bases), so it is left out.
+- This adds 3 short tables, each one slot short:
+  - CSoundEmitterSystem: 3 of 4;
+  - CSoundControllerImp: 18 of 19;
+  - CPhysSaveRestoreBlockHandler: 9 of 10.
+- 40 in all. slotdiff2 now checks the words of these tables too.
+
+**Ninth run (chain b1/chain_20261120j.sh): no crash in 120 s; the script closed the game.** sa.dll sha1 17E5FD3908.
+- What the screenshots (PrintWindow) show:
+  - 30 s: sm_hub_1, the homeless man's dialogue ("You got- you got some change, mister?");
+  - 120 s: walking in the hub with the HUD (blood and health bars, Celerity), an NPC line, a door with its knobs.
+- Memory 608-622 MB. No crash event. memdiff found only the import table that the loader fills (6 runs in the first
+  .rdata bytes).
+- The player is driving, so the map, entities, the dialogue system, the Python scripts and the HUD all run on the
+  standalone DLL built from source.
+- Still open:
+  - the header fixes behind the chain steps:
+    - CUnknown101f0e50 is 0x4c bytes;
+    - the 40 classes' tail slots;
+    - PcdGuarded guards sharing sections;
+  - byte-exact deleting destructors in place of slotfix;
+  - the 32 SafeDisc exports (package 4b);
+  - a longer play test (save/load, combat, map changes).
+
+**Header fixes behind the chain steps (2026-11-20, scratchpad `rtti/fix_*.py`, each saved through edit_contexts with
+every matched function judged again).** The goal is a standalone that needs fewer post-link steps. vtlen.py counts the
+tables our objects emit shorter than the game's: 40 -> 36 -> 33 -> 27 -> 22, never one longer.
+- CUnknown101f0e50 (the reaction table g_1073a9a0) has its 0x4c bytes: the modifier names and lengths are trailing
+  members (`fix_reaction.py`, vtmb 54e82bc9e). layout.py no longer needs to pad after it.
+- A class's own last slot, free as a name, declared at the end (`fix_tails1.py`, ab2feb4a8): CWeaponPhysCannon slot
+  372, CDefSaveRestoreBlockHandler slot 9 (with CPhysSaveRestoreBlockHandler on it), IVoiceGameMgrHelper slot 1.
+- A slot matched as a plain member becomes virtual (`rename_virtual.py` first teaches the symbol map the virtual
+  spelling, so the judge follows the name; `fix_tails2.py`, a9b28c217): CAI_RatPlaneSolver slot 1,
+  CWeaponThrown_Chang_Energy_Ball slot 372; CSoundEmitterSystemBase's slot 2 is the SDK's BaseShutdown, not
+  LogMessage (that one was overriding it, so CSoundEmitterSystem's LogMessage lost its own slot 3: run 8's crash).
+- Tables only the initializer units emit get the missing slots in the initializer model, declared only
+  (`fix_tails3.py`, d930f73c6): the matched definitions keep their names, and the standalone link takes the game's
+  word for each slot (canon.py's "vtable slot" aliases). CSceneTokenProcessor (the SDK's TokenAvailable and Error),
+  CSoundControllerImp slot 18, CLocalDLLChain slot 1, IEntityListener's OnEntityDeleted with CNotifyList's and
+  CNavPropertyDatabase's own words, and CTempEntsSystem's 43 own slots listed in the game's order.
+- Interfaces whose tables are _purecall but the destructor (`fix_tails4.py`, d50adae56): IServerGameDLL / Clients /
+  Ents declare slots 1..N pure with the signatures their CServerGame* classes declare, so those stay overrides in
+  the same slots. IRestore declares CRestore's slots 4..33 pure, and its slot 34 (its deleting destructor 0x1011b560)
+  is virtual after `rename_virtual2.py`; CRestore declares its own slot 34 (0x101a1400). The new names moved two
+  typedef-dial workarounds (0x100532b0, 0x1016fa90, "count of names in the unit"): `rtti/dial4.py` swept the dial on
+  the staged headers (0..9 / 37..73 and 15..28 / 79..92 match) and the save rewrote both at the middle of a band.
+- Rebuild (chain j, log b1/chain_20261120j3.log, sa.dll sha1 9AE1965540): link exit 0, 0 unresolved; vtfull now
+  completes 22 tables (2,038 slots) instead of 40 (2,165); layout_check and slotfix unchanged (49 words); the harness
+  loads and frees the DLL. Not tried in the game yet.
+- Left: the 22 entity tables. CBaseEntity's own slots 134..240 (107) are missing, and 15 entity classes plus
+  CBaseTrigger and its 5 triggers inherit the short table. Declaring them in CBaseEntity.h is the largest header fix
+  so far: 6,943 matched readers to judge again, 44 slots already declared as plain CBaseEntity members (matched as
+  QAE: renames first), about 480 plain same-name declarations in derived classes that would turn into overrides, and
+  about 3,000 virtual declarations whose signatures must equal the base's (a different one becomes a new slot).
+
 ## Work packages, in order
 
 1. **One name per function (code side, mechanical).** About 13,000 names, so the code half of the link closes:
@@ -989,7 +1367,10 @@ three lost one.
    with the game's, as the function judge does. The 14 inside names and the 3 `g_106b89bc` spellings were fixed
    2026-11-19, leaving 2 unresolved (the deleting destructors). The RTTI layer followed the same day (package 3b,
    above): RTTI from `/GR`, unnamed pointers 1,558 -> 52, still 2 unresolved. The RTTI audit's 407 errors
-   (real base lists in the headers) reached 0 on 2026-11-20 (above). Next: the 2 deleting destructors, the
-   148 wrong vtable slots.
-4. **Exports, entry point, first standalone build in game.** Then byte-exact layout (it includes the 13 bss items whose
-   code reaches past their extent).
+   (real base lists in the headers) reached 0 on 2026-11-20 (above). The same day package 3c closed the standalone
+   link: link.exe exit 0 (0 unresolved), wrong vtable slots 135 -> 51 distinct, all compiler deleting destructors
+   or thunks (above).
+4. **Exports, entry point, first standalone build in game.** Exports (559 of 591; the 32 SafeDisc data blocks are
+   package 4b), DllMain and imports done 2026-11-20, and the DLL loads and frees cleanly outside the game (above).
+   The in-game run needs the loader's vampire.dll patches off (above). Then byte-exact layout (it includes the 13
+   bss items whose code reaches past their extent), which also lets the loader patch the right code.

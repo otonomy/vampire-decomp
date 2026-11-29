@@ -23,15 +23,15 @@ public:
 	virtual void vfunc0();
 	virtual void vfunc1();
 	virtual int vfunc2(const char *pszName);
-	virtual void vfunc3();
+	virtual int vfunc3(int);
 	virtual int vfunc4(int, int);
 	virtual int vfunc5(int idx, int unused);
 	virtual void vfunc6(int a1, int r, int g, int b);
 	virtual void vfunc7(int a1, int x, int y, int a4, int a5, int a6);
-	virtual void vfunc8();
+	virtual void vfunc8(int, int, int, int);
 	virtual void vfunc9(int a1, int x, int y, int a4, int a5, int a6);
 	virtual void vfunc10(int a1, int x, int y, int a4, int a5, int a6);
-	virtual void vfunc11();
+	virtual void vfunc11(int, int, int, int);
 	virtual void vfunc12(int a1, int x, int y, int a4, int a5, int a6);
 	int *sub_100f3e20(El3d50 *p);
 	virtual void vfunc13(int frame, int x, int y, int a3);
@@ -53,4 +53,6 @@ public:
 	CHudSpriteInner *m_pSprite;	// 0x38
 	void vfunc18(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 	int vfunc17(int);	// as in C_BaseEntity (transplant)
+public:
+	virtual int vfunc15(int, int, int, int);
 };

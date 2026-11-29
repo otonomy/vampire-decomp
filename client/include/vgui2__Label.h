@@ -57,7 +57,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc125();
 	virtual int vfunc126();
 	virtual int vfunc127();
-	virtual void vfunc128();
+	virtual int vfunc128(int);
 	virtual void vfunc129();
 	virtual int vfunc130(const char *);
 	virtual void vfunc131(int *, int *, int *, int *);

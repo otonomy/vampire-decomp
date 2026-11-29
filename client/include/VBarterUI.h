@@ -19,7 +19,13 @@ public:
 	vgui2::Panel *m_p448;
 	int m_unk44c[(0x4dc - 0x44c) / 4];
 	IVBarterObj *m_p4dc;
+	class CHUDSprite *m_pSprite4e0;
+	int m_unk4e4;
+	bool m_b4e8;
 	VBarterUI(int a);
+	struct VBarterPt { int x, y; };
+	void sub_1016cfc0(int x, int y);
+	void sub_1016cfc0(VBarterPt pt);
 	virtual ~VBarterUI();
 	void sub_1016cdc0();
 	void sub_1016b790();
@@ -34,4 +40,7 @@ public:
 	void sub_101703e0(int nArg);
 	void sub_10170580();
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
+public:
+    virtual bool vfunc10();
+    virtual bool vfunc9();
 };

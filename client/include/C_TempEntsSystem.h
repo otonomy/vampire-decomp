@@ -38,7 +38,9 @@ public:
 	void vfunc31(int filter, int delay, int pos, int dir, int extra);
 	void vfunc28(int filter, int delay, int pos, int dir, int extra);
 	void vfunc29(int filter, int delay, int pos);
+	void vfunc1(int filter, int delay, int pos);
 	void vfunc2(int filter, int delay, int pos, int dir, int extra);
+	void vfunc3(int filter, int a1, int a2, int a3, int a4, int a5);
 	void vfunc36(int filter, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 	void vfunc30(int filter, int delay, int pos, int dir);
 	void vfunc5(int filter, int delay, int pos, int dir);	// as in C_TempEntsSystem (transplant)
@@ -55,4 +57,7 @@ public:
 	void vfunc16(int filter, int delay, int pos, int dir, int extra);	// as in C_TempEntsSystem (transplant)
 	void vfunc39(int filter, int delay, int pos, int dir, int extra);	// as in C_TempEntsSystem (transplant)
 	void vfunc7(int filter, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17);	// as in C_TempEntsSystem (transplant)
+public:
+	void vfunc19(int, int, int, int, int, int, int, int);
+	void vfunc4(int filter, int a1, int a2, int a3, int a4, int a5);	// as in C_TempEntsSystem (transplant)
 };

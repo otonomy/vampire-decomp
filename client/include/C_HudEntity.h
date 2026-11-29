@@ -11,4 +11,6 @@ public:
 	C_HudEntity() {}
 	virtual ~C_HudEntity() { sub_100bc660(); }
 	void sub_100bc660();
+public:
+    virtual int vfunc15();
 };

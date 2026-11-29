@@ -11,6 +11,7 @@ class CTempEnts : public ITempEnts
 public:
 	CTempEnts();
 	void sub_1003cd80();
+	int sub_1003d260(void *);
 	void sub_1003ce90(void *, int);
 	void sub_1003cee0();
 	void *sub_1003cf20(const void *, const void *);
@@ -24,7 +25,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc0();
 	virtual void vfunc1();
 	virtual void vfunc2();
-	virtual void vfunc3();
+	virtual int vfunc3();
 	virtual void vfunc4(const void *, int, int, int, int, int, float, float);
 	virtual void vfunc5();
 	virtual int vfunc6(int, int, int, int, char, int, int, int, int);

@@ -97,7 +97,7 @@ public:
 	virtual void vfunc70();
 	virtual void vfunc71();
 	virtual bool vfunc72(const Vector &, const Vector &);	// slot 72; seen as IsBoxVisible 1
-	virtual void vfunc73();
+	virtual bool vfunc73();
 	virtual void vfunc74();
 	virtual void vfunc75();
 	virtual void vfunc76();
@@ -435,11 +435,11 @@ public:
 	virtual void vfunc90(int *x, int *y, int *w, int *h);	// slot 90: GetViewport
 	virtual void vfunc91();
 	virtual void vfunc92(int);	// slot 92: SetHeightClipMode (CViewRender::DrawHelper)
-	virtual void vfunc93();
+	virtual void vfunc93(float);	// slot 93: SetHeightClipZ
 	virtual void vfunc94(int);	// slot 94; seen as FogMode 1
 	virtual void vfunc95(float);	// slot 95; seen as FogStart 1
 	virtual void vfunc96(float);	// slot 96; seen as FogEnd 1
-	virtual void vfunc97();
+	virtual void vfunc97(float);	// slot 97: SetFogZ
 	virtual int vfunc98();	// slot 98
 	virtual void vfunc99();
 	virtual void vfunc100(const float *);	// slot 100; seen as FogColor3fv 1

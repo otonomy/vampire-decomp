@@ -1073,6 +1073,79 @@ void CTempEnts::vfunc18(C_LocalTempEntity *pTemp, float damp)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003d300 size=0x133
+#include "CTempEnts.h"
+#include "engineclient.h"
+
+#define V1(n) virtual void n();
+#define V10(a) V1(a##0) V1(a##1) V1(a##2) V1(a##3) V1(a##4) V1(a##5) V1(a##6) V1(a##7) V1(a##8) V1(a##9)
+struct TempEntV
+{
+	V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) V10(h) V10(i) V10(j) V10(k) V10(l) V10(m) V10(n)
+	V1(o0) V1(o1) V1(o2)
+	virtual bool f143();
+	virtual bool IsActive();
+	virtual bool Frame(float frametime, int counter);
+	char pad[0x7a8 - 4];
+	TempEntV *next;
+	unsigned int flags;
+	float die;
+};
+
+extern int g_103ead10;
+
+// TARGET: CTempEnts::vfunc2
+void CTempEnts::vfunc2()
+{
+	if (!m_pHead || !engine->IsInGame() || !engine->vfunc73())
+		return;
+
+	g_103ead10 = (g_103ead10 + 1) & 31;
+
+	TempEntV *current = (TempEntV *)m_pHead;
+	float frametime = engine->vfunc41(0);
+
+	if (frametime == 0)
+	{
+		while (current)
+		{
+			sub_1003d260(current);
+			current = current->next;
+		}
+	}
+	else
+	{
+		TempEntV *pprev = 0;
+
+		while (current)
+		{
+			TempEntV *pnext = current->next;
+
+			if (!current->IsActive())
+			{
+				sub_1003ce90(current, (int)pprev);
+			}
+			else
+			{
+				pprev = current;
+				if (current->Frame(frametime, g_103ead10))
+				{
+					if (!sub_1003d260(current))
+					{
+						if (!(current->flags & 0x2000))
+						{
+							current->die = (float)engine->Time(0);
+							current->flags &= ~0x80;
+						}
+					}
+				}
+			}
+			current = pnext;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003d440 size=0x19e
 #include "CTempEnts.h"
 namespace lifted {

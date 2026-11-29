@@ -1,6 +1,17 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10006400 size=0x6
+#include "C_WeaponRanged_Dementation.h"
+namespace lifted {
+extern char g_1027211c;
+}
+int C_WeaponRanged_Dementation::vfunc17()
+{
+    return (int)&lifted::g_1027211c;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10006460 size=0x6
 #include "C_WeaponRanged_Dementation.h"
 
@@ -8,6 +19,14 @@
 int C_WeaponRanged_Dementation::vfunc16()
 {
 	return (int)"C_WeaponRanged_Dementation";
+}
+// END FUNCTION
+
+// FUNCTION: 0x10006470 size=0x3
+#include "C_WeaponRanged_Dementation.h"
+int C_WeaponRanged_Dementation::vfunc15()
+{
+    return 0;
 }
 // END FUNCTION
 

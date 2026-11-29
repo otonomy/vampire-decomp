@@ -37,6 +37,7 @@ public:
 	void sub_100cfa20(unsigned short elem);	// "CUtlRBTree::RotateLeft"
 	void sub_100cf300(unsigned short elem);	// "CUtlRBTree::RotateRight"
 	void sub_100cf4e0(unsigned short elem);	// "CUtlRBTree::InsertRebalance"
+	void sub_100ce980(unsigned short elem);	// "CUtlRBTree::RemoveRebalance"
 	unsigned short Parent(unsigned short i) { return sub_100ce920(i).m_Parent; }
 	unsigned short LeftChild(unsigned short i) { return sub_100ce920(i).m_Left; }
 	unsigned short RightChild(unsigned short i) { return sub_100ce920(i).m_Right; }
@@ -45,6 +46,9 @@ public:
 	void SetLeftChild(unsigned short i, unsigned short v) { m_pElements[i].m_Links.m_Left = v; }
 	void SetRightChild(unsigned short i, unsigned short v) { m_pElements[i].m_Links.m_Right = v; }
 	void SetColor(unsigned short i, unsigned short v) { m_pElements[i].m_Links.m_Tag = v; }
+	// the SDK's Color() / SetColor(I, NodeColor_t): the colour as an int (enum), widened before the store
+	int NodeColor(unsigned short i) { return sub_100ce920(i).m_Tag; }
+	void SetNodeColor(unsigned short i, int color) { m_pElements[i].m_Links.m_Tag = color; }
 	void RotLeft(unsigned short elem)
 	{
 		unsigned short rightchild = RightChild(elem);
