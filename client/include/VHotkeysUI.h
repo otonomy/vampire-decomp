@@ -23,4 +23,7 @@ public:
 	virtual void vfunc78(int);
 	VHotkeysTail *Tail() { return (VHotkeysTail *)((char *)this + 0x1d40); }
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
+public:
+    virtual void vfunc3();
+    virtual int vfunc102();
 };
