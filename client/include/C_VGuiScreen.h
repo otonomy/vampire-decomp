@@ -52,4 +52,6 @@ public:
 	virtual int vfunc64(int, int, int);
 	bool IsVisibleToTeam(int nTeam);	// 0x100c9320: always true here
 	bool sub_100c9740(const struct Ray_t &ray, float *u, float *v, float *t);	// IntersectWithRay-like (ray, &u, &v, &t)
+public:
+    virtual int vfunc15();
 };
