@@ -20764,6 +20764,19 @@ int sub_10032720()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10032780 size=0x36
+#include "C_TEBaseBeam.h"
+
+IClientNetworkable *_C_TEBaseBeam_CreateObject(int entnum, int serialNum)
+{
+	C_TEBaseBeam *pRet = new C_TEBaseBeam;
+	if (!pRet)
+		return 0;
+	pRet->vfunc12(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10032820 size=0x1b5
 #include "RecvTable.h"
 extern RecvTable g_102eba70;
