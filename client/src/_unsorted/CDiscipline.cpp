@@ -47,6 +47,17 @@ CDiscipline::CDiscipline(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004ea60 size=0x1e
+#include "CDiscipline.h"
+
+CDiscipline *pcd_emit_1004ea60(const CDiscipline &other)
+{
+    return new CDiscipline(other);
+}
+
+// TARGET: ??_GCDiscipline@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1004ea80 size=0x75
 #include "CDiscipline.h"
 // TARGET: ??1CDiscipline@@UAE@XZ
