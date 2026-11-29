@@ -30,6 +30,10 @@ public:
 	CMaterialReference m_b;	// 0x454: m_OverlayMaterial
 	VMatrix m_matrix;
 	CPanelWrapper m_c;	// 0x498: m_PanelWrapper
+	int m_unk49c;
+#ifdef PCDECOMP_C_VGUISCREEN_OUTLINE_CTOR
+	C_VGuiScreen();
+#else
 	// the game's constructor is out of line in c_vguiscreen.cpp; it is written here so the ??_G emitter still emits the vtable
 	C_VGuiScreen()
 	{
@@ -41,6 +45,7 @@ public:
 		m_a.Init("engine/writez");
 		m_b.Init(m_a);
 	}
+#endif
 	virtual int vfunc16();
 	virtual void ClientThink();	// IClientThinkable slot 0
 	void sub_100c9270(int);
