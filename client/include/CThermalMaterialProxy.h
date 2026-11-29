@@ -11,4 +11,5 @@ public:
     virtual bool vfunc0(void*, void*);
     virtual void vfunc1(int);
     virtual void vfunc2();
+    void *vfunc3(char);
 };
