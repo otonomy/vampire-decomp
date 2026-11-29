@@ -9081,6 +9081,7 @@
 0x1016a9d0 func   ?vfunc98@CTextMessagePanel@@UAEXXZ CTextMessagePanel::vfunc98
 0x1016ab40 func   ?vfunc0@CTextMessage@@UAEHH@Z CTextMessage::vfunc0
 0x1016ab70 func   ?vfunc1@CTextMessage@@UAEXXZ CTextMessage::vfunc1
+0x1016aba0 func   ?vfunc2@CTextMessage@@UAEXHH@Z CTextMessage::vfunc2
 0x1016abc0 func   ?vfunc3@CTextMessage@@UAEXHHHHM@Z CTextMessage::vfunc3
 0x1016abe0 func   ?vfunc4@CTextMessage@@UAEXPAH0H@Z CTextMessage::vfunc4
 0x1016ac10 func   ?vfunc5@CTextMessage@@UAEHHH@Z CTextMessage::vfunc5
