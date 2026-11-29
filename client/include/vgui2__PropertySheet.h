@@ -26,12 +26,12 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc113();
 	virtual void vfunc114();
 	virtual void vfunc115();
-	virtual void vfunc116();
+	virtual int vfunc116(int);
 	virtual void vfunc117(vgui2::Panel *page);
 	virtual void vfunc118();
 	virtual int vfunc119();
 	virtual int vfunc120();
-	virtual void vfunc121();
+	virtual bool vfunc121(int, int, int);
 	virtual void vfunc122();
 	virtual int vfunc123();
 	virtual int vfunc124(int);

@@ -23,9 +23,9 @@ public:
 	virtual struct CSoundPatch *vfunc7(void *filter, int nEntIndex, int channel, const char *pSoundName, float flAttenuation);
 	virtual void vfunc8();
 	virtual void vfunc9(void *pSound);
-	virtual void vfunc10();
-	virtual void vfunc11();
-	virtual void vfunc12();
+	virtual int vfunc10(int, int, int);
+	virtual int vfunc11(int, int, int);
+	virtual int vfunc12(int, int);
 	virtual void vfunc13();
 	virtual void vfunc14();
 	virtual void vfunc15();

@@ -7,7 +7,7 @@ class CCenterPrint : public ICenterPrint
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CCenterPrint adds to its base's vtable: 0-5, vfuncK at slot K
-    virtual void vfunc0();
+    virtual void vfunc0(int, int, int, int);
     virtual void vfunc1();
     virtual void vfunc2();
     virtual void vfunc3();

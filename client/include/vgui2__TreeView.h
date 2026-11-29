@@ -32,7 +32,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the slots TreeView adds to its base's vtable: 107-122, vfuncK at slot K
 	virtual int vfunc107(void *data, int parentItemIndex);	// AddItem
 	virtual int vfunc108();
-	virtual void vfunc109();
+	virtual int vfunc109(int);
 	virtual int vfunc110();
 	virtual void vfunc111(int, bool);
 	virtual void vfunc112();

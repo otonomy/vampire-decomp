@@ -24,7 +24,7 @@ public:
     virtual void vfunc13();
     virtual void vfunc14();
     virtual void vfunc15(Vector &mins, Vector &maxs);	// slot 15: the world-space bounds (C_ServerRagdoll's GetRenderBoundsWorldspace forwards to it)
-    virtual void vfunc16();
+    virtual bool vfunc16();
     virtual void vfunc17();
     Vector m_vecMins;	// +0x4
     int m_unk10; int m_unk14; int m_unk18; int m_unk1c; float m_flBloat; int m_unk24; int m_unk28; int m_unk2c; int m_unk30; int m_unk34; int m_unk38;

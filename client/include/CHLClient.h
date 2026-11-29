@@ -52,7 +52,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc39(void *pData);
     virtual void vfunc40(void *pData, int a);
     virtual int vfunc41(int);
-    virtual void vfunc42();
+    virtual void vfunc42(int);
     virtual void vfunc43(int, int, int);
     virtual bool vfunc44();	// forwards input->vfunc18()
 };
