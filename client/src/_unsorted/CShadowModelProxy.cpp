@@ -14,6 +14,24 @@ void CShadowModelProxy::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d8360 size=0x1e
+#include "CShadowModelProxy.h"
+
+class CUnknown100d8380
+{
+public:
+	void sub_100d8380();
+};
+
+void *CShadowModelProxy::vfunc3(char flags)
+{
+	((CUnknown100d8380 *)this)->sub_100d8380();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d8390 size=0x105
 #include "CShadowModelProxy.h"
 struct IMatView {
