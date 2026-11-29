@@ -6121,6 +6121,7 @@
 0x100f3950 func   ?vfunc4@CHudSprite@@UAEHHH@Z CHudSprite::vfunc4
 0x100f3980 func   ?vfunc5@CHudSprite@@UAEHHH@Z CHudSprite::vfunc5
 0x100f39b0 func   ?vfunc6@CHudSprite@@UAEXHHHH@Z CHudSprite::vfunc6
+0x100f3a10 func   ?vfunc8@CHudSprite@@UAEXHHHH@Z CHudSprite::vfunc8
 0x100f3a60 func   ?vfunc7@CHudSprite@@UAEXHHHHHH@Z CHudSprite::vfunc7
 0x100f3ac0 func   ?vfunc9@CHudSprite@@UAEXHHHHHH@Z CHudSprite::vfunc9
 0x100f3b70 func   ?vfunc10@CHudSprite@@UAEXHHHHHH@Z CHudSprite::vfunc10
