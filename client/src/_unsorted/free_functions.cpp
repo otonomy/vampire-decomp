@@ -44347,6 +44347,19 @@ int sub_1007f300()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007f360 size=0x39
+#include "C_BaseParticleEntity.h"
+
+IClientNetworkable *_C_BaseParticleEntity_CreateObject(int entnum, int serialNum)
+{
+	C_BaseParticleEntity *pRet = new C_BaseParticleEntity;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007f400 size=0x72
 #include "RecvTable.h"
 extern RecvTable g_104867b4;
