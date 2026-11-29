@@ -11,6 +11,15 @@ CFXQuad *pcd_emit_100e5d20(const CFXQuad &other) { return new CFXQuad(other); }
 // TARGET: ??_GCFXQuad@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x100e5d40 size=0x16
+#include "CFXQuad.h"
+
+CFXQuad::~CFXQuad()
+{
+	vfunc4();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e6530 size=0x13
 #include "CFXQuad.h"
 bool CFXQuad::vfunc3()
