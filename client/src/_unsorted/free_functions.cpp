@@ -134154,6 +134154,58 @@ void IntList10157d70::sub_10157d70(int unused, int value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10157dc0 size=0x149
+#include "CUnknown101f0e50.h"
+#include "CVTraitEffectGroup_t.h"
+#include "StatOwner2.h"
+#include "CVStatInfo_t.h"
+#include "CHudInfoBar.h"
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+struct CUnknown10156970 { int m_pad[4]; int m_f10; bool sub_10156970(); };
+bool CUnknown10156970::sub_10156970() { return m_f10 == 0; }
+
+struct StatInfoView_10157dc0
+{
+	char m_pad[0x104];
+	unsigned int m_flags;
+	bool HasFlag4() const { return (m_flags & 0x10) != 0; }
+};
+
+extern CUnknown101f0e50 g_105f8b98;
+CHudInfoBar *sub_100561f0();
+void sub_100aabb0(CVDmgBlock16_t *, int, const char *);
+StatInfoView_10157dc0 *__fastcall sub_10160d50(int *);
+
+struct CHolder { char pad[0x3f8]; int m_n3f8; };
+
+// TARGET: sub_10157dc0
+void __stdcall sub_10157dc0(CHolder *pOwner, int nIndex)
+{
+	if (nIndex != -1 && pOwner && pOwner->m_n3f8) {
+		int n = g_105f8b98.sub_10157c20(nIndex)->m_nEffects;
+		for (int i = 0; i < n; i++) {
+			CVTraitEffect_t *e = g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i);
+			const char *s = 0;
+			if (e->m_nDisplayOverride != -1)
+				s = (const char *)g_105f93c0.sub_1015f2f0("UIHudFeedbackOverrideStrs")->sub_1015ecd0(e->m_nDisplayOverride);
+			if (e->m_rec.m_a >= 0 && e->m_rec.m_a <= 4) {
+				StatInfoView_10157dc0 *p = sub_10160d50((int *)e);
+				if (p && p->HasFlag4()) {
+					CVTraitEffect_t *e2 = g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i);
+					if (!((CUnknown10156970 *)e2)->sub_10156970()) {
+						char buf[0x200];
+						Q_snprintf(buf, 0x1ff, "%s", g_105f8b98.sub_10157c20(nIndex)->sub_10157040(i)->sub_10156d40(s));
+						sub_100561f0()->vfunc115(0x1b, (int)buf);
+					} else
+						sub_100aabb0(&e2->m_rec, 0x1b, s);
+				}
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10157f10 size=0x149
 #include "CUnknown101f0e50.h"
 #include "CVTraitEffectGroup_t.h"
