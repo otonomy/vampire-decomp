@@ -19050,6 +19050,19 @@ int sub_1002c1c0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002c220 size=0x36
+#include "C_BaseTempEntity.h"
+
+IClientNetworkable *_C_BaseTempEntity_CreateObject(int entnum, int serialNum)
+{
+	C_BaseTempEntity *pRet = new C_BaseTempEntity;
+	if (!pRet)
+		return 0;
+	pRet->vfunc12(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002c2c0 size=0x50
 #include "RecvTable.h"
 extern RecvTable g_102ead40;
