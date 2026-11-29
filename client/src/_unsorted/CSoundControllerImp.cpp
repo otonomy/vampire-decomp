@@ -373,6 +373,17 @@ void __stdcall sub_10134d40(void *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10134d50 size=0x11
+#include "CSoundControllerImp.h"
+namespace lifted {
+struct C101339c0 { int sub_101339c0(int); };
+}
+int CSoundControllerImp::vfunc12(int a0, int a1)
+{
+    return ((lifted::C101339c0 *)a0)->sub_101339c0(a1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10134d70 size=0x101
 #include "engineclient.h"
 #include "CSoundControllerImp.h"
