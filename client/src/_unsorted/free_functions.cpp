@@ -129371,6 +129371,19 @@ int sub_10151d20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10151d80 size=0x39
+#include "C_VampireProjectile.h"
+
+IClientNetworkable *_C_VampireProjectile_CreateObject(int entnum, int serialNum)
+{
+	C_VampireProjectile *pRet = new C_VampireProjectile;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10151e20 size=0x103
 #include "RecvTable.h"
 extern RecvTable g_105e8704;
