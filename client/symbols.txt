@@ -7604,6 +7604,7 @@
 0x10135d10 func   ?sub_10135d10@@YAHXZ sub_10135d10
 0x10135d70 func   ?vfunc17@C_Sprite@@UAEHXZ C_Sprite::vfunc17
 0x10135d80 func   ?vfunc16@C_Sprite@@UAEHXZ C_Sprite::vfunc16
+0x10135d90 func   ?vfunc15@C_Sprite@@UAEHXZ C_Sprite::vfunc15
 0x10135da0 func   ?sub_10135da0@@YAHXZ sub_10135da0
 0x10135e00 func   ?_C_Sprite_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_Sprite_CreateObject
 0x10135ed0 func   ?ClientClassInit@@YAHPAUignored@DT_Sprite@@@Z ClientClassInit
