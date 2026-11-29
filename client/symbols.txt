@@ -10084,6 +10084,7 @@
 0x101a9950 func   ?sub_101a9950@CUnknown101a9950@@QAEHHHHH@Z CUnknown101a9950::sub_101a9950
 0x101a9980 func   ?sub_101a9980@CUnknown101a9980@@QAEHHHHH@Z CUnknown101a9980::sub_101a9980
 0x101a99b0 func   ?vfunc31@Panel@vgui2@@UAEHXZ vgui2::Panel::vfunc31
+0x101a99f0 func   ?vfunc21@Panel@vgui2@@UAEHH@Z vgui2::Panel::vfunc21
 0x101a99f0 func   ?vfunc21@Panel@vgui2@@UAEXH@Z vgui2::Panel::vfunc21
 0x101a99f0 func   ?vfunc21@Panel@vgui2@@UAEX_N@Z vgui2::Panel::vfunc21
 0x101a9a20 func   ?vfunc22@Panel@vgui2@@UAEHXZ vgui2::Panel::vfunc22
