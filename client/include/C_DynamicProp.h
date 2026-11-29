@@ -7,9 +7,11 @@
 class C_DynamicProp : public C_BaseAnimating
 {
 public:
+	C_DynamicProp();
 	virtual ~C_DynamicProp();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_DynamicProp's own function
 	virtual int vfunc15();
 	virtual int vfunc16();
+	char m_pad0014[0x790 - 0x14];
 };
