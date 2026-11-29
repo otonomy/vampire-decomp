@@ -1,6 +1,24 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100b9bd0 size=0x1e
+#include "CBreakableSurfaceProxy.h"
+
+class CUnknown100b9bf0
+{
+public:
+	void sub_100b9bf0();
+};
+
+void *CBreakableSurfaceProxy::vfunc3(char flags)
+{
+	((CUnknown100b9bf0 *)this)->sub_100b9bf0();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b9c00 size=0x4c
 #include "CBreakableSurfaceProxy.h"
 struct IMaterialVarX;
