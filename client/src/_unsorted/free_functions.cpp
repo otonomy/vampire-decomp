@@ -163974,6 +163974,24 @@ void vgui2::Panel::sub_101a9810(const char *pszName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a9890 size=0x2a
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void SetPos(int vpanel, int x, int y);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+void vgui2::Panel::sub_101a9890(int x, int y)
+{
+	sub_101ac900()->SetPos(vfunc0(), x, y);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a9950 size=0x29
 namespace lifted {
 struct C101a9890 { int sub_101a9890(int, int); };
