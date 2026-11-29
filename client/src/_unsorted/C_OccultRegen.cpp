@@ -1,6 +1,17 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10003cd0 size=0x6
+#include "C_OccultRegen.h"
+namespace lifted {
+extern char g_10271850;
+}
+int C_OccultRegen::vfunc17()
+{
+    return (int)&lifted::g_10271850;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10003d60 size=0x6
 #include "C_OccultRegen.h"
 
