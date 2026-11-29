@@ -14,6 +14,17 @@ void CShadowProxy::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d8240 size=0x1e
+#include "CShadowProxy.h"
+
+CShadowProxy *pcd_emit_100d8240(const CShadowProxy &other)
+{
+    return new CShadowProxy(other);
+}
+
+// TARGET: ??_GCShadowProxy@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x100d8270 size=0x23
 #include "CShadowProxy.h"
 struct IMatV { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int FindVar(const char *, void *, bool); };
