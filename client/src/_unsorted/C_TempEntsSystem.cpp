@@ -1236,6 +1236,46 @@ void C_TempEntsSystem::vfunc43(int filter, int a, int b, int c, int d, int e)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c6220 size=0x4b
+#include "C_BasePlayer.h"
+#include "C_TempEntsSystem.h"
+
+extern void (__cdecl *g_101e3114)(const char *, ...);
+
+struct CTempEntRecipientFilter
+{
+	virtual void v0();
+	virtual void v1();
+	virtual int v2();
+	bool sub_100be140();
+	void sub_100bdf90(int);
+};
+
+static inline bool CanRunTempEnt(const C_TempEntsSystem *p)
+{
+	if (p->m_nSuppressCount > 0)
+		return false;
+	return !p->m_bSuppressEvent;
+}
+
+// TARGET: C_TempEntsSystem::vfunc1
+void C_TempEntsSystem::vfunc1(int filter, int delay, int pos)
+{
+	if (!CanRunTempEnt(this))
+		return;
+
+	CTempEntRecipientFilter *pFilter = (CTempEntRecipientFilter *)filter;
+	if (!pFilter->sub_100be140())
+	{
+		pFilter->sub_100bdf90(((int)C_BasePlayer::GetLocalPlayer()));
+	}
+	if (!pFilter->v2())
+		return;
+
+	g_101e3114("client temp ent InspectionFX not implemented\n");
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c6270 size=0x4b
 #include "C_BasePlayer.h"
 #include "C_TempEntsSystem.h"
