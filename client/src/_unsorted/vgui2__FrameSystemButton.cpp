@@ -35,6 +35,19 @@ int vgui2::FrameSystemButton::vfunc164(int a0, int a1, int a2, int a3)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b8520 size=0x12
+#include "vgui2__FrameSystemButton.h"
+namespace lifted {
+int __stdcall sub_101c9640(int);
+}
+void vgui2::FrameSystemButton::vfunc87(int a0)
+{
+    if ((*(char *)((char *)this + 0x10c)) != 0) {
+        lifted::sub_101c9640(a0); return;
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b8540 size=0x49
 #include "vgui2__FrameSystemButton.h"
 struct MenuItemView { MenuItemView *sub_101b5670(const char *); };
