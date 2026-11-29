@@ -11,6 +11,14 @@ int C_OccultRegen::vfunc16()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10003d70 size=0x3
+#include "C_OccultRegen.h"
+int C_OccultRegen::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10003f60 size=0x40
 #include "C_OccultRegen.h"
 // TARGET: ??_GC_OccultRegen@@UAEPAXI@Z
