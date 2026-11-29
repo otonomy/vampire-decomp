@@ -65866,6 +65866,19 @@ int sub_100bd720()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bd780 size=0x39
+#include "C_DynamicProp.h"
+
+IClientNetworkable *_C_DynamicProp_CreateObject(int entnum, int serialNum)
+{
+	C_DynamicProp *pRet = new C_DynamicProp;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bd820 size=0x72
 #include "RecvTable.h"
 extern RecvTable g_104a398c;
