@@ -4875,6 +4875,7 @@
 0x100bc2c0 func   ?sub_100bc2c0@CUnknown100bc2c0@@QAEPAXHH@Z CUnknown100bc2c0::sub_100bc2c0
 0x100bc2f0 func   ??_GCHudEntityElement@@UAEPAXI@Z ??_GCHudEntityElement@@UAEPAXI@Z
 0x100bc310 func   ?sub_100bc310@@YAPBDXZ sub_100bc310
+0x100bc320 func   ?vfunc15@C_HudEntity@@UAEHXZ C_HudEntity::vfunc15
 0x100bc330 func   ?sub_100bc330@@YAHXZ sub_100bc330
 0x100bc390 func   ?_C_HudEntity_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_HudEntity_CreateObject
 0x100bc400 func   ??_GC_HudEntity@@UAEPAXI@Z ??_GC_HudEntity@@UAEPAXI@Z
