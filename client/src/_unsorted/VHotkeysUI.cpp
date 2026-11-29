@@ -72,6 +72,13 @@ int VHotkeysUI::vfunc21(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101839d0 size=0x1
+#include "VHotkeysUI.h"
+void VHotkeysUI::vfunc3()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x101839f0 size=0x27
 #include "VHotkeysUI.h"
 bool VHotkeysUI::vfunc107()
