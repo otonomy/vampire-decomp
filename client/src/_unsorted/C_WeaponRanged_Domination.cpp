@@ -11,6 +11,14 @@ int C_WeaponRanged_Domination::vfunc16()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10006740 size=0x3
+#include "C_WeaponRanged_Domination.h"
+int C_WeaponRanged_Domination::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100070b0 size=0x1e
 #include "C_WeaponRanged_Domination.h"
 
