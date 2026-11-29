@@ -24329,6 +24329,19 @@ int sub_1003dd60()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003ddc0 size=0x36
+#include "C_TEParticleSystem.h"
+
+IClientNetworkable *_C_TEParticleSystem_CreateObject(int entnum, int serialNum)
+{
+	C_TEParticleSystem *pRet = new C_TEParticleSystem;
+	if (!pRet)
+		return 0;
+	pRet->vfunc12(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003de60 size=0x8f
 #include "RecvTable.h"
 extern RecvTable g_103eaf70;
