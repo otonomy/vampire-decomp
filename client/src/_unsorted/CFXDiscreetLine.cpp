@@ -43,6 +43,15 @@ CFXDiscreetLine *pcd_emit_10044f50(const CFXDiscreetLine &other) { return new CF
 // TARGET: ??_GCFXDiscreetLine@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10044f70 size=0x16
+#include "CFXDiscreetLine.h"
+
+CFXDiscreetLine::~CFXDiscreetLine()
+{
+	vfunc4();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10044f90 size=0x6a0
 #include "CFXDiscreetLine.h"
 #include "engineclient.h"
