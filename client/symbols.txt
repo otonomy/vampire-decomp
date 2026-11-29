@@ -1961,6 +1961,7 @@
 0x10028670 func   ?vfunc8@CDefaultClientRenderable@@UAEHHH@Z CDefaultClientRenderable::vfunc8
 0x10028690 func   ?sub_10028690@@YGHH@Z sub_10028690
 0x100286b0 func   ?sub_100286b0@@YGXH@Z sub_100286b0
+0x100286c0 func   ?vfunc1@CDefaultClientRenderable@@UAEPAIXZ CDefaultClientRenderable::vfunc1
 0x100286d0 func   ?sub_100286d0@CUnknown100286d0@@QAEPADXZ CUnknown100286d0::sub_100286d0
 0x100286e0 func   ?vfunc2@CDefaultClientRenderable@@UAEHXZ CDefaultClientRenderable::vfunc2
 0x100286f0 func   ?sub_100286f0@CUnknown100286f0@@QAEPAHXZ CUnknown100286f0::sub_100286f0
