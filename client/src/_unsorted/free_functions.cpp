@@ -53657,6 +53657,19 @@ int sub_10097380()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100973e0 size=0x39
+#include "C_BaseAnimatingOverlay.h"
+
+IClientNetworkable *_C_BaseAnimatingOverlay_CreateObject(int entnum, int serialNum)
+{
+	C_BaseAnimatingOverlay *pRet = new C_BaseAnimatingOverlay;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10097480 size=0x44d
 #include "RecvTable.h"
 extern RecvTable g_1049cd70;
