@@ -36,6 +36,15 @@ CFXStaticLine *pcd_emit_100e6610(const CFXStaticLine &other) { return new CFXSta
 // TARGET: ??_GCFXStaticLine@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x100e6630 size=0x16
+#include "CFXStaticLine.h"
+
+CFXStaticLine::~CFXStaticLine()
+{
+	vfunc4();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e6650 size=0x595
 #include "CFXStaticLine.h"
 #include "engineclient.h"
