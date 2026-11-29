@@ -179,3 +179,10 @@ void CDiscipline::vfunc98()
 		pDrop->sub_10059620(x + g_103ede48[i], y + g_103ede5c[i], m_n190, m_n194);
 }
 // END FUNCTION
+
+// FUNCTION: 0x1004f700 size=0x1
+#include "CDiscipline.h"
+void CDiscipline::vfunc97()
+{
+}
+// END FUNCTION
