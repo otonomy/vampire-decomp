@@ -3454,6 +3454,7 @@
 0x10078da0 func   ?sub_10078da0@CMem8b_t@@QAEXH@Z CMem8b_t::sub_10078da0
 0x10078e10 func   ?sub_10078e10@CUnknown10078e10@@QAEPAXXZ CUnknown10078e10::sub_10078e10
 0x10078e20 func   ?vfunc2@CAlphaMaterialProxy@@UAEXXZ CAlphaMaterialProxy::vfunc2
+0x10078e30 func   ??_GCAlphaMaterialProxy@@UAEPAXI@Z ??_GCAlphaMaterialProxy@@UAEPAXI@Z
 0x10078e50 func   ??1CAlphaMaterialProxy@@UAE@XZ CAlphaMaterialProxy::~CAlphaMaterialProxy
 0x10078e50 func   ?sub_10078e50@CUnknown10078e50@@QAEXXZ CUnknown10078e50::sub_10078e50
 0x10078e60 func   ?vfunc0@CAlphaMaterialProxy@@UAE_NPAX0@Z CAlphaMaterialProxy::vfunc0
