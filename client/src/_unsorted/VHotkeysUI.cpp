@@ -196,3 +196,14 @@ void HK_101840d0::sub_101840d0(const char *cmd)
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x10184350 size=0x6
+#include "VHotkeysUI.h"
+namespace lifted {
+extern char g_102d1f00;
+}
+int VHotkeysUI::vfunc102()
+{
+    return (int)&lifted::g_102d1f00;
+}
+// END FUNCTION
