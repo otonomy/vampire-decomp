@@ -11,6 +11,15 @@ CFXLine *pcd_emit_10045740(const CFXLine &other) { return new CFXLine(other); }
 // TARGET: ??_GCFXLine@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10045760 size=0x16
+#include "CFXLine.h"
+
+CFXLine::~CFXLine()
+{
+	vfunc4();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10045780 size=0x4cc
 #include "CFXLine.h"
 #include "engineclient.h"
