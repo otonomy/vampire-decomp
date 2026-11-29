@@ -5185,6 +5185,7 @@
 0x100c8cd0 func   ?vfunc118@CVGuiScreenPanel@@UAE_NHH@Z CVGuiScreenPanel::vfunc118
 0x100c8d60 func   ?sub_100c8d60@CVGuiScreenPanel@@QAEPAVPanel@vgui2@@PAV23@PBD@Z CVGuiScreenPanel::sub_100c8d60
 0x100c8e10 func   ?vfunc16@C_VGuiScreen@@UAEHXZ C_VGuiScreen::vfunc16
+0x100c8e20 func   ?vfunc15@C_VGuiScreen@@UAEHXZ C_VGuiScreen::vfunc15
 0x100c8e30 func   ?sub_100c8e30@@YAHXZ sub_100c8e30
 0x100c8e90 func   ?_C_VGuiScreen_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_VGuiScreen_CreateObject
 0x100c8f30 func   ?ClientClassInit@@YAHPAUignored@DT_VGuiScreen@@@Z ClientClassInit
