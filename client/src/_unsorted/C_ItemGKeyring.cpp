@@ -10,3 +10,11 @@ int C_ItemGKeyring::vfunc16()
 	return (int)"C_ItemGKeyring";
 }
 // END FUNCTION
+
+// FUNCTION: 0x10003570 size=0x3
+#include "C_ItemGKeyring.h"
+int C_ItemGKeyring::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
