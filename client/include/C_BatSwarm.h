@@ -12,4 +12,6 @@ public:
 	int sub_1002a8e0(int flags, int a1);
 	char m_pad0014[0x790 - 0x14];
 	CUtlLinkedList776 m_list;	// 0x790
+public:
+    virtual int vfunc15();
 };
