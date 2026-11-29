@@ -1996,6 +1996,7 @@
 0x100294f0 func   ?sub_100294f0@CUnknown100294f0@@QAEPAXXZ CUnknown100294f0::sub_100294f0
 0x10029520 func   ?vfunc0@Panel@vgui2@@UAEHXZ vgui2::Panel::vfunc0
 0x10029530 func   ?vfunc1@Panel@vgui2@@UAEPAXXZ vgui2::Panel::vfunc1
+0x10029540 func   ??_GViewport@ClientModeHLNormal@@UAEPAXI@Z ??_GViewport@ClientModeHLNormal@@UAEPAXI@Z
 0x10029560 func   ?vfunc97@Viewport@ClientModeHLNormal@@UAEXXZ ClientModeHLNormal::Viewport::vfunc97
 0x10029570 func   ?vfunc107@Viewport@ClientModeHLNormal@@UAEXXZ ClientModeHLNormal::Viewport::vfunc107
 0x10029580 func   ?vfunc17@Viewport@ClientModeHLNormal@@UAEHXZ ClientModeHLNormal::Viewport::vfunc17
