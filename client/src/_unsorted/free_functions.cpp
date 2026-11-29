@@ -164131,6 +164131,27 @@ void vgui2::Panel::sub_101a98f0(int wide, int tall)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a9920 size=0x2a
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void GetSize(int vpanel, int *wide, int *tall);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+void vgui2::Panel::sub_101a9920(int *wide, int *tall)
+{
+	sub_101ac900()->GetSize(vfunc0(), wide, tall);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a9950 size=0x29
 namespace lifted {
 struct C101a9890 { int sub_101a9890(int, int); };
