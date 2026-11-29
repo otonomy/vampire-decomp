@@ -55,4 +55,6 @@ public:
 	int m_unk1fc;
 	int m_nFont200;	// "Copperplate"
 	DiscColor m_clr[4];	// 0x204: DiscUI_Aqua, DiscUI_Orange, DiscUI_Yellow, DiscUI_Gray
+public:
+    virtual void vfunc97();
 };
