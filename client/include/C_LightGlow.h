@@ -8,4 +8,6 @@ class C_LightGlow : public C_BaseEntity
 public:
 	char m_unk_pad[0x414 - sizeof(C_BaseEntity)];
 	CGlowOverlay m_Glow;
+public:
+    virtual int vfunc15();
 };
