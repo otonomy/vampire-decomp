@@ -65500,6 +65500,20 @@ int sub_100bc6f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bc750 size=0x39
+#define PCDECOMP_C_LIGHTGLOW_CTOR
+#include "C_LightGlow.h"
+
+IClientNetworkable *_C_LightGlow_CreateObject(int entnum, int serialNum)
+{
+	C_LightGlow *pRet = new C_LightGlow;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bc7f0 size=0xa4
 #include "RecvTable.h"
 extern RecvTable g_104a304c;
