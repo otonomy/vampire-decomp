@@ -153286,6 +153286,19 @@ int CUnknown1018b350::sub_1018b350(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018bc30 size=0xf
+namespace lifted {
+struct C1018b010 { int sub_1018b010(int); };
+}
+struct CUnknown1018bc30 { void sub_1018bc30(int); };
+void CUnknown1018bc30::sub_1018bc30(int a0)
+{
+    if ((*(int *)((char *)this + 0x58)) != 0) {
+        ((lifted::C1018b010 *)(*(int *)((char *)this + 0x58)))->sub_1018b010(a0); return;
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018bc40 size=0xf
 struct SB { void sub_1018afa0(int); };
 struct CView { char pad[0x58]; SB *m58; void sub_1018bc40(int); };
