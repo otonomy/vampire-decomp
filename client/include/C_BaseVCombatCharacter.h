@@ -28,7 +28,7 @@ class C_BaseVCombatCharacter : public C_BaseCombatCharacter
 public:
 	C_BaseVCombatCharacter();
 	virtual ~C_BaseVCombatCharacter();
-	char m_pad0014[0xfd0 - 0x14];
+	char m_pad0b80[0xfd0 - 0xb80];
 	int m_unkfd0;
 	char m_pad0fd4[0x10b8 - 0xfd4];
 	unsigned int m_unk10b8;
