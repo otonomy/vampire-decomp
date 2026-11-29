@@ -97878,6 +97878,20 @@ bool CParticleMgr::sub_10117400(int nItems, void *pMaterialSystem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10117580 size=0x14
+namespace lifted {
+struct C1010e3e0 { int sub_1010e3e0(int); };
+}
+struct CUnknown10117580 { int sub_10117580(int); };
+int CUnknown10117580::sub_10117580(int a0)
+{
+    if ((*(int *)((char *)this + 0x1ac)) == 0) {
+        return 0;
+    }
+    return ((lifted::C1010e3e0 *)(*(int *)((char *)this + 0x1ac)))->sub_1010e3e0(a0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101175a0 size=0xb
 namespace lifted {
 struct C1010e440 { int sub_1010e440(); };
