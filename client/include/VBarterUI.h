@@ -40,4 +40,7 @@ public:
 	void sub_101703e0(int nArg);
 	void sub_10170580();
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
+public:
+    virtual bool vfunc10();
+    virtual bool vfunc9();
 };
