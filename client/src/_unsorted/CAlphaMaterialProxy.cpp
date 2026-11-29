@@ -14,6 +14,17 @@ void CAlphaMaterialProxy::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10078e30 size=0x1e
+#include "CAlphaMaterialProxy.h"
+
+CAlphaMaterialProxy *pcd_emit_10078e30(const CAlphaMaterialProxy &other)
+{
+    return new CAlphaMaterialProxy(other);
+}
+
+// TARGET: ??_GCAlphaMaterialProxy@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10078e60 size=0x23
 #include "CAlphaMaterialProxy.h"
 struct IMatV { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int FindVar(const char *, void *, bool); };
