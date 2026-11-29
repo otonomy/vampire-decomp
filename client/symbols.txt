@@ -232,6 +232,7 @@
 0x10006120 func   ?sub_10006120@CUnknown10006120@@QAEDXZ CUnknown10006120::sub_10006120
 0x10006170 func   ?sub_10006170@@YAHXZ sub_10006170
 0x10006190 func   ?vfunc16@C_WeaponRanged_Animalism@@UAEHXZ C_WeaponRanged_Animalism::vfunc16
+0x100061a0 func   ?vfunc15@C_WeaponRanged_Animalism@@UAEHXZ C_WeaponRanged_Animalism::vfunc15
 0x100061b0 func   ?sub_100061b0@@YAHXZ sub_100061b0
 0x10006210 func   ?_C_WeaponRanged_Animalism_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_WeaponRanged_Animalism_CreateObject
 0x100062b0 func   ?ClientClassInit@@YAHPAUignored@DT_WeaponRanged_Animalism@@@Z ClientClassInit

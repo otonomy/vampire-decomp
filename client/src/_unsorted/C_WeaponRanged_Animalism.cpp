@@ -11,6 +11,14 @@ int C_WeaponRanged_Animalism::vfunc16()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100061a0 size=0x3
+#include "C_WeaponRanged_Animalism.h"
+int C_WeaponRanged_Animalism::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10006c70 size=0x62
 #include "StatOwner2.h"
 #include "C_WeaponRanged_Animalism.h"
