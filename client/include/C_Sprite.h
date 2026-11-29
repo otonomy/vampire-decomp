@@ -27,4 +27,6 @@ public:
 	void sub_10136580(int, int);
 	void sub_101365a0(float, int);
 	void sub_101365d0();
+public:
+    virtual int vfunc15();
 };
