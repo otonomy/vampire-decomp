@@ -11,6 +11,14 @@ int C_WeaponRanged_Thaumaturgy::vfunc16()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10006a10 size=0x3
+#include "C_WeaponRanged_Thaumaturgy.h"
+int C_WeaponRanged_Thaumaturgy::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10007140 size=0x1e
 #include "C_WeaponRanged_Thaumaturgy.h"
 
