@@ -11118,6 +11118,7 @@
 0x101c87e0 func   ?vfunc110@PropertySheet@vgui2@@UAEHH@Z vgui2::PropertySheet::vfunc110
 0x101c8800 func   ?vfunc111@PropertySheet@vgui2@@UAEXPBDHD@Z vgui2::PropertySheet::vfunc111
 0x101c8840 func   ?vfunc114@PropertySheet@vgui2@@UAEXXZ vgui2::PropertySheet::vfunc114
+0x101c88d0 func   ?vfunc113@PropertySheet@vgui2@@UAEXXZ vgui2::PropertySheet::vfunc113
 0x101c89f0 func   ?vfunc112@PropertySheet@vgui2@@UAEHXZ vgui2::PropertySheet::vfunc112
 0x101c8a00 func   ?vfunc119@PropertySheet@vgui2@@UAEHXZ vgui2::PropertySheet::vfunc119
 0x101c8a10 func   ?vfunc123@PropertySheet@vgui2@@UAEHXZ vgui2::PropertySheet::vfunc123
