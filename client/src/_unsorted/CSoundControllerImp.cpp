@@ -369,6 +369,17 @@ int CSoundControllerImp::vfunc10(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10134d10 size=0x16
+#include "CSoundControllerImp.h"
+namespace lifted {
+struct C10133980 { int sub_10133980(int, int); };
+}
+int CSoundControllerImp::vfunc11(int a0, int a1, int a2)
+{
+    return ((lifted::C10133980 *)a0)->sub_10133980(a1, a2);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10134d30 size=0xc
 struct CSndView101339f0 { void sub_101339f0(); };
 // TARGET: sub_10134d30

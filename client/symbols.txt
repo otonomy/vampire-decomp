@@ -7585,6 +7585,7 @@
 0x10134ba0 func   ?vfunc6@CSoundControllerImp@@UAEPAUCSoundPatch@@PAXHHPBDH@Z CSoundControllerImp::vfunc6
 0x10134c70 func   ?vfunc9@CSoundControllerImp@@UAEXPAX@Z CSoundControllerImp::vfunc9
 0x10134cf0 func   ?vfunc10@CSoundControllerImp@@UAEHHHH@Z CSoundControllerImp::vfunc10
+0x10134d10 func   ?vfunc11@CSoundControllerImp@@UAEHHHH@Z CSoundControllerImp::vfunc11
 0x10134d30 func   ?sub_10134d30@@YGXPAUCSndView101339f0@@@Z sub_10134d30
 0x10134d40 func   ?sub_10134d40@@YGXPAX@Z sub_10134d40
 0x10134d50 func   ?vfunc12@CSoundControllerImp@@UAEHHH@Z CSoundControllerImp::vfunc12
