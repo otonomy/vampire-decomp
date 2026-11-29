@@ -914,6 +914,20 @@ void CHLClient::vfunc40(void *pData, int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cca50 size=0x12
+#include "CHLClient.h"
+namespace lifted {
+extern int g_105f99d8;
+struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20(); virtual void u21(); virtual void u22(); virtual int f23(int); };
+}
+void CHLClient::vfunc42(int a0)
+{
+    if (lifted::g_105f99d8 != 0) {
+        ((lifted::V *)lifted::g_105f99d8)->f23(a0); return;
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cca70 size=0x27
 #include "CHLClient.h"
 struct VX { void sub_10056bc0(int, int, int); };

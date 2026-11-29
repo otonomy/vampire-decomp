@@ -5306,6 +5306,7 @@
 0x100cc8c0 func   ?vfunc38@CHLClient@@UAEXPAX@Z CHLClient::vfunc38
 0x100cc940 func   ?vfunc39@CHLClient@@UAEXPAX@Z CHLClient::vfunc39
 0x100cc9c0 func   ?vfunc40@CHLClient@@UAEXPAXH@Z CHLClient::vfunc40
+0x100cca50 func   ?vfunc42@CHLClient@@UAEXH@Z CHLClient::vfunc42
 0x100cca70 func   ?vfunc43@CHLClient@@UAEXHHH@Z CHLClient::vfunc43
 0x100ccb30 func   ?sub_100ccb30@CMem16_t@@QAEXH@Z CMem16_t::sub_100ccb30
 0x100ccba0 func   ?vfunc0@CDLL_ConVarAccessor@@UAE_NH@Z CDLL_ConVarAccessor::vfunc0
