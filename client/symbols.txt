@@ -5715,6 +5715,7 @@
 0x100df510 func   ?vfunc4@ConCommand@@UAEHHH@Z ConCommand::vfunc4
 0x100df530 func   ?vfunc5@ConCommand@@UAE_NXZ ConCommand::vfunc5
 0x100df540 func   ??0ConVar@@QAE@PBD0H@Z ConVar::ConVar
+0x100df580 func   ?vfunc0@ConVar@@UAEPAVConCommandBase@@I@Z ConVar::vfunc0
 0x100df5a0 func   ??0ConVar@@QAE@PBD0H0@Z ConVar::ConVar
 0x100df5e0 func   ??0ConVar@@QAE@PBD0H0_NM1M@Z ConVar::ConVar
 0x100df630 func   ??0ConVar@@QAE@PBD0H0P6AXPAV0@0@Z@Z ConVar::ConVar

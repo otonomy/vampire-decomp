@@ -11,6 +11,18 @@ ConVar::ConVar(const char *pName, const char *pDefaultValue, int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100df580 size=0x1e
+#include "ConVar.h"
+
+ConVar::Vfunc0Ret ConVar::vfunc0(unsigned int flags)
+{
+	this->~ConVar();
+	if (flags & 1)
+		operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100df5a0 size=0x39
 #include "ConVar.h"
 
