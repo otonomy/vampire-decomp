@@ -2021,6 +2021,7 @@
 0x1002a3b0 func   ?vfunc109@C_BasePlayer@@UAEPADXZ C_BasePlayer::vfunc109
 0x1002a3c0 func   ?vfunc107@C_BasePlayer@@UAEHH@Z C_BasePlayer::vfunc107
 0x1002a410 func   ?sub_1002a410@@YAPBDXZ sub_1002a410
+0x1002a420 func   ?vfunc15@C_BatSwarm@@UAEHXZ C_BatSwarm::vfunc15
 0x1002a430 func   ?sub_1002a430@@YAHXZ sub_1002a430
 0x1002a490 func   ?_C_BatSwarm_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_BatSwarm_CreateObject
 0x1002a530 func   ?ClientClassInit@@YAHPAUignored@DT_BatSwarm@@@Z ClientClassInit

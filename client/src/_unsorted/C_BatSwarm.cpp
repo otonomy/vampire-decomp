@@ -9,6 +9,14 @@ const char *sub_1002a410()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002a420 size=0x3
+#include "C_BatSwarm.h"
+int C_BatSwarm::vfunc15()
+{
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002a6a0 size=0xb9
 #include "C_BatSwarm.h"
 // TARGET: ??_GC_BatSwarm@@UAEPAXI@Z
