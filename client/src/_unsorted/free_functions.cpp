@@ -71267,6 +71267,55 @@ void CUnknown100c7680::sub_100c7680()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c7720 size=0xcd
+#include "C_BaseTerminal.h"
+
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct EngineView
+{
+	virtual void v0();
+	virtual bool v1();
+	char pad4[0x2c - 4];
+	void *m_p2c;	// 0x2c
+};
+
+struct TexView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(int);
+};
+
+extern EngineView *g_104a5214;
+
+void *C_BaseTerminal::sub_100c7720()
+{
+	if (m_b7a8)
+	{
+		if (!g_104a5214->v1() && g_104a5214->m_p2c)
+		{
+			memset(m_rgData, 0xa0, 0x6c0);
+			for (int i = 0; i < m_nMax; i++)
+			{
+				for (int j = 0; j < m_nStride; j++)
+					((unsigned short (*)[36])m_rgData)[i][j] = (unsigned short)(j % 10 + '0');
+			}
+		}
+	}
+
+	sub_100c75b0();
+	if (m_b7a8 && m_pTexture)
+	{
+		((TexView *)m_pTexture)->v12(0);
+		m_b7a8 = false;
+	}
+	return m_pTexture;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c77f0 size=0x665
 #include "C_BaseTerminal.h"
 #include <string.h>
