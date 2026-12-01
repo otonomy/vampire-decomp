@@ -13234,6 +13234,7 @@
 0x102256b4 vtable ??_7C_SmokeStack@@6BIClientRenderable@@@ C_SmokeStack::vftable
 0x1022570c vtable ??_7C_SmokeStack@@6B@ C_SmokeStack::vftable
 0x1022591c vtable ??_7C_SteamJet@@6BIPrototypeAppEffect@@@ C_SteamJet::vftable
+0x1022592c data   ??_7C_SteamJet@@6BC_BaseParticleEntity@@@ ??_7C_SteamJet@@6BC_BaseParticleEntity@@@
 0x1022592c vtable ??_7C_SteamJet@@6BIParticleEffect@@@ C_SteamJet::vftable
 0x10225950 vtable ??_7C_SteamJet@@6BIClientThinkable@@@ C_SteamJet::vftable
 0x10225964 vtable ??_7C_SteamJet@@6BIClientCollideable@@@ C_SteamJet::vftable
