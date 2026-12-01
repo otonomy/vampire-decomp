@@ -16,5 +16,21 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the slots VQQuestButton adds to its base's vtable: 166-166, vfuncK at slot K
 	virtual int vfunc166(char);
 	// moved from vgui2::Label (class-sizes push-down)
-	int m_unk0f0[(0xfc - 0xf0) / 4];
+	VQQuestButton(int, int, int);
+	// a member object with an inline constructor: VC6 builds it before the vptr store
+	struct Flags0f0
+	{
+		bool m_b0;
+		bool m_b1;
+		bool m_b2;
+		bool m_b3;
+		bool m_b4;
+		bool m_b5;
+		bool m_b6;
+		bool m_b7;
+		bool m_b8;
+		Flags0f0() { m_b1 = false; m_b2 = false; m_b3 = false; m_b4 = false; m_b5 = false; m_b6 = false; m_b7 = false; m_b8 = false; m_b0 = false; }
+	};
+	Flags0f0 m_flags0f0;
+	char m_pad0f9[0xfc - 0xf9];
 };
