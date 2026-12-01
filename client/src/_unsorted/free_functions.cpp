@@ -128206,6 +128206,28 @@ R101e8210 CUnit101e8210::sub_1014d160(int a, int b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014d190 size=0xb
+struct S1014b3b0 { int sub_1014b3b0(int a); };
+
+struct Inner1014d190
+{
+	char pad[0x14];
+	S1014b3b0 *m14;
+};
+
+struct CView1014d190
+{
+	char pad[0x1c];
+	Inner1014d190 *m1c;
+	int sub_1014d190(int a);
+};
+
+int CView1014d190::sub_1014d190(int a)
+{
+	return m1c->m14->sub_1014b3b0(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014d1a0 size=0x2e
 struct CWorker101e8270
 {
