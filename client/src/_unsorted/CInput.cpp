@@ -939,6 +939,11 @@ bool CInput::vfunc26()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101047b0 size=0x7
+#include "CInput.h"
+float CInput::vfunc27() { return (float)m_n1bc; }
+// END FUNCTION
+
 // FUNCTION: 0x10105d50 size=0x13e
 #include "engineclient.h"
 #include "CInput.h"
