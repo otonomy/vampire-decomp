@@ -623,6 +623,37 @@ void vgui2::Panel::vfunc33(int p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa050 size=0x25
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8();
+	virtual void vfunc9();
+	virtual void vfunc10();
+	virtual void vfunc11();
+	virtual void vfunc12();
+	virtual void vfunc13();
+	virtual void vfunc14();
+	virtual int SetEnabled(int vpanel, int state);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+int vgui2::Panel::vfunc32(int state)
+{
+	return sub_101ac900()->SetEnabled(vfunc0(), state);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa080 size=0x3
 #include "vgui2__Panel.h"
 void vgui2::Panel::vfunc10(int a0)

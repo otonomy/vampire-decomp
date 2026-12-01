@@ -10268,6 +10268,7 @@
 0x101a9f20 func   ?vfunc100@Panel@vgui2@@UAEXXZ vgui2::Panel::vfunc100
 0x101a9fc0 func   ?vfunc73@Panel@vgui2@@UAE_NXZ vgui2::Panel::vfunc73
 0x101a9ff0 func   ?vfunc33@Panel@vgui2@@UAEXH@Z vgui2::Panel::vfunc33
+0x101aa050 func   ?vfunc32@Panel@vgui2@@UAEHH@Z vgui2::Panel::vfunc32
 0x101aa080 func   ?vfunc10@Panel@vgui2@@UAEXH@Z vgui2::Panel::vfunc10
 0x101aa090 func   ?vfunc11@Panel@vgui2@@UAEXHH@Z vgui2::Panel::vfunc11
 0x101aa0d0 func   ?vfunc49@Panel@vgui2@@UAEHXZ vgui2::Panel::vfunc49
