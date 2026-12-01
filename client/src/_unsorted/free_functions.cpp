@@ -109728,6 +109728,53 @@ void * CUnknown101251d0::sub_101251d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10125210 size=0x1fa
+#include "Vector.h"
+#include "engineclient.h"
+struct CUnknown10125410 { float a, b, c, d; void *sub_10125410(); };
+struct IRenderableView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual int vfunc8(); };
+#define V(n) virtual void v##n();
+struct IEnt { V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50) virtual int vfunc51(); };
+struct Q4 { int a, b, c, d; Q4() { a = 0; b = 0; d = 0; c = 0; } };
+struct Q4s { int a, b, c, d; };
+struct RagParams {
+	IEnt *ent; void *mdl; int a2; Vector pos; float a4; Q4 q; CUnknown10125410 m; int a7; float one; int z0, z1, z2;
+};
+extern int g_104e0c8c, g_104e0c90, g_104e0c94;
+void sub_10126b00(void *list, RagParams *, int, int, int);
+void sub_10126a70(void *list);
+struct CRagdollView { char pad4[4]; int m_list; char pad[0x354 - 8]; Vector m_mins; Vector m_maxs; char pad2[0x378 - 0x36c]; float m378;
+	void sub_10125210(IEnt *ent, int a2, const Vector *pos, float a4, const Q4s *q, const Q4s *m, int a7); };
+// TARGET: CRagdollView::sub_10125210
+void CRagdollView::sub_10125210(IEnt *ent, int a2, const Vector *pos, float a4, const Q4s *q, const Q4s *m, int a7)
+{
+	RagParams p;
+	p.m.sub_10125410();
+	p.ent = ent;
+	p.mdl = modelinfo->vfunc18(ent->vfunc51());
+	p.a2 = a2;
+	p.z0 = 0;
+	p.pos = *pos;
+	p.a4 = a4;
+	*(Q4s *)&p.q = *q;
+	p.z1 = 0;
+	p.z2 = 0;
+	p.one = 1.0f;
+	*(Q4s *)&p.m = *m;
+	p.a7 = a7;
+	sub_10126b00(&m_list, &p, g_104e0c8c, g_104e0c90, g_104e0c94);
+	sub_10126a70(&m_list);
+	if (m_list) {
+		Vector mins, maxs;
+		modelinfo->vfunc3(((IRenderableView *)((char *)ent + 4))->vfunc8(), (float *)&mins, (float *)&maxs);
+		Vector half = (maxs - mins) * 0.5f;
+		m378 = half.Length();
+		m_mins.Init(-m378, -m378, -m378);
+		m_maxs.Init(m378, m378, m378);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10125410 size=0x10
 struct CUnknown10125410 { void * sub_10125410(); };
 void * CUnknown10125410::sub_10125410()
