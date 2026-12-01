@@ -114809,6 +114809,41 @@ void __fastcall sub_10136400(CSpriteView *p, int)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10136440 size=0x61
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+#include "C_BaseAnimating.h"
+#include "CGlobalVarsBase.h"
+struct __multiple_inheritance CThink10136440;
+struct CThink10136440 : public C_BaseAnimating
+{
+};
+typedef void (C_BaseAnimating::*ThinkFn10136440)();
+typedef void (CThink10136440::*ThinkMI10136440)();
+struct EffView10136440
+{
+	int m_unk0[0x20 / 4];
+	ThinkFn10136440 m_pfnThink;
+	int m_unk30[(0x78 - 0x30) / 4];
+	float m_fl78;
+	int m_unk7c[(0x8c - 0x7c) / 4];
+	int m_n8c;
+	int m_unk90[(0xa0 - 0x90) / 4];
+	int m_nA0;
+	int m_unka4[(0x44c - 0xa4) / 4];
+	float m_fl44c;
+	void sub_10136440(int a1, float a2);
+};
+// TARGET: EffView10136440::sub_10136440
+void EffView10136440::sub_10136440(int a1, float a2)
+{
+	m_nA0 = a1;
+	m_n8c = (int)a2;
+	m_pfnThink = static_cast<ThinkFn10136440>(static_cast<ThinkMI10136440>(&C_BaseAnimating::sub_101364b0));
+	m_fl78 = gpGlobals->curtime;
+	m_fl44c = gpGlobals->curtime;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101364b0 size=0x70
 #include "CGlobalVarsBase.h"
 #include "C_BaseAnimating.h"
