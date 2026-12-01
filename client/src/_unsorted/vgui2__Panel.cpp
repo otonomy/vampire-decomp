@@ -1585,6 +1585,40 @@ void vgui2::Panel::vfunc75(int p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab750 size=0x10e
+#include "vgui2__Panel.h"
+struct CUnknown101ab480 { int pad[0x12]; int m_n48; int sub_101ab480(); };
+struct CUnknown101ab460 { int pad[0x11]; int m_n44; int sub_101ab460(); };
+int CUnknown101ab480::sub_101ab480() { return m_n48; }
+int CUnknown101ab460::sub_101ab460() { return m_n44; }
+struct KVX {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+	virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void SetString(const char *key, int val);
+	virtual void SetInt(const char *key, int val);
+};
+#pragma warning(disable: 4716)
+// TARGET: vgui2::Panel::vfunc76
+int vgui2::Panel::vfunc76(int a)
+{
+	KVX *kv = (KVX *)a;
+	int x, y, wide, tall;
+	kv->SetString("ControlName", vfunc19());
+	kv->SetString("fieldName", *(int *)((char *)this + 0x2c));
+	sub_101a98c0(&x, &y);
+	kv->SetInt("xpos", x);
+	kv->SetInt("ypos", y);
+	sub_101a9920(&wide, &tall);
+	kv->SetInt("wide", wide);
+	kv->SetInt("tall", tall);
+	kv->SetInt("autoResize", ((CUnknown101ab480 *)this)->sub_101ab480());
+	kv->SetInt("pinCorner", ((CUnknown101ab460 *)this)->sub_101ab460());
+	kv->SetInt("visible", vfunc22() & 0xff);
+	kv->SetInt("enabled", vfunc47() & 0xff);
+	kv->SetInt("tabPosition", vfunc30());
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab860 size=0x6
 #include "vgui2__Panel.h"
 namespace lifted {

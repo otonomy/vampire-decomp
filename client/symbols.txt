@@ -10426,6 +10426,7 @@
 0x101ab480 func   ?sub_101ab480@CUnknown101ab480@@QAEHXZ CUnknown101ab480::sub_101ab480
 0x101ab490 func   ?vfunc74@Panel@vgui2@@UAEHH@Z vgui2::Panel::vfunc74
 0x101ab4e0 func   ?vfunc75@Panel@vgui2@@UAEXH@Z vgui2::Panel::vfunc75
+0x101ab750 func   ?vfunc76@Panel@vgui2@@UAEHH@Z vgui2::Panel::vfunc76
 0x101ab860 func   ?vfunc77@Panel@vgui2@@UAEHXZ vgui2::Panel::vfunc77
 0x101ab870 func   ?sub_101ab870@CUnknown101ab870@@QAEHXZ CUnknown101ab870::sub_101ab870
 0x101ab880 func   ?vfunc2@Panel@vgui2@@UAEXXZ vgui2::Panel::vfunc2
