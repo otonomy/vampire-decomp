@@ -17,6 +17,7 @@ public:
 	void sub_100804f0(char *arg);
 	void sub_100805a0(char *arg);
 	Vector3 *sub_100806f0();
+	void sub_10080960(unsigned char, unsigned char, unsigned char, unsigned char);
 	void sub_10080890(int, int);
 	void sub_10080c70();
 	void sub_10080990(const Vector &start, const Vector &end);
