@@ -64348,6 +64348,38 @@ void __fastcall sub_100b4e30(UtlMemView *self, int edx, int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b4ea0 size=0x93
+struct V2_100b4ea0 {
+	float x, y;
+	V2_100b4ea0() {}
+	V2_100b4ea0(float X, float Y) : x(X), y(Y) {}
+	V2_100b4ea0(const V2_100b4ea0 &v) { x = v.x; y = v.y; }
+};
+struct Vert44_100b4ea0 { char pad[0x24]; V2_100b4ea0 uv; };
+struct Vert12_100b4ea0 { char pad[8]; unsigned short u, v; };
+struct Vert8_100b4ea0 { char pad[4]; unsigned short u, v; };
+
+struct TV_100b4ea0 {
+	char pad[0x94];
+	int m_base;
+	int pad98;
+	int m_mode;
+	V2_100b4ea0 sub_100b4ea0(int idx);
+};
+
+V2_100b4ea0 TV_100b4ea0::sub_100b4ea0(int idx)
+{
+	if (m_mode == 0)
+		return ((Vert44_100b4ea0 *)((char *)this + m_base))[idx].uv;
+	unsigned short *s;
+	if (m_mode == 1)
+		s = &((Vert12_100b4ea0 *)((char *)this + m_base))[idx].u;
+	else
+		s = &((Vert8_100b4ea0 *)((char *)this + m_base))[idx].u;
+	return V2_100b4ea0(s[0] * 1.5259022e-5f, s[1] * 1.5259022e-5f);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b4fd0 size=0x3e
 struct A { int u0; float v; };
 struct B { char pad[0x414]; float cur; int u418, u41c, u420; float old; float prev; float prevv; };
