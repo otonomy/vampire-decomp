@@ -66343,6 +66343,62 @@ void CUnknown100be0c0::sub_100be0c0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100be0d0 size=0x56
+#include "C_RecipientFilter.h"
+#include "C_TempEntsSystem.h"
+
+extern void *g_104a0d50;
+extern C_TempEntsSystem g_104a3a3c;
+
+class G1027View
+{
+public:
+	virtual void v0() = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual void v6() = 0;
+	virtual void v7() = 0;
+	virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void v10() = 0;
+	virtual void v11() = 0;
+	virtual bool v12() = 0;
+};
+
+extern G1027View *g_1027bbf4;
+
+// TARGET: C_RecipientFilter::sub_100be0d0
+void C_RecipientFilter::sub_100be0d0()
+{
+	if (m_bUsingPredictionRules)
+		return;
+	if (!g_1027bbf4->v12())
+		return;
+	void *pPlayer = g_104a0d50;
+	if (!pPlayer)
+		return;
+	m_bUsingPredictionRules = true;
+	if (!vfunc2())
+		return;
+	if (g_104a3a3c.m_nSuppressCount <= 0 && g_104a3a3c.CanPredict())
+		return;
+	sub_100bdf90(pPlayer);
+}
+
+/* judged with these header patches (not saved):
+[
+ {
+  "new": "\tvoid sub_100bdf90(void *pPlayer);\n\tvoid sub_100be0d0();",
+  "old": "\tvoid sub_100bdf90(void *pPlayer);",
+  "path": "C_RecipientFilter.h"
+ }
+]
+*/
+// END FUNCTION
+
 // FUNCTION: 0x100be130 size=0x4
 struct CUnknown100be130 { char sub_100be130(); };
 char CUnknown100be130::sub_100be130()
