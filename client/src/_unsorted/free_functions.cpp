@@ -65420,6 +65420,40 @@ void __fastcall sub_100b5b40(C_FireSmokeView *self, int edx)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b5bb0 size=0x142
+#include "C_FireSmoke.h"
+#include "Vector.h"
+
+inline float FlameGetScale(C_Sprite &sprite)
+{
+	return *(float *)((char *)&sprite + 0x444);
+}
+
+// TARGET: C_FireSmoke::sub_100b5bb0
+void C_FireSmoke::sub_100b5bb0()
+{
+	for (int i = 0; i < 8; i++)
+	{
+		float newScale = m_flFlameScales[i] * m_flScaleRegister;
+		Vector dir;
+		dir[2] = 0.0f;
+		VectorNormalize(dir);
+		dir[2] = 0.0f;
+		Vector offset = GetAbsOrigin();
+		offset[2] += FlameGetScale(m_entFlames[i]) * 128.0f;
+		m_entFlames[i].sub_101365a0(newScale < 1e-6 ? 1e-6 : newScale, 0);
+		if (i != 0)
+		{
+			m_entFlames[i].sub_100a2030(&(offset + (FlameGetScale(m_entFlames[i]) * 64.0f) * *(const Vector *)&m_entFlames[i].GetAbsAngles()));
+		}
+		else
+		{
+			m_entFlames[i].sub_100a2030(&offset);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b5d00 size=0x89
 #include "C_FireSmoke.h"
 float sub_10117ae0();
