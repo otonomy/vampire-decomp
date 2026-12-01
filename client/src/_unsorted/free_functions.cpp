@@ -44297,6 +44297,37 @@ bool EntityV_1007dfd0::sub_1007dfd0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007e100 size=0x7d
+#include "C_BaseEntity.h"
+#include "CCollisionProperty.h"
+#include "ehandle.h"
+static inline C_BaseEntity *Lookup_1007e100(unsigned idx)
+{
+	C_BaseEntity *r;
+	if (idx != 0xffffffff)
+	{
+		CBaseEntityListEntry &e = g_pEntityList->m_EntPtrArray[idx & 0x1fff];
+		if (e.m_SerialNumber == (int)(idx >> 13))
+			r = (C_BaseEntity *)e.m_pEntity;
+		else
+			r = 0;
+	}
+	else
+		r = 0;
+	return r;
+}
+void C_BaseEntity::sub_1007e100()
+{
+	((CCollisionProperty *)((char *)this + 0x190))->sub_10044460();
+	C_BaseEntity *c = Lookup_1007e100(*(unsigned *)((char *)this + 0x210));
+	while (c)
+	{
+		c->sub_1007e100();
+		c = Lookup_1007e100(*(unsigned *)((char *)c + 0x214));
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007e230 size=0x6
 namespace lifted {
 extern char g_104865a0;
