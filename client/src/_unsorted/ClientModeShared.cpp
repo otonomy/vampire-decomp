@@ -11,6 +11,32 @@ ClientModeShared *pcd_emit_100d3f50() { return new ClientModeShared; }
 // TARGET: ??_GClientModeShared@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x100d3fa0 size=0x8e
+#include "ClientModeShared.h"
+#include "CHud.h"
+struct CUnknown10 { void sub_101a9920(int *, int *); };
+struct CChatView {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12();
+	virtual void vfunc13(int, int);
+	void sub_100f25e0(int);
+};
+extern CChatView *g_104cef90;
+int sub_100cd0f0();
+int sub_100cd100();
+void ClientModeShared::vfunc1()
+{
+	g_104cef90 = (CChatView *)gHUD.sub_100f0ed0("CHudChat");
+	if (g_104cef90) {
+		int x, y;
+		((CUnknown10 *)((char *)g_104cef90 + 0x10))->sub_101a9920(&x, &y);
+		g_104cef90->sub_100f25e0(0);
+		g_104cef90->vfunc13((int)((sub_100cd100() * 0.0009765625) * 3.0), (int)((sub_100cd0f0() * 0.0013020833333333333) * 5.0));
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d4030 size=0x1
 #include "ClientModeShared.h"
 void ClientModeShared::vfunc2()
