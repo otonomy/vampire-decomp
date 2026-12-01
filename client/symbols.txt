@@ -10919,6 +10919,7 @@
 0x101bd260 func   ?vfunc87@TreeNode@vgui2@@UAEXH@Z vgui2::TreeNode::vfunc87
 0x101bd360 func   ?sub_101bd360@TreeNode@vgui2@@QAEPAV12@I@Z vgui2::TreeNode::sub_101bd360
 0x101bd3d0 func   ?vfunc108@TreeView@vgui2@@UAEHXZ vgui2::TreeView::vfunc108
+0x101bd3e0 func   ?vfunc109@TreeView@vgui2@@UAEHH@Z vgui2::TreeView::vfunc109
 0x101bd420 func   ?vfunc110@TreeView@vgui2@@UAEHXZ vgui2::TreeView::vfunc110
 0x101bd430 func   ?vfunc111@TreeView@vgui2@@UAEXH_N@Z vgui2::TreeView::vfunc111
 0x101bd5d0 func   ?vfunc112@TreeView@vgui2@@UAEXXZ vgui2::TreeView::vfunc112
