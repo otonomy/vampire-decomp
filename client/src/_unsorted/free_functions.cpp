@@ -68821,6 +68821,29 @@ int __stdcall sub_100c0350(int type, int value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c03b0 size=0x11d
+#include "C_RopeKeyframe.h"
+struct ColV { void sub_100433c0(const Vector &mins, const Vector &maxs); };
+// TARGET: C_RopeKeyframe::sub_100c03b0
+void C_RopeKeyframe::sub_100c03b0()
+{
+	Vector &vStart = m_RopePhysics.GetFirstNode()->m_vPos;
+	Vector &vEnd = m_RopePhysics.GetLastNode()->m_vPos;
+
+	Vector mins, maxs;
+	mins.x = vStart.x < vEnd.x ? vStart.x : vEnd.x;
+	mins.y = vStart.y < vEnd.y ? vStart.y : vEnd.y;
+	mins.z = vStart.z < vEnd.z ? vStart.z : vEnd.z;
+	maxs.x = vStart.x > vEnd.x ? vStart.x : vEnd.x;
+	maxs.y = vStart.y > vEnd.y ? vStart.y : vEnd.y;
+	maxs.z = vStart.z > vEnd.z ? vStart.z : vEnd.z;
+
+	mins -= GetAbsOrigin();
+	maxs -= GetAbsOrigin();
+	((ColV *)((char *)this + 0x190))->sub_100433c0(mins, maxs);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c04d0 size=0x154
 #include "C_RopeKeyframe.h"
 #include <stdlib.h>
