@@ -7254,6 +7254,7 @@
 0x10125180 func   ?sub_10125180@@YAHXZ sub_10125180
 0x101251b0 func   ??_GCEntityRandomProxy@@UAEPAXI@Z ??_GCEntityRandomProxy@@UAEPAXI@Z
 0x101251d0 func   ?sub_101251d0@CUnknown101251d0@@QAEPAXXZ CUnknown101251d0::sub_101251d0
+0x101251e0 func   ??_GCRagdoll@@UAEPAXI@Z ??_GCRagdoll@@UAEPAXI@Z
 0x10125200 func   ?sub_10125200@CView@@QAEHH@Z CView::sub_10125200
 0x10125410 func   ?sub_10125410@CUnknown10125410@@QAEPAXXZ CUnknown10125410::sub_10125410
 0x10125420 func   ??1CRagdoll@@UAE@XZ CRagdoll::~CRagdoll
