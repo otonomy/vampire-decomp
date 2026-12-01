@@ -105180,6 +105180,29 @@ void PC::sub_10123f90(int mode, int *dst, const int *src, int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10123fc0 size=0xa2
+#include "CPredictionCopy.h"
+#include "CBaseHandle.h"
+#include "ehandle.h"
+
+int CPredictionCopy::sub_10123fc0(int *a, const int *b, int count)
+{
+	if (!m_u0[0x14])
+		return 0;
+	if (sub_10123470())
+	{
+		const CBaseHandle *pa = (const CBaseHandle *)a;
+		const CBaseHandle *pb = (const CBaseHandle *)b;
+		for (int i = 0; i < count; i++)
+		{
+			if (pa[i].Get() != pb[i].Get())
+				return 0;
+		}
+	}
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10124070 size=0x374
 #include "CPredictionCopy.h"
 #include "datamap.h"
