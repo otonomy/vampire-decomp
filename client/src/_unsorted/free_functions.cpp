@@ -158954,6 +158954,39 @@ void VRend::sub_1018aef0(Vector &absMins, Vector &absMaxs)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018afa0 size=0x65
+#include "engineclient.h"
+int sub_1007a030(void *, int);
+class CAnimState
+{
+public:
+	int m_0;
+	int m_4;
+	void *m_8;
+	int m_c;
+	int m_10; int m_14; int m_18; int m_1c; int m_20; int m_24; int m_28;
+	void *m_2c;
+	float m_30;
+	int m_34; int m_38;
+	bool m_3c;
+	StudioHdr *GetStudioHdr() { if (!m_2c) return 0; return modelrender->GetStudiomodel(m_2c); }
+	void sub_1018afa0(int iSequence);
+};
+// TARGET: CAnimState::sub_1018afa0
+void CAnimState::sub_1018afa0(int iSequence)
+{
+	::operator delete(m_8);
+	m_8 = 0;
+	if (iSequence != m_c)
+	{
+		m_c = iSequence;
+		m_30 = 0;
+	}
+	int seq = m_c;
+	m_3c = sub_1007a030(GetStudioHdr(), seq) & 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018b010 size=0x4e
 #include <string.h>
 struct StudioHdr;

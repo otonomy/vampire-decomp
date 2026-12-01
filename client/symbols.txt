@@ -9928,6 +9928,7 @@
 0x1018ae50 func   ?sub_1018ae50@LHold@@QAEXXZ LHold::sub_1018ae50
 0x1018ae80 func   ?sub_1018ae80@CFoo@@QAEXPAVVector@@0@Z CFoo::sub_1018ae80
 0x1018aef0 func   ?sub_1018aef0@VRend@@QAEXAAVVector@@0@Z VRend::sub_1018aef0
+0x1018afa0 func   ?sub_1018afa0@CAnimState@@QAEXH@Z CAnimState::sub_1018afa0
 0x1018b010 func   ?sub_1018b010@CAnimState@@QAEXPBD@Z CAnimState::sub_1018b010
 0x1018b060 func   ?sub_1018b060@CAnimState@@QAEXXZ CAnimState::sub_1018b060
 0x1018b110 func   ?sub_1018b110@CAnimState@@QAEXXZ CAnimState::sub_1018b110
