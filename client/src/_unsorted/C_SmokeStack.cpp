@@ -20,6 +20,44 @@ int C_SmokeStack::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002fb60 size=0x18e
+#include "C_SmokeStack.h"
+// TARGET: ??0C_SmokeStack@@QAE@XZ
+C_SmokeStack::C_SmokeStack()
+{
+	m_pParticleMgr = 0;
+	m_MaterialHandle = 0xff;
+	m_SpreadSpeed = 15;
+	m_Speed = 30;
+	m_StartSize = 10;
+	m_EndSize = 15;
+	m_Rate = 80;
+	m_JetLength = 180;
+	m_bEmit = 1;
+	m_flBaseSpread = 20;
+	m_AmbientLight.m_vPos.Init(0, 0, -100);
+	m_AmbientLight.m_vColor.Init(40, 40, 40);
+	m_AmbientLight.m_flIntensity = 8000;
+	m_DirLight.m_vPos.Init(0, 25, 140);
+	m_DirLight.m_vColor.Init(0, 200, 20);
+	m_DirLight.m_flIntensity = 500;
+	m_unk52c = 0;
+	*((unsigned char *)this + 0x52) = 0;
+	*((unsigned char *)this + 0x51) = 0;
+	*((unsigned char *)this + 0x50) = 0;
+	*((unsigned char *)this + 0x53) = 0xff;
+	m_unk554 = 0;
+	m_unk558 = 0;
+	m_unk55c = 0;
+	m_unk530 = 255;
+	m_unk534 = 128;
+	m_unk538 = 0;
+	m_unk528 = 0;
+	m_unk560 = 0;
+	((CParticleEffectBinding *)&m_ParticleEffect)->SetAlwaysSimulate(false);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002fcf0 size=0x1e
 #include "C_SmokeStack.h"
 
