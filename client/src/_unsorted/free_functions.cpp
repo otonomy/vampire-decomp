@@ -91370,6 +91370,35 @@ Vector CUnknown100fd0b0::sub_100fd0b0(Vector prev, Vector cur, Vector target, fl
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fd1e0 size=0x170
+#include "CGameTrace.h"
+#include "Vector.h"
+#include <math.h>
+
+// TARGET: sub_100fd1e0
+bool __stdcall sub_100fd1e0(Vector *out, CGameTrace *tr, float radius)
+{
+	if (!(tr->m_fraction < 1.0f) && !tr->m_allsolid && !tr->m_startsolid)
+		return false;
+	const Vector &start = *(const Vector *)tr->m_startpos;
+	const Vector &end = *(const Vector *)tr->m_endpos;
+	const Vector &normal = *(const Vector *)tr->m_planeNormal;
+	Vector v = (end - start) * tr->m_fraction;
+	float d = v.x * normal.x + (v.y * normal.y + v.z * normal.z);
+	float r2 = radius * radius;
+	float d2 = d * d;
+	if (d2 >= r2)
+		return false;
+	float s = sqrtf(r2 - d2);
+	Vector w = v - normal * d;
+	if (VectorNormalize(w) < 1e-9f)
+		return false;
+	*out = w * s;
+	*out += start;
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100fdb30 size=0x17
 float sub_100fdb30(float value)
 {
