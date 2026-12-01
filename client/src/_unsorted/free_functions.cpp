@@ -164188,6 +164188,10 @@ void *sub_101a4770(unsigned short index)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a47a0 size=0x5
+unsigned short __fastcall sub_101a47a0(unsigned short a) { return a | 0xffff; }
+// END FUNCTION
+
 // FUNCTION: 0x101a48b0 size=0xd07
 #include "CWeaponAmmoInfo.h"
 #include <string.h>
