@@ -146105,6 +146105,84 @@ bool CVDmgBlock16_t::sub_10160710(const CVDmgBlock16_t *pOther)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101608a0 size=0x1af
+#include "CVStatInfoList_t.h"
+#include "StatOwner2.h"
+extern "C" char *strchr(const char *, int);
+extern "C" int atoi(const char *);
+extern "C" int _strcmpi(const char *, const char *);
+extern char g_102de300[];
+
+struct FeatView_101608a0 { int m_id; const char *m_pszName; };
+struct NamedList9fd0_101608a0 { int sub_101536d0(const char *name); };
+extern int g_105e8138;
+extern FeatView_101608a0 **g_105e813c;
+extern CVStatInfoList_t g_105f9220;
+extern CVStatInfoList_t g_105f90b8;
+extern CVStatInfoList_t g_105f8c60;
+extern CVStatInfoList_t g_105f91c8;
+extern NamedList9fd0_101608a0 g_105e8a58;
+extern void (*g_105f986c)(CVDmgBlock16_t *, const char *);
+static int g_102cc9b8;
+
+// TARGET: CVDmgBlock16_t::sub_101608a0
+void CVDmgBlock16_t::sub_101608a0(const char *pszText)
+{
+	char *pSpace = strchr(pszText, '/');
+	if (pSpace)
+		pSpace--;
+	else
+		strchr(pszText, '*');
+	if (pSpace)
+		*pSpace = 0;
+	if (g_102cc9b8 == -1)
+		g_102cc9b8 = g_105f93c0.sub_1015f160("TraitFxStrs");
+	int idx = g_105f9220.sub_1015c9b0(pszText);
+	if (idx != -1)
+		sub_10160690(0, idx);
+	else if ((idx = g_105f90b8.sub_1015c9b0(pszText)) != -1)
+		sub_10160690(1, idx);
+	else if ((idx = g_105f8c60.sub_1015c9b0(pszText)) != -1)
+		sub_10160690(2, idx);
+	else if ((idx = g_105f91c8.sub_1015c9b0(pszText)) != -1)
+		sub_10160690(3, idx);
+	else
+	{
+		int i;
+		for (i = 0; i < g_105e8138; i++)
+		{
+			const char *const &pName = g_105e813c[i]->m_pszName;
+			if (!_strcmpi(pName ? pName : g_102de300, pszText))
+			{
+				if (g_105e813c[i]->m_id != -1)
+				{
+					sub_10160690(4, g_105e813c[i]->m_id);
+					goto done;
+				}
+				break;
+			}
+		}
+		if ((idx = g_105e8a58.sub_101536d0(pszText)) != -1)
+			sub_10160690(5, idx);
+		else if ((idx = g_105f93c0.sub_1015f270(g_102cc9b8)->sub_1015ed00(pszText)) != -1)
+			sub_10160690(8, idx);
+		else if (g_105f986c)
+			g_105f986c(this, pszText);
+		else
+			sub_10160670();
+	}
+done:
+	m_d = 1;
+	if (pSpace)
+	{
+		char c = pSpace[1];
+		*pSpace = ' ';
+		if (c && c == '/')
+			m_d = -atoi(pSpace + 2);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10160a50 size=0xed
 #include "CUnknown102047d0.h"
 
