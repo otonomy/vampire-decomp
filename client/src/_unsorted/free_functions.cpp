@@ -1305,6 +1305,26 @@ void * CUnknown10003b50::sub_10003b50()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10003bd0 size=0x34
+#include "C_BaseCombatWeapon.h"
+struct WNV {
+  char pad[0x970];
+  unsigned char m_b970;
+  char pad2[0x9b0 - 0x971];
+  bool m_b9b0;
+  void sub_10003bd0(int a);
+};
+// TARGET: WNV::sub_10003bd0
+void WNV::sub_10003bd0(int a)
+{
+  ((C_BaseCombatWeapon *)((char *)this - 8))->C_BaseCombatWeapon::OnDataChanged(a);
+  if (m_b970 != 0x21 && !m_b9b0) {
+    m_b9b0 = true;
+    ((C_BaseCombatWeapon *)((char *)this - 8))->vfunc21();
+  }
+}
+// END FUNCTION
+
 // FUNCTION: 0x10003c10 size=0x6a
 extern "C" __declspec(dllimport) void *__cdecl Plat_Realloc(void *, int);
 extern "C" __declspec(dllimport) void *__cdecl Plat_Alloc(int);
