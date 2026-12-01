@@ -26782,6 +26782,33 @@ void * CUnknown10042370::sub_10042370()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10042380 size=0x140
+#include "vector.h"
+#include <math.h>
+#pragma intrinsic(sqrt)
+
+extern "C" bool sub_100424c0(const Vector *, const Vector *, Vector *, Vector *);
+
+// TARGET: sub_10042380
+bool sub_10042380(const Vector *a, const Vector *b, float width, Vector *out)
+{
+    Vector P, Q;
+    if (sub_100424c0(a, b, &P, &Q))
+        return false;
+    Vector v;
+    CrossProduct(Q, P, v);
+    float len2 = DotProduct(v, v);
+    if (len2 < 0.001)
+        return false;
+    v *= width * 0.5f / (float)sqrt(len2);
+    VectorSubtract(P, v, out[0]);
+    VectorAdd(P, v, out[1]);
+    VectorAdd(Q, out[0], out[2]);
+    VectorAdd(Q, out[1], out[3]);
+    return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100424c0 size=0x100
 template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "Vector.h"
