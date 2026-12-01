@@ -7,10 +7,8 @@
 #include "Vector.h"
 #include "CParticleSphereRenderer.h"
 
-struct C_BaseEntityPadPS : public C_BaseEntity { char m_padEnt[0x410 - 0x14]; };
-class IParticleEffectP { public: virtual void pe0(); virtual void pe1(); virtual void pe2(); virtual void pe3(); virtual void pe4(); virtual void pe5(); virtual void pe6(); virtual void pe7(); };
-struct CPSEffectPad : public IParticleEffectP { char m_padBinding[0x468 - 0x414]; };
-class C_ParticleStorm : public C_BaseEntityPadPS, public CPSEffectPad, public IPrototypeAppEffect
+typedef IParticleEffect IParticleEffectP;
+class C_ParticleStorm : public C_BaseParticleEntity, public IPrototypeAppEffect
 {
 public:
 	C_ParticleStorm();
