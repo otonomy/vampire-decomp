@@ -123592,6 +123592,41 @@ bool CSlotChecker10142680::sub_10142680()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10142710 size=0x4c
+struct CUnknown10141bd0 { int m_0; int m_4; int m_8; int m_c; int sub_10141bd0(); char pad[0x48 - 0x10]; };
+int CUnknown10141bd0::sub_10141bd0()
+{
+	return m_c;
+}
+struct G7794 { int m_ids[20]; int Get(int i) { return m_ids[i]; } };
+extern G7794 g_105e7794;
+struct CChkView {
+	char pad[0x29];
+	bool m_b29;
+	char pad2[0x54 - 0x2a];
+	CUnknown10141bd0 m_slots[4];
+	bool sub_10142710();
+};
+// TARGET: CChkView::sub_10142710
+bool CChkView::sub_10142710()
+{
+	if (m_b29) {
+		for (int i = 13; i < 15; i++) {
+			int id = g_105e7794.Get(i);
+			if (id == -1)
+				continue;
+			int j;
+			for (j = 0; j < 4; j++)
+				if (id == m_slots[j].sub_10141bd0())
+					break;
+			if (j >= 4)
+				return false;
+		}
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10142760 size=0x6e
 #include "C_BasePlayer.h"
 #include "CSlotChecker10142680.h"
