@@ -281,6 +281,15 @@ struct V_100018e0 { int m_unk[0x190 / 4]; I_100018e0 m_obj; };
 void __fastcall sub_100018e0(V_100018e0 *p) { p->m_obj.v2(); }
 // END FUNCTION
 
+// FUNCTION: 0x100028c0 size=0x8
+#include "C_BaseEntity.h"
+
+struct X_100028c0 : C_BaseEntity { X_100028c0(); };
+X_100028c0::X_100028c0() {}
+
+// TARGET: ?GetIClientUnknown@C_BaseEntity@@W3AEPAVIClientUnknown@@XZ
+// END FUNCTION
+
 // FUNCTION: 0x1007dbb0 size=0x52
 // TARGET: CBaseEntView::sub_1007dbb0
 #include "C_BaseEntity.h"
