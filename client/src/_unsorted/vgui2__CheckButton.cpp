@@ -1,6 +1,22 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101ba810 size=0x130
+#include "vgui2__CheckButton.h"
+#include "CheckImage.h"
+
+vgui2::CheckButton::CheckButton(int a, int b, int c) : ToggleButton(a, b, c)
+{
+	char *p = (char *)this;
+	vfunc111(3);
+	CheckImage *pImage = new CheckImage(this);
+	*(CheckImage **)(p + 0xf4) = pImage;
+	vfunc128(1);
+	vfunc123(0, *(int *)(p + 0xf4), 0);
+	*(CIColor *)(p + 0xf8) = CIColor(0xc4, 0xb5, 0x50, 0xff);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101baa10 size=0x1e
 #include "vgui2__CheckButton.h"
 
