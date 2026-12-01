@@ -77973,6 +77973,66 @@ void Class_100d48a0::sub_100d48a0(int j)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d4ac0 size=0xd1
+struct ML16Node { char pad[0xc]; unsigned short m_Previous; unsigned short m_Next; };
+struct ML16List { unsigned short m_Head, m_Tail, m_Count, m_n6, m_n8; };
+
+struct ML16View
+{
+	ML16Node *m_pMemory;
+	int m_n4;
+	int m_n8;
+	ML16List *m_pList;
+	int m_n10;
+	int m_n14;
+	unsigned short m_n18;
+	unsigned short m_n1a;
+	int m_n1c;
+	int m_n20;
+	int m_n24;
+	unsigned short *m_pElementToList;
+	unsigned short m_n2c;
+	unsigned short m_n2e;
+	unsigned short m_TotalElements;
+
+	bool IsValidIndex(unsigned short i) const { return i < m_TotalElements; }
+	ML16Node &InternalElement(unsigned short i) { return m_pMemory[i]; }
+	bool IsInList(unsigned short i) { return IsValidIndex(i) && InternalElement(i).m_Previous != i; }
+	void Unlink(unsigned short list, unsigned short elem)
+	{
+		if (IsInList(elem))
+		{
+			ML16Node *pOldElem = &InternalElement(elem);
+			if (pOldElem->m_Previous != 0xffff)
+				InternalElement(pOldElem->m_Previous).m_Next = pOldElem->m_Next;
+			else
+				m_pList[list].m_Head = pOldElem->m_Next;
+			if (pOldElem->m_Next != 0xffff)
+				InternalElement(pOldElem->m_Next).m_Previous = pOldElem->m_Previous;
+			else
+				m_pList[list].m_Tail = pOldElem->m_Previous;
+			pOldElem->m_Previous = pOldElem->m_Next = elem;
+			--m_pList[list].m_Count;
+			if (m_pElementToList)
+				m_pElementToList[elem] = 0xffff;
+		}
+	}
+};
+
+struct Obj_100d4ac0
+{
+	char m_pad[0x20];
+	ML16View m_List;
+
+	void sub_100d4ac0(const unsigned short &list, int elem);
+};
+
+void Obj_100d4ac0::sub_100d4ac0(const unsigned short &list, int elem)
+{
+	m_List.Unlink(list, elem);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d4ba0 size=0x17c
 struct MNode_100d4ba0
 {
