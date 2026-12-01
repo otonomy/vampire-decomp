@@ -14,3 +14,9 @@ int VStdAllocator::vfunc0(int a0)
     return 0;
 }
 // END FUNCTION
+
+// FUNCTION: 0x101622b0 size=0xe
+#include "VStdAllocator.h"
+#include <stdlib.h>
+void VStdAllocator::vfunc1(void *p) { free(p); }
+// END FUNCTION
