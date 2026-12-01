@@ -187,7 +187,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	char m_pad16a0[0x16b0 - 0x16a0];
 	int m_unk16b0;
 	int m_n16b4;
-	char m_pad16b8[0x19f4 - 0x16b8];
+	char m_pad16b8[0x19c4 - 0x16b8];
+	CBaseHandle m_h19c4;
+	char m_pad19c8[0x19f4 - 0x19c8];
 	CBaseHandle m_h19f4;
 	char m_pad19f8[0x1a14 - 0x19f8];
 	CPlayerUtlVec1a14 m_Vec1a14;
