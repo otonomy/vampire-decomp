@@ -21654,6 +21654,18 @@ int CUnknown10033f50::sub_10033f50()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10033f70 size=0x16
+extern "C" __declspec(dllimport) void DevMsg(int level, const char *pszFormat, ...);
+
+class IRecipientFilter;
+class Vector;
+
+void sub_10033f70(IRecipientFilter &filter, float delay, int points, Vector *rgPoints)
+{
+	DevMsg(1, "Beam spline with %i points invoked\n", points);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10033f90 size=0x1a
 extern "C" __declspec(dllimport) void DevMsg(int level, const char *pszFormat, ...);
 namespace lifted {
