@@ -543,6 +543,46 @@ int CInput::KeyEvent(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10102520 size=0x83
+#include "CInput.h"
+struct kbutton_t { int down[2]; int state; };
+float CInput::KeyState(kbutton_t *key)
+{
+	float val = 0.0;
+	int impulsedown, impulseup, down;
+
+	impulsedown = key->state & 2;
+	impulseup	= key->state & 4;
+	down		= key->state & 1;
+
+	if ( impulsedown && !impulseup )
+	{
+		val = down ? 0.5 : 0.0;
+	}
+	if ( impulseup && !impulsedown )
+	{
+		val = down ? 0.0 : 0.0;
+	}
+	if ( !impulsedown && !impulseup )
+	{
+		val = down ? 1.0 : 0.0;
+	}
+	if ( impulsedown && impulseup )
+	{
+		if ( down )
+		{
+			val = 0.75;
+		}
+		else
+		{
+			val = 0.25;
+		}
+	}
+	key->state &= 1;
+	return val;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10103310 size=0x3
 #include "CInput.h"
 void CInput::MakeWeaponSelection(int a0)
