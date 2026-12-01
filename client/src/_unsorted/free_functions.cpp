@@ -73985,6 +73985,107 @@ void sub_100cc0b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cc190 size=0x14e
+#include "CUtlLinkedList16.h"
+#include "CMem16_t.h"
+
+extern "C" __declspec(dllimport) void Error(const char *, ...);
+
+struct CDataChangedEvent
+{
+	CDataChangedEvent(void *ent, int updateType, int *pStoredEvent)
+	{
+		m_pEntity = ent;
+		m_UpdateType = updateType;
+		m_pStoredEvent = pStoredEvent;
+	}
+	void *m_pEntity;
+	int m_UpdateType;
+	int *m_pStoredEvent;
+};
+
+struct DataChangedNode
+{
+	CDataChangedEvent m_Element;
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+inline void *operator new(unsigned int, DataChangedNode *p) { return p; }
+
+class CDataChangedList : public CUtlLinkedList16
+{
+public:
+	DataChangedNode &Node(unsigned short i) { return ((DataChangedNode *)m_pMemory)[i]; }
+	unsigned short AllocInternal()
+	{
+		unsigned short elem;
+		if (m_FirstFree == InvalidIndex())
+		{
+			if ((int)m_NumAlloced == m_allocationCount)
+				((CMem16_t *)this)->sub_100ccb30(1);
+			elem = m_NumAlloced;
+			++m_NumAlloced;
+			if (elem == InvalidIndex())
+				Error("CUtlLinkedList overflow!\n");
+		}
+		else
+		{
+			elem = m_FirstFree;
+			m_FirstFree = Node(m_FirstFree).m_Next;
+		}
+		Node(elem).m_Next = Node(elem).m_Previous = elem;
+		m_pElements = m_pMemory;
+		return elem;
+	}
+	void LinkBefore(unsigned short before, unsigned short elem)
+	{
+		sub_100ccaa0(elem);
+		DataChangedNode &newElem = Node(elem);
+		newElem.m_Next = before;
+		if (before == InvalidIndex())
+		{
+			newElem.m_Previous = m_Tail;
+			m_Tail = elem;
+		}
+		else
+		{
+			DataChangedNode &beforeElem = Node(before);
+			newElem.m_Previous = beforeElem.m_Previous;
+			beforeElem.m_Previous = elem;
+		}
+		if (newElem.m_Previous == InvalidIndex())
+			m_Head = elem;
+		else
+			Node(newElem.m_Previous).m_Next = elem;
+		++m_ElementCount;
+	}
+	unsigned short InsertBefore(unsigned short before, const CDataChangedEvent &src)
+	{
+		unsigned short newNode = AllocInternal();
+		LinkBefore(before, newNode);
+		new (&Node(newNode)) CDataChangedEvent(src);
+		return newNode;
+	}
+	unsigned short AddToTail(const CDataChangedEvent &src) { return InsertBefore(InvalidIndex(), src); }
+};
+
+extern CDataChangedList g_104a571c;
+
+// AddDataChangeEvent
+bool sub_100cc190(void *ent, int updateType, int *pStoredEvent)
+{
+	if (*pStoredEvent >= 0)
+	{
+		if (updateType == 0)
+			g_104a571c.Node((unsigned short)*pStoredEvent).m_Element.m_UpdateType = updateType;
+		return false;
+	}
+	*pStoredEvent = g_104a571c.AddToTail(CDataChangedEvent(ent, updateType, pStoredEvent));
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cc2e0 size=0xba
 #include "CUtlLinkedList16.h"
 struct Node100cc2e0 { char m_data[12]; unsigned short m_Previous; unsigned short m_Next; };
