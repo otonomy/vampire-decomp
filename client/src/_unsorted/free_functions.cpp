@@ -120752,6 +120752,74 @@ void Buf_10142ee0::sub_10142ee0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10142f10 size=0xd7
+#include "CUnknown10142e50.h"
+#include "CUnknown101439f0.h"
+#include "Tier1.h"
+
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+
+struct IKVView
+{
+	virtual void v0();
+	virtual void v1();
+	virtual IKVView *v2(const char *);
+	virtual IKVView *v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual const char *v13(int, const char *);
+};
+
+struct IObj102038e0;
+struct GrowView { int *sub_10142e80(); };
+int sub_1015f7e0(int, IObj102038e0 *, int);
+
+extern int g_105e775c;
+extern CUnknown101439f0 **g_105e7760;
+extern char g_102de300[];
+
+inline const char *NameOf(const char *const &s)
+{
+	return s ? s : g_102de300;
+}
+
+inline int FindTrait(const char *name)
+{
+	for (int i = 0; i < g_105e775c; i++)
+	{
+		if (_strcmpi(NameOf(*(const char *const *)((char *)g_105e7760[i] + 8)), name) == 0)
+			return i;
+	}
+	return -1;
+}
+
+// TARGET: CUnknown10142e50::sub_10142f10
+bool CUnknown10142e50::sub_10142f10(void *kvp)
+{
+	IKVView *kv = (IKVView *)kvp;
+	if (!kv)
+		return false;
+
+	int parsed;
+	m_unk4 = *(int *)(int)sub_1015f7e0((int)&parsed, (IObj102038e0 *)kv, (int)"InternalName");
+
+	IKVView *trait = kv->v2("Trait");
+	while (trait)
+	{
+		int *slot = ((GrowView *)this)->sub_10142e80();
+		if (!slot)
+		{
+			g_101e3108("Unable to parse data file:  Memory allocation ERROR!\n");
+			return false;
+		}
+		*slot = FindTrait(trait->v13(0, g_102de300));
+		trait = trait->v3();
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10142ff0 size=0x6d
 struct VObjView {
     int m_unk0;
