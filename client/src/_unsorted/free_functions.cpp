@@ -98152,6 +98152,77 @@ bool CParticleMgr::sub_10117400(int nItems, void *pMaterialSystem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10117460 size=0x114
+#include "CParticleMgr.h"
+
+extern "C" __declspec(dllimport) void Plat_Free(void *);
+extern "C" void sub_100b4750();
+
+#define PF1(a) virtual void a();
+#define PF10(p) PF1(p##0) PF1(p##1) PF1(p##2) PF1(p##3) PF1(p##4) PF1(p##5) PF1(p##6) PF1(p##7) PF1(p##8) PF1(p##9)
+
+struct PMgrEffect { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void vfunc4(); };
+struct PMgrEffectBinding { char m_pad[0x2c]; PMgrEffect *m_pEffect; };
+struct PMgrIface168 { PF10(a) PF10(b) PF10(c) PF1(d0) PF1(d1) PF1(d2) PF1(d3) PF1(d4) PF1(d5) PF1(d6) PF1(d7) virtual void vfunc38(); };
+struct PMgrPool { void sub_1010e2d0(); };
+
+void CParticleMgr::sub_10117460()
+{
+	unsigned short prev = 0; PMgrIface168 *&p168 = *(PMgrIface168 **)((char *)this + 0x168);
+	PMgrPool *&pool = *(PMgrPool **)((char *)this + 0x1ac);
+	if (p168)
+		sub_100b4750();
+	for (int i = m_list.m_Head; i != 0xffff; )
+	{
+		unsigned short ii = i;
+		PMgrEffectBinding *pBinding = (PMgrEffectBinding *)m_list.m_pMemory[ii].m_Data;
+		unsigned short next = m_list.m_pMemory[ii].m_Next;
+		pBinding->m_pEffect->vfunc4();
+		i = next;
+	}
+	CUtlLinkedList8 *l = &m_list;
+	
+	if (l->m_NumAlloced != 0)
+	{
+		prev = 0xffff;
+		for (int n = (unsigned short)l->m_NumAlloced - 1; n >= 0; n--)
+		{
+			l->sub_10117c30(n);
+			l->m_pMemory[n & 0xffff].m_Next = prev;
+			l->m_pMemory[n & 0xffff].m_Previous = n;
+			prev = n;
+		}
+		l->m_FirstFree = 0;
+		l->m_Head = 0xffff;
+		l->m_Tail = 0xffff;
+		l->m_ElementCount = 0;
+		prev = 0;
+	}
+	if (l->m_growSize != -1)
+	{
+		if (l->m_pMemory != 0)
+		{
+			Plat_Free(l->m_pMemory);
+			l->m_pMemory = 0;
+		}
+		l->m_allocationCount = 0;
+	}
+	l->m_FirstFree = 0xffff;
+	l->m_NumAlloced = prev;
+	l->m_pElements = l->m_pMemory;
+	if (p168)
+		p168->vfunc38();
+	PMgrPool *pPool = pool;
+	p168 = 0;
+	if (pPool)
+	{
+		pPool->sub_1010e2d0();
+		delete pPool;
+	}
+	pool = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10117580 size=0x14
 namespace lifted {
 struct C1010e3e0 { int sub_1010e3e0(int); };
