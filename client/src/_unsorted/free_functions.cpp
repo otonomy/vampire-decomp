@@ -103415,6 +103415,11 @@ void CUnk1042da10::sub_101209c0(char bSet)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101209e0 size=0x5
+struct SBits { unsigned char b0 : 1; unsigned char b1 : 1; };
+unsigned char __fastcall sub_101209e0(SBits *p) { return p->b0; }
+// END FUNCTION
+
 // FUNCTION: 0x101209f0 size=0x3
 struct CUnknown101209f0 { int sub_101209f0(); };
 int CUnknown101209f0::sub_101209f0()
