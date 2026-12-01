@@ -8868,6 +8868,20 @@ int sub_100151d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10015230 size=0x5a
+#include "C_WeaponIArmor.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_WeaponIArmor; its ClientClass's initializer stores its address
+IClientNetworkable *_C_WeaponIArmor_CreateObject(int entnum, int serialNum)
+{
+	C_WeaponIArmor *pRet = new C_WeaponIArmor;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100152f0 size=0x72
 #include "RecvTable.h"
 extern RecvTable g_102e1c74;
