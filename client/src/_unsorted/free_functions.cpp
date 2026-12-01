@@ -138912,6 +138912,20 @@ bool CVStatInfo_t::sub_1015bfe0(int arg)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015c040 size=0x58
+#include "ScopeTrace.h"
+#include "CVStatInfo_t.h"
+
+void CVStatInfo_t::sub_1015c040(int a, CVStatInfoList_t *pList)
+{
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].name = "CVStatInfo_t::Debug_Display";
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].entity = "";
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].extra = "";
+	(g_ScopeTraceStackDepth)++;
+	(g_ScopeTraceStackDepth)--;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015c0a0 size=0x3a
 namespace lifted {
 struct C101581e0 { int sub_101581e0(int, int, int); };
