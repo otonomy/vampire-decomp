@@ -57348,6 +57348,52 @@ void C_BaseEntity::sub_100a26e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a2760 size=0xd3
+#include "C_BaseEntity.h"
+#include "ConVar.h"
+
+struct Ent_100a2760 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16();
+	virtual int *v17();
+	int sub_100a2fa0(int);
+	int sub_100a2fc0();
+};
+struct Data_100a2760 {
+	int m[13];
+	Data_100a2760 *sub_10123290(int, int, int, int, int, int, int, int, int);
+	void sub_10124440(int *, int, int);
+};
+
+extern ConVar *g_104e166c;
+
+void C_BaseEntity::sub_100a2760(bool flag, int a)
+{
+	Ent_100a2760 *ent = (Ent_100a2760 *)this;
+	int f2 = ent->sub_100a2fc0();
+	if (!f2)
+		return;
+	Data_100a2760 d;
+	d.sub_10123290(0, f2, 1, (int)ent, 0, 0, 1, 0, 0);
+	int *p = ent->v17();
+	d.sub_10124440(ent->v17(), p[0], ent->v17()[1]);
+
+	if (flag)
+	{
+		int nValue = g_104e166c->vfunc1() ? 0 : g_104e166c->m_nValue;
+		if (nValue < 2)
+			return;
+		int f = ent->sub_100a2fa0(a);
+		Data_100a2760 d2;
+		d2.sub_10123290(2, f, 1, f2, 1, 1, 0, 0, 0);
+		int *q = ent->v17();
+		d2.sub_10124440(ent->v17(), q[0], ent->v17()[1]);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a2850 size=0x51
 #include "C_BaseEntity.h"
 #include "vector.h"
