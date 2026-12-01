@@ -144971,6 +144971,59 @@ int sub_1016a6b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016a6c0 size=0xa0
+#include "CTextMessagePanel.h"
+struct Color4T5
+{
+	unsigned char r, g, b, a;
+	Color4T5(unsigned char R, unsigned char G, unsigned char B, unsigned char A) { r = R; g = G; b = B; a = A; }
+};
+struct PanelCtorViewT { void sub_101a9530(void *parent, const char *name); };
+struct PanelXT
+{
+	void sub_101a9890(int, int);
+	void sub_101a98f0(int, int);
+	void sub_101a99f0(int);
+	void sub_101aaad0(int);
+	void sub_101ab2a0(int);
+	void sub_101ab060(int);
+};
+struct TextMsgView { void sub_1016a830(); };
+struct MgrViewT
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17();
+	virtual void v18(int, int);
+};
+int sub_100cd0f0();
+int sub_100cd100();
+int sub_101ac8f0();
+extern int g_104cfefc;
+extern void *vt_10249e5c;
+
+void *CTextMessagePanel::sub_1016a6c0(void *parent)
+{
+	((PanelCtorViewT *)this)->sub_101a9530(parent, "CTextMessagePanel");
+	*(void **)this = &vt_10249e5c;
+	((PanelXT *)this)->sub_101a98f0(sub_100cd100(), sub_100cd0f0());
+	((PanelXT *)this)->sub_101a9890(0, 0);
+	((PanelXT *)this)->sub_101a99f0(0);
+	((PanelXT *)this)->sub_101aaad0(0);
+	Color4T5 c(0, 0, 0, 0xff);
+	m_p58 = (void *)g_104cfefc;
+	m_psz5c = (char *)m_p58;
+	((PanelXT *)this)->sub_101ab2a0(*(int *)&c);
+	((PanelXT *)this)->sub_101ab060(0);
+	((TextMsgView *)this)->sub_1016a830();
+	int nParent = *(int *)((char *)this + 4);
+	((MgrViewT *)sub_101ac8f0())->v18(nParent, 0x64);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016a790 size=0xb
 namespace lifted {
 extern char g_10249e5c;
