@@ -137122,6 +137122,84 @@ void *CVStatInfo_t::sub_1015c440(unsigned int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015c4b0 size=0x26d
+#include "CVStatInfoList_t.h"
+#include "ScopeTrace.h"
+#include "Tier1.h"
+#include <stdio.h>
+
+struct SStr_1015c4b0 { const char *p; SStr_1015c4b0() {} };
+struct SInt_1015c4b0 { int v; SInt_1015c4b0() {} };
+SStr_1015c4b0 sub_1015f810(CVStatKV *pKey);
+SInt_1015c4b0 sub_1015f7e0(CVStatKV *pKey, const char *pszName);
+
+struct KVFileBase_1015c4b0
+{
+	virtual void a0();
+	virtual void Release();
+};
+struct KVFile_1015c4b0 : virtual KVFileBase_1015c4b0
+{
+	virtual void b0();
+	virtual void b1();
+	virtual CVStatKV *FindKey(const char *pszName);
+};
+extern void *g_104a580c;
+KVFile_1015c4b0 *sub_101545c0(const char *pszFile, void *pFS);
+
+void CVStatInfoList_t::sub_1015c4b0()
+{
+	ScopeTrace st("CVStatInfoList_t::PreCache", g_102de300);
+	KVFile_1015c4b0 *pFile;
+	CVStatKV *pList;
+	char szFile[128];
+	if (m_pStats) {
+		delete[] m_pStats;
+		m_pStats = 0;
+		m_nStats = 0;
+	}
+	sprintf(szFile, "%s%s.txt", "vdata\\system\\", "stats");
+	pFile = sub_101545c0(szFile, g_104a580c);
+	if (pFile) {
+		pList = pFile->FindKey(m_szName);
+		if (pList) {
+			m_pszName24 = sub_1015f810(pList).p;
+			m_field28 = sub_1015f7e0(pList, "InternalName").v;
+			CVStatKV *pStat;
+			for (pStat = pList->vfunc2("Stat"); pStat; pStat = pStat->vfunc3())
+				m_nStats++;
+			if (m_nStats > 0) {
+				m_pStats = new CVStatInfo_t[m_nStats];
+				pStat = pList->vfunc2("Stat");
+				for (int i = 0; i < m_nStats; i++) {
+					CVStatInfo_t *pInfo = &m_pStats[i];
+					int nTable = m_field2c;
+					pInfo->m_field000c = nTable;
+					pInfo->m_field0010 = i;
+					pInfo->m_field0118 = nTable;
+					pInfo->m_field011c = i;
+					m_pStats[i].sub_1015b420(pStat);
+					pStat = pStat->vfunc3();
+				}
+			}
+			if (m_nStats != m_pad0000) {
+				const char *pszName = m_pszName24;
+				if (!pszName)
+					pszName = g_102de300;
+				{ if (*(short *)&pszName == -1) g_101e311c("ERROR: Stat Count Mismatch!: (%s) Expected: %d, but Found: %d!!!\n", pszName, m_pad0000, m_nStats); else g_101e311c("ERROR: Stat Count Mismatch!: (%s) Expected: %d, but Found: %d!!!\n", pszName, m_pad0000, m_nStats); }
+				pFile->Release();
+				return;
+			}
+		} else {
+			g_101e3108("Unable to open Stat data file for: %s\n", m_szName);
+		}
+		pFile->Release();
+	} else {
+		g_101e3108("Unable to load Stat data for: %s\n", szFile);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015c8f0 size=0xb8
 #include "ScopeTrace.h"
 #include "CVStatInfoList_t.h"
