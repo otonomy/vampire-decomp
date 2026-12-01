@@ -43,6 +43,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     char m_c0ef;
     int m_unk0f0[(0x170 - 0xf0) / 4];
     // the base slots the game's vtable fills with TreeNode's own function
+    TreeNode *sub_101bd360(unsigned int flags);
     virtual int vfunc21(int);
     virtual int vfunc74(int);
     virtual void vfunc80();
