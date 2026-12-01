@@ -61253,6 +61253,60 @@ void __fastcall sub_100aa4e0(void *self, void *edx, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100aa5f0 size=0xd7
+#include "C_BasePlayer.h"
+#include "CGlobalVarsBase.h"
+struct G105V
+{
+	virtual void v0();
+	virtual bool v1();
+	char m_pad4[0x2c - 4];
+	int m_n2c;
+};
+extern G105V *g_105f9994;
+
+inline float SimpleSpline(float value)
+{
+	float valueSquared = value * value;
+	return (3 * valueSquared - 2 * valueSquared * value);
+}
+inline float SimpleSplineRemapVal(float val, float A, float B, float C, float D)
+{
+	if (A == B)
+		return val >= B ? D : C;
+	float cVal = (val - A) / (B - A);
+	return C + (D - C) * SimpleSpline(cVal);
+}
+
+float __fastcall sub_100aa5f0(C_BasePlayer *self)
+{
+	float fFOV = self->m_iFOV1690;
+	if (fFOV == 0)
+	{
+		int n;
+		if (g_105f9994->v1())
+			n = 0;
+		else
+			n = g_105f9994->m_n2c;
+		fFOV = n;
+	}
+
+	if ((fFOV != self->m_iFOVStart1698) && (self->m_flFOVRate1694 > 0.0f))
+	{
+		float deltaTime = (float)(gpGlobals->curtime - self->m_flFOVTime169c) / self->m_flFOVRate1694;
+		if (deltaTime >= 1.0f)
+		{
+			self->m_iFOVStart1698 = fFOV;
+		}
+		else
+		{
+			fFOV = SimpleSplineRemapVal(deltaTime, 0.0f, 1.0f, self->m_iFOVStart1698, fFOV);
+		}
+	}
+	return fFOV;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100aa6d0 size=0x48
 #include "C_BasePlayer.h"
 

@@ -4648,6 +4648,7 @@
 0x100aa4a0 func   ?sub_100aa4a0@CUnk100aa4a0@@QAEXPAUPair@@@Z CUnk100aa4a0::sub_100aa4a0
 0x100aa4e0 func   ?sub_100aa4e0@@YIXPAX0HH@Z sub_100aa4e0
 0x100aa5d0 func   ?vfunc186@C_BasePlayer@@UAEXXZ C_BasePlayer::vfunc186
+0x100aa5f0 func   ?sub_100aa5f0@@YIMPAVC_BasePlayer@@@Z sub_100aa5f0
 0x100aa6d0 func   ?sub_100aa6d0@@YIMPAVC_BasePlayer@@@Z sub_100aa6d0
 0x100aa720 func   ?sub_100aa720@C_BasePlayer@@QAEXXZ C_BasePlayer::sub_100aa720
 0x100aaab0 func   ?sub_100aaab0@@YAXXZ sub_100aaab0
