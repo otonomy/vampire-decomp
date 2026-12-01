@@ -9,6 +9,7 @@ namespace vgui2
 class CheckButton : public vgui2::ToggleButton
 {
 public:
+	CheckButton(int, int, int);
 	virtual ~CheckButton();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CheckButton's own function
@@ -23,5 +24,13 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the slots CheckButton adds to its base's vtable: 166-166, vfuncK at slot K
 	virtual void vfunc166(int);
 	char m_pad00f4[0xfc - 0xf4];
+	struct CColInit
+	{
+		__forceinline CColInit()
+		{
+			char *p = (char *)this - (int)&((CheckButton *)0)->m_colInit;
+			p[0xf8] = 0; p[0xf9] = 0; p[0xfa] = 0; p[0xfb] = 0;
+		}
+	} m_colInit;
 };
 }

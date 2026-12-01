@@ -12,6 +12,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     int m_unk0f0[(0xf4 - 0xf0) / 4];
     ToggleButton(vgui2::Panel *parent, const char *name, const char *text);
     // the base slots the game's vtable fills with ToggleButton's own function
+    ToggleButton(int, int, int);
     virtual int vfunc74(int);
     virtual void vfunc87(int);
     virtual void vfunc88(int);

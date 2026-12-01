@@ -48,7 +48,7 @@ int CheckImage::vfunc0()
 
 // VC6 writes CheckImage's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-CheckImage *pcd_emit_101ba9f0() { return new CheckImage; }
+CheckImage *pcd_emit_101ba9f0(const CheckImage &other) { return new CheckImage(other); }
 
 // TARGET: ??_GCheckImage@@UAEPAXI@Z
 // END FUNCTION
