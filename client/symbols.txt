@@ -8601,6 +8601,7 @@
 0x10157d00 func   ?sub_10157d00@@YAHH@Z sub_10157d00
 0x10157d10 func   ?sub_10157d10@CUnknown10157d10@@QAEPAXXZ CUnknown10157d10::sub_10157d10
 0x10157d20 func   ?sub_10157d20@CUnknown10157d20@@QAEXXZ CUnknown10157d20::sub_10157d20
+0x10157d30 func   ?sub_10157d30@TraitList@@QAEXHH@Z TraitList::sub_10157d30
 0x10157d70 func   ?sub_10157d70@IntList10157d70@@QAEXHH@Z IntList10157d70::sub_10157d70
 0x10157dc0 func   ?sub_10157dc0@@YGXPAUCHolder@@H@Z sub_10157dc0
 0x10157f10 func   ?sub_10157f10@@YGXPAUCHolder@@H@Z sub_10157f10

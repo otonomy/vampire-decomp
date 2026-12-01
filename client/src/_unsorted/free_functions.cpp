@@ -134823,6 +134823,40 @@ void CUnknown10157d20::sub_10157d20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10157d30 size=0x3e
+#include "CUnknown101f0e50.h"
+extern CUnknown101f0e50 g_105f8b98;
+extern void (*g_101e3118)(int, const char *, ...);
+struct TraitList {
+	int count;
+	int ids[32];
+	void sub_10157d30(int a, int id);
+};
+namespace block_10157af0 {
+#pragma auto_inline(off)
+
+struct V : CUnknown101f0e50 { bool sub_10157af0(int index); };
+bool V::sub_10157af0(int index)
+{
+	if (index != -1 && index < m_f04)
+		return true;
+	return false;
+}
+#pragma auto_inline(on)
+}
+void TraitList::sub_10157d30(int a, int id)
+{
+	if (!((block_10157af0::V *)&(g_105f8b98))->sub_10157af0(id))
+		return;
+	if (count >= 32) {
+		g_101e3118(1, "ERROR: Ran out of TraitEffect slots!!!\n");
+		return;
+	}
+	ids[count] = id;
+	count++;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10157d70 size=0x48
 #include "CUnknown101f0e50.h"
 extern CUnknown101f0e50 g_105f8b98;
