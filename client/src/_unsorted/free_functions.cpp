@@ -56347,6 +56347,19 @@ void CBE_1009f0a0::sub_1009f0a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f0d0 size=0x27
+#include "engineclient.h"
+#include "C_BaseEntity.h"
+void C_BaseEntity::sub_1009f0d0()
+{
+	unsigned short h = *(unsigned short *)((char *)this + 0x164);
+	if (h != 0xffff) {
+		modelrender->vfunc15(h);
+		*(unsigned short *)((char *)this + 0x164) = 0xffff;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009f100 size=0xa
 struct CUnknown1009f100 { int sub_1009f100(); };
 int CUnknown1009f100::sub_1009f100()
