@@ -6746,6 +6746,7 @@
 0x1010f1a0 func   ??_GCMoveHelperClient@@UAEPAXI@Z ??_GCMoveHelperClient@@UAEPAXI@Z
 0x1010f1c0 func   ??1CMoveHelperClient@@UAE@XZ CMoveHelperClient::~CMoveHelperClient
 0x1010f220 func   ?vfunc14@IMoveHelper@@QAEPAXD@Z IMoveHelper::vfunc14
+0x1010f240 func   ?vfunc0@CMoveHelperClient@@UAEPBDH@Z CMoveHelperClient::vfunc0
 0x1010f250 func   ?sub_1010f250@@YGHH@Z sub_1010f250
 0x1010f260 func   ?vfunc1@CMoveHelperClient@@UAEXXZ CMoveHelperClient::vfunc1
 0x1010f270 func   ?vfunc2@CMoveHelperClient@@UAE_NABUCGameTrace@@ABVVector@@@Z CMoveHelperClient::vfunc2
