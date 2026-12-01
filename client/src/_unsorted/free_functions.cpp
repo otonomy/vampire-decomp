@@ -68123,6 +68123,20 @@ int sub_100c3680()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c36e0 size=0x39
+#include "C_BaseFlex.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_BaseFlex; its ClientClass's initializer stores its address
+IClientNetworkable *_C_BaseFlex_CreateObject(int entnum, int serialNum)
+{
+	C_BaseFlex *pRet = new C_BaseFlex;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c3780 size=0xe8
 #include "RecvTable.h"
 extern RecvTable g_104a4940;
