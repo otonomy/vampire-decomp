@@ -53,6 +53,14 @@ C_BaseNetworkable::~C_BaseNetworkable()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a39c0 size=0xf
+#include "C_BaseNetworkable.h"
+void C_BaseNetworkable::Release(void)
+{
+	delete this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a39d0 size=0x2c
 #include "C_BaseNetworkable.h"
 // TARGET: ?NotifyShouldTransmit@C_BaseNetworkable@@UAEXH@Z
