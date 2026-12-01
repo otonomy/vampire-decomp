@@ -95,6 +95,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     void sub_1019b030(float flFeed, const struct CViewSetup &view);
     void sub_101919e0(struct CViewSetup cameraView);	// "CViewRender::DrawHighEndMonitors": every active C_PointCamera drawn into engine/camerarendertarget
     void sub_1019d590();
+    void sub_10191d00(struct CViewSetup cameraView, int *rc);
     void sub_10199910(void *pInfo, void *pRenderList, bool, bool);
     void sub_10199cc0(void *pInfo, void *pRenderList, bool, bool, bool);
     void sub_10199ed0(const struct CViewSetup &view, void *pInfo, void *pRenderList, bool, bool, bool);
