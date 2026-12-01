@@ -9381,6 +9381,7 @@
 0x10171040 func   ?vfunc74@CLabelHeader@@UAEHH@Z CLabelHeader::vfunc74
 0x101710a0 func   ?vfunc138@CLabelHeader@@UAEXHPBD@Z CLabelHeader::vfunc138
 0x10171160 func   ?vfunc108@CLabelHeader@@UAEXPBD@Z CLabelHeader::vfunc108
+0x10171270 func   ?vfunc51@CLabelHeader@@UAEHH@Z CLabelHeader::vfunc51
 0x10171320 func   ?vfunc118@CLabelHeader@@UAEXXZ CLabelHeader::vfunc118
 0x10171330 func   ??_GCLabelHeader@@UAEPAXI@Z ??_GCLabelHeader@@UAEPAXI@Z
 0x10171370 func   ??_GCharEditPanel@@UAEPAXI@Z ??_GCharEditPanel@@UAEPAXI@Z

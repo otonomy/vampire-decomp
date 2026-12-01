@@ -163,6 +163,36 @@ void CLabelHeader::vfunc108(const char *pText)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10171270 size=0xaa
+#include "CLabelHeader.h"
+struct ColorV
+{
+	unsigned char c[4];
+	ColorV(int r, int g, int b, int a) { c[0] = r; c[1] = g; c[2] = b; c[3] = a; }
+};
+struct TgtV2 { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(ColorV col); };
+struct TgtV
+{
+	virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(ColorV col);
+	char m_pad[0x1c];
+	TgtV2 *m_p20;
+	void SetSubColor(ColorV c) { m_p20->f3(c); }
+};
+// TARGET: CLabelHeader::vfunc51
+int CLabelHeader::vfunc51(int col)
+{
+	Label::vfunc51(col);
+	unsigned char *pc = (unsigned char *)&col;
+	int a = pc[3], b = pc[2], g = pc[1], r = pc[0];
+	ColorV c2(r, g, b, a);
+	Label::vfunc51(*(int *)&c2);
+	ColorV c3(r, g, b, a);
+	((TgtV *)m_n0b8)->f3(c3);
+	((TgtV *)m_n0b8)->SetSubColor(c3);
+	return vfunc6();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10171320 size=0xe
 #include "CLabelHeader.h"
 namespace lifted {
