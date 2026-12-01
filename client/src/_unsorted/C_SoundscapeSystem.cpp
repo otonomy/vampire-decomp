@@ -129,6 +129,37 @@ void *C_SoundscapeSystem::sub_100c0a90(unsigned int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c0e10 size=0x59
+#include "C_SoundscapeSystem.h"
+
+template <class T> inline void SSDestruct(T *p) { p->~T(); }
+struct SSElem { int a; };
+struct SSVec { SSElem *m_pMemory; int m_nAlloc; int m_nGrow; int m_Size;
+	SSElem &Element(int i) { return m_pMemory[i]; }
+	void RemoveAll() { for (int i = m_Size; --i >= 0; ) SSDestruct(&Element(i)); m_Size = 0; } };
+
+struct CKeyValues10127c60 { void sub_10127c60(); };
+
+// TARGET: C_SoundscapeSystem::vfunc1
+void C_SoundscapeSystem::vfunc1()
+{
+	for (int i = m_unk64 - 1; i >= 0; i--)
+		sub_100c1ad0((char *)m_unk58 + i * 0x28);
+	((SSVec *)&m_unk58)->RemoveAll();
+	((SSVec *)&m_entries)->RemoveAll();
+	((SSVec *)&m_unk08)->RemoveAll();
+	m_unk54 = -1;
+	m_unk4c = -1;
+	if (m_unk04)
+	{
+		CKeyValues10127c60 *p = (CKeyValues10127c60 *)m_unk04;
+		p->sub_10127c60();
+		operator delete(p);
+	}
+	m_unk04 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c1030 size=0x2c
 #include "engineclient.h"
 #include "C_SoundscapeSystem.h"
