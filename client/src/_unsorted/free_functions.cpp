@@ -160529,6 +160529,60 @@ int CUnknown10189c20::sub_10189c20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10189d80 size=0x101
+#include "engineclient.h"
+#include "IClientUnknown.h"
+#include "IClientRenderable.h"
+// stand-in for the IClientRenderable part of the real class: the game calls this function as
+// IClientRenderable slot 9 (DrawModel) with this at +4; the real class is not known yet
+class CModelInstRenderable : public IClientRenderable
+{
+public:
+	virtual int sub_10189d80(int flags, int a1) = 0;
+};
+class CModelInst : public IClientUnknown, public CModelInstRenderable
+{
+public:
+	virtual int sub_10189d80(int flags, int a1);
+	int m_unk8;
+	int m_unkc;
+	unsigned short m_hHandle;
+	unsigned short m_unk12;
+	Vector m_vOrigin;
+	QAngle m_vAngles;
+	const void *m_pModel;
+	int m_unk30;
+	int m_nBody;
+	int m_nSkin;
+};
+// TARGET: CModelInst::sub_10189d80
+int CModelInst::sub_10189d80(int flags, int a1)
+{
+	if (!m_pModel)
+		return 0;
+	engineCache->vfunc5();
+	StudioHdr *hdr = modelrender->GetStudiomodel((void *)m_pModel);
+	if (*(int *)((char *)hdr + 0xe4) & 0x400)
+	{
+		if (m_hHandle == 0xffff)
+			m_hHandle = modelrender->vfunc14((IClientRenderable *)this, 0, 1);
+	}
+	else if (m_hHandle != 0xffff)
+	{
+		modelrender->vfunc15(m_hHandle);
+		m_hHandle = 0xffff;
+	}
+	render->vfunc4();
+	modelrender->vfunc5(1);
+	materials->vfunc29(true);
+	int res = modelrender->vfunc2(flags, this, m_hHandle, m_pModel, m_vOrigin, m_vAngles, m_nSkin, m_nBody, (const Vector *)a1);
+	modelrender->vfunc5(0);
+	render->vfunc5();
+	engineCache->vfunc6();
+	return res;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10189f80 size=0x97
 #include "engineclient.h"
 #include "Vector.h"
