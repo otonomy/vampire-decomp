@@ -36,3 +36,16 @@ void CMeasureTimePanel::vfunc2()
     ((lifted::V *)this)->f21(((lifted::V *)this)->f107());
 }
 // END FUNCTION
+
+// FUNCTION: 0x10167ef0 size=0x21
+#include "CMeasureTimePanel.h"
+#include "ConVar.h"
+extern ConVar g_105fad58;
+// TARGET: CMeasureTimePanel::vfunc107
+bool CMeasureTimePanel::vfunc107()
+{
+	if (g_105fad58.GetInt() < 3)
+		return false;
+	return true;
+}
+// END FUNCTION

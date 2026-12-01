@@ -9230,6 +9230,7 @@
 0x10167e90 func   ?sub_10167e90@CUnknown10167e90@@QAEHXZ CUnknown10167e90::sub_10167e90
 0x10167ea0 func   ?vfunc74@CMeasureTimePanel@@UAEHH@Z CMeasureTimePanel::vfunc74
 0x10167ed0 func   ?vfunc2@CMeasureTimePanel@@UAEXXZ CMeasureTimePanel::vfunc2
+0x10167ef0 func   ?vfunc107@CMeasureTimePanel@@UAE_NXZ CMeasureTimePanel::vfunc107
 0x101680f0 func   ?vfunc0@CProfiling@@UAEHH@Z CProfiling::vfunc0
 0x10168120 func   ?vfunc1@CProfiling@@UAEXXZ CProfiling::vfunc1
 0x10168150 func   ??0CMessageCharsPanel@@QAE@PAVPanel@vgui2@@@Z CMessageCharsPanel::CMessageCharsPanel
