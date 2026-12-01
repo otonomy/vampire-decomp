@@ -10764,6 +10764,7 @@
 0x101b6b60 func   ?vfunc17@Image@vgui2@@UAEHXZ vgui2::Image::vfunc17
 0x101b6b70 func   ?vfunc19@Image@vgui2@@UAEHHH@Z vgui2::Image::vfunc19
 0x101b6ba0 func   ?vfunc21@Image@vgui2@@UAEHXZ vgui2::Image::vfunc21
+0x101b6bb0 func   ?vfunc20@Image@vgui2@@UAEHHHHH@Z vgui2::Image::vfunc20
 0x101b6bf0 func   ?vfunc23@Image@vgui2@@UAEHM@Z vgui2::Image::vfunc23
 0x101b6c10 func   ?vfunc22@Image@vgui2@@UAEHHHH@Z vgui2::Image::vfunc22
 0x101b6c50 func   ?vfunc24@Image@vgui2@@UAEHXZ vgui2::Image::vfunc24
