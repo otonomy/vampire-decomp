@@ -53,6 +53,20 @@ Menu::~Menu()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bf520 size=0x3a
+#include "vgui2__Menu.h"
+// TARGET: vgui2::Menu::vfunc125
+void vgui2::Menu::vfunc125()
+{
+	for (int i = 0; i < m_i64; i++)
+	{
+		vgui2::Panel *p = (i >= 0 && i < *(volatile int *)&m_i64) ? ((vgui2::Panel **)m_i6c)[i] : 0;
+		p->vfunc71();
+	}
+	m_i64 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bf660 size=0x5f
 #include "vgui2__Menu.h"
 #include "vgui2__MenuItem.h"

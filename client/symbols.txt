@@ -11093,6 +11093,7 @@
 0x101bf420 func   ??0Menu@vgui2@@QAE@PAVPanel@1@PBD@Z vgui2::Menu::Menu
 0x101bf4d0 func   ??_GMenu@vgui2@@UAEPAXI@Z ??_GMenu@vgui2@@UAEPAXI@Z
 0x101bf4f0 func   ??1Menu@vgui2@@UAE@XZ vgui2::Menu::~Menu
+0x101bf520 func   ?vfunc125@Menu@vgui2@@UAEXXZ vgui2::Menu::vfunc125
 0x101bf660 func   ?vfunc111@Menu@vgui2@@UAEHHHHH@Z vgui2::Menu::vfunc111
 0x101bf6c0 func   ?vfunc112@Menu@vgui2@@UAEHHHH@Z vgui2::Menu::vfunc112
 0x101bf6e0 func   ?vfunc109@Menu@vgui2@@UAEHHHHH@Z vgui2::Menu::vfunc109
