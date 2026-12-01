@@ -149691,6 +149691,91 @@ void CharEditEquipPanel::sub_10179e40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10179fe0 size=0x346
+#include "CharEditEquipPanel.h"
+#include "CVStatList_t.h"
+#include "C_BasePlayer.h"
+#include "CUnknown101ed170.h"
+
+struct RecordList_105e85f4
+{
+	int m_nAlloc;
+	int m_nCount;
+	CUnknown101ed170 **m_pItems;
+	int Count() const { return m_nCount; }
+	CUnknown101ed170 *Element(int i) const { return m_pItems[i]; }
+};
+extern RecordList_105e85f4 g_105e85f4;
+extern int g_105fb5f0;
+extern int g_105fb5ec;
+extern int g_105fb5e4;
+const char *sub_1017af70(int id, int level);
+const char *sub_1017b000(int id, int level);
+
+static inline CUnknown101ed170 *FindRecord(int id)
+{
+	for (int i = 0; i < g_105e85f4.Count(); i++)
+	{
+		if (g_105e85f4.Element(i)->m_id == id)
+			return g_105e85f4.Element(i);
+	}
+	static CUnknown101ed170 s_default(-1);
+	return &s_default;
+}
+
+struct CEquipColor
+{
+	unsigned char r, g, b, a;
+	CEquipColor() {}
+};
+
+struct CEquipScheme
+{
+	virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5();
+	virtual CEquipColor GetColor(const char *name);
+};
+
+#define EQV(n) virtual void v##n();
+#define EQV10(p) EQV(p##0) EQV(p##1) EQV(p##2) EQV(p##3) EQV(p##4) EQV(p##5) EQV(p##6) EQV(p##7) EQV(p##8) EQV(p##9)
+struct CEquipLabel
+{
+	EQV(0) EQV(1) EQV(2) EQV(3) EQV(4) EQV(5) EQV(6) EQV(7) EQV(8) EQV(9)
+	EQV10(1) EQV10(2) EQV10(3) EQV10(4)
+	EQV(50) virtual void SetFgColor(CEquipColor c);
+	EQV(52) EQV(53) EQV(54) EQV(55) EQV(56) EQV(57) EQV(58) EQV(59)
+	EQV10(6) EQV10(7) EQV10(8) EQV10(9)
+	EQV(100) EQV(101) EQV(102) EQV(103) EQV(104) EQV(105) EQV(106)
+	virtual void vfunc107(const char *text);
+	virtual void vfunc108(const char *text);
+};
+
+void CharEditEquipPanel::sub_10179fe0()
+{
+	if (g_105e85f4.Count() > 0 && g_105fb5ec + 1 < FindRecord(g_105fb5f0)->m_n1c)
+	{
+		C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+		if (pPlayer)
+		{
+			CEquipScheme *pScheme = (CEquipScheme *)sub_101ac830();
+			int next = ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec + 1];
+			int cost = next - ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+			CVStatList_t *pStats = ((CVStatListSet *)((char *)pPlayer + 0x1178 - 0x14))->Find(0);
+			if (pStats->sub_1015dbd0(0x22) >= cost)
+			{
+				g_105fb5e4 -= ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+				g_105fb5ec++;
+				g_105fb5e4 += ((int *)FindRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+				CEquipLabel **ppLabels = (CEquipLabel **)((char *)this + 0x80);
+				ppLabels[0]->vfunc108(sub_1017af70(g_105fb5f0, g_105fb5ec));
+				ppLabels[0]->SetFgColor(pScheme->GetColor("VDesHeaderText"));
+				ppLabels[1]->vfunc107(sub_1017b000(g_105fb5f0, g_105fb5ec));
+				sub_1017a5c0();
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017a5c0 size=0x70
 #include <stdio.h>
 #include <string.h>
