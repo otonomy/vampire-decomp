@@ -144268,6 +144268,44 @@ int CUnk10204c20::sub_10160b40(CharStatView *pEnt)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160cb0 size=0x9e
+#include "CUnknown1014ada0.h"
+struct TGT { int sub_1014b580(int); };
+struct ELEM { int m_id; };
+extern int g_105e8138;
+extern ELEM **g_105e813c;
+struct SW { int m_type; int m_id; int sub_10160cb0(int); };
+
+inline TGT *Find_10160cb0(int id)
+{
+	for (int i = 0; i < g_105e8138; i++)
+	{
+		if (g_105e813c[i]->m_id == id)
+			return (TGT *)g_105e813c[i];
+	}
+	static CUnknown1014ada0 s(-1);
+	return (TGT *)&s;
+}
+
+// TARGET: SW::sub_10160cb0
+int SW::sub_10160cb0(int arg)
+{
+	if (m_id != -1)
+	{
+		switch (m_type)
+		{
+		case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 8: case 9:
+			return 0;
+		case 4:
+			return Find_10160cb0(m_id)->sub_1014b580(arg);
+		default:
+			return 0;
+		}
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10160d50 size=0x3d
 #include "CVStatInfoList_t.h"
 extern CVStatInfoList_t g_105f8c60;
