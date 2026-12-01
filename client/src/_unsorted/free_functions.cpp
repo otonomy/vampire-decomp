@@ -100013,6 +100013,40 @@ void CParticleMgr::sub_101177a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101177f0 size=0x53
+struct Node_ { void *m_Element; unsigned short m_Previous; unsigned short m_Next; };
+struct Mem_ {
+	Node_ *m_pMemory; int m_nAlloc; int m_nGrow;
+	Node_ &operator[](int i) { return m_pMemory[i]; }
+};
+struct List_ {
+	Mem_ m_Memory;
+	unsigned short m_Head; unsigned short m_Tail;
+	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+	unsigned short Head() const { return m_Head; }
+	Node_ &InternalElement(unsigned short i) { return m_Memory[i]; }
+	unsigned short Next(unsigned short i) { return InternalElement(i).m_Next; }
+	void *&operator[](unsigned short i) { return m_Memory[i].m_Element; }
+};
+struct Binding_ { char pad[0x26]; unsigned short m_FrameCode; };
+struct PM_ {
+	void *vt; unsigned short m_FrameCode; char pad[0x14c - 6]; List_ m_Effects;
+	void sub_101177f0();
+};
+void PM_::sub_101177f0()
+{
+	++m_FrameCode;
+	if (m_FrameCode == 0)
+	{
+		for (int i = m_Effects.Head(); i != m_Effects.InvalidIndex(); i = m_Effects.Next(i))
+		{
+			((Binding_ *)m_Effects[i])->m_FrameCode = 0;
+		}
+		m_FrameCode = 1;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10117850 size=0x3a
 namespace lifted {
 extern int g_104e0760;
