@@ -46,6 +46,11 @@ void VCharWizardUI::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10174c30 size=0x1
+#include "VCharWizardUI.h"
+void VCharWizardUI::sub_10174c30() {}
+// END FUNCTION
+
 // FUNCTION: 0x10174c60 size=0x1b
 #include "VCharWizardUI.h"
 extern bool g_105fb201;
