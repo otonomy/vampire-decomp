@@ -87564,6 +87564,17 @@ void sub_100f5ad0(const void *src, void *dst, int a2, int a3, float srcGamma, fl
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f63b0 size=0x47
+#include <math.h>
+void sub_100f63b0(float *table, float a, float b)
+{
+	for (int i = 0; i < 256; i++)
+	{
+		table[i] = 255.0 * pow(i / 255.0f, a / b);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f66a0 size=0x4a
 void sub_100f66a0(unsigned char *src, int w, int h, unsigned char *dst) {
  unsigned char *end = src + w * h * 4;
