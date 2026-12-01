@@ -59,7 +59,7 @@ public:
 	bool sub_100a29a0();
 	void sub_100a2e40(int);
 	void sub_100a25f0(int);
-	void sub_100a2760(int, int);
+	void sub_100a2760(bool flag, int a);
 	void sub_100a2f50();
 	int sub_100a31e0(void *pDataMap);
 	void sub_100a0450();
