@@ -86468,6 +86468,14 @@ struct V3d50 { char pad[0x30]; El3d50 *arr; int n; bool Valid(int j) { return j 
 El3d50 *V3d50::sub_100f3d50(int i) { return Get(i - 1); }
 // END FUNCTION
 
+// FUNCTION: 0x100f3e20 size=0x15
+#include "engineclient.h"
+CSpriteHandle *__stdcall sub_100f3e20(const void **pModel)
+{
+    return modelinfo->vfunc7(*pModel);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3f40 size=0x17
 namespace lifted {
 extern char g_10235220;
