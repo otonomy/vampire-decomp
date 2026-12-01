@@ -20,6 +20,27 @@ int C_SteamJet::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10030ee0 size=0xee
+#include "C_SteamJet.h"
+// TARGET: ??0C_SteamJet@@QAE@XZ
+C_SteamJet::C_SteamJet()
+{
+	m_pParticleMgr = 0;
+	m_MaterialHandle = 0xff;
+	m_SpreadSpeed = 15;
+	m_Speed = 120;
+	m_StartSize = 10;
+	m_EndSize = 25;
+	m_Rate = 26;
+	m_JetLength = 80;
+	m_bEmit = true;
+	m_bFaceLeft = false;
+	((CParticleEffectBinding *)&m_ParticleEffect)->SetAlwaysSimulate(false);
+	m_vLastRampUpdatePos.Init(1e24f, 1e24f, 1e24f);
+	m_vLastRampUpdateAngles.Init(1e24f, 1e24f, 1e24f);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10030fd0 size=0x1e
 #include "C_SteamJet.h"
 
