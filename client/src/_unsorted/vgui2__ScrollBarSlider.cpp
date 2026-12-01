@@ -70,6 +70,50 @@ void vgui2::ScrollBarSlider::vfunc101()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ca070 size=0x120
+#include "vgui2__ScrollBarSlider.h"
+#define m_bVertical (*(bool *)((char *)this + 0x58))
+#define m_nobStart (*(int *)((char *)this + 0x5c))
+#define m_rangeMin (*(int *)((char *)this + 0x74))
+#define m_rangeMax (*(int *)((char *)this + 0x78))
+#define m_value (*(int *)((char *)this + 0x7c))
+#define m_rangeWindow (*(int *)((char *)this + 0x80))
+// TARGET: vgui2::ScrollBarSlider::vfunc119
+void vgui2::ScrollBarSlider::vfunc119()
+{
+	int wide, tall;
+	vfunc65(wide, tall);
+	float fwide = (float)wide;
+	float ftall = (float)tall;
+	float frange = (float)(m_rangeMax - m_rangeMin);
+	float fvalue = (float)(m_value - m_rangeMin);
+	float fnob = (float)m_nobStart;
+	float frangewindow = (float)m_rangeWindow;
+	if (frangewindow > 0.0f)
+	{
+		float a, b;
+		if (frange <= 0.0)
+			frange = 1.0f;
+		if (m_bVertical)
+		{
+			a = fwide;
+			b = ftall;
+		}
+		else
+		{
+			a = ftall;
+			b = fwide;
+		}
+		float fnobsize = frangewindow / frange * b;
+		if (fnobsize < a)
+			fnobsize = a;
+		fvalue = (frange - frangewindow) * (fnob / (b - fnobsize));
+	}
+	m_value = (int)(m_rangeMin + fvalue + 0.5);
+	m_value = (m_value < (m_rangeMax - m_rangeWindow)) ? (int)(m_rangeMin + fvalue + 0.5) : (m_rangeMax - m_rangeWindow);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ca190 size=0x6b
 #include "vgui2__ScrollBarSlider.h"
 
