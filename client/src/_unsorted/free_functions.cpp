@@ -120879,6 +120879,40 @@ void * CUnknown10141eb0::sub_10141eb0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10141ed0 size=0xa0
+#include "CUnknown10141e80.h"
+#include "CUnknown101dc5a0.h"
+extern "C" int _strcmpi(const char *, const char *);
+extern int g_105e775c;
+extern char **g_105e7760;
+struct TraitEntry { int m_unk0; int m_unk4; const char *m_pszName; };
+
+bool CUnknown10141e80::sub_10141ed0(CUnknown101dc5a0Keys *pKeys)
+{
+	if (pKeys)
+	{
+		const char *trait = pKeys->vfunc13("Trait", "");
+		if (*trait)
+		{
+			int i;
+			for (i = 0; i < g_105e775c; i++)
+			{
+				const char *const &n = ((TraitEntry *)g_105e7760[i])->m_pszName;
+				if (!_strcmpi(n ? n : "", trait))
+					goto found;
+			}
+			i = -1;
+found:
+			m_unk4 = i;
+		}
+		m_unk8 = pKeys->vfunc10("MinVal", m_unk8);
+		m_unkc = pKeys->vfunc10("MaxVal", m_unkc);
+		return true;
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10141f70 size=0x62
 #include "CUnknown101439f0.h"
 
