@@ -114838,6 +114838,122 @@ void SoundV_10133a20::sub_10133a20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10133ac0 size=0x1be
+#include "ehandle.h"
+extern void (*g_101e3114)(const char *, ...);
+extern void sub_1012d1a0(void *filter, int ent, int channel, const char *name, float volume, int soundlevel, int flags, int pitch, int a, int b, int c);
+
+struct NetV_10133ac0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+	virtual int entindex();
+};
+
+namespace block_10133610 {
+#pragma auto_inline(off)
+struct Obj_10133610
+{
+	float m_flCurrent;
+	float m_flTarget;
+	int m_n8;
+	bool m_bForceUpdate;
+	char m_pad[3];
+	bool sub_10133610();
+	void sub_10133630(float dt);
+	float Value() { return m_flCurrent; }
+};
+bool Obj_10133610::sub_10133610()
+{
+	if ( m_bForceUpdate )
+	{
+		m_bForceUpdate = false;
+		return true;
+	}
+	if ( m_flCurrent != m_flTarget )
+		return true;
+	return false;
+}
+#pragma auto_inline(on)
+}
+
+struct FilterV_10133ac0
+{
+	int m_n0;
+	char m_bActive;
+	bool IsActive() { return (m_bActive & 1) != 0; }
+};
+
+struct SP_10133ac0
+{
+	block_10133610::Obj_10133610 m_pitch;		// 0x00
+	block_10133610::Obj_10133610 m_volume;		// 0x10
+	int m_soundlevel;		// 0x20
+	float m_shutdownTime;		// 0x24
+	int m_n28;
+	const char *m_iszSoundName;	// 0x2c
+	CBaseHandle m_hEnt;		// 0x30
+	int m_entityChannel;		// 0x34
+	int m_flags;			// 0x38
+	int m_n3c;
+	int m_n40;
+	FilterV_10133ac0 m_Filter;	// 0x44
+
+	void sub_10133a20();
+	float sub_10133a10();
+	bool sub_10133ac0(float time, float deltaTime);
+	int EntIndex()
+	{
+		if ( !g_pEntityList->sub_1007aca0((const void *)&m_hEnt) )
+			return -1;
+		return ((NetV_10133ac0 *)((char *)m_hEnt.Get() + 8))->entindex();
+	}
+	int EntIndex2()
+	{
+		return m_hEnt.Get() ? ((NetV_10133ac0 *)((char *)m_hEnt.Get() + 8))->entindex() : -1;
+	}
+};
+
+// TARGET: SP_10133ac0::sub_10133ac0
+bool SP_10133ac0::sub_10133ac0(float time, float deltaTime)
+{
+	if ( m_shutdownTime != 0.0f && time > m_shutdownTime )
+	{
+		sub_10133a20();
+		return false;
+	}
+	if ( EntIndex() < 0 )
+	{
+		g_101e3114("CSoundPatch::Update:  Removing CSoundPatch (%s) with NULL EHandle\n", m_iszSoundName ? m_iszSoundName : "");
+		return false;
+	}
+	if ( m_pitch.sub_10133610() )
+	{
+		m_pitch.sub_10133630(deltaTime);
+		m_flags |= 2;
+	}
+	else
+		m_flags &= ~2;
+	if ( m_volume.sub_10133610() )
+	{
+		m_volume.sub_10133630(deltaTime);
+		m_flags |= 1;
+	}
+	else
+		m_flags &= ~1;
+	if ( m_flags && m_Filter.IsActive() )
+	{
+		m_flags |= 1;
+		float pitch = m_pitch.Value();
+		const char *name = m_iszSoundName ? m_iszSoundName : "";
+		int ent = EntIndex2();
+		sub_1012d1a0(&m_Filter, ent, m_entityChannel, name, sub_10133a10(), m_soundlevel, m_flags, (int)pitch, 0, 0, 0);
+		m_flags = 0;
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10133c80 size=0x8
 struct CUnknown10133c80 { void sub_10133c80(); };
 void CUnknown10133c80::sub_10133c80()
