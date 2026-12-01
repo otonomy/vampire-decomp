@@ -6509,6 +6509,7 @@
 0x10107210 func   ?sub_10107210@@YAHXZ sub_10107210
 0x10107230 func   ?sub_10107230@CUnknown10107230@@QAEPAXXZ CUnknown10107230::sub_10107230
 0x10107240 func   ?vfunc2@CLampHaloProxy@@UAEXXZ CLampHaloProxy::vfunc2
+0x10107250 func   ??_GCLampHaloProxy@@UAEPAXI@Z ??_GCLampHaloProxy@@UAEPAXI@Z
 0x10107270 func   ?sub_10107270@CUnknown10107270@@QAEXXZ CUnknown10107270::sub_10107270
 0x10107280 func   ?vfunc0@CLampHaloProxy@@UAE_NPAX0@Z CLampHaloProxy::vfunc0
 0x101072b0 func   ?vfunc1@CLampHaloProxy@@UAEXH@Z CLampHaloProxy::vfunc1
