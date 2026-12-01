@@ -84910,6 +84910,34 @@ void CGameMovementUnit::sub_100eb7a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100eb8f0 size=0xdc
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CGlobalVarsBase.h"
+#include "ConVar.h"
+
+// "StartGravity"-like: the full-frame gravity and base velocity step, skipped while +0x199c of the moved entity is set
+void CGameMovement::sub_100eb8f0()
+{
+	CMoveFlagsView *pEnt = (CMoveFlagsView *)m_pMove;
+	if (pEnt->m_fl199C != 0.0f)
+		return;
+	float ent_gravity;
+	if (pEnt->m_flGravity != 0.0f)
+		ent_gravity = pEnt->m_flGravity;
+	else
+		ent_gravity = 1.0f;
+	float &vz = ((CMovePlayerView *)m_pPlayer)->m_vecVelocity[2];
+	vz -= (g_104dfce4->vfunc1() ? 0.0f : g_104dfce4->m_fValue) * gpGlobals->frametime * ent_gravity;
+	const Vector &base = ((CMoveFlagsView *)m_pMove)->m_vecBaseVelocity;
+	((CMovePlayerView *)m_pPlayer)->m_vecVelocity[2] += base[2] * gpGlobals->frametime;
+	Vector temp = ((CMoveFlagsView *)m_pMove)->m_vecBaseVelocity;
+	temp[2] = 0;
+	((CMoveFlagsView *)m_pMove)->m_vecBaseVelocity = temp;
+	sub_100eb7a0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100eb9d0 size=0x17a
 #include "CBaseEntityList.h"
 #include "CGameMovement.h"
