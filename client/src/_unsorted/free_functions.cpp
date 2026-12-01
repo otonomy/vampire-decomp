@@ -68240,6 +68240,64 @@ bool sub_100bf9f0(const Vector &src1, const Vector &src2, float tolerance)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c02e0 size=0x64
+class CCycleCount100c02e0
+{
+public:
+	CCycleCount100c02e0() { m_Int64 = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov		ecx, pSample
+			rdtsc
+			mov		[ecx], eax
+			mov		[ecx+4], edx
+		}
+	}
+	CCycleCount100c02e0 &operator+=(CCycleCount100c02e0 const &other)
+	{
+		m_Int64 += other.m_Int64;
+		return *this;
+	}
+	__int64 m_Int64;
+};
+
+class CFastTimer100c02e0
+{
+public:
+	void End()
+	{
+		CCycleCount100c02e0 cnt;
+		cnt.Sample();
+		m_Duration.m_Int64 = (cnt.m_Int64 - m_Duration.m_Int64);
+	}
+	const CCycleCount100c02e0 &GetDuration() const { return m_Duration; }
+	CCycleCount100c02e0 m_Duration;
+};
+
+// CTimeAdder (tier0 fasttimer.h): End()
+class CTimeAdder100c02e0
+{
+public:
+	void sub_100c02e0();
+	CCycleCount100c02e0 *m_pTotal;
+	CFastTimer100c02e0 m_Timer;
+};
+
+// TARGET: CTimeAdder100c02e0::sub_100c02e0
+void CTimeAdder100c02e0::sub_100c02e0()
+{
+	if (m_pTotal)
+	{
+		m_Timer.End();
+		*m_pTotal += m_Timer.GetDuration();
+		m_pTotal = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c0350 size=0x54
 // TARGET: sub_100c0350
 int __stdcall sub_100c0350(int type, int value)
