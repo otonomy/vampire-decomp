@@ -128,6 +128,36 @@ void CDetailObjectSystem::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e0860 size=0x86
+#include "CDetailObjectSystem.h"
+struct DetailElem { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual ~DetailElem(); int m_unk[18]; };
+struct DetailNode { DetailElem m_Element; unsigned short m_Previous; unsigned short m_Next; };
+struct DetailMem { DetailNode *m_pMemory; DetailNode &operator[](int i) { return m_pMemory[i]; } };
+
+void CDetailObjectSystem::vfunc4()
+{
+	DetailMem &mem = *(DetailMem *)&m_data.m_unk1c;
+	if (m_data.m_w30 != 0)
+	{
+		unsigned short prev = 0xffff;
+		for (int i = (int)m_data.m_w30; --i >= 0; )
+		{
+			if ((unsigned short)i < m_data.m_w30 && (mem[(unsigned short)i].m_Previous != (unsigned short)i || mem[(unsigned short)i].m_Next == (unsigned short)i))
+				(&mem[(unsigned short)i].m_Element)->~DetailElem();
+			mem[(unsigned short)i].m_Next = prev;
+			mem[(unsigned short)i].m_Previous = (unsigned short)i;
+			prev = (unsigned short)i;
+		}
+		m_data.m_w2c = 0;
+		m_data.m_w28 = 0xffff;
+		m_data.m_w2a = 0xffff;
+		m_data.m_w2e = 0;
+	}
+	m_data.m_unk14 = 0;
+	m_data.m_unk44 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e08f0 size=0x1
 #include "CDetailObjectSystem.h"
 // TARGET: CDetailObjectSystem::vfunc5
