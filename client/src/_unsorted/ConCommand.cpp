@@ -34,6 +34,15 @@ bool ConCommand::vfunc1()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100df4b0 size=0xa
+#include "ConCommand.h"
+void ConCommand::vfunc6(void)
+{
+	if (m_pfnCallback)
+		m_pfnCallback();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100df4d0 size=0x38
 #include "ConCommand.h"
 #include "ConCommandBase.h"
