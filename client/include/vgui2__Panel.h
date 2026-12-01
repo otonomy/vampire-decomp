@@ -58,6 +58,7 @@ public:
 	void sub_101ab0d0(int *wide, int *tall);
 	void sub_101ab4e0(int);
 	void sub_101ac6f0(const char *text);
+	void sub_101ac790();
 	  
 	 
 	   
