@@ -1,6 +1,41 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10135120 size=0xc0
+#include "CUtlVectorDataOps.h"
+#include "datamap.h"
+#include "ISave.h"
+#include "utlvector.h"
+struct DMapFull {
+    typedescription_t *dataDesc;
+    int dataNumFields;
+    const char *dataClassName;
+    DMapFull *baseMap;
+    bool chainsValidated;
+    bool packedOffsetsComputed;
+    int packedSize;
+};
+struct SaveV {
+    virtual void s0(); virtual void s1(); virtual void s2();
+    virtual void WriteFields(const char *name, void *pBase, DMapFull *pMap, typedescription_t *pFields, int nFields);
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
+    virtual void WriteInt(const int *p, int n);
+};
+// TARGET: ?vfunc0@?$CUtlVectorDataOps@V?$CUtlVector@HV?$CUtlMemory@H@@@@$03@@UAEXPAUSaveRestoreFieldInfo_t@@PAVISave@@@Z
+void CUtlVectorDataOps<CUtlVector<int,CUtlMemory<int> >,4>::vfunc0(SaveRestoreFieldInfo_t *fieldInfo, ISave *pSave)
+{
+    typedescription_t td = { 4, "elems", { 0, 0 }, 1, 2, 0, 0, 0, 0 };
+    DMapFull map = { &td, 1, "uv", 0, false, false, 0 };
+    CUtlVector<int> *pUtlVector = (CUtlVector<int> *)fieldInfo->pField;
+    int n = pUtlVector->Count();
+    ((SaveV *)pSave)->WriteInt(&n, 1);
+    if (n) {
+        td.fieldSize = (unsigned short)n;
+        ((SaveV *)pSave)->WriteFields("elems", pUtlVector->Base(), &map, &td, 1);
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x101351e0 size=0xc7
 #include "utlrbtree.h"
 #include "utlmemory.h"
