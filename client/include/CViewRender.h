@@ -99,6 +99,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     void sub_10199cc0(void *pInfo, void *pRenderList, bool, bool, bool);
     void sub_10199ed0(const struct CViewSetup &view, void *pInfo, void *pRenderList, bool, bool, bool);
     void sub_10190a70();
+    bool sub_101a03a0(const struct CViewSetup &view);	// "CViewRender::DrawCinematicBars"
     void sub_10191200();
     float sub_10190900();
     void sub_10190640();
