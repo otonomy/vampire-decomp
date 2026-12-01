@@ -144267,6 +144267,36 @@ int sub_1015f520(const char *pszName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015f580 size=0x76
+#include "CUnknown10150700.h"
+
+extern int g_105e85c0;
+extern CUnknown10150700 **g_105e85c4;
+extern char g_102de300[];
+
+static inline CUnknown10150700 *Find_1015f580(int id)
+{
+	for (int i = 0; i < g_105e85c0; i++)
+	{
+		if (g_105e85c4[i]->m_nId == id)
+			return g_105e85c4[i];
+	}
+	static CUnknown10150700 s_default(-1);
+	return &s_default;
+}
+
+const char *sub_1015f580(int id)
+{
+	if (id >= 0 && id < g_105e85c0)
+	{
+		const char *psz = Find_1015f580(id)->m_psz08;
+		if (psz)
+			return psz;
+	}
+	return g_102de300;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015f600 size=0x53
 #include <string.h>
 extern char g_102de300[];
