@@ -64873,6 +64873,44 @@ char sub_100b6c40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b6d50 size=0x8e
+#include "CCollisionProperty.h"
+
+extern void *g_104a0d50;
+const Vector *sub_10198d30();
+
+struct CPlayerV
+{
+    float sub_100aa6d0();
+};
+
+struct CFadeView
+{
+    char pad0[0x410];
+    float m_fl410;
+    float m_fl414;
+    float m_fl418;
+};
+
+// TARGET: sub_100b6d50
+float __fastcall sub_100b6d50(CFadeView *self, int)
+{
+    float d = ((CCollisionProperty *)((char *)self + 0x190))->sub_10043b90(sub_10198d30());
+    if (g_104a0d50)
+        d *= ((CPlayerV *)g_104a0d50)->sub_100aa6d0();
+
+    float cd = self->m_fl418;
+    float ad = self->m_fl410;
+    float R = (d - ad) * (1.0f - cd) / (self->m_fl414 - ad) + cd;
+
+    if (R > 1.0f)
+        return 1.0f;
+    if ((double)self->m_fl418 > (double)R)
+        return self->m_fl418;
+    return R;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b6e90 size=0x6
 namespace lifted {
 extern char g_104a2318;

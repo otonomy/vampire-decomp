@@ -4830,6 +4830,7 @@
 0x100b6c20 func   ?sub_100b6c20@@YAHXZ sub_100b6c20
 0x100b6c30 func   ?sub_100b6c30@@YAHXZ sub_100b6c30
 0x100b6c40 func   ?sub_100b6c40@@YADXZ sub_100b6c40
+0x100b6d50 func   ?sub_100b6d50@@YIMPAUCFadeView@@H@Z sub_100b6d50
 0x100b6de0 func   ?vfunc0@ClientEffectRegister@PrecacheEffectBreakableSurface@@UAEX_N@Z PrecacheEffectBreakableSurface::ClientEffectRegister::vfunc0
 0x100b6e70 func   ?vfunc16@C_BreakableSurface@@UAEHXZ C_BreakableSurface::vfunc16
 0x100b6e80 func   ?vfunc15@C_BreakableSurface@@UAEHXZ C_BreakableSurface::vfunc15
