@@ -1812,6 +1812,26 @@ bool vgui2::Panel::vfunc44(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac4b0 size=0x2f
+#include "vgui2__Panel.h"
+
+struct IVGuiView24
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void PostMessage(int target, int message, int from, float delay);	// slot 20
+};
+int sub_101ac8f0();
+
+// PostMessage(target, message, delay): ivgui()->PostMessage(target, message, GetVPanel(), delay)
+void vgui2::Panel::vfunc24(int target, int message, float delay)
+{
+	((IVGuiView24 *)sub_101ac8f0())->PostMessage(target, message, vfunc0(), delay);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac4e0 size=0x55
 #include "vgui2__Panel.h"
 struct IVGuiView101ac4e0
