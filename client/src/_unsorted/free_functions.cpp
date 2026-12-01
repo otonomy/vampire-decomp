@@ -101353,6 +101353,35 @@ int sub_10119d90(const matrix3x4_t &mat, const Vector &dir)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10119e60 size=0x99
+#include "CCollisionEvent.h"
+#include "CCollisionTimeEntry.h"
+#include "CGlobalVarsBase.h"
+#include "utlvector.h"
+
+struct CCollisionEventView { char pad[8]; CUtlVector<CCollisionTimeEntry> m_fluidEvents; };
+#define m_fluidEvents ((CCollisionEventView *)this)->m_fluidEvents
+
+extern float g_10235a3c;	// FLUID_TIME_MAX
+
+// TARGET: CCollisionEvent::sub_10119e60
+float CCollisionEvent::sub_10119e60(int hEntity)
+{
+	for (int i = m_fluidEvents.Count() - 1; i >= 0; --i)
+	{
+		if (m_fluidEvents[i].handle == hEntity)
+		{
+			return gpGlobals->curtime - m_fluidEvents[i].time;
+		}
+	}
+
+	int index = m_fluidEvents.AddToTail();
+	m_fluidEvents[index].handle = hEntity;
+	m_fluidEvents[index].time = gpGlobals->curtime;
+	return g_10235a3c;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10119f60 size=0x6
 namespace lifted {
 extern int g_104e0c88;
