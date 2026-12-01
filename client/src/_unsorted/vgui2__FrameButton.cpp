@@ -1,6 +1,21 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101b8090 size=0xc0
+#include "vgui2__FrameButton.h"
+
+vgui2::FrameButton::FrameButton(int a, int b, int c) : vgui2::Button(a, b, c)
+{
+    sub_101a98f0(0x12, 0x12);
+    m_f0 = 0;
+    m_f4 = 0;
+    m_f8 = 0;
+    m_b10c = true;
+    vfunc111(0);
+    vfunc112(2, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b8150 size=0xbe
 #include "vgui2__FrameButton.h"
 
