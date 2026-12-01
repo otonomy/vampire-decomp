@@ -148809,6 +148809,7 @@ void __cdecl sub_1017b9a0(vgui2::Panel *parent, vgui2::TextEntry **out, const ch
 // FUNCTION: 0x1017bb10 size=0x425
 #include "CharEditInfoPanel.h"
 #include "vgui2__Label.h"
+#include "VAnarchyLabel.h"
 #include "CHUDSprite.h"
 #include "StatOwner2.h"
 #include "ConVar.h"
@@ -148833,7 +148834,7 @@ struct Obj_101ac830 { Scheme_1017bb10 *sub_101ac830(); };
 
 struct InfoText_1017bb10
 {
-    vgui2::Label *sub_10170e70(vgui2::Panel *parent, const char *name, const char *text, int flags);
+    VAnarchyLabel *sub_10170e70(vgui2::Panel *parent, const char *name, const char *text, int flags);
 };
 
 extern int g_105fb5f8;
@@ -148873,7 +148874,7 @@ void CharEditInfoPanel::sub_1017bb10()
 
     int font = scheme->GetFont(sub_1018c870("PercolatorMedium"));
     void *mem = vgui2::Panel::operator new(0xc4);
-    vgui2::Label *info = mem ? ((InfoText_1017bb10 *)mem)->sub_10170e70(this, "InfoF", "InfoF", 0) : NULL;
+    VAnarchyLabel *info = mem ? ((InfoText_1017bb10 *)mem)->sub_10170e70(this, "InfoF", "InfoF", 0) : NULL;
     CM(vgui2::Label *, 0x7c) = info;
     info->vfunc118(font);
     info->vfunc108("");
