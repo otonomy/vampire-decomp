@@ -159699,6 +159699,24 @@ bool sub_10192d00(C_BaseEntity *ent, int index, Vector *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10192db0 size=0x4f
+#include "Beam_t.h"
+
+extern Vector g_104d4970;
+
+void Beam_t::sub_10192db0()
+{
+	m_Mins.Init(0, 0, 0);
+	m_Maxs.Init(0, 0, 0);
+	type = 0;
+	flags = 0;
+	trail = 0;
+	m_hRenderHandle = 0xffff;
+	m_bCalculatedNoise = false;
+	*(Vector *)&m_unkb8 = g_104d4970;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10192e00 size=0x5c
 #include "Vector.h"
 

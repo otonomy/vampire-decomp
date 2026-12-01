@@ -9990,6 +9990,7 @@
 0x10192cb0 func   ?sub_10192cb0@CUnknown10192cb0@@QAEXXZ CUnknown10192cb0::sub_10192cb0
 0x10192d00 func   ?sub_10192d00@@YA_NPAVC_BaseEntity@@HPAVVector@@@Z sub_10192d00
 0x10192d70 func   ??0Beam_t@@QAE@XZ Beam_t::Beam_t
+0x10192db0 func   ?sub_10192db0@Beam_t@@QAEXXZ Beam_t::sub_10192db0
 0x10192e00 func   ?sub_10192e00@@YIPAXPAUGetterView@@H@Z sub_10192e00
 0x10192e70 func   ?sub_10192e70@@YAHXZ sub_10192e70
 0x10192e80 func   ?sub_10192e80@CUnknown10192e80@@QAEHHH@Z CUnknown10192e80::sub_10192e80
