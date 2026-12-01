@@ -105,6 +105,15 @@ int ClientModeHLNormal::vfunc6(float a, int b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10029750 size=0x12
+#include "ClientModeHLNormal.h"
+#include "CHud.h"
+int ClientModeHLNormal::vfunc9(bool a)
+{
+	return gHUD.sub_100f1330(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10029770 size=0x3
 #include "ClientModeHLNormal.h"
 void ClientModeHLNormal::vfunc22(int a0, int a1)
