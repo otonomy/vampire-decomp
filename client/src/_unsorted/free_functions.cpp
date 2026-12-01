@@ -167859,6 +167859,25 @@ void vgui2::Panel::sub_101a9890(int x, int y)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a98c0 size=0x2a
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void SetSize(int vpanel, int *wide, int *tall);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+void vgui2::Panel::sub_101a98c0(int *wide, int *tall)
+{
+	sub_101ac900()->SetSize(vfunc0(), wide, tall);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a98f0 size=0x2a
 #include "vgui2__Panel.h"
 
