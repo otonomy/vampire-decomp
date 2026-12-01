@@ -21,7 +21,7 @@ public:
 	virtual bool IsTransparent() = 0;	// slot 4: C_BaseEntity: asks modelinfo about its model
 	virtual bool UsesFrameBufferTexture() = 0;	// slot 5: C_BaseEntity: false
 	virtual bool Renderable_vfunc6() = 0;	// slot 6: C_BaseEntity: false; not in Source 2003/2004 here
-	virtual bool Renderable_vfunc7(int a0) { return false; }	// slot 7: IClientRenderable's own vtable has it (0x10001580: xor al,al; ret 4)
+	virtual bool Renderable_vfunc7(int a0);	// slot 7: IClientRenderable's own vtable has it (0x10001580: xor al,al; ret 4)
 	virtual const model_t *GetModel() = 0;	// slot 8: C_BaseEntity: mov eax,[ecx+0x3c] (the model at +0x40)
 	virtual int DrawModel(int flags, int a1) = 0;	// slot 9: C_BaseEntity: 184 B, ret 8 (two arguments here; one in Source)
 	virtual int Renderable_vfunc10(int a0, int a1) = 0;	// slot 10: C_BaseEntity: 0, ret 8
