@@ -139729,6 +139729,11 @@ char *sub_1015fb60(const char *pszSrc)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015fbb0 size=0xc
+extern void (*g_105f9830)();
+void sub_1015fbb0() { if (g_105f9830) g_105f9830(); }
+// END FUNCTION
+
 // FUNCTION: 0x1015fbc0 size=0x2f
 #include "FileSystemViews.h"
 #include <string.h>
