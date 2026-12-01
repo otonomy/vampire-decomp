@@ -29,6 +29,7 @@ public:
 	void sub_100d8f00(unsigned short i);	// Unlink (second list of the same layout)
 
 	void sub_100ba000(unsigned short i);
+	unsigned short sub_100b9df0(bool multilist);
 
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }
 
