@@ -148051,6 +148051,40 @@ void CInvSec::sub_1016cf30(const char *cmd)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016cfc0 size=0x147
+#include "VBarterUI.h"
+#include "CHUDSprite.h"
+
+extern int sub_100cd0f0();
+extern int sub_100cd100();
+#define XRES(x) ((x) * (sub_100cd100() / 1024.0))
+#define YRES(y) ((y) * (sub_100cd0f0() / 768.0))
+
+struct wrectV { int left, right, top, bottom; };
+
+// TARGET: ?sub_1016cfc0@VBarterUI@@QAEXHH@Z
+void VBarterUI::sub_1016cfc0(int x, int y)
+{
+	wrectV rect;
+	int tall;
+	x = (int)(x - XRES(30.0));
+	if (m_b4e8) {
+		tall = (int)YRES(186.0);
+		y = (int)(y - YRES(28.0));
+		rect.top = 0xd4;
+		rect.bottom = 0x1ff;
+	} else {
+		tall = (int)YRES(122.0);
+		y = (int)(y - YRES(28.0));
+		rect.top = 0;
+		rect.bottom = 0xc4;
+	}
+	rect.left = 0;
+	rect.right = 0x100;
+	m_pSprite4e0->sub_1005c3b0(*(volatile int *)&x, y, (int)XRES(160.0), tall, (int)&rect);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016d110 size=0x3e
 namespace lifted {
 struct C1007b160 { int sub_1007b160(); };
