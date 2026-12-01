@@ -4623,6 +4623,7 @@
 0x100ad2c0 func   ?sub_100ad2c0@CUnknown100ad2c0@@QAEXMPAUBoneArray_100ad2c0@@M@Z CUnknown100ad2c0::sub_100ad2c0
 0x100ad710 func   ?sub_100ad710@CUnknown100ad710@@QAEPAXXZ CUnknown100ad710::sub_100ad710
 0x100ad720 func   ?sub_100ad720@@YGHH@Z sub_100ad720
+0x100ad730 func   ?sub_100ad730@C_ClientStats@@QAEHH@Z C_ClientStats::sub_100ad730
 0x100ad790 func   ?sub_100ad790@@YAHXZ sub_100ad790
 0x100ad7a0 func   ?sub_100ad7a0@@YAHXZ sub_100ad7a0
 0x100ad7b0 func   ?sub_100ad7b0@C_ClientStatsView@@QAEXPAUIClientStatsTextDisplay@@H@Z C_ClientStatsView::sub_100ad7b0

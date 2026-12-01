@@ -10,6 +10,12 @@ int __stdcall sub_100ad720(int i)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ad730 size=0xe
+#include "C_ClientStats.h"
+extern int g_102b2190[];
+int C_ClientStats::sub_100ad730(int i) { return g_102b2190[i]; }
+// END FUNCTION
+
 // FUNCTION: 0x100ad7b0 size=0x3d6
 #include "C_ClientStats.h"
 
