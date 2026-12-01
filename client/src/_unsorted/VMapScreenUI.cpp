@@ -94,3 +94,11 @@ void VMapScreenUI::vfunc2()
 // FUNCTION: 0x10187ad0 size=0x1
 void sub_10187ad0() {}
 // END FUNCTION
+
+// FUNCTION: 0x10187af0 size=0x21
+#include "VMapScreenUI.h"
+bool VMapScreenUI::vfunc9()
+{
+	return CHudElement::sub_100f05b0() && m_b278;
+}
+// END FUNCTION
