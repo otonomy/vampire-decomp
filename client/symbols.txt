@@ -3402,6 +3402,7 @@
 0x10063580 func   ?vfunc97@CStealth@@UAEXXZ CStealth::vfunc97
 0x10063590 func   ?sub_10063590@XKey14@@QAEXD@Z XKey14::sub_10063590
 0x100635d0 func   ?sub_100635d0@CStealth@@QAEX_N@Z CStealth::sub_100635d0
+0x10063630 func   ?sub_10063630@CStealth@@QAEX_N@Z CStealth::sub_10063630
 0x10063750 func   ??0CTargeted@@QAE@H@Z CTargeted::CTargeted
 0x10063960 func   ?sub_10063960@@YAHXZ sub_10063960
 0x10063970 func   ?sub_10063970@@YADXZ sub_10063970

@@ -35976,6 +35976,31 @@ void CStealth::sub_100635d0(bool bNew)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10063630 size=0xe5
+#define PCD_LPF_CTOR
+#include "CStealth.h"
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+
+// TARGET: CStealth::sub_10063630
+void CStealth::sub_10063630(bool b)
+{
+    if (!m_b193 && b)
+    {
+        m_b194 = true;
+        m_b195 = false;
+        CLocalPlayerFilter filter;
+        enginesound->EmitSound(filter, -1, 0, "player/stealth_discovered.wav", 1.0f, 0, 0x800, 100, 0, 0, 1, 0);
+    }
+    else if (m_b193 && !b)
+    {
+        m_b195 = true;
+        m_b194 = false;
+    }
+    m_b193 = b;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10063960 size=0x6
 int sub_10063960()
 {
