@@ -11,6 +11,11 @@ vgui2::ImagePanel *pcd_emit_101c5950(const vgui2::ImagePanel &other) { return ne
 // TARGET: ??_GImagePanel@vgui2@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x101c5970 size=0x1d
+#include "vgui2__ImagePanel.h"
+vgui2::ImagePanel::~ImagePanel() { delete m_psz5c; }
+// END FUNCTION
+
 // FUNCTION: 0x101c5990 size=0x3b
 #include "vgui2__ImagePanel.h"
 struct ImageView { void sub_101a98f0(int, int); };
