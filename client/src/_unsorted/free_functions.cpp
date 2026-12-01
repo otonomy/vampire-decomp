@@ -36740,6 +36740,56 @@ void CVMainMenu::sub_10065f40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100660e0 size=0x16e
+#include "CVMainMenu.h"
+#include "vgui2__Label.h"
+
+struct SchemeView_100660e0
+{
+	virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3();
+	virtual int GetFont(const char *name);
+};
+
+struct PanelHelper_100660e0
+{
+	SchemeView_100660e0 *sub_101ac830();
+};
+
+const char *sub_1018c870(const char *);
+
+#define ELEM_100660e0(i) (((vgui2::Label **)*(int *)((char *)this + 0x170))[i])
+
+void CVMainMenu::sub_100660e0()
+{
+	SchemeView_100660e0 *pScheme = ((PanelHelper_100660e0 *)this)->sub_101ac830();
+	int font = pScheme->GetFont(sub_1018c870("MainMenu"));
+	float fx = *(int *)((char *)this + 0x184) * 0.0009765625f;
+	float fy = *(int *)((char *)this + 0x188) * 0.0013020834f;
+	int maxW = -1;
+	int maxH = -1;
+	int i;
+	int w, h;
+	for (i = 0; i < *(int *)((char *)this + 0x17c); i++)
+	{
+		ELEM_100660e0(i)->vfunc118(font);
+		ELEM_100660e0(i)->vfunc110(&w, &h);
+		if (w > maxW)
+			maxW = w;
+		if (h > maxH)
+			maxH = h;
+	}
+	w = (int)((fx * 20) + maxW);
+	h = (int)((fy * 4) + maxH);
+	int x = *(int *)((char *)this + 0x184) / 2 - w / 2;
+	int step = (int)((fy * 2) + h);
+	for (i = 0; i < *(int *)((char *)this + 0x17c); i++)
+	{
+		ELEM_100660e0(i)->sub_101a98f0(w, h);
+		ELEM_100660e0(i)->sub_101a9890(x, *(int *)((char *)this + 0x310) + i * step + *(int *)((char *)this + 0x308) + 2);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10066250 size=0x77
 #include "CVMainMenu.h"
 #include "utlvector.h"
