@@ -125245,6 +125245,79 @@ bool CUnknown10144490::sub_101444c0(void *pNode)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10144540 size=0xa3
+#include <string.h>
+#pragma intrinsic(memset)
+
+struct NameRec_10144540
+{
+	int m_unk0;
+	int m_unk4;
+	const char *m_pszName;
+};
+
+extern int g_105e775c;
+extern NameRec_10144540 **g_105e7760;
+
+struct ListObjV
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual ListObjV *vfunc3();
+	virtual void v4();
+	virtual void v5();
+	virtual void v6();
+	virtual void v7();
+	virtual void v8();
+	virtual void v9();
+	virtual void v10();
+	virtual void v11();
+	virtual void v12();
+	virtual const char *vfunc13(int, const char *);
+};
+
+struct Arg1V
+{
+	virtual void v0();
+	virtual void v1();
+	virtual ListObjV *vfunc2(void *p);
+};
+
+extern "C" int _strcmpi(const char *, const char *);
+
+inline int FindName_10144540(const char *name)
+{
+	for (int i = 0; i < g_105e775c; i++)
+	{
+		const char *const &s = g_105e7760[i]->m_pszName;
+		if (_strcmpi(s ? s : "", name) == 0)
+			return i;
+	}
+	return -1;
+}
+
+// TARGET: sub_10144540
+bool __stdcall sub_10144540(Arg1V *p1, void *p2, int *out)
+{
+	if (p1)
+	{
+		memset(out, 0xff, 2 * sizeof(int));
+		int i = 0;
+		ListObjV *obj = p1->vfunc2(p2);
+		while (obj)
+		{
+			out[i] = FindName_10144540(obj->vfunc13(0, ""));
+			obj = obj->vfunc3();
+			if (++i >= 2)
+				break;
+		}
+		return true;
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101445f0 size=0xf
 namespace lifted {
 extern char g_105e74fc;
