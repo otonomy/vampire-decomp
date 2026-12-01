@@ -14,6 +14,11 @@ void CTextureScrollMaterialProxy::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013a1b0 size=0x1e
+#include "CTextureScrollMaterialProxy.h"
+CTextureScrollMaterialProxy *pcd_emit_1013a1b0() { return new CTextureScrollMaterialProxy; }
+// END FUNCTION
+
 // FUNCTION: 0x1013a1e0 size=0x75
 #include "CTextureScrollMaterialProxy.h"
 #include "CKeyValuesX.h"
