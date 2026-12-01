@@ -17,7 +17,8 @@ public:
 	vgui2::Panel *m_p428; vgui2::Panel *m_p42c; vgui2::Panel *m_p430; vgui2::Panel *m_p434;
 	vgui2::Panel *m_p438; vgui2::Panel *m_p43c; vgui2::Panel *m_p440; vgui2::Panel *m_p444;
 	vgui2::Panel *m_p448;
-	int m_unk44c[(0x4dc - 0x44c) / 4];
+	int m_unk44c[(0x4d8 - 0x44c) / 4];
+	bool m_b4d8;
 	IVBarterObj *m_p4dc;
 	class CHUDSprite *m_pSprite4e0;
 	class CHUDSprite *m_pSprite4e4;
