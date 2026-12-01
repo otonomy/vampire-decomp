@@ -158816,6 +158816,51 @@ void CViewRender::sub_101919e0(CViewSetup cameraView)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10191d00 size=0x206
+#include "CViewRender.h"
+#include "CViewSetup.h"
+#include "ScopeTrace.h"
+#include "C_PointCamera.h"
+#include "CClientEntityList.h"
+#include "engineclient.h"
+
+CClientEntityList *sub_1009e230();
+
+void CViewRender::sub_10191d00(CViewSetup cameraView, int *rc)
+{
+	ScopeTrace st("CViewRender::DrawLowEndMonitors", g_102de300);
+
+	if (g_pMaterialSystemHardwareConfig->vfunc10())
+		return;
+
+	CBaseHandle h = ClientEntityList().FirstHandle();
+	int xoff = 0x100;
+	while (1) {
+		if (!h.IsValid())
+			break;
+		C_BaseEntity *pEnt = sub_1009e230()->sub_100d0dc0(h);
+		C_PointCamera *pCameraEnt = dynamic_cast<C_PointCamera *>(pEnt);
+		if (pCameraEnt && pCameraEnt->sub_10006120()) {
+			int ry = rc[1];
+			cameraView.width = 0x100;
+			cameraView.height = 0xc0;
+			cameraView.x = rc[2] - xoff;
+			cameraView.y = ry;
+			cameraView.clearColor = false;
+			cameraView.clearDepth = true;
+			VectorCopy(pCameraEnt->GetAbsOrigin(), cameraView.origin);
+			cameraView.angles = pCameraEnt->GetAbsAngles();
+			cameraView.fov = pCameraEnt->sub_10006100();
+			cameraView.m_bOrtho = false;
+			sub_1019d8f0((const char *)&cameraView);
+			sub_1019b370(true, cameraView, false, false);
+			xoff += 0x100;
+		}
+		h = sub_1009e230()->NextHandle(h);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10192550 size=0x229
 #include "C_BasePlayer.h"
 #include "engineclient.h"
