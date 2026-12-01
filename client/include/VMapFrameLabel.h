@@ -21,6 +21,7 @@ public:
 	char m_c0ef;
 	int m_unk0f0[(0x170 - 0xf0) / 4];
 	virtual ~VMapFrameLabel();
+	void sub_10187230();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with VMapFrameLabel's own function
 	virtual int vfunc74(int);
