@@ -86644,6 +86644,95 @@ int sub_100f57b0(int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f5800 size=0x1a1
+struct Color565
+{
+	unsigned short b : 5;
+	unsigned short g : 6;
+	unsigned short r : 5;
+};
+
+struct Color8888
+{
+	unsigned char b;
+	unsigned char g;
+	unsigned char r;
+	unsigned char a;
+};
+
+struct DXTColBlock
+{
+	unsigned short col0;
+	unsigned short col1;
+	unsigned char row[4];
+};
+
+// TARGET: sub_100f5800
+void sub_100f5800(const DXTColBlock *pBlock, Color8888 *col_0, Color8888 *col_1, Color8888 *col_2, Color8888 *col_3, unsigned short &wrd)
+{
+	const Color565 *pCol;
+
+	pCol = (const Color565 *)&pBlock->col0;
+
+	col_0->a = 0xff;
+	col_0->r = pCol->r;
+	col_0->r <<= 3;
+	col_0->g = pCol->g;
+	col_0->g <<= 2;
+	col_0->b = pCol->b;
+	col_0->b <<= 3;
+
+	pCol = (const Color565 *)&pBlock->col1;
+	col_1->a = 0xff;
+	col_1->r = pCol->r;
+	col_1->r <<= 3;
+	col_1->g = pCol->g;
+	col_1->g <<= 2;
+	col_1->b = pCol->b;
+	col_1->b <<= 3;
+
+	if (pBlock->col0 > pBlock->col1)
+	{
+		wrd = ((unsigned short)col_0->r * 2 + (unsigned short)col_1->r) / 3;
+		col_2->r = (unsigned char)wrd;
+
+		wrd = ((unsigned short)col_0->g * 2 + (unsigned short)col_1->g) / 3;
+		col_2->g = (unsigned char)wrd;
+
+		wrd = ((unsigned short)col_0->b * 2 + (unsigned short)col_1->b) / 3;
+		col_2->b = (unsigned char)wrd;
+		col_2->a = 0xff;
+
+		wrd = ((unsigned short)col_0->r + (unsigned short)col_1->r * 2) / 3;
+		col_3->r = (unsigned char)wrd;
+
+		wrd = ((unsigned short)col_0->g + (unsigned short)col_1->g * 2) / 3;
+		col_3->g = (unsigned char)wrd;
+
+		wrd = ((unsigned short)col_0->b + (unsigned short)col_1->b * 2) / 3;
+		col_3->b = (unsigned char)wrd;
+		col_3->a = 0xff;
+	}
+	else
+	{
+		wrd = ((unsigned short)col_0->r + (unsigned short)col_1->r) / 2;
+		col_2->r = (unsigned char)wrd;
+
+		wrd = ((unsigned short)col_0->g + (unsigned short)col_1->g) / 2;
+		col_2->g = (unsigned char)wrd;
+
+		wrd = ((unsigned short)col_0->b + (unsigned short)col_1->b) / 2;
+		col_2->b = (unsigned char)wrd;
+		col_2->a = 0xff;
+
+		col_3->r = 0x00;
+		col_3->g = 0xff;
+		col_3->b = 0xff;
+		col_3->a = 0x00;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f59b0 size=0x65
 #include <math.h>
 
