@@ -228,6 +228,45 @@ void CClientLeafSystem::vfunc19(unsigned short elem, const Vector &origin, const
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d2490 size=0xc2
+template <class T> __forceinline T pcd_stage(T x) { return x; }
+struct LeafEnumV { virtual bool Enum(unsigned short leaf); };
+struct LLeaf { unsigned short m_0; unsigned short m_id; int m_tag; int m_8; };
+struct LInfo { unsigned short m_leaf; unsigned short m_2; };
+struct LNode { LInfo m_Element; unsigned short m_prev; unsigned short m_next; };
+struct LNodeList {
+	LNode *m_pMemory;
+	LInfo &Element(int i) { return m_pMemory[i].m_Element; }
+	int Next(int i) { return m_pMemory[i].m_next; }
+};
+struct CLSView {
+	char pad0[0x3c]; LLeaf *m_pLeaves;
+	char pad1[0x98 - 0x40]; LNodeList m_Nodes;
+	char pad2[0xd4 - 0x9c]; unsigned short *(__cdecl *m_pfnGetHead)(int);
+	int pad3; int m_enumTag;
+};
+// TARGET: sub_100d2490
+void __fastcall sub_100d2490(CLSView *s, int edx, int nCount, int *pHandles, LeafEnumV *e)
+{
+	if (!nCount)
+		return;
+	s->m_enumTag += 1;
+	for (long i = 0; i < nCount; i++) {
+		int h = *(pHandles + i);
+		unsigned short idx; idx = *s->m_pfnGetHead(h);
+		while (0xffff != idx) {
+			LLeaf &l = *(s->m_pLeaves + pcd_stage(s->m_Nodes.Element(idx).m_leaf));
+			if (l.m_tag != s->m_enumTag) {
+				if (!e->Enum(l.m_id))
+					return;
+				int t0; t0 = s->m_enumTag; l.m_tag = t0;
+			}
+			idx = s->m_Nodes.Next(idx);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d2770 size=0x68
 #include "CClientLeafSystem.h"
 struct IVf { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(void *, void *); };
