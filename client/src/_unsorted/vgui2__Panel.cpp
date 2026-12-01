@@ -1244,6 +1244,33 @@ int vgui2::Panel::vfunc8(int a, int b, int c, int d)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab0d0 size=0x60
+#include "vgui2__Panel.h"
+
+struct VObj_101ab0d0 {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual void v4(int **a, int *b, int **c, int *d);
+};
+
+void vgui2::Panel::sub_101ab0d0(int *wide, int *tall)
+{
+	int *const t = tall;
+	int *const w = wide;
+	{ int a, b;
+	sub_101a9920(wide, tall);
+	VObj_101ab0d0 *o = *(VObj_101ab0d0 **)((char *)this + 0x14);
+	if (o)
+	{
+		o->v4(&wide, &a, &tall, &b);
+		*w -= (int)wide + (int)tall;
+		*t -= a + b;
+	} }
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab210 size=0x4
 #include "vgui2__Panel.h"
 bool vgui2::Panel::vfunc47()
