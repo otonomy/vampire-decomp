@@ -84229,6 +84229,34 @@ int sub_100eea30()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100eec90 size=0x7c
+inline void SinCos(float radians, float *sine, float *cosine)
+{
+	__asm
+	{
+		fld		DWORD PTR [radians]
+		fsincos
+
+		mov edx, DWORD PTR [cosine]
+		mov eax, DWORD PTR [sine]
+
+		fstp DWORD PTR [edx]
+		fstp DWORD PTR [eax]
+	}
+}
+#define M_PI 3.14159265358979323846
+#define DEG2RAD( x  )  ( (float)(x) * (float)(M_PI / 180.f) )
+struct V3 { float v[3]; };
+void sub_100eec90(V3 in, float *out, float angle, int a, int b, int c)
+{
+	float co;
+	SinCos(DEG2RAD(angle), &angle, &co);
+	out[a] = co * in.v[a] - angle * in.v[b];
+	out[b] = angle * in.v[a] + co * in.v[b];
+	out[c] = in.v[c];
+}
+// END FUNCTION
+
 // FUNCTION: 0x100eee60 size=0x25b
 #include "engineclient.h"
 #include "CGlowOverlay.h"
