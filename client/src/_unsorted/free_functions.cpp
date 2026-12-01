@@ -35337,6 +35337,36 @@ void XKey14::sub_10063590(char down)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100635d0 size=0x5b
+#include "CStealth.h"
+
+struct StatView
+{
+	void sub_1004ed80(int a, int b, int c);
+};
+
+extern StatView *g_103ede78;
+
+// TARGET: CStealth::sub_100635d0
+void CStealth::sub_100635d0(bool bNew)
+{
+	char *p = (char *)this;
+	if (!p[0x190] && bNew)
+	{
+		p[0x191] = 1;
+		p[0x192] = 0;
+		g_103ede78->sub_1004ed80(8, 1, 1);
+	}
+	else if (p[0x190] && !bNew)
+	{
+		p[0x192] = 1;
+		p[0x191] = 0;
+		g_103ede78->sub_1004ed80(8, 0, 1);
+	}
+	p[0x190] = bNew;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10063960 size=0x6
 int sub_10063960()
 {
