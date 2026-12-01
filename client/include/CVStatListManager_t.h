@@ -14,6 +14,27 @@ public:
 		m_nLists = 0;
 		m_pLists = 0;
 	}
+	~CVStatListManager_t()
+	{
+		if (m_pLists)
+		{
+			for (int i = 0; i < m_nLists; i++)
+			{
+				CVStatList_t *p = m_pLists[i];
+				if (p)
+				{
+					p->~CVStatList_t();
+					::operator delete(p);
+				}
+				m_pLists[i] = 0;
+			}
+			::operator delete(m_pLists);
+			m_pLists = 0;
+		}
+		m_nNextId = 0;
+		m_nLists = 0;
+		m_nAlloc = 0;
+	}
 	int m_nGrowSize;	// 0x00
 	int m_nNextId;	// 0x04
 	int m_unk08;	// 0x08
