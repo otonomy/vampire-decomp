@@ -54,6 +54,7 @@ public:
 	virtual void kv14(); virtual void kv15(); virtual void kv16(); virtual void kv17(); virtual void kv18();
 	virtual void kv19(); virtual void kv20();
 	VKeyValues *sub_101544e0(const char *pszName);
+	static void operator delete(void *p);	// frees into the pool g_105eb308 (sub_1010e440), see ??_GVKeyValues 0x10154780
 	void sub_10154480();	// clears the sub keys, the string and the name
 
 	int m_n04;	// 0x04
