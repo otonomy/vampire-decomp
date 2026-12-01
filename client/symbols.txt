@@ -10855,6 +10855,7 @@
 0x101bf320 func   ?vfunc111@ScrollBar@vgui2@@UAEHXZ vgui2::ScrollBar::vfunc111
 0x101bf330 func   ?vfunc119@ScrollBar@vgui2@@UAEXXZ vgui2::ScrollBar::vfunc119
 0x101bf410 func   ?vfunc102@ScrollBar@vgui2@@UAEHXZ vgui2::ScrollBar::vfunc102
+0x101bf420 func   ??0Menu@vgui2@@QAE@PAVPanel@1@PBD@Z vgui2::Menu::Menu
 0x101bf4d0 func   ??_GMenu@vgui2@@UAEPAXI@Z ??_GMenu@vgui2@@UAEPAXI@Z
 0x101bf4f0 func   ??1Menu@vgui2@@UAE@XZ vgui2::Menu::~Menu
 0x101bf660 func   ?vfunc111@Menu@vgui2@@UAEHHHHH@Z vgui2::Menu::vfunc111
