@@ -598,6 +598,14 @@ bool C_BaseEntity::ShouldDraw()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f270 size=0xc
+#include "C_BaseEntity.h"
+int C_BaseEntity::GetCollisionModelIndex(void)
+{
+	return vfunc51();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009f280 size=0x9
 #include "C_BaseEntity.h"
 const model_t *C_BaseEntity::GetCollisionModel() { return GetModel(); }
