@@ -18512,6 +18512,17 @@ int sub_1002a2e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002a3e0 size=0x23
+#include "C_BaseEntity.h"
+
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);
+
+void C_BaseEntity::sub_1002a3e0(Vector *forward, Vector *right, Vector *up)
+{
+	sub_101090a0(*(const QAngle *)vfunc108(), forward, right, up);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002a430 size=0x6
 namespace lifted {
 extern char g_102eab34;
