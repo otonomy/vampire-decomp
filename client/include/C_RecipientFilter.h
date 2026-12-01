@@ -13,6 +13,7 @@ public:
 	virtual bool vfunc4();
 	virtual int vfunc5();
 	virtual bool vfunc6();
+	virtual bool vfunc7();
 	void sub_100bdeb0();
 	void sub_100be040(const Vector &origin);
 	void sub_100bdf90(void *pPlayer);
