@@ -2676,6 +2676,20 @@ int sub_10007ad0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10007b30 size=0x5a
+#include "C_BaseBludgeonWeapon.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_BaseBludgeonWeapon; its ClientClass's initializer stores its address
+IClientNetworkable *_C_BaseBludgeonWeapon_CreateObject(int entnum, int serialNum)
+{
+	C_BaseBludgeonWeapon *pRet = new C_BaseBludgeonWeapon;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10007bf0 size=0x72
 #include "RecvTable.h"
 extern RecvTable g_102e3b38;
