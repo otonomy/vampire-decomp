@@ -56273,6 +56273,81 @@ void CPredictableList::sub_1009d260(int h)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009d300 size=0xde
+extern void *g_104a57d4;
+
+struct EngineV
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+	virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+	virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41();
+	virtual float v42();
+};
+
+struct ObjV
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+	virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+	virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+	virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+	virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+	virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+	virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+	virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+	virtual void v68(); virtual void v69();
+	virtual void v70();
+};
+
+#pragma optimize("", off)
+void sub_1009d300(int p1, int p2)
+{
+	int *v;
+	float f8;
+	float t;
+	{
+	int p;
+	int i1;
+	int i2;
+
+	p = *(int *)((char *)p1 + 4);
+	t = ((EngineV *)g_104a57d4)->v42();
+	i1 = (int)(t * 100.0);
+	f8 = (float)i1;
+	i2 = (int)f8 & 0xff;
+	f8 = (f8 - (float)i2) / 100.0;
+	f8 = f8 + (float)p / 100.0f;
+	}
+
+	while ( f8 < t - 1.27 )
+		f8 += 2.56;
+	while ( f8 > t + 1.27 )
+		f8 -= 2.56;
+
+	v = (int *)p2;
+	if ( *(float *)((char *)v + 0x70) != f8 )
+		((ObjV *)v)->v70();
+	*(float *)((char *)v + 0x70) = f8;
+}
+#pragma optimize("", on)
+// END FUNCTION
+
 // FUNCTION: 0x1009d400 size=0x6
 namespace lifted {
 extern char g_1049d9d8;

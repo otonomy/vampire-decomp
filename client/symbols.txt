@@ -4205,6 +4205,7 @@
 0x1009d260 func   ?sub_1009d260@CPredictableList@@QAEXH@Z CPredictableList::sub_1009d260
 0x1009d2c0 func   ?vfunc0@CPredictableList@@UAEXH@Z CPredictableList::vfunc0
 0x1009d2f0 func   ?vfunc1@CPredictableList@@UAEPAXXZ CPredictableList::vfunc1
+0x1009d300 func   ?sub_1009d300@@YAXHH@Z sub_1009d300
 0x1009d3e0 func   ?vfunc16@C_BaseEntity@@UAEHXZ C_BaseEntity::vfunc16
 0x1009d3f0 func   ?vfunc15@C_BaseEntity@@UAEHXZ C_BaseEntity::vfunc15
 0x1009d400 func   ?GetClientClass@C_BaseEntity@@UAEPAVClientClass@@XZ C_BaseEntity::GetClientClass
