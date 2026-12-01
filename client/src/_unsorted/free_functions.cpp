@@ -75823,6 +75823,60 @@ void CClientThinkList_100cfea0::sub_100cfea0(CBaseHandle hEnt, float flNextTime)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d0000 size=0xdd
+#define CCLIENTTHINKLIST_DATA
+#include "CClientThinkList.h"
+#include "CBaseHandle.h"
+
+struct ThinkableV_100d0000
+{
+	virtual void ClientThink();
+	virtual int GetThinkHandle();
+	virtual void SetThinkHandle(int hThink);
+};
+struct EntListV_100d0000
+{
+	ThinkableV_100d0000 *sub_100d0e20(CBaseHandle hEnt);	// GetClientThinkableFromHandle
+};
+struct ThinkListV_100d0000 : public CUtlLinkedList16
+{
+	bool sub_100d05a0(unsigned short i);	// IsInList, out of line
+};
+EntListV_100d0000 *sub_1009e230();
+
+void CClientThinkList::sub_100d0000(CBaseHandle hEnt)
+{
+	ThinkableV_100d0000 *pThink = sub_1009e230()->sub_100d0e20(hEnt);
+	if (!pThink)
+		return;
+	int hThink = pThink->GetThinkHandle();
+	if (hThink == 0xffff)
+		return;
+
+	ThinkListV_100d0000 *pList = (ThinkListV_100d0000 *)&m_list;
+	unsigned short elem = (unsigned short)hThink;
+	if (pList->sub_100d05a0(elem))
+	{
+		CUtlLinkedList16Node *pBase = (CUtlLinkedList16Node *)pList->m_pMemory;
+		CUtlLinkedList16Node *pOldElem = &pBase[elem];
+		if (pOldElem->m_Previous != pList->InvalidIndex())
+			pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+		else
+			pList->m_Head = pOldElem->m_Next;
+		if (pOldElem->m_Next != pList->InvalidIndex())
+			pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+		else
+			pList->m_Tail = pOldElem->m_Previous;
+		pOldElem->m_Previous = pOldElem->m_Next = elem;
+		--pList->m_ElementCount;
+	}
+	pList->InternalElement(elem).m_Next = pList->m_FirstFree;
+	pList->m_FirstFree = elem;
+
+	pThink->SetThinkHandle(0xffff);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d0140 size=0x16e
 #include "engineclient.h"
 #include "CBaseHandle.h"
