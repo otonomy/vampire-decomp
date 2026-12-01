@@ -168278,6 +168278,79 @@ void *sub_101a4770(unsigned short index)
 unsigned short __fastcall sub_101a47a0(unsigned short a) { return a | 0xffff; }
 // END FUNCTION
 
+// FUNCTION: 0x101a47b0 size=0xfa
+struct Sub47X
+{
+	int m_unk0;
+	void sub_10158790();
+};
+
+struct Sub47Y
+{
+	char m_pad[0x198];
+	Sub47X m_x;
+	char m_pad2[0xec84 - 0x198 - 4];
+	void Destruct() { m_x.sub_10158790(); }
+};
+
+struct Elem47
+{
+	char m_pad[0x238e8];
+	Sub47Y m_sub[3];
+	char m_pad2[0x5f320 - 0x238e8 - 3 * 0xec84];
+};
+
+struct Node47
+{
+	unsigned short m_Previous;
+	unsigned short m_Next;
+	Elem47 m_Element;
+};
+
+extern Node47 *g_1061993c;
+extern unsigned short g_10619948;
+extern unsigned short g_1061994a;
+extern unsigned short g_1061994c;
+extern unsigned short g_1061994e;
+extern unsigned char g_106809ac;
+extern unsigned short g_10678c98[4];
+
+static inline Node47 &InternalElement47(unsigned short i)
+{
+	if (!(g_106809ac & 1))
+	{
+		g_106809ac |= 1;
+		g_10678c98[0] = 0xffff;
+		g_10678c98[1] = 0xffff;
+		g_10678c98[2] = 0xffff;
+		g_10678c98[3] = 1;
+	}
+	if (i != 0xffff)
+		return g_1061993c[i];
+	return *(Node47 *)g_10678c98;
+}
+
+void sub_101a47b0()
+{
+	unsigned short prev = 0xffff;
+	for (int i = g_1061994e; --i >= 0; )
+	{
+		if (InternalElement47((unsigned short)i).m_Previous != (unsigned short)i)
+		{
+			Sub47Y *p = g_1061993c[(unsigned short)i].m_Element.m_sub + 3;
+			for (int k = 3; k; k--)
+				(--p)->Destruct();
+		}
+		g_1061993c[(unsigned short)i].m_Next = prev;
+		g_1061993c[(unsigned short)i].m_Previous = (unsigned short)i;
+		prev = (unsigned short)i;
+	}
+	g_1061994c = g_1061994e ? 0 : 0xffff;
+	g_10619948 = 0xffff;
+	g_1061994a = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a48b0 size=0xd07
 #include "CWeaponAmmoInfo.h"
 #include <string.h>
