@@ -30,3 +30,8 @@ bool __stdcall sub_100fbf30(void *a1, void *a2)
 	return *(int *)((char *)a1 + 0x3ec) == 0 ? true : false;
 }
 // END FUNCTION
+
+// FUNCTION: 0x100fbfa0 size=0x3
+#include "CCamTraceFilter.h"
+int CCamTraceFilter::sub_100fbfa0() { return 0; }
+// END FUNCTION
