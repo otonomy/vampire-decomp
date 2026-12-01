@@ -69,6 +69,62 @@ bool vgui2::KeyValues::vfunc2(void *pfs, const char *filename, const char *pathI
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b5e60 size=0xf6
+#include "vgui2__KeyValues.h"
+#include <string.h>
+#include <direct.h>
+
+class FSv
+{
+public:
+	virtual void *Open(const char *filename, const char *mode, const char *pathID);
+	virtual void Close(void *f);
+};
+
+class KVv
+{
+public:
+	void sub_101b5f60(void *pFS, void *f, int a);
+	bool sub_101b5e60(void *pFSv, const char *filename, const char *pathID);
+};
+
+extern char g_102de300;
+
+static inline void CreatePath(const char *path)
+{
+	char szPath[0x400] = { g_102de300 };
+	while ( 1 )
+	{
+		const char *slash = strchr(path, '\\');
+		if ( !slash )
+			break;
+		int len = slash - path;
+		if ( szPath[0] != 0 )
+			strcat(szPath, "\\");
+		strncat(szPath, path, len);
+		_mkdir(szPath);
+		path += len + 1;
+	}
+}
+
+// TARGET: KVv::sub_101b5e60
+bool KVv::sub_101b5e60(void *pFSv, const char *filename, const char *pathID)
+{
+	FSv *pFS = (FSv *)pFSv;
+	void *f = pFS->Open(filename, "wb", pathID);
+	if ( !f )
+	{
+		CreatePath(filename);
+		f = pFS->Open(filename, "wb", pathID);
+		if ( !f )
+			return false;
+	}
+	sub_101b5f60(pFS, f, 0);
+	pFS->Close(f);
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b6280 size=0xf5
 #include <string.h>
 #include "vgui2__KeyValues.h"
