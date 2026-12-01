@@ -7420,6 +7420,7 @@
 0x1012a300 func   ?vfunc1@CRestore@@UAEXH@Z CRestore::vfunc1
 0x1012a320 func   ?vfunc11@CRestore@@UAEPBDH@Z CRestore::vfunc11
 0x1012a350 func   ?sub_1012a350@CSave@@QAEXPBGPAX1PAUtypedescription_t@@@Z CSave::sub_1012a350
+0x1012a510 func   ?sub_1012a510@CRestore@@QAEXPBDPAX1PAUtypedescription_t@@@Z CRestore::sub_1012a510
 0x1012a530 func   ?sub_1012a530@CUnknown101a1780View@@QAE_NPAUCUnknown101a1780Arg@@@Z CUnknown101a1780View::sub_1012a530
 0x1012a560 func   ?sub_1012a560@CRestore@@QAEPAUCRestoreField@@PBDPAU2@HPAH@Z CRestore::sub_1012a560
 0x1012a5e0 func   ?sub_1012a5e0@CUnknown101a1780View@@QAE_NPAUCUnknown101a1780Arg@@@Z CUnknown101a1780View::sub_1012a5e0

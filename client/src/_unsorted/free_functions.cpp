@@ -107814,6 +107814,18 @@ void CSave::sub_1012a350(const unsigned short *pToken, void *pData, void *pRootM
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012a510 size=0x17
+#include "CRestore.h"
+#include "CSave.h"
+void CRestore::sub_1012a510(const char *pszName, void *pData, void *pRootMap, typedescription_t *pField)
+{
+	if (*(int *)pField <= 10)
+		((CSave *)this)->sub_1012a350((const unsigned short *)pszName, pData, pRootMap, pField);
+	else
+		((CSave *)this)->sub_1012b150((const unsigned short *)pszName, pData, pRootMap, pField);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012a530 size=0x26
 struct CUnknown101a1780Arg {
     char m_pad0000[0x12];
