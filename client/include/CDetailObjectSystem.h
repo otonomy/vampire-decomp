@@ -23,12 +23,15 @@ public:
         }
     } m_data;
 public:
+    virtual bool vfunc0();
     virtual void vfunc1();
     virtual void vfunc2();
     virtual void vfunc3();
     virtual void vfunc4();
     virtual void vfunc5();
     virtual void vfunc6();
+    virtual void vfunc7();
+    virtual ~CDetailObjectSystem();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CDetailObjectSystem adds to its base's vtable: 9-11, vfuncK at slot K
     virtual void vfunc9();
