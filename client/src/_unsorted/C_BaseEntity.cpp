@@ -598,6 +598,11 @@ bool C_BaseEntity::ShouldDraw()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f280 size=0x9
+#include "C_BaseEntity.h"
+const model_t *C_BaseEntity::GetCollisionModel() { return GetModel(); }
+// END FUNCTION
+
 // FUNCTION: 0x1009f2c0 size=0x5
 #include "C_BaseEntity.h"
 bool C_BaseEntity::vfunc27(int a0, int a1, int a2)
