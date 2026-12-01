@@ -81,3 +81,8 @@ bool C_RecipientFilter::vfunc6()
 	return false;
 }
 // END FUNCTION
+
+// FUNCTION: 0x100be0b0 size=0x4
+#include "C_RecipientFilter.h"
+bool C_RecipientFilter::vfunc7() { return m_bInitMessage; }
+// END FUNCTION
