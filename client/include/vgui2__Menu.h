@@ -11,8 +11,13 @@ class Menu : public vgui2::Panel
 {
 public:
 	// moved from vgui2::Panel (class-sizes push-down)
-	void *m_p58;
-	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
+	int m_i58;
+	int m_i5c;
+	int m_i60;
+	int m_i64;
+	int m_i68;
+	int m_i6c;
+	Menu(vgui2::Panel *parent, const char *name);
 	int m_i70;
 	int m_i74;
 	int m_unk78;
