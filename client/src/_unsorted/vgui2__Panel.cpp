@@ -951,6 +951,22 @@ int vgui2::Panel::vfunc36()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aac10 size=0x45
+#include "vgui2__Panel.h"
+struct IT { virtual int t0(); virtual int t1(); };
+struct IA { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9();
+ virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(int, int); };
+struct IB { virtual int v0(); virtual IT *v1(int); };
+IA *sub_101ac900();
+// TARGET: ?vfunc37@Panel@vgui2@@UAEPAV12@H@Z
+vgui2::Panel *vgui2::Panel::vfunc37(int a)
+{
+	IA *s1 = sub_101ac900();
+	IB *s2 = (IB *)sub_101ac900();
+	return (vgui2::Panel *)s2->v1(s1->v17(vfunc0(), a))->t1();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aac60 size=0x22
 #include "vgui2__Panel.h"
 namespace lifted {
