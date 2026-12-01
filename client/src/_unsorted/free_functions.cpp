@@ -26518,6 +26518,15 @@ void MeshDim::sub_100421f0(int type, int value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10042330 size=0x37
+struct Obj10042330 { char pad[0xc0]; unsigned long *m_pc0; void sub_10042330(unsigned char r, unsigned char g, unsigned char b); };
+// TARGET: Obj10042330::sub_10042330
+void Obj10042330::sub_10042330(unsigned char r, unsigned char g, unsigned char b)
+{
+    *m_pc0 = ((unsigned long)((((255)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)));
+}
+// END FUNCTION
+
 // FUNCTION: 0x10042370 size=0x3
 struct CUnknown10042370 { void * sub_10042370(); };
 void * CUnknown10042370::sub_10042370()

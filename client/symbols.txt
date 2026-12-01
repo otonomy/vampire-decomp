@@ -2746,6 +2746,7 @@
 0x10041e30 func   ?DrawModel@C_TestTraceline@@UAEHHH@Z C_TestTraceline::DrawModel
 0x100421e0 func   ?sub_100421e0@CUnknown100421e0@@QAEPAXXZ CUnknown100421e0::sub_100421e0
 0x100421f0 func   ?sub_100421f0@MeshDim@@QAEXHH@Z MeshDim::sub_100421f0
+0x10042330 func   ?sub_10042330@Obj10042330@@QAEXEEE@Z Obj10042330::sub_10042330
 0x10042370 func   ?sub_10042370@CUnknown10042370@@QAEPAXXZ CUnknown10042370::sub_10042370
 0x100424c0 func   ?sub_100424c0@@YA_NPBVVector@@0PAV1@1@Z sub_100424c0
 0x100428d0 func   ?sub_100428d0@CMeshBuilder@@QAEXPBM@Z CMeshBuilder::sub_100428d0
