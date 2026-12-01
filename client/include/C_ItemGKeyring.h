@@ -11,5 +11,15 @@ public:
 public:
     virtual int vfunc15();
     virtual int vfunc17();
-	char m_pad0014[0x990 - 0x14];
+	char m_pad0014[0x978 - 0x14];
+	struct KeyringData
+	{
+		int m_unk978;
+		int m_unk97c;
+		int m_unk980;
+		int m_unk984;
+		int m_unk988;
+		KeyringData() { m_unk978 = 0; m_unk97c = 0; m_unk980 = 0; m_unk984 = 0; m_unk988 = 0; }
+	} m_data978;
+	int m_unk98c;
 };
