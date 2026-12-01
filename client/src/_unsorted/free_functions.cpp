@@ -70185,6 +70185,28 @@ char *C_BaseFlex::sub_100c3f10(const char *filename)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c40a0 size=0x6b
+#include "C_BaseFlex.h"
+#include "utlvector.h"
+
+struct CFlexController
+{
+	char m_pad[0x80];
+	char *m_p80;
+};
+
+void C_BaseFlex::sub_100c40a0()
+{
+	while (*(int *)((char *)this + 0xfc0) > 0)
+	{
+		CFlexController *p = **(CFlexController ***)((char *)this + 0xfb4);
+		((CUtlVector<CFlexController *> *)((char *)this + 0xfb4))->Remove(0);
+		delete p->m_p80;
+		delete p;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c4210 size=0x53
 #include "Tier1.h"
 
