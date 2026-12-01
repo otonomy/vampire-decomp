@@ -141,6 +141,43 @@ void QuestLogPanel::vfunc123()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10189990 size=0x65
+#include "QuestLogPanel.h"
+#include "C_BasePlayer.h"
+
+extern "C" int sprintf(char *, const char *, ...);
+
+struct QLPView100
+{
+    int sub_10189a20();
+    int sub_10189a30();
+};
+
+struct BasePanelView100
+{
+    void sub_101a99f0(int bVisible);
+};
+
+// TARGET: QuestLogPanel::vfunc21
+int QuestLogPanel::vfunc21(int bVisible)
+{
+    ((BasePanelView100 *)this)->sub_101a99f0(bVisible);
+    C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+    if (pPlayer)
+    {
+        if ((unsigned char)bVisible)
+        {
+            char buf[32];
+            sprintf(buf, "QB%d", *(int *)((char *)pPlayer + 0x15ec) + 1);
+            vfunc78((int)buf);
+            return ((QLPView100 *)this)->sub_10189a30();
+        }
+        pPlayer = (C_BasePlayer *)((QLPView100 *)this)->sub_10189a20();
+    }
+    return (int)pPlayer;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10189a10 size=0xe
 #include "QuestLogPanel.h"
 namespace lifted {
