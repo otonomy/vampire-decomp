@@ -57385,6 +57385,31 @@ bool C_BaseEntity::sub_100a1ef0(float flTime, C_InterpData **ppPrev, C_InterpDat
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a1fc0 size=0x27
+struct CUnkVT100ddc00
+{
+    virtual void vf0();
+    virtual void RemoveRenderable(unsigned short handle);
+};
+
+extern CUnkVT100ddc00 *g_102b9060;
+
+struct CUnk100ddc00
+{
+    void sub_100a1fc0();
+};
+
+// TARGET: sub_100a1fc0
+void CUnk100ddc00::sub_100a1fc0()
+{
+    unsigned short h = *(unsigned short *)((char *)this + 0xe8);
+    if (h != 0xffff) {
+        g_102b9060->RemoveRenderable(h);
+        *(unsigned short *)((char *)this + 0xe8) = 0xffff;
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a1ff0 size=0xd
 struct CUnknown100a1ff0 { char sub_100a1ff0(char); };
 char CUnknown100a1ff0::sub_100a1ff0(char a0)
