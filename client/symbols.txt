@@ -6960,6 +6960,7 @@
 0x10119460 func   ?sub_10119460@@YGXH@Z sub_10119460
 0x10119470 func   ?vfunc7@CCollisionEvent@@UAEXXZ CCollisionEvent::vfunc7
 0x10119480 func   ?sub_10119480@@YGXHH@Z sub_10119480
+0x10119490 func   ?vfunc9@CCollisionEvent@@UAEXHH@Z CCollisionEvent::vfunc9
 0x101194a0 func   ?sub_101194a0@@YGDH@Z sub_101194a0
 0x101194b0 func   ?sub_101194b0@@YGHH@Z sub_101194b0
 0x101194c0 func   ?sub_101194c0@CCollisionEvent@@QAEXHPAUCCollisionImpact@@@Z CCollisionEvent::sub_101194c0

@@ -32,6 +32,11 @@ void __stdcall sub_10119480(int, int)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10119490 size=0x3
+#include "CCollisionEvent.h"
+void CCollisionEvent::vfunc9(int, int) {}
+// END FUNCTION
+
 // FUNCTION: 0x10119550 size=0x97
 #include "CCollisionEvent.h"
 struct CCollisionImpact { void *m_pObj[2]; int m_unk8[3]; float m14; float m18; };
