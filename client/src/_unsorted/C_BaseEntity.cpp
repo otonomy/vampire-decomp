@@ -525,6 +525,57 @@ C_BaseEntity *pcd_emit_1009dda0(const C_BaseEntity &other) { return new C_BaseEn
 // TARGET: ??_GC_BaseEntity@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x1009ddc0 size=0xea
+#include "C_BaseEntity.h"
+#include "UtlMem.h"
+#include "CMouthInfo.h"
+extern "C" __declspec(dllimport) void __cdecl Plat_Free(void *p);
+void sub_100cc2e0(void *);
+struct CUnknown100430e0 { int sub_100430e0(); };
+struct CBE_Vec { UtlMem m; int m_Size; int *m_pEl; };
+static inline void DestroyA_1009ddc0(CBE_Vec &v)
+{
+	v.m_Size = 0;
+	v.m.sub_100a35c0();
+	v.m_pEl = v.m.m_pMemory;
+	if (v.m.m_growSize != -1)
+	{
+		if (v.m.m_pMemory)
+		{
+			Plat_Free(v.m.m_pMemory);
+			v.m.m_pMemory = 0;
+		}
+		v.m.m_allocationCount = 0;
+	}
+}
+static inline void DestroyB_1009ddc0(CBE_Vec &v)
+{
+	v.m_Size = 0;
+	v.m.sub_100a3590();
+	v.m_pEl = v.m.m_pMemory;
+	if (v.m.m_growSize != -1)
+	{
+		if (v.m.m_pMemory)
+		{
+			Plat_Free(v.m.m_pMemory);
+			v.m.m_pMemory = 0;
+		}
+		v.m.m_allocationCount = 0;
+	}
+}
+// TARGET: ??1C_BaseEntity@@UAE@XZ
+C_BaseEntity::~C_BaseEntity()
+{
+	sub_1009e150();
+	sub_100cc2e0(*(void **)((char *)this + 0x3dc));
+	::operator delete(*(void **)((char *)this + 0xd0));
+	((CUnknown100430e0 *)((char *)this + 0x190))->sub_100430e0();
+	DestroyA_1009ddc0(*(CBE_Vec *)((char *)this + 0x168));
+	DestroyB_1009ddc0(*(CBE_Vec *)((char *)this + 0x130));
+	((CMouthInfo *)((char *)this + 0xfc))->~CMouthInfo();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009e040 size=0x1
 #include "C_BaseEntity.h"
 void C_BaseEntity::vfunc19()
