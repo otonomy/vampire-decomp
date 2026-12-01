@@ -94305,6 +94305,43 @@ void sub_1010b210(const matrix3x4_t &transform, const Vector &vecMinsIn, const V
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010b5f0 size=0x1e7
+#include "matrix3x4_t.h"
+
+void sub_101080e0(const float *in1, const float in2[3][4], float *out);
+
+static inline float FloatMakePositive(float f)
+{
+	unsigned long bits = (*(unsigned long *)&f) & 0x7FFFFFFF;
+	return *(float *)&bits;
+}
+
+void sub_1010b5f0(const matrix3x4_t &transform, const Vector &vecMinsIn, const Vector &vecMaxsIn, Vector &vecMinsOut, Vector &vecMaxsOut)
+{
+	Vector localCenter = (vecMinsIn + vecMaxsIn) * 0.5f;
+
+	Vector localExtents;
+	VectorSubtract(vecMaxsIn, localCenter, localExtents);
+
+	Vector newCenter;
+	sub_101080e0(localCenter.Base(), transform.m_flMatVal, newCenter.Base());
+
+	Vector newExtents;
+	newExtents.x = FloatMakePositive(localExtents.x * transform.m_flMatVal[0][0]) +
+		FloatMakePositive(localExtents.y * transform.m_flMatVal[0][1]) +
+		FloatMakePositive(localExtents.z * transform.m_flMatVal[0][2]);
+	newExtents.y = FloatMakePositive(localExtents.x * transform.m_flMatVal[1][0]) +
+		FloatMakePositive(localExtents.y * transform.m_flMatVal[1][1]) +
+		FloatMakePositive(localExtents.z * transform.m_flMatVal[1][2]);
+	newExtents.z = FloatMakePositive(localExtents.x * transform.m_flMatVal[2][0]) +
+		FloatMakePositive(localExtents.y * transform.m_flMatVal[2][1]) +
+		FloatMakePositive(localExtents.z * transform.m_flMatVal[2][2]);
+
+	vecMinsOut = newCenter - newExtents;
+	vecMaxsOut = newCenter + newExtents;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010b7e0 size=0x1e7
 #include "matrix3x4_t.h"
 
