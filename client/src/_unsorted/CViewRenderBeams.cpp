@@ -20,6 +20,32 @@ CViewRenderBeams *pcd_emit_10193320(const CViewRenderBeams &other) { return new 
 // TARGET: ??_GCViewRenderBeams@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10193350 size=0x59
+#include "CViewRenderBeams.h"
+struct ICommandLine_ {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6();
+	virtual int ParmValue(const char *psz, int nDefault);
+};
+extern "C" __declspec(dllimport) ICommandLine_ *CommandLine();
+struct BeamTrail_ { BeamTrail_() {} int a[8]; };
+#define max(a,b) (((a) > (b)) ? (a) : (b))
+void CViewRenderBeams::vfunc0()
+{
+	int p = CommandLine()->ParmValue("-particles", -1);
+	if (p >= 0)
+	{
+		m_nNumBeamTrails = max(p, 512);
+	}
+	else
+	{
+		m_nNumBeamTrails = 2048;
+	}
+	m_pFirst = (BeamTrail_ *)new BeamTrail_[m_nNumBeamTrails];
+	vfunc2();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101933b0 size=0x95
 #include "CViewRenderBeams.h"
 void CViewRenderBeams::vfunc2()

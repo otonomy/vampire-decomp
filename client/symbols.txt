@@ -10006,6 +10006,7 @@
 0x10193320 func   ??_GCViewRenderBeams@@UAEPAXI@Z ??_GCViewRenderBeams@@UAEPAXI@Z
 0x10193340 func   ??1CViewRenderBeams@@UAE@XZ CViewRenderBeams::~CViewRenderBeams
 0x10193340 func   ?sub_10193340@CUnknown10193340@@QAEXXZ CUnknown10193340::sub_10193340
+0x10193350 func   ?vfunc0@CViewRenderBeams@@UAEXXZ CViewRenderBeams::vfunc0
 0x101933b0 func   ?vfunc2@CViewRenderBeams@@UAEXXZ CViewRenderBeams::vfunc2
 0x10193450 func   ?vfunc1@CViewRenderBeams@@UAEXXZ CViewRenderBeams::vfunc1
 0x10193470 func   ?sub_10193470@CViewRenderBeams@@QAEPAVBeam_t@@_N@Z CViewRenderBeams::sub_10193470
