@@ -87288,6 +87288,65 @@ int CUnknown100f2d00::sub_100f2d60(int x, int y, int unused, const char *text, i
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f3340 size=0x1a7
+#define V1(n) virtual void n();
+#define V10(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3) V1(p##4) V1(p##5) V1(p##6) V1(p##7) V1(p##8) V1(p##9)
+struct Spr_100f3340 { char m_pad[0x98]; };
+struct ISurf_100f3340
+{
+	V10(a) V1(b0) V1(b1) V1(b2) V1(b3) V1(b4)
+	virtual void vfunc15(int x, int y, int w, int h);
+	virtual void vfunc16();
+};
+extern ISurf_100f3340 *g_102bc800;
+extern int sub_100ccdc0(Spr_100f3340 *pSprite);
+extern int sub_100ccde0(Spr_100f3340 *pSprite);
+extern void sub_100ccd10(int x, int y, Spr_100f3340 *pSprite, int r, int g, int b);
+extern void sub_100ccd60(int x, int y, int w, int h, Spr_100f3340 *pSprite, int r, int g, int b);
+extern void sub_100f2c00(int *r, int *g, int *b, int a);
+// TARGET: sub_100f3340
+void __stdcall sub_100f3340(int x, int y, Spr_100f3340 *pSprite, float flAlpha, int r, int g, int b, int a, int mode, int w, int h)
+{
+	if (!pSprite)
+		return;
+	if (1.0f < flAlpha)
+		flAlpha = 1.0f;
+	else if (0.0f > flAlpha)
+		flAlpha = 0.0f;
+	int iWidth;
+	int iHeight;
+	if (h == -1)
+		iHeight = sub_100ccde0(pSprite);
+	else
+		iHeight = h;
+	if (w == -1)
+		iWidth = sub_100ccdc0(pSprite);
+	else
+		iWidth = w;
+	{
+		int cr = r;
+		int cg = g;
+		int cb = b;
+		sub_100f2c00(&cr, &cg, &cb, a);
+		if (mode == 1)
+		{
+			sub_100ccd60(x, y, iWidth, iHeight, pSprite, cr, cg, cb);
+			return;
+		}
+		if (mode == 0)
+		{
+			int ws = (int)(iWidth * flAlpha);
+			g_102bc800->vfunc15(x, y, ws, iHeight);
+			sub_100ccd10(x, y, pSprite, cr / 4, cg / 4, cb / 4);
+			g_102bc800->vfunc16();
+			g_102bc800->vfunc15(x + ws, y, iWidth - ws, iHeight);
+			sub_100ccd10(x, y, pSprite, cr, cg, cb);
+			g_102bc800->vfunc16();
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f34f0 size=0xa8
 #include "CHud.h"
 extern int sub_100ccdc0(void *);
