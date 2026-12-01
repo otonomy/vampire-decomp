@@ -86118,6 +86118,40 @@ void CUnknown100f2d00::sub_100f2d00(int a0, int a1, int a2, int a3, int a4, int 
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f2d60 size=0xa9
+struct ISurf100f2d60
+{
+	virtual void v0(); virtual void v1();
+	virtual void v2(int a, int b);
+	virtual void v3(int a, int b, int c, int d, char e);
+	virtual void v4(int *a, int *b, const char *text);
+	virtual void v5();
+	virtual void v6(int font);
+	virtual void v7();
+};
+extern ISurf100f2d60 *g_102cf598;
+
+struct CUnknown100f2d00
+{
+	int sub_100f2d60(int x, int y, int unused, const char *text, int r, int g, int b, int font);
+};
+
+// TARGET: CUnknown100f2d00::sub_100f2d60
+int CUnknown100f2d00::sub_100f2d60(int x, int y, int unused, const char *text, int r, int g, int b, int font)
+{
+	int w, h;
+	if (font)
+		g_102cf598->v6(font);
+	g_102cf598->v4(&w, &h, text);
+	g_102cf598->v2(x - w, y);
+	for (const char *p = text; *p && *p != '\n'; p++)
+		g_102cf598->v3(r, g, b, 255, *p);
+	if (font)
+		g_102cf598->v7();
+	return x - w;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f34f0 size=0xa8
 #include "CHud.h"
 extern int sub_100ccdc0(void *);
