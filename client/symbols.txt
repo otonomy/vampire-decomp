@@ -13227,6 +13227,7 @@
 0x1022555c vtable ??_7CFleckParticles@@6B@ CFleckParticles::vftable
 0x102255b0 vtable ??_7CDustParticle@@6B@ CDustParticle::vftable
 0x102255f8 vtable ??_7C_SmokeStack@@6BIPrototypeAppEffect@@@ C_SmokeStack::vftable
+0x10225608 data   ??_7C_SmokeStack@@6BC_BaseParticleEntity@@@ ??_7C_SmokeStack@@6BC_BaseParticleEntity@@@
 0x10225608 vtable ??_7C_SmokeStack@@6BIParticleEffect@@@ C_SmokeStack::vftable
 0x1022562c vtable ??_7C_SmokeStack@@6BIClientThinkable@@@ C_SmokeStack::vftable
 0x10225640 vtable ??_7C_SmokeStack@@6BIClientCollideable@@@ C_SmokeStack::vftable
