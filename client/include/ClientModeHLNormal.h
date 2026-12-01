@@ -19,6 +19,8 @@ public:
 class ClientModeHLNormal : public ClientModeShared
 {
 public:
+    void sub_100d3f70();
+    void *vfunc0(unsigned flags);
     int m_unk04;
     CClientModeSub_8 m_sub;
     class Viewport : public vgui2::Panel
