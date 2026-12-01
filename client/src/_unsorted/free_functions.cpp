@@ -28312,6 +28312,247 @@ void sub_10047980(Vector &position, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10047c80 size=0xad9
+#include "engineclient.h"
+#include "Vector.h"
+#include "QAngle.h"
+
+extern "C" double pow(double, double);
+extern "C" double cos(double);
+extern "C" double sin(double);
+#pragma intrinsic(pow, cos, sin)
+
+typedef char PMaterialHandle_10047c80;
+
+struct TP_10047c80 {
+	char pad[0x18];
+	float m_flDieTime;
+	float m_flLifetime;
+	Vector m_vecVelocity;
+	float m_flLength;
+	float m_flWidth;
+	float m_flColor[4];
+};
+struct FP_10047c80 {
+	char pad[0x18];
+	unsigned char m_uchColor[3];
+	unsigned char m_uchSize;
+	float m_flRoll;
+	float m_flRollDelta;
+	float m_flDieTime;
+	float m_flLifetime;
+	Vector m_vecVelocity;
+};
+struct SP_10047c80 {
+	char pad[0x18];
+	Vector m_vecVelocity;
+	float m_flRoll;
+	float m_flDieTime;
+	float m_flLifetime;
+	unsigned char m_uchColor[3];
+	unsigned char m_uchStartAlpha;
+	unsigned char m_uchEndAlpha;
+	unsigned char m_uchStartSize;
+	unsigned char m_uchEndSize;
+	char m_pad37;
+	float m_flRollDelta;
+};
+struct Emit_10047c80 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual void Setup(const Vector &, const Vector *, float, float, float, float, float, int);
+	void sub_10118080(const Vector &origin);
+	PMaterialHandle_10047c80 sub_101180b0(const char *name);
+	void *sub_101180c0(int size, PMaterialHandle_10047c80 mat, const Vector &offset);
+	void sub_10117fe0();
+	Emit_10047c80 *sub_10045eb0(const char *name);
+	void sub_10118100(const char *name);
+};
+struct Coll_10047c80 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void Setup(const Vector &, const Vector *, float, float, float, float, float);
+	void sub_10114db0();
+};
+struct Ptr_10047c80 {
+	Emit_10047c80 *m_p;
+	void sub_10049000(Emit_10047c80 *p);
+	void sub_1002f630(Emit_10047c80 *p);
+	~Ptr_10047c80() { if (m_p) m_p->sub_10117fe0(); }
+	Emit_10047c80 *operator->() const { return m_p; }
+};
+Ptr_10047c80 sub_10118160(const char *name);
+void sub_10109340(const Vector &forward, QAngle &angles);
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);
+extern "C" void *vt_1022555c[];
+void *__cdecl operator new(unsigned int);
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+
+void sub_10047c80(Vector &origin, Vector &normal, char materialType)
+{
+	Vector offset = origin + (normal * 2.0f);
+
+	Emit_10047c80 *pNew = (Emit_10047c80 *)operator new(0xf4);
+	Emit_10047c80 *pCreated = pNew ? pNew->sub_10045eb0("FX_Explosion 1") : 0;
+	Ptr_10047c80 pSparkEmitter;
+	pSparkEmitter.m_p = 0;
+	pSparkEmitter.sub_10049000(pCreated);
+	if (!pSparkEmitter.m_p)
+		return;
+
+	Vector diffuseColor, baseColor;
+	engine->vfunc69(origin, normal * -16.0f, diffuseColor, baseColor);
+	float r = pow(diffuseColor[0], 1.0f / 2.2f) * baseColor[0];
+	float g = pow(diffuseColor[1], 1.0f / 2.2f) * baseColor[1];
+	float b = pow(diffuseColor[2], 1.0f / 2.2f) * baseColor[2];
+
+	PMaterialHandle_10047c80 hMaterial = pSparkEmitter->sub_101180b0("effects/spark");
+
+	pSparkEmitter->Setup(offset, &normal, 0.8f, 300.0f, 300.0f, 800.0f, 0.4f, 1);
+	pSparkEmitter->sub_10118080(offset);
+
+	Vector dir;
+	int numSparks = enginerandom->RandomInt(8, 16);
+	int i;
+	for (i = 0; i < numSparks; i++)
+	{
+		TP_10047c80 *pParticle = (TP_10047c80 *)pSparkEmitter->sub_101180c0(0x44, hMaterial, offset);
+		if (pParticle == 0)
+			break;
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flWidth = enginerandom->RandomFloat(5.0f, 10.0f);
+		pParticle->m_flLength = enginerandom->RandomFloat(0.05f, 0.1f);
+		pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 2.0f);
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(300.0f, 300.0f);
+		pParticle->m_flColor[0] = 1.0f;
+		pParticle->m_flColor[1] = 1.0f;
+		pParticle->m_flColor[2] = 1.0f;
+		pParticle->m_flColor[3] = 1.0f;
+	}
+
+	if (materialType == 'C' || materialType == 'W')
+	{
+		Emit_10047c80 *pf = (Emit_10047c80 *)operator new(0xec);
+		Emit_10047c80 *pFleck = pf ? (pf->sub_10118100("FX_Explosion 10"), ((Coll_10047c80 *)((char *)pf + 0x78))->sub_10114db0(), *(void **)pf = vt_1022555c, pf) : 0;
+		Ptr_10047c80 fleckEmitter;
+		fleckEmitter.m_p = 0;
+		fleckEmitter.sub_1002f630(pFleck);
+		if (!fleckEmitter.m_p)
+			return;
+
+		fleckEmitter->sub_10118080(offset);
+		((Coll_10047c80 *)((char *)fleckEmitter.m_p + 0x78))->Setup(offset, &normal, 0.8f, 150.0f, 350.0f, 800.0f, 0.3f);
+
+		PMaterialHandle_10047c80 hMaterialArray[2];
+		hMaterialArray[0] = fleckEmitter->sub_101180b0("effects/fleck_cement1");
+		hMaterialArray[1] = fleckEmitter->sub_101180b0("effects/fleck_cement2");
+
+		int numFlecks = enginerandom->RandomInt(48, 64);
+		for (i = 0; i < numFlecks; i++)
+		{
+			FP_10047c80 *pParticle = (FP_10047c80 *)fleckEmitter->sub_101180c0(0x38, hMaterialArray[enginerandom->RandomInt(0, 1)], offset);
+			if (pParticle == 0)
+				break;
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = 3.0f;
+			dir[0] = normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[1] = normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			dir[2] = normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+			pParticle->m_uchSize = enginerandom->RandomInt(2, 6);
+			pParticle->m_vecVelocity = dir * (enginerandom->RandomFloat(150.0f, 350.0f) * (7 - pParticle->m_uchSize));
+			pParticle->m_flRoll = enginerandom->RandomFloat(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(0, 360);
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.5f);
+			pParticle->m_uchColor[0] = min(1.0f, r * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = min(1.0f, g * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = min(1.0f, b * colorRamp) * 255.0f;
+		}
+	}
+
+	Ptr_10047c80 pSimpleEmitter = sub_10118160("FX_Explosion 1");
+	PMaterialHandle_10047c80 hSphereMaterial = pSimpleEmitter->sub_101180b0("particle/particle_noisesphere");
+	Vector vecBurstOrigin = offset + normal * 8.0f;
+	pSimpleEmitter->sub_10118080(vecBurstOrigin);
+	SP_10047c80 *pSphereParticle = (SP_10047c80 *)pSimpleEmitter->sub_101180c0(0x3c, hSphereMaterial, vecBurstOrigin);
+	if (pSphereParticle)
+	{
+		pSphereParticle->m_flLifetime = 0.0f;
+		pSphereParticle->m_flDieTime = 0.3f;
+		pSphereParticle->m_uchStartAlpha = 150.0;
+		pSphereParticle->m_uchEndAlpha = 64.0;
+		pSphereParticle->m_uchStartSize = 0.0;
+		pSphereParticle->m_uchEndSize = 255.0;
+		pSphereParticle->m_vecVelocity = Vector(0, 0, 0);
+
+		float colorRamp = enginerandom->RandomFloat(0.75f, 1.5f);
+		pSphereParticle->m_uchColor[0] = min(1.0f, r * colorRamp) * 255.0f;
+		pSphereParticle->m_uchColor[1] = min(1.0f, g * colorRamp) * 255.0f;
+		pSphereParticle->m_uchColor[2] = min(1.0f, b * colorRamp) * 255.0f;
+	}
+
+	int numBalls = 12;
+	Vector vecRight, vecForward, vecUp;
+	QAngle vecAngles;
+	sub_10109340(normal, vecAngles);
+	sub_101090a0(vecAngles, 0, &vecRight, &vecUp);
+	for (i = 0; i < numBalls; i++)
+	{
+		SP_10047c80 *pParticle = (SP_10047c80 *)pSimpleEmitter->sub_101180c0(0x3c, hSphereMaterial, vecBurstOrigin);
+		if (pParticle)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = 0.25f;
+			pParticle->m_uchStartAlpha = 128.0;
+			pParticle->m_uchEndAlpha = 64.0;
+			pParticle->m_uchStartSize = 16.0;
+			pParticle->m_uchEndSize = 64.0;
+
+			float flAngle = ((float)i * 3.14159265358979323846 * 2) / numBalls;
+			float x = cos(flAngle);
+			float y = sin(flAngle);
+			pParticle->m_vecVelocity = (vecRight * x + vecUp * y) * 1024.0f;
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.5f);
+			pParticle->m_uchColor[0] = min(1.0f, r * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = min(1.0f, g * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = min(1.0f, b * colorRamp) * 255.0f;
+		}
+	}
+
+	Ptr_10047c80 pSmokeEmitter = sub_10118160("FX_Explosion 2");
+	pSmokeEmitter->sub_10118080(offset);
+	hSphereMaterial = pSmokeEmitter->sub_101180b0("particle/particle_noisesphere");
+	for (i = 0; i < 2; i++)
+	{
+		SP_10047c80 *pParticle = (SP_10047c80 *)pSmokeEmitter->sub_101180c0(0x3c, hSphereMaterial, offset);
+		if (pParticle == 0)
+			break;
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(2.0f, 3.0f);
+		pParticle->m_uchStartSize = 64;
+		pParticle->m_uchEndSize = 255;
+		dir[0] = normal[0] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[1] = normal[1] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		dir[2] = normal[2] + enginerandom->RandomFloat(-0.8f, 0.8f);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat(2.0f, 24.0f) * (i + 1);
+		pParticle->m_uchStartAlpha = 160;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_flRoll = enginerandom->RandomFloat(180, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-1, 1);
+
+		float colorRamp = enginerandom->RandomFloat(0.5f, 1.25f);
+		pParticle->m_uchColor[0] = min(1.0f, r * colorRamp) * 255.0f;
+		pParticle->m_uchColor[1] = min(1.0f, g * colorRamp) * 255.0f;
+		pParticle->m_uchColor[2] = min(1.0f, b * colorRamp) * 255.0f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10048760 size=0x884
 #include "engineclient.h"
 #include "Vector.h"

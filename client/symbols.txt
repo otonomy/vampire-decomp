@@ -2842,6 +2842,7 @@
 0x10046fb0 func   ?FX_EnergySplash@@YAXABVVector@@0_N@Z FX_EnergySplash
 0x10046fb0 func   ?sub_10046fb0@@YAXABVVector@@0_N@Z sub_10046fb0
 0x10047980 func   ?sub_10047980@@YAXAAVVector@@0@Z sub_10047980
+0x10047c80 func   ?sub_10047c80@@YAXAAVVector@@0D@Z sub_10047c80
 0x10048760 func   ?FX_ConcussiveExplosion@@YAXAAVVector@@0@Z FX_ConcussiveExplosion
 0x10048760 func   ?sub_10048760@@YAXAAVVector@@0@Z sub_10048760
 0x10048ff0 func   ?sub_10048ff0@@YAXXZ sub_10048ff0
