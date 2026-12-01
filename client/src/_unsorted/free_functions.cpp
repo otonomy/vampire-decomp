@@ -143969,6 +143969,308 @@ void BarterView::sub_1016f540(int bUp)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016f5f0 size=0xa3a
+template <class T> __forceinline T pcd_stage(T x) { return x; }
+#include "VBarterUI.h"
+#include "C_BaseCombatWeapon.h"
+#include "C_BasePlayer.h"
+#include "CClientEntityList.h"
+#include "CVStatList_t.h"
+#include "StatOwner2.h"
+#include "vgui2__Button.h"
+#include <stdio.h>
+
+#define F(type, p, off) (*(type *)((char *)(p) + (off)))
+
+inline void *operator new(unsigned int, void *p) { return p; }
+
+struct Feat_1016f5f0
+{
+    int m_type;
+    void sub_1014ada0(int a);
+    int sub_1014b3b0(C_BasePlayer *pPlayer);
+};
+
+struct PlayerView_1016f5f0
+{
+    C_BaseCombatWeapon *sub_10097fd0(int a, int b);
+    C_BaseEntity *sub_10099bd0();
+};
+
+struct ItemView_1016f5f0
+{
+    bool sub_1007bd30(C_BasePlayer *pPlayer);
+    bool sub_1007d760(C_BasePlayer *pPlayer, C_BaseEntity *pVendor, bool bAmmo);
+};
+
+struct BarterView_1016f5f0
+{
+    bool sub_1016edb0(C_BaseCombatWeapon *pItem);
+    bool sub_1016ec90(C_BaseCombatWeapon *pItem);
+    bool sub_1016ed80(C_BaseCombatWeapon *pItem);
+};
+
+extern int g_105e8138;
+extern Feat_1016f5f0 **g_105e813c;
+extern unsigned char g_10680f34;
+extern Feat_1016f5f0 g_10680f40;
+extern unsigned char g_10680f94;
+extern CVStatList_t g_10680fa0;
+void __cdecl sub_1007db20();
+void __cdecl sub_1004c530();
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+int sub_10186830();
+
+extern unsigned int g_105faf6c, g_105faf98, g_105faf9c, g_105fafc8, g_105fafd0, g_105fafd4;
+
+static inline Feat_1016f5f0 *FindFeat_1016f5f0(int type)
+{
+    for (int i = 0; i < g_105e8138; i++)
+    {
+        if (g_105e813c[i]->m_type == type)
+            return g_105e813c[i];
+    }
+    if (!(g_10680f34 & 1))
+    {
+        g_10680f34 |= 1;
+        g_10680f40.sub_1014ada0(-1);
+        atexit(sub_1007db20);
+    }
+    return &g_10680f40;
+}
+
+static inline CVStatList_t *FindList_1016f5f0(C_BasePlayer *pPlayer, int type)
+{
+    for (int i = 0; i < F(int, pPlayer, 0x1178); i++)
+    {
+        if (F(CVStatList_t **, pPlayer, 0x117c)[i]->m_field10 == type)
+            return F(CVStatList_t **, pPlayer, 0x117c)[i];
+    }
+    if (!(g_10680f94 & 1))
+    {
+        g_10680f94 |= 1;
+        new (&g_10680fa0) CVStatList_t(-1);
+        atexit(sub_1004c530);
+    }
+    return &g_10680fa0;
+}
+
+void VBarterUI::sub_1016f5f0(C_BaseCombatWeapon *pItem, bool bSell)
+{
+    char *info;
+    C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+    bool bAmmo = false;
+    bool bFull = false;
+    bool bOk = true;
+
+    if (!pItem)
+    {
+        F(int, this, 0x4d4) = 0;
+    }
+    else if (F(bool, this, 0x181))
+    {
+        info = (char *)pItem->sub_1007b160();
+        bSell = F(int, info, 0x4fe9c) != 0;
+        if (F(int, info, 0x4feb8) && F(int, info, 0x4febc))
+        {
+            if (FindFeat_1016f5f0(4)->sub_1014b3b0(pPlayer) >= F(int, info, 0x4feb4))
+            {
+                switch (F(int, info, 0x4feb8))
+                {
+                case 1:
+                    if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) >= 2)
+                        break;
+                nine:
+                    F(int, pcd_stage(this), 0x4d4) = 9;
+                    goto done;
+                case 2:
+                    if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) == 2)
+                        goto nine;
+                    if (FindList_1016f5f0(pcd_stage(pPlayer), 1)->sub_1015dbd0(F(int, info, 0x4febc)) != 3)
+                        break;
+                    F(int, this, 0x4d4) = 9;
+                    goto done;
+                case 3:
+                    if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) != 4)
+                    {
+                        F(int, this, 0x4d4) = 10;
+                        bOk = false;
+                        goto done;
+                    }
+                    goto nine;
+                }
+            }
+            F(int, this, 0x4d4) = 10;
+            bOk = false;
+        }
+        else if (F(int, info, 0x4fed0) == 4)
+        {
+            if (F(int, info, 0x4fec0) > -5)
+                F(int, this, 0x4d4) = 11;
+            else
+            {
+                F(int, this, 0x4d4) = 12;
+                bOk = false;
+            }
+        }
+        else if (pItem->vfunc177() && F(int, pItem->sub_1007b160(), 0x2444) && F(int, pItem->sub_1007b160(), 0x4fee4)
+                 && ((PlayerView_1016f5f0 *)pPlayer)->sub_10099bd0() != (C_BaseEntity *)pItem)
+        {
+            F(int, this, 0x4d4) = 7;
+        }
+        else
+        {
+            F(int, this, 0x4d4) = 8;
+            bOk = false;
+        }
+    }
+    else
+    {
+        if (pPlayer && !bSell)
+        {
+            C_BaseCombatWeapon *pOther = ((PlayerView_1016f5f0 *)pPlayer)->sub_10097fd0(pItem->vfunc223(), pItem->vfunc169());
+            if (pOther && pItem->sub_1007b160())
+            {
+                if (pItem->vfunc250())
+                {
+                    if (pOther->sub_1007b160() && F(int, pOther, 0x954) >= F(int, pOther->sub_1007b160(), 0x4fea8))
+                        bFull = true;
+                }
+                else if (F(int, pItem->sub_1007b160(), 0x5ebd0) && F(int, F(char *, pItem->sub_1007b160(), 0x5ebd0), 0x84)
+                         && F(int, pItem->sub_1007b160(), 0x5ebd4) && F(int, F(char *, pItem->sub_1007b160(), 0x5ebd4), 0x84))
+                {
+                    bAmmo = true;
+                    bFull = ((ItemView_1016f5f0 *)pItem)->sub_1007bd30(pPlayer);
+                }
+            }
+        }
+
+        if (sub_10186830())
+        {
+            if (pPlayer)
+            {
+                C_BaseEntity *pEnt = cl_entitylist->sub_100d0cf0(F(int, pPlayer, 0x16d4));
+                if (pEnt && F(int, pItem, 0x79c) >= 0)
+                {
+                    if (bSell)
+                    {
+                        bOk = pItem->sub_1007d790(pPlayer, pEnt, 0);
+                        if (bOk && !F(bool, this, 0x4da))
+                            F(int, this, 0x4d4) = 4;
+                        else
+                        {
+                            F(int, this, 0x4d4) = 6;
+                            bOk = false;
+                        }
+                    }
+                    else
+                    {
+                        bOk = ((ItemView_1016f5f0 *)pItem)->sub_1007d760(pPlayer, pEnt, bAmmo);
+                        if (bOk && !F(bool, this, 0x4d9))
+                            F(int, this, 0x4d4) = 3;
+                        else
+                        {
+                            F(int, this, 0x4d4) = 5;
+                            bOk = false;
+                        }
+                    }
+                }
+            }
+        }
+        else if (bSell)
+        {
+            F(int, this, 0x4d4) = 2;
+            if (F(bool, this, 0x4da))
+                bOk = false;
+        }
+        else
+        {
+            F(int, this, 0x4d4) = 1;
+            if (F(bool, this, 0x4d9) && !bAmmo)
+                bOk = false;
+        }
+    }
+
+done:
+    if (!m_p43c || !m_p438)
+        return;
+
+    if (F(int, this, 0x4d4) == 0)
+    {
+        ((vgui2::Button *)m_p43c)->vfunc108(g_105f93c0.sub_1015f2f0("UIBarterStrs")->sub_1015ecd0(0));
+        ((vgui2::Button *)m_p438)->vfunc108(g_105f93c0.sub_1015f2f0("UIBarterStrs")->sub_1015ecd0(1));
+        ((vgui2::Button *)m_p43c)->vfunc148(0, false);
+        ((vgui2::Button *)m_p43c)->vfunc153(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p43c)->vfunc154(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p43c)->vfunc155(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p438)->vfunc148(0, false);
+        ((vgui2::Button *)m_p438)->vfunc153(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p438)->vfunc154(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p438)->vfunc155(g_105faf98, g_105faf6c);
+        return;
+    }
+
+    char buf[96];
+    if (bSell && ((BarterView_1016f5f0 *)this)->sub_1016edb0(pItem))
+    {
+        sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIBarterStrs")->sub_1015ecd0(2));
+        ((vgui2::Button *)m_p43c)->vfunc108(buf);
+        ((vgui2::Button *)m_p43c)->vfunc148(0, true);
+        ((vgui2::Button *)m_p43c)->vfunc153(g_105fafd4, g_105faf6c);
+        ((vgui2::Button *)m_p43c)->vfunc154(g_105fafd0, g_105faf6c);
+        ((vgui2::Button *)m_p43c)->vfunc155(g_105faf9c, g_105fafc8);
+    }
+    else
+    {
+        ((vgui2::Button *)m_p43c)->vfunc108(g_105f93c0.sub_1015f2f0("UIBarterStrs")->sub_1015ecd0(3));
+        ((vgui2::Button *)m_p43c)->vfunc148(0, false);
+        ((vgui2::Button *)m_p43c)->vfunc153(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p43c)->vfunc154(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p43c)->vfunc155(g_105faf98, g_105faf6c);
+    }
+
+    if (!bFull && bOk
+        && (((BarterView_1016f5f0 *)this)->sub_1016ec90(pItem) || (F(int, this, 0x4d4) != 4 && F(int, this, 0x4d4) != 2))
+        && (((BarterView_1016f5f0 *)this)->sub_1016ed80(pItem) || (F(int, this, 0x4d4) != 3 && F(int, this, 0x4d4) != 1)))
+    {
+        ((vgui2::Button *)m_p438)->vfunc148(0, true);
+        ((vgui2::Button *)m_p438)->vfunc153(g_105fafd4, g_105faf6c);
+        ((vgui2::Button *)m_p438)->vfunc154(g_105fafd0, g_105faf6c);
+        ((vgui2::Button *)m_p438)->vfunc155(g_105faf9c, g_105fafc8);
+    }
+    else
+    {
+        ((vgui2::Button *)m_p438)->vfunc148(0, false);
+        ((vgui2::Button *)m_p438)->vfunc153(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p438)->vfunc154(g_105faf98, g_105faf6c);
+        ((vgui2::Button *)m_p438)->vfunc155(g_105faf98, g_105faf6c);
+    }
+
+    if (bAmmo)
+    {
+        if (bFull)
+            sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIBarterStrs")->sub_1015ecd0(4));
+        else
+            sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIBarterActionStrs")->sub_1015ecd0(F(int, this, 0x4d4)));
+    }
+    else if ((F(int, this, 0x4d4) == 1 || F(int, this, 0x4d4) == 5) && F(bool, this, 0x4d9))
+        sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIBarterStrs")->sub_1015ecd0(5));
+    else
+        sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIBarterActionStrs")->sub_1015ecd0(F(int, this, 0x4d4)));
+    ((vgui2::Button *)m_p438)->vfunc108(buf);
+}
+
+/* judged with these header patches (not saved):
+[
+ {
+  "path": "VBarterUI.h",
+  "old": "\tvoid sub_10170580();",
+  "new": "\tvoid sub_10170580();\n\tvoid sub_1016f5f0(class C_BaseCombatWeapon *pItem, bool bSell);"
+ }
+]
+*/
+// END FUNCTION
+
 // FUNCTION: 0x10170030 size=0x11
 namespace lifted {
 struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23(); virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27(); virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35(); virtual void u36(); virtual void u37(); virtual void u38(); virtual void u39(); virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43(); virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47(); virtual void u48(); virtual void u49(); virtual void u50(); virtual void u51(); virtual void u52(); virtual void u53(); virtual void u54(); virtual void u55(); virtual void u56(); virtual void u57(); virtual void u58(); virtual void u59(); virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63(); virtual void u64(); virtual void u65(); virtual void u66(); virtual void u67(); virtual void u68(); virtual void u69(); virtual void u70(); virtual void u71(); virtual void u72(); virtual void u73(); virtual void u74(); virtual void u75(); virtual void u76(); virtual void u77(); virtual void u78(); virtual void u79(); virtual void u80(); virtual void u81(); virtual void u82(); virtual void u83(); virtual void u84(); virtual void u85(); virtual void u86(); virtual void u87(); virtual void u88(); virtual void u89(); virtual void u90(); virtual void u91(); virtual void u92(); virtual void u93(); virtual void u94(); virtual void u95(); virtual void u96(); virtual void u97(); virtual void u98(); virtual void u99(); virtual void u100(); virtual void u101(); virtual void u102(); virtual void u103(); virtual void u104(); virtual void u105(); virtual void u106(); virtual void u107(); virtual void u108(); virtual void u109(); virtual void u110(); virtual void u111(); virtual void u112(); virtual void u113(); virtual void u114(); virtual void u115(); virtual void u116(); virtual void u117(); virtual void u118(); virtual void u119(); virtual void u120(); virtual void u121(); virtual void u122(); virtual void u123(); virtual void u124(); virtual void u125(); virtual void u126(); virtual void u127(); virtual void u128(); virtual void u129(); virtual void u130(); virtual void u131(); virtual void u132(); virtual void u133(); virtual void u134(); virtual void u135(); virtual void u136(); virtual void u137(); virtual void u138(); virtual void u139(); virtual void u140(); virtual void u141(); virtual void u142(); virtual void u143(); virtual void u144(); virtual void u145(); virtual void u146(); virtual void u147(); virtual void u148(); virtual int f149(int); };
