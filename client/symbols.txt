@@ -10769,6 +10769,7 @@
 0x101bb000 func   ?sub_101bb000@LabelComboBoxCtor_101bb000@@QAEPAXPAVPanel@vgui2@@PBD@Z LabelComboBoxCtor_101bb000::sub_101bb000
 0x101bb0f0 func   ??_GLabelComboBox@vgui2@@UAEPAXI@Z ??_GLabelComboBox@vgui2@@UAEPAXI@Z
 0x101bb110 func   ??1LabelComboBox@vgui2@@UAE@XZ vgui2::LabelComboBox::~LabelComboBox
+0x101bb150 func   ?vfunc164@LabelComboBox@vgui2@@UAEHHHHH@Z vgui2::LabelComboBox::vfunc164
 0x101bb180 func   ?vfunc166@LabelComboBox@vgui2@@UAEHXZ vgui2::LabelComboBox::vfunc166
 0x101bb190 func   ?sub_101bb190@CUnknown101bb190@@QAEHXZ CUnknown101bb190::sub_101bb190
 0x101bb1a0 func   ?vfunc101@LabelComboBox@vgui2@@UAEXXZ vgui2::LabelComboBox::vfunc101

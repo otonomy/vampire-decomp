@@ -24,6 +24,14 @@ vgui2::LabelComboBox::~LabelComboBox()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bb150 size=0x25
+#include "vgui2__LabelComboBox.h"
+int vgui2::LabelComboBox::vfunc164(int a, int b, int c, int d)
+{
+	return Button::vfunc164(1, 0, 1, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bb180 size=0xe
 #include "vgui2__LabelComboBox.h"
 namespace lifted {
