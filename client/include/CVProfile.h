@@ -26,6 +26,7 @@ public:
 	__declspec(dllimport) CVProfNode *GetSubNode(const char *pszName, int detailLevel, const char *pBudgetGroupName);
 	__declspec(dllimport) void EnterScope();
 	__declspec(dllimport) void ResetPeak();
+	__declspec(dllimport) void Reset();
 };
 
 class CVProfile
@@ -41,6 +42,7 @@ public:
 	char m_pad2[3];
 	CVProfNode *m_pCurNode;
 	CVProfNode *m_pRoot;
+	int m_nFrames;
 	__declspec(dllimport) void ExitScope();
 	__declspec(dllimport) void PopGroup();
 	__declspec(dllimport) void EnterScope(const char *pszName, int detailLevel, const char *pBudgetGroupName, bool bAssertAccounted);
