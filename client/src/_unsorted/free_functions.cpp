@@ -122885,6 +122885,88 @@ found:
 }
 // END FUNCTION
 
+// FUNCTION: 0x10141d60 size=0x111
+#include "CUnknown101439f0.h"
+__declspec(dllimport) void DevMsg(int level, const char *fmt, ...);
+extern int g_105e775c;
+extern CUnknown101439f0 **g_105e7760;
+struct WizSub { void sub_10144b50(int); };
+extern WizSub g_105e7794;
+struct WizSub2 { void sub_10143f80(const char **, int); };
+extern WizSub2 g_105e7754;
+struct PlayerX { char m_pad[0x1f4]; int m_n1f4; int m_n1f8; };
+extern PlayerX *g_105fb6e4;
+class WizX
+{
+public:
+	char m_pad0[0x18];
+	char m_b18;
+	char m_pad1[4];
+	char m_b1d;
+	char m_b1e;
+	void sub_10141d60(const char **pName);
+	void sub_10141c90();
+	int sub_10141b00();
+	int sub_10141bd0();
+	char sub_10141bf0(const char **);
+};
+void sub_10144b50(int);
+
+namespace block_10141b00 {
+#pragma auto_inline(off)
+struct CUnknown10141b00 { int sub_10141b00(); };
+struct V : CUnknown10141b00 { int sub_10141b00(); };
+int V::sub_10141b00()
+{
+    return *(int *)((char *)this + 4);
+}
+
+#pragma auto_inline(on)
+}
+namespace block_10141bd0 {
+#pragma auto_inline(off)
+struct CUnknown10141bd0 { int sub_10141bd0(); };
+struct V : CUnknown10141bd0 { int sub_10141bd0(); };
+int V::sub_10141bd0()
+{
+    return *(int *)((char *)this + 0xc);
+}
+
+#pragma auto_inline(on)
+}
+void WizX::sub_10141d60(const char **pName)
+{
+	DevMsg(3, "[CharGenWiz]: Process Start: ( %s )\n", *pName);
+	sub_10141c90();
+	if (((block_10141b00::V *)this)->sub_10141b00() != -1) {
+		int idx = ((block_10141b00::V *)this)->sub_10141b00();
+		CUnknown101439f0 *p;
+		if (idx >= 0 && idx < g_105e775c)
+			p = g_105e7760[idx];
+		else {
+			static CUnknown101439f0 s_default(-1);
+			p = &s_default;
+		}
+		p->m_c++;
+	}
+	if (((block_10141bd0::V *)this)->sub_10141bd0() != -1) {
+		g_105e7794.sub_10144b50(((block_10141bd0::V *)this)->sub_10141bd0());
+	} else if (sub_10141bf0(pName)) {
+		DevMsg(3, "[CharGenWiz]: Action Process: ProcessTraitChoices\n");
+		g_105e7754.sub_10143f80(pName, 0);
+	}
+	if (m_b18)
+		*pName = 0;
+	if (g_105fb6e4) {
+		if (m_b1d)
+			g_105fb6e4->m_n1f4 = 1;
+		if (m_b1e)
+			g_105fb6e4->m_n1f8 = 1;
+	}
+	DevMsg(3, "[CharGenWiz]: Process End: ( %s )\n", *pName);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10141eb0 size=0x1b
 struct CUnknown10141eb0 { void * sub_10141eb0(int); };
 void * CUnknown10141eb0::sub_10141eb0(int a0)
