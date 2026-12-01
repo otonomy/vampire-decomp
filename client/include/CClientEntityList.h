@@ -11,6 +11,7 @@ public:
 	CClientEntityList();
 	void sub_100d0b40();
 	void sub_100d0cc0();
+	virtual void vfunc1(int pEnt, int handle);	// OnRemoveEntity
 	~CClientEntityList();
 	void *vfunc2(char);
 	class C_BaseEntity *sub_100d0dc0(CBaseHandle h);	// GetBaseEntityFromHandle
