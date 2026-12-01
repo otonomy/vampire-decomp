@@ -489,6 +489,60 @@ int vgui2::TextEntry::vfunc160(int cx, int cy)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ad940 size=0x10b
+#include "vgui2__TextEntry.h"
+extern int (*g_101e31cc)(int);
+int sub_101ac8d0();
+int sub_101ad550(int, char);
+#define VV(n) virtual void v##n();
+class ISurfaceY
+{
+public:
+	VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+	virtual void SetColor(int);
+	VV(11)
+	virtual void DrawFilledRect(int, int, int, int);
+	VV(13) VV(14) VV(15) VV(16) VV(17)
+	virtual void SetTextColor(int);
+	VV(19)
+	virtual void SetTextPos(int, int);
+	VV(21)
+	virtual void DrawChar(short);
+	VV(23) VV(24) VV(25) VV(26) VV(27) VV(28) VV(29) VV(30) VV(31) VV(32) VV(33) VV(34) VV(35) VV(36) VV(37) VV(38) VV(39)
+	VV(40) VV(41) VV(42) VV(43) VV(44) VV(45) VV(46) VV(47) VV(48) VV(49)
+	VV(50) VV(51) VV(52) VV(53) VV(54) VV(55) VV(56) VV(57) VV(58) VV(59)
+	VV(60) VV(61) VV(62)
+	virtual int GetFontTall(int);
+};
+#define surface() ((ISurfaceY *)sub_101ac8d0())
+
+// TARGET: vgui2::TextEntry::vfunc153
+int vgui2::TextEntry::vfunc153(char ch, int font, int index, int x, int y)
+{
+	int charWide = sub_101ad550(font, ch);
+	int fontTall = surface()->GetFontTall(font);
+	if (g_101e31cc((unsigned char)ch))
+	{
+		int selection0 = -1, selection1 = -1;
+		vfunc158((int)&selection0, (int)&selection1);
+		if (index >= selection0 && index < selection1)
+		{
+			surface()->SetColor(*(int *)((char *)this + 0xc4));
+			surface()->DrawFilledRect(x, y, x + charWide, y + 1 + fontTall);
+			surface()->SetTextColor(*(int *)((char *)this + 0xc8));
+		}
+		else
+		{
+			surface()->SetTextColor(*(int *)((char *)this + 0xd5));
+		}
+		surface()->SetTextPos(x, y);
+		surface()->DrawChar(ch);
+		return charWide;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ada50 size=0x7d
 #include "vgui2__TextEntry.h"
 struct TE154Child {

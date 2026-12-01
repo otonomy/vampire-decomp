@@ -10610,6 +10610,7 @@
 0x101ad530 func   ?vfunc133@TextEntry@vgui2@@UAEHD@Z vgui2::TextEntry::vfunc133
 0x101ad550 func   ?sub_101ad550@@YAHHH@Z sub_101ad550
 0x101ad710 func   ?vfunc160@TextEntry@vgui2@@UAEHHH@Z vgui2::TextEntry::vfunc160
+0x101ad940 func   ?vfunc153@TextEntry@vgui2@@UAEHDHHHH@Z vgui2::TextEntry::vfunc153
 0x101ada50 func   ?vfunc154@TextEntry@vgui2@@UAEXHH@Z vgui2::TextEntry::vfunc154
 0x101adad0 func   ?vfunc155@TextEntry@vgui2@@UAE_NHH@Z vgui2::TextEntry::vfunc155
 0x101adb60 func   ?vfunc97@TextEntry@vgui2@@UAEXXZ vgui2::TextEntry::vfunc97
