@@ -1792,6 +1792,43 @@ bool vgui2::Panel::vfunc44(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac4e0 size=0x55
+#include "vgui2__Panel.h"
+struct IVGuiView101ac4e0
+{
+	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+	virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+	virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+	virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+	virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+	virtual void PostMessage(int target, void *message, int from, float delay);
+};
+struct KeyValuesView101ac4e0
+{
+	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+	virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+	virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+	virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+	virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+	virtual void d20();
+	virtual void deleteThis();
+};
+IVGuiView101ac4e0 *sub_101ac8f0();
+// TARGET: vgui2::Panel::vfunc45
+void vgui2::Panel::vfunc45(int childName, void *message)
+{
+	Panel *child = vfunc38(childName, false);
+	if (child)
+	{
+		sub_101ac8f0()->PostMessage(child->vfunc0(), message, vfunc0(), 0.0f);
+	}
+	else
+	{
+		((KeyValuesView101ac4e0 *)message)->deleteThis();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac640 size=0xc
 #include "vgui2__Panel.h"
 namespace lifted {
