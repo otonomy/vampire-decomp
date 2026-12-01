@@ -109883,6 +109883,96 @@ void sub_10126a70(Holder *h)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10126b00 size=0x1f4
+#include "Vector.h"
+#include "IPhysicsObject.h"
+#include "ConVar.h"
+
+struct ragdollelement_t
+{
+	IPhysicsObject *pObject;
+	int m_unk04;
+	int m_unk08;
+	int m_unk0c;
+	int m_unk10;
+	int m_unk14;
+};
+
+struct ragdoll_t
+{
+	int listCount;
+	int m_unk04;
+	int m_unk08;
+	int m_unk0c;
+	int m_unk10;
+	ragdollelement_t list[1];
+};
+
+struct ragdollparams_t
+{
+	int m_unk00;
+	int m_unk04;
+	int m_unk08;
+	Vector forceVector;
+	int forceBoneIndex;
+	char m_unk1c[0x10];
+	char m_unk2c[0x10];
+	int m_unk3c;
+	int m_unk40;
+	Vector forcePosition;
+};
+
+extern ConVar g_104e1ba0;
+extern Vector g_104d4970;
+void sub_10126d00(int, int, int, ragdoll_t *, ragdollparams_t *);
+void sub_10127000(ragdoll_t *, void *, void *, int);
+
+// TARGET: sub_10126b00
+bool sub_10126b00(ragdoll_t *ragdoll, ragdollparams_t *params, int a2, int a3, int a4)
+{
+	sub_10126d00(a2, a3, a4, ragdoll, params);
+	if (ragdoll->listCount == 0)
+		return false;
+
+	int forceBone = params->forceBoneIndex;
+	float totalMass = 0;
+	for (int i = 0; i < ragdoll->listCount; i++)
+	{
+		totalMass += ragdoll->list[i].pObject->vfunc12();
+	}
+	float massScale = (totalMass > 1.0f) ? totalMass : 1.0f;
+	massScale = massScale / g_104e1ba0.GetFloat();
+
+	Vector nudgeForce = params->forceVector;
+	Vector forcePosition = params->forcePosition;
+
+	if (forceBone >= 0 && forceBone < ragdoll->listCount)
+	{
+		ragdoll->list[forceBone].pObject->vfunc30(&nudgeForce);
+		ragdoll->list[forceBone].pObject->vfunc37(&forcePosition, 0);
+	}
+
+	if (forcePosition != g_104d4970)
+	{
+		for (int i = 0; i < ragdoll->listCount; i++)
+		{
+			IPhysicsObject *pPhys = ragdoll->list[i].pObject;
+			unsigned int flags = pPhys->vfunc8();
+			pPhys->vfunc7(flags | 8);
+			if (forceBone != i)
+			{
+				float scale = ragdoll->list[i].pObject->vfunc12() / massScale;
+				Vector force = nudgeForce * scale;
+				ragdoll->list[i].pObject->vfunc31(&force, &forcePosition);
+			}
+		}
+	}
+
+	sub_10127000(ragdoll, params->m_unk1c, params->m_unk2c, params->m_unk3c);
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10126d00 size=0x2f4
 #include "matrix3x4_t.h"
 extern "C" void *memset(void *, int, unsigned int);
