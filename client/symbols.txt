@@ -5110,6 +5110,7 @@
 0x100c0850 func   ?sub_100c0850@C_RopeKeyframe@@QAEXPAPAMPAH@Z C_RopeKeyframe::sub_100c0850
 0x100c08b0 func   ?sub_100c08b0@CUnknown100c08b0@@QAEXXZ CUnknown100c08b0::sub_100c08b0
 0x100c0920 func   ?sub_100c0920@Obj100c0920@@QAEXHH@Z Obj100c0920::sub_100c0920
+0x100c0960 func   ??0CRopeNode@@QAE@XZ CRopeNode::CRopeNode
 0x100c0960 func   ?sub_100c0960@CUnknown100c0960@@QAEPAXXZ CUnknown100c0960::sub_100c0960
 0x100c0a30 func   ?vfunc9@C_SoundscapeSystem@@UAEXXZ C_SoundscapeSystem::vfunc9
 0x100c0a40 func   ?vfunc2@C_SoundscapeSystem@@UAEXXZ C_SoundscapeSystem::vfunc2
