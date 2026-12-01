@@ -5942,6 +5942,7 @@
 0x100e35f0 func   ?sub_100e35f0@@YAXPAVVector@@00HPAX@Z sub_100e35f0
 0x100e3b10 func   ?sub_100e3b10@@YGXPAMHHHMMM@Z sub_100e3b10
 0x100e3f10 func   ?vfunc3@FX_Cube@@UAE_NXZ FX_Cube::vfunc3
+0x100e3f30 func   ??_GFX_Cube@@UAEPAXI@Z ??_GFX_Cube@@UAEPAXI@Z
 0x100e3f70 func   ?sub_100e3f70@@YAXPAVVector@@M0HPAX@Z sub_100e3f70
 0x100e4010 func   ?vfunc0@ClientEffectRegister@PrecacheEffectExplosion@@UAEX_N@Z PrecacheEffectExplosion::ClientEffectRegister::vfunc0
 0x100e40f0 func   ?sub_100e40f0@@YAHXZ sub_100e40f0
