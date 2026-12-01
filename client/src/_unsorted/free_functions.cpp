@@ -52874,6 +52874,101 @@ int C_BaseAnimating::sub_1008f900(int index)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008fb30 size=0x19f
+#include "C_BaseAnimating.h"
+#include "CUtlVector52.h"
+#include "matrix3x4_t.h"
+#include "Vector.h"
+
+void sub_10109420(matrix3x4_t &mat);
+void sub_10108660(const Vector &forward, matrix3x4_t &mat);
+void sub_10108450(const matrix3x4_t &in, matrix3x4_t &out);
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);
+extern float (__cdecl *g_101e31a0)(float, float);
+
+struct Vec52_1008fb30 : public CUtlVector52
+{
+	void sub_10096d10();
+};
+struct BoneElem_1008fb30
+{
+	float m_flScale;
+	matrix3x4_t m_mat;
+};
+struct Bone_1008fb30
+{
+	char m_pad0[4];
+	int m_parent;	// 0x04
+	char m_pad8[0x20 - 8];
+	Vector m_pos;	// 0x20
+	char m_pad2c[0x88 - 0x2c];
+	int m_flags;	// 0x88
+	char m_pad89[0xa0 - 0x8c];
+};
+struct StudioHdr_1008fb30
+{
+	char m_pad[0xf0];
+	int m_numBones;	// 0xf0
+	int m_boneIndex;	// 0xf4
+	Bone_1008fb30 *pBone(int i) { return (Bone_1008fb30 *)((char *)this + m_boneIndex) + i; }
+};
+struct Anim_1008fb30 : public C_BaseAnimating
+{
+	void sub_1008fb30();
+};
+
+// TARGET: Anim_1008fb30::sub_1008fb30
+void Anim_1008fb30::sub_1008fb30()
+{
+	StudioHdr_1008fb30 *hdr = (StudioHdr_1008fb30 *)sub_1008f900(-1);
+	if (hdr == 0) {
+		Vec52_1008fb30 *v = (Vec52_1008fb30 *)((char *)this + 0x6f4);
+		v->m_size = 0;
+		v->sub_10096d10();
+		v->m_pElements = v->m_pMemory;
+		return;
+	}
+	Vec52_1008fb30 *vec = (Vec52_1008fb30 *)((char *)this + 0x6f4);
+	int n = hdr->m_numBones;
+	if (vec->m_size < n)
+		vec->sub_10096ea0(vec->m_size, n - vec->m_size, 0);
+	for (int i = 0; i < n; i++) {
+		BoneElem_1008fb30 *pElem = (BoneElem_1008fb30 *)((char *)vec->m_pMemory + i * 0x34);
+		pElem->m_flScale = g_101e31a0(8.0f, 12.0f);
+		sub_10109420(pElem->m_mat);
+		Vector sum;
+		sum.x = 0; sum.y = 0; sum.z = 0;
+		int count = 0;
+		for (int j = 0; j < n; j++) {
+			Bone_1008fb30 *pBone = hdr->pBone(j);
+			if (pBone->m_parent != i)
+				continue;
+			if (pBone->m_flags & 1)
+				continue;
+			sum.x = pBone->m_pos.x;
+			sum.y = pBone->m_pos.y;
+			sum.z = pBone->m_pos.z;
+			count++;
+		}
+		if (count) {
+			if (!(VectorNormalize(sum) < 2.0f)) {
+				matrix3x4_t scale;
+				sub_10109420(scale);
+				scale[2][2] = 1.5f;
+				scale[1][1] = 1.5f;
+				matrix3x4_t basis;
+				sub_10108660(sum, basis);
+				matrix3x4_t inv;
+				sub_10108450(basis, inv);
+				matrix3x4_t tmp;
+				sub_10108a50(basis, scale, tmp);
+				sub_10108a50(tmp, inv, pElem->m_mat);
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008fcd0 size=0x23
 struct S48_10108430 { int m_a0, m_a4, m_a8, m_ac, m_a10, m_a14, m_a18, m_a1c, m_a20, m_a24, m_a28, m_a2c; };
 void sub_10108430(const S48_10108430 *, S48_10108430 *);
