@@ -51,3 +51,48 @@ CClientEntityList::~CClientEntityList()
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x100d0fb0 size=0x111
+#include "CClientEntityList.h"
+#include "CUtlLinkedList8.h"
+
+struct EntityCacheInfo100d0fb0
+{
+	void *m_pNetworkable;
+	unsigned short m_BaseEntitiesIndex;
+};
+
+void CClientEntityList::sub_100d0cc0()
+{
+	m_i18048 = -1;
+	for (int i = 0x7ff; i >= 0; i--)
+	{
+		if (m_EntPtrArray[i].m_pEntity != 0)
+		{
+			m_i18048 = i;
+			break;
+		}
+	}
+}
+
+// TARGET: CClientEntityList::vfunc1
+void CClientEntityList::vfunc1(int pEnt, int handle)
+{
+	int entnum = handle & 0x1fff;
+	EntityCacheInfo100d0fb0 *pCache = &((EntityCacheInfo100d0fb0 *)((char *)this + 0x1804c))[entnum];
+
+	if (entnum >= 0 && entnum < 0x800)
+	{
+		pCache->m_pNetworkable = 0;
+		m_i18040--;
+		if (entnum >= m_i18048)
+			sub_100d0cc0();
+	}
+
+	CUtlLinkedList8 &baseEntities = *(CUtlLinkedList8 *)&m_tail;
+	if (pCache->m_BaseEntitiesIndex != baseEntities.InvalidIndex())
+		baseEntities.Remove(pCache->m_BaseEntitiesIndex);
+
+	pCache->m_BaseEntitiesIndex = baseEntities.InvalidIndex();
+}
+// END FUNCTION
