@@ -120489,6 +120489,30 @@ void sub_10143a10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10143a20 size=0x49
+struct KV10143a20;
+int *sub_1015f810(int *out, KV10143a20 *kv);
+int *sub_1015f7e0(int *out, KV10143a20 *kv, const char *name);
+struct Obj10143a20 {
+	int m_0;
+	int m_4;
+	int m_8;
+	int m_c;
+	bool sub_10143a20(KV10143a20 *kv);
+};
+bool Obj10143a20::sub_10143a20(KV10143a20 *kv)
+{
+	KV10143a20 *k = kv;
+	if (k != 0) {
+		m_4 = *sub_1015f810((int *)&kv, k);
+		m_8 = *sub_1015f7e0((int *)&kv, k, "InternalName");
+		{ if (*(short *)&k == -1) m_c = 0; else m_c = 0; }
+		return true;
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10143a70 size=0x17
 struct CUnknown10143a70 { void * sub_10143a70(); };
 void * CUnknown10143a70::sub_10143a70()
