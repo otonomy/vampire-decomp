@@ -9259,6 +9259,7 @@
 0x10169140 func   ?sub_10169140@CNetGraphPanel@@QAEXPAUpacket_latency_t@@PAUnetbandwidthgraph_t@@PAH22PAM233@Z CNetGraphPanel::sub_10169140
 0x101694c0 func   ?sub_101694c0@@YGXPAUNetEntryV@@@Z sub_101694c0
 0x10169550 func   ?sub_10169550@NGP_10169550@@QAEXHHHPAUBWGraph_10169550@@PAUCmdInfo_10169550@@HMPAMHHH@Z NGP_10169550::sub_10169550
+0x101698d0 func   ?sub_101698d0@@YAHXZ sub_101698d0
 0x10169900 func   ?sub_10169900@CNetGraphPanel_10169900@@QAEXPAUvrect_t@@HPAH1@Z CNetGraphPanel_10169900::sub_10169900
 0x10169ab0 func   ?sub_10169ab0@CNetGraphPanel@@QAEXHHH@Z CNetGraphPanel::sub_10169ab0
 0x10169c20 func   ?sub_10169c20@CNetGraphPanel@@QAEXHH@Z CNetGraphPanel::sub_10169c20

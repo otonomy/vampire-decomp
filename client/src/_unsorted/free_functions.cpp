@@ -146488,6 +146488,22 @@ void NGP_10169550::sub_10169550(int graphvalue, int x, int y, BWGraph_10169550 *
 }
 // END FUNCTION
 
+// FUNCTION: 0x101698d0 size=0x2e
+struct NObj { virtual void v0(); virtual bool v1(); char pad[0x2c - 4]; int m_n; };
+extern NObj *g_105fae44;
+extern int g_104d2de8;
+// TARGET: sub_101698d0
+int sub_101698d0()
+{
+	int graphtype = g_105fae44->v1() ? 0 : g_105fae44->m_n;
+	if (!graphtype && !(g_104d2de8 & 1))
+		return 0;
+	if (!graphtype)
+		graphtype = 2;
+	return graphtype;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10169900 size=0x1a4
 #include "ConVar.h"
 
