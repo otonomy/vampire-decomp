@@ -10662,6 +10662,7 @@
 0x101b78e0 func   ?sub_101b78e0@@YIXPAUGP@@HHH@Z sub_101b78e0
 0x101b79f0 func   ?sub_101b79f0@GP@@QAEXH@Z GP::sub_101b79f0
 0x101b7ab0 func   ?sub_101b7ab0@@YIXPADHH@Z sub_101b7ab0
+0x101b7ad0 func   ?sub_101b7ad0@@YIPAVPanel@vgui2@@PAV12@HI@Z sub_101b7ad0
 0x101b7af0 func   ?sub_101b7af0@CaptionGripView@@QAEXHH@Z CaptionGripView::sub_101b7af0
 0x101b7e50 func   ?sub_101b7e50@Frame_101b7e50@@QAEXHAAH0@Z Frame_101b7e50::sub_101b7e50
 0x101b8150 func   ?vfunc74@FrameButton@vgui2@@UAEHH@Z vgui2::FrameButton::vfunc74

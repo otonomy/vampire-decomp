@@ -108,3 +108,14 @@ void __fastcall sub_101b7ab0(char *self, int edx, int a)
 	sub_101ac8b0()->f1(a);
 }
 // END FUNCTION
+
+// FUNCTION: 0x101b7ad0 size=0x1e
+#include "vgui2__Panel.h"
+vgui2::Panel * __fastcall sub_101b7ad0(vgui2::Panel *self, int edx, unsigned int flags)
+{
+	self->Panel::~Panel();
+	if (flags & 1)
+		vgui2::Panel::operator delete(self);
+	return self;
+}
+// END FUNCTION
