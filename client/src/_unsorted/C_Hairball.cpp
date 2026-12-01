@@ -1,6 +1,39 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x1002c740 size=0x1d9
+#include <math.h>
+#include "Vector.h"
+#include "C_Hairball.h"
+extern float (__cdecl *g_101e31a0)(float, float);
+C_Hairball::C_Hairball()
+{
+	m_nCount = 100;
+	m_unk418 = 3;
+	m_unk41c = 10.0f;
+	m_Vec420.Fill(300);
+	m_Vec434.Fill(m_nCount);
+	m_Vec448.Fill(m_nCount);
+	m_flRadius = 20.0f;
+	m_vecBurstVel.Init(0, 0, 0);
+	m_flSwayPeriod = 1.0f;
+	m_flSwayTime = 0;
+	m_flSwayY = 0;
+	m_flSwayX = 0;
+	for (int i = 0; i < m_Vec434.m_Size; i++) {
+		float a = g_101e31a0(-3.14159274f, 3.14159274f);
+		float b = g_101e31a0(-1.57079637f, 1.57079637f);
+		float cb = cos(b);
+		Vector *v = (Vector *)(m_Vec434.m_Memory.m_pMemory + i * 12);
+		v->Init(cos(a) * m_flRadius * cb, sin(a) * m_flRadius * cb, sin(b) * m_flRadius);
+	}
+	m_unk460 = (int)this;
+	m_Physics.sub_1012c740(0.05f);
+	m_Physics.m_a[6] = 0;
+	m_bResetNodes = 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002c920 size=0x10e
 #include "C_Hairball.h"
 
