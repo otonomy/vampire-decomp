@@ -60274,6 +60274,12 @@ void sub_100aabb0(CVDmgEntry *entry, int id, char *name)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100aac90 size=0x15
+extern float g_104a0d5c;
+extern float g_104a0d60;
+void sub_100aac90() { g_104a0d5c = 0.0f; g_104a0d60 = 0.0f; }
+// END FUNCTION
+
 // FUNCTION: 0x100aacb0 size=0x59
 struct CUnknown101a5290 {
     void *m_pMemory;
