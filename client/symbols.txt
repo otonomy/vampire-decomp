@@ -5290,6 +5290,7 @@
 0x100c8530 func   ??_GCTextConsoleProxy@@UAEPAXI@Z ??_GCTextConsoleProxy@@UAEPAXI@Z
 0x100c8550 func   ??1CTextConsoleProxy@@UAE@XZ CTextConsoleProxy::~CTextConsoleProxy
 0x100c8580 func   ?sub_100c8580@CTextConsoleProxy@@QAEXPAVC_BaseTerminal@@@Z CTextConsoleProxy::sub_100c8580
+0x100c8670 func   ?sub_100c8670@CTextConsoleProxy@@QAEXPAVC_BaseTerminal@@@Z CTextConsoleProxy::sub_100c8670
 0x100c86f0 func   ?vfunc0@CTextConsoleProxy@@UAE_NPAX0@Z CTextConsoleProxy::vfunc0
 0x100c8720 func   ?vfunc1@CTextConsoleProxy@@UAEXPAVIClientRenderable@@@Z CTextConsoleProxy::vfunc1
 0x100c87b0 func   ?sub_100c87b0@@YAHXZ sub_100c87b0

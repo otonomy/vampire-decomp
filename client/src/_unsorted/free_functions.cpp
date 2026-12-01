@@ -72256,6 +72256,45 @@ void CTextConsoleProxy::sub_100c8580(C_BaseTerminal *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c8670 size=0x79
+#include <string.h>
+#include "CTextConsoleProxy.h"
+#include "C_BaseTerminal.h"
+#include "utlvector.h"
+
+struct ConsoleV_100c8670
+{
+	virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4();
+	virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9();
+	virtual void c10(); virtual void c11(); virtual void c12(); virtual void c13(); virtual void c14();
+	virtual void c15(); virtual void c16(); virtual void c17(); virtual void c18();
+	virtual void vfunc19(int);
+};
+
+void CTextConsoleProxy::sub_100c8670(C_BaseTerminal *pTerminal)
+{
+	if (pTerminal)
+	{
+		int idx;
+		while ((idx = ((CUtlVector<CTextConsoleProxy *> *)&pTerminal->m_pMem)->Find(this)) != -1)
+		{
+			if (pTerminal->m_size > 0)
+			{
+				memmove((CTextConsoleProxy **)pTerminal->m_pMem + idx, (CTextConsoleProxy **)pTerminal->m_pMem + pTerminal->m_size - 1, 4);
+				pTerminal->m_size--;
+			}
+		}
+	}
+	if (pTerminal == m_pTerminal)
+	{
+		ConsoleV_100c8670 *c = (ConsoleV_100c8670 *)m_pMaterial;
+		if (c)
+			c->vfunc19(0);
+		m_pTerminal = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c87b0 size=0x18
 namespace lifted {
 struct C100c8500 { int sub_100c8500(); };
