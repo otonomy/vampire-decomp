@@ -7768,6 +7768,7 @@
 0x1013a170 func   ?sub_1013a170@CUnknown1013a170@@QAEHH@Z CUnknown1013a170::sub_1013a170
 0x1013a190 func   ?sub_1013a190@CUnknown1013a190@@QAEPAXXZ CUnknown1013a190::sub_1013a190
 0x1013a1a0 func   ?vfunc2@CTextureScrollMaterialProxy@@UAEXXZ CTextureScrollMaterialProxy::vfunc2
+0x1013a1b0 func   ??_GCTextureScrollMaterialProxy@@UAEPAXI@Z ??_GCTextureScrollMaterialProxy@@UAEPAXI@Z
 0x1013a1d0 func   ?sub_1013a1d0@CUnknown1013a1d0@@QAEXXZ CUnknown1013a1d0::sub_1013a1d0
 0x1013a1e0 func   ?vfunc0@CTextureScrollMaterialProxy@@UAE_NPAX0@Z CTextureScrollMaterialProxy::vfunc0
 0x1013a260 func   ?vfunc1@CTextureScrollMaterialProxy@@UAEXH@Z CTextureScrollMaterialProxy::vfunc1
