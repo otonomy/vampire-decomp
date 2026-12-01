@@ -102902,6 +102902,42 @@ bool CParticleMgr::sub_101175b0(CParticleEffectBinding *p, void *pSim)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101176b0 size=0xeb
+#include "CParticleEffectBinding.h"
+#include "CParticleMgr.h"
+
+class LeafSysView
+{
+public:
+	virtual void v0();
+	virtual void vfunc1(unsigned short handle);
+};
+
+class VoidView
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void vfunc4();
+};
+
+extern LeafSysView *g_102b9060;
+
+// TARGET: CParticleMgr::sub_101176b0
+void CParticleMgr::sub_101176b0(CParticleEffectBinding *pBinding)
+{
+	if ( pBinding->m_unk34 & 2 )
+		return;
+	pBinding->m_unk34 |= 2;
+	if ( pBinding->m_unk08 != 0xffff )
+		g_102b9060->vfunc1(pBinding->m_unk08);
+	int index = pBinding->m_unk28;
+	VoidView *p = (VoidView *)pBinding->m_unk2c;
+	if ( p )
+		p->vfunc4();
+	m_list.Remove(index);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101177a0 size=0x49
 #include "CParticleMgr.h"
 
