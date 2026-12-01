@@ -4782,6 +4782,7 @@
 0x100b4e30 func   ?sub_100b4e30@@YIXPAUUtlMemView@@HH@Z sub_100b4e30
 0x100b4f40 func   ?vfunc0@ClientEffectRegister@SmokeStackMaterials@@UAEX_N@Z SmokeStackMaterials::ClientEffectRegister::vfunc0
 0x100b4fd0 func   ?sub_100b4fd0@@YAXPAUA@@PAUB@@@Z sub_100b4fd0
+0x100b5010 func   ?sub_100b5010@@YAXPAUSrcX@@PAUDstX@@@Z sub_100b5010
 0x100b5080 func   ?vfunc16@C_FireSmoke@@UAEHXZ C_FireSmoke::vfunc16
 0x100b5090 func   ?vfunc15@C_FireSmoke@@UAEHXZ C_FireSmoke::vfunc15
 0x100b50a0 func   ?sub_100b50a0@@YAHXZ sub_100b50a0

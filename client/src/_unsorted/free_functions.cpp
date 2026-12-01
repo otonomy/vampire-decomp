@@ -64229,6 +64229,30 @@ void sub_100b4fd0(A *a, B *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b5010 size=0x6b
+struct SrcX { int pad; float v; };
+struct DstX { char pad[0x418]; int a; char pad2[0x430 - 0x41c]; float b; float c; };
+float sub_10117ae0();
+// TARGET: sub_100b5010
+void __cdecl sub_100b5010(SrcX *p, DstX *e)
+{
+	float t = p->v;
+	if (t == -1.0f)
+	{
+		float r = sub_10117ae0() - 1.0f;
+		e->b = r;
+		e->a = *(int *)&t;
+		e->c = r;
+	}
+	else
+	{
+		e->b = sub_10117ae0();
+		e->c = t + sub_10117ae0();
+		e->a = *(int *)&t;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b50a0 size=0x6
 namespace lifted {
 extern char g_104a2178;
