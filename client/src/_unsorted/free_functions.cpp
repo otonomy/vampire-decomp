@@ -128954,6 +128954,79 @@ int CFeatWeight1014b::sub_1014b6b0(CFeatChar1014b *pChar)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014b6f0 size=0x172
+#include <stdio.h>
+#include <string.h>
+#pragma intrinsic(strlen)
+
+struct CharStatView_1014b6f0;
+
+struct TraitEntry_1014b6f0
+{
+	int m0, m4, m8, mc;
+	const char *sub_10160740();
+};
+
+class CFeatCost_1014b6f0
+{
+public:
+	int m_unk0, m_unk4, m_unk8, m_unkc;
+	int m_unk10;
+	const char *m_pszName;
+	int m_id;
+	int m_nA;
+	TraitEntry_1014b6f0 *m_pA;
+	int m_nB;
+	TraitEntry_1014b6f0 *m_pB;
+
+	int sub_1014b3b0(CharStatView_1014b6f0 *pChar);
+	int sub_1014b580(CharStatView_1014b6f0 *pChar);
+	void sub_1014b6f0(CharStatView_1014b6f0 *pChar);
+};
+
+int CFeatCost_1014b6f0::sub_1014b580(CharStatView_1014b6f0 *pChar)
+{
+	return 0;
+}
+void sub_1015fbb0(const char *psz);
+extern char g_102de300[];
+
+// TARGET: CFeatCost_1014b6f0::sub_1014b6f0
+void CFeatCost_1014b6f0::sub_1014b6f0(CharStatView_1014b6f0 *pChar)
+{
+	if (pChar)
+	{
+		char buf[0x80];
+		TraitEntry_1014b6f0 *p = m_pA;
+		sprintf(buf, "%s<%d> ( ", m_pszName ? m_pszName : g_102de300, m_id);
+		int i;
+		for (i = 0; i < m_nA; i++, p++)
+		{
+			int len = strlen(buf);
+			if (i < m_nA - 1 || m_nB > 0)
+				sprintf(buf + len, "%s + ", p->sub_10160740());
+			else
+				sprintf(buf + len, "%s ", p->sub_10160740());
+		}
+		TraitEntry_1014b6f0 *q = m_pB;
+		for (i = 0; i < m_nB; i++, q++)
+		{
+			int len = strlen(buf);
+			if (i < m_nB - 1)
+				sprintf(buf + len, "<%s> + ", q->sub_10160740());
+			else
+				sprintf(buf + len, "<%s> ", q->sub_10160740());
+		}
+		int len = strlen(buf);
+		if (m_nB == 0)
+			sprintf(buf + len, "):\t%d\n", sub_1014b3b0(pChar));
+		else
+			sprintf(buf + len, "):\t%d + <%d>\n", sub_1014b3b0(pChar), sub_1014b580(pChar));
+		sub_1015fbb0(buf);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014b870 size=0x238
 #include "CFeatList.h"
 #include "CUnknown1014ada0.h"
