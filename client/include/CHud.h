@@ -16,6 +16,7 @@ public:
 	int m_HudListSize;
 	CHudElement *sub_100f0ed0(const char *pName);
 	CHudElement *FindElement(const char *pName);	// 0x100f0ed0 (SDK name)
+	int sub_100f1330(bool a);
 	void sub_100f0860();
 	void sub_100f08d0();
 	bool sub_100f10d0(int mask);
