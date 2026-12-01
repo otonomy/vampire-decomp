@@ -73048,6 +73048,35 @@ int sub_100cc070(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cc0b0 size=0xd6
+#include "C_BaseEntity.h"
+#include "C_World.h"
+#include "CClientEntityList.h"
+#include "CInput.h"
+
+struct CClientThinkList_100d0140 { void sub_100d0140(); };
+extern CClientThinkList_100d0140 g_104a6d28;
+CClientEntityList &sub_1009e230();
+C_World *sub_100ca9c0();
+
+void sub_100cc0b0()
+{
+	input->vfunc28();
+	g_104a6d28.sub_100d0140();
+
+	for (CBaseHandle e = ClientEntityList().FirstHandle(); e != CBaseHandle(); e = sub_1009e230().NextHandle(e))
+	{
+		C_BaseEntity *ent = sub_1009e230().sub_100d0dc0(e);
+		if (ent)
+			ent->vfunc62();
+	}
+
+	C_World *w = sub_100ca9c0();
+	if (w)
+		w->sub_100ca750();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cc2e0 size=0xba
 #include "CUtlLinkedList16.h"
 struct Node100cc2e0 { char m_data[12]; unsigned short m_Previous; unsigned short m_Next; };
