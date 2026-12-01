@@ -147291,6 +147291,29 @@ bool CUnk10166dd0::sub_10166b50(CUnk10166dd0 *other)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10166ba0 size=0x5f
+#include "vgui2__CGrid.h"
+#include "vgui2__CGridEntry.h"
+struct CUnknown101a9950 { int sub_101a9950(int, int, int, int); };
+
+void vgui2::CGrid::sub_10166ba0()
+{
+	int x, y;
+	for (x = 0; x < m_unk5c_a; x++)
+	{
+		for (y = 0; y < m_unk60; y++)
+		{
+			::CGridEntry *pEntry = (::CGridEntry *)sub_10166d90(x, y);
+			if (pEntry->m_pPanel)
+			{
+				((CUnknown101a9950 *)pEntry->m_pPanel)->sub_101a9950(m_ColumnWidths[x], m_RowHeights[y], m_Widths[x], m_Heights[y]);
+			}
+		}
+	}
+	*(bool *)&m_p58 = false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10166c00 size=0x24
 struct S10166c00 {
 	char pad[0x60]; int m_n; int m_unk64; int m_c; int m_unk6c; int *m_b; int m_unk74; int *m_a;

@@ -9258,6 +9258,7 @@
 0x10166ac0 func   ?sub_10166ac0@CGrid@vgui2@@QAEXXZ vgui2::CGrid::sub_10166ac0
 0x10166af0 func   ?sub_10166af0@CUnknown10166af0@@QAE_NHHPAH000@Z CUnknown10166af0::sub_10166af0
 0x10166b50 func   ?sub_10166b50@CUnk10166dd0@@QAE_NPAU1@@Z CUnk10166dd0::sub_10166b50
+0x10166ba0 func   ?sub_10166ba0@CGrid@vgui2@@QAEXXZ vgui2::CGrid::sub_10166ba0
 0x10166c00 func   ?sub_10166c00@S10166c00@@QAEHXZ S10166c00::sub_10166c00
 0x10166c30 func   ?vfunc98@CGrid@vgui2@@UAEXXZ vgui2::CGrid::vfunc98
 0x10166d20 func   ?sub_10166d20@@YGHHDHFFFF@Z sub_10166d20
