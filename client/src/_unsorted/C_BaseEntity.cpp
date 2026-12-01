@@ -990,6 +990,22 @@ int C_BaseEntity::DrawModel(int flags, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009ff80 size=0x27
+#include "C_BaseEntity.h"
+bool C_BaseEntity::SetupBones(matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4)
+{
+	if (a4)
+	{
+		float *p = (float *)a4;
+		const float *s = (const float *)((char *)this + 0x23c);
+		p[0] = s[0];
+		p[1] = s[1];
+		p[2] = s[2];
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009fff0 size=0x1e3
 #include "C_BaseEntity.h"
 #include "engineclient.h"
