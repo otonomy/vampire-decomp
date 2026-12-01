@@ -7282,6 +7282,7 @@
 0x10120e90 func   ?vfunc1@CPrediction@@UAEXXZ CPrediction::vfunc1
 0x10120ed0 func   ?vfunc2@CPrediction@@UAEXXZ CPrediction::vfunc2
 0x10120ee0 func   ?sub_10120ee0@CPrediction@@QAEXH@Z CPrediction::sub_10120ee0
+0x10121760 func   ?sub_10121760@@YAXPBD0H_NEEE0@Z sub_10121760
 0x10121850 func   ?sub_10121850@@YAX_N000AAH111@Z sub_10121850
 0x10121920 func   ?sub_10121920@@YAXXZ sub_10121920
 0x101219a0 func   ?sub_101219a0@@YAXXZ sub_101219a0

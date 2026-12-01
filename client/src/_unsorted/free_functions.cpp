@@ -106245,6 +106245,38 @@ void CPrediction::sub_10120ee0(int commands_acknowledged)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10121760 size=0xe8
+#include "utlvector.h"
+#include "Tier1.h"
+
+struct PEntry {
+    char m_szName[0x80];
+    bool m_b80;
+    char m_szDesc[0x80];
+    unsigned char m_b101;
+    unsigned char m_b102;
+    unsigned char m_b103;
+};
+
+extern CUtlVector<PEntry> g_104e160c;
+
+// TARGET: sub_10121760
+void sub_10121760(const char *a1, const char *a2, int a3, bool a4, unsigned char a5, unsigned char a6, unsigned char a7, const char *a8)
+{
+    if (!a2)
+        return;
+
+    PEntry &p = g_104e160c[g_104e160c.AddMultipleToTail(1)];
+    int (*pfn)(char *, int, const char *, ...) = g_101e3190;
+    pfn(p.m_szName, sizeof(p.m_szName), "%s", a1);
+    p.m_b80 = a4;
+    pfn(p.m_szDesc, sizeof(p.m_szDesc), "%s %s", a2, a8);
+    p.m_b101 = a6;
+    p.m_b102 = a7;
+    p.m_b103 = a5;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10121850 size=0xc9
 void sub_10121850(bool a0, bool a1, bool a2, bool a3, int &r, int &g, int &b, int &a)
 {
