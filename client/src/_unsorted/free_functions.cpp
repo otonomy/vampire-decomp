@@ -153815,6 +153815,50 @@ void Foo_1017f470::sub_1017f470(int a, int b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1017f5b0 size=0x52
+struct StatEntry
+{
+	int m_nValue;	// 0x00
+	int m_unk4;	// 0x04
+};
+
+struct StatsData
+{
+	char m_pad[0x80];
+	StatEntry m_entries[8];
+};
+
+extern StatsData *g_105fb6e4;
+
+struct StatThing
+{
+	int m_value;	// 0x00
+	int sub_1017f5b0();
+};
+
+// TARGET: StatThing::sub_1017f5b0
+int StatThing::sub_1017f5b0()
+{
+	int start = 0;
+	int count = 0;
+	switch (m_value)
+	{
+	case 0: start = 0; count = 3; break;
+	case 1: start = 3; count = 3; break;
+	case 2: start = 6; count = 1; break;
+	}
+	StatsData *p = g_105fb6e4;
+	int total = 0;
+	if (p)
+	{
+		count += start;
+		for (int i = start; i < count; i++)
+			total += p->m_entries[i].m_nValue;
+	}
+	return total;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017f610 size=0x2d
 struct V1017 { int sub_1017dc00(); };
 struct ScoreV { void sub_1017f1d0(); };
