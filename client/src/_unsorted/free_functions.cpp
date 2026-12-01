@@ -161012,6 +161012,232 @@ bool CViewRender::sub_1019fea0(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a03a0 size=0xae8
+#include "engineclient.h"
+#include "CViewRender.h"
+#include "ConVar.h"
+#include "CInput.h"
+#include "C_BasePlayer.h"
+#include "ScopeTrace.h"
+#include <math.h>
+
+struct MeshView_101a03a0
+{
+	virtual void LockMesh(int numVerts, int numIndices, void *desc);
+	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void SetPrimitiveType(int type);
+	virtual void v11();
+	virtual void Draw(int firstIndex, int numIndices);
+};
+
+struct MeshBuilder_101a03a0
+{
+	int m_VertexSize_Position;	// 0x00
+	int m_VertexSize_BoneWeight;
+	int m_VertexSize_BoneMatrixIndex;
+	int m_VertexSize_Normal;	// 0x0c
+	int m_VertexSize_Color;	// 0x10
+	int m_VertexSize_Specular;
+	int m_VertexSize_TexCoord[4];	// 0x18
+	int m_unk28[(0x80 - 0x28) / 4];
+	MeshView_101a03a0 *m_pMesh;	// 0x80
+	bool m_b84;
+	int m_NumVerts;	// 0x88
+	int m_NumIndices;	// 0x8c
+	int m_NumVertices;	// 0x90
+	int m_n94;
+	int m_CurrentVertex;	// 0x98
+	int m_n9c;
+	int m_Type;	// 0xa0
+	bool m_GenerateIndices;	// 0xa4
+	float *m_pCurrPosition;	// 0xa8
+	float *m_pCurrNormal;	// 0xac
+	float *m_pCurrTexCoord[4];	// 0xb0
+	unsigned char *m_pCurrColor;	// 0xc0
+
+	MeshBuilder_101a03a0()
+	{
+		m_pMesh = 0;
+		m_NumVerts = 0; m_NumIndices = 0; m_NumVertices = 0; m_n94 = 0; m_CurrentVertex = 0; m_n9c = 0;
+		m_GenerateIndices = false;
+	}
+
+	void sub_100421f0(int type, int numPrimitives);
+	void sub_100422e0();
+	void sub_100319d0(float x, float y, float z);
+	void sub_10042960(int r, int g, int b, int a);
+	void sub_10005230();
+	void sub_10041c90(int a, int b);
+
+	void Begin(MeshView_101a03a0 *pMesh, int type, int numPrimitives)
+	{
+		m_pMesh = pMesh;
+		m_b84 = false;
+		sub_100421f0(type, numPrimitives);
+		m_n94 = 0;
+		m_NumVertices = 0;
+		m_GenerateIndices = true;
+		m_Type = type;
+		m_pMesh->SetPrimitiveType(2);
+		m_pMesh->LockMesh(m_NumVerts, m_NumIndices, this);
+		sub_100422e0();
+	}
+	void Position3f(float x, float y, float z)
+	{
+		float *pDst = m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+	void Color4ub(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+	{
+		int col = b | (g << 8) | (r << 16) | (a << 24);
+		*(int *)m_pCurrColor = col;
+	}
+	void AdvanceVertex()
+	{
+		if (++m_CurrentVertex > m_NumVertices)
+			m_NumVertices = m_CurrentVertex;
+		m_pCurrPosition = (float *)((char *)m_pCurrPosition + m_VertexSize_Position);
+		m_pCurrNormal = (float *)((char *)m_pCurrNormal + m_VertexSize_Normal);
+		m_pCurrTexCoord[0] = (float *)((char *)m_pCurrTexCoord[0] + m_VertexSize_TexCoord[0]);
+		m_pCurrTexCoord[1] = (float *)((char *)m_pCurrTexCoord[1] + m_VertexSize_TexCoord[1]);
+		m_pCurrTexCoord[2] = (float *)((char *)m_pCurrTexCoord[2] + m_VertexSize_TexCoord[2]);
+		m_pCurrTexCoord[3] = (float *)((char *)m_pCurrTexCoord[3] + m_VertexSize_TexCoord[3]);
+		m_pCurrColor += m_VertexSize_Color;
+	}
+	void End(bool a, bool b) { sub_10041c90(a, b); }
+};
+
+extern ConVar g_10618ea8;
+extern ConVar g_106195c0;
+extern ConVar g_10618e60;
+extern ConVar g_10618a28;
+
+bool CViewRender::sub_101a03a0(const CViewSetup &view)
+{
+	ScopeTrace st("CViewRender::DrawCinematicBars", g_102de300);
+	float &flBars = *(float *)((char *)this + 0x450);
+
+	if (!C_BasePlayer::GetLocalPlayer())
+	{
+		flBars = 0;
+		return false;
+	}
+
+	float target = g_10618ea8.GetFloat();
+	if (target < 0.0f)
+		target = input->vfunc52();
+
+	bool bResult = false;
+	float speed = g_106195c0.GetFloat();
+	float delta = engine->vfunc41(1) / speed;
+	if (target >= flBars)
+	{
+		flBars += delta;
+		if (flBars > target)
+			flBars = target;
+	}
+	else
+	{
+		flBars -= delta;
+		if (flBars < target)
+			flBars = target;
+		bResult = true;
+	}
+
+	if (flBars <= 0.0f)
+		return false;
+	if (flBars > 1.0f)
+		flBars = 1.0f;
+
+	float flScreenHeight = view.width * 0.5625;
+	float barH = (view.height - flScreenHeight) * 0.5f;
+	if (barH <= 0.0f)
+		return false;
+
+	float alpha = g_10618e60.GetFloat();
+	float top = (1.0f - alpha) * barH * pow(flBars, g_10618a28.GetFloat());
+	float top2 = pow(flBars, 1.0 / g_10618a28.GetFloat()) * barH;
+
+	const void *pMaterial = (const void *)vfunc34();
+	materials->Bind(pMaterial, 0);
+	MeshView_101a03a0 *pMesh = (MeshView_101a03a0 *)materials->GetDynamicMesh(true, 0, 0, 0);
+
+	MeshBuilder_101a03a0 meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.Position3f(0, 0, 0);
+	meshBuilder.Color4ub(0, 0, 0, 255);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(view.width, 0, 0);
+	meshBuilder.Color4ub(0, 0, 0, 255);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(view.width, top, 0);
+	meshBuilder.Color4ub(0, 0, 0, 255);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(0, top, 0);
+	meshBuilder.Color4ub(0, 0, 0, 255);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(0, top, 0);
+	meshBuilder.Color4ub(0, 0, 0, 255);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(view.width, top, 0);
+	meshBuilder.Color4ub(0, 0, 0, 255);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(view.width, top2, 0);
+	meshBuilder.Color4ub(0, 0, 0, 0);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.sub_100319d0(0, top2, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 0);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(0, view.height - top2, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 0);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(view.width, view.height - top2, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 0);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(view.width, view.height - top, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 255);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(0, view.height - top, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 255);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(0, view.height - top, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 255);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(view.width, view.height - top, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 255);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(view.width, view.height, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 255);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100319d0(0, view.height, 0);
+	meshBuilder.sub_10042960(0, 0, 0, 255);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.End(false, false);
+	pMesh->Draw(-1, 0);
+	return bResult;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a0e90 size=0x8c
 #include "CUtlVector4.h"
 extern void *(*g_101e3100)(int);
