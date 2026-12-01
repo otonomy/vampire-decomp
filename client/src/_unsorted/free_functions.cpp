@@ -152941,6 +152941,7 @@ void sub_10188590(PanelBase *parent, TextEntryProxy **out, const char *name, int
 #include "QuestLogPanel.h"
 #include "VQQuestButton.h"
 #include "vgui2__Label.h"
+#include "VAnarchyLabel.h"
 #include "CHUDSprite.h"
 #include "StatOwner2.h"
 #include <stdio.h>
@@ -152963,7 +152964,7 @@ struct Obj_101ac830 { Scheme_10188730 *sub_101ac830(); };
 
 struct InfoText_10188730
 {
-    vgui2::Label *sub_10170e70(vgui2::Panel *parent, const char *name, const char *text, int flags);
+    VAnarchyLabel *sub_10170e70(vgui2::Panel *parent, const char *name, const char *text, int flags);
 };
 
 struct QuestButton_10188730
@@ -153026,7 +153027,7 @@ void QuestLogPanel::sub_10188730()
     g_105fb878++;
 
     void *mem = vgui2::Panel::operator new(0xc4);
-    vgui2::Label *info = mem ? ((InfoText_10188730 *)mem)->sub_10170e70(this, "ActiveF", "ActiveF", 0) : NULL;
+    VAnarchyLabel *info = mem ? ((InfoText_10188730 *)mem)->sub_10170e70(this, "ActiveF", "ActiveF", 0) : NULL;
     CM(vgui2::Label *, 0x98) = info;
     info->vfunc118(font);
     info->vfunc108("");
