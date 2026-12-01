@@ -85898,6 +85898,25 @@ int CChatLineGroupView::sub_100f1ee0(int width, const char *text, int len)
 #pragma optimize("", on)
 // END FUNCTION
 
+// FUNCTION: 0x100f1fb0 size=0x53
+#include <stdarg.h>
+#include "CChatLineGroupView.h"
+
+extern "C" int __cdecl vsprintf(char *, const char *, va_list);
+
+#pragma optimize( "", off )
+void sub_100f1fb0(CChatLineGroupView *pThis, const char *fmt, ...)
+{
+	va_list marker;
+	char buffer[4096];
+	va_start(marker, fmt);
+	vsprintf(buffer, fmt, marker);
+	va_end(marker);
+	pThis->sub_100f2060(230, 230, 255, buffer);
+}
+#pragma optimize( "", on )
+// END FUNCTION
+
 // FUNCTION: 0x100f2010 size=0x50
 #include <stdarg.h>
 #include "CChatLineGroupView.h"
