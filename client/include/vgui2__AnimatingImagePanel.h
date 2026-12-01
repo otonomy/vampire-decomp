@@ -2,6 +2,8 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "vgui2__Panel.h"
+#include "utlvector.h"
+#define m_i70 m_Vec64.m_Size
 
 namespace vgui2
 {
@@ -10,9 +12,8 @@ class AnimatingImagePanel : public vgui2::Panel
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // moved from vgui2::Panel (class-sizes push-down)
     void *m_p58;
-    union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
-    int m_i70;
-    int m_i74;
+    int m_unk5c[(0x64 - 0x5c) / 4];
+    CUtlVector<int> m_Vec64;
     int m_unk78;
     int m_w7c;
     int m_h80;
@@ -42,6 +43,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     char m_c0ee;
     char m_c0ef;
     int m_unk0f0[(0x170 - 0xf0) / 4];
+    AnimatingImagePanel(Panel *p, const char *n) : Panel(p, n) {}
     // the base slots the game's vtable fills with AnimatingImagePanel's own function
     virtual void vfunc75(int);
     virtual int vfunc76(int);
