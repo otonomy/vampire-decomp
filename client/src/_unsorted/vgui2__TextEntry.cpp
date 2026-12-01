@@ -1787,6 +1787,43 @@ int vgui2::TextEntry::vfunc111()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101afc30 size=0x60
+#include "vgui2__TextEntry.h"
+
+int vgui2::TextEntry::sub_101afbf0()
+{
+	int count = *(int *)((char *)this + 0x64);
+	int i;
+	for (i = 0; i < count; i++)
+	{
+		int v = (i >= 0 && i < *(int *)((char *)this + 0x64)) ? (*(int **)((char *)this + 0x6c))[i] : 0;
+		if (*(int *)((char *)this + 0x70) < v)
+			break;
+	}
+	if (*((char *)this + 0x75) && *(int *)((char *)this + 0x70) != *(int *)((char *)this + 0x58))
+		i--;
+	return i;
+}
+
+// TARGET: vgui2::TextEntry::vfunc112
+void vgui2::TextEntry::vfunc112()
+{
+	vfunc165();
+	if (*((char *)this + 0x74))
+	{
+		if (sub_101afbf0() - 1 == 0)
+		{
+			*((char *)this + 0x75) = 1;
+			return;
+		}
+		(*(int *)((char *)this + 0x70))--;
+	}
+	int cx, cy;
+	vfunc159(*(int *)((char *)this + 0x70), &cx, &cy);
+	vfunc136(sub_101afbf0() - 1, cx);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101afc90 size=0x85
 #include "vgui2__TextEntry.h"
 // TARGET: vgui2::TextEntry::vfunc113
