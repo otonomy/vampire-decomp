@@ -169668,6 +169668,28 @@ int PV::sub_101ab130()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab170 size=0x2d
+struct IPanel_101ab170
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(int vpanel, int a, int b);
+};
+IPanel_101ab170 *sub_101ac900();
+
+struct PV
+{
+	virtual int vfunc0();
+	int sub_101ab1a0();
+	void sub_101ab170(int a);
+};
+
+// TARGET: PV::sub_101ab170
+void PV::sub_101ab170(int a)
+{
+	sub_101ac900()->v4(vfunc0(), a, sub_101ab1a0());
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab1a0 size=0x32
 #include "vgui2__Panel.h"
 struct IPanelView {
