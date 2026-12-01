@@ -5697,6 +5697,7 @@
 0x100d8360 func   ?vfunc3@CShadowModelProxy@@QAEPAXD@Z CShadowModelProxy::vfunc3
 0x100d8380 func   ?sub_100d8380@CUnknown100d8380@@QAEXXZ CUnknown100d8380::sub_100d8380
 0x100d8390 func   ?vfunc0@CShadowModelProxy@@UAE_NPAX0@Z CShadowModelProxy::vfunc0
+0x100d84a0 func   ?vfunc1@CShadowModelProxy@@UAEXH@Z CShadowModelProxy::vfunc1
 0x100d8530 func   ?sub_100d8530@@YAHXZ sub_100d8530
 0x100d8550 func   ?sub_100d8550@CUtlMultiList16@@QAEXHH@Z CUtlMultiList16::sub_100d8550
 0x100d8620 func   ?sub_100d8620@ShadowArray_100d8620@@QAEPAUShadow240@@I@Z ShadowArray_100d8620::sub_100d8620
