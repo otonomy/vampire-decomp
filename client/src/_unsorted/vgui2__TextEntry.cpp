@@ -169,6 +169,45 @@ int vgui2::TextEntry::vfunc137(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101acf10 size=0x131
+#include "vgui2__TextEntry.h"
+struct IVInput_101acf10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual bool v5(int); virtual void v6(); virtual bool v7(int); virtual void v8(); virtual void v9(); virtual bool v10(int); };
+struct IVSurface_101acf10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual int v63(int); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(int *, int *); };
+IVInput_101acf10 *sub_101ac8b0();
+IVSurface_101acf10 *sub_101ac8d0();
+struct TEView_101acf10 { char pad[0xb0]; char m_b0b0; char pad2[0x124 - 0xb1]; int m_font; };
+void vgui2::TextEntry::vfunc81()
+{
+	TEView_101acf10 *v = (TEView_101acf10 *)this;
+	if (v->m_b0b0) {
+		vfunc157();
+		v->m_b0b0 = 0;
+	}
+	bool mouseRightClicked = sub_101ac8b0()->v5(1);
+	bool mouseRightUp = sub_101ac8b0()->v10(1);
+	bool mouseRightDown = sub_101ac8b0()->v7(1);
+	if (mouseRightClicked || mouseRightDown || mouseRightUp) {
+		int start, end;
+		if (vfunc158((int)&start, (int)&end)) {
+			int startX, startY;
+			vfunc159(start, &startX, &startY);
+			int endX, endY;
+			vfunc159(end, &endX, &endY);
+			int cursorY, cursorX;
+			sub_101ac8d0()->v72(&cursorX, &cursorY);
+			vfunc27(&cursorX, &cursorY);
+			if ((startX < cursorX) && (endX > cursorX)) {
+				endY += sub_101ac8d0()->v63(v->m_font);
+				if ((startY < cursorY) && (endY > cursorY))
+					return;
+			}
+		}
+	}
+	vfunc124();
+	vfunc5();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ad120 size=0x23f
 #include "vgui2__TextEntry.h"
 
