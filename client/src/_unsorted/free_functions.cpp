@@ -62725,6 +62725,72 @@ void __cdecl sub_100b13d0(Vector &outPos, Vector &outRight, Vector &outUp, Parti
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b14c0 size=0xf2
+#include "Vector.h"
+
+struct CRenderObj
+{
+    virtual void *v0() = 0;
+    virtual Vector *v1() = 0;
+};
+
+struct CAnimView
+{
+    char pad0[0x428];
+    int m_n428;
+    float m_fl42c;
+    float m_fl430;
+    float m_fl434;
+    float m_fl438;
+    int m_n43c;
+    char pad440[0x470 - 0x440];
+    char *m_p470;
+    char pad474[0x47c - 0x474];
+    int m_n47c;
+};
+
+struct CRenderColor
+{
+    float r, g, b;
+    int m_pad0c;
+    float a;
+    int m_pad14;
+    int m_pad18;
+    int m_pad1c;
+    int m_n20;
+    int m_pad24;
+    int m_n28;
+};
+
+// TARGET: sub_100b14c0
+void sub_100b14c0(Vector *pOrigin, Vector *pForward, Vector *pRight, CRenderColor *pColor, bool bFlag, int, CAnimView *pEnt)
+{
+    if (pEnt->m_n47c < 1)
+    {
+        *pOrigin = *((CRenderObj *)((char *)pEnt + 4))->v1();
+        return;
+    }
+
+    if (bFlag)
+    {
+        *pOrigin = *(Vector *)(pEnt->m_p470 + 0x10);
+        pForward->x = *(float *)(pEnt->m_p470 + 0x34);
+        pForward->y = *(float *)(pEnt->m_p470 + 0x44);
+        pForward->z = *(float *)(pEnt->m_p470 + 0x54);
+        pRight->x = *(float *)(pEnt->m_p470 + 0x38);
+        pRight->y = *(float *)(pEnt->m_p470 + 0x48);
+        pRight->z = *(float *)(pEnt->m_p470 + 0x58);
+    }
+
+    pColor->r = pEnt->m_fl42c * 255.0f;
+    pColor->g = pEnt->m_fl430 * 255.0f;
+    pColor->b = pEnt->m_fl434 * 255.0f;
+    pColor->a = pEnt->m_fl438 * 255.0f;
+    pColor->m_n28 = pEnt->m_n428;
+    pColor->m_n20 = pEnt->m_n43c;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b19a0 size=0xf9
 #include "ehandle.h"
 #include "CBaseHandle.h"

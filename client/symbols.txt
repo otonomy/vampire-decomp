@@ -4737,6 +4737,7 @@
 0x100b1230 func   ?sub_100b1230@@YAXPAVVector@@HHPAUOutS@@HHPAUEnt7@@@Z sub_100b1230
 0x100b1330 func   ?sub_100b1330@@YAXPAUVecX@@HHPAUOutX@@HHPAUEntX@@@Z sub_100b1330
 0x100b13d0 func   ?sub_100b13d0@@YAXAAVVector@@00PAUParticleOut@@HHPAUParticleEntity2@@@Z sub_100b13d0
+0x100b14c0 func   ?sub_100b14c0@@YAXPAVVector@@00PAUCRenderColor@@_NHPAUCAnimView@@@Z sub_100b14c0
 0x100b19a0 func   ?sub_100b19a0@@YAXPAXHH0EH0@Z sub_100b19a0
 0x100b1aa0 func   ?sub_100b1aa0@@YAXPAVVector@@HHPAMDHPAUEnt100b1aa0@@@Z sub_100b1aa0
 0x100b1b40 func   ?sub_100b1b40@@YAXPAVVector@@HHPAUParticle_100b1b40@@_NHPAUCEmitterReal_100b1b40@@@Z sub_100b1b40
