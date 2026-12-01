@@ -1,6 +1,19 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x1010d460 size=0x58
+#include "CLinearRampProxy.h"
+// TARGET: CLinearRampProxy::vfunc0
+bool CLinearRampProxy::vfunc0(void *pMaterial, void *pKeyValues)
+{
+	if (!CResultProxy::vfunc0(pMaterial, pKeyValues))
+		return false;
+	if (!m_flRate.sub_100e3140(pMaterial, pKeyValues, "rate", 1.0f))
+		return false;
+	return m_flInitialValue.sub_100e3140(pMaterial, pKeyValues, "initialValue", 0.0f) ? true : false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010d4c0 size=0x4d
 #include "engineclient.h"
 #include "CLinearRampProxy.h"
