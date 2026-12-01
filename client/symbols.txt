@@ -7422,6 +7422,7 @@
 0x10128ad0 func   ?sub_10128ad0@CUnknown10128ad0@@QAEHXZ CUnknown10128ad0::sub_10128ad0
 0x10128ae0 func   ?sub_10128ae0@Obj10128ae0@@QAEXM@Z Obj10128ae0::sub_10128ae0
 0x10128b20 func   ?sub_10128b20@CUnknown10128b20@@QAEMXZ CUnknown10128b20::sub_10128b20
+0x10128b30 func   ?sub_10128b30@Obj10128b30@@QAEXMPAX@Z Obj10128b30::sub_10128b30
 0x10128b50 func   ?sub_10128b50@CUnknown10128b50@@QAEHH@Z CUnknown10128b50::sub_10128b50
 0x10128b60 func   ?sub_10128b60@CUnknown10249470@@QAEHH@Z CUnknown10249470::sub_10128b60
 0x10128b80 func   ?vfunc0@CBaseRopePhysics@@UAEXPAUCRopeNode@@HPAVVector@@@Z CBaseRopePhysics::vfunc0

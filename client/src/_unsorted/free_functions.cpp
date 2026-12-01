@@ -108449,6 +108449,27 @@ float CUnknown10128b20::sub_10128b20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10128b30 size=0x17
+struct Obj10128b30 {
+	int m0, m4, m8, mc, m10;
+	float m14, m18;
+	void sub_10128ae0(float);
+	void sub_10128b50(void *);
+	void sub_10128b30(float a, void *b);
+};
+void Obj10128b30::sub_10128ae0(float a)
+{
+	if (a > 0.0f) { m14 = a; m18 = a * a; }
+	else { m14 = 0.0f; m18 = 0.0f * 0.0f; }
+}
+// TARGET: Obj10128b30::sub_10128b30
+void Obj10128b30::sub_10128b30(float a, void *b)
+{
+	sub_10128ae0(a);
+	sub_10128b50(b);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10128b50 size=0xa
 struct CUnknown10128b50 { int sub_10128b50(int); };
 int CUnknown10128b50::sub_10128b50(int a0)
