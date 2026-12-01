@@ -36,6 +36,57 @@ int C_BaseAnimating::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008f3c0 size=0x1e0
+#include "vector.h"
+#include "C_BaseAnimating.h"
+#include "CUtlMemory76.h"
+#include <string.h>
+inline void ClearBounds3(Vector &mins, Vector &maxs)
+{
+	mins.x = 3.402823466e+38F;
+	mins.y = 3.402823466e+38F;
+	mins.z = 3.402823466e+38F;
+	maxs.x = -3.402823466e+38F;
+	maxs.y = -3.402823466e+38F;
+	maxs.z = -3.402823466e+38F;
+}
+#define I(off) (*(int *)((char *)this + (off)))
+#define B(off) (*(char *)((char *)this + (off)))
+#define FL(off) (*(float *)((char *)this + (off)))
+#define V(off) (*(Vector *)((char *)this + (off)))
+// TARGET: C_BaseAnimating::C_BaseAnimating
+C_BaseAnimating::C_BaseAnimating()
+{
+	I(0x634) = -1;
+	I(0x638) = -1;
+	I(0x6ac) = 0;
+	I(0x6b0) = 0;
+	memset((char *)this + 0x66c, 0, 16);
+	memset((char *)this + 0x65c, 0, 16);
+	I(0x6e0) = -1;
+	I(0x6dc) = -1;
+	I(0x658) = -1;
+	I(0x6b4) = 0;
+	B(0x6d4) = 0;
+	I(0x6d8) = 0;
+	B(0x6b8) = 0;
+	B(0x6a8) = 0;
+	I(0x524) = 0;
+	I(0x528) = 0;
+	for (int k = 0; k < 4; k++) {
+		I(0x52c + k * 4) = -2;
+		I(0x53c + k * 4) = 0;
+		I(0x54c + k * 4) = 0;
+	}
+	I(0x708) = 0;
+	I(0x404) = (int)this;
+	FL(0x41c) = -3.402823466e+38F;
+	I(0x73c) = -2;
+	ClearBounds3(V(0x740), V(0x74c));
+	ClearBounds3(V(0x758), V(0x764));
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008f5a0 size=0x1e
 #include "C_BaseAnimating.h"
 
