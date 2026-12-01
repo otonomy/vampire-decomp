@@ -172520,6 +172520,50 @@ struct VBig { V10(0) V10(1) V10(2) V10(3) V10(4) V10(5) V10(6) V10(7) V10(8) V10
 bool VBig::sub_101affb0(int a) { int local; s159(a, &a, &local); return a <= 0; }
 // END FUNCTION
 
+// FUNCTION: 0x101b02f0 size=0x95
+struct Vec2 {
+	int a; int b; int m_Size; int c; int *m_pData;
+	int Count() { return m_Size; }
+	bool IsValidIndex(int i) { return i >= 0 && i < m_Size; }
+	int operator[](int i) { if (IsValidIndex(i)) return m_pData[i]; return 0; }
+};
+struct TEV2 {
+	char pad[0x58]; int m58; Vec2 v; int m70; char m74;
+	bool sub_101afaf0(int);
+	int sub_101b02f0();
+};
+bool TEV2::sub_101afaf0(int val)
+{
+	for (int i = 0; i < v.Count(); i++) {
+		if (val == v[i]) return true;
+	}
+	return false;
+}
+// TARGET: ?sub_101b02f0@TEV2@@QAEHXZ
+int TEV2::sub_101b02f0()
+{
+	int i;
+	if (sub_101afaf0(m70)) {
+		for (i = 0; i < v.Count() - 1; ++i) {
+			if (m70 == v[i]) break;
+		}
+		if (!m74) {
+			if (i == v.Count() - 2)
+				m58;
+			else
+				return v[i + 1];
+		}
+		else
+			return m70;
+	}
+	for (i = 0; i < v.Count() - 1; ++i) {
+		if (m70 < v[i])
+			return v[i];
+	}
+	return m58;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b0650 size=0x58
 #include "vgui2__TextEntry.h"
 
