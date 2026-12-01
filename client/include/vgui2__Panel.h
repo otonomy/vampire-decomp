@@ -59,7 +59,7 @@ public:
 	void sub_101ab4e0(int);
 	void sub_101ac6f0(const char *text);
 	void sub_101ac790();
-	  
+	void sub_101ac7e0();
 	 
 	   
 	void sub_101aaaa0(int);
