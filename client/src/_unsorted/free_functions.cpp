@@ -73602,6 +73602,19 @@ int CClientEntityList::sub_100d0d90(CBaseHandle h)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d0dc0 size=0x27
+#include "CClientEntityList.h"
+struct N100d0dc0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual C_BaseEntity *v6(); };
+struct IV100d0dc0 { virtual void v0(); virtual void v1(); virtual N100d0dc0 *v2(CBaseHandle h); };
+C_BaseEntity *CClientEntityList::sub_100d0dc0(CBaseHandle h)
+{
+	N100d0dc0 *p = ((IV100d0dc0 *)((char *)this + 0x1803c))->v2(h);
+	if (p)
+		return p->v6();
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d0df0 size=0x27
 #include "CClientEntityList.h"
 struct IRes { virtual int v0(); virtual int v1(); virtual int v2(); };
