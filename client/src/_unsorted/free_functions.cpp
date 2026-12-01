@@ -86035,6 +86035,52 @@ Line_100f24e0 *Chat_100f24e0::sub_100f24e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f2510 size=0x86
+#include "CChatLineGroupView.h"
+struct CUnknown100f1850
+{
+	int m_unk[47];
+	float m_flTime;
+	float sub_100f1850();
+};
+struct CUnknown100f1860 { void sub_100f1860(); };
+float CUnknown100f1850::sub_100f1850()
+{
+	return m_flTime;
+}
+// TARGET: CChatLineGroupView::sub_100f2510
+void CChatLineGroupView::sub_100f2510()
+{
+	float best = 100000000.0f;
+	CChatLineView *pBest = 0;
+	for (int i = 0; i < 6; i++)
+	{
+		CChatLineView *p = m_pLines[i];
+		if (p && p->IsVisible())
+		{
+			if (pBest)
+			{
+				if (((CUnknown100f1850 *)p)->sub_100f1850() < best)
+				{
+					pBest = p;
+					best = ((CUnknown100f1850 *)p)->sub_100f1850();
+				}
+			}
+			else
+			{
+				pBest = p;
+				best = ((CUnknown100f1850 *)p)->sub_100f1850();
+			}
+		}
+	}
+	if (!pBest)
+		pBest = m_pLines[0];
+	((CUnknown100f1860 *)pBest)->sub_100f1860();
+	m_b80 = true;
+	m_b81 = true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f25a0 size=0x1
 void sub_100f25a0()
 {
