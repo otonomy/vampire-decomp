@@ -2428,6 +2428,33 @@ bool vgui2::TextEntry::vfunc164(int a1, int a2, int a3, int a4)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b1090 size=0x46
+#include "vgui2__TextEntry.h"
+struct TEVec
+{
+	int m_count; int m4; char *m_pData;
+	char Get(int i)
+	{
+		if (i >= 0 && i < m_count)
+			return m_pData[i];
+		return 0;
+	}
+};
+bool vgui2::TextEntry::vfunc163(void *pText, int *pIndex)
+{
+	if (*((char *)this + 0x8b))
+	{
+		TEVec *v = (TEVec *)((char *)this + 0x58);
+		if (v->Get(*pIndex) == 1)
+		{
+			*pIndex = vfunc171(v, *pIndex, 0, 0);
+			return true;
+		}
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b10e0 size=0x215
 #include "vgui2__TextEntry.h"
 
