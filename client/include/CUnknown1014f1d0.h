@@ -9,4 +9,5 @@ public:
 	~CUnknown1014f1d0();
 	int m_unk00; int m_unk04; int m_unk08; int m_unk0c; int m_unk10;
 	int sub_1014f300();
+	void sub_1014f200(void *pNode);
 };
