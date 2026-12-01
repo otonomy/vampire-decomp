@@ -45882,6 +45882,212 @@ void sub_10082200(IClientEntity *baseentity, CSpriteHandle *psprite, const Vecto
 }
 // END FUNCTION
 
+// FUNCTION: 0x100825b0 size=0x491
+#include "engineclient.h"
+#include "CSpriteHandle.h"
+
+struct MeshDesc_local
+{
+	int m_VertexSize_Position;
+	int m_VertexSize_BoneWeight;
+	int m_VertexSize_BoneMatrixIndex;
+	int m_VertexSize_Normal;
+	int m_VertexSize_Color;
+	int m_VertexSize_Specular;
+	int m_VertexSize_TexCoord[4];
+	int m_VertexSize_TangentS;
+	int m_VertexSize_TangentT;
+	int m_VertexSize_TangentSxT;
+	int m_VertexSize_UserData;
+	int m_ActualVertexSize;
+	int m_FirstVertex;
+	int m_NumBoneWeights;
+	float *m_pPosition;
+	float *m_pBoneWeight;
+	unsigned char *m_pBoneMatrixIndex;
+	float *m_pNormal;
+	unsigned char *m_pColor;
+	unsigned char *m_pSpecular;
+	float *m_pTexCoord[4];
+	float *m_pTangentS;
+	float *m_pTangentT;
+	float *m_pTangentSxT;
+	float *m_pUserData;
+	unsigned short *m_pIndices;
+};
+
+struct IMesh
+{
+	virtual void LockMesh(int numVerts, int numIndices, MeshDesc_local &desc) = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual void v6() = 0;
+	virtual void v7() = 0;
+	virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void SetPrimitiveType(int type) = 0;
+	virtual void v11() = 0;
+	virtual void Draw(int firstIndex = -1, int numIndices = 0) = 0;
+};
+
+class MeshBuilderLocal : private MeshDesc_local
+{
+public:
+	inline MeshBuilderLocal()
+		: m_pMesh(0), m_NumIndices(0), m_NumVertices(0),
+		  m_CurrentVertex(0), m_CurrentIndex(0), m_MaxVertices(0),
+		  m_MaxIndices(0), m_GenerateIndices(false)
+	{
+	}
+
+	inline void Begin(IMesh *pMesh, int type, int numPrimitives)
+	{
+		m_pMesh = pMesh;
+		m_bModify = false;
+		sub_100421f0(type, numPrimitives);
+		m_NumIndices = 0; m_NumVertices = 0;
+		m_GenerateIndices = true;
+		m_Type = type;
+		if ((type == 7) || (type == 6))
+			m_pMesh->SetPrimitiveType(2);
+		else if ((type == 4) || (type == 5))
+			m_pMesh->SetPrimitiveType(1);
+		else
+			m_pMesh->SetPrimitiveType(type);
+		m_pMesh->LockMesh(m_MaxVertices, m_MaxIndices, *this);
+		sub_100422e0();
+	}
+
+	void sub_100421f0(int type, int numPrimitives);	// ComputeNumVertsAndIndices
+	void sub_100422e0();	// Reset
+	void sub_10041c90(bool spewData, bool bDraw);	// End
+	void sub_10005230();	// AdvanceVertex
+	void sub_10041e00(const float *v);	// Position3fv
+	void sub_10031a20(int stage, float s, float t);	// TexCoord2f
+	void sub_100052c0(const unsigned char *rgba);	// Color4ubv
+
+	inline void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+	{
+		pBufferPointer = reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(pBufferPointer) + vertexSize);
+	}
+
+	inline void Position3fv(const float *v)
+	{
+		float *pDst = m_pCurrPosition;
+		*pDst++ = *v++;
+		*pDst++ = *v++;
+		*pDst = *v;
+	}
+
+	inline void TexCoord2f(int stage, float s, float t)
+	{
+		float *pDst = m_pCurrTexCoord[stage];
+		*pDst++ = s;
+		*pDst = t;
+	}
+
+	inline void Color4ub(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+	{
+		int col = b | (g << 8) | (r << 16) | (a << 24);
+		*(int *)m_pCurrColor = col;
+	}
+
+	inline void AdvanceVertex()
+	{
+		if (++m_CurrentVertex > m_NumVertices)
+			m_NumVertices = m_CurrentVertex;
+		IncrementFloatPointer(m_pCurrPosition, m_VertexSize_Position);
+		IncrementFloatPointer(m_pCurrNormal, m_VertexSize_Normal);
+		IncrementFloatPointer(m_pCurrTexCoord[0], m_VertexSize_TexCoord[0]);
+		IncrementFloatPointer(m_pCurrTexCoord[1], m_VertexSize_TexCoord[1]);
+		IncrementFloatPointer(m_pCurrTexCoord[2], m_VertexSize_TexCoord[2]);
+		IncrementFloatPointer(m_pCurrTexCoord[3], m_VertexSize_TexCoord[3]);
+		m_pCurrColor += m_VertexSize_Color;
+	}
+
+private:
+	IMesh *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertices;
+	int m_MaxIndices;
+	int m_NumVertices;
+	int m_NumIndices;
+	mutable int m_CurrentVertex;
+	mutable int m_CurrentIndex;
+	int m_Type;
+	bool m_GenerateIndices;
+	mutable float *m_pCurrPosition;
+	mutable float *m_pCurrNormal;
+	mutable float *m_pCurrTexCoord[4];
+	mutable unsigned char *m_pCurrColor;
+};
+
+void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);	namespace block_100052c0 {
+#pragma auto_inline(off)
+struct CIC {
+	char pad[0xc0]; unsigned int *m_pOut;
+	void sub_100052c0(const unsigned char *c);
+};
+struct V : CIC { void sub_100052c0(const unsigned char *c); };
+void V::sub_100052c0(const unsigned char *c)
+{
+	*m_pOut = (((c[3] << 8 | c[0]) << 8 | c[1]) << 8) | c[2];
+}
+#pragma auto_inline(on)
+}
+// VectorMA, out of line
+
+// DrawSpriteModel_Helper (cl_dll/beamdraw.cpp)
+void sub_100825b0(CSpriteHandle *psprite, const Vector &origin, float scale, int r, int g, int b, int a, const Vector &forward, const Vector &right, const Vector &up)
+{
+	IMesh *pMesh = (IMesh *)materials->GetDynamicMesh(true, 0, 0, 0);
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	unsigned char color[4];
+	color[0] = r;
+	color[1] = g;
+	color[2] = b;
+	color[3] = a;
+
+	meshBuilder.Color4ub(r, g, b, a);
+	meshBuilder.TexCoord2f(0, 0, 1);
+	Vector point;
+	sub_10108fd0(origin, psprite->GetDown() * scale, up, point);
+	sub_10108fd0(point, psprite->GetLeft() * scale, right, point);
+	meshBuilder.Position3fv(point.Base());
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Color4ub(r, g, b, a);
+	meshBuilder.TexCoord2f(0, 0, 0);
+	sub_10108fd0(origin, psprite->GetUp() * scale, up, point);
+	sub_10108fd0(point, psprite->GetLeft() * scale, right, point);
+	meshBuilder.Position3fv(point.Base());
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Color4ub(r, g, b, a);
+	meshBuilder.TexCoord2f(0, 1, 0);
+	sub_10108fd0(origin, psprite->GetUp() * scale, up, point);
+	sub_10108fd0(point, psprite->GetRight() * scale, right, point);
+	meshBuilder.sub_10041e00(point.Base());
+	meshBuilder.sub_10005230();
+
+	((block_100052c0::V *)&(meshBuilder))->sub_100052c0(color);
+	meshBuilder.sub_10031a20(0, 1, 1);
+	sub_10108fd0(origin, psprite->GetDown() * scale, up, point);
+	sub_10108fd0(point, psprite->GetRight() * scale, right, point);
+	meshBuilder.sub_10041e00(point.Base());
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90(false, false);
+	pMesh->Draw();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10082a50 size=0x57c
 #include "engineclient.h"
 #include "Vector.h"
