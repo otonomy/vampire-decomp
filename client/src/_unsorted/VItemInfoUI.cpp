@@ -89,3 +89,7 @@ void VItemInfoUI::sub_10186890()
 	sub_10184860(this);
 }
 // END FUNCTION
+
+// FUNCTION: 0x101869a0 size=0x1
+void sub_101869a0() {}
+// END FUNCTION
