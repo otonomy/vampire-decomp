@@ -24,6 +24,8 @@ public:
 
 	bool IsInList(unsigned short i) const { return i < m_NumAlloced && m_pMemory[i].m_Previous != i; }
 	CUtlLinkedList8Node &InternalElement(unsigned short i) { return m_pMemory[i]; }
+	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+	void ResetDbgInfo() { m_pElements = m_pMemory; }
 
 	void sub_100d3500();
 	void sub_10117d70(int);
