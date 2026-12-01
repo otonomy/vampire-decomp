@@ -1298,6 +1298,16 @@ bool vgui2::Panel::vfunc67()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab270 size=0x1d
+#include "vgui2__Panel.h"
+struct VObj { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void f6(); };
+void vgui2::Panel::vfunc68()
+{
+	if (vfunc31())
+		((VObj *)vfunc31())->f6();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab290 size=0xa
 #include "vgui2__Panel.h"
 int vgui2::Panel::vfunc50(int a0)
