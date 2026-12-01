@@ -601,6 +601,11 @@ int CRestore::vfunc24(float *pValues, int count, int nBytesAvailable)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012b2c0 size=0x11
+#include "CRestore.h"
+int CRestore::sub_1012b2c0(Vector *pValues) { return vfunc25(pValues, 1, 12); }
+// END FUNCTION
+
 // FUNCTION: 0x1012b2e0 size=0x7f
 #include "CRestore.h"
 

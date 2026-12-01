@@ -7446,6 +7446,7 @@
 0x1012b060 func   ?vfunc31@CRestore@@UAEHPAHHH@Z CRestore::vfunc31
 0x1012b150 func   ?sub_1012b150@CSave@@QAEXPBGPAX1PAUtypedescription_t@@@Z CSave::sub_1012b150
 0x1012b280 func   ?vfunc24@CRestore@@UAEHPAMHH@Z CRestore::vfunc24
+0x1012b2c0 func   ?sub_1012b2c0@CRestore@@QAEHPAVVector@@@Z CRestore::sub_1012b2c0
 0x1012b2e0 func   ?vfunc25@CRestore@@UAEHPAVVector@@HH@Z CRestore::vfunc25
 0x1012b360 func   ?vfunc27@CRestore@@UAEHPAXPAHHH@Z CRestore::vfunc27
 0x1012b3d0 func   ?sub_1012b3d0@@YAHXZ sub_1012b3d0
