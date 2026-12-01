@@ -63266,6 +63266,37 @@ void C_EnvParticle::sub_100b02c0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b0460 size=0xde
+#include "C_EnvParticle.h"
+#include "ehandle.h"
+#include "utlvector.h"
+
+struct FollowedElem_t
+{
+	int m_unk00;
+	int m_unk04;
+	int m_unk08;
+	int m_unk0c;
+	int m_unk10[21];
+};
+
+template <> void CUtlMemory<FollowedElem_t>::Grow(int num);	// out of line in the game (0x100b4e30)
+
+// TARGET: C_EnvParticle::sub_100b0460
+void C_EnvParticle::sub_100b0460()
+{
+	C_BaseEntity *pOwner = (C_BaseEntity *)m_hOwner180.Get();
+	if (!pOwner)
+		return;
+	FollowedElem_t elem;
+	if (!pOwner->vfunc116(m_n41c, (int)elem.m_unk10))
+		return;
+	CUtlVector<FollowedElem_t> *pVec = (CUtlVector<FollowedElem_t> *)&m_unk0470[0];
+	pVec->RemoveAll();
+	((CUtlVector<FollowedElem_t> *)&m_unk0470[0])->AddToTail(elem);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b1230 size=0xfc
 #include "Vector.h"
 #include "ehandle.h"
