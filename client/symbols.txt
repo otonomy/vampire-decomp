@@ -5622,6 +5622,7 @@
 0x100d3500 func   ?sub_100d3500@CUtlLinkedList8@@QAEXXZ CUtlLinkedList8::sub_100d3500
 0x100d3550 func   ?sub_100d3550@CUnknown100d3550@@QAEPAV1@HH@Z CUnknown100d3550::sub_100d3550
 0x100d35b0 func   ?sub_100d35b0@CUtlLinkedList12u@@QAEXXZ CUtlLinkedList12u::sub_100d35b0
+0x100d3600 func   ?sub_100d3600@CUtlLinkedList52@@QAEXGG@Z CUtlLinkedList52::sub_100d3600
 0x100d3830 func   ?sub_100d3830@List12@@QAEXGG@Z List12::sub_100d3830
 0x100d3930 func   ?sub_100d3930@LLView@@QAEHG@Z LLView::sub_100d3930
 0x100d3970 func   ?sub_100d3970@CUtlLinkedList12S@@QAEG_N@Z CUtlLinkedList12S::sub_100d3970

@@ -76966,6 +76966,43 @@ void CUtlLinkedList12u::sub_100d35b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d3600 size=0x109
+#include "CUtlLinkedList52.h"
+// TARGET: CUtlLinkedList52::sub_100d3600
+void CUtlLinkedList52::sub_100d3600(unsigned short before, unsigned short elem)
+{
+	if (elem < m_NumAlloced && m_pMemory[elem].m_Previous != elem) {
+		Node *pBase = m_pMemory;
+		Node *pOldElem = &pBase[elem];
+		if (pOldElem->m_Previous != (unsigned short)~0)
+			pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+		else
+			m_Head = pOldElem->m_Next;
+		if (pOldElem->m_Next != (unsigned short)~0)
+			pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+		else
+			m_Tail = pOldElem->m_Previous;
+		pOldElem->m_Previous = pOldElem->m_Next = elem;
+		--m_ElementCount;
+	}
+	Node &newElem = m_pMemory[elem];
+	newElem.m_Next = before;
+	if (before == (unsigned short)~0) {
+		newElem.m_Previous = m_Tail;
+		m_Tail = elem;
+	} else {
+		Node &beforeElem = m_pMemory[before];
+		newElem.m_Previous = beforeElem.m_Previous;
+		beforeElem.m_Previous = elem;
+	}
+	if (newElem.m_Previous == (unsigned short)~0)
+		m_Head = elem;
+	else
+		m_pMemory[newElem.m_Previous].m_Next = elem;
+	++m_ElementCount;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d3830 size=0xf7
 struct Node12
 {
