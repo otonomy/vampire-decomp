@@ -91354,6 +91354,48 @@ void __fastcall sub_100fdd80(CamV *self, int edx, const Vector *start, float a2,
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fe500 size=0xf2
+#include "QAngle.h"
+
+float sub_1010c4b0(float);
+void sub_100ccf00(float *);
+
+inline float AngleDiff(float dest, float src)
+{
+    return sub_1010c4b0(dest - src);
+}
+
+inline float LerpAngle(const float &from, const float &to, float frac)
+{
+    float f = from;
+    return f + AngleDiff(to, from) * frac;
+}
+
+// TARGET: sub_100fe500
+QAngle sub_100fe500(const QAngle &from, const QAngle &to, float frac, int nDir)
+{
+    QAngle out;
+    out.x = LerpAngle(from.x, to.x, frac);
+    out.z = LerpAngle(from.z, to.z, frac);
+
+    float y = AngleDiff(to.y, from.y);
+    if (nDir < 0)
+    {
+        while (y > 0.0f)
+            y -= 360.0f;
+    }
+    else if (nDir > 0)
+    {
+        while (y < 0.0f)
+            y += 360.0f;
+    }
+    out.y = from.y + y * frac;
+
+    sub_100ccf00((float *)&out);
+    return out;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ff030 size=0x68
 #include "Vector.h"
 
