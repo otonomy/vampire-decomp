@@ -118142,6 +118142,41 @@ int sub_10140900()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10140910 size=0xeb
+#include "CUnknown101d7520.h"
+
+CUnknown101d7520Entry *CUnknown101d7520::sub_10140910()
+{
+	if (m_unk0 == m_nCount) {
+		m_unk0++;
+		if (m_ppEntries) {
+			CUnknown101d7520Entry **p = new CUnknown101d7520Entry *[m_unk0];
+			int i = 0;
+			if (m_nCount > 0) {
+				do {
+					p[i] = m_ppEntries[i];
+					i++;
+				} while (i < m_nCount);
+			}
+			for (; i < m_unk0; i++)
+				p[i] = 0;
+			delete m_ppEntries;
+			m_ppEntries = p;
+		} else {
+			m_ppEntries = new CUnknown101d7520Entry *[m_unk0];
+			for (int i = 0; i < m_unk0; i++)
+				m_ppEntries[i] = 0;
+		}
+		m_nCount++;
+	} else {
+		m_nCount++;
+	}
+	if (m_ppEntries[m_nCount - 1] == 0)
+		m_ppEntries[m_nCount - 1] = new CUnknown101d7520Entry(m_nCount - 1);
+	return m_ppEntries[m_nCount - 1];
+}
+// END FUNCTION
+
 // FUNCTION: 0x10140a00 size=0x66
 struct Elem1006cd00 { void sub_10140530(); };
 struct S1006cd00 {
