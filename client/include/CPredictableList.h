@@ -11,5 +11,6 @@ public:
 	union { struct { int m_unk04; int m_unk08; int m_unk0c; void *m_unk10; }; CUtlVector4 m_Predictables; };
 	virtual void vfunc0(int);
 	void sub_1009d0e0(CBaseHandle add);
+	void sub_1009d260(int h);
 	virtual void *vfunc1();
 };
