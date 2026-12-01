@@ -7,6 +7,19 @@ struct VObj5 { virtual void f0(); virtual void f1(); virtual void f2(); virtual 
 class CLabelHeader : public vgui2::Label
 {
 public:
+	// moved from vgui2::Label (class-sizes push-down)
+	int m_n0b8;
+	int m_n0bc;
+	CHUDSprite10059620 *m_pSprite;
+	char m_pad00c4_[0xdc - 0xc4];
+	unsigned int m_nFgColor;
+	unsigned int m_nBgColor;
+	char m_pad00e4[0xec - 0xe4];
+	char m_c0ec;
+	char m_b0ed;
+	char m_c0ee;
+	char m_c0ef;
+	int m_unk0f0[(0x170 - 0xf0) / 4];
 	CLabelHeader(vgui2::Panel *p, const char *n, const char *t) : vgui2::Label(p, n, t) {}
 	virtual ~CLabelHeader() { VObj5 *o = *(VObj5 **)((char *)this + 0xb8); if (o) o->d(1); }
 public:	// vtable-slot layer (2026-11-22), from the game's vtables

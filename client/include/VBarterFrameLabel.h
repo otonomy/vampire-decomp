@@ -12,5 +12,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with VBarterFrameLabel's own function
 	virtual int vfunc74(int);
 	virtual void vfunc98();
-	char m_pad0004[0xbc - 0x4];
+	// moved from vgui2::Label (class-sizes push-down)
+	int m_n0b8;
 };

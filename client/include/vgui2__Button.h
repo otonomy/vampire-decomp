@@ -10,6 +10,17 @@ class KeyValues;
 class Button : public vgui2::Label
 {
 public:
+	// moved from vgui2::Label (class-sizes push-down)
+	int m_n0b8;
+	int m_n0bc;
+	CHUDSprite10059620 *m_pSprite;
+	char m_pad00c4_[0xdc - 0xc4];
+	unsigned int m_nFgColor;
+	unsigned int m_nBgColor;
+	char m_pad00e4[0xec - 0xe4];
+	char m_c0ec;
+	char m_b0ed;
+	char m_pad00ee[0xf0 - 0xee];
 	Button(int, int, int);
 	virtual ~Button();
 	void sub_101b3580();

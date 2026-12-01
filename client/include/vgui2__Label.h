@@ -32,18 +32,6 @@ public:
 	struct ISubA8 *m_pA8;
 	struct ISubAC *m_pAC;
 	int m_unkb0[(0xb8 - 0xb0) / 4];
-	int m_n0b8;
-	int m_n0bc;
-	CHUDSprite10059620 *m_pSprite;
-	char m_pad00c4[0xdc - 0xc4];
-	unsigned int m_nFgColor;
-	unsigned int m_nBgColor;
-	int m_unk0e4[(0xec - 0xe4) / 4];
-	char m_c0ec;
-	char m_b0ed;
-	char m_c0ee;
-	char m_c0ef;
-	int m_unk0f0[(0x170 - 0xf0) / 4];
 	Label(vgui2::Panel *, const char *, const char *);
 	void sub_101aa230(void *);
 	void sub_101b2610();

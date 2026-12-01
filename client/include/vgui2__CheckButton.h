@@ -22,5 +22,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc164(int, int, int, int);
 	// the slots CheckButton adds to its base's vtable: 166-166, vfuncK at slot K
 	virtual void vfunc166(int);
+	char m_pad00f4[0xfc - 0xf4];
 };
 }
