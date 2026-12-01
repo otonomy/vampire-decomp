@@ -103223,6 +103223,11 @@ void sub_10120730()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10120760 size=0x7
+struct S { int v; };
+bool __fastcall sub_10120760(S *p) { if (p->v) return true; return false; }
+// END FUNCTION
+
 // FUNCTION: 0x10120770 size=0x14
 struct CUnknown10120770 { int sub_10120770(int); };
 int CUnknown10120770::sub_10120770(int a0)
