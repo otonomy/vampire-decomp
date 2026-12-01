@@ -117,6 +117,20 @@ int CVProfPanel::vfunc74(int scheme)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018dd10 size=0x2d
+#include "CVProfPanel.h"
+#include "vgui2__Panel.h"
+int sub_1016a6b0();
+struct CUnknown1018dba0 { void sub_1018dba0(); };
+void CVProfPanel::sub_1018dd10()
+{
+	int n = sub_1016a6b0();
+	((vgui2::Panel *)((char *)this + 0x10))->vfunc33(n);
+	((vgui2::Panel *)((char *)this + 0x10))->sub_101aa0a0(0x3e9);
+	((CUnknown1018dba0 *)this)->sub_1018dba0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018dd70 size=0x1e
 #include "CVProfPanel.h"
 // TARGET: CVProfPanel::CHudElement_vfunc9
