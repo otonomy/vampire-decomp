@@ -156094,6 +156094,138 @@ void CPanelCleanup101805e0::sub_101805e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101806e0 size=0x15a
+class CVStatInfo_t_view
+{
+public:
+	bool sub_1015be50();
+};
+
+class CVStatInfoList_view
+{
+public:
+	CVStatInfo_t_view *sub_1015cfe0(int);
+};
+
+struct TexSource_101806e0
+{
+	virtual void vfunc0();
+	virtual int vfunc1(const char *name, int);
+};
+
+struct SchemeHolder_101806e0
+{
+	TexSource_101806e0 *sub_101ac830();
+};
+
+struct LabelView_101806e0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+	virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+	virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+	virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+	virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+	virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+	virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+	virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+	virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109();
+	virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114();
+	virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
+	virtual void v120(); virtual void v121(); virtual void v122();
+	virtual void v123(int, int);
+};
+
+struct StatRowEntry_101806e0
+{
+	int m_unk0;
+	int m_unk4;
+	int m_unk8;
+	LabelView_101806e0 *m_pLabels[5];
+	int m_unk20;
+};
+
+class CStatRowView_101806e0
+{
+public:
+	int m_unk0;
+	SchemeHolder_101806e0 *m_pHolder;
+	CVStatInfoList_view *m_pInfoList;
+	int *m_pCur;
+	int *m_pX10;
+	int *m_pX14;
+	int *m_pOld;
+	int m_unk1c;
+	int m_unk20;
+	int m_unk24;
+	int m_unk28;
+	int m_unk2c;
+	int m_nRows;
+	int m_unk34;
+	int m_nBase;
+	StatRowEntry_101806e0 *m_pRows;
+	bool m_bFlag;
+
+	void sub_101806e0();
+};
+
+bool sub_101746b0();
+
+void CStatRowView_101806e0::sub_101806e0()
+{
+	TexSource_101806e0 *tex = m_pHolder->sub_101ac830();
+	if (!sub_101746b0())
+		return;
+	int k = 0;
+	for (int i = 0; i < m_nRows; i++)
+	{
+		int idx = m_nBase + i;
+		if (m_bFlag && (m_pCur[idx] > 5 || m_pCur[idx] < 0))
+			continue;
+		if (m_pInfoList->sub_1015cfe0(idx)->sub_1015be50())
+			continue;
+		StatRowEntry_101806e0 *row = &m_pRows[k];
+		if (m_pOld[idx] != m_pCur[idx])
+		{
+			for (int j = 0; j < 5; j++)
+			{
+				LabelView_101806e0 *label = row->m_pLabels[j];
+				if (!label)
+					continue;
+				if (j < m_pCur[idx] && m_pCur[idx] <= 10 && m_pCur[idx] > -1)
+				{
+					if (j < m_pX14[idx])
+					{
+						if (j < m_pX10[idx])
+							label->v123(0, tex->vfunc1("interface/charactermaintenance/cm_Bubble_Filled", 0));
+						else
+							label->v123(0, tex->vfunc1("interface/charactermaintenance/cm_Bubble_Bonus", 0));
+					}
+					else
+						label->v123(0, tex->vfunc1("interface/charactermaintenance/cm_Bubble_Pending", 0));
+				}
+				else
+					label->v123(0, tex->vfunc1("interface/charactermaintenance/cm_Bubble_Empty", 0));
+			}
+			m_pOld[idx] = m_pCur[idx];
+		}
+		k++;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10180840 size=0x85
 #include "CVisToggleView.h"
 // TARGET: CStatRowGroupView::sub_10180840
