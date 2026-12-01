@@ -82445,6 +82445,80 @@ void CGameMovement::sub_100ecfe0(bool bMoveUp)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ed190 size=0x33b
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CTraceFilterSimple.h"
+#include "CBaseEntityList.h"
+#include "CVProfile.h"
+#include "engineclient.h"
+#include "Ray_t.h"
+
+extern CVProfile *g_101e3138;
+
+struct CMoveFlagsSub { virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5(); virtual void g6(); virtual unsigned int g7(); };
+
+struct CCanUnduckPlayer
+{
+	char m_pad0[0xc];
+	CMoveFlagsSub m_sub;	// 0x0c
+	char m_pad10[0x16f9 - 0x10];
+	bool m_bDucked;	// 0x16f9
+};
+
+static inline void VProfExitScope()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		if (p->m_pCurNode->ExitScope())
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+static __forceinline void TracePlayerBBoxInl(CGameMovement *pThis, const Vector &start, const Vector &end, unsigned int fMask, int collisionGroup, CGameTrace &pm)
+{
+	g_101e3138->EnterScope("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
+	Ray_t ray;
+	ray.InitHull(start, end, *(Vector *)pThis->sub_100e6ef0(), *pThis->sub_100e6f20(), (char)((((CCanUnduckPlayer *)pThis->m_pMove)->m_sub.g7() >> 6) & 1), 0);
+	CTraceFilterSimple filter;
+	filter.sub_1004b5c0(g_pEntityList->sub_1007aca0(&((CMovePlayerView *)pThis->m_pPlayer)->m_hRef), collisionGroup);
+	enginetrace->vfunc4((int)&ray, fMask, &filter, (int)&pm);
+	VProfExitScope();
+}
+
+char CGameMovement::sub_100ed190()
+{
+	int i;
+	CGameTrace trace;
+	Vector newOrigin;
+
+	VectorCopy(((CMovePlayerView *)m_pPlayer)->m_vecOrigin, newOrigin);
+
+	if (((CMoveDataView *)m_pMove)->g104() != 0)
+	{
+		for (i = 0; i < 3; i++)
+			newOrigin[i] += (m_vecDuckHullMin[i] - m_vecHullMin[i]);
+	}
+	else
+	{
+		Vector hullSizeNormal = m_vecHullMax - m_vecHullMin;
+		Vector hullSizeCrouch = m_vecDuckHullMax - m_vecDuckHullMin;
+		Vector viewDelta = (hullSizeNormal - hullSizeCrouch) * -0.5f;
+		VectorAdd(newOrigin, viewDelta, newOrigin);
+	}
+
+	bool saveducked = ((CCanUnduckPlayer *)m_pMove)->m_bDucked;
+	((CCanUnduckPlayer *)m_pMove)->m_bDucked = false;
+	TracePlayerBBoxInl(this, newOrigin, newOrigin, 0x201400b, 6, trace);
+	((CCanUnduckPlayer *)m_pMove)->m_bDucked = saveducked;
+	if (trace.m_startsolid)
+		return false;
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ed4d0 size=0x24e
 #include "CBaseEntityList.h"
 #include "CGameMovement.h"
