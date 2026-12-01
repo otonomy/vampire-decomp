@@ -8390,6 +8390,7 @@
 0x1014e070 func   ?sub_1014e070@CUnknown1014e070@@QAEPAXXZ CUnknown1014e070::sub_1014e070
 0x1014e080 func   ?sub_1014e080@@YAHXZ sub_1014e080
 0x1014e090 func   ?sub_1014e090@CUnknown101e98c0@@QAEXXZ CUnknown101e98c0::sub_1014e090
+0x1014e100 func   ?sub_1014e100@HOwner@@QAEPAUCUnk101e9570@@XZ HOwner::sub_1014e100
 0x1014e1f0 func   ?sub_1014e1f0@HOwner@@QAEDPBD@Z HOwner::sub_1014e1f0
 0x1014e2a0 func   ?sub_1014e2a0@CHistoryList@@QAE_NPBD@Z CHistoryList::sub_1014e2a0
 0x1014e360 func   ?sub_1014e360@HOwner@@QAEXXZ HOwner::sub_1014e360

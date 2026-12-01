@@ -129151,6 +129151,60 @@ void CUnknown101e98c0::sub_1014e090()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014e100 size=0xeb
+struct CUnk101e9570
+{
+	int m_unk[10];
+	CUnk101e9570 *sub_1014de80(int index);
+};
+
+struct HOwner
+{
+	int m_allocCount;
+	int m_count;
+	CUnk101e9570 **m_pItems;
+
+	CUnk101e9570 *sub_1014e100();
+};
+
+void *operator new(unsigned int);
+void operator delete(void *);
+
+CUnk101e9570 *HOwner::sub_1014e100()
+{
+	if (m_allocCount == m_count) {
+		m_allocCount++;
+		if (m_pItems) {
+			CUnk101e9570 **p = new CUnk101e9570 *[m_allocCount];
+			int i = 0;
+			if (m_count > 0) {
+				do {
+					p[i] = m_pItems[i];
+					i++;
+				} while (i < m_count);
+			}
+			for (; i < m_allocCount; i++)
+				p[i] = 0;
+			delete m_pItems;
+			m_pItems = p;
+		} else {
+			m_pItems = new CUnk101e9570 *[m_allocCount];
+			for (int i = 0; i < m_allocCount; i++)
+				m_pItems[i] = 0;
+		}
+		m_count++;
+	} else {
+		m_count++;
+	}
+	if (m_pItems[m_count - 1] == 0)
+	{
+		CUnk101e9570 *pItem = (CUnk101e9570 *)operator new(sizeof(CUnk101e9570));
+		m_pItems[m_count - 1] = pItem ? pItem->sub_1014de80(m_count - 1) : 0;
+	}
+	return m_pItems[m_count - 1];
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014e1f0 size=0xac
 #include "utlrbtree.h"
 #include "utlsortvector.h"
