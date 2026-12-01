@@ -152504,6 +152504,7 @@ struct CScorePanelSetup
 {
 	char m_pad00[0x10];
 	vgui2::Panel m_panel;
+	char m_padPanel[0x170 - sizeof(vgui2::Panel)];	// the game object at 0x10 is 0x170 bytes (a vgui2::Panel subclass)
 	char m_b180;
 	char m_pad181[0x244 - 0x181];
 	void *m_a244[12];
@@ -166142,7 +166143,7 @@ struct P101b16f0 : public vgui2::Panel
     void sub_101b16f0();
 };
 
-int P101b16f0::sub_101b16e0() { return m_unk5c[2]; }
+int P101b16f0::sub_101b16e0() { return *(int *)((char *)this + 0x64); }
 
 // TARGET: P101b16f0::sub_101b16f0
 void P101b16f0::sub_101b16f0()
@@ -166150,7 +166151,7 @@ void P101b16f0::sub_101b16f0()
     vfunc101();
     int wide, tall;
     sub_101a9920(&wide, &tall);
-    tall = (sub_101ac8d0()->v63(m_unk0c4[(0x124 - 0xc4) / 4]) + 1) * sub_101b16e0() + 3;
+    tall = (sub_101ac8d0()->v63(*(int *)((char *)this + 0x124)) + 1) * sub_101b16e0() + 3;
     sub_101a98f0(wide, tall);
     vfunc101();
 }

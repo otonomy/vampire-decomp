@@ -12,5 +12,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CSignTextBlock's own function
 	virtual int vfunc74(int);
 	CSignTextBlock *sub_10060420(CSignTextBlock *src);
-	char m_pad0004[0x148 - 0x4];
+	char m_pad0128[0x148 - 0x128];
 };

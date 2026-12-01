@@ -10,6 +10,17 @@ class MenuItem;
 class Menu : public vgui2::Panel
 {
 public:
+	// moved from vgui2::Panel (class-sizes push-down)
+	void *m_p58;
+	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
+	int m_i70;
+	int m_i74;
+	int m_unk78;
+	char m_pad007c[0x84 - 0x7c];
+	int m_unk84;
+	bool m_b88;
+	char m_pad0089[0x8c - 0x89];
+	int m_unk8c;
 	void sub_101c0080(void *pExcept);
 	void sub_101c0b10(int);
 	void sub_101c0990(int);
