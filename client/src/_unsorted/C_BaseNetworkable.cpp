@@ -79,6 +79,11 @@ void C_BaseNetworkable::PreDataUpdate(int updateType)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a3a80 size=0x7
+#include "C_BaseNetworkable.h"
+int C_BaseNetworkable::entindex() { return m_unk12; }
+// END FUNCTION
+
 // FUNCTION: 0x100a3a90 size=0x1c
 #include "C_BaseNetworkable.h"
 __declspec(dllimport) void DevMsg(int, const char *, ...);
