@@ -16,6 +16,7 @@ public:
 	void sub_101733d0(bool bDisconnect);
 	void sub_101735a0();
 	bool sub_10172ac0();
+	void sub_10174470(const char *text);
 	char m_padA[0x274 - sizeof(CHudElement) - sizeof(vgui2::PropertyDialog)];
 	int m_unk274;
 	int m_unk278;
