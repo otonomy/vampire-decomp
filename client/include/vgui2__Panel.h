@@ -105,7 +105,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc35();
 	virtual int vfunc36();
 	virtual Panel *vfunc37(int);
-	virtual vgui2::Panel *vfunc38(int, int);
+	virtual vgui2::Panel *vfunc38(int, bool);
 	virtual bool vfunc39(char);
 	virtual bool vfunc40();
 	virtual void vfunc41(int);
