@@ -130,6 +130,17 @@ void vgui2::MenuItem::vfunc101()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c6f40 size=0x30
+#include "vgui2__MenuItem.h"
+struct CUnknown101c0c10 { int sub_101c0c10(); };
+void vgui2::MenuItem::vfunc84(int a, int b)
+{
+	if (((CUnknown101c0c10 *)vfunc31())->sub_101c0c10() == 1)
+		vfunc85();
+	((Panel *)vfunc31())->vfunc84(a, b);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c6f70 size=0x61
 #include "vgui2__MenuItem.h"
 
