@@ -1,6 +1,15 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100603a0 size=0x52
+#include "CSignTextBlock.h"
+
+// TARGET: CSignTextBlock::CSignTextBlock
+CSignTextBlock::CSignTextBlock(vgui2::Panel *parent, const char *name) : vgui2::TextEntry(parent, name)
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x10060400 size=0x1e
 #include "CSignTextBlock.h"
 
