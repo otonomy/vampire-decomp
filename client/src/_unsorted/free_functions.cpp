@@ -73869,6 +73869,23 @@ int CUnknown100d0cb0::sub_100d0cb0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d0cc0 size=0x2e
+#include "CClientEntityList.h"
+void CClientEntityList::sub_100d0cc0()
+{
+	int i = 0x7ff;
+	m_i18048 = -1;
+	do {
+		if (i < 0)
+			continue;
+		if (m_EntPtrArray[i].m_pEntity != 0) {
+			m_i18048 = i;
+			return;
+		}
+	} while (--i >= 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d0d30 size=0x21
 #include "CBaseHandle.h"
 struct Ent_100d0d30
