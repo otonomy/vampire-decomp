@@ -307,6 +307,59 @@ int vgui2::ScrollBarSlider::vfunc111(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ca440 size=0xf1
+#include "vgui2__ScrollBarSlider.h"
+
+#define SLF(off) (*(int *)((char *)this + (off)))
+
+// TARGET: vgui2::ScrollBarSlider::vfunc84
+void vgui2::ScrollBarSlider::vfunc84(int x, int y)
+{
+	if (!*(char *)((char *)this + 0x59))
+		return;
+
+	vfunc27(&x, &y);
+
+	int wide, tall;
+	vfunc65(wide, tall);
+
+	if (*(char *)((char *)this + 0x58))
+	{
+		SLF(0x5c) = SLF(0x64) + (y - SLF(0x70));
+		SLF(0x60) = SLF(0x68) + (y - SLF(0x70));
+
+		if (SLF(0x60) > tall)
+		{
+			SLF(0x5c) = tall - (SLF(0x60) - SLF(0x5c));
+			SLF(0x60) = tall;
+			vfunc107(SLF(0x78) - SLF(0x80));
+		}
+	}
+	else
+	{
+		SLF(0x5c) = SLF(0x64) + (x - SLF(0x6c));
+		SLF(0x60) = SLF(0x68) + (x - SLF(0x6c));
+
+		if (SLF(0x60) > wide)
+		{
+			SLF(0x5c) = wide - (SLF(0x60) - SLF(0x5c));
+			SLF(0x60) = wide;
+		}
+	}
+
+	if (SLF(0x5c) < 0)
+	{
+		SLF(0x60) = SLF(0x60) - SLF(0x5c);
+		SLF(0x5c) = 0;
+		vfunc107(0);
+	}
+
+	vfunc119();
+	vfunc6();
+	vfunc120();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ca620 size=0x8
 #include "vgui2__ScrollBarSlider.h"
 void vgui2::ScrollBarSlider::vfunc88(int a) { vfunc87(a); }
