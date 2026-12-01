@@ -746,6 +746,11 @@ void C_BaseEntity::vfunc119(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f6a0 size=0x7
+#include "C_BaseEntity.h"
+const QAngle &C_BaseEntity::GetAbsAngles() const { return *(const QAngle *)((const char *)this + 0x248); }
+// END FUNCTION
+
 // FUNCTION: 0x1009fb50 size=0x45
 #include "Vector.h"
 #include "C_BaseEntity.h"
