@@ -109920,6 +109920,20 @@ int sub_101260d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10126130 size=0x77
+#include "C_ServerRagdollAttached.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_ServerRagdollAttached; its ClientClass's initializer stores its address
+IClientNetworkable *_C_ServerRagdollAttached_CreateObject(int entnum, int serialNum)
+{
+	C_ServerRagdollAttached *pRet = new C_ServerRagdollAttached;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10126230 size=0x22
 int sub_10126230(int v)
 {
