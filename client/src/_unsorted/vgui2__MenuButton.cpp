@@ -272,6 +272,34 @@ int vgui2::MenuButton::vfunc147()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c9970 size=0xc0
+#include "vgui2__MenuButton.h"
+struct InputV {
+	virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+	virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+	virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
+	virtual bool IsKeyDown(int code);
+};
+#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+#define V16(n) V4(n##1) V4(n##2) V4(n##3) V4(n##4)
+struct KeyTarget {
+	V16(a) V16(b) V16(c) V16(d) V16(e)
+	V4(f) V4(g) V4(h)
+	virtual void OnKeyCodeTyped(int code);
+};
+InputV *sub_101ac8b0();
+
+void vgui2::MenuButton::sub_101c9970(int code)
+{
+	bool shift = sub_101ac8b0()->IsKeyDown(0x4f) || sub_101ac8b0()->IsKeyDown(0x50);
+	bool ctrl = sub_101ac8b0()->IsKeyDown(0x53) || sub_101ac8b0()->IsKeyDown(0x54);
+	bool alt = sub_101ac8b0()->IsKeyDown(0x51) || sub_101ac8b0()->IsKeyDown(0x52);
+	if (!shift && !ctrl && !alt && code == 0x40)
+		vfunc147();
+	((KeyTarget *)vfunc31())->OnKeyCodeTyped(code);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c9a30 size=0x66
 #include "vgui2__MenuButton.h"
 
