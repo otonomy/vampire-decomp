@@ -78881,6 +78881,29 @@ float sub_100da0b0(const Ray_t &ray, const Vector &v1, const Vector &v2, const V
 }
 // END FUNCTION
 
+// FUNCTION: 0x100da370 size=0x83
+#include "CTriTol.h"
+extern float (*g_102be4f0)(const float *);
+struct V3x
+{
+	float x, y, z;
+	float operator[](int i) const { return ((float *)this)[i]; }
+};
+inline float FloatMakePositive(float f)
+{
+	int i = *(int *)&f & 0x7fffffff;
+	return *(float *)&i;
+}
+// TARGET: sub_100da370
+float sub_100da370(CTriTol *p)
+{
+	if (p->m_bFlag30)
+		return 0.001f;
+	const V3x &b = *(V3x *)p->m_b;
+	return (FloatMakePositive(b[0] * p->m_a[0]) + FloatMakePositive(b[1] * p->m_a[1]) + FloatMakePositive(b[2] * p->m_a[2])) * g_102be4f0(p->m_a) + 0.001;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100da5c0 size=0x189
 #include "Vector.h"
 int sub_100da5c0(const Vector &p0, const Vector &p1, const Vector &p2, const float *plane, float *out)
