@@ -111073,6 +111073,23 @@ const char * __stdcall sub_1012f8c0(float value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012f910 size=0x4a
+struct Entry { float value; const char *text; };
+extern Entry g_102c4268[3];
+extern char g_105e5710[];
+extern int (__cdecl *g_101e3190)(char *, int, const char *, ...);
+
+const char * __stdcall sub_1012f910(float value)
+{
+	for (int p = (int)g_102c4268; p < (int)(g_102c4268 + 3); p += sizeof(Entry)) {
+		if (((Entry *)p)->value == value)
+			return ((Entry *)p)->text;
+	}
+	g_101e3190(g_105e5710, 0x20, "%.3f", (double)value);
+	return g_105e5710;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012f960 size=0x10
 namespace lifted {
 int sub_1012dbf0(int);
