@@ -81843,6 +81843,47 @@ void UtlMem::sub_100e1040()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e1070 size=0x105
+#include "CUtlLinkedList80.h"
+// TARGET: CUtlLinkedList80::sub_100e1070
+void CUtlLinkedList80::sub_100e1070(unsigned short before, unsigned short node)
+{
+	if (node < m_NumAlloced && m_pMemory[node].m_Previous != node)
+	{
+		Node *pBase = m_pMemory;
+		Node *pOldElem = &pBase[node];
+		if (pOldElem->m_Previous != 0xffff)
+			pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+		else
+			m_Head = pOldElem->m_Next;
+		if (pOldElem->m_Next != 0xffff)
+			pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+		else
+			m_Tail = pOldElem->m_Previous;
+		pOldElem->m_Previous = pOldElem->m_Next = node;
+		--m_ElementCount;
+	}
+	Node *newElem = &m_pMemory[node];
+	newElem->m_Next = before;
+	if (before == 0xffff)
+	{
+		newElem->m_Previous = m_Tail;
+		m_Tail = node;
+	}
+	else
+	{
+		Node *beforeElem = &m_pMemory[before];
+		newElem->m_Previous = beforeElem->m_Previous;
+		beforeElem->m_Previous = node;
+	}
+	if (newElem->m_Previous == 0xffff)
+		m_Head = node;
+	else
+		m_pMemory[newElem->m_Previous].m_Next = node;
+	++m_ElementCount;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e1180 size=0x10d
 extern void *(__cdecl *g_101e3100)(unsigned int);
 extern void *(__cdecl *g_101e3104)(void *, unsigned int);

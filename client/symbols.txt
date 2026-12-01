@@ -5946,6 +5946,7 @@
 0x100e0d90 func   ?vfunc10@CDetailObjectSystem@@UAEXXZ CDetailObjectSystem::vfunc10
 0x100e1000 func   ?sub_100e1000@CL@@QAEHG@Z CL::sub_100e1000
 0x100e1040 func   ?sub_100e1040@UtlMem@@QAEXXZ UtlMem::sub_100e1040
+0x100e1070 func   ?sub_100e1070@CUtlLinkedList80@@QAEXGG@Z CUtlLinkedList80::sub_100e1070
 0x100e1180 func   ?sub_100e1180@CUtlLinkedList80@@QAEG_N@Z CUtlLinkedList80::sub_100e1180
 0x100e1290 func   ?sub_100e1290@UtlMem@@QAEXXZ UtlMem::sub_100e1290
 0x100e12c0 func   ?sub_100e12c0@UtlMem@@QAEXH@Z UtlMem::sub_100e12c0
