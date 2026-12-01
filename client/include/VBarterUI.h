@@ -39,6 +39,7 @@ public:
 	void sub_1016f3a0(const char *pszIcon);
 	void sub_101703e0(int nArg);
 	void sub_10170580();
+	void sub_1016f5f0(class C_BaseCombatWeapon *pItem, bool bSell);	// sets the barter state (+0x4d4) and the two buttons for the selected item (VBarterLabel::vfunc89)
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
 public:
     virtual bool vfunc10();
