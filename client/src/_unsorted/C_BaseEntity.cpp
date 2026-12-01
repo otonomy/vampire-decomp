@@ -616,6 +616,14 @@ const QAngle &C_BaseEntity::GetCollisionAngles(void)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f2b0 size=0x9
+#include "C_BaseEntity.h"
+bool C_BaseEntity::Collideable_vfunc10(void)
+{
+	return IsTransparent();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009f2c0 size=0x5
 #include "C_BaseEntity.h"
 bool C_BaseEntity::vfunc27(int a0, int a1, int a2)
