@@ -9932,6 +9932,7 @@
 0x1018bc70 func   ?sub_1018bc70@CUnknown1018bc70@@QAEXH@Z CUnknown1018bc70::sub_1018bc70
 0x1018bc90 func   ?sub_1018bc90@CUnknown1018bc90@@QAEHHH@Z CUnknown1018bc90::sub_1018bc90
 0x1018bcc0 func   ?sub_1018bcc0@CUnknown1018bcc0@@QAEXXZ CUnknown1018bcc0::sub_1018bcc0
+0x1018bcd0 func   ?vfunc87@CStudiomodelPanel@@UAEXH@Z CStudiomodelPanel::vfunc87
 0x1018bdc0 func   ?vfunc84@CStudiomodelPanel@@UAEXHH@Z CStudiomodelPanel::vfunc84
 0x1018be40 func   ?sub_1018be40@CUnknown1018be40@@QAEXXZ CUnknown1018be40::sub_1018be40
 0x1018be50 func   ?vfunc89@CStudiomodelPanel@@UAEXH@Z CStudiomodelPanel::vfunc89

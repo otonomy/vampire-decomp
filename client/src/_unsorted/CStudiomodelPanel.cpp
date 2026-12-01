@@ -52,6 +52,72 @@ void CStudiomodelPanel::vfunc3()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018bcd0 size=0xee
+#include "CStudiomodelPanel.h"
+#include "StudioHdr.h"
+#include "Vector.h"
+
+class IModelInfoView
+{
+public:
+	virtual StudioHdr *GetStudioModel(int index);	// slot 0
+};
+
+class ISurfaceView
+{
+public:
+	virtual void v0();
+	virtual void vfunc1(int handle);	// slot 1
+	virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+	virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+	virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+	virtual void v26();
+	virtual void vfunc27(int *wide, int *tall);	// slot 27
+};
+
+struct SeqDescView
+{
+	char m_pad0000[0x1c];
+	Vector bbmin;	// 0x1c
+	Vector bbmax;	// 0x28
+};
+
+extern IModelInfoView *g_104a57d8;
+int sub_101ac8b0();
+struct SeqDesc;
+SeqDesc *sub_1008d9d0(StudioHdr *pStudio, int seq);
+
+// TARGET: CStudiomodelPanel::vfunc87
+void CStudiomodelPanel::vfunc87(int arg)
+{
+	if ( !m_p58 )
+		return;
+	int modelIndex = *(int *)((char *)m_p58 + 0x2c);
+	if ( !modelIndex )
+		return;
+	StudioHdr *pStudio = g_104a57d8->GetStudioModel(modelIndex);
+	if ( !pStudio )
+		return;
+	SeqDescView *pSeq = (SeqDescView *)sub_1008d9d0(pStudio, *(int *)((char *)m_p58 + 0xc));
+	if ( !pSeq )
+		return;
+	Vector size = pSeq->bbmax - pSeq->bbmin;
+	if ( size.x > 0.0f && size.y > 0.0f && size.x / size.y > 0.05f )
+	{
+		int wide, tall;
+		((ISurfaceView *)sub_101ac8b0())->vfunc27(&wide, &tall);
+		vfunc27(&wide, &tall);
+		m_i70 = wide;
+		((char *)this)[0x74] = 1;
+		((char *)this)[0x75] = 1;
+		((ISurfaceView *)sub_101ac8b0())->vfunc1(vfunc0());
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018bdc0 size=0x73
 #include "CStudiomodelPanel.h"
 
