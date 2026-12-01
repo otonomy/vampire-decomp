@@ -6890,6 +6890,7 @@
 0x10115500 func   ?sub_10115500@CView@@QAEPAHXZ CView::sub_10115500
 0x10115520 func   ?sub_10115520@CView@@QAEHXZ CView::sub_10115520
 0x10115540 func   ?sub_10115540@@YAXQAY03$$CBMPBMPAM@Z sub_10115540
+0x10115600 func   ?sub_10115600@@YA?AV?$CSmartPtr@VCSimple3DEmitter@@@@PBD@Z sub_10115600
 0x10115c00 func   ?sub_10115c00@S_10115c00@@QAEXMMM@Z S_10115c00::sub_10115c00
 0x10115c20 func   ??_GCSimple3DEmitter@@UAEPAXI@Z ??_GCSimple3DEmitter@@UAEPAXI@Z
 0x10115d40 func   ??0CParticleEffectBinding@@QAE@XZ CParticleEffectBinding::CParticleEffectBinding

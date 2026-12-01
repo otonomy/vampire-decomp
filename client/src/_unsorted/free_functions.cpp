@@ -98051,6 +98051,38 @@ void sub_10115540(const float in2[3][4], const float *in1, float *out)
 #pragma optimize("", on)
 // END FUNCTION
 
+// FUNCTION: 0x10115600 size=0x63
+#include <stddef.h>
+#include "CSimple3DEmitter.h"
+
+void *operator new(size_t size);
+
+template <class T>
+class CSmartPtr
+{
+public:
+	CSmartPtr(T *pObj) { m_pObj = 0; *this = pObj; }
+	void operator=(T *pObj)
+	{
+		if (pObj)
+			pObj->sub_10117fd0();
+		if (m_pObj)
+			m_pObj->sub_10117fe0();
+		m_pObj = pObj;
+	}
+	T *m_pObj;
+};
+
+// TARGET: sub_10115600
+CSmartPtr<CSimple3DEmitter> sub_10115600(const char *name)
+{
+	CSimple3DEmitter *p = new CSimple3DEmitter(name);
+	int *pf = &p->m_unk3c;
+	*pf &= ~0x80;
+	return CSmartPtr<CSimple3DEmitter>(p);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10115c00 size=0x1f
 struct S_10115c00
 {
