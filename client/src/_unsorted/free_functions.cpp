@@ -30622,6 +30622,32 @@ void CHudStatSound::sub_1004f0c0(int stat, float volume, int pitch, int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004f1b0 size=0xbd
+#define PCD_LPF_CTOR
+#include "CVStatInfoList_t.h"
+#include "C_RecipientFilter.h"
+struct IEngineSoundView {
+    virtual void s0(); virtual void s1(); virtual void s2();
+    virtual void EmitSound(IRecipientFilter &filter, int ent, int channel, const char *sample, float volume, int level, int flags, int pitch, int a, int b, int c, int d);
+};
+extern CVStatInfoList_t g_105f8c60;
+extern IEngineSoundView *g_104a5818;
+struct CHudStatSound {
+    void sub_1004f1b0(int idx, float volume, int a, int b);
+};
+// TARGET: CHudStatSound::sub_1004f1b0
+void CHudStatSound::sub_1004f1b0(int idx, float volume, int a, int b)
+{
+    CVStatInfo_t *info = g_105f8c60.sub_1015cfe0(idx);
+    const char *const *ps = &info->m_apszSound[0];
+    const char *sample = *ps ? *ps : "";
+    if (*sample) {
+        CLocalPlayerFilter filter;
+        g_104a5818->EmitSound(filter, -1, idx + 0xa9, sample, volume, 0, b, a, 0, 0, 1, 0);
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004f710 size=0x40
 struct CUnkFade {
 	char m_pad[0x30];
