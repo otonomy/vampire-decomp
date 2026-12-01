@@ -73754,6 +73754,69 @@ void sub_100cc2e0(int elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cc3a0 size=0xf2
+#include "CUtlLinkedList16.h"
+
+struct CObjVt
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5(int);
+};
+
+struct CLLElem
+{
+    CObjVt *m_pObj;
+    int m_arg;
+    int *m_pRef;
+};
+
+extern CUtlLinkedList16 g_104a571c;
+extern "C" __declspec(dllimport) void Plat_Free(void *);
+
+void sub_100cc3a0()
+{
+    int i;
+    for (i = g_104a571c.m_Head; i != g_104a571c.InvalidIndex(); i = g_104a571c.InternalElement(i).m_Next)
+    {
+        CLLElem &e = *(CLLElem *)&g_104a571c.InternalElement(i);
+        *e.m_pRef = -1;
+        e.m_pObj->v5(e.m_arg);
+    }
+
+    if (g_104a571c.m_NumAlloced != 0)
+    {
+        unsigned short prev = g_104a571c.InvalidIndex();
+        for (int j = (int)g_104a571c.m_NumAlloced; --j >= 0; )
+        {
+            g_104a571c.InternalElement((unsigned short)j).m_Next = prev;
+            g_104a571c.InternalElement((unsigned short)j).m_Previous = (unsigned short)j;
+            prev = (unsigned short)j;
+        }
+        g_104a571c.m_FirstFree = 0;
+        g_104a571c.m_Head = g_104a571c.InvalidIndex();
+        g_104a571c.m_Tail = g_104a571c.InvalidIndex();
+        g_104a571c.m_ElementCount = 0;
+    }
+
+    if (g_104a571c.m_growSize != -1)
+    {
+        if (g_104a571c.m_pMemory)
+        {
+            Plat_Free(g_104a571c.m_pMemory);
+            g_104a571c.m_pMemory = 0;
+        }
+        g_104a571c.m_allocationCount = 0;
+    }
+    g_104a571c.m_FirstFree = g_104a571c.InvalidIndex();
+    g_104a571c.m_NumAlloced = 0;
+    g_104a571c.m_pElements = g_104a571c.m_pMemory;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cc4a0 size=0xbc
 #include "CClientEntityList.h"
 #include "C_BaseEntity.h"
