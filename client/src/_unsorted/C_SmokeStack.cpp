@@ -30,6 +30,17 @@ C_SmokeStack *pcd_emit_1002fcf0(const C_SmokeStack &other) { return new C_SmokeS
 // TARGET: ??_GC_SmokeStack@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x1002fd10 size=0x76
+#include "C_SmokeStack.h"
+#include "CParticleMgr.h"
+// TARGET: ??1C_SmokeStack@@UAE@XZ
+C_SmokeStack::~C_SmokeStack()
+{
+	if (m_pParticleMgr)
+		m_pParticleMgr->sub_101176b0((CParticleEffectBinding *)&m_ParticleEffect);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002fd90 size=0x60
 #include "C_SmokeStack.h"
 
