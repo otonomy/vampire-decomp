@@ -155,6 +155,49 @@ void vgui2::EditablePanel::vfunc107()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b4d80 size=0xe6
+#include "vgui2__EditablePanel.h"
+#include "vgui2__KeyValues.h"
+#include "vgui2__Panel.h"
+
+extern "C" int strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+
+extern void *sub_101ac650(unsigned int);
+struct BDView { void *sub_101c32c0(void *pBuildGroup); };
+struct PV14 { void sub_101ac540(void *kv); };
+#define S10(n) virtual void a##n(); virtual void b##n(); virtual void c##n(); virtual void d##n(); virtual void e##n(); virtual void f##n(); virtual void g##n(); virtual void h##n(); virtual void i##n(); virtual void j##n();
+struct EV {
+	S10(0) S10(1) S10(2) S10(3) S10(4) S10(5) S10(6) S10(7) S10(8) S10(9) S10(10)
+	virtual vgui2::Panel *f110(vgui2::Panel *, const char *);
+};
+
+bool vgui2::EditablePanel::vfunc14(void *pkv)
+{
+	vgui2::KeyValues *kv = (vgui2::KeyValues *)pkv;
+	if (!strcmp((const char *)kv->vfunc0(), "BuildDialog"))
+	{
+		void *pMem = sub_101ac650(0x234);
+		vgui2::Panel *pDialog = pMem
+			? (vgui2::Panel *)((BDView *)pMem)->sub_101c32c0((void *)kv->vfunc12((int)"BuildGroupPtr", 0))
+			: 0;
+		kv->vfunc17((int)"PanelPtr", (int)pDialog);
+		return true;
+	}
+	if (!strcmp((const char *)kv->vfunc0(), "ControlFactory"))
+	{
+		vgui2::Panel *p = ((EV *)this)->f110((vgui2::Panel *)kv->vfunc12((int)"ParentPtr", 0),
+			kv->vfunc11("ControlName", ""));
+		if (p)
+		{
+			kv->vfunc17((int)"PanelPtr", (int)p);
+			return true;
+		}
+	}
+	((PV14 *)this)->sub_101ac540(kv);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b4e70 size=0x4
 #include "vgui2__EditablePanel.h"
 int vgui2::EditablePanel::vfunc109()

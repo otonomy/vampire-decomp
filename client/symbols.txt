@@ -10489,6 +10489,7 @@
 0x101b49a0 func   ?sub_101b49a0@@YAXPAURectNode_101b49a0@@HHHH@Z sub_101b49a0
 0x101b4d60 func   ?vfunc108@EditablePanel@vgui2@@UAEHXZ vgui2::EditablePanel::vfunc108
 0x101b4d70 func   ?vfunc107@EditablePanel@vgui2@@UAEXXZ vgui2::EditablePanel::vfunc107
+0x101b4d80 func   ?vfunc14@EditablePanel@vgui2@@QAE_NPAX@Z vgui2::EditablePanel::vfunc14
 0x101b4e70 func   ?vfunc109@EditablePanel@vgui2@@UAEHXZ vgui2::EditablePanel::vfunc109
 0x101b4e80 func   ?vfunc116@EditablePanel@vgui2@@UAEPADXZ vgui2::EditablePanel::vfunc116
 0x101b4e90 func   ?vfunc59@EditablePanel@vgui2@@UAEXH@Z vgui2::EditablePanel::vfunc59
