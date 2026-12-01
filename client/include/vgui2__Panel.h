@@ -19,6 +19,7 @@ public:
 	Panel(Panel *parent, const char *name);
 	Panel(Panel *parent);
 	void sub_101ab300(bool, bool);
+	void sub_101ab220(char);
 	int sub_101aa050(int);
 	void sub_101ab750(int);
 	Panel *sub_101aac10(int);
