@@ -2006,6 +2006,7 @@
 0x10029580 func   ?vfunc17@Viewport@ClientModeHLNormal@@UAEHXZ ClientModeHLNormal::Viewport::vfunc17
 0x100295b0 func   ?sub_100295b0@CUnknown100295b0@@QAEPAXXZ CUnknown100295b0::sub_100295b0
 0x100295e0 func   ?vfunc7@ClientModeHLNormal@@UAEPADXZ ClientModeHLNormal::vfunc7
+0x100295f0 func   ?vfunc0@ClientModeHLNormal@@QAEPAXI@Z ClientModeHLNormal::vfunc0
 0x10029630 func   ?vfunc3@ClientModeHLNormal@@UAEXXZ ClientModeHLNormal::vfunc3
 0x10029690 func   ?vfunc4@ClientModeHLNormal@@UAEXXZ ClientModeHLNormal::vfunc4
 0x100296c0 func   ?vfunc5@ClientModeHLNormal@@UAEXXZ ClientModeHLNormal::vfunc5
