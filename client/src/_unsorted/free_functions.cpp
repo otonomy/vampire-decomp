@@ -151009,6 +151009,60 @@ int sub_1016ebe0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016ec90 size=0xf0
+#include "C_BasePlayer.h"
+#include "CClientEntityList.h"
+struct XV { char pad[0x4fea4]; int m4fea4; };
+struct EntV { char pad[0xfc8]; int m_fc8; };
+struct CharB
+{
+	bool sub_1007d900();
+	XV *sub_1007b160();
+	bool sub_1007d9b0(EntV *p);
+};
+struct ThisV
+{
+	char pad[0x4d4];
+	int m4d4;
+	bool sub_1016edb0(CharB *p);
+	int sub_1016ebe0();
+	bool sub_1016ec90(CharB *pChar);
+};
+// TARGET: ThisV::sub_1016ec90
+bool ThisV::sub_1016ec90(CharB *pChar)
+{
+	C_BasePlayer *lp = C_BasePlayer::GetLocalPlayer();
+	if (!lp)
+		return false;
+	if (!pChar)
+		return false;
+	if (!pChar->sub_1007b160())
+		return false;
+	if (m4d4 <= 0 || m4d4 > 4)
+		return true;
+	EntV *pEnt = (EntV *)cl_entitylist->sub_100d0cf0(*(int *)((char *)lp + 0x16d4));
+	bool bResult = false;
+	if (pEnt)
+	{
+		switch (pEnt->m_fc8)
+		{
+		case 2:
+			return pChar->sub_1007d900();
+		case 3:
+			return sub_1016edb0(pChar);
+		case 4:
+			bResult = !pChar->sub_1007b160()->m4fea4;
+			break;
+		case 5:
+			if (sub_1016ebe0() >= 1)
+				return false;
+			return pChar->sub_1007d9b0(pEnt);
+		}
+	}
+	return bResult;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016ed80 size=0x29
 #include "C_BasePlayer.h"
 struct CPlayerData_104a0d50 { char pad[0x16d4]; int m_n16d4; };
