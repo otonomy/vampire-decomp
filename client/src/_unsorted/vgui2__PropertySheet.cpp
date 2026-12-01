@@ -323,6 +323,30 @@ int vgui2::PropertySheet::vfunc120()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c8a70 size=0x30
+#include "vgui2__PropertySheet.h"
+
+struct PropertySheetPages101c8a70
+{
+	int _count;
+	int _capacity;
+	vgui2::Panel **_data;
+	int getCount() { return _count; }
+	vgui2::Panel *get(int index) { return (index >= 0 && index < _count) ? _data[index] : 0; }
+};
+
+// GetActivePageNum
+int vgui2::PropertySheet::vfunc122()
+{
+	for (int i = 0; i < (int)m_p58; i++)
+	{
+		if (((PropertySheetPages101c8a70 *)&m_p58)->get(i) == (vgui2::Panel *)m_i70)
+			return i;
+	}
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c8aa0 size=0xf
 #include "vgui2__PropertySheet.h"
 // TARGET: vgui2::PropertySheet::vfunc15
