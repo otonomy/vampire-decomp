@@ -77,6 +77,7 @@
 0x10002730 func   ?ClientClassInit@@YAHPAUignored@DT_CCameraAnimated@@@Z ClientClassInit
 0x100027f0 func   ?sub_100027f0@C_BaseAnimating@@QAEXHPAVVector@@PAVQAngle@@@Z C_BaseAnimating::sub_100027f0
 0x100028c0 func   ?GetIClientUnknown@C_BaseEntity@@W3AEPAVIClientUnknown@@XZ C_BaseEntity::GetIClientUnknown
+0x100028d0 func   ?Release@C_BaseEntity@@W7AEXXZ C_BaseEntity::Release
 0x100028e0 func   ?vfunc16@C_BaseHLPlayer@@UAEHXZ C_BaseHLPlayer::vfunc16
 0x100028f0 func   ?vfunc15@C_BaseHLPlayer@@UAEHXZ C_BaseHLPlayer::vfunc15
 0x10002900 func   ?sub_10002900@@YAHXZ sub_10002900
