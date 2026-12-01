@@ -73667,6 +73667,19 @@ void CClassMapRBTree::sub_100ce560(unsigned short elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ce8f0 size=0x24
+struct B100ce8f0 { int b[0x22]; };
+struct S100ce8f0 { unsigned short a; B100ce8f0 b; };
+// TARGET: sub_100ce8f0
+void sub_100ce8f0(S100ce8f0 *dst, const S100ce8f0 *src)
+{
+    if (dst) {
+        dst->a = src->a;
+        dst->b = src->b;
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ce920 size=0x5b
 #include "CClassMap.h"
 
