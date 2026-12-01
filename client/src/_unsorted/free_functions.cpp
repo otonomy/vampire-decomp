@@ -110366,6 +110366,46 @@ int CUnknown1012ab50::sub_1012ab50()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012ab60 size=0x6b
+#include "CRestore.h"
+#include <string.h>
+extern "C" __declspec(dllimport) void Warning(const char *fmt, ...);
+struct RBufInner_1012ab60 {
+	char *m_pData;
+	int m_nCur;
+	int m_nSize;
+	int BytesAvailable() { return m_nSize - m_nCur; }
+	bool Read(void *pOutput, int size)
+	{
+		if (!BytesAvailable())
+			return false;
+		if (size > BytesAvailable())
+		{
+			m_nCur = m_nSize;
+			return false;
+		}
+		if (pOutput)
+			memcpy(pOutput, m_pData, size);
+		m_pData += size;
+		m_nCur += size;
+		return true;
+	}
+};
+struct RBuf_1012ab60 {
+	int m_unk0;
+	RBufInner_1012ab60 m_buf;
+	int BytesAvailable() { return m_buf.m_nSize - m_buf.m_nCur; }
+};
+void CRestore::sub_1012ab60(void *pData, int size)
+{
+	RBuf_1012ab60 *d = (RBuf_1012ab60 *)m_pData;
+	if (!d || d->BytesAvailable() == 0)
+		return;
+	if (!d->m_buf.Read(pData, size))
+		Warning("Restore underflow!");
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012abd0 size=0xf
 namespace lifted {
 int __stdcall sub_1012ab60(int, int);
