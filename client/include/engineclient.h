@@ -726,6 +726,12 @@ public:
 extern IStaticPropMgrClient *g_104a5814;
 
 // enginesound = g_104a5818, asked for as "IEngineSoundClient003"
+// slot 3 with a float attenuation, as C_BaseGrenade::vfunc151 calls it (0.8f)
+struct IEngineSoundSlot3Float
+{
+	virtual void s0(); virtual void s1(); virtual void s2();
+	virtual void EmitSound(IRecipientFilter &, int, int, const char *, float, float, int, int, int, int, int, int);
+};
 class IEngineSound
 {
 public:
