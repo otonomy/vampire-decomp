@@ -161047,6 +161047,58 @@ void __stdcall sub_10195770(BeamSegView *pbeam, int frame, int rendermode, float
 }
 // END FUNCTION
 
+// FUNCTION: 0x10195d00 size=0x104
+#include "CViewRenderBeams.h"
+#include "ehandle.h"
+#include "CGlobalVarsBase.h"
+bool sub_10192d00(IHandleEntity *, int, Vector *);
+
+// TARGET: CViewRenderBeams::sub_10195d00
+bool CViewRenderBeams::sub_10195d00(Beam_t *pbeam)
+{
+	if (pbeam->flags & 1)
+	{
+		if (sub_10192d00(((CBaseHandle *)&pbeam->m_fill.m_a[0])->Get(), pbeam->attachmentIndex[0], &pbeam->attachment[0]))
+		{
+			pbeam->flags |= 0x10000000;
+		}
+		else if (!(pbeam->flags & 0x80000000))
+		{
+			pbeam->flags &= ~1;
+		}
+		else
+		{
+		}
+
+		if (!(pbeam->flags & 0x10000000))
+			return false;
+	}
+
+	if (pbeam->flags & 2)
+	{
+		if (sub_10192d00(((CBaseHandle *)&pbeam->m_fill.m_a[1])->Get(), pbeam->attachmentIndex[1], &pbeam->attachment[1]))
+		{
+			pbeam->flags |= 0x20000000;
+		}
+		else if (!(pbeam->flags & 0x80000000))
+		{
+			pbeam->flags &= ~2;
+			pbeam->die = gpGlobals->curtime;
+			return false;
+		}
+		else
+		{
+			return false;
+		}
+
+		if (!(pbeam->flags & 0x20000000))
+			return false;
+	}
+
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10196380 size=0x1a
 namespace lifted {
 extern char g_10618750;
