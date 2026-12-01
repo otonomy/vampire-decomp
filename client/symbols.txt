@@ -10876,6 +10876,7 @@
 0x101b4ee0 func   ?vfunc80@EditablePanel@vgui2@@UAEXXZ vgui2::EditablePanel::vfunc80
 0x101b4f40 func   ?vfunc75@EditablePanel@vgui2@@UAEXH@Z vgui2::EditablePanel::vfunc75
 0x101b4f70 func   ?vfunc105@EditablePanel@vgui2@@UAEXPAVPanel@2@@Z vgui2::EditablePanel::vfunc105
+0x101b4fa0 func   ?vfunc17@EditablePanel@vgui2@@UAEHXZ vgui2::EditablePanel::vfunc17
 0x101b4ff0 func   ?vfunc72@EditablePanel@vgui2@@UAEHH@Z vgui2::EditablePanel::vfunc72
 0x101b5040 func   ?vfunc111@EditablePanel@vgui2@@UAEXHH@Z vgui2::EditablePanel::vfunc111
 0x101b50a0 func   ?vfunc112@EditablePanel@vgui2@@UAEXHH@Z vgui2::EditablePanel::vfunc112
