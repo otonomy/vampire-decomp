@@ -130910,6 +130910,22 @@ bool CWeaponInv_1014f700::sub_1014f700(CInvKV *pKV)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014f800 size=0x17
+struct CUnknown1014f6c0
+{
+	void sub_1014f800(int a);
+};
+
+extern void (__cdecl *g_105e8638)(CUnknown1014f6c0 *, int);
+
+// TARGET: CUnknown1014f6c0::sub_1014f800
+void CUnknown1014f6c0::sub_1014f800(int a)
+{
+	if (g_105e8638)
+		g_105e8638(this, a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014f820 size=0x166
 #include <string.h>
 #include <stdio.h>
