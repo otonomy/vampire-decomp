@@ -115,3 +115,8 @@ void CCollisionEvent::vfunc5(IObjA *p1, IObjA *p2)
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x10119f50 size=0x3
+#include "CCollisionEvent.h"
+void CCollisionEvent::vfunc6(int, int) {}
+// END FUNCTION
