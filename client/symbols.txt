@@ -4562,6 +4562,7 @@
 0x100a7890 func   ?sub_100a7890@C_BasePlayer@@QAEPAVC_BaseEntity@@XZ C_BasePlayer::sub_100a7890
 0x100a7a50 func   ?sub_100a7a50@@YI_NPAX@Z sub_100a7a50
 0x100a7ab0 func   ?vfunc174@C_BasePlayer@@UAE_NXZ C_BasePlayer::vfunc174
+0x100a7ad0 func   ?vfunc157@C_BasePlayer@@UAEX_N@Z C_BasePlayer::vfunc157
 0x100a7b80 func   ?vfunc158@C_BasePlayer@@UAEXXZ C_BasePlayer::vfunc158
 0x100a7c30 func   ?vfunc163@C_BasePlayer@@UAE_NXZ C_BasePlayer::vfunc163
 0x100a7c40 func   ?vfunc159@C_BasePlayer@@UAEXHHH@Z C_BasePlayer::vfunc159

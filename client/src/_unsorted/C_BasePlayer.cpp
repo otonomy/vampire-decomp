@@ -915,6 +915,39 @@ bool C_BasePlayer::vfunc174()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a7ad0 size=0xac
+#include "C_BasePlayer.h"
+#include "CInput.h"
+#include "engineclient.h"
+struct CUnknown100a8dc0
+{
+	char sub_100a8dc0();
+	void sub_100a8de0(C_BasePlayer *pPlayer, bool bFlag);
+};
+extern unsigned int g_104cfe50;
+inline CUnknown100a8dc0 *CurSel(C_BasePlayer *p)
+{
+	return (CUnknown100a8dc0 *)((char *)p + *(int *)((char *)p + 0x1624) * 8 + 0x1614);
+}
+// TARGET: C_BasePlayer::vfunc157
+void C_BasePlayer::vfunc157(bool bFlag)
+{
+	g_104cfe50 &= 0xfd7ffffe;
+	input->vfunc55(0x2800001);
+	if (!CurSel(this))
+	{
+		vfunc160(false);
+		return;
+	}
+	double t = m_fl15f0;
+	if (engine->Time(0) > t)
+	{
+		m_fl15f0 = engine->Time(0) + 0.01;
+		CurSel(this)->sub_100a8de0(this, bFlag);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a7b80 size=0xaf
 #include "engineclient.h"
 #include "C_BasePlayer.h"
