@@ -57372,6 +57372,14 @@ void sub_100a2b30()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a2ba0 size=0xc
+struct EntView { char pad[0xd0]; int m_unkd0; };
+bool __fastcall sub_100a2ba0(EntView *self)
+{
+	return self->m_unkd0 ? true : false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a2bb0 size=0x137
 #include "CClientEntityList.h"
 #include "CPredictableList.h"
