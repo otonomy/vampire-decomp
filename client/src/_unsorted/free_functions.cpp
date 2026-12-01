@@ -104718,6 +104718,45 @@ void C_BaseEntity::sub_1011b3b0(int type)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1011b440 size=0x178
+#include "C_BaseEntity.h"
+#include "ScopeTrace.h"
+
+struct DataObjMgr
+{
+	virtual void s0();
+	virtual void *GetDataObject(C_BaseEntity *pEnt);
+};
+extern DataObjMgr *g_104e0ba8[32];
+
+static inline bool IsValidType(int type)
+{
+	ScopeTrace st("CDataObjectAccessSystem::IsValidType", g_102de300);
+	if (type < 0 || type >= 32)
+		return false;
+	if (!g_104e0ba8[type])
+		return false;
+	return true;
+}
+
+static inline void *AccessGetDataObject(int type, C_BaseEntity *pEnt)
+{
+	ScopeTrace st("CDataObjectAccessSystem::GetDataObject", g_102de300);
+	if (!IsValidType(type))
+		return 0;
+	return g_104e0ba8[type]->GetDataObject(pEnt);
+}
+
+// TARGET: C_BaseEntity::sub_1011b440
+TouchLink *C_BaseEntity::sub_1011b440(int type)
+{
+	ScopeTrace st("CBaseEntity::GetDataObject", this ? "clientside entity" : "NULL CLIENT ENTITY");
+	if (!sub_1011b290(type))
+		return 0;
+	return (TouchLink *)AccessGetDataObject(type, this);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1011b730 size=0x160
 #include "C_BaseEntity.h"
 #include "ScopeTrace.h"

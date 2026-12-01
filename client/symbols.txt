@@ -7201,6 +7201,7 @@
 0x1011b290 func   ?sub_1011b290@C_BaseEntity@@QAE_NH@Z C_BaseEntity::sub_1011b290
 0x1011b320 func   ?sub_1011b320@C_BaseEntity@@QAEXH@Z C_BaseEntity::sub_1011b320
 0x1011b3b0 func   ?sub_1011b3b0@C_BaseEntity@@QAEXH@Z C_BaseEntity::sub_1011b3b0
+0x1011b440 func   ?sub_1011b440@C_BaseEntity@@QAEPAUTouchLink@@H@Z C_BaseEntity::sub_1011b440
 0x1011b730 func   ?sub_1011b730@C_BaseEntity@@QAEXH@Z C_BaseEntity::sub_1011b730
 0x1011b890 func   ?sub_1011b890@C_BaseEntity@@QAEXXZ C_BaseEntity::sub_1011b890
 0x1011b920 func   ?vfunc98@C_BaseEntity@@UAE_NXZ C_BaseEntity::vfunc98
