@@ -132,6 +132,15 @@ void VBarterUI::sub_1016edf0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016ef10 size=0x21
+#include "VBarterUI.h"
+// TARGET: VBarterUI::vfunc9
+bool VBarterUI::vfunc9()
+{
+	return CHudElement::sub_100f05b0() && *(bool *)((char *)this + 0x4d8);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10170c90 size=0x7
 #include "VBarterUI.h"
 bool VBarterUI::vfunc10()
