@@ -58,6 +58,7 @@ public:
 	int sub_10095990(int a, int b, int *p);
 	virtual ~C_BaseAnimating();
 	virtual void DoAnimationEvents();	// IClientRenderable slot 17
+	virtual int Renderable_vfunc10(int flags, int a1);	// IClientRenderable slot 10: InternalDrawModel-like (modelrender DrawModel between two ForcedMaterialOverride calls)
 	virtual bool SetupBones(matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4);	// IClientRenderable slot 15
 	bool sub_100923a0();	// IsBoneAccessAllowed
 	virtual void OnDataChanged(int updateType);
