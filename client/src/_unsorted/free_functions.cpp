@@ -53233,6 +53233,40 @@ int __stdcall sub_10095bb0(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10095bc0 size=0x79
+#include "C_BaseAnimating.h"
+
+int sub_10079cf0(int, int);
+struct PcdInc { int m0, m4, m8, mc; char pad[0x74 - 0x10]; };
+struct PcdSeq
+{
+	char pad0[0x110]; int m110; char pad114[0x194 - 0x114]; int m194; int m198;
+	PcdInc *Inc(int i) { return (PcdInc *)((char *)this + m198) + i; }
+	int GetNum()
+	{
+		if (m194 != 0)
+			return Inc(m194 - 1)->m8 + Inc(m194 - 1)->mc;
+		return m110;
+	}
+};
+
+int C_BaseAnimating::sub_10095bc0(int arg)
+{
+	int sum = 0;
+	for (int i = -1; i < 2; i++)
+	{
+		PcdSeq *seq = (PcdSeq *)sub_1008f900(i);
+		if (!seq)
+			continue;
+		int r = sub_10079cf0((int)seq, arg);
+		if (r >= 0)
+			return r + sum;
+		sum += seq->GetNum();
+	}
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10095c40 size=0xb4
 #include "C_BaseAnimating.h"
 #include "vector.h"
