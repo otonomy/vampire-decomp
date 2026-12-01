@@ -269,6 +269,12 @@ void __fastcall sub_100018d0(V_100018d0 *self)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100018e0 size=0xf
+struct I_100018e0 { virtual void v0(); virtual void v1(); virtual void v2(); };
+struct V_100018e0 { int m_unk[0x190 / 4]; I_100018e0 m_obj; };
+void __fastcall sub_100018e0(V_100018e0 *p) { p->m_obj.v2(); }
+// END FUNCTION
+
 // FUNCTION: 0x1007dbb0 size=0x52
 // TARGET: CBaseEntView::sub_1007dbb0
 #include "C_BaseEntity.h"
