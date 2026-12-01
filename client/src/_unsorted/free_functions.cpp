@@ -131620,6 +131620,22 @@ bool ItemView::sub_10150540(KVNode *kv)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101506c0 size=0x17
+struct CUnknown1014f6c0
+{
+	void sub_101506c0(int a);
+};
+
+extern void (__cdecl *g_105e8654)(CUnknown1014f6c0 *, int);
+
+// TARGET: CUnknown1014f6c0::sub_101506c0
+void CUnknown1014f6c0::sub_101506c0(int a)
+{
+	if (g_105e8654)
+		g_105e8654(this, a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10150700 size=0x13
 struct CUnknown10150700 { void * sub_10150700(int); };
 void * CUnknown10150700::sub_10150700(int a0)
