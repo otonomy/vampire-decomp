@@ -6924,6 +6924,7 @@
 0x10117fc0 func   ?sub_10117fc0@CView@@QAEHXZ CView::sub_10117fc0
 0x10117fd0 func   ?sub_10117fd0@CParticleEffect@@QAEXXZ CParticleEffect::sub_10117fd0
 0x10117fe0 func   ?sub_10117fe0@CParticleEffect@@QAEXXZ CParticleEffect::sub_10117fe0
+0x10118010 func   ?sub_10118010@CParticleEffect@@QAEXAAUVec3@@@Z CParticleEffect::sub_10118010
 0x10118030 func   ?vfunc5@CParticleEffect@@QAEXH@Z CParticleEffect::vfunc5
 0x10118060 func   ?sub_10118060@@YGXH@Z sub_10118060
 0x10118070 func   ?sub_10118070@@YIXPAUV_10118070@@@Z sub_10118070
