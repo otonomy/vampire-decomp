@@ -103138,6 +103138,165 @@ int CUnknown101191a0::sub_101191a0(int a0, int a1, int a2, int a3, int a4)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101191e0 size=0x230
+#include <malloc.h>
+#include "CVProfile.h"
+#include "CGlobalVarsBase.h"
+#include "ConVar.h"
+
+struct CCycleCount_101191e0
+{
+	unsigned __int64 m_Int64;
+	CCycleCount_101191e0() { m_Int64 = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
+};
+
+extern "C" __declspec(dllimport) void vtune(bool);
+extern CVProfile *g_101e3138;
+
+struct IPhysicsObject_101191e0 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5();
+	virtual void *GetGameData();
+};
+
+struct IPhysicsEnvironment_101191e0 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24(); virtual void v25();
+	virtual void Simulate(float deltaTime);
+	virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
+	virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+	virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
+	virtual void v43();
+	virtual int GetActiveObjectCount();
+	virtual void GetActiveObjects(IPhysicsObject_101191e0 **pOutputObjectList);
+};
+
+struct CCollProp_101191e0 {
+	void sub_100442b0();
+	bool sub_100442d0();
+};
+
+struct CEntity_101191e0 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+	virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+	virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+	virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+	virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+	virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+	virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+	virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+	virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+	virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
+	virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
+	virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87();
+	virtual void v88();
+	virtual void VPhysicsUpdate(IPhysicsObject_101191e0 *pPhysics);
+	char pad[0x18c];
+	CCollProp_101191e0 m_Collision;
+};
+
+struct CUnknown10119600 {
+	char pad[0x30];
+	bool m_bBufferTouchEvents;
+	int sub_10119600();
+};
+
+extern IPhysicsEnvironment_101191e0 *g_104e0c90;
+extern ConVar *g_104e0a94;
+extern CUnknown10119600 g_104e09f8;
+extern bool g_104e0a28;
+extern void sub_1011a060(void *);
+
+struct CPhysicsSystem_101191e0 {
+	char pad[8];
+	int m_impactSounds;
+	void sub_101191e0();
+};
+
+// TARGET: CPhysicsSystem_101191e0::sub_101191e0
+void CPhysicsSystem_101191e0::sub_101191e0()
+{
+	CVProfile *g = g_101e3138;
+	if (g->m_nPause || !g->m_fAtRoot) {
+		if (g->m_pCurNode->m_unk0 != (int)"CPhysicsSystem::PhysicsSimulate")
+			g->m_pCurNode = g->m_pCurNode->GetSubNode("CPhysicsSystem::PhysicsSimulate", 0, "Physics");
+		g->m_pCurNode->EnterScope();
+		g->m_fAtRoot = false;
+	}
+
+	float frametime = gpGlobals->frametime;
+	if (g_104e0c90) {
+		g_104e0a28 = true;
+		float scale = g_104e0a94->vfunc1() ? 0.0f : g_104e0a94->m_fValue;
+		g_104e0c90->Simulate(frametime * scale);
+
+		int activeCount = g_104e0c90->GetActiveObjectCount();
+		if (activeCount) {
+			IPhysicsObject_101191e0 **pActiveList = (IPhysicsObject_101191e0 **)_alloca(sizeof(IPhysicsObject_101191e0 *) * activeCount);
+			g_104e0c90->GetActiveObjects(pActiveList);
+			for (int i = 0; i < activeCount; i++) {
+				CEntity_101191e0 *pEntity = (CEntity_101191e0 *)pActiveList[i]->GetGameData();
+				if (pEntity) {
+					if (pEntity->m_Collision.sub_100442d0())
+						pEntity->m_Collision.sub_100442b0();
+					pEntity->VPhysicsUpdate(pActiveList[i]);
+				}
+			}
+		}
+		g_104e0a28 = false;
+		g_104e09f8.sub_10119600();
+	}
+
+	sub_1011a060(&m_impactSounds);
+
+	g = g_101e3138;
+	if (!g->m_fAtRoot || g->m_nPause) {
+		CVProfNode *n = g->m_pCurNode;
+		if (--n->m_nRecursions == 0 && n->m_nCurFrameCalls != 0) {
+			CCycleCount_101191e0 cnt;
+			cnt.Sample();
+			n->m_CurFrameTime.v = cnt.m_Int64 - n->m_CurFrameTime.v;
+			n->m_TotalTime += n->m_CurFrameTime;
+			CVProfile *g2 = g_101e3138;
+			int cur = --g2->m_nDepth;
+			int to = g2->m_Stack[cur + 1];
+			if (g2->m_Stack[cur] != to && g2->m_bEnabled && to == g2->m_nCurBudget)
+				vtune(false);
+		}
+		if (n->m_nRecursions == 0)
+			g->m_pCurNode = g->m_pCurNode->m_pParent;
+		g->m_fAtRoot = (g->m_pCurNode == g->m_pRoot);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10119410 size=0xa
 namespace lifted {
 extern char g_104e0a74;
