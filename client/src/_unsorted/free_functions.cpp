@@ -55576,6 +55576,29 @@ void CPredictableList::sub_1009d0e0(CBaseHandle add)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009d260 size=0x53
+#include "CPredictableList.h"
+void CPredictableList::sub_1009d260(int h)
+{
+	int elem = -1;
+	for (int i = 0; i < m_Predictables.m_size; i++)
+	{
+		if (m_Predictables.m_pMemory[i] == h)
+		{
+			elem = i;
+			break;
+		}
+	}
+	if (elem != -1)
+	{
+		int toMove = m_Predictables.m_size - elem - 1;
+		if (toMove > 0)
+			memmove(&m_Predictables.m_pMemory[elem], &m_Predictables.m_pMemory[elem + 1], toMove * 4);
+		m_Predictables.m_size--;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009d400 size=0x6
 namespace lifted {
 extern char g_1049d9d8;
