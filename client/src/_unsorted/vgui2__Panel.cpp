@@ -1353,6 +1353,26 @@ bool vgui2::Panel::vfunc47()
 void vgui2::Panel::sub_101ab220(char a) { if (a != m_c19) { m_c19 = a; vfunc57(0, 0); } }
 // END FUNCTION
 
+// FUNCTION: 0x101ab240 size=0x12
+#include "vgui2__Panel.h"
+
+// vgui2::BuildGroup: slot 11 is PanelAdded(Panel *)
+struct BuildGroupView101ab240
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10();
+	virtual int PanelAdded(vgui2::Panel *panel);
+};
+
+// SetBuildGroup
+int vgui2::Panel::vfunc66(int buildGroup)
+{
+	m_unk1c[0] = buildGroup;
+	return ((BuildGroupView101ab240 *)buildGroup)->PanelAdded(this);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab260 size=0xf
 #include "vgui2__Panel.h"
 namespace lifted {
