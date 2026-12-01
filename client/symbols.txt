@@ -2540,6 +2540,7 @@
 0x1003a7c0 func   ?vfunc143@C_LocalTempEntity@@UAEXHM@Z C_LocalTempEntity::vfunc143
 0x1003a840 func   ?sub_1003a840@CUnknown1003a840@@QAEHHHH@Z CUnknown1003a840::sub_1003a840
 0x1003a870 func   ?sub_1003a870@C_LocalTempEntity@@QAEHHPBVVector@@@Z C_LocalTempEntity::sub_1003a870
+0x1003a940 func   ?DrawModel@C_LocalTempEntity@@UAEHHH@Z C_LocalTempEntity::DrawModel
 0x1003aa00 func   ?vfunc144@C_LocalTempEntity@@QAE_NXZ C_LocalTempEntity::vfunc144
 0x1003b530 func   ??0CTempEnts@@QAE@XZ CTempEnts::CTempEnts
 0x1003b570 func   ??_GCTempEnts@@UAEPAXI@Z ??_GCTempEnts@@UAEPAXI@Z
