@@ -96393,6 +96393,17 @@ unsigned short CUtlRBTree20::sub_10111350(unsigned short parent, bool leftchild)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10111690 size=0xbf
+#include "CUtlRBTree20.h"
+
+bool CUtlRBTree20::sub_10111690(unsigned short i) const
+{
+	const CUtlRBTree20At<0x104dff24> *tree = (const CUtlRBTree20At<0x104dff24> *)this;
+	unsigned short parent = tree->Links(i).m_Parent;
+	return tree->Links(parent).m_Right == i;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10111750 size=0x36c
 #include "utlrbtree.h"
 
