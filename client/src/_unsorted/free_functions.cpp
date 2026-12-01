@@ -69876,6 +69876,39 @@ void sub_100c0ec0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c1060 size=0xc9
+#include "Vector.h"
+#include "utlvector.h"
+struct Sc { const char *sub_10127c70(); };
+struct audioparams_t {
+	Vector localSound[4];
+	int soundscapeIndex;
+	int localBits;
+	int ent;
+};
+struct ScSys {
+	int p0; int p4;
+	CUtlVector<Sc *> m_soundscapes;
+	audioparams_t m_params;
+	void sub_100c1130(Sc *s);
+	void sub_100c1060(audioparams_t &audio);
+};
+extern void (*g_101e3118)(int level, const char *fmt, ...);
+void ScSys::sub_100c1060(audioparams_t &audio)
+{
+	if (m_params.soundscapeIndex == audio.soundscapeIndex && m_params.ent == audio.ent)
+		return;
+	m_params = audio;
+	if (audio.ent && audio.soundscapeIndex >= 0 && audio.soundscapeIndex < m_soundscapes.Count()) {
+		g_101e3118(1, "Soundscape: %s\n", m_soundscapes[audio.soundscapeIndex]->sub_10127c70());
+		sub_100c1130(m_soundscapes[audio.soundscapeIndex]);
+	} else {
+		if (audio.ent != 0)
+			g_101e3118(1, "Error: Bad soundscape!\n");
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c1130 size=0x84
 #include "C_SoundscapeSystem.h"
 #include "engineclient.h"
