@@ -162347,6 +162347,55 @@ void sub_1018d4b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018d4c0 size=0xd6
+#include "CVProfile.h"
+
+extern bool g_105fbcfc;
+extern CVProfile *g_101e3138;
+__declspec(dllimport) void vtune(bool);
+
+struct CCycleCount_1018d4c0
+{
+	unsigned __int64 m_Int64;
+	CCycleCount_1018d4c0() { m_Int64 = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx + 4], edx
+		}
+	}
+};
+
+// TARGET: sub_1018d4c0
+void sub_1018d4c0()
+{
+	if (!g_105fbcfc)
+		return;
+	CVProfile *prof = g_101e3138;
+	if (--prof->m_nPause == 0) {
+		CVProfNode *node = prof->m_pRoot;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0) {
+			CCycleCount_1018d4c0 now;
+			now.Sample();
+			node->m_CurFrameTime.v = now.m_Int64 - node->m_CurFrameTime.v;
+			node->m_TotalTime += node->m_CurFrameTime;
+			prof = g_101e3138;
+			int depth = --prof->m_nDepth;
+			int prev = prof->m_Stack[depth];
+			int cur = prof->m_Stack[depth + 1];
+			if (prev != cur && prof->m_bEnabled && cur == prof->m_nCurBudget)
+				vtune(false);
+		}
+	}
+	g_105fbcfc = false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018d5f0 size=0xb
 namespace lifted {
 extern char g_1018d600;

@@ -10044,6 +10044,7 @@
 0x1018d3b0 func   ?sub_1018d3b0@@YAXXZ sub_1018d3b0
 0x1018d3c0 func   ?sub_1018d3c0@@YAXXZ sub_1018d3c0
 0x1018d4b0 func   ?sub_1018d4b0@@YAXXZ sub_1018d4b0
+0x1018d4c0 func   ?sub_1018d4c0@@YAXXZ sub_1018d4c0
 0x1018d5f0 func   ?sub_1018d5f0@@YAXXZ sub_1018d5f0
 0x1018d600 func   ?sub_1018d600@@YAXXZ sub_1018d600
 0x1018d670 func   ?sub_1018d670@@YAXXZ sub_1018d670
