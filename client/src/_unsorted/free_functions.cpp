@@ -105988,6 +105988,141 @@ void sub_1011d5a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1011d5b0 size=0x350
+#include "Vector.h"
+#include "C_BaseEntity.h"
+#include "CVProfile.h"
+#include "CGlobalVarsBase.h"
+#include "ehandle.h"
+
+extern CVProfile *g_101e3138;
+extern Vector g_104d4970;
+void sub_10108fd0(const float *start, float scale, const float *direction, float *dest);	// VectorMA
+__declspec(dllimport) void Warning(const char *, ...);
+__declspec(dllimport) void vtune(bool);
+
+struct CCycleCount1011d5b0
+{
+	CCycleCountX m_Int64;
+	CCycleCount1011d5b0() { m_Int64.v = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
+};
+
+struct CVProfScope1011d5b0
+{
+	CVProfScope1011d5b0(const char *pszName, int detailLevel, const char *pBudgetGroupName)
+	{
+		CVProfile *p = g_101e3138;
+		if (p->m_nPause != 0 || !p->m_fAtRoot)
+		{
+			if (pszName != (const char *)p->m_pCurNode->m_unk0)
+				p->m_pCurNode = p->m_pCurNode->GetSubNode(pszName, detailLevel, pBudgetGroupName);
+			p->m_pCurNode->EnterScope();
+			p->m_fAtRoot = false;
+		}
+	}
+	~CVProfScope1011d5b0()
+	{
+		CVProfile *p = g_101e3138;
+		if (!p->m_fAtRoot || p->m_nPause != 0)
+		{
+			CVProfNode *pNode = p->m_pCurNode;
+			if (--pNode->m_nRecursions == 0 && pNode->m_nCurFrameCalls != 0)
+			{
+				CCycleCount1011d5b0 cnt;
+				cnt.Sample();
+				pNode->m_CurFrameTime.v = cnt.m_Int64.v - pNode->m_CurFrameTime.v;
+				pNode->m_TotalTime += pNode->m_CurFrameTime;
+				CVProfile *q = g_101e3138;
+				q->m_nDepth--;
+				if (q->m_Stack[q->m_nDepth] != q->m_Stack[q->m_nDepth + 1] && q->m_bEnabled && q->m_Stack[q->m_nDepth + 1] == q->m_nCurBudget)
+					vtune(false);
+			}
+			if (pNode->m_nRecursions == 0)
+				p->m_pCurNode = p->m_pCurNode->m_pParent;
+			p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+		}
+	}
+};
+
+void C_BaseEntity::sub_1011d5b0()
+{
+	if (*(int *)((char *)this + 0x3f8))
+		return;
+
+	C_BaseEntity *pMoveParent = (C_BaseEntity *)((CBaseHandle *)((char *)this + 0x208))->Get();
+
+	if ((GetSolid() == 0 && !pMoveParent) || GetSolid() == 7)
+	{
+		sub_1011abf0();
+		return;
+	}
+
+	if (!vfunc104())
+		sub_100a2410(1);
+
+	{
+		CVProfScope1011d5b0 scope("CBaseEntity::PhysicsSimulate-BaseVelocity", 0, "Unaccounted");
+		if (!(sub_100a2450() & 0x800000))
+		{
+			Vector &baseVel = *(Vector *)((char *)this + 0x154);
+			if (baseVel != g_104d4970)
+			{
+				sub_1009fa70();
+				Vector vecAbsVelocity;
+				sub_10108fd0((float *)((char *)this + 0xb4), 1.0 + gpGlobals->frametime * 0.5, &baseVel.x, &vecAbsVelocity.x);
+				sub_100a2260(vecAbsVelocity);
+				baseVel = g_104d4970;
+			}
+		}
+		sub_100a2410(0x800000);
+	}
+
+	switch (GetSolid())
+	{
+	case 8:
+		sub_1011ac00();
+		break;
+	case 11:
+		sub_100a2da0();
+		break;
+	case 9:
+		sub_1011abe0();
+		break;
+	case 1:
+		sub_1011ac10();
+		break;
+	case 4:
+		sub_1011abc0();
+		break;
+	case 5:
+	case 6:
+		sub_1011d250();
+		break;
+	case 13:
+		sub_1011a950();
+		break;
+	case 0:
+	case 7:
+		sub_1011abf0();
+		break;
+	default:
+		Warning("PhysicsSimulate: %s bad movetype %d", vfunc114(), GetSolid());
+		break;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1011e7d0 size=0x16
 bool sub_1011e7d0(const int *a, const int *b)
 {
