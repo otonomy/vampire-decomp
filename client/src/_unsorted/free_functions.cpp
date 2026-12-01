@@ -88716,6 +88716,27 @@ void sub_100f7550(const unsigned short *pSrc, unsigned char *pDst, int count)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f75c0 size=0x85
+// TARGET: sub_100f75c0
+void sub_100f75c0(unsigned short *src, unsigned char *dst, int n)
+{
+	unsigned short *end = src + n;
+	for (; src < end; src++, dst += 4) {
+		int b = *src & 0x1f;
+		int g = (*src >> 5) & 0x1f;
+		int r = (*src >> 10) & 0x1f;
+		int a = *src & 0x8000;
+		dst[0] = (r << 3) | (r >> 2);
+		dst[1] = (g << 3) | (g >> 2);
+		dst[2] = (b << 3) | (b >> 2);
+		if (a)
+			dst[3] = 255;
+		else
+			dst[3] = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f76d0 size=0x34
 void sub_100f76d0(unsigned char *src, unsigned char *dst, int n)
 {
