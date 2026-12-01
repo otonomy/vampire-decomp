@@ -65167,6 +65167,56 @@ char sub_100b6c40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b6c50 size=0xfa
+#include "engineclient.h"
+
+struct CEntityObj100b6c50 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8();
+	virtual const Vector &GetAbsOrigin();		// slot 9
+	virtual const QAngle &GetAbsAngles();		// slot 10
+};
+
+struct CRenderable100b6c50 {
+	virtual int sub_100b6c50(int flags, int instance);	// DrawModel
+};
+
+struct CDrawer100b6c50 : public CEntityObj100b6c50, public CRenderable100b6c50
+{
+	int m_unk08; int m_unk0c; int m_unk10; int m_unk14; int m_unk18; int m_unk1c;
+	int m_unk20; int m_unk24; int m_unk28; int m_unk2c; int m_unk30; int m_unk34; int m_unk38; int m_unk3c;
+	void *m_pModel;			// 0x40
+	int m_pad44[(0xe0 - 0x44) / 4];
+	bool m_bReadyToDraw;		// 0xe0
+	int m_pad0e4[(0x41c - 0xe4) / 4];
+	int m_nOverlayModel;		// 0x41c
+	float sub_100b6d50();
+	virtual int sub_100b6c50(int flags, int instance);
+};
+
+// TARGET: CDrawer100b6c50::sub_100b6c50
+int CDrawer100b6c50::sub_100b6c50(int flags, int instance)
+{
+	if (!m_bReadyToDraw)
+		return 0;
+	if (!m_pModel)
+		return 0;
+	if (modelinfo->GetModelType(m_pModel) != 1)
+		return 0;
+	render->vfunc6(sub_100b6d50());
+	((EngineGlobals::IVRenderViewSlot0Bool *)render)->DrawBrushModel((C_BaseEntity *)this, m_pModel, GetAbsOrigin(), GetAbsAngles(), (flags & 0x80000000) ? true : false);
+	if (m_nOverlayModel)
+	{
+		render->vfunc6(1.0f);
+		void *m = modelinfo->GetModel(m_nOverlayModel);
+		if (m && modelinfo->GetModelType(m) == 1)
+			((EngineGlobals::IVRenderViewSlot0Bool *)render)->DrawBrushModel((C_BaseEntity *)this, m, GetAbsOrigin(), GetAbsAngles(), (flags & 0x80000000) ? true : false);
+	}
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b6d50 size=0x8e
 #include "CCollisionProperty.h"
 
