@@ -37,10 +37,7 @@ public:
 	Panel *m_pA4;
 	struct ISubA8 *m_pA8;
 	short m_sAC;
-	bool m_bAE;
-	bool m_bAF;
-	bool m_bB0;
-	bool m_bB1;
+	LColor m_colorAE;	// 0xae
 	int m_unkb4;
 	Label(vgui2::Panel *, const char *, const char *);
 	void sub_101aa230(void *);
