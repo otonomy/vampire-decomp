@@ -385,6 +385,13 @@ Vector C_BaseCineCamera::sub_10001d40(float dt)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10001f10 size=0xe
+struct SF { char pad[0x20]; unsigned m_flags; };
+struct CView { SF *sub_10001f20(); bool sub_10001f10(); };
+// TARGET: ?sub_10001f10@CView@@QAE_NXZ
+bool CView::sub_10001f10() { return (sub_10001f20()->m_flags & 0x200) ? true : false; }
+// END FUNCTION
+
 // FUNCTION: 0x10001f20 size=0x12
 namespace lifted {
 extern char g_102ea298;
