@@ -61,6 +61,38 @@ extern "C" double sqrt(double);
 float sub_100010e0(float a, float b) { return (float)sqrt(a * 2 - b); }
 // END FUNCTION
 
+// FUNCTION: 0x100010f0 size=0xcc
+extern "C" double fabs(double);
+extern "C" double sqrt(double);
+#pragma intrinsic(fabs, sqrt)
+
+float sub_100010b0(float a, float b)
+{
+	return a * a / (b * 2.0f);
+}
+float sub_100010d0(float a, float b, float c)
+{
+	return (float)fabs((a - b) / c);
+}
+float sub_100010e0(float a, float b)
+{
+	return (float)sqrt(a * 2 - b);
+}
+
+// TARGET: sub_100010f0
+float sub_100010f0(float a, float b, float c, float d)
+{
+	float r1 = sub_100010b0(b, c);
+	float r2 = sub_100010b0(a, c);
+	if (r1 + r1 < d)
+		return sub_100010d0(b, a, c) + ((d - (r1 + sub_100010b0(b - a, c))) / b) + sub_100010d0(0.0f, b, c);
+	if (r2 >= d)
+		return sub_100010d0(0, a, c);
+	float t = sub_100010e0(c, (d - r2) * 0.5) + a;
+	return sub_100010d0(t, a, c) + sub_100010d0(0, t, c);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100011e0 size=0x6
 namespace lifted {
 extern char g_102de670;
