@@ -673,6 +673,46 @@ int C_BaseCombatWeapon::vfunc223()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007b700 size=0x10b
+#include "C_BaseCombatWeapon.h"
+#include "C_BasePlayer.h"
+#include "CHud.h"
+#include "CVStatInfo_t.h"
+#include "CStatDefault3List.h"
+extern "C" int __cdecl sprintf(char *, const char *, ...);
+extern "C" char *__cdecl _strlwr(char *);
+extern "C" unsigned int __cdecl strlen(const char *);
+#pragma intrinsic(strlen)
+extern CStatDefault3List g_105e74fc;
+
+struct WpnStatHolder { char m_pad[0x84]; CVStatInfo_t *m_pStat; };
+struct WpnOwnerView { char m_pad[0x5ebc8]; WpnStatHolder *m_pHolder; };
+
+// TARGET: C_BaseCombatWeapon::vfunc224
+void *C_BaseCombatWeapon::vfunc224()
+{
+	char buf[0x20];
+	if (*(int *)((char *)this + 0x79c) == 0xff)
+		return ((WpnOwnerView *)sub_1007b160())->m_pHolder;
+	C_BasePlayer *pLocal;
+	if (sub_1007cdc0() && (pLocal = g_pLocalPlayer) != 0 && pLocal->sub_1008eb70())
+	{
+		char *pszName = (char *)g_105e74fc.sub_1013ffa0(pLocal->sub_1008ebb0());
+		char c1 = pLocal->m_unkfd0 ? 'm' : 'f';
+		int c2 = '0';
+		if (((WpnOwnerView *)sub_1007b160())->m_pHolder && ((WpnOwnerView *)sub_1007b160())->m_pHolder->m_pStat)
+		{
+			const char *p = ((WpnOwnerView *)sub_1007b160())->m_pHolder->m_pStat->sub_1005d750();
+			c2 = p[strlen(p) - 1];
+		}
+		sprintf(buf, "a_%s_%c_%c", pszName, c1, c2);
+		_strlwr(buf);
+		return gHUD.GetIcon(buf);
+	}
+	return ((WpnOwnerView *)sub_1007b160())->m_pHolder;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007b920 size=0xc
 #include "C_BaseCombatWeapon.h"
 namespace lifted {

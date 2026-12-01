@@ -3578,6 +3578,7 @@
 0x1007b6d0 func   ?vfunc218@C_BaseCombatWeapon@@UAEHXZ C_BaseCombatWeapon::vfunc218
 0x1007b6e0 func   ?vfunc219@C_BaseCombatWeapon@@UAEHXZ C_BaseCombatWeapon::vfunc219
 0x1007b6f0 func   ?vfunc223@C_BaseCombatWeapon@@UAEHXZ C_BaseCombatWeapon::vfunc223
+0x1007b700 func   ?vfunc224@C_BaseCombatWeapon@@UAEPAXXZ C_BaseCombatWeapon::vfunc224
 0x1007b920 func   ?vfunc226@C_BaseCombatWeapon@@UAEHXZ C_BaseCombatWeapon::vfunc226
 0x1007b930 func   ?vfunc227@C_BaseCombatWeapon@@UAEHXZ C_BaseCombatWeapon::vfunc227
 0x1007b940 func   ?vfunc228@C_BaseCombatWeapon@@UAEHXZ C_BaseCombatWeapon::vfunc228
