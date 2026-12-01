@@ -6,6 +6,7 @@
 class C_ItemGKeyring : public C_BaseCombatWeapon
 {
 public:
+	C_ItemGKeyring();
 	virtual int vfunc16();	// returns the network class name "C_ItemGKeyring"
 public:
     virtual int vfunc15();

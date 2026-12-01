@@ -25,7 +25,7 @@ int C_BaseFlex::vfunc15()
 
 // VC6 writes C_BaseFlex's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-C_BaseFlex *pcd_emit_100c38f0() { return new C_BaseFlex; }
+C_BaseFlex *pcd_emit_100c38f0(const C_BaseFlex &other) { return new C_BaseFlex(other); }
 
 // TARGET: ??_GC_BaseFlex@@UAEPAXI@Z
 // END FUNCTION

@@ -51,6 +51,7 @@ class QAngle;
 class C_BasePlayer : public C_BaseVCombatCharacter
 {
 public:
+	C_BasePlayer();
 	static C_BasePlayer *GetLocalPlayer();
 	bool sub_100a5910();
 	float sub_10099ac0(int);

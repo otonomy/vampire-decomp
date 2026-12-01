@@ -7,6 +7,7 @@
 class C_BaseFlex : public C_BaseAnimatingOverlay
 {
 public:
+	C_BaseFlex();
 	virtual ~C_BaseFlex();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_BaseFlex's own function
