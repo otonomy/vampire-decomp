@@ -35,6 +35,7 @@ public:
 		}
 	}
 	void sub_100d04a0(unsigned short before, unsigned short elem);	// LinkBefore
+	void sub_100ccaa0(unsigned short elem);	// Unlink, out of line
 	void *m_pMemory;	// 0x00
 	int m_allocationCount;	// 0x04
 	int m_growSize;	// 0x08
