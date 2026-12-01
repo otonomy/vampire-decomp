@@ -56254,6 +56254,24 @@ int sub_1009d400()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009d460 size=0x39
+#include "C_BaseEntity.h"
+
+inline void *operator new(size_t, void *p) { return p; }
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_BaseEntity; its ClientClass's initializer stores its address
+// (C_BaseEntity's members are not declared yet: its size, 0x410, is spelled out)
+IClientNetworkable *_C_BaseEntity_CreateObject(int entnum, int serialNum)
+{
+	void *pMem = C_BaseEntity::operator new(0x410);
+	C_BaseEntity *pRet = pMem ? ::new (pMem) C_BaseEntity : 0;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009d4a0 size=0x14
 namespace lifted {
 struct C1009fc60 { int sub_1009fc60(int, int); };
