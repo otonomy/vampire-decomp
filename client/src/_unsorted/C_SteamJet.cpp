@@ -51,6 +51,17 @@ C_SteamJet *pcd_emit_10030fd0(const C_SteamJet &other) { return new C_SteamJet(o
 // TARGET: ??_GC_SteamJet@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10030ff0 size=0x76
+#include "C_SteamJet.h"
+#include "CParticleMgr.h"
+// TARGET: ??1C_SteamJet@@UAE@XZ
+C_SteamJet::~C_SteamJet()
+{
+	if (m_pParticleMgr)
+		m_pParticleMgr->sub_101176b0((CParticleEffectBinding *)&m_ParticleEffect);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10031070 size=0x3e
 #include "C_SteamJet.h"
 
