@@ -10,3 +10,18 @@ VHLabel *pcd_emit_1018ca50(const VHLabel &other) { return new VHLabel(other); }
 
 // TARGET: ??_GVHLabel@@UAEPAXI@Z
 // END FUNCTION
+
+// FUNCTION: 0x1018ca80 size=0x31
+#include "VHLabel.h"
+struct KVView {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual int *v6(int *, const char *);
+};
+int VHLabel::vfunc74(int a)
+{
+	Label::vfunc74(a);
+	KVView *kv = (KVView *)a;
+	int c;
+	return vfunc51(*kv->v6(&c, "VDesHeaderText"));
+}
+// END FUNCTION
