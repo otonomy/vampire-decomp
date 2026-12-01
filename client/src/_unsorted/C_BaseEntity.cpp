@@ -699,6 +699,21 @@ void C_BaseEntity::GetRenderBoundsWorldspace(Vector &absMins, Vector &absMaxs)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f5d0 size=0x6b
+#include "C_BaseEntity.h"
+#include "ehandle.h"
+
+struct EntView408 { char pad[0x408]; CBaseHandle m_h; };
+
+const Vector &C_BaseEntity::vfunc11()
+{
+	if ( ((EntView408 *)this)->m_h.Get() )
+		return ((C_BaseEntity *)((EntView408 *)this)->m_h.Get())->GetAbsOrigin();
+	else
+		return GetAbsOrigin();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009f640 size=0x5
 #include "C_BaseEntity.h"
 bool C_BaseEntity::vfunc116(int a0, int a1)
