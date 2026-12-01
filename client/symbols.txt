@@ -7472,6 +7472,7 @@
 0x1012c0c0 func   ?vfunc10@CSaveRestoreBlockSet@@QAEXPAX@Z CSaveRestoreBlockSet::vfunc10
 0x1012c200 func   ?vfunc0@?$CUtlVectorDataOps@V?$CUtlVector@USaveRestoreBlockHeader_t@@V?$CUtlMemory@USaveRestoreBlockHeader_t@@@@@@$08@@UAEXPAUSaveRestoreFieldInfo_t@@PAVISave@@@Z CUtlVectorDataOps<CUtlVector<SaveRestoreBlockHeader_t,CUtlMemory<SaveRestoreBlockHeader_t> >,9>::vfunc0
 0x1012c2d0 func   ?vfunc1@?$CUtlVectorDataOps@V?$CUtlVector@USaveRestoreBlockHeader_t@@V?$CUtlMemory@USaveRestoreBlockHeader_t@@@@@@$08@@UAEXPAUSaveRestoreFieldInfo_t@@PAVIRestore@@@Z CUtlVectorDataOps<CUtlVector<SaveRestoreBlockHeader_t,CUtlMemory<SaveRestoreBlockHeader_t> >,9>::vfunc1
+0x1012c3a0 func   ?sub_1012c3a0@@YGPAUS12c@@PAPAU1@@Z sub_1012c3a0
 0x1012c3b0 func   ?vfunc2@?$CUtlVectorDataOps@V?$CUtlVector@USaveRestoreBlockHeader_t@@V?$CUtlMemory@USaveRestoreBlockHeader_t@@@@@@$08@@UAE_NPAUSaveRestoreFieldInfo_t@@@Z CUtlVectorDataOps<CUtlVector<SaveRestoreBlockHeader_t,CUtlMemory<SaveRestoreBlockHeader_t> >,9>::vfunc2
 0x1012c3d0 func   ?sub_1012c3d0@CUtlVector40@@QAEHHPBX@Z CUtlVector40::sub_1012c3d0
 0x1012c480 func   ?sub_1012c480@CUtlMemory40@@QAEPAU1@HH@Z CUtlMemory40::sub_1012c480

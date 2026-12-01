@@ -114,6 +114,16 @@ void CUtlVectorDataOps<CUtlVector<SaveRestoreBlockHeader_t,CUtlMemory<SaveRestor
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012c3a0 size=0x10
+struct S12c { int a, b, c, d; };
+S12c * __stdcall sub_1012c3a0(S12c **pp)
+{
+	S12c *s = *pp;
+	s->d = 0;
+	return s;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012c3b0 size=0x13
 #include "CUtlVectorDataOps.h"
 struct SaveRestoreBlockHeader_t;
