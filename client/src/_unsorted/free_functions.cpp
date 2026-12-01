@@ -82766,6 +82766,33 @@ float __stdcall sub_100e4100(const Vector &a, const Vector &b, float scale, floa
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e5570 size=0x1a1
+#include "Vector.h"
+#include "engineclient.h"
+#include "Ray_t.h"
+#include "CTraceFilterSimple.h"
+#include "CGameTrace.h"
+struct CV_e5570 { int sub_10005de0(); };
+extern CV_e5570 g_103edd98;
+void sub_101659b0(const float *start, const float *end, int r, int g, int b, int noDepth, float duration);
+float __stdcall sub_100e5570(const Vector &start, Vector &dir, float t)
+{
+	Vector end = start + dir * t;
+	Ray_t ray;
+	ray.Init(start, end);
+	CGameTrace tr;
+	CTraceFilterSimple filter;
+	filter.sub_1004b5c0(0, 0);
+	enginetrace->vfunc4((int)&ray, 1, &filter, (int)&tr);
+	if (g_103edd98.sub_10005de0())
+		sub_101659b0(tr.m_startpos, tr.m_endpos, 255, 0, 0, 1, -1.0f);
+	Vector v = -dir;
+	float f;
+	dir = v * (f = 1.0f - tr.m_fraction);
+	return f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e5720 size=0x160
 #include "Vector.h"
 extern Vector g_104d4970;
