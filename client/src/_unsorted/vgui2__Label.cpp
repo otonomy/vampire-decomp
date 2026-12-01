@@ -253,6 +253,17 @@ void vgui2::Label::vfunc112(int w, int h)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b24a0 size=0xd
+#include "vgui2__Label.h"
+
+struct PanelEnable_101b24a0 { void sub_101ab220(bool state); };
+
+void vgui2::Label::sub_101b24a0(bool state)
+{
+	((PanelEnable_101b24a0 *)(Panel *)this)->sub_101ab220(state);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b24b0 size=0x151
 #include "vgui2__Label.h"
 
