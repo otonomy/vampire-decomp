@@ -219,3 +219,8 @@ IClientThinkable * CBaseStaticModel::GetClientThinkable()
     return 0;
 }
 // END FUNCTION
+
+// FUNCTION: 0x100e1410 size=0x5
+#include "CBaseStaticModel.h"
+int CBaseStaticModel::GetFxBlend() { return ComputeFxBlend(); }
+// END FUNCTION
