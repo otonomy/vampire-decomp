@@ -84473,6 +84473,32 @@ float CGameMovement::sub_100ee720()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ee750 size=0x8d
+#include "CGameMovement.h"
+struct Tun_100ee750 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12();
+	virtual float Get(int n);
+};
+extern Tun_100ee750 *g_104df784;
+
+float CGameMovement::sub_100ee750()
+{
+	float r = 0;
+	int state = *(int *)((char *)m_pPlayer + 0xc0);
+	if (state == 10)
+		r = g_104df784->Get(0x32) * 0.8;
+	else if (state == 11)
+		r = g_104df784->Get(0x32) * 0.8;
+	else if (state == 8 && *((char *)m_pMove + 0x16f9))
+		r = g_104df784->Get(0x31) * 0.8;
+	else if (*(int *)((char *)m_pPlayer + 0xc0) == 8)
+		r = g_104df784->Get(0x30) * 0.8;
+	return r;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ee880 size=0x6
 namespace lifted {
 extern char g_104cfd4c;

@@ -6131,6 +6131,7 @@
 0x100ee140 func   ?sub_100ee140@CGameMovement@@QAEXAAUCMoveTrace_t@@AAVVector@@@Z CGameMovement::sub_100ee140
 0x100ee370 func   ?sub_100ee370@CGameMovementWM@@QAEXXZ CGameMovementWM::sub_100ee370
 0x100ee720 func   ?sub_100ee720@CGameMovement@@QAEMXZ CGameMovement::sub_100ee720
+0x100ee750 func   ?sub_100ee750@CGameMovement@@QAEMXZ CGameMovement::sub_100ee750
 0x100ee810 func   ?vfunc5@CGameStringPool@@QAEXXZ CGameStringPool::vfunc5
 0x100ee850 func   ?vfunc8@CGameStringPool@@QAEPAV1@I@Z CGameStringPool::vfunc8
 0x100ee880 func   ?sub_100ee880@@YAHXZ sub_100ee880
