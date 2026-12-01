@@ -125,6 +125,14 @@ unsigned int * C_BaseNetworkable::vfunc1()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a3ae0 size=0x8
+#include "C_BaseNetworkable.h"
+// TARGET: ?Release@C_BaseNetworkable@@W3AEXXZ
+C_BaseNetworkable::~C_BaseNetworkable()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a3af0 size=0x3
 #include "C_BaseNetworkable.h"
 ICollideable * C_BaseNetworkable::GetClientCollideable()
