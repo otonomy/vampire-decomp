@@ -163640,6 +163640,44 @@ void __stdcall sub_10193790(BeamV *b, BeamInfoV *i)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101937e0 size=0xbb
+#include "engineclient.h"
+int __stdcall sub_101937e0(const Vector &start, const Vector &end, int pvsOnly)
+{
+	Vector mins, maxs;
+	int i;
+
+	for (i = 0; i < 3; i++)
+	{
+		if (start[i] < end[i])
+		{
+			mins[i] = start[i];
+			maxs[i] = end[i];
+		}
+		else
+		{
+			mins[i] = end[i];
+			maxs[i] = start[i];
+		}
+
+		if (mins[i] == maxs[i])
+		{
+			maxs[i] += 1;
+		}
+	}
+
+	if (engine->vfunc70(mins, maxs))
+	{
+		if (pvsOnly || !engine->vfunc72(mins, maxs))
+		{
+			return 1;
+		}
+	}
+
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101938a0 size=0x4d
 #include "CViewRenderBeams.h"
 
