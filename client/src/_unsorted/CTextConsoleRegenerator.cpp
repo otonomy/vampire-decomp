@@ -11,3 +11,8 @@ void __fastcall sub_100c84e0(V_100c84e0 *self, int edx, int a, int b, int c)
 		self->m_p4->sub_100c77f0(a, b, c);
 }
 // END FUNCTION
+
+// FUNCTION: 0x100c84f0 size=0x8
+#include "CTextConsoleRegenerator.h"
+void CTextConsoleRegenerator::vfunc1() { delete this; }
+// END FUNCTION
