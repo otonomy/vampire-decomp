@@ -408,6 +408,93 @@ void vgui2::ScrollBarSlider::vfunc84(int x, int y)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ca540 size=0xdd
+#include "vgui2__ScrollBarSlider.h"
+
+struct SurfaceV
+{
+	virtual void v0();
+	virtual void v1(int);
+	virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+	virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+	virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+	virtual void v26();
+	virtual void v27(int *, int *);
+};
+
+SurfaceV *sub_101ac8b0();
+
+#define m_bVertical (*(bool *)((char *)this + 0x58))
+#define m_bDragging (*(bool *)((char *)this + 0x59))
+#define m_nobPos0 (*(int *)((char *)this + 0x5c))
+#define m_nobPos1 (*(int *)((char *)this + 0x60))
+#define m_drag0 (*(int *)((char *)this + 0x64))
+#define m_drag1 (*(int *)((char *)this + 0x68))
+#define m_dragStart0 (*(int *)((char *)this + 0x6c))
+#define m_dragStart1 (*(int *)((char *)this + 0x70))
+#define m_rangeWindow (*(int *)((char *)this + 0x80))
+
+// TARGET: vgui2::ScrollBarSlider::vfunc87
+void vgui2::ScrollBarSlider::vfunc87(int code)
+{
+	int x, y;
+	sub_101ac8b0()->v27(&x, &y);
+	vfunc27(&x, &y);
+
+	if (m_bVertical)
+	{
+		if (y >= m_nobPos0 && y < m_nobPos1)
+		{
+			m_bDragging = true;
+			sub_101ac8b0()->v1(vfunc0());
+			m_drag0 = m_nobPos0;
+			m_drag1 = m_nobPos1;
+			m_dragStart0 = x;
+			m_dragStart1 = y;
+		}
+		else if (y < m_nobPos0)
+		{
+			int val = vfunc108();
+			val -= m_rangeWindow;
+			vfunc107(val);
+		}
+		else if (y >= m_nobPos1)
+		{
+			int val = vfunc108();
+			val += m_rangeWindow;
+			vfunc107(val);
+		}
+	}
+	else
+	{
+		if (x >= m_nobPos0 && x < m_nobPos1)
+		{
+			m_bDragging = true;
+			sub_101ac8b0()->v1(vfunc0());
+			m_drag0 = m_nobPos0;
+			m_drag1 = m_nobPos1;
+			m_dragStart0 = x;
+			m_dragStart1 = y;
+		}
+		else if (x < m_nobPos0)
+		{
+			int val = vfunc108();
+			val -= m_rangeWindow;
+			vfunc107(val);
+		}
+		else if (x >= m_nobPos1)
+		{
+			int val = vfunc108();
+			val += m_rangeWindow;
+			vfunc107(val);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ca620 size=0x8
 #include "vgui2__ScrollBarSlider.h"
 void vgui2::ScrollBarSlider::vfunc88(int a) { vfunc87(a); }

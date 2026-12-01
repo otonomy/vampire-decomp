@@ -11578,6 +11578,7 @@
 0x101ca400 func   ?vfunc110@ScrollBarSlider@vgui2@@UAEXHH@Z vgui2::ScrollBarSlider::vfunc110
 0x101ca420 func   ?vfunc111@ScrollBarSlider@vgui2@@UAEHHH@Z vgui2::ScrollBarSlider::vfunc111
 0x101ca440 func   ?vfunc84@ScrollBarSlider@vgui2@@UAEXHH@Z vgui2::ScrollBarSlider::vfunc84
+0x101ca540 func   ?vfunc87@ScrollBarSlider@vgui2@@UAEXH@Z vgui2::ScrollBarSlider::vfunc87
 0x101ca620 func   ?vfunc88@ScrollBarSlider@vgui2@@UAEXH@Z vgui2::ScrollBarSlider::vfunc88
 0x101ca630 func   ?vfunc89@ScrollBarSlider@vgui2@@UAEXH@Z vgui2::ScrollBarSlider::vfunc89
 0x101ca650 func   ?vfunc115@ScrollBarSlider@vgui2@@UAEHHH@Z vgui2::ScrollBarSlider::vfunc115
