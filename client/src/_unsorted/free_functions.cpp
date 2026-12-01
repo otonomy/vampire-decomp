@@ -81633,6 +81633,36 @@ void CUnknown100e3300::sub_100e3300()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e33c0 size=0x9d
+#include "CFunctionProxy.h"
+struct IMV { virtual void v0(); virtual void v1(); virtual void SetFloatValue(float f); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void SetVecValue(const float *v, int n); virtual void v14(); virtual void v15(); virtual void GetVecValue(float *v, int n); virtual int VectorSize(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual int GetType(); };
+struct FPV { void *vt; IMV *m_pResult; int m_comp; };
+void CFunctionProxy::sub_100e33c0(float result)
+{
+	FPV *p = (FPV *)this;
+	if (p->m_pResult->GetType() == 2)
+	{
+		float v[4];
+		int vecSize = p->m_pResult->VectorSize();
+		if (p->m_comp >= 0)
+		{
+			p->m_pResult->GetVecValue(v, vecSize);
+			v[p->m_comp] = result;
+		}
+		else
+		{
+			for (int i = 0; i < vecSize; i++)
+				v[i] = result;
+		}
+		p->m_pResult->SetVecValue(v, vecSize);
+	}
+	else
+	{
+		p->m_pResult->SetFloatValue(result);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e34a0 size=0xb
 namespace lifted {
 extern char g_10234afc;
