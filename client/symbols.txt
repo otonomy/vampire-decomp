@@ -5732,6 +5732,7 @@
 0x100d9280 func   ?vfunc2@CEffectsList@@UAEXPAVCClientSideEffect@@@Z CEffectsList::vfunc2
 0x100d9310 func   ?vfunc3@CEffectsList@@UAEXN@Z CEffectsList::vfunc3
 0x100d9510 func   ?vfunc4@CEffectsList@@UAEXXZ CEffectsList::vfunc4
+0x100d9540 func   ?sub_100d9540@@YAHPBVVector@@0MMPBDE@Z sub_100d9540
 0x100d95a0 func   ?sub_100d95a0@@YAXABVVector@@0MMMMMPBD@Z sub_100d95a0
 0x100d9600 func   ?sub_100d9600@@YAXPBH@Z sub_100d9600
 0x100d9740 func   ?sub_100d9740@@YAXXZ sub_100d9740

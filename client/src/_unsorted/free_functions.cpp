@@ -78387,6 +78387,22 @@ void CUnknown100d9210::sub_100d9210()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d9540 size=0x5a
+#include "CFXStaticLine.h"
+struct IFxMgr { virtual void v0(); virtual int Add(CClientSideEffect *p); };
+extern IFxMgr *g_102b9850;
+extern char g_102b9a70[];
+struct CFXStaticLineInts
+{
+	CClientSideEffect *sub_100e6580(int a1, const Vector *start, const Vector *end, float width, float f5, const char *material, int f7);
+};
+int sub_100d9540(const Vector *start, const Vector *end, float width, float f4, const char *material, unsigned char p6)
+{
+	void *mem = operator new(0x34);
+	return g_102b9850->Add(mem ? ((CFXStaticLineInts *)mem)->sub_100e6580((int)g_102b9a70, start, end, width, f4, material, p6) : 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d95a0 size=0x5e
 #include "CFXDiscreetLine.h"
 #include "Vector.h"
