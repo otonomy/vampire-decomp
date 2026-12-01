@@ -228,3 +228,28 @@ void C_VGuiScreen::ClientThink()
 	g_105f99d8->DeactivateInGameVGuiContext();
 }
 // END FUNCTION
+
+// FUNCTION: 0x100c9be0 size=0xaa
+#include "C_VGuiScreen.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include "vgui2__Panel.h"
+
+bool __stdcall sub_100c9320(int nTeam);
+int sub_10198d30();
+
+int C_VGuiScreen::DrawModel(int flags, int a1)
+{
+	vgui2::Panel *pPanel = (vgui2::Panel *)m_c.sub_101104a0();
+	if (!pPanel || !sub_100c9300())
+		return 0;
+	if (!C_BasePlayer::GetLocalPlayer() || !sub_100c9320(-1))
+		return 0;
+	if (sub_100c9790(sub_10198d30()))
+		return 0;
+	sub_100c9820();
+	g_pMatSystemSurface->vfunc16(pPanel->vfunc0(), m_matrix, m_nPixelWidth, m_nPixelHeight, m_flWidth, m_flHeight);
+	sub_100c9860();
+	return 1;
+}
+// END FUNCTION
