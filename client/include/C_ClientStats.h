@@ -6,6 +6,7 @@ public:
 	virtual void vfunc2();
 	virtual void vfunc3();
 	void vfunc4();
+	int sub_100ad730(int);
 	virtual int vfunc6();
 	virtual int vfunc7(int);
 	virtual int vfunc10();
