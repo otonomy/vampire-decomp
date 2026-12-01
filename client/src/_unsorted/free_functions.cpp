@@ -29606,6 +29606,29 @@ void CBloodBar::sub_1004c780()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004d300 size=0x8a
+#include "CBloodBar.h"
+struct CBloodGlobal { char sub_1008eb70(); };
+extern CBloodGlobal *g_104a0d50;
+void CBloodBar::sub_1004d300()
+{
+	if (g_104a0d50 && !g_104a0d50->sub_1008eb70())
+	{
+		m_n1cc = m_p1c4;
+		m_n1d0 = m_p1c8;
+		return;
+	}
+	int n = m_n190;
+	if (g_104a0d50 && !g_104a0d50->sub_1008eb70())
+		n = m_n194;
+	if (n < 15)
+		m_n1cc = m_p1bc;
+	else
+		m_n1cc = m_p1b8;
+	m_n1d0 = m_p1c0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004d410 size=0x3
 void __stdcall sub_1004d410(int a0, int a1)
 {
