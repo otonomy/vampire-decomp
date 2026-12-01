@@ -169079,6 +169079,39 @@ int sub_101aca60(void *obj, PFN101 *fns, int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ad550 size=0x5c
+// TARGET: sub_101ad550
+extern int (*g_101e31cc)(int);
+int sub_101ac8d0();
+
+class ISurfaceX
+{
+public:
+#define VV(n) virtual void v##n();
+	VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+	VV(10) VV(11) VV(12) VV(13) VV(14) VV(15) VV(16) VV(17) VV(18) VV(19)
+	VV(20) VV(21) VV(22) VV(23) VV(24) VV(25) VV(26) VV(27) VV(28) VV(29)
+	VV(30) VV(31) VV(32) VV(33) VV(34) VV(35) VV(36) VV(37) VV(38) VV(39)
+	VV(40) VV(41) VV(42) VV(43) VV(44) VV(45) VV(46) VV(47) VV(48) VV(49)
+	VV(50) VV(51) VV(52) VV(53) VV(54) VV(55) VV(56) VV(57) VV(58) VV(59)
+	VV(60) VV(61) VV(62) VV(63)
+#undef VV
+	virtual void GetCharABCwide(int font, int ch, int &a, int &b, int &c);
+};
+
+int sub_101ad550(int font, int ch)
+{
+	ch &= 0xff;
+	if (g_101e31cc(ch))
+	{
+		int a, b, c;
+		((ISurfaceX *)sub_101ac8d0())->GetCharABCwide(font, ch, a, b, c);
+		return a + b + c;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ae190 size=0x43
 struct Item { char pad[0x58]; int m_pos; };
 struct Vec {
