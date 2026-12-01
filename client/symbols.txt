@@ -10692,6 +10692,7 @@
 0x101b3730 func   ?vfunc152@Button@vgui2@@UAEXD@Z vgui2::Button::vfunc152
 0x101b3760 func   ?vfunc143@Button@vgui2@@UAEXD@Z vgui2::Button::vfunc143
 0x101b37a0 func   ?vfunc141@Button@vgui2@@UAEXD@Z vgui2::Button::vfunc141
+0x101b37e0 func   ?vfunc142@Button@vgui2@@UAEXXZ vgui2::Button::vfunc142
 0x101b3840 func   ?vfunc145@Button@vgui2@@UAE_ND@Z vgui2::Button::vfunc145
 0x101b3850 func   ?vfunc146@Button@vgui2@@UAE_NXZ vgui2::Button::vfunc146
 0x101b3860 func   ?vfunc138@Button@vgui2@@UAEXD@Z vgui2::Button::vfunc138

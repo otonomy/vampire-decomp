@@ -66,6 +66,20 @@ void vgui2::Button::vfunc141(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b37e0 size=0x59
+#include "vgui2__Button.h"
+
+void vgui2::Button::vfunc142()
+{
+	if (!vfunc47())
+	{
+		*(bool *)((char *)this + 0xb9) = false;
+		return;
+	}
+	*(bool *)((char *)this + 0xb9) = *(bool *)((char *)this + 0xbb) ? true : (*(bool *)((char *)this + 0xb8) && *(bool *)((char *)this + 0xba));
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b3840 size=0xd
 #include "vgui2__Button.h"
 bool vgui2::Button::vfunc145(char a0)
