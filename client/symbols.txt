@@ -8392,6 +8392,7 @@
 0x1014f700 func   ?sub_1014f700@CWeaponInv_1014f700@@QAE_NPAUCInvKV@@@Z CWeaponInv_1014f700::sub_1014f700
 0x1014f820 func   ?sub_1014f820@CUnknown101eb820@@QAEXXZ CUnknown101eb820::sub_1014f820
 0x1014f990 func   ?sub_1014f990@BotchLoader@@QAE_NXZ BotchLoader::sub_1014f990
+0x1014fbe0 func   ??0CUnknown101ebd30@@QAE@H@Z CUnknown101ebd30::CUnknown101ebd30
 0x1014fbe0 func   ?sub_1014fbe0@S_1014fbe0@@QAEPAU1@H@Z S_1014fbe0::sub_1014fbe0
 0x1014fc00 func   ?sub_1014fc00@@YAXXZ sub_1014fc00
 0x1014fc10 func   ?sub_1014fc10@CUnknown101ebd30@@QAE_NPAX@Z CUnknown101ebd30::sub_1014fc10
