@@ -115441,6 +115441,50 @@ void SP_10133d70::sub_10133d70()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10133e50 size=0x131
+#include "C_RecipientFilter.h"
+#include "ehandle.h"
+struct SubObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual bool vfunc8(int); };
+struct NetV { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int vfunc9(); };
+struct EntBase0 { virtual void e0(); int m_e4; };
+struct SndEnt : public EntBase0, public NetV { };
+struct SndHandle : public CBaseHandle
+{
+	SndEnt *operator->() const { return (SndEnt *)Get(); }
+};
+inline const char *SndString(const char *s) { return s ? s : ""; }
+void sub_1012d1a0(void *, int, int, const char *, float, int, int, int, int, int, int);
+class SP_10133d70
+{
+public:
+	float m_fl0;
+	char m_pad4[0x1c];
+	int m_n20;
+	char m_pad24[8];
+	const char *m_pszName;
+	SndHandle m_hEnt;
+	int m_n34;
+	char m_pad38[0xc];
+	SubObj m_sub;
+	int m_flags;
+	float sub_10133a10();
+	float PitchValue() { return m_fl0; }
+	int EntIndex() { return m_hEnt.Get() ? m_hEnt->vfunc9() : -1; }
+	void sub_10133e50(int a);
+};
+void SP_10133d70::sub_10133e50(int a)
+{
+	if (!(m_flags & 1))
+		return;
+	if (!m_sub.vfunc8(a))
+		return;
+	CSingleUserRecipientFilter filter(a);
+	float t = PitchValue();
+	const char *name = SndString(m_pszName);
+	sub_1012d1a0(&filter, EntIndex(), m_n34, name, sub_10133a10(), m_n20, 1, (int)t, 0, 0, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10134010 size=0x1a
 namespace lifted {
 extern int g_102c532c;
