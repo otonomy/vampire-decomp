@@ -11194,6 +11194,7 @@
 0x101c0a80 func   ?sub_101c0a80@CUnknown101c0a80@@QAEHXZ CUnknown101c0a80::sub_101c0a80
 0x101c0a90 func   ?sub_101c0a90@MV@@QAEXPAX@Z MV::sub_101c0a90
 0x101c0ae0 func   ?sub_101c0ae0@XPan@@QAEXH@Z XPan::sub_101c0ae0
+0x101c0b10 func   ?sub_101c0b10@Menu@vgui2@@QAEXH@Z vgui2::Menu::sub_101c0b10
 0x101c0c10 func   ?sub_101c0c10@CUnknown101c0c10@@QAEHXZ CUnknown101c0c10::sub_101c0c10
 0x101c0c20 func   ?sub_101c0c20@CUnknown101c0c20@@QAEXXZ CUnknown101c0c20::sub_101c0c20
 0x101c0c30 func   ?sub_101c0c30@VV@@QAEXHH@Z VV::sub_101c0c30
