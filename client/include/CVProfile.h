@@ -25,6 +25,7 @@ public:
 	__declspec(dllimport) bool ExitScope();
 	__declspec(dllimport) CVProfNode *GetSubNode(const char *pszName, int detailLevel, const char *pBudgetGroupName);
 	__declspec(dllimport) void EnterScope();
+	__declspec(dllimport) void ResetPeak();
 };
 
 class CVProfile
