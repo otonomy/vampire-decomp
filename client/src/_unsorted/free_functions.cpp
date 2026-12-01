@@ -70238,6 +70238,39 @@ void * CUnknown100c4eb0::sub_100c4eb0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c4f60 size=0x129
+#include "C_Sun.h"
+struct GlowDeact { void sub_100efe70(); };
+struct SunNet {
+    char pad0[0x48]; unsigned char m_r, m_g, m_b;
+    char pad1[0x408 - 0x4b];
+    CGlowOverlay m_Glow;
+    Vector m_vDirection; int m_nOverlays; int m_nHSize; int m_nVSize; int m_bOn;
+    void sub_100c4f60(int updateType);
+};
+// TARGET: SunNet::sub_100c4f60
+void SunNet::sub_100c4f60(int updateType)
+{
+    ((C_BaseEntity *)((char *)this - 8))->C_BaseEntity::OnDataChanged(updateType);
+    Vector color(m_r * (1.0f / 255.0f), m_g * (1.0f / 255.0f), m_b * (1.0f / 255.0f));
+    m_Glow.m_vDirection = m_vDirection;
+    float flSizes[4] = { 0.5f, 0.3f, 0.2f, 0.1f };
+    int n = m_nOverlays;
+    if (n >= 4)
+        n = 4;
+    m_Glow.m_nSprites = n;
+    for (int i = 0; i < m_Glow.m_nSprites; i++) {
+        m_Glow.m_Sprites[i].m_vColor = color;
+        m_Glow.m_Sprites[i].m_flHorzSize = (m_nHSize * 0.01f) * flSizes[i];
+        m_Glow.m_Sprites[i].m_flVertSize = (m_nVSize * 0.01f) * flSizes[i];
+    }
+    if (m_bOn)
+        m_Glow.sub_100efd40();
+    else
+        ((GlowDeact *)&m_Glow)->sub_100efe70();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c6440 size=0x133
 #include "engineclient.h"
 #include "CClientEntityList.h"
