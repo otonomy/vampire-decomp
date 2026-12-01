@@ -26,6 +26,31 @@ public:
 	CUtlLinkedList8Node &InternalElement(unsigned short i) { return m_pMemory[i]; }
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }
 	void ResetDbgInfo() { m_pElements = m_pMemory; }
+	void Unlink(unsigned short elem)
+	{
+		if (IsInList(elem)) {
+			CUtlLinkedList8Node *pBase = m_pMemory;
+			CUtlLinkedList8Node *pOldElem = &pBase[elem];
+			if (pOldElem->m_Previous != InvalidIndex())
+				pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+			else
+				m_Head = pOldElem->m_Next;
+			if (pOldElem->m_Next != InvalidIndex())
+				pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+			else
+				m_Tail = pOldElem->m_Previous;
+			pOldElem->m_Previous = pOldElem->m_Next = elem;
+			--m_ElementCount;
+		}
+	}
+	void Free(unsigned short elem)
+	{
+		Unlink(elem);
+		CUtlLinkedList8Node &internalElem = InternalElement(elem);
+		internalElem.m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
+	void Remove(unsigned short elem) { Free(elem); }
 
 	void sub_100d3500();
 	void sub_10117d70(int);
