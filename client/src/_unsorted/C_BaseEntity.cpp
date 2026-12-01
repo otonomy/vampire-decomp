@@ -82,6 +82,11 @@ int C_BaseEntity::vfunc26()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10001630 size=0x5
+#include "C_BaseEntity.h"
+int C_BaseEntity::GetFxBlend() { return ComputeFxBlend(); }
+// END FUNCTION
+
 // FUNCTION: 0x10001660 size=0x7
 #include "C_BaseEntity.h"
 char * C_BaseEntity::vfunc54()
