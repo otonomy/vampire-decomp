@@ -77622,6 +77622,110 @@ void Class_100d48a0::sub_100d45a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d4710 size=0x182
+#include "CUtlMultiList16.h"
+#include "CUtlLinkedList10.h"
+#include "UtlMem.h"
+
+extern "C" __declspec(dllimport) void Plat_Free(void *);
+
+struct LLNode10 { char m_pad[6]; unsigned short m_Prev; unsigned short m_Next; };
+
+struct LLView
+{
+	LLNode10 *m_pMem;
+	int m_alloc;
+	int m_grow;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_Count;
+	unsigned short m_Total;
+	unsigned short m_pad16;
+	LLNode10 *m_pElements;
+	int sub_100d89a0(unsigned short idx);
+};
+// views of CUtlMultiList16 members whose index arguments are unsigned short
+struct MultiListView
+{
+	bool sub_100d8740(unsigned short idx);
+	void sub_100d8550(unsigned short list, unsigned short idx);
+	void sub_100d8dd0(unsigned short idx);
+};
+
+struct ShadowLeafObj
+{
+	int m_unk0;
+	LLView m_A;	// +4
+	CUtlMultiList16 m_B;	// +0x20
+	unsigned short m_Heads[9];	// +0x58
+	void sub_100d4710();
+};
+
+// TARGET: ShadowLeafObj::sub_100d4710
+void ShadowLeafObj::sub_100d4710()
+{
+	LLView *a = &m_A;
+	if (a->m_Total)
+	{
+		unsigned short prev = 0xffff;
+		for (int i = a->m_Total; --i >= 0; )
+		{
+			a->sub_100d89a0(i);
+			a->m_pMem[(unsigned short)i].m_Next = prev;
+			a->m_pMem[(unsigned short)i].m_Prev = (unsigned short)i;
+			prev = (unsigned short)i;
+		}
+		a->m_FirstFree = 0;
+		a->m_Head = 0xffff;
+		a->m_Tail = 0xffff;
+		a->m_Count = 0;
+	}
+	((UtlMem *)a)->sub_100d8690();
+	a->m_FirstFree = 0xffff;
+	a->m_Total = 0;
+	a->m_pElements = a->m_pMem;
+
+	CUtlMultiList16 *b = &m_B;
+	b->sub_100d86c0();
+	if (b->m_n8 != -1)
+	{
+		if (b->m_pNodes)
+		{
+			Plat_Free(b->m_pNodes);
+			b->m_pNodes = 0;
+		}
+		b->m_n4 = 0;
+	}
+	b->m_n2c = 0xffff;
+	b->m_n2e = 0;
+	b->m_nCount = 0;
+	b->m_pElements = b->m_pNodes;
+
+	for (int k = 0; k < 9; k++)
+	{
+		unsigned short h = m_Heads[k];
+		if (h != 0xffff)
+		{
+			CUtlLinkedList10 &lists = *(CUtlLinkedList10 *)&b->m_pLists;
+			unsigned short cur = lists.m_pMemory[h].m_Data0;
+			while (cur != 0xffff)
+			{
+				unsigned short next = b->m_pNodes[cur].m_Prev;
+				if (((MultiListView *)b)->sub_100d8740(cur))
+					((MultiListView *)b)->sub_100d8550(h, cur);
+				((MultiListView *)b)->sub_100d8dd0(cur);
+				cur = next;
+			}
+			lists.sub_100d8f00(h);
+			lists.m_pMemory[h].m_Next = lists.m_FirstFree;
+			lists.m_FirstFree = h;
+			m_Heads[k] = 0xffff;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d48a0 size=0x21c
 #include "CMem16_t.h"
 
