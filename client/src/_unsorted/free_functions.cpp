@@ -138049,6 +138049,32 @@ int CVStatList_t::sub_1015dac0(int stat)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015dbd0 size=0xa2
+#include "CVStatList_t.h"
+#include "CVStatOwner.h"
+#include "CVStatInfoList_t.h"
+
+// TARGET: CVStatList_t::sub_1015dbd0
+int CVStatList_t::sub_1015dbd0(int stat)
+{
+	if (sub_1015d3e0(stat))
+	{
+		int val = (*(int **)m_field08)[stat];
+		int maxVal = ((CVStatInfoList_t *)m_field0c)->sub_1015cfe0(stat)->sub_1015c0e0(((CVStatOwner *)m_pad0000)->sub_1015e610());
+		{ if ((int)this == -1) val = (val > maxVal) ? -1 : val; else val = (val > maxVal) ? -1 : val; }
+
+		val = ((CVStatOwner *)m_pad0000)->m_pEffects20->sub_101580c0(((CVStatInfoList_t *)m_field0c)->m_field2c, stat, val);
+		val = (val > maxVal) ? maxVal : val;
+		val = (val < ((CVStatInfoList_t *)m_field0c)->sub_1015cfe0(stat)->sub_1015c0a0(((CVStatOwner *)m_pad0000)->sub_1015e610()))
+			? ((CVStatInfoList_t *)m_field0c)->sub_1015cfe0(stat)->sub_1015c0a0(((CVStatOwner *)m_pad0000)->sub_1015e610())
+			: val;
+
+		return val;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015dd20 size=0x97
 #include "CVStatList_t.h"
 #include "CVStatInfoList_t.h"
