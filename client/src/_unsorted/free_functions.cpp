@@ -24388,6 +24388,49 @@ int CUnknown1003a840::sub_1003a840(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003a870 size=0xce
+#include "C_LocalTempEntity.h"
+#include "engineclient.h"
+
+struct IViewRenderView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+	virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+	virtual void v36(); virtual void v37(); virtual void v38();
+	virtual bool v39(C_BaseEntity *pEnt, bool *pSkip);
+};
+extern IViewRenderView *g_102d43d8;
+
+int C_LocalTempEntity::sub_1003a870(int flags, const Vector *pLightingOrigin)
+{
+	int drawn = 0;
+	if (!*(void **)((char *)this + 0x40) || modelinfo->GetModelType(*(void **)((char *)this + 0x40)) != 3)
+		return 0;
+	if (!vfunc71())
+		return 0;
+	bool bSkip;
+	bool bOverride = g_102d43d8->v39(this, &bSkip);
+	if (!bSkip)
+	{
+		materials->vfunc29(false);
+		int skin = m_nSkin;
+		drawn = modelrender->vfunc2(flags, this, 0xffff,
+			*(void **)((char *)this + 0x40), GetAbsOrigin(), GetAbsAngles(),
+			skin, m_nBody, pLightingOrigin);
+	}
+	if (bOverride)
+		modelrender->vfunc3(0);
+	return drawn;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003cdd0 size=0xb2
 #include "CTempEnts.h"
 #include "C_BaseEntity.h"
