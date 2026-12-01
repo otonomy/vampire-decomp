@@ -18,11 +18,14 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_n174;
 	float m_flCur178;
 	float m_flTime17c;
-	char m_pad180;
+	bool m_b180;
 	bool m_b181;
 	bool m_b182;
 	char m_szText183[0x1a4 - 0x183];
 	int m_n1a4;
 	void sub_101a98c0(int *a, int *b);
+	void sub_101a9890(int, int);
+	void sub_101a98f0(int, int);
+	void *sub_101ac830();
 	void sub_1005f590(int a, int b, int *c);
 };
