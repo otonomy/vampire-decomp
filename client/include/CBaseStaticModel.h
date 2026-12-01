@@ -9,6 +9,8 @@
 class CBaseStaticModel : public IClientUnknown, public IClientRenderable
 {
 public:
+	virtual int vfunc0(int a0);
+	virtual unsigned int *vfunc1();
 	virtual ICollideable *GetClientCollideable();	// IClientUnknown slot 2
 	virtual IClientNetworkable *GetClientNetworkable();	// IClientUnknown slot 3
 	virtual IClientRenderable *GetClientRenderable();	// IClientUnknown slot 4
@@ -36,7 +38,11 @@ public:
 	virtual void GetRenderBoundsWorldspace(Vector &mins, Vector &maxs);	// IClientRenderable slot 19
 	virtual bool Renderable_vfunc20();	// IClientRenderable slot 20
 	virtual ~CBaseStaticModel();
+#ifdef PCD_CBSM_CTOR
+	CBaseStaticModel() {}
+#else
 	CBaseStaticModel();
+#endif
 	Vector m_vecOrigin;	// 0x8
 	int m_unk14; int m_unk18; int m_unk1c;
 	Vector m_vecMins;	// 0x20
