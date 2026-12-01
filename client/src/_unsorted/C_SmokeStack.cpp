@@ -60,3 +60,36 @@ void C_SmokeStack::OnDataChanged(int updateType)
 	*(float *)((char *)this + 0x57c) = *(float *)((char *)this + 0x4d4) / *(float *)((char *)this + 0x4e4);
 }
 // END FUNCTION
+
+// FUNCTION: 0x1002fe00 size=0xa7
+#include "C_SmokeStack.h"
+#include "CParticleMgr.h"
+#include "CParticleEffectBinding.h"
+#define F(T,off) (*(T*)((char*)this+(off)))
+#define BIND ((CParticleEffectBinding *)((char *)this + 0x414))
+struct PSRView { void sub_1004a860(void *); void sub_1004a950(void *, int); };
+struct BindView { void *sub_101165c0(unsigned char); };
+struct SpawnTimer
+{
+    float m_t0;
+    float m_t1;
+    void Init(float rate) { m_t0 = 1.0f / rate; m_t1 = 0; }
+};
+// TARGET: C_SmokeStack::vfunc1
+void C_SmokeStack::vfunc1(void *pParticleMgr, void *pArgs)
+{
+	CParticleMgr *pMgr = (CParticleMgr *)pParticleMgr;
+	pMgr->sub_101175b0(BIND, this ? (char *)this + 0x410 : 0);
+	F(unsigned char, 0x584) = BIND->sub_101163a0("particle/SmokeStack");
+	((SpawnTimer *)&F(float, 0x588))->Init(F(float, 0x4e0));
+	F(float, 0x57c) = F(float, 0x4d4) / F(float, 0x4e4);
+	F(void *, 0x580) = pMgr;
+	void *pMaterial = ((BindView *)BIND)->sub_101165c0(F(unsigned char, 0x584));
+	if (pMaterial)
+		((PSRView *)((char *)this + 0x46c))->sub_1004a860(pMaterial);
+	if (F(int, 0x52c) == 0)
+		((PSRView *)((char *)this + 0x46c))->sub_1004a950(pMgr, 0);
+	else
+		((PSRView *)((char *)this + 0x46c))->sub_1004a950(pMgr, 2);
+}
+// END FUNCTION
