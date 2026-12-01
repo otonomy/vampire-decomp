@@ -18719,6 +18719,88 @@ char CUnknown1002a9c0::sub_1002a9c0(int a0, int a1, int a2, int a3, int a4)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002b0c0 size=0x19b
+struct LLNode
+{
+	float m_flTime;
+	char m_Data[0x300];
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+struct LLView2
+{
+	LLNode *m_pMemory;
+	int m_nAlloc;
+	int m_nGrow;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+
+	bool sub_1002b4f0(unsigned short elem);
+	LLNode &InternalElement(unsigned short i) { return m_pMemory[i]; }
+	unsigned short Next(unsigned short i) { return InternalElement(i).m_Next; }
+	unsigned short Previous(unsigned short i) { return InternalElement(i).m_Previous; }
+	void Unlink(unsigned short elem)
+	{
+		if (sub_1002b4f0(elem))
+		{
+			LLNode *pBase = m_pMemory;
+			LLNode *pOldElem = &pBase[elem];
+			if (pOldElem->m_Previous != 0xffff)
+				pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+			else
+				m_Head = pOldElem->m_Next;
+			if (pOldElem->m_Next != 0xffff)
+				pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+			else
+				m_Tail = pOldElem->m_Previous;
+			pOldElem->m_Previous = pOldElem->m_Next = elem;
+			--m_ElementCount;
+		}
+	}
+	void Free(unsigned short elem)
+	{
+		Unlink(elem);
+		LLNode &internalElem = InternalElement(elem);
+		internalElem.m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
+};
+
+struct Obj_1002b0c0
+{
+	char m_pad[0x790];
+	LLView2 m_List;
+
+	void sub_1002b0c0(float t);
+};
+
+void Obj_1002b0c0::sub_1002b0c0(float t)
+{
+	int i = m_List.m_Head;
+	int next = m_List.Next(i);
+	while (next != 0xffff)
+	{
+		double dt = m_List.InternalElement(next).m_flTime - m_List.InternalElement(i).m_flTime;
+		if (!(dt < 0.2))
+			dt = 0.2;
+		if (dt < t - m_List.InternalElement(next).m_flTime)
+		{
+			do
+			{
+				m_List.Free(i);
+				i = m_List.Previous(next);
+			} while (i != 0xffff);
+		}
+		i = next;
+		next = m_List.Next(next);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002b260 size=0x23
 struct Elem_1002b260 { int a, b, c; };
 struct Outer_1002b260
