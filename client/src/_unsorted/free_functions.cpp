@@ -69253,6 +69253,21 @@ void SndscapeZ::sub_100c11c0(CKeyValuesX *pSoundscape, SubParamsX *params)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c1290 size=0x7e
+#define PCD_LPF_CTOR
+#include "C_SoundscapeSystem.h"
+#include "CKeyValuesX.h"
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+
+void C_SoundscapeSystem::sub_100c1290(CKeyValuesX *pDSP)
+{
+	int dsp = pDSP->sub_101284c0(0, 0);
+	CLocalPlayerFilter filter;
+	enginesound->vfunc8(filter, dsp);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c1310 size=0x209
 #include "CKeyValuesX.h"
 extern "C" __declspec(dllimport) int __cdecl Q_strcasecmp(const char *, const char *);
