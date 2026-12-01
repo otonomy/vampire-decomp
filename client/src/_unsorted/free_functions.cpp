@@ -158796,6 +158796,108 @@ void CViewRender::sub_10199cc0(void *pInfo, void *pRenderList, bool bA, bool bC,
 }
 // END FUNCTION
 
+// FUNCTION: 0x1019a560 size=0x26c
+#include "CViewRender.h"
+#include "ScopeTrace.h"
+#include "ehandle.h"
+#include "utlvector.h"
+#include "IClientRenderable.h"
+#include "C_BaseEntity.h"
+
+struct ObfRender	// g_104a57e4: render (blend)
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void SetBlend(float blend);
+	virtual float GetBlend();
+};
+extern ObfRender *g_104a57e4;
+
+struct ObfModelRenderInfo { int m_n[6]; };
+
+struct ObfModelRender	// g_104a57d8
+{
+	virtual void v0(); virtual void v1();
+	virtual void DrawModel(int flags, IClientRenderable *pRenderable, unsigned short instance, const model_t *pModel, const Vector &origin, const QAngle &angles, int skin, int body, const ObfModelRenderInfo &info);
+	virtual void vfunc3(int a);
+};
+extern ObfModelRender *g_104a57d8;
+
+struct ObfModelInfoX	// g_102b9060
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20();
+	virtual ObfModelRenderInfo *vfunc21(unsigned short index);
+};
+extern ObfModelInfoX *g_102b9060;
+
+struct ObfView29	// g_104a57ec
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+	virtual void vfunc29(int a);
+};
+extern ObfView29 *g_104a57ec;
+
+struct ObfEngine10	// g_104a57f0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual bool vfunc10();
+};
+extern ObfEngine10 *g_104a57f0;
+
+struct ObfPlayer { float sub_10099ac0(int a); };
+extern ObfPlayer *g_104a0d50;
+
+struct V5910 { bool sub_100a5910(); };
+
+void CViewRender::sub_1019a560(int unused)
+{
+	ScopeTrace trace("CViewRender::DrawObfuscatedEntities", g_102de300);
+	if (!g_104a57f0->vfunc10())
+		return;
+
+	ObfPlayer *pPlayer = g_104a0d50;
+	g_104a57ec->vfunc29(0);
+
+	CUtlVector<CBaseHandle> &list = *(CUtlVector<CBaseHandle> *)((char *)this + 0x464);
+	for (int i = 0; i < list.Count(); i++)
+	{
+		C_BaseEntity *pEnt = (C_BaseEntity *)list[i].Get();
+		if (!pEnt)
+			continue;
+		V5910 *p3f8 = *(V5910 **)((char *)pEnt + 0x3f8);
+		if (p3f8 && !p3f8->sub_100a5910())
+			continue;
+		C_BaseEntity *pObf = *(C_BaseEntity **)((char *)pEnt + 0x404);
+		if (!pObf)
+			continue;
+
+		{ float oldBlend = g_104a57e4->GetBlend();
+		g_104a57e4->SetBlend(pPlayer->sub_10099ac0(0));
+
+		IClientRenderable *pRenderable = (IClientRenderable *)((char *)pObf + 4);
+		Vector origin = pObf->GetRenderOrigin();
+		QAngle angles = pRenderable->GetRenderAngles();
+		unsigned short hModel = *(unsigned short *)((char *)pObf + 0xe8);
+		ObfModelRenderInfo info = *g_102b9060->vfunc21(hModel);
+		g_104a57d8->vfunc3(vfunc36());
+		int skin = *(int *)((char *)pObf + 0x55c);
+		g_104a57d8->DrawModel(1, pRenderable, *(unsigned short *)((char *)pObf + 0x164), pRenderable->GetModel(), origin, angles, skin, *(int *)((char *)pObf + 0x560), info);
+		g_104a57d8->vfunc3(0);
+		g_104a57e4->SetBlend(oldBlend); }
+	}
+	list.Purge();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1019a7d0 size=0x177
 #include "CViewRender.h"
 #include "ScopeTrace.h"
