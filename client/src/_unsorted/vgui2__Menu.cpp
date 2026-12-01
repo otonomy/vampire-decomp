@@ -903,6 +903,32 @@ void vgui2::Menu::vfunc132()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c06f0 size=0x57
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+
+namespace vgui2
+{
+struct MenuItemList101c06f0
+{
+	int m_Size;
+	int m_unk;
+	MenuItem **m_pItems;
+	bool IsValidIndex(const int &i) const { return (i >= 0) && (i < m_Size); }
+	MenuItem *Get(const int &i) const { return IsValidIndex(i) ? m_pItems[i] : 0; }
+};
+
+void Menu::vfunc128(int index)
+{
+	if (index >= m_i64)
+		return;
+	MenuItem *pItem = dynamic_cast<MenuItem *>(((MenuItemList101c06f0 *)&m_i64)->Get(index));
+	if (pItem && pItem->vfunc47())
+		pItem->vfunc150();
+}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c0750 size=0x4
 #include "vgui2__Menu.h"
 int vgui2::Menu::vfunc129()
