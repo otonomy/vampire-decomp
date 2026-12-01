@@ -1,6 +1,12 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101251e0 size=0x1e
+#include "CRagdoll.h"
+CRagdoll *pcd_emit_101251e0(const CRagdoll &other) { return new CRagdoll(other); }
+// TARGET: ??_GCRagdoll@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10125200 size=0xe
 struct SE { int a; int b[5]; };
 struct CView { SE e[1]; int sub_10125200(int); };
