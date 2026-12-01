@@ -470,6 +470,38 @@ void C_BaseAnimating::vfunc130(const CBitVecWords *boneMask, Vector *pos, Quater
 }
 // END FUNCTION
 
+// FUNCTION: 0x100917a0 size=0xbb
+#include "C_BaseAnimating.h"
+#include "CGlobalVarsBase.h"
+extern int g_1049c4d4;
+struct Mat100917a0 { float m[12]; };
+void sub_10108a50(const Mat100917a0 &a, const Mat100917a0 &b, Mat100917a0 &c);
+struct AttachRec100917a0 { char m_pad[8]; int m_bone; Mat100917a0 m_matrix; };
+struct StudioHdr100917a0
+{
+	char m_pad[0x148]; int m_numAttachments; int m_attachmentIndex;
+	AttachRec100917a0 *pAttachment(int i) { return (AttachRec100917a0 *)((char *)this + m_attachmentIndex) + i; }
+};
+struct AnimView100917a0 { char m_pad[0x6ac]; StudioHdr100917a0 *m_pHdr; char m_pad2[0x6e0 - 0x6b0]; int m_nFrame; char m_pad3[4]; Mat100917a0 *m_pBones; };
+bool C_BaseAnimating::vfunc140()
+{
+	AnimView100917a0 *v = (AnimView100917a0 *)this;
+	if (v->m_nFrame != g_1049c4d4) {
+		if (!SetupBones(0, -1, 8, gpGlobals->curtime, 0))
+			return false;
+		AttachRec100917a0 *pAtt = v->m_pHdr->pAttachment(0);
+		for (int i = 0; i < v->m_pHdr->m_numAttachments; i++) {
+			Mat100917a0 m;
+			sub_10108a50(v->m_pBones[pAtt[i].m_bone], pAtt[i].m_matrix, m);
+			sub_10095ac0(i + 1, (int)&m);
+		}
+		v->m_nFrame = g_1049c4d4;
+		vfunc141();
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10091960 size=0x3
 #include "C_BaseAnimating.h"
 bool C_BaseAnimating::vfunc142()
