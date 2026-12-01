@@ -37357,6 +37357,29 @@ void sub_10066720(int a, int b, int c, OutView *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10066780 size=0x171
+template <class T> __forceinline T pcd_stage(T x) { return x; }
+#include "Vector.h"
+struct Obj { char pad[0x2d8]; float f2d8; };
+extern Obj *g_103ef0b4;
+struct View { char p0[0xc]; int w; int h; char p14[0x1c]; float f30; char p34[4]; Vector org; char p44[0x18]; float f5c; char p60[0xc]; Vector a; Vector b; Vector c; };
+void sub_10166ee0(int *, int *);
+void sub_10066780(Vector &pos, int b, int c, float *col, bool flag) {
+ float v = g_103ef0b4->f2d8 * 0.003921569f;
+ v = v * 4.0f;
+ float r = v > 1.0f ? 1.0f : (v < 0.0f ? 0.0f : v);
+ col[3] = r;
+ col[10] = r;
+ if (!(!(flag))) { int px, py;
+  View *s = (View *)((char *)g_103ef0b4 + 0x318);
+  sub_10166ee0(&px, &py);
+  float x = ((float)px / (float)s->w * 2.0f - 1.0f) * s->f30;
+  float y = -(((float)py / (float)s->h * 2.0f - 1.0f) * ((float)s->h / (float)s->w) * pcd_stage(s->f30));
+  Vector dir = s->b * x + s->a + s->c * y;
+  pos = dir * (s->f5c * 1.5) + s->org; }
+}
+// END FUNCTION
+
 // FUNCTION: 0x10067450 size=0xcd
 #include "CHUDSprite.h"
 
