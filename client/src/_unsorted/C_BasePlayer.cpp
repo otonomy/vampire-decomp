@@ -1538,6 +1538,16 @@ void C_BasePlayer::vfunc184()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a9e00 size=0x26
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+void C_BasePlayer::vfunc183()
+{
+	if (vfunc148())
+		((C_BaseCombatWeapon *)vfunc148())->vfunc197();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100aa240 size=0x7
 #include "C_BasePlayer.h"
 char * C_BasePlayer::vfunc195()
