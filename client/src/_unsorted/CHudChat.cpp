@@ -54,6 +54,11 @@ CHudChat *pcd_emit_100f19d0(const CHudChat &other) { return new CHudChat(other);
 CHudChat::~CHudChat() {}
 // END FUNCTION
 
+// FUNCTION: 0x100f1c40 size=0x1
+#include "CHudChat.h"
+void CHudChat::sub_100f1c40() {}
+// END FUNCTION
+
 // FUNCTION: 0x100f25b0 size=0x24
 #include "CHudChat.h"
 // TARGET: CHudChat::vfunc13
