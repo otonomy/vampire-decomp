@@ -27,6 +27,7 @@ public:
 	void sub_1016cfc0(int x, int y);
 	void sub_1016cfc0(VBarterPt pt);
 	virtual ~VBarterUI();
+	void sub_1016ec60();
 	void sub_1016cdc0();
 	void sub_1016b790();
 	void sub_1016edf0();
