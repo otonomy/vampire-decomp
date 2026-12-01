@@ -7375,6 +7375,7 @@
 0x10129150 func   ?vfunc13@CSave@@UAEXPBDPAXH@Z CSave::vfunc13
 0x10129170 func   ?vfunc18@CSave@@UAEXHPBD@Z CSave::vfunc18
 0x101291a0 func   ?vfunc17@CSave@@UAEXPBDPAXH@Z CSave::vfunc17
+0x10129200 func   ?vfunc22@CSave@@UAEXPBDABVVector@@@Z CSave::vfunc22
 0x10129220 func   ?vfunc21@CSave@@UAEXPBDPBXH@Z CSave::vfunc21
 0x10129250 func   ?sub_10129250@CSave@@QAE_NPAXPAUtypedescription_t@@@Z CSave::sub_10129250
 0x10129350 func   ?sub_10129350@CSave@@QAE_NPBGPAX1PAUtypedescription_t@@@Z CSave::sub_10129350
