@@ -168,3 +168,39 @@ void C_EnvParticle::PostDataUpdate(int updateType)
 		m_n420 = m_n448;
 }
 // END FUNCTION
+
+// FUNCTION: 0x100b01a0 size=0x113
+#include "C_EnvParticle.h"
+#include "ehandle.h"
+#include "IClientRenderable.h"
+#include "utlvector.h"
+#include "Vector.h"
+extern "C" void (*g_101e3120)(int, const char *, ...);
+void sub_101094b0(int, int, int);
+
+// 100 bytes: one followed bone / hitbox box of C_EnvParticle
+struct FollowedElem_t
+{
+	int m_n00; int m_n04; int m_n08; float m_f0c;
+	Vector mins;	// 0x10
+	Vector maxs;	// 0x1c
+	Vector m_v28;	// 0x28
+	float matrix[3][4];	// 0x34
+};
+
+void C_EnvParticle::vfunc121()
+{
+	C_BaseEntity *ent = (C_BaseEntity *)m_hOwner180.Get();
+	CUtlVector<FollowedElem_t> &followed = *(CUtlVector<FollowedElem_t> *)m_unk0470;
+	followed.RemoveAll();
+	if (ent && m_nState418 == 9) {
+		IClientRenderable *r = ent;
+		FollowedElem_t e;
+		r->GetRenderBounds(e.mins, e.maxs);
+		sub_101094b0((int)&r->GetRenderAngles(), (int)&r->GetRenderOrigin(), (int)&e.matrix);
+		followed.AddToTail(e);
+	} else {
+		g_101e3120(1, "C_EnvParticle::UpdateFollowedBox ERROR\n");
+	}
+}
+// END FUNCTION
