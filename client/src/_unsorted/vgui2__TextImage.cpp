@@ -58,6 +58,64 @@ vgui2::TextImage::~TextImage()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b9c70 size=0xdb
+#include "vgui2__TextImage.h"
+
+class LocalizeView_101b9c70
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6();
+	virtual void v7(const char *text, unsigned short *unicode, int size);
+	virtual void v8();
+	virtual unsigned short v9(const char *token);
+	virtual void v10(); virtual void v11();
+	virtual unsigned short *v12(unsigned short index);
+};
+
+LocalizeView_101b9c70 *sub_101ac920();
+
+struct _FILE_101b9c70;
+extern "C" _FILE_101b9c70 *_wfopen(const char *name, const char *mode);
+extern "C" int fprintf(_FILE_101b9c70 *f, const char *fmt, ...);
+extern "C" int fclose(_FILE_101b9c70 *f);
+
+void vgui2::TextImage::vfunc27(const char *text)
+{
+	if ( !text )
+		text = "";
+	if ( *text == '#' )
+	{
+		m_unk2c = sub_101ac920()->v9(text + 1);
+		if ( m_unk2c != 0xffff )
+		{
+			unsigned short *unicode = sub_101ac920()->v12(m_unk2c);
+			vfunc26(unicode);
+			return;
+		}
+		if ( *text )
+		{
+			static bool first = true;
+			_FILE_101b9c70 *f;
+			if ( first )
+			{
+				first = false;
+				f = _wfopen("unfound.txt", "wt");
+			}
+			else
+			{
+				f = _wfopen("unfound.txt", "at");
+			}
+			fprintf(f, "\"%s\"\n", text);
+			fclose(f);
+		}
+	}
+	unsigned short unicode[1024];
+	sub_101ac920()->v7(text, unicode, 0x400);
+	vfunc26(unicode);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b9d70 size=0x7c
 #include "vgui2__TextImage.h"
 extern "C" {
