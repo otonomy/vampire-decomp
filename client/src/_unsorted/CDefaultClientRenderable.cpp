@@ -68,3 +68,8 @@ int sub_10028720()
 	return 0;
 }
 // END FUNCTION
+
+// FUNCTION: 0x10028730 size=0x3
+#include "CDefaultClientRenderable.h"
+int CDefaultClientRenderable::sub_10028730() { return 0; }
+// END FUNCTION
