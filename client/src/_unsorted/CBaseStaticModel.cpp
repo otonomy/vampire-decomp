@@ -9,6 +9,13 @@ CBaseStaticModel::CBaseStaticModel() : m_unk38(0), m_unk3e(0xff)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100dfe30 size=0x1e
+#define PCD_CBSM_CTOR
+#include "CBaseStaticModel.h"
+CBaseStaticModel *pcd_emit_100dfe30() { return new CBaseStaticModel; }
+// TARGET: ??_GCBaseStaticModel@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x100dfe50 size=0x24
 #include "engineclient.h"
 #include "CBaseStaticModel.h"
