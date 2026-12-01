@@ -7565,6 +7565,7 @@
 0x1012b6e0 func   ?vfunc3@CEntitySaveRestoreBlockHandler@@UAEXPAVCSave@@@Z CEntitySaveRestoreBlockHandler::vfunc3
 0x1012b760 func   ?vfunc4@CEntitySaveRestoreBlockHandler@@UAEXXZ CEntitySaveRestoreBlockHandler::vfunc4
 0x1012b770 func   ?vfunc5@CEntitySaveRestoreBlockHandler@@UAEXXZ CEntitySaveRestoreBlockHandler::vfunc5
+0x1012b780 func   ?vfunc6@CEntitySaveRestoreBlockHandler@@UAEXPAX@Z CEntitySaveRestoreBlockHandler::vfunc6
 0x1012b810 func   ?vfunc8@CEntitySaveRestoreBlockHandler@@UAEXXZ CEntitySaveRestoreBlockHandler::vfunc8
 0x1012b820 func   ?sub_1012b820@@YAHXZ sub_1012b820
 0x1012b830 func   ?sub_1012b830@@YAPAXH@Z sub_1012b830
