@@ -9254,6 +9254,7 @@
 0x1016d110 func   ?sub_1016d110@@YGDH@Z sub_1016d110
 0x1016ead0 func   ?sub_1016ead0@@YAXPAUWalletMoney@@PAUWalletEnt@@@Z sub_1016ead0
 0x1016ebe0 func   ?sub_1016ebe0@@YAHXZ sub_1016ebe0
+0x1016ec60 func   ?sub_1016ec60@VBarterUI@@QAEXXZ VBarterUI::sub_1016ec60
 0x1016ed80 func   ?sub_1016ed80@@YGDPAX@Z sub_1016ed80
 0x1016edb0 func   ?sub_1016edb0@@YGDPAUObj1016@@@Z sub_1016edb0
 0x1016edf0 func   ?sub_1016edf0@VBarterUI@@QAEXXZ VBarterUI::sub_1016edf0

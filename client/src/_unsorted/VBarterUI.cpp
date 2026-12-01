@@ -90,6 +90,17 @@ VBarterUI::~VBarterUI()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016ec60 size=0x25
+#include "VBarterUI.h"
+int sub_1016a6b0();
+void VBarterUI::sub_1016ec60()
+{
+	int n = sub_1016a6b0();
+	((CBasePanel *)((char *)this + 0x10))->vfunc33(n);
+	((CBasePanel *)((char *)this + 0x10))->sub_101aa0a0(0x76c);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016edf0 size=0xae
 #include "VBarterUI.h"
 
