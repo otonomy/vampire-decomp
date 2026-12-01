@@ -7030,6 +7030,7 @@
 0x1011e410 func   ?vfunc3@?$CEntityDataInstantiator@UModelWidthScale@@@@UAEXI@Z CEntityDataInstantiator<ModelWidthScale>::vfunc3
 0x1011e510 func   ?sub_1011e510@@YIPAXPAUInstV@@HH@Z sub_1011e510
 0x1011e5c0 func   ?sub_1011e5c0@@YIPAXPAUInstV@@HH@Z sub_1011e5c0
+0x1011e670 func   ?sub_1011e670@@YIPAXPAUInstV@@HH@Z sub_1011e670
 0x1011e720 func   ?sub_1011e720@@YIPAXPAUInstV@@HH@Z sub_1011e720
 0x1011e7d0 func   ?sub_1011e7d0@@YA_NPBH0@Z sub_1011e7d0
 0x1011e7f0 func   ?sub_1011e7f0@@YAHH@Z sub_1011e7f0
