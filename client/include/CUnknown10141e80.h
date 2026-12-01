@@ -11,6 +11,6 @@ public:
 	int m_unkc;	// +0xc: 99999
 	CUnknown10141e80(int a);	// 0x10141e80
 	~CUnknown10141e80() {}
-	void sub_10141ed0(struct CUnknown101dc5a0Keys *pKeys);
+	bool sub_10141ed0(struct CUnknown101dc5a0Keys *pKeys);
 	CUnknown10141e80 *sub_10141eb0(const CUnknown10141e80 *src);	// copies +4, +8, +0xc
 };
