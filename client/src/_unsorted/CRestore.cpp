@@ -357,6 +357,26 @@ unsigned int CRestore::vfunc12(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012ac20 size=0x44
+#include "CRestore.h"
+
+// TARGET: CRestore::vfunc15
+int CRestore::vfunc15(int *pValues, int count, int nBytesAvailable)
+{
+	int n = count * sizeof(int);
+	if (nBytesAvailable != 0 && n >= nBytesAvailable)
+	{
+		n = nBytesAvailable;
+	}
+	sub_1012ab60(pValues, n);
+	if (n < nBytesAvailable)
+	{
+		sub_1012abd0(nBytesAvailable - n);
+	}
+	return (unsigned int)n / sizeof(int);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012ac70 size=0x3a
 #include "CRestore.h"
 

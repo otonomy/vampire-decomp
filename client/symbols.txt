@@ -7451,6 +7451,7 @@
 0x1012ab50 func   ?sub_1012ab50@CUnknown1012ab50@@QAEHXZ CUnknown1012ab50::sub_1012ab50
 0x1012abd0 func   ?sub_1012abd0@@YGHH@Z sub_1012abd0
 0x1012abe0 func   ?vfunc12@CRestore@@UAEIHHH@Z CRestore::vfunc12
+0x1012ac20 func   ?vfunc15@CRestore@@UAEHPAHHH@Z CRestore::vfunc15
 0x1012ac70 func   ?vfunc17@CRestore@@UAEHPAXHH@Z CRestore::vfunc17
 0x1012acb0 func   ?vfunc18@CRestore@@UAEHPAMHH@Z CRestore::vfunc18
 0x1012ad00 func   ?vfunc19@CRestore@@UAEHPAXHH@Z CRestore::vfunc19
