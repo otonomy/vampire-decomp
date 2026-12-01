@@ -75009,6 +75009,33 @@ bool sub_100d0480(const SItem_100d0480 *a, const SItem_100d0480 *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d04a0 size=0xf2
+#include "CUtlLinkedList16.h"
+
+void CUtlLinkedList16::sub_100d04a0(unsigned short before, unsigned short elem)
+{
+	Unlink(elem);
+	CUtlLinkedList16Node &newElem = InternalElement(elem);
+	newElem.m_Next = before;
+	if (before == InvalidIndex())
+	{
+		newElem.m_Previous = m_Tail;
+		m_Tail = elem;
+	}
+	else
+	{
+		CUtlLinkedList16Node &beforeElem = InternalElement(before);
+		newElem.m_Previous = beforeElem.m_Previous;
+		beforeElem.m_Previous = elem;
+	}
+	if (newElem.m_Previous == InvalidIndex())
+		m_Head = elem;
+	else
+		InternalElement(newElem.m_Previous).m_Next = elem;
+	++m_ElementCount;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d05a0 size=0x2b
 struct Elem_100d05a0 { int m_unk0; int m_unk4; int m_unk8; unsigned short m_id; unsigned short m_unkE; };
 struct Pool_100d05a0 {
