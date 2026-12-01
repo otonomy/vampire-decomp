@@ -5637,6 +5637,7 @@
 0x100d8830 func   ?sub_100d8830@UtlMem@@QAEXXZ UtlMem::sub_100d8830
 0x100d8860 func   ?sub_100d8860@@YIPAUCUtlList10@@PAU1@HHH@Z sub_100d8860
 0x100d88c0 func   ?sub_100d88c0@@YIHPAUM@@HG@Z sub_100d88c0
+0x100d8900 func   ?sub_100d8900@CUtlLinkedList10@@QAEXG@Z CUtlLinkedList10::sub_100d8900
 0x100d89a0 func   ?sub_100d89a0@LLView@@QAEHG@Z LLView::sub_100d89a0
 0x100d8af0 func   ?sub_100d8af0@CUtlLinkedList10@@QAEXXZ CUtlLinkedList10::sub_100d8af0
 0x100d8b40 func   ?sub_100d8b40@CUtlLinkedList240@@QAEXGG@Z CUtlLinkedList240::sub_100d8b40
