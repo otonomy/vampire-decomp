@@ -9300,6 +9300,20 @@ int sub_100160d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10016130 size=0x5a
+#include "C_WeaponIThrown.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_WeaponIThrown; its ClientClass's initializer stores its address
+IClientNetworkable *_C_WeaponIThrown_CreateObject(int entnum, int serialNum)
+{
+	C_WeaponIThrown *pRet = new C_WeaponIThrown;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100161f0 size=0x72
 #include "RecvTable.h"
 extern RecvTable g_102e5c08;
