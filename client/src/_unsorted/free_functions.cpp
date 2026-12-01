@@ -1515,6 +1515,18 @@ char CUnknown100044d0::sub_100044d0(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100044e0 size=0x27
+struct TimedEvent_v
+{
+	void Init(float rate) { m_TimeBetweenEvents = 1.0f / rate; m_fNextEvent = 0; }
+	float m_TimeBetweenEvents;
+	float m_fNextEvent;
+};
+struct VPart { char pad[0x4d0]; float m_f4d0; char pad2[0x53c - 0x4d4]; TimedEvent_v m_Timer; void sub_100044e0(float f); };
+// TARGET: ?sub_100044e0@VPart@@QAEXM@Z
+void VPart::sub_100044e0(float f) { m_f4d0 = f; m_Timer.Init(f); }
+// END FUNCTION
+
 // FUNCTION: 0x10004560 size=0x3
 char sub_10004560()
 {
