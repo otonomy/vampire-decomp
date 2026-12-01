@@ -1659,6 +1659,11 @@ void C_BaseEntity::vfunc29(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a2020 size=0x10
+#include "C_BaseEntity.h"
+bool C_BaseEntity::IsDormant() { if (*(int *)((char *)this + 0x44) != -1) return *(bool *)((char *)this + 0x12d); return false; }
+// END FUNCTION
+
 // FUNCTION: 0x100a2350 size=0x7
 #include "C_BaseEntity.h"
 char * C_BaseEntity::vfunc43()
