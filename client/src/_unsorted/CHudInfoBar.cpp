@@ -26,6 +26,36 @@ CHudInfoBar *pcd_emit_100561d0(const CHudInfoBar &other) { return new CHudInfoBa
 // TARGET: ??_GCHudInfoBar@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10056200 size=0xf2
+#include "CHudInfoBar.h"
+extern "C" __declspec(dllimport) void __cdecl Plat_Free(void *);
+struct CHIObj { virtual ~CHIObj() {} };
+struct CHIVec {
+	int *m_pMemory; int m_allocationCount; int m_growSize; int m_Size; int *m_pElements;
+	void Destroy()
+	{
+		m_Size = 0;
+		if (m_growSize != -1) {
+			if (m_pMemory) { Plat_Free(m_pMemory); m_pMemory = 0; }
+			m_allocationCount = 0;
+		}
+		m_pElements = m_pMemory;
+		if (m_growSize != -1) {
+			if (m_pMemory) { Plat_Free(m_pMemory); m_pMemory = 0; }
+			m_allocationCount = 0;
+		}
+	}
+};
+// TARGET: ??1CHudInfoBar@@UAE@XZ
+CHudInfoBar::~CHudInfoBar()
+{
+	CBasePanel::sub_101a9ff0(0);
+	delete (CHIObj *)m_unk1a4;
+	((CHIVec *)&m_unk1c0)->Destroy();
+	((CHIVec *)&m_unk1ac)->Destroy();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10056300 size=0xa3
 #include "CHudInfoBar.h"
 #include "utlvector.h"
