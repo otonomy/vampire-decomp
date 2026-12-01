@@ -2895,6 +2895,7 @@
 0x1004a700 func   ?vfunc1@CMatrixRotateProxy@@UAEXH@Z CMatrixRotateProxy::vfunc1
 0x1004a7d0 func   ?sub_1004a7d0@@YAHXZ sub_1004a7d0
 0x1004a800 func   ??_GCMatrixRotateProxy@@UAEPAXI@Z ??_GCMatrixRotateProxy@@UAEPAXI@Z
+0x1004a820 func   ??0CParticleSphereRenderer@@QAE@XZ CParticleSphereRenderer::CParticleSphereRenderer
 0x1004a820 func   ??0CSmokeEmitterAux@@QAE@XZ CSmokeEmitterAux::CSmokeEmitterAux
 0x1004a860 func   ?sub_1004a860@CParticleSphereRenderer@@QAEXPAUIMaterial@@@Z CParticleSphereRenderer::sub_1004a860
 0x1004a8b0 func   ?sub_1004a8b0@CParticleSource@@QAEXPAVCParticleMgr@@@Z CParticleSource::sub_1004a8b0
