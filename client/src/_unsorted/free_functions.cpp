@@ -131448,6 +131448,22 @@ void CUnknown1014f6c0::sub_10150360(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10150380 size=0x17
+struct CUnknown1014f6c0
+{
+	void sub_10150380(int a);
+};
+
+extern void (__cdecl *g_105e8648)(CUnknown1014f6c0 *, int);
+
+// TARGET: CUnknown1014f6c0::sub_10150380
+void CUnknown1014f6c0::sub_10150380(int a)
+{
+	if (g_105e8648)
+		g_105e8648(this, a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101503a0 size=0x9c
 #include "CUnknown101ec6f0.h"
 
