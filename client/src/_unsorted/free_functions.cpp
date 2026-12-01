@@ -102517,6 +102517,44 @@ int sub_10119d90(const matrix3x4_t &mat, const Vector &dir)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10119e00 size=0x53
+#include "utlvector.h"
+#include "CGlobalVarsBase.h"
+extern "C" void *__cdecl memmove(void *, const void *, unsigned int);
+
+struct Entry10119e00
+{
+	int m_unk0;
+	float m_flTime;
+};
+
+struct CUnknown10119e00
+{
+	int m_unk0;
+	int m_unk4;
+	CUtlVector<Entry10119e00> m_Entries;	// +0x8
+	void sub_10119e00();
+};
+
+static inline void FastRemove10119e00(CUtlVector<Entry10119e00> &v, int elem)
+{
+	if ( v.m_Size > 0 )
+	{
+		memmove(&v.Element(elem), &v.Element(v.m_Size - 1), sizeof(Entry10119e00));
+		--v.m_Size;
+	}
+}
+
+void CUnknown10119e00::sub_10119e00()
+{
+	for ( int i = m_Entries.Count() - 1; i >= 0; i-- )
+	{
+		if ( gpGlobals->curtime - m_Entries[i].m_flTime > 2.0f )
+			FastRemove10119e00(m_Entries, i);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10119e60 size=0x99
 #include "CCollisionEvent.h"
 #include "CCollisionTimeEntry.h"

@@ -7123,6 +7123,7 @@
 0x10119770 func   ?vfunc4@CCollisionEvent@@UAEXPAUIObj@@0H@Z CCollisionEvent::vfunc4
 0x101197b0 func   ?sub_101197b0@@YGXPAVC_BaseEntity@@0@Z sub_101197b0
 0x10119d90 func   ?sub_10119d90@@YAHABUmatrix3x4_t@@ABVVector@@@Z sub_10119d90
+0x10119e00 func   ?sub_10119e00@CUnknown10119e00@@QAEXXZ CUnknown10119e00::sub_10119e00
 0x10119e60 func   ?sub_10119e60@CCollisionEvent@@QAEMH@Z CCollisionEvent::sub_10119e60
 0x10119f00 func   ?vfunc5@CCollisionEvent@@UAEXPAUIObjA@@0@Z CCollisionEvent::vfunc5
 0x10119f50 func   ?vfunc6@CCollisionEvent@@UAEXHH@Z CCollisionEvent::vfunc6
