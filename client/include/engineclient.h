@@ -480,7 +480,7 @@ public:
 	virtual void vfunc135();
 	virtual void vfunc136(void *);	// slot 136
 	virtual void vfunc137();
-	virtual void vfunc138();
+	virtual void vfunc138(unsigned short);	// slot 138: frees a handle (C_SpriteRenderer::~C_SpriteRenderer)
 	virtual void vfunc139();
 	virtual void vfunc140();
 	virtual void vfunc141();
