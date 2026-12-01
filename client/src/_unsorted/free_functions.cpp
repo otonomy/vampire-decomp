@@ -78288,6 +78288,38 @@ void CClientShadowMgr::sub_100d7180(int a0, unsigned short h, int *a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d77d0 size=0x13f
+#include "IClientRenderable.h"
+#include "vector.h"
+#include "QAngle.h"
+
+extern "C" void sub_10108fd0(const Vector *, float, const Vector *, Vector *);
+extern "C" void sub_101090a0(const QAngle *, Vector *, Vector *, Vector *);
+
+// TARGET: sub_100d77d0
+void sub_100d77d0(IClientRenderable *pRenderable, Vector &origin, float &radius)
+{
+	Vector mins, maxs;
+	pRenderable->GetRenderBounds(mins, maxs);
+	Vector size;
+	VectorSubtract(maxs, mins, size);
+	radius = size.Length() * 0.5f;
+
+	Vector centroid;
+	VectorAdd(mins, maxs, centroid);
+	centroid *= 0.5f;
+
+	Vector vec[3];
+	sub_101090a0(&pRenderable->GetRenderAngles(), &vec[0], &vec[1], &vec[2]);
+	vec[1] *= -1.0f;
+
+	VectorCopy(pRenderable->GetRenderOrigin(), origin);
+	sub_10108fd0(&origin, centroid.x, &vec[0], &origin);
+	sub_10108fd0(&origin, centroid.y, &vec[1], &origin);
+	sub_10108fd0(&origin, centroid.z, &vec[2], &origin);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d7910 size=0x7b
 #include "IClientRenderable.h"
 #include "Vector.h"
