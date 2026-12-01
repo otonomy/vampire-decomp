@@ -31,4 +31,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     int m_count;
     int m_unk7c;
     float m_next;
+    int m_unk84;
+    void sub_100c1130(int pSoundscape);
 };
