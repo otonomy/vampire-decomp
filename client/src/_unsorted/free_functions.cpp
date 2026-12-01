@@ -32678,6 +32678,43 @@ int CUnknown10057710::sub_10057710(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10057740 size=0xa9
+struct IThing { virtual void v0(); virtual void v1(int a, int b); };
+struct ThingNode { IThing *m_p; ThingNode *m_next; };
+struct ThingMgr
+{
+	char m_pad[0x174];
+	ThingNode *m_list[16];
+	bool sub_10057ed0(const char *s, int *a, int *b);
+	void sub_10057f40(const char *s, IThing *p, int *a, int *b, int *c);
+	void sub_10057710(IThing *p);
+	void sub_10057740(IThing *p, const char *s);
+};
+// TARGET: ThingMgr::sub_10057740
+void ThingMgr::sub_10057740(IThing *p, const char *s)
+{
+	if (s)
+	{
+		int w, h;
+		if (sub_10057ed0(s, &w, &h))
+		{
+			p->v1(w, h);
+		}
+		else
+		{
+			int z;
+			sub_10057f40(s, p, &w, &h, &z);
+			p->v1(w, h);
+			ThingNode *n = new ThingNode;
+			n->m_p = p;
+			n->m_next = m_list[z];
+			m_list[z] = n;
+		}
+	}
+	sub_10057710(p);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100577f0 size=0x4f
 namespace lifted {
 extern char g_102843c0;
