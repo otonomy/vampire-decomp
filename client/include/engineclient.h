@@ -789,6 +789,7 @@ public:
 	virtual void vfunc13(int, int, int, int, int, int, int, int, int, const char *, ...);	// slot 13: text in a box (font, x, y, w, h, r, g, b, a, fmt, ...) (CProgBar)
 	virtual void vfunc14(int, int, int *, const char *, ...);	// slot 14: text size with a wrap width (CCredits)
 	virtual int vfunc15(int, const char *, ...);	// slot 15; seen as DrawTextLen 1
+	virtual void vfunc16(int, const VMatrix &, int, int, float, float);	// slot 16: DrawPanelIn3DSpace (C_VGuiScreen::DrawModel)
 };
 extern IMatSystemSurface *g_104a5820;
 
