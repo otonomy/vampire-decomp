@@ -155839,6 +155839,246 @@ struct CToggleView10178790 { char pad[0x20]; bool m_b20; void sub_10178790(bool)
 void CToggleView10178790::sub_10178820() { sub_10178790(!m_b20); }
 // END FUNCTION
 
+// FUNCTION: 0x10178a50 size=0xde3
+#include "CharEditEquipPanel.h"
+#include "vgui2__TextEntry.h"
+#include "vgui2__Label.h"
+#include "C_BasePlayer.h"
+#include "CVStatInfoList_t.h"
+#include "StatOwner2.h"
+#include "CUnknown101ed170.h"
+#include <stdio.h>
+
+struct Color_10178a50
+{
+	unsigned char _color[4];
+	Color_10178a50() {}
+};
+
+struct SchemeV_10178a50
+{
+	virtual void v0();
+	virtual void *GetImage(const char *name, int hardwareFilter);
+	virtual void v2();
+	virtual void v3();
+	virtual int GetFont(const char *name);
+	virtual void v5();
+	virtual Color_10178a50 GetColor(const char *name);
+};
+
+#define V(n) virtual void f##n();
+#define V5(a) V(a##0) V(a##1) V(a##2) V(a##3) V(a##4)
+#define V10(a) V5(a) V(a##5) V(a##6) V(a##7) V(a##8) V(a##9)
+struct WidgetV_10178a50
+{
+	V10(a) V10(b) V10(c) V10(d) V10(e) V(f0)
+	virtual void SetFgColor(Color_10178a50 color);	// 51
+	V10(g)
+	virtual void v62(int);
+	virtual void v63(int);
+	V10(h) V10(i) V10(j) V10(k) V(l0) V(l1) V(l2)
+	virtual void v107(const char *);
+	virtual void v108(const char *);
+	V10(m) V(n0) V(n1) V(n2) V(n3)
+	virtual void v123(int, void *);
+	V5(o) V(p0) V(p1) V(p2)
+	virtual void v132(int);
+	V(q0)
+	virtual void v134(int);
+	V(q1) V(q2) V(q3)
+	virtual void v138(int);
+	void sub_101a9950(int x, int y, int wide, int tall);
+};
+#undef V
+#undef V5
+#undef V10
+
+struct EquipItem_10178a50
+{
+	char m_pad[0x24];
+	void sub_10178060(void *panel, int a, int b);
+	void sub_10178750(int a);
+	void sub_10178720(const char *a);
+	void sub_10178790(int a);
+};
+
+extern unsigned char g_102d0db8;
+extern int g_105fb5e8;
+extern int g_105fb5f0;
+extern int g_105fb5e4;
+extern int g_105fb5ec;
+extern EquipItem_10178a50 g_105fb458[11];
+extern int g_102d0d60[];
+extern int g_102d0d8c[];
+extern int g_105e85f8;
+extern CUnknown101ed170 **g_105e85fc;
+extern CVStatInfoList_t g_105f9220;
+
+int sub_100cd0f0();
+int sub_100cd100();
+const char *sub_1018c870(const char *name);
+void sub_1018bf50(void *panel, void *ppOut, const char *name, int x, int y, int w, int h, const char *border);
+void sub_1017b840(void *panel, void *ppOut, const char *name, int x, int y, int w, int h, const char *font);
+void sub_1018c2a0(void *panel, void *ppOut, const char *name, int x, int y, int w, int h, const char *font);
+void sub_1018c3e0(void *panel, void *ppOut, const char *name, int x, int y, int w, int h, const char *text);
+void sub_1018c560(void *panel, void *ppOut, void *ref, const char *name, int x, int y, int h);
+void sub_1018c710(void *panel, void *ppOut, void *ref, const char *name, int x, int y, int h);
+void sub_1018c0d0(void *panel, void *ppOut, void *parent, const char *name, int x, int y, int w, int h, const char *border);
+void sub_10177f10(void *panel, void *ppOut, const char *name, int x, int y, int w, int h);
+void sub_1018c8f0(void *panel, void *ppOut, const char *name, const char *text, int x, int y, int w, int h);
+const char *sub_1017aec0(int id, int i);
+const char *sub_1017af70(int id, int i);
+const char *sub_1017b000(int id, int i);
+
+#define XRES(x) ((int)((x) * (sub_100cd100() * 0.0009765625)))
+#define YRES(y) ((int)((y) * (sub_100cd0f0() * 0.0013020833333333333)))
+#define MEMBER(T, off) (*(T *)((char *)this + (off)))
+#define W(off) MEMBER(WidgetV_10178a50 *, off)
+
+static inline CUnknown101ed170 *GetRecord(int id)
+{
+	for (int i = 0; i < g_105e85f8; i++)
+	{
+		if (g_105e85fc[i]->m_id == id)
+			return g_105e85fc[i];
+	}
+	static CUnknown101ed170 s_default(-1);
+	return &s_default;
+}
+
+void CharEditEquipPanel::sub_10178a50()
+{
+	bool changed = false;
+	g_105fb5e8 = 0;
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (g_102d0db8 || (pPlayer && g_105fb5f0 != *(int *)((char *)pPlayer + 0x14c4)))
+	{
+		changed = true;
+		g_102d0db8 = 0;
+		if (pPlayer)
+			g_105fb5f0 = *(int *)((char *)pPlayer + 0x14c4);
+		else
+			g_105fb5f0 = 0;
+		for (int i = 0; i < 11; i++)
+			g_105fb458[i].sub_10178790(0);
+		g_105fb5e4 = 0;
+		g_105fb5ec = 0;
+	}
+
+	SchemeV_10178a50 *pScheme = (SchemeV_10178a50 *)sub_101ac830();
+	int font = pScheme->GetFont(sub_1018c870("ParagraphText"));
+	char name[64];
+
+	sub_1018bf50(this, &W(0x7c), "InfoBkg", 0x16, 0x1cd, 0x2f2, 0xc0, "InfoWinBorder");
+	sub_1017b840(this, &W(0x80), "InfoTitle", 0x25, 0x1d7, 0x2de, 0x1e, "PercolatorMedium");
+	W(0x80)->SetFgColor(pScheme->GetColor("VDesHeaderText"));
+
+	WidgetV_10178a50 *pText = (WidgetV_10178a50 *)new vgui2::TextEntry(this, "InfoWin");
+	W(0x84) = pText;
+	pText->v132(font);
+	W(0x84)->v107("");
+	W(0x84)->SetFgColor(pScheme->GetColor("VUnselectedText"));
+	W(0x84)->sub_101a9950(XRES(37), YRES(501), XRES(734), YRES(147));
+	W(0x84)->v134(0);
+	W(0x84)->v138(1);
+	W(0x84)->v62(0);
+	MEMBER(int, 0xe0) = 0;
+	MEMBER(bool, 0xe4) = true;
+
+	sprintf(name, "%s", "Equipment");
+	sub_1018c2a0(this, &W(0x88), name, 0x16, 1, 0x2f6, 0x1f, "PercolatorMedium");
+	sprintf(name, "Left%d", 0);
+	sub_1018c560(this, &W(0x8c), W(0x88), name, 0x16, 6, 0x1f);
+	sprintf(name, "Right%d", 0);
+	sub_1018c710(this, &W(0x90), W(0x88), name, 0x30c, 6, 0x1f);
+
+	sub_1018bf50(this, &W(0x94), "Exp", 0x320, 0x23d, 0xd0, 0x29, "InfoWinFilledBorder");
+	const char *const &title = g_105f9220.sub_1015cfe0(0x22)->m_pszTitle;
+	sub_1018c2a0(this, &W(0x98), title ? title : "", 0x332, 0x21e, 0xa4, 0x18, "PercolatorSmall");
+	sub_1018c3e0(this, &W(0x9c), "Exp", 0x320, 0x241, 0xd0, 0x18, "0");
+	sub_1018c560(this, &W(0xa0), W(0x98), "Exp", 0x319, 0x222, 0x10);
+	sub_1018c710(this, &W(0xa4), W(0x98), "Exp", 0x3f0, 0x222, 0x10);
+
+	W(0xac) = 0;
+	sub_1018c0d0(this, &W(0xa8), 0, "Armor", 0x316, 0x11, 0xdc, 0x206, "InfoWinBorder");
+	sub_1018c2a0(this, &W(0xac), g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(0), 0x332, 6, 0xa4, 0x18, "PercolatorMedium");
+
+	sprintf(name, "ArmorFrm%d", 1);
+	WidgetV_10178a50 *pLabel = (WidgetV_10178a50 *)new vgui2::Label(this, name, name);
+	W(0xb0) = pLabel;
+	pLabel->v108("");
+	pLabel->v63(0);
+	pLabel->v62(0);
+	pLabel->sub_101a9950(XRES(821), YRES(39), XRES(202), YRES(202));
+	pLabel->v123(0, pScheme->GetImage("hud/armorframe", 0));
+
+	sprintf(name, "ArmorArt%d", 1);
+	pLabel = (WidgetV_10178a50 *)new vgui2::Label(this, name, name);
+	W(0xb4) = pLabel;
+	pLabel->v108("");
+	pLabel->v63(0);
+	pLabel->v62(0);
+	pLabel->sub_101a9950(XRES(821), YRES(39), XRES(202), YRES(202));
+
+	sub_1018c2a0(this, &W(0xb8), "Rating:", 0x326, 0xf2, 0xbe, 0x1e, "PercolatorSmall");
+	sub_1018c2a0(this, &W(0xbc), "Next Armor", 0x326, 0x124, 0xbe, 0x1e, "PercolatorSmall");
+	sub_1018c2a0(this, &W(0xc0), "20 xp", 0x326, 0x13d, 0xbe, 0x1e, "PercolatorSmall");
+
+	sub_10177f10(this, &W(0xc4), "LastArmor", 0x332, 0x13f, 0x20, 0x20);
+	W(0xc4)->v108("");
+	W(0xc4)->v123(0, pScheme->GetImage("interface/charactermaintenance/cm_EquipSellArmor_UP", 0));
+	W(0xc4)->v62(0);
+	sub_10177f10(this, &W(0xc8), "NextArmor", 0x3b5, 0x13f, 0x20, 0x20);
+	W(0xc8)->v108("");
+	W(0xc8)->v123(0, pScheme->GetImage("interface/charactermaintenance/cm_EquipBuyArmor_UP", 0));
+	W(0xc8)->v62(0);
+
+	sub_1018c2a0(this, &W(0xcc), "Total", 0x326, 0x190, 0xbe, 0x1e, "PercolatorSmall");
+	sub_1018c2a0(this, &W(0xd0), "Load Outs", 0x326, 0x1a2, 0xbe, 0x1e, "PercolatorSmall");
+	sub_1018c2a0(this, &W(0xd4), "17 xp", 0x326, 0x1c0, 0xbe, 0x1e, "PercolatorSmall");
+
+	if (g_105fb5f0 < g_105e85f8)
+	{
+		for (int i = 0; i < 11; i++)
+		{
+			EquipItem_10178a50 &item = g_105fb458[i];
+			item.sub_10178060(this, g_102d0d60[i], g_102d0d8c[i] - 0x67);
+			if (i < GetRecord(g_105fb5f0)->m_n0c)
+			{
+				item.sub_10178750(((int *)GetRecord(g_105fb5f0)->m_p14)[i]);
+				item.sub_10178720(sub_1017aec0(g_105fb5f0, i));
+				if (changed && i < GetRecord(g_105fb5f0)->m_n0c && (((int *)GetRecord(g_105fb5f0)->m_p18)[i] & 1))
+					item.sub_10178790(1);
+			}
+		}
+		if (changed)
+		{
+			int i;
+			for (i = 0; i < GetRecord(g_105fb5f0)->m_n0c; i++)
+			{
+				if (((int *)GetRecord(g_105fb5f0)->m_p18)[i] & 1)
+					g_105fb458[i].sub_10178790(1);
+			}
+			int old = g_105fb5ec;
+			for (i = 0; i < GetRecord(g_105fb5f0)->m_n1c; i++)
+			{
+				if (((int *)GetRecord(g_105fb5f0)->m_p28)[i] & 1)
+					g_105fb5ec = i;
+				g_105fb5e4 -= ((int *)GetRecord(g_105fb5f0)->m_p24)[old];
+				g_105fb5e4 += ((int *)GetRecord(g_105fb5f0)->m_p24)[g_105fb5ec];
+				W(0x80)->v108(sub_1017af70(g_105fb5f0, g_105fb5ec));
+				W(0x80)->SetFgColor(pScheme->GetColor("VDesHeaderText"));
+				W(0x84)->v107(sub_1017b000(g_105fb5f0, g_105fb5ec));
+			}
+		}
+	}
+
+	sub_1018c8f0(this, &W(0xd8), "Cancel", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(5), 0x38d, 0x273, 0x63, 0x1b);
+	sub_1018c8f0(this, &W(0xdc), "Accept", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(6), 0x320, 0x273, 0x63, 0x1b);
+	sub_1017a5c0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10179840 size=0x10
 namespace lifted {
 extern int g_105fb5f4;
