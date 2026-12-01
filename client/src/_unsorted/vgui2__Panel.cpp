@@ -1279,6 +1279,11 @@ bool vgui2::Panel::vfunc47()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab220 size=0x1d
+#include "vgui2__Panel.h"
+void vgui2::Panel::sub_101ab220(char a) { if (a != m_c19) { m_c19 = a; vfunc57(0, 0); } }
+// END FUNCTION
+
 // FUNCTION: 0x101ab260 size=0xf
 #include "vgui2__Panel.h"
 namespace lifted {
