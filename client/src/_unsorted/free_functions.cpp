@@ -115554,6 +115554,34 @@ bool sub_10137520(int *x, int *y, int *w, int *h, float *s0, float *t0, float *s
 }
 // END FUNCTION
 
+// FUNCTION: 0x101376e0 size=0xd0
+struct Rect { int a; int b; int c; int d; };
+
+int sub_101377b0(int h);
+int sub_101377e0(int h, Rect *r1, Rect *r2);
+
+void sub_101376e0(int *a0, int a1, float *f2, float *f3, float *f4, float *f5, int *p6, int *p7, int h)
+{
+	if (!sub_101377b0(h))
+		return;
+	Rect r;
+	r.a = 0;
+	r.c = 0;
+	r.b = *p6;
+	r.d = *p7;
+	if (!sub_101377e0(h, &r, &r))
+		return;
+	*p6 = r.b - r.a;
+	*p7 = r.d - r.c;
+	float sx = 1.0 / a0[0];
+	*f2 = (r.a + 0.5) * sx;
+	*f3 = (r.b - 0.5) * sx;
+	float sy = 1.0 / a0[1];
+	*f4 = (r.c + 0.5) * sy;
+	*f5 = (r.d - 0.5) * sy;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101377b0 size=0x24
 int sub_101377b0(int a0)
 {
