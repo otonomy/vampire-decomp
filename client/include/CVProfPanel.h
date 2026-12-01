@@ -64,6 +64,7 @@ public:
 	bool CHudElement_vfunc9();	// as in CHudHistoryResource (transplant)
 	void sub_1018dda0(void *kv, void *node, int parent);
 	void sub_1018dba0();
+	void sub_1018dd10();
 };
 
 #include "vgui2__Label.h"
