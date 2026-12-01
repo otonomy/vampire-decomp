@@ -90000,6 +90000,21 @@ float sub_100fc000(float a1, float a2, float a3, float a4, float a5, float a6, b
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fc110 size=0x60
+#include "QAngle.h"
+
+void sub_100fc110(QAngle &angles)
+{
+	for (int i = 0; i < 3; i++)
+	{
+		while (angles[i] > 180.0)
+			angles[i] -= 360.0;
+		while (angles[i] < -180.0)
+			angles[i] += 360.0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100fc170 size=0x784
 #include "CInput.h"
 #include "CHud.h"
