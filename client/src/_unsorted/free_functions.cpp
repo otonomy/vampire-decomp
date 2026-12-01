@@ -178160,6 +178160,33 @@ struct S { int a, b, w, h; };
 int sub_101cbdf0(S *p) { return p->h * p->w * 4; }
 // END FUNCTION
 
+// FUNCTION: 0x101cc1d0 size=0xe3
+// TARGET: sub_101cc1d0
+void sub_101cc1d0(const unsigned char *src, unsigned int *out)
+{
+	int i;
+	unsigned int *p;
+	for (i = 0, p = out; i < 2; i++, p++)
+		*p = src[i] ? ((src[i] << 24) | 0xffffff) : 0;
+
+	if (src[0] > src[1]) {
+		for (i = 0; i < 6; i++) {
+			out[i + 2] = ((6 - i) * src[0] + (i + 1) * src[1] + 3) / 7 << 24;
+			if (out[i + 2])
+				out[i + 2] |= 0xffffff;
+		}
+	} else {
+		for (i = 0; i < 4; i++) {
+			out[i + 2] = ((4 - i) * src[0] + (i + 1) * src[1] + 2) / 5 << 24;
+			if (out[i + 2])
+				out[i + 2] |= 0xffffff;
+		}
+		out[6] = 0;
+		out[7] = 0xffffffff;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cd2a0 size=0x64
 // TARGET: sub_101cd2a0
 int sub_101cd2a0(int count, const int *a, const int *b)
