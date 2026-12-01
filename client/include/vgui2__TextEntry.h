@@ -56,6 +56,8 @@ public:
 	int m_unk0f0[(0x128 - 0xf0) / 4];
 	void sub_101aefe0();
 	void sub_101af9e0(int a);
+	bool sub_101afaf0(int pos);	// IsLineBreak
+	int sub_101b0220();	// GetCurrentLineStart
 	void sub_101afed0(int);
 	bool sub_101aff70(int n);
 	int sub_101afbf0();
