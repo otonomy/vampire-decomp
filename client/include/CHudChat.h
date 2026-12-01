@@ -45,6 +45,7 @@ public:
 	int m_unk0f0[(0x170 - 0xf0) / 4];
 	CHudChat(int a);
 	virtual ~CHudChat();
+	void sub_100f1bb0();
 	void sub_100f1c40();
 	virtual void vfunc13(int, int);
 	void sub_100f24b0(int, int, int);
