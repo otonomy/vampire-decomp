@@ -163202,6 +163202,57 @@ char VView380::sub_10198e70()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10198ea0 size=0xfc
+#include "engineclient.h"
+#include "CInput.h"
+#include "C_BasePlayer.h"
+struct GV1 {
+	virtual void d0();
+	virtual bool vfunc1();
+	int m_unk4[(0x2c - 4) / 4];
+	int m_field2c;
+};
+struct VView380 {
+	bool sub_10198e70();
+	bool sub_10198ea0(bool arg1, const char *arg2);
+};
+extern GV1 *g_1061921c;
+static inline bool IsActive() { return !g_1061921c->vfunc1() && g_1061921c->m_field2c; }
+bool sub_1018c770();
+char *sub_1009b210();
+int sub_1007dae0();
+int __cdecl sub_101a58d0(int);
+int sub_100aaf30();
+
+// TARGET: ?sub_10198ea0@VView380@@QAE_N_NPBD@Z
+bool VView380::sub_10198ea0(bool arg1, const char *arg2)
+{
+	if (!arg1)
+		return false;
+	if (!*arg2)
+		return false;
+	if (sub_1018c770())
+		return false;
+	if (sub_1009b210()) {
+		short s = *(short *)((char *)sub_1009b210() + 0x95e);
+		if (s == (short)sub_101a58d0(sub_1007dae0()))
+			return false;
+	}
+	if (!sub_100aaf30())
+		return false;
+	if (!IsActive())
+		return false;
+	if (input->vfunc29())
+		return false;
+	if (!sub_10198e70())
+		return false;
+	if (C_BasePlayer::GetLocalPlayer() && *(int *)((char *)C_BasePlayer::GetLocalPlayer() + 0x1668))
+		return false;
+	bool r = render->vfunc39() <= engine->GetMaxClients();
+	return r;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10198fa0 size=0x51e
 #include "CViewRender.h"
 #include "ScopeTrace.h"
