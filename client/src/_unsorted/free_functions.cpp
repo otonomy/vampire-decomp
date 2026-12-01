@@ -85028,6 +85028,35 @@ int CUnknown100f0180::sub_100f0180(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f01a0 size=0xac
+#include "CHudHistoryResource.h"
+#include "CHud.h"
+#include "ConVar.h"
+extern ConVar g_10678d48;
+int sub_100cd0f0();
+static inline float CvarFloat()
+{
+	if (g_10678d48.m_pParent->vfunc1())
+		return 0.0f;
+	return g_10678d48.m_pParent->m_fValue;
+}
+// TARGET: CHudHistoryResource::sub_100f01a0
+void CHudHistoryResource::sub_100f01a0(int iType, IHandleEntity *pWeapon, int iCount)
+{
+	if ((m_iCurrentHistorySlot + 2) * m_iHistoryGap + 32 > sub_100cd0f0() - 64 || m_iCurrentHistorySlot >= 12)
+		m_iCurrentHistorySlot = 0;
+	HistItem_t *freeslot = &m_Items[m_iCurrentHistorySlot++];
+	freeslot->type = iType;
+	freeslot->iId = -1;
+	if (pWeapon)
+		freeslot->m_hWeapon = *(CBaseHandle *)pWeapon->vfunc1();
+	else
+		freeslot->m_hWeapon.m_Index = 0xffffffff;
+	freeslot->iCount = iCount;
+	freeslot->DisplayTime = CvarFloat() + gHUD.m_flTime;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f0250 size=0xb5
 #include "CHudHistoryResource.h"
 struct CGlobalsView100f0250 { virtual void v0(); virtual bool v1(); char pad[0x28 - 4]; float curtime; };
