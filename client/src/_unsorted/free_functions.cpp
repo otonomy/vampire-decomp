@@ -30047,6 +30047,26 @@ int sub_1004d590()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004d610 size=0xfd
+#include "CBossHealthBar.h"
+
+int sub_100cd100();
+int sub_100cd0f0();
+
+// TARGET: CBossHealthBar::sub_1004d610
+void CBossHealthBar::sub_1004d610()
+{
+	int a = sub_100cd100();
+	m_unk180 = (int)(512 * (sub_100cd100() / 1024.0));
+	m_unk184 = (int)(64 * (sub_100cd0f0() / 768.0));
+	m_unk178 = (a - m_unk180) / 2;
+	m_unk17c = (int)(47 * (sub_100cd0f0() / 768.0));
+	m_unk18c = (int)(77 * (sub_100cd100() / 1024.0));
+	m_unk190 = (int)(75 * (sub_100cd100() / 1024.0));
+	m_unk188 = (int)(360 * (sub_100cd100() / 1024.0));
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004dbe0 size=0x40
 struct CUnkFade {
 	char m_pad[0x24];
