@@ -293,6 +293,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc106();
 	virtual int vfunc107(int);
 	virtual int vfunc108();
+	void sub_1002a3e0(Vector *forward, Vector *right, Vector *up);
 	virtual char * vfunc109();
 	virtual int vfunc110(int);
 	virtual void vfunc111();
