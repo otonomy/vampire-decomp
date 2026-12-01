@@ -3,6 +3,7 @@
 // the destructor is slot 8 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "C_BaseCombatCharacter.h"
+#include "CBaseHandle.h"
 
 class C_BaseGrenade : public C_BaseCombatCharacter
 {
@@ -29,6 +30,14 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc159(int);
 	virtual int vfunc160(int);
 	void sub_1007efb0();
-	char m_pad0fc8[0x10f4 - 0xfc8];
+	char m_pad0fc8[0x10e0 - 0xfc8];
+	CBaseHandle m_hThrower;	// +0x10e0
+	bool m_unk10e4;
+	bool m_bIsLive;	// +0x10e5
+	char m_c10e6;
+	char m_c10e7;
+	float m_DmgRadius;	// +0x10e8
+	int m_flDetonateTime;	// +0x10ec
+	int m_unk10f0;
 	const char *m_pszBounceSound;	// +0x10f4
 };
