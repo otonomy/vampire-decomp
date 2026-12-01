@@ -73,3 +73,14 @@ void SBButton::sub_101bed80(int pScheme)
 	vfunc153(*s->vfunc6(&clrB, "DimBaseText"), *c->vfunc52(&clrA));
 }
 // END FUNCTION
+
+// FUNCTION: 0x101beec0 size=0x1e
+#include "vgui2__Button.h"
+vgui2::Button * __fastcall sub_101beec0(vgui2::Button *self, int edx, unsigned int flags)
+{
+	self->Button::~Button();
+	if (flags & 1)
+		vgui2::Panel::operator delete(self);
+	return self;
+}
+// END FUNCTION
