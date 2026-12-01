@@ -2117,6 +2117,7 @@
 0x1002c540 func   ?GetDataTableBasePtr@C_BaseTempEntity@@UAEPAXXZ C_BaseTempEntity::GetDataTableBasePtr
 0x1002c540 func   ?sub_1002c540@CUnknown1002c540@@QAEPADXZ CUnknown1002c540::sub_1002c540
 0x1002c550 func   ?vfunc0@CHairballDelegate@C_Hairball@@UAEXHHPAVVector@@@Z C_Hairball::CHairballDelegate::vfunc0
+0x1002c570 func   ?vfunc1@CHairballDelegate@C_Hairball@@UAEXPAXH@Z C_Hairball::CHairballDelegate::vfunc1
 0x1002c740 func   ??0C_Hairball@@QAE@XZ C_Hairball::C_Hairball
 0x1002c920 func   ??_GC_Hairball@@UAEPAXI@Z ??_GC_Hairball@@UAEPAXI@Z
 0x1002ca30 func   ?sub_1002ca30@C_Hairball@@QAEXXZ C_Hairball::sub_1002ca30
