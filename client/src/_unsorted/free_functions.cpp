@@ -46135,6 +46135,64 @@ int sub_10080840(int a0, int a1, int a2, int a3, int a4, int a5)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10080890 size=0xcc
+#include "C_Beam.h"
+
+struct color32_10080890 { unsigned char r, g, b, a; };
+struct string_t_10080890 { const char *pszValue; };
+
+#define V(n) virtual void f##n();
+#define V10(a) V(a##0) V(a##1) V(a##2) V(a##3) V(a##4) V(a##5) V(a##6) V(a##7) V(a##8) V(a##9)
+struct BeamEntV_10080890
+{
+	V10(a) V10(b) V10(c) V10(d) V(e0) V(e1) V(e2) V(e3) V(e4) V(e5) V(e6) V(e7) V(e8)
+	virtual void SetModelName(string_t_10080890 name);	// 49
+};
+#undef V
+#undef V10
+
+// BeamInit(const char *pSpriteName, float width): the header still declares (int, int) for 0x100807f0's sake
+void C_Beam::sub_10080890(int a1, int a2)
+{
+	const char *pSpriteName = (const char *)a1;
+	color32_10080890 clr = *(color32_10080890 *)((char *)this + 0x50);
+	color32_10080890 white;
+	white.r = 255;
+	white.g = 255;
+	white.b = 255;
+	white.a = clr.a;
+	*(color32_10080890 *)((char *)this + 0x50) = white;
+	sub_10080960(255, 255, 255, 255);
+
+	*(int *)((char *)this + 0x488) = 0;
+	*(int *)((char *)this + 0x48c) = 0;
+	*(int *)((char *)this + 0x490) = 0;
+
+	string_t_10080890 name;
+	name.pszValue = *pSpriteName ? pSpriteName : 0;
+	((BeamEntV_10080890 *)this)->SetModelName(name);
+	*(int *)((char *)this + 0x48) = 2;
+	sub_1009fbb0(sub_100a2900(pSpriteName));
+
+	*(int *)((char *)this + 0x480) = 0;
+	float width = *(float *)&a2;
+	*(float *)((char *)this + 0x478) = width;
+	*(float *)((char *)this + 0x47c) = width;
+
+	int *p = (int *)((char *)this + 0x450);
+	for (int i = 0; i < 10; i++)
+	{
+		p[-10] = -1;
+		p[0] = 0;
+		p++;
+	}
+
+	m_unk0420 = 0;
+	*(float *)((char *)this + 0x484) = 10.0f;
+	m_nBeamType = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10080960 size=0x2a
 #include "C_Beam.h"
 
