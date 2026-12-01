@@ -172488,6 +172488,29 @@ int __stdcall sub_101a91b0(int arg)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a92d0 size=0xd4
+#include "ehandle.h"
+#include "C_BaseCombatWeapon.h"
+
+struct HandleVec { CBaseHandle *m_pMemory; int m_a; int m_b; int m_Size; };
+extern HandleVec g_1049d8f8;
+
+// TARGET: sub_101a92d0
+void * __stdcall sub_101a92d0(int iAmmoType)
+{
+	for (int i = 0; i < g_1049d8f8.m_Size; i++)
+	{
+		if (!g_1049d8f8.m_pMemory[i].Get())
+			continue;
+		if (*(int *)((char *)g_1049d8f8.m_pMemory[i].Get() + 0x7a4) == iAmmoType)
+			return ((C_BaseCombatWeapon *)g_1049d8f8.m_pMemory[i].Get())->sub_1007b160();
+		if (*(int *)((char *)g_1049d8f8.m_pMemory[i].Get() + 0x7a8) == iAmmoType)
+			return ((C_BaseCombatWeapon *)g_1049d8f8.m_pMemory[i].Get())->sub_1007b160();
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a93d0 size=0x86
 #include "vgui2__Panel.h"
 
