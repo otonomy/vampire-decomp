@@ -139456,6 +139456,43 @@ int CVStatList_t::sub_1015dbd0(int stat)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015dc80 size=0x97
+#include "CVStatList_t.h"
+#include "CVStatInfoList_t.h"
+#include "CVStatInfo_t.h"
+#include "ScopeTrace.h"
+
+int __stdcall sub_1015d6e0(int a);
+
+namespace block_1015d3e0 {
+#pragma auto_inline(off)
+struct CUnknown1015d3e0 { char sub_1015d3e0(int); };
+struct V : CUnknown1015d3e0 { char sub_1015d3e0(int a0); };
+char V::sub_1015d3e0(int a0)
+{
+    if (a0 >= 0) {
+        if (a0 < (*(int *)((char *)this + 4))) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+#pragma auto_inline(on)
+}
+// TARGET: CVStatList_t::sub_1015dc80
+const char *CVStatList_t::sub_1015dc80(int stat)
+{
+	ScopeTrace t("CVStatList_t::GetBaseValueName", g_102de300);
+	if (((block_1015d3e0::V *)this)->sub_1015d3e0(stat))
+	{
+		int v = ::sub_1015d6e0(stat);
+		return ((CVStatInfoList_t *)m_field0c)->sub_1015cfe0(stat)->sub_1015b270(v);
+	}
+	return g_102de300;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015dd20 size=0x97
 #include "CVStatList_t.h"
 #include "CVStatInfoList_t.h"
