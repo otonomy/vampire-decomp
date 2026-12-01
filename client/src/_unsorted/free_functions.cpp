@@ -137034,6 +137034,41 @@ int CUnknown101f39d0::sub_10154df0(const char *pszPath)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10154ee0 size=0x71
+struct CUnitV { char *sub_101556a0(int a1, int a2); };
+
+struct CTraitNode {
+	int m_key;           // +0
+	void *m_p4;          // +4
+	CTraitNode *m_next;  // +8
+	int m_unkc, m_unk10, m_idx, m_unk18; // +0xc,+0x10,+0x14,+0x18
+	int m_count;         // +0x1c
+	CTraitNode **m_arr;  // +0x20
+	CTraitNode *sub_10154ee0(int a0, int a1, int a2);
+};
+
+// TARGET: sub_10154ee0
+CTraitNode *CTraitNode::sub_10154ee0(int a0, int a1, int a2)
+{
+	if ( m_key == a0 )
+	{
+		char *r = ((CUnitV *)m_p4)->sub_101556a0(a1, a2);
+		if ( r[m_idx] != 0 )
+			return this;
+		if ( !m_next )
+			return 0;
+		return m_next->sub_10154ee0(m_next->m_key, a1, a2);
+	}
+	for ( int i = 0; i < m_count; i++ )
+	{
+		CTraitNode *r = m_arr[i]->sub_10154ee0(a0, a1, a2);
+		if ( r )
+			return r;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10154f60 size=0x102
 #include "CVSoundFileFolder_t.h"
 #include <string.h>

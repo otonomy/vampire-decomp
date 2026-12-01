@@ -8723,6 +8723,7 @@
 0x10154c40 func   ?sub_10154c40@CUnknown101f3d80@@QAE_NXZ CUnknown101f3d80::sub_10154c40
 0x10154c90 func   ?sub_10154c90@CUnknown101f3d80@@QAE_NXZ CUnknown101f3d80::sub_10154c90
 0x10154df0 func   ?sub_10154df0@CUnknown101f39d0@@QAEHPBD@Z CUnknown101f39d0::sub_10154df0
+0x10154ee0 func   ?sub_10154ee0@CTraitNode@@QAEPAU1@HHH@Z CTraitNode::sub_10154ee0
 0x10154f60 func   ?sub_10154f60@CVSoundFileFolder_t@@QAEXHHH@Z CVSoundFileFolder_t::sub_10154f60
 0x10155070 func   ?sub_10155070@CUnknown101f3d80@@QAEXHH@Z CUnknown101f3d80::sub_10155070
 0x101550d0 func   ?sub_101550d0@CUnknown101f3d80@@QAEXHH@Z CUnknown101f3d80::sub_101550d0
