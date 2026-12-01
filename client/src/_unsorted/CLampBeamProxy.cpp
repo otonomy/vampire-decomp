@@ -14,6 +14,17 @@ void CLampBeamProxy::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10107100 size=0x1e
+#include "CLampBeamProxy.h"
+void * CLampBeamProxy::vfunc3(unsigned int flags)
+{
+	((CUnknown10107120 *)this)->sub_10107120();
+	if (flags & 1)
+		operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10107130 size=0x23
 #include "CLampBeamProxy.h"
 struct IMatV { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int FindVar(const char *, void *, bool); };
