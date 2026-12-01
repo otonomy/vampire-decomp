@@ -14,6 +14,7 @@ public:
 	bool sub_100a1ef0(float flTime, C_InterpData **ppPrev, C_InterpData **ppCur);
 	bool sub_1011c5c0();
 	void sub_1009e150();
+	void sub_1009f0d0();	// DestroyModelInstance: frees the model instance handle (unsigned short at +0x164)
 	void sub_1011b9a0();
 	struct TouchLink *sub_1011b440(int type);
 	void sub_100a26e0();
