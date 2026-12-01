@@ -4,7 +4,27 @@
 #pragma once
 #include "C_BaseEntity.h"
 
-class C_BaseAnimating : public C_BaseEntity
+struct Mem60 { void sub_10096c80(int, int); };
+struct VecC { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_10096cd0(int, int); void init() { sub_10096cd0(0,0); m_size = 0; m_ptr = m_mem; } };
+struct Z5 { int a, b, c, d, e; Z5() { a = 0; b = 0; c = 0; d = 0; e = 0; } };
+class __declspec(novtable) CBaseAnimatingHead : public C_BaseEntity
+{
+public:
+#define F(T,off) (*(T*)((char*)this+(off)))
+	CBaseAnimatingHead()
+	{
+	for (int i = 0; i < 2; i++)
+		((Mem60 *)((char *)this + 0x4d0 + i * 0x14))->sub_10096c80(0, 0);
+	((VecC *)((char *)this + 0x67c))->init();
+	F(int,0x6e4) = 0; F(int,0x6e8) = 0; F(int,0x6f0) = 0; F(int,0x6ec) = 0;
+	F(int,0x6f4) = 0; F(int,0x6f8) = 0; F(int,0x6fc) = 0; F(int,0x700) = 0; F(int,0x704) = 0;
+	F(int,0x728) = 0; F(int,0x72c) = 0; F(int,0x730) = 0; F(int,0x734) = 0; F(int,0x738) = 0;
+	((Z5 *)((char *)this + 0x770))->Z5::Z5();
+	}
+#undef F
+};
+
+class C_BaseAnimating : public CBaseAnimatingHead
 {
 public:
 	C_BaseAnimating();
