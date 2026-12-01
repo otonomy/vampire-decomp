@@ -8,6 +8,7 @@ template <> class CUtlMemory<LightRay_t>
 {
 public:
 	CUtlMemory(int growSize = 0, int allocationCount = 0);
+	void Grow(int num);
 	char *m_pMemory;
 	int m_allocationCount;
 	int m_growSize;
