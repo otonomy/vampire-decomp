@@ -156882,6 +156882,60 @@ void VItemInfoUI::sub_10186450(int arg)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10186530 size=0xe1
+#include "VItemInfoUI.h"
+#include "engineclient.h"
+int sub_100cd100();
+
+struct VIIColor { unsigned char c[4]; VIIColor() {} };
+
+struct VIIScheme
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5();
+	virtual VIIColor GetColor(const char *key);
+};
+
+struct VIIPanelView { VIIScheme *sub_101ac830(); };
+
+#define V10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); virtual void v##n##4(); virtual void v##n##5(); virtual void v##n##6(); virtual void v##n##7(); virtual void v##n##8(); virtual void v##n##9();
+struct VIIDescView
+{
+	V10(0) V10(1) V10(2) V10(3) V10(4) V10(5) V10(6) V10(7) V10(8) V10(9) V10(10) V10(11)
+	virtual void v120x();
+	virtual void SetText(const char *);
+	virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126();
+	virtual void v127(); virtual void v128(); virtual void v129();
+	V10(13)
+	virtual void v140x(); virtual void v141x(); virtual void v142x(); virtual void v143x(); virtual void v144x();
+	virtual void SetFgColor(VIIColor);
+	virtual void vfunc146(int);
+};
+
+typedef int (__cdecl *Gfn15)(void *, int, const char *);
+
+void VItemInfoUI::sub_10186530(const char *text, bool bSelected)
+{
+	if ( *text )
+	{
+		VIIScheme *pScheme = ((VIIPanelView *)((char *)this + 0x10))->sub_101ac830();
+		if ( bSelected )
+			((VIIDescView *)&m_desc)->SetFgColor(pScheme->GetColor("VSelectedText"));
+		else
+			((VIIDescView *)&m_desc)->SetFgColor(pScheme->GetColor("VWarningText"));
+		void *s = g_pMatSystemSurface;
+		int n = ((Gfn15)(*(void ***)s)[15])(s, m_n424, text);
+		double d = (double)n;
+		double w = sub_100cd100() * 0.0009765625;
+		if ( w * 370.0 > d )
+			sub_100cd100();
+		((VIIDescView *)&m_desc)->SetText(text);
+	}
+	((VIIDescView *)&m_desc)->vfunc146(0);
+	((VIIDescView *)&m_desc)->SetText("\n");
+}
+// END FUNCTION
+
 // FUNCTION: 0x10186620 size=0x1d0
 #include "VItemInfoUI.h"
 #include "CVStatInfoList_t.h"
