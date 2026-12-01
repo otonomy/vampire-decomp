@@ -20,6 +20,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc5();
     virtual void vfunc6();
     virtual void vfunc7(int);
+	void sub_100d0000(class CBaseHandle hEnt);	// RemoveThinkable
 
 	CClientThinkList();
 #ifdef CCLIENTTHINKLIST_DATA	// only the constructor's unit for now: 0x100d0140 / 0x100d0410 still read these members through their provisional classes (CClientThinkList_100d0140, ..._100d0410), which add them after this class; fold those into CClientThinkList, then drop the #ifdef
