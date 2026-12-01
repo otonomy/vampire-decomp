@@ -1117,6 +1117,20 @@ int sub_10003580()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100035e0 size=0x39
+#include "C_ItemGKeyring.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_ItemGKeyring; its ClientClass's initializer stores its address
+IClientNetworkable *_C_ItemGKeyring_CreateObject(int entnum, int serialNum)
+{
+	C_ItemGKeyring *pRet = new C_ItemGKeyring;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10003680 size=0x72
 #include "RecvTable.h"
 extern RecvTable g_102deabc;
