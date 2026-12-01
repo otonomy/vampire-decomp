@@ -255,3 +255,12 @@ void CLabelHeader::vfunc98()
 	vfunc6();
 }
 // END FUNCTION
+
+// FUNCTION: 0x1018cfe0 size=0x13
+#include "CLabelHeader.h"
+int CLabelHeader::vfunc111(int a)
+{
+	*(int *)((char *)this + 0xd0) = a;
+	return Label::vfunc111(a);
+}
+// END FUNCTION

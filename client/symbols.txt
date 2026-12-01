@@ -9775,6 +9775,7 @@
 0x1018ccf0 func   ?sub_1018ccf0@@YAXH@Z sub_1018ccf0
 0x1018cdd0 func   ?sub_1018cdd0@@YAXXZ sub_1018cdd0
 0x1018ce30 func   ?vfunc98@CLabelHeader@@UAEXXZ CLabelHeader::vfunc98
+0x1018cfe0 func   ?vfunc111@CLabelHeader@@UAEHH@Z CLabelHeader::vfunc111
 0x1018d000 func   ?sub_1018d000@CLabelHeader@@QAEXHHPAH0@Z CLabelHeader::sub_1018d000
 0x1018d130 func   ?sub_1018d130@@YAHXZ sub_1018d130
 0x1018d160 func   ?sub_1018d160@@YAHXZ sub_1018d160
