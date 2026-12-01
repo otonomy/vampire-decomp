@@ -169784,6 +169784,33 @@ void vgui2::Panel::sub_101ac6f0(const char *text)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac790 size=0x44
+#include "vgui2__Panel.h"
+
+struct TooltipObjView
+{
+	void *sub_101be500(void *owner, const char *text);
+};
+
+struct TooltipEnabledView
+{
+	void sub_101beb60(int);
+};
+
+void *__cdecl operator new(unsigned int);
+
+void vgui2::Panel::sub_101ac790()
+{
+	TooltipEnabledView *&tip = *(TooltipEnabledView **)((char *)this + 0x50);
+	if (!tip)
+	{
+		void *p = ::operator new(0x18);
+		tip = p ? (TooltipEnabledView *)((TooltipObjView *)p)->sub_101be500(this, " ") : 0;
+	}
+	tip->sub_101beb60(1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac830 size=0x1d
 struct IFace_101ac830 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
