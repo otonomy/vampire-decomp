@@ -1694,6 +1694,31 @@ int vgui2::TextEntry::vfunc111()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101afc90 size=0x85
+#include "vgui2__TextEntry.h"
+// TARGET: vgui2::TextEntry::vfunc113
+void vgui2::TextEntry::vfunc113()
+{
+	vfunc165();
+	if (((char *)&m_i74)[0])
+	{
+		m_i70--;
+		if (m_i70 < 0)
+			m_i70 = 0;
+	}
+	int cx, cy;
+	vfunc159(m_i70, &cx, &cy);
+	((void (__stdcall *)(int, int))(*(void ***)this)[136])(sub_101afbf0() + 1, cx);
+	if (!((char *)&m_i74)[1] && ((char *)&m_i74)[0])
+	{
+		m_i70++;
+		if (m_i70 > *(int *)((char *)this + 0x58))
+			m_i70 = *(int *)((char *)this + 0x58);
+	}
+	vfunc150();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101afd20 size=0x49
 #include "vgui2__TextEntry.h"
 struct SurfView63 {
