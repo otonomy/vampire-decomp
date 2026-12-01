@@ -5775,6 +5775,7 @@
 0x100dfd20 func   ?sub_100dfd20@@YAXHHHHHHHH@Z sub_100dfd20
 0x100dfdf0 func   ?sub_100dfdf0@@YAHXZ sub_100dfdf0
 0x100dfe00 func   ??0CBaseStaticModel@@QAE@XZ CBaseStaticModel::CBaseStaticModel
+0x100dfe30 func   ??_GCBaseStaticModel@@UAEPAXI@Z ??_GCBaseStaticModel@@UAEPAXI@Z
 0x100dfe50 func   ??1CBaseStaticModel@@UAE@XZ CBaseStaticModel::~CBaseStaticModel
 0x100dff10 func   ?GetRenderOrigin@CBaseStaticModel@@UAEABVVector@@XZ CBaseStaticModel::GetRenderOrigin
 0x100dff10 func   ?sub_100dff10@CUnknown100dff10@@QAEPADXZ CUnknown100dff10::sub_100dff10
