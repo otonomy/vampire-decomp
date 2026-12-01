@@ -76990,6 +76990,59 @@ void CUtlLinkedList10::sub_100d8f00(unsigned short elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d8fa0 size=0x106
+#include "utlrbtree.h"
+#include "CUtlLinkedList10.h"
+
+extern "C" __declspec(dllimport) void Error(const char *fmt, ...);
+
+unsigned short CUtlLinkedList10::sub_100d8fa0(bool multilist)
+{
+	unsigned short elem;
+	if (m_FirstFree == InvalidIndex())
+	{
+		if (m_TotalElements == m_allocationCount)
+		{
+			if (m_growSize != -1)
+			{
+				int nAllocationRequested = m_allocationCount + 1;
+				while (m_allocationCount < nAllocationRequested)
+				{
+					if (m_allocationCount != 0)
+					{
+						if (m_growSize)
+							m_allocationCount += m_growSize;
+						else
+							m_allocationCount += m_allocationCount;
+					}
+					else
+						m_allocationCount = (31 + sizeof(CUtlLinkedList10Node)) / sizeof(CUtlLinkedList10Node);
+				}
+				if (m_pMemory)
+					m_pMemory = (CUtlLinkedList10Node *)_imp__Plat_Realloc(m_pMemory, m_allocationCount * sizeof(CUtlLinkedList10Node));
+				else
+					m_pMemory = (CUtlLinkedList10Node *)_imp__Plat_Alloc(m_allocationCount * sizeof(CUtlLinkedList10Node));
+			}
+		}
+		elem = m_TotalElements;
+		++m_TotalElements;
+		if (elem == InvalidIndex())
+			Error("CUtlLinkedList overflow!\n");
+	}
+	else
+	{
+		elem = m_FirstFree;
+		m_FirstFree = InternalElement(m_FirstFree).m_Next;
+	}
+	if (!multilist)
+		InternalElement(elem).m_Next = InternalElement(elem).m_Previous = elem;
+	else
+		InternalElement(elem).m_Next = InternalElement(elem).m_Previous = InvalidIndex();
+	m_pElements = m_pMemory;
+	return elem;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d90b0 size=0x28
 #include "UtlMem.h"
 extern void (__cdecl *g_101e30fc)(void *);
