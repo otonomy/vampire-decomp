@@ -11,6 +11,11 @@ vgui2::CGrid *pcd_emit_101666f0(const vgui2::CGrid &other) { return new vgui2::C
 // TARGET: ??_GCGrid@vgui2@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10166710 size=0x16
+#include "vgui2__CGrid.h"
+vgui2::CGrid::~CGrid() { sub_10166820(); }
+// END FUNCTION
+
 // FUNCTION: 0x10166c30 size=0xdc
 #include "vgui2__CGrid.h"
 
