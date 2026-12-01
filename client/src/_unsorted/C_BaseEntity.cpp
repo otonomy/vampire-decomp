@@ -245,6 +245,12 @@ bool C_BaseEntity::vfunc117(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100018b0 size=0xf
+#include "C_BaseEntity.h"
+struct CollView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual int v12(); };
+int C_BaseEntity::Collideable_vfunc7() { return ((CollView *)((char *)this + 0x190))->v12(); }
+// END FUNCTION
+
 // FUNCTION: 0x100018c0 size=0xf
 #include "C_BaseEntity.h"
 struct CollView {
