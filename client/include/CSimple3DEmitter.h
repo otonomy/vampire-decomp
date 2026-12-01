@@ -11,4 +11,5 @@ public:
 	int m_unk70;
 	int m_unk74;
 	CParticleCollision m_ParticleCollision;	// 0x78
+	CSimple3DEmitter(const char *name) : CSimpleEmitter(name) {}
 };
