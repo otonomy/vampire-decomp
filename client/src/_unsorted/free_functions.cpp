@@ -17832,6 +17832,24 @@ int __stdcall sub_10028790(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100287c0 size=0x51
+#include "Vector.h"
+
+struct BoxOriginV
+{
+	char m_pad[0x14];
+	Vector m_vOrigin;
+	void sub_100287c0(Vector *pMins, Vector *pMaxs);
+};
+
+// TARGET: BoxOriginV::sub_100287c0
+void BoxOriginV::sub_100287c0(Vector *pMins, Vector *pMaxs)
+{
+	pMins->Init(m_vOrigin.x - 32.0f, m_vOrigin.y - 32.0f, m_vOrigin.z - 32.0f);
+	pMaxs->Init(m_vOrigin.x + 32.0f, m_vOrigin.y + 32.0f, m_vOrigin.z + 32.0f);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10028820 size=0x26
 void sub_1005fa50(int);
 struct V8370 {
