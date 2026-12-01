@@ -4476,6 +4476,7 @@
 0x100a3ab0 func   ?sub_100a3ab0@CUnknown100a3ab0@@QAEPADXZ CUnknown100a3ab0::sub_100a3ab0
 0x100a3ac0 func   ?vfunc0@C_BaseNetworkable@@UAEHH@Z C_BaseNetworkable::vfunc0
 0x100a3ad0 func   ?vfunc1@C_BaseNetworkable@@UAEPAIXZ C_BaseNetworkable::vfunc1
+0x100a3ae0 func   ?Release@C_BaseNetworkable@@W3AEXXZ C_BaseNetworkable::Release
 0x100a3af0 func   ?GetClientCollideable@C_BaseNetworkable@@UAEPAVICollideable@@XZ C_BaseNetworkable::GetClientCollideable
 0x100a3b00 func   ?GetClientNetworkable@C_BaseNetworkable@@UAEPAVIClientNetworkable@@XZ C_BaseNetworkable::GetClientNetworkable
 0x100a3b10 func   ?GetClientRenderable@C_BaseNetworkable@@UAEPAVIClientRenderable@@XZ C_BaseNetworkable::GetClientRenderable
