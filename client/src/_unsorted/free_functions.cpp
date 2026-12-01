@@ -110112,6 +110112,23 @@ const char *CUnknown101b2570::sub_1012dab0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012db20 size=0x46
+struct Entry { float value; const char *text; };
+extern Entry g_102c4268[3];
+extern char g_105e5a00[];
+extern int (__cdecl *g_101e3190)(char *, int, const char *, ...);
+
+const char *sub_1012db20(float value)
+{
+	for (int p = (int)g_102c4268; p < (int)(g_102c4268 + 3); p += sizeof(Entry)) {
+		if (((Entry *)p)->value == value)
+			return ((Entry *)p)->text;
+	}
+	g_101e3190(g_105e5a00, 0x20, "%.3f", (double)value);
+	return g_105e5a00;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012db70 size=0x4b
 #include "CUnknown101b2570.h"
 SFloatPair sub_10107010(const char *psz);

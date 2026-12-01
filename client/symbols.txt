@@ -7586,6 +7586,7 @@
 0x1012da10 func   ?sub_1012da10@CRangeView@@QAEPBDXZ CRangeView::sub_1012da10
 0x1012da70 func   ?sub_1012da70@@YAHH@Z sub_1012da70
 0x1012dab0 func   ?sub_1012dab0@CUnknown101b2570@@QAEPBDXZ CUnknown101b2570::sub_1012dab0
+0x1012db20 func   ?sub_1012db20@@YAPBDM@Z sub_1012db20
 0x1012db70 func   ?sub_1012db70@CUnknown101b2570@@QAEXPBD@Z CUnknown101b2570::sub_1012db70
 0x1012dbc0 func   ?sub_1012dbc0@CUnknown101b2570@@QAEXPBD@Z CUnknown101b2570::sub_1012dbc0
 0x1012dbf0 func   ?sub_1012dbf0@@YAHPBD@Z sub_1012dbf0
