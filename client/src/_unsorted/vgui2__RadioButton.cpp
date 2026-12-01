@@ -1,6 +1,29 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101c5b80 size=0xd9
+#include "vgui2__RadioButton.h"
+#include "RadioImage.h"
+
+struct LabelV
+{
+	void sub_101b2c90(int);
+};
+
+vgui2::RadioButton::RadioButton(vgui2::Panel *parent, const char *name, const char *text)
+	: ToggleButton(parent, name, text)
+{
+	Label::vfunc111(3);
+
+	RadioImage *pImage = new RadioImage((IRadioPanel *)this);
+	*(int *)((char *)this + 0xf4) = (int)pImage;
+	*(int *)((char *)this + 0xf8) = 0;
+	*(int *)((char *)this + 0x100) = 0;
+	((LabelV *)this)->sub_101b2c90(1);
+	Label::vfunc123(0, *(int *)((char *)this + 0xf4), 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c5d30 size=0x1e
 #include "vgui2__RadioButton.h"
 

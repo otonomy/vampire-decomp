@@ -267,6 +267,24 @@ int vgui2::TreeView::vfunc108()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bd3e0 size=0x3b
+#include "vgui2__TreeView.h"
+#include "CUtlLinkedList12.h"
+struct TVNodeX { char pad[0x58]; int m_i58; };
+struct TVViewX {
+	char pad0[0x78];
+	CUtlLinkedList12 m_list;
+};
+int vgui2::TreeView::vfunc109(int i)
+{
+	TVViewX *v = (TVViewX *)this;
+	if (!v->m_list.IsValidIndex(i))
+		return 0;
+	TVNodeX *n = *(TVNodeX **)(i * 12 + *(int *)((char *)this + 0x78));
+	return n->m_i58;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bd420 size=0xf
 #include "vgui2__TreeView.h"
 int vgui2::TreeView::vfunc110()

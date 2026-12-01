@@ -437,3 +437,36 @@ void CHudDialog::vfunc115(int pszName, int iSize, int pbuf)
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x100556d0 size=0xec
+#include "CHudDialog.h"
+#include "ScopeTrace.h"
+
+#define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();
+
+struct FontV
+{
+	V10(u0) V10(u1) V10(u2) V10(u3) V10(u4) V10(u5)
+	virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63(); virtual void u64();
+	virtual int f65(int, int);
+	virtual int f66(int);
+};
+extern FontV *sub_101ac8d0();
+extern int sub_100cd100();
+
+int CHudDialog::GetLineCharacterCount(int font, const char *str)
+{
+	ScopeTrace trace("CHudDialog::GetLineCharacterCount", g_102de300, g_102de300);
+	int i = 0;
+	int total = 0;
+	double d = sub_100cd100() * 0.0009765625;
+	int width = (int)(d * 750.0);
+	int maxChars = width / sub_101ac8d0()->f66(font);
+	while (total < width && str[i] != 0)
+	{
+		total += sub_101ac8d0()->f65(font, str[i]);
+		i++;
+	}
+	return i < maxChars ? maxChars : i;
+}
+// END FUNCTION

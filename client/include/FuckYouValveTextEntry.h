@@ -7,6 +7,8 @@
 class FuckYouValveTextEntry : public vgui2::TextEntry
 {
 public:
+	// moved from vgui2::TextEntry (class-sizes push-down)
+	char m_pad0128[0x170 - 0x128];
 	virtual ~FuckYouValveTextEntry();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with FuckYouValveTextEntry's own function

@@ -6,6 +6,8 @@
 #include "CBasePanel.h"
 #include "vgui2__Label.h"
 #include "vgui2__TextEntry.h"
+struct VIILabel { char m_data[0xb8]; void sub_101b1fc0(CBasePanel *, const char *, void *); void sub_101aa230(void *); VIILabel(CBasePanel *p, const char *n, void *t) { sub_101b1fc0(p, n, t); } };
+struct VIIEdit { char m_data[0x128]; void sub_101acaa0(CBasePanel *, const char *); void sub_101aa230(void *); VIIEdit(CBasePanel *p, const char *n) { sub_101acaa0(p, n); } };
 
 class VCharWizardUI : public CHudElement, public CBasePanel
 {
@@ -13,6 +15,7 @@ public:
 	virtual ~VCharWizardUI();
 	virtual void vfunc2();
 	void sub_10174b20();
+	void sub_10174c30();
 	void sub_101749c0();
 	int sub_10174c60();
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
@@ -24,7 +27,9 @@ public:
 		vgui2::Panel *m_pC;
 		vgui2::Panel *m_p10;
 	};
-	int m_unk180[(0x360 - 0x180) / 4];
+	VCharWizardUI(int a);
+	VIILabel m_bkg;
+	VIIEdit m_txt;
 	PanelGroup m_groups[4];
 	void sub_10175b30();
 	void sub_10175b90(int idx);

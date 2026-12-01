@@ -13,16 +13,27 @@ public:
 	virtual ~TextEntry();
 	TextEntry(Panel *parent, const char *name);
 	// The game's TextEntry members at 0x58..0x104 (Dar<int> {count, capacity, data} at 0x58 / 0x64 / 0x78 / 0xe0 and
-	// Color() at 0xb8 / 0xbc / 0xc0 / 0xc4 / 0xc8 / 0xd5 / 0xf0 / 0x101) are constructed before the vptr store. Panel's
-	// header is 0x170 bytes (the game's Panel is 0x58), so this stand-in member constructs them through its own
-	// address until Panel shrinks to the game's size and they can be declared here at their offsets.
+	// Color() at 0xb8 / 0xbc / 0xc0 / 0xc4 / 0xc8 / 0xd5 / 0xf0 / 0x101) are constructed before the vptr store. The
+	// members below still carry the names vgui2::Panel's header gave them, so the stand-in m_memberInit (in the
+	// unused bytes at 0x90) constructs them through its own offset until they are declared with their types.
+	// moved from vgui2::Panel (class-sizes push-down)
+	void *m_p58;
+	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
+	int m_i70;
+	int m_i74;
+	int m_unk78;
+	char m_pad007c[0x84 - 0x7c];
+	int m_unk84;
+	bool m_b88;
+	char m_pad0089[0x8c - 0x89];
+	int m_unk8c;
 	struct CMemberInit
 	{
 		static __forceinline void Dar(char *p) { *(int *)p = 0; *(int *)(p + 4) = 0; *(int *)(p + 8) = 0; }
 		static __forceinline void Color(char *p) { p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; }
 		__forceinline CMemberInit()
 		{
-			char *p = (char *)this - sizeof(vgui2::Panel);
+			char *p = (char *)this - (int)&((vgui2::TextEntry *)0)->m_memberInit;
 			Dar(p + 0x58); Dar(p + 0x64); Dar(p + 0x78);
 			Color(p + 0xb8); Color(p + 0xbc); Color(p + 0xc0); Color(p + 0xc4); Color(p + 0xc8);
 			Color(p + 0xd5);
@@ -30,7 +41,19 @@ public:
 			Color(p + 0xf0);
 			Color(p + 0x101);
 		}
-	} m_memberInit;
+	} m_memberInit;	// 0x90: unused by the game's code
+	char m_pad0091[0x94 - 0x91];
+	int m_i94;
+	int m_i98;
+	char m_pad009c[0xb0 - 0x9c];
+	int m_unkb0[(0xb8 - 0xb0) / 4];
+	int m_n0b8;
+	int m_n0bc;
+	CHUDSprite10059620 *m_pSprite;
+	char m_pad00c4[0xed - 0xc4];
+	char m_b0ed;
+	char m_pad00ee[0xf0 - 0xee];
+	int m_unk0f0[(0x128 - 0xf0) / 4];
 	void sub_101aefe0();
 	void sub_101af9e0(int a);
 	void sub_101afed0(int);

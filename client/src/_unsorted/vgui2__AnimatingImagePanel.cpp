@@ -1,6 +1,12 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101c5560 size=0x68
+#include "vgui2__AnimatingImagePanel.h"
+// TARGET: ??_GAnimatingImagePanel@vgui2@@UAEPAXI@Z
+vgui2::AnimatingImagePanel *pcd_emit_101c5560() { return new vgui2::AnimatingImagePanel(0, 0); }
+// END FUNCTION
+
 // FUNCTION: 0x101c55d0 size=0x10
 #include "vgui2__AnimatingImagePanel.h"
 namespace lifted {

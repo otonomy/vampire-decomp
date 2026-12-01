@@ -30,6 +30,13 @@ C_TestTraceline *pcd_emit_10041740(const C_TestTraceline &other) { return new C_
 // TARGET: ??_GC_TestTraceline@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10041760 size=0x27
+#include "C_TestTraceline.h"
+C_TestTraceline::~C_TestTraceline()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x10041e30 size=0x3a7
 #include "C_TestTraceline.h"
 #include "CMeshBuilder.h"

@@ -67,6 +67,11 @@ char *CDetailObjectSystem::vfunc11(unsigned int i)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e05c0 size=0x1e
+#include "CDetailObjectSystem.h"
+CDetailObjectSystem::CDetailObjectSystem() {}
+// END FUNCTION
+
 // FUNCTION: 0x100e0700 size=0x158
 #include "CDetailObjectSystem.h"
 #include "CUtlBuffer.h"

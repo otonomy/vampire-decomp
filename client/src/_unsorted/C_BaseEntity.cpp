@@ -82,6 +82,11 @@ int C_BaseEntity::vfunc26()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10001630 size=0x5
+#include "C_BaseEntity.h"
+int C_BaseEntity::GetFxBlend() { return ComputeFxBlend(); }
+// END FUNCTION
+
 // FUNCTION: 0x10001660 size=0x7
 #include "C_BaseEntity.h"
 char * C_BaseEntity::vfunc54()
@@ -240,6 +245,26 @@ bool C_BaseEntity::vfunc117(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100018b0 size=0xf
+#include "C_BaseEntity.h"
+struct CollView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual int v12(); };
+int C_BaseEntity::Collideable_vfunc7() { return ((CollView *)((char *)this + 0x190))->v12(); }
+// END FUNCTION
+
+// FUNCTION: 0x100018c0 size=0xf
+#include "C_BaseEntity.h"
+struct CollView {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10();
+	virtual int v11();
+};
+int C_BaseEntity::Collideable_vfunc6(void)
+{
+	return ((CollView *)((char *)this + 0x190))->v11();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100018d0 size=0xf
 struct I_100018d0 { virtual void v0(); virtual void v1(); };
 struct V_100018d0 { int m_unk[0x190 / 4]; I_100018d0 m_obj; };
@@ -248,6 +273,30 @@ void __fastcall sub_100018d0(V_100018d0 *self)
 {
 	self->m_obj.v1();
 }
+// END FUNCTION
+
+// FUNCTION: 0x100018e0 size=0xf
+struct I_100018e0 { virtual void v0(); virtual void v1(); virtual void v2(); };
+struct V_100018e0 { int m_unk[0x190 / 4]; I_100018e0 m_obj; };
+void __fastcall sub_100018e0(V_100018e0 *p) { p->m_obj.v2(); }
+// END FUNCTION
+
+// FUNCTION: 0x100028c0 size=0x8
+#include "C_BaseEntity.h"
+
+struct X_100028c0 : C_BaseEntity { X_100028c0(); };
+X_100028c0::X_100028c0() {}
+
+// TARGET: ?GetIClientUnknown@C_BaseEntity@@W3AEPAVIClientUnknown@@XZ
+// END FUNCTION
+
+// FUNCTION: 0x100028d0 size=0x8
+#include "C_BaseEntity.h"
+
+struct X_100028d0 : C_BaseEntity { X_100028d0(); };
+X_100028d0::X_100028d0() {}
+
+// TARGET: ?Release@C_BaseEntity@@W7AEXXZ
 // END FUNCTION
 
 // FUNCTION: 0x1007dbb0 size=0x52
@@ -494,6 +543,57 @@ C_BaseEntity *pcd_emit_1009dda0(const C_BaseEntity &other) { return new C_BaseEn
 // TARGET: ??_GC_BaseEntity@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x1009ddc0 size=0xea
+#include "C_BaseEntity.h"
+#include "UtlMem.h"
+#include "CMouthInfo.h"
+extern "C" __declspec(dllimport) void __cdecl Plat_Free(void *p);
+void sub_100cc2e0(void *);
+struct CUnknown100430e0 { int sub_100430e0(); };
+struct CBE_Vec { UtlMem m; int m_Size; int *m_pEl; };
+static inline void DestroyA_1009ddc0(CBE_Vec &v)
+{
+	v.m_Size = 0;
+	v.m.sub_100a35c0();
+	v.m_pEl = v.m.m_pMemory;
+	if (v.m.m_growSize != -1)
+	{
+		if (v.m.m_pMemory)
+		{
+			Plat_Free(v.m.m_pMemory);
+			v.m.m_pMemory = 0;
+		}
+		v.m.m_allocationCount = 0;
+	}
+}
+static inline void DestroyB_1009ddc0(CBE_Vec &v)
+{
+	v.m_Size = 0;
+	v.m.sub_100a3590();
+	v.m_pEl = v.m.m_pMemory;
+	if (v.m.m_growSize != -1)
+	{
+		if (v.m.m_pMemory)
+		{
+			Plat_Free(v.m.m_pMemory);
+			v.m.m_pMemory = 0;
+		}
+		v.m.m_allocationCount = 0;
+	}
+}
+// TARGET: ??1C_BaseEntity@@UAE@XZ
+C_BaseEntity::~C_BaseEntity()
+{
+	sub_1009e150();
+	sub_100cc2e0(*(void **)((char *)this + 0x3dc));
+	::operator delete(*(void **)((char *)this + 0xd0));
+	((CUnknown100430e0 *)((char *)this + 0x190))->sub_100430e0();
+	DestroyA_1009ddc0(*(CBE_Vec *)((char *)this + 0x168));
+	DestroyB_1009ddc0(*(CBE_Vec *)((char *)this + 0x130));
+	((CMouthInfo *)((char *)this + 0xfc))->~CMouthInfo();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009e040 size=0x1
 #include "C_BaseEntity.h"
 void C_BaseEntity::vfunc19()
@@ -590,6 +690,40 @@ bool C_BaseEntity::ShouldDraw()
     if (g_105f99d8 && !g_105f99d8->ShouldDrawEntity(this))
         return false;
     return !IsDormant() && ((int *)this)[0x40 / 4] && !(((char *)this)[0x74] & 0x40) && ((int *)this)[0x44 / 4];
+}
+// END FUNCTION
+
+// FUNCTION: 0x1009f270 size=0xc
+#include "C_BaseEntity.h"
+int C_BaseEntity::GetCollisionModelIndex(void)
+{
+	return vfunc51();
+}
+// END FUNCTION
+
+// FUNCTION: 0x1009f280 size=0x9
+#include "C_BaseEntity.h"
+const model_t *C_BaseEntity::GetCollisionModel() { return GetModel(); }
+// END FUNCTION
+
+// FUNCTION: 0x1009f290 size=0x9
+#include "C_BaseEntity.h"
+const Vector &C_BaseEntity::GetCollisionOrigin() { return GetAbsOrigin(); }
+// END FUNCTION
+
+// FUNCTION: 0x1009f2a0 size=0x9
+#include "C_BaseEntity.h"
+const QAngle &C_BaseEntity::GetCollisionAngles(void)
+{
+	return GetAbsAngles();
+}
+// END FUNCTION
+
+// FUNCTION: 0x1009f2b0 size=0x9
+#include "C_BaseEntity.h"
+bool C_BaseEntity::Collideable_vfunc10(void)
+{
+	return IsTransparent();
 }
 // END FUNCTION
 
@@ -699,6 +833,26 @@ void C_BaseEntity::GetRenderBoundsWorldspace(Vector &absMins, Vector &absMaxs)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f5c0 size=0x7
+#include "C_BaseEntity.h"
+const Vector &C_BaseEntity::GetAbsOrigin() const { return *(const Vector *)((const char *)this + 0x23c); }
+// END FUNCTION
+
+// FUNCTION: 0x1009f5d0 size=0x6b
+#include "C_BaseEntity.h"
+#include "ehandle.h"
+
+struct EntView408 { char pad[0x408]; CBaseHandle m_h; };
+
+const Vector &C_BaseEntity::vfunc11()
+{
+	if ( ((EntView408 *)this)->m_h.Get() )
+		return ((C_BaseEntity *)((EntView408 *)this)->m_h.Get())->GetAbsOrigin();
+	else
+		return GetAbsOrigin();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009f640 size=0x5
 #include "C_BaseEntity.h"
 bool C_BaseEntity::vfunc116(int a0, int a1)
@@ -719,6 +873,11 @@ void C_BaseEntity::vfunc118(int a0)
 void C_BaseEntity::vfunc119(int a0)
 {
 }
+// END FUNCTION
+
+// FUNCTION: 0x1009f6a0 size=0x7
+#include "C_BaseEntity.h"
+const QAngle &C_BaseEntity::GetAbsAngles() const { return *(const QAngle *)((const char *)this + 0x248); }
 // END FUNCTION
 
 // FUNCTION: 0x1009fb50 size=0x45
@@ -897,6 +1056,22 @@ int C_BaseEntity::DrawModel(int flags, int a1)
         break;
     }
     return drawn;
+}
+// END FUNCTION
+
+// FUNCTION: 0x1009ff80 size=0x27
+#include "C_BaseEntity.h"
+bool C_BaseEntity::SetupBones(matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4)
+{
+	if (a4)
+	{
+		float *p = (float *)a4;
+		const float *s = (const float *)((char *)this + 0x23c);
+		p[0] = s[0];
+		p[1] = s[1];
+		p[2] = s[2];
+	}
+	return true;
 }
 // END FUNCTION
 
@@ -1569,6 +1744,11 @@ void C_BaseEntity::vfunc29(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a2020 size=0x10
+#include "C_BaseEntity.h"
+bool C_BaseEntity::IsDormant() { if (*(int *)((char *)this + 0x44) != -1) return *(bool *)((char *)this + 0x12d); return false; }
+// END FUNCTION
+
 // FUNCTION: 0x100a2350 size=0x7
 #include "C_BaseEntity.h"
 char * C_BaseEntity::vfunc43()
@@ -1767,6 +1947,21 @@ void *C_BaseEntity::sub_100a2d70()
 		CBaseEntityListEntry *e = &g_pEntityList->m_EntPtrArray[h & 0x1fff];
 		if (e->m_SerialNumber == (int)(h >> 13))
 			return e->m_pEntity;
+	}
+	return 0;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100a2db0 size=0x2d
+#include "CBaseEntityList.h"
+#include "C_BaseEntity.h"
+int C_BaseEntity::Collideable_vfunc13()
+{
+	unsigned int h = *(unsigned int *)((char *)this + 0x3e4);
+	if (h != 0xffffffff) {
+		CBaseEntityListEntry *e = &g_pEntityList->m_EntPtrArray[h & 0x1fff];
+		if (e->m_SerialNumber == (int)(h >> 13))
+			return (int)e->m_pEntity;
 	}
 	return 0;
 }

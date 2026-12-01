@@ -21,6 +21,7 @@ public:
 	VIILabel m_help;
 	char m_b420;
 	virtual ~VItemInfoUI();
+	virtual bool vfunc9();
 	void sub_10184ba0();
 	void sub_10184bc0(int a, char b, int c);
 	void sub_10186860();

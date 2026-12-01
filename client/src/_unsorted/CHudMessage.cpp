@@ -62,6 +62,15 @@ void CHudMessage::vfunc7()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010ed10 size=0x21
+#include "CHudMessage.h"
+// TARGET: CHudMessage::vfunc9
+bool CHudMessage::vfunc9()
+{
+	return CHudElement::sub_100f05b0() && m_bHaveMessage;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010ed40 size=0x2af
 #include "CHudMessage.h"
 #include <string.h>

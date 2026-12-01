@@ -67,6 +67,7 @@ public:
 	int m_unk0;
 	int m_nCount;	// 0x0004
 	CUnknown101d7520Entry **m_ppEntries;	// 0x0008
+	CUnknown101d7520Entry *sub_10140910();	// grows by one slot and returns the (lazily created) entry
 
 		// stub of the lookup: index of the entry named `name`, -1 when none
 		// "Auto-Level Manager" dump: all entries (name null), one entry, or "ALL" entries

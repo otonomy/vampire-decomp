@@ -8,5 +8,5 @@ class VStdAllocator : public VAllocator
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots VStdAllocator adds to its base's vtable: 0-1, vfuncK at slot K
     virtual int vfunc0(int);
-    virtual int vfunc1(int);
+    virtual void vfunc1(void *);
 };

@@ -14,4 +14,5 @@ public:
 	CUtlLinkedList776 m_list;	// 0x790
 public:
     virtual int vfunc15();
+	char m_pad07ac[0xdd8 - 0x7ac];
 };

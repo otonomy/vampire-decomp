@@ -1,6 +1,11 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10188030 size=0x16
+#include "QuestLogPanel.h"
+QuestLogPanel::~QuestLogPanel() { sub_10189140(); }
+// END FUNCTION
+
 // FUNCTION: 0x10188050 size=0x1e
 #include "QuestLogPanel.h"
 

@@ -29,4 +29,29 @@ public:
 	unsigned short sub_100d8c90(bool multilist);
 	void sub_100d8b40(unsigned short before, unsigned short elem);	// "CUtlLinkedList::LinkBefore"
 	bool IsInList(unsigned short i) const { return i < m_TotalElements && m_pMemory[i].m_Previous != i; }	// "CUtlLinkedList::AllocInternal"
+	void Unlink(unsigned short elem)
+	{
+		if (IsInList(elem))
+		{
+			CUtlLinkedList240Node *pBase = m_pMemory;
+			CUtlLinkedList240Node *pOld = &pBase[elem];
+			if (pOld->m_Previous != 0xffff)
+				pBase[pOld->m_Previous].m_Next = pOld->m_Next;
+			else
+				m_Head = pOld->m_Next;
+			if (pOld->m_Next != 0xffff)
+				pBase[pOld->m_Next].m_Previous = pOld->m_Previous;
+			else
+				m_Tail = pOld->m_Previous;
+			pOld->m_Next = elem;
+			pOld->m_Previous = elem;
+			--m_ElementCount;
+		}
+	}
+	void Remove(unsigned short elem)
+	{
+		Unlink(elem);
+		m_pMemory[elem].m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
 };

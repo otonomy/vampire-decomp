@@ -20,6 +20,14 @@ CProgBar::~CProgBar()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005fd90 size=0x3c
+#include "CProgBar.h"
+bool CProgBar::vfunc107()
+{
+	return m_b17c || m_b17d || m_b17e || m_fl178 > 5.0f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1005fe10 size=0x27
 #include "CProgBar.h"
 void CProgBar::vfunc112()

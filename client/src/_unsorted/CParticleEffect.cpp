@@ -24,6 +24,17 @@ CParticleEffect::~CParticleEffect()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10118010 size=0x18
+#include "CParticleEffect.h"
+struct Vec3 { float x, y, z; };
+void CParticleEffect::sub_10118010(Vec3 &out)
+{
+	out.x = *(float *)&m_unk5c;
+	out.y = *(float *)&m_unk60;
+	out.z = *(float *)&m_unk64;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10118030 size=0x2a
 #include "CParticleEffect.h"
 #include "CParticleEffectBinding.h"

@@ -26,8 +26,36 @@ public:
 
 	unsigned short sub_100d89e0(bool multilist);	// "CUtlLinkedList::AllocInternal"
 	void sub_100d8900(unsigned short i);	// Unlink
+	void sub_100d8f00(unsigned short i);	// Unlink (second list of the same layout)
+
+	void sub_100ba000(unsigned short i);
+	unsigned short sub_100d8fa0(bool multilist);
+	unsigned short sub_100b9df0(bool multilist);
 
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+
+	bool IsInList(unsigned short i) const
+	{
+		return i < m_TotalElements && m_pMemory[i].m_Previous != i;
+	}
+
+	void Unlink(unsigned short elem)
+	{
+		if (IsInList(elem)) {
+			CUtlLinkedList10Node *pBase = m_pMemory;
+			CUtlLinkedList10Node *pOldElem = &pBase[elem];
+			if (pOldElem->m_Previous != InvalidIndex())
+				pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+			else
+				m_Head = pOldElem->m_Next;
+			if (pOldElem->m_Next != InvalidIndex())
+				pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+			else
+				m_Tail = pOldElem->m_Previous;
+			pOldElem->m_Previous = pOldElem->m_Next = elem;
+			--m_ElementCount;
+		}
+	}
 	CUtlLinkedList10Node &InternalElement(unsigned short i) { return m_pMemory[i]; }
 
 	__forceinline unsigned short AddToTail()

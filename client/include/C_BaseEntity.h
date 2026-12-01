@@ -4,14 +4,17 @@
 #pragma once
 #include "IClientEntity.h"
 class IPhysicsObject;
+struct C_InterpData;
 struct CGameTrace;
 
 class C_BaseEntity : public IClientEntity
 {
 public:
 	C_BaseEntity();
+	bool sub_100a1ef0(float flTime, C_InterpData **ppPrev, C_InterpData **ppCur);
 	bool sub_1011c5c0();
 	void sub_1009e150();
+	void sub_1009f0d0();	// DestroyModelInstance: frees the model instance handle (unsigned short at +0x164)
 	void sub_1011b9a0();
 	struct TouchLink *sub_1011b440(int type);
 	void sub_100a26e0();
@@ -57,7 +60,7 @@ public:
 	bool sub_100a29a0();
 	void sub_100a2e40(int);
 	void sub_100a25f0(int);
-	void sub_100a2760(int, int);
+	void sub_100a2760(bool flag, int a);
 	void sub_100a2f50();
 	int sub_100a31e0(void *pDataMap);
 	void sub_100a0450();

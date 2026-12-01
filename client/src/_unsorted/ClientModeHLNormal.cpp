@@ -9,6 +9,21 @@ char * ClientModeHLNormal::vfunc7()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100295f0 size=0x28
+// TARGET: ClientModeHLNormal::vfunc0
+#include "ClientModeHLNormal.h"
+typedef vgui2::Panel PanelT;
+void *ClientModeHLNormal::vfunc0(unsigned flags)
+{
+	PanelT *p = (PanelT *)((char *)this + 8);
+	p->PanelT::~PanelT();
+	sub_100d3f70();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10029630 size=0x5e
 #include "ClientModeHLNormal.h"
 #include "vgui2__Panel.h"
@@ -102,6 +117,15 @@ int ClientModeHLNormal::vfunc6(float a, int b)
 		v = g_104cfdf4->m_n2c;
 	m_sub.v21(v != 0);
 	return g_104cfe38.sub_100f29d0(a, b);
+}
+// END FUNCTION
+
+// FUNCTION: 0x10029750 size=0x12
+#include "ClientModeHLNormal.h"
+#include "CHud.h"
+int ClientModeHLNormal::vfunc9(bool a)
+{
+	return gHUD.sub_100f1330(a);
 }
 // END FUNCTION
 

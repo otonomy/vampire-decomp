@@ -302,3 +302,8 @@ void CFXStaticLine::vfunc4()
     }
 }
 // END FUNCTION
+
+// FUNCTION: 0x100e6c30 size=0xd
+#include "CFXStaticLine.h"
+void CFXStaticLine::vfunc5(double dt) { m_flUnk2c -= dt; }
+// END FUNCTION

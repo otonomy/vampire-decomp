@@ -13,4 +13,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	float m_flMagnitude;
 	float m_flRadius;
 	void sub_100367b0(Vector v, float a, float b);
+	CRagdollExplosionEnumerator(Vector origin, float radius, float magnitude);
 };

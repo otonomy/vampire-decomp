@@ -69,6 +69,30 @@ void CBaseSimpleCollision::vfunc1(const Vector &start, const Vector &end, CGameT
 }
 // END FUNCTION
 
+// FUNCTION: 0x10114ab0 size=0x8c
+#include "CBaseSimpleCollision.h"
+void CBaseSimpleCollision::vfunc3(const VPlane &plane)
+{
+	int i;
+	for (i = 0; i < m_nActivePlanes; i++)
+	{
+		const Vector &n = m_collisionPlanes[i].m_Normal;
+		if (m_collisionPlanes[i].m_Dist != -1.0f &&
+			plane.m_Normal.x == n.x &&
+			plane.m_Normal.y == n.y &&
+			plane.m_Normal.z == n.z &&
+			m_collisionPlanes[i].m_Dist == plane.m_Dist)
+			return;
+	}
+	if (m_nActivePlanes < 6)
+	{
+		m_collisionPlanes[m_nActivePlanes].m_Dist = plane.m_Dist;
+		m_collisionPlanes[m_nActivePlanes].m_Normal = plane.m_Normal;
+		m_nActivePlanes++;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10114b40 size=0x238
 #include "CBaseSimpleCollision.h"
 #include "CGameTrace.h"

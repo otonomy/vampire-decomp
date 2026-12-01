@@ -10,6 +10,22 @@ class MenuItem;
 class Menu : public vgui2::Panel
 {
 public:
+	// moved from vgui2::Panel (class-sizes push-down)
+	int m_i58;
+	int m_i5c;
+	int m_i60;
+	int m_i64;
+	int m_i68;
+	int m_i6c;
+	Menu(vgui2::Panel *parent, const char *name);
+	int m_i70;
+	int m_i74;
+	int m_unk78;
+	char m_pad007c[0x84 - 0x7c];
+	int m_unk84;
+	bool m_b88;
+	char m_pad0089[0x8c - 0x89];
+	int m_unk8c;
 	void sub_101c0080(void *pExcept);
 	void sub_101c0b10(int);
 	void sub_101c0990(int);

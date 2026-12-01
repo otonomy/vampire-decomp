@@ -16,10 +16,12 @@ public:
 	int m_HudListSize;
 	CHudElement *sub_100f0ed0(const char *pName);
 	CHudElement *FindElement(const char *pName);	// 0x100f0ed0 (SDK name)
+	int sub_100f1330(bool a);
 	void sub_100f0860();
 	void sub_100f08d0();
 	bool sub_100f10d0(int mask);
 	void sub_100f2e80(int, int, int, int, int, int, int, int, int);
+	void sub_100f2c40(int x, int y, int font, const char *pText, int r, int g, int b, int a);
 	void sub_100f07f0();
 	void sub_100f06d0();
 	void sub_100f07a0();
@@ -29,6 +31,7 @@ public:
 	void sub_100f12b0(bool b);
 	float sub_100f10c0();	// GetSensitivity
 	void sub_100f0f30(CHudElement *pElem);
+	void sub_100f1060(CHudElement *pElem);
 	union { int m_unk50; CHudElement **m_pHudDebug; }; struct CHudSub *m_pSubs; int m_unk58; int m_unk5c; int m_unk60; int m_nSubs;
 };
 

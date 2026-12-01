@@ -63,5 +63,4 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_n440;
 	bool m_b444;
 	char m_unk445; char m_unk446; char m_unk447;
-	char m_pad448[0x5b4 - 0x448];
 };

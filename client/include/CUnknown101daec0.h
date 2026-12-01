@@ -28,5 +28,6 @@ public:
 	int m_nChance;	// 0x08: "Chance", default 100
 	int m_nCount;	// 0x0c: "Count", default 0
 
+	bool sub_10146880();
 	char sub_10146800(IKVNodeView *pKV, const char *pszName);	// false for a null node; loads the fields from the named sub-node (or the node itself when no name is given)
 };

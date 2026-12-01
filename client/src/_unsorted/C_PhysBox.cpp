@@ -37,3 +37,10 @@ int C_PhysBox::vfunc86()
 	return sub_1009f140(0x60) ? 0 : 2;
 }
 // END FUNCTION
+
+// FUNCTION: 0x100bcc70 size=0x27
+#include "C_PhysBox.h"
+C_PhysBox::~C_PhysBox()
+{
+}
+// END FUNCTION

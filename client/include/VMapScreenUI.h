@@ -23,5 +23,6 @@ public:
 	char m_b278;
 	virtual void vfunc2();
 	virtual ~VMapScreenUI();
+	virtual bool vfunc9();
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
 };

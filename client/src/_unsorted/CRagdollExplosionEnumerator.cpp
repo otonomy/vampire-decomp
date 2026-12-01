@@ -1,6 +1,16 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100367b0 size=0x2e
+#include "CRagdollExplosionEnumerator.h"
+CRagdollExplosionEnumerator::CRagdollExplosionEnumerator(Vector origin, float radius, float magnitude)
+{
+	m_vecOrigin = origin;
+	m_flMagnitude = magnitude;
+	m_flRadius = radius;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100367e0 size=0x20b
 #include "CRagdollExplosionEnumerator.h"
 #include "Ray_t.h"

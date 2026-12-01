@@ -2,6 +2,7 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "utlvector.h"
+#include "vgui2__Panel.h"
 
 namespace vgui2
 {
@@ -57,7 +58,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_n10; int m_n14; int m_n18; int m_unk1c; int m_n20;
 	union { int m_unk24; bool m_bDragging; }; int m_unk28; int m_unk2c; int m_unk30; int m_unk34; int m_unk38; union { int m_unk3c; Panel *m_pCurrentPanel; };
 	CUtlVector<Panel *> m_Panels;
-	int m_unk54; union { int m_unk58; Panel *m_pBuildDialog; }; int m_unk5c; int m_unk60;
+	int m_unk54; union { int m_unk58; Panel *m_pBuildDialog; }; union { int m_unk5c; Panel *m_pParent; }; int m_unk60;
 	CUtlVector<Panel *> m_Controls;
 	CUtlVector<int> m_DeltaX;	// 0x78
 	CUtlVector<int> m_DeltaY;	// 0x8c

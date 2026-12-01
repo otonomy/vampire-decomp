@@ -40,3 +40,10 @@ C_BaseVCombatCharacter *pcd_emit_1008eaa0(const C_BaseVCombatCharacter &other) {
 
 // TARGET: ??_GC_BaseVCombatCharacter@@UAEPAXI@Z
 // END FUNCTION
+
+// FUNCTION: 0x1008eac0 size=0xaf
+#include "C_BaseVCombatCharacter.h"
+C_BaseVCombatCharacter::~C_BaseVCombatCharacter()
+{
+}
+// END FUNCTION

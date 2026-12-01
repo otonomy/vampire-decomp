@@ -12,4 +12,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with VHCheckButton's own function
 	virtual int vfunc74(int);
 	virtual void vfunc85();
+	char m_pad00fc[0x170 - 0xfc];
 };

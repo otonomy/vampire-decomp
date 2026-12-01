@@ -54,6 +54,43 @@ CHudChat *pcd_emit_100f19d0(const CHudChat &other) { return new CHudChat(other);
 CHudChat::~CHudChat() {}
 // END FUNCTION
 
+// FUNCTION: 0x100f1bb0 size=0x89
+#include "CHudChat.h"
+struct EngV29 {
+	virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+	virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+	virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19(); virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23();
+	virtual void f24(); virtual void f25(); virtual void f26(); virtual void f27(); virtual void f28();
+	virtual void HookMsg(const char *name, void (*fn)());
+};
+struct ScrV7 {
+	virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6();
+	virtual int GetV();
+};
+extern EngV29 *g_104a57d4;
+extern ScrV7 *g_105f99d8;
+extern int sub_100cd100();
+extern void sub_100f1870();
+void CHudChat::sub_100f1bb0()
+{
+	g_104a57d4->HookMsg("SayText", sub_100f1870);
+	*((char *)this + 0x80) = 1;
+	*((char *)this + 0x81) = 1;
+	int v = g_105f99d8->GetV();
+	((vgui2::Panel *)((char *)this + 0x10))->vfunc33(v);
+	int h = (int)(sub_100cd100() * 0.6f);
+	((vgui2::Panel *)((char *)this + 0x10))->sub_101a98f0(h, 0x85);
+	*(int *)((char *)this + 0x9c) = 0x85;
+	*(int *)((char *)this + 0x98) = h;
+	*(int *)((char *)this + 0x94) = 0;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100f1c40 size=0x1
+#include "CHudChat.h"
+void CHudChat::sub_100f1c40() {}
+// END FUNCTION
+
 // FUNCTION: 0x100f25b0 size=0x24
 #include "CHudChat.h"
 // TARGET: CHudChat::vfunc13

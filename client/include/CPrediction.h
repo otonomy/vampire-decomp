@@ -10,7 +10,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc1();
     virtual void vfunc2();
     virtual void vfunc3();
-    virtual int vfunc4(int, int, int);
+    virtual void vfunc4(int, int, int);
     virtual void vfunc5();
     virtual void vfunc6(bool error_check, int commands_acknowledged);
     virtual int vfunc7();
@@ -30,6 +30,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_unk04[(0x34 - 4) / 4];
 	bool m_bOldCLPredictValue;
 	void sub_10120ee0(int commands_acknowledged);
+	void sub_10121920();
 	void sub_101219a0();
 	void sub_101223b0(void *player);
 	void sub_101223c0(void *player, double frametime);

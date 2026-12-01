@@ -1,5 +1,5 @@
 {
- "date": "2026-11-29",
+ "date": "2026-12-01",
  "modules": [
   {
    "name": "vampire.dll",
@@ -9,7 +9,7 @@
   {
    "name": "client.dll",
    "code": 1973229,
-   "done": 0.7415818278321369
+   "done": 0.7663474640911748
   },
   {
    "name": "GameUI.dll",
@@ -236,30 +236,30 @@
  "client": [
   {
    "name": "no file yet",
-   "cpp": 795035,
+   "cpp": 822825,
    "asm": 14579,
-   "open": 272025,
-   "n_cpp": 7649,
+   "open": 244235,
+   "n_cpp": 7792,
    "n_asm": 46,
-   "n_open": 638
+   "n_open": 495
   },
   {
    "name": "cl_dll",
-   "cpp": 316595,
+   "cpp": 329631,
    "asm": 12361,
-   "open": 142250,
-   "n_cpp": 2899,
+   "open": 129214,
+   "n_cpp": 2994,
    "n_asm": 15,
-   "n_open": 306
+   "n_open": 211
   },
   {
    "name": "game_shared",
-   "cpp": 55435,
+   "cpp": 56712,
    "asm": 0,
-   "open": 24568,
-   "n_cpp": 436,
+   "open": 23291,
+   "n_cpp": 445,
    "n_asm": 0,
-   "n_open": 58
+   "n_open": 49
   },
   {
    "name": "_init",
@@ -281,12 +281,12 @@
   },
   {
    "name": "cl_dll/hl2_hud",
-   "cpp": 3045,
+   "cpp": 3202,
    "asm": 0,
-   "open": 1417,
-   "n_cpp": 50,
+   "open": 1260,
+   "n_cpp": 54,
    "n_asm": 0,
-   "n_open": 8
+   "n_open": 4
   },
   {
    "name": "dlls",
@@ -299,12 +299,12 @@
   },
   {
    "name": "public",
-   "cpp": 803,
+   "cpp": 817,
    "asm": 108,
-   "open": 14,
-   "n_cpp": 18,
+   "open": 0,
+   "n_cpp": 19,
    "n_asm": 1,
-   "n_open": 1
+   "n_open": 0
   },
   {
    "name": "vphysics",

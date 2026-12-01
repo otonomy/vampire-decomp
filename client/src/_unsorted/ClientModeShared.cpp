@@ -202,6 +202,12 @@ void ClientModeShared::vfunc35()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d42f0 size=0x12
+#include "ClientModeShared.h"
+#include "CHud.h"
+void ClientModeShared::vfunc8(bool a) { gHUD.sub_100f12b0(a); }
+// END FUNCTION
+
 // FUNCTION: 0x100d4310 size=0xe9
 #include "ClientModeShared.h"
 #include "CVMainMenu.h"

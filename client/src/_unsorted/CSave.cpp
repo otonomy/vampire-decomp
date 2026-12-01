@@ -188,6 +188,11 @@ void CSave::vfunc17(const char *pszName, void *pData, int count)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10129200 size=0x14
+#include "CSave.h"
+void CSave::vfunc22(const char *pszName, const Vector &value) { vfunc21(pszName, &value, 1); }
+// END FUNCTION
+
 // FUNCTION: 0x10129220 size=0x2b
 #include "CSave.h"
 

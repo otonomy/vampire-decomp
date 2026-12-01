@@ -51,3 +51,30 @@ void CUtlRBTree<const char *, unsigned short>::RotateLeft(unsigned short elem)
 		SetParent(elem, rightchild);
 }
 // END FUNCTION
+
+// FUNCTION: 0x101389f0 size=0x1c0
+#include "utlrbtree.h"
+
+template <>
+void CUtlRBTree<char const *, unsigned short>::RotateRight(unsigned short elem)
+{
+	unsigned short leftchild = LeftChild(elem);
+	SetLeftChild(elem, RightChild(leftchild));
+	if (RightChild(leftchild) != InvalidIndex())
+		SetParent(RightChild(leftchild), elem);
+
+	if (leftchild != InvalidIndex())
+		SetParent(leftchild, Parent(elem));
+	if (!IsRoot(elem)) {
+		if (IsRightChild(elem))
+			SetRightChild(Parent(elem), leftchild);
+		else
+			SetLeftChild(Parent(elem), leftchild);
+	} else
+		m_Root = leftchild;
+
+	SetRightChild(leftchild, elem);
+	if (elem != InvalidIndex())
+		SetParent(elem, leftchild);
+}
+// END FUNCTION

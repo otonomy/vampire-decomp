@@ -9,6 +9,13 @@ CBaseStaticModel::CBaseStaticModel() : m_unk38(0), m_unk3e(0xff)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100dfe30 size=0x1e
+#define PCD_CBSM_CTOR
+#include "CBaseStaticModel.h"
+CBaseStaticModel *pcd_emit_100dfe30() { return new CBaseStaticModel; }
+// TARGET: ??_GCBaseStaticModel@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x100dfe50 size=0x24
 #include "engineclient.h"
 #include "CBaseStaticModel.h"
@@ -169,6 +176,11 @@ int CBaseStaticModel::DrawModel(int flags, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e0210 size=0x6
+#include "CBaseStaticModel.h"
+int CBaseStaticModel::ComputeFxBlend() { return m_unk3e; }
+// END FUNCTION
+
 // FUNCTION: 0x100e13b0 size=0x3
 #include "CBaseStaticModel.h"
 ICollideable * CBaseStaticModel::GetClientCollideable()
@@ -218,4 +230,9 @@ IClientThinkable * CBaseStaticModel::GetClientThinkable()
 {
     return 0;
 }
+// END FUNCTION
+
+// FUNCTION: 0x100e1410 size=0x5
+#include "CBaseStaticModel.h"
+int CBaseStaticModel::GetFxBlend() { return ComputeFxBlend(); }
 // END FUNCTION

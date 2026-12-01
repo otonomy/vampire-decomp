@@ -18,5 +18,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc88();
 	virtual void vfunc89(int);
 	virtual void vfunc98();
-	char m_pad0004[0x78 - 0x4];
+	// moved from vgui2::Panel (class-sizes push-down)
+	void *m_p58;
+	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
+	int m_i70;
+	int m_i74;
 };

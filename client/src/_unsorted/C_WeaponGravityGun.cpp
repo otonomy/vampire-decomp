@@ -71,3 +71,9 @@ int C_WeaponGravityGun::vfunc15()
     return 0;
 }
 // END FUNCTION
+
+// FUNCTION: 0x10028860 size=0x25
+#include "C_WeaponGravityGun.h"
+void sub_1005fa40(int);
+bool C_WeaponGravityGun::vfunc189(int a) { int r = C_BaseCombatWeapon::vfunc189(a); sub_1005fa40(0); return r ? true : false; }
+// END FUNCTION

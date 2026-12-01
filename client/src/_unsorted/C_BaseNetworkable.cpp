@@ -53,6 +53,14 @@ C_BaseNetworkable::~C_BaseNetworkable()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a39c0 size=0xf
+#include "C_BaseNetworkable.h"
+void C_BaseNetworkable::Release(void)
+{
+	delete this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a39d0 size=0x2c
 #include "C_BaseNetworkable.h"
 // TARGET: ?NotifyShouldTransmit@C_BaseNetworkable@@UAEXH@Z
@@ -77,6 +85,11 @@ void C_BaseNetworkable::PreDataUpdate(int updateType)
 		OnPreDataChanged(updateType);
 	}
 }
+// END FUNCTION
+
+// FUNCTION: 0x100a3a80 size=0x7
+#include "C_BaseNetworkable.h"
+int C_BaseNetworkable::entindex() { return m_unk12; }
 // END FUNCTION
 
 // FUNCTION: 0x100a3a90 size=0x1c
@@ -109,6 +122,14 @@ int C_BaseNetworkable::vfunc0(int a0)
 unsigned int * C_BaseNetworkable::vfunc1()
 {
     return (unsigned int *)((char *)this + 0x14);
+}
+// END FUNCTION
+
+// FUNCTION: 0x100a3ae0 size=0x8
+#include "C_BaseNetworkable.h"
+// TARGET: ?Release@C_BaseNetworkable@@W3AEXXZ
+C_BaseNetworkable::~C_BaseNetworkable()
+{
 }
 // END FUNCTION
 

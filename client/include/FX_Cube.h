@@ -10,6 +10,7 @@ struct FXMatView
 	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
 	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
 	virtual void vfunc12(int a);
+	virtual void vfunc13(int a);
 };
 
 class FX_Cube : public CClientSideEffect
@@ -21,6 +22,7 @@ public:
 		if (pMat)
 			((FXMatView *)pMat)->vfunc12(0);
 	}
+	virtual ~FX_Cube() { if (m_pMaterial) ((FXMatView *)m_pMaterial)->vfunc13(0); }
 	virtual void vfunc1(double frametime);	// Draw: the six faces, lit by a fixed light direction; the life (+0x30) counts down
 	virtual bool vfunc3();
 	void sub_100e3b10(float *v, int i0, int i1, int i2, float a, float b, float c);	// v[i0] = a, v[i1] = b, v[i2] = c

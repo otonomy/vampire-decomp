@@ -13,6 +13,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc97();
 	virtual void vfunc98();
 	virtual bool vfunc107();
+	bool sub_10163bf0();
 	virtual void vfunc112();
 	CTargeted(int a);
 	struct IFontLike { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int GetFont(const char *); };

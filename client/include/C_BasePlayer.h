@@ -51,6 +51,7 @@ class QAngle;
 class C_BasePlayer : public C_BaseVCombatCharacter
 {
 public:
+	C_BasePlayer();
 	static C_BasePlayer *GetLocalPlayer();
 	bool sub_100a5910();
 	float sub_10099ac0(int);
@@ -61,6 +62,7 @@ public:
 	virtual void OnDataChanged(int updateType);
 	virtual void OnPreDataChanged(int updateType);
 	int sub_100a2450();
+	bool sub_100aa320(int, int);
 	int sub_100a93e0();
 	int sub_100a96a0(int iStat);
 	int sub_100a94d0(int n, bool *pOut);
@@ -137,7 +139,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc180();
 	virtual void vfunc181();
 	virtual void vfunc182();
-	virtual int vfunc183();
+	virtual void vfunc183();
 	virtual void vfunc184();
 	virtual void vfunc185(int);
 	virtual void vfunc186();
@@ -160,7 +162,17 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_n14e0;
 	int m_unk14e4;
 	CBaseHandle m_h14e8;
-	char m_pad14ec[0x162c - 0x14ec];
+	char m_pad14ec[0x15f4 - 0x14ec];
+	unsigned char m_c15f4;
+	char m_c15f5;
+	char m_c15f6;
+	char m_c15f7;
+	int m_n15f8;
+	int m_n15fc;
+	int m_n1600;
+	float m_fl1604;
+	float m_fl1608;
+	char m_pad160c[0x162c - 0x160c];
 	int m_unk162c;
 	int m_unk1630;
 	float m_fl1634;
@@ -168,7 +180,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	CPlayerLocalBlock1658 m_Local1658;
 	char m_pad168c[0x16b0 - 0x168c];
 	int m_unk16b0;
-	char m_pad16b4[0x19f4 - 0x16b4];
+	int m_n16b4;
+	char m_pad16b8[0x19f4 - 0x16b8];
 	CBaseHandle m_h19f4;
 	char m_pad19f8[0x1a14 - 0x19f8];
 	CPlayerUtlVec1a14 m_Vec1a14;
@@ -177,6 +190,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_100a73a0();
 	char sub_1008eb70();
 	void sub_100a6bd0(CUserCmd *cmd);
+	char m_pad1b0c[0x1b10 - 0x1b0c];
 };
 
 // the local player (2004 SDK c_baseplayer.h): read it as C_BasePlayer::GetLocalPlayer()

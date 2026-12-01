@@ -13,5 +13,5 @@ public:
 	int m_unk70;
 	float m_flParticleSize;	// 0x74
 	unsigned char m_hMaterial;	// 0x78
-	char m_pad0079[0xe8 - 0x79];
+	char m_pad0079[0x7c - 0x79];
 };

@@ -9,6 +9,8 @@ namespace vgui2
 class MenuItem : public vgui2::Button
 {
 public:
+	// moved from vgui2::Label (class-sizes push-down)
+	int m_unk0f0[(0x104 - 0xf0) / 4];
 	MenuItem(int, int, int, int, char);
 	virtual ~MenuItem();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables

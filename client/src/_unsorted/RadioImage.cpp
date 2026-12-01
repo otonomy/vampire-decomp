@@ -56,7 +56,7 @@ int RadioImage::vfunc0()
 
 // VC6 writes RadioImage's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-RadioImage *pcd_emit_101c5d10() { return new RadioImage; }
+RadioImage *pcd_emit_101c5d10(const RadioImage &other) { return new RadioImage(other); }
 
 // TARGET: ??_GRadioImage@@UAEPAXI@Z
 // END FUNCTION

@@ -3,6 +3,8 @@
 
 #include "Vector.h"
 
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
 extern float g_101e34f0;	// the float 0.0f the game shares in its constant pool
 
 struct Ray_t
@@ -92,6 +94,34 @@ struct Ray_t
 		m_n34 = 0;
 	}
 
+	__forceinline void InitHull(const Vector &start, const Vector &end, const Vector &mins, const Vector &maxs, char a, char b)
+	{
+		m_Delta[0] = end.x - start.x;
+		m_Delta[1] = end.y - start.y;
+		m_Delta[2] = end.z - start.z;
+		m_IsSwept = (m_Delta[0] * m_Delta[0] + m_Delta[1] * m_Delta[1] + m_Delta[2] * m_Delta[2]) != 0.0f;
+		Vector &extents = *(Vector *)m_StartOffset;
+		Vector &offset = *(Vector *)m_Extents;
+		VectorSubtract(maxs, mins, extents);
+		VectorScale(extents, 0.5f, extents);
+		float xx = 0.0f;
+		float yy = 0.0f;
+		xx = extents.x;
+		m_IsRay = (((extents.z * extents.z + (yy = extents.y * extents.y)) + (xx = extents.x * extents.x)) < 1e-6);
+		VectorAdd(mins, maxs, offset);
+		VectorScale(offset, 0.5f, offset);
+		VectorAdd(start, offset, *(Vector *)m_Start);
+		VectorScale(offset, -1.0f, offset);
+		m_b32 = b;
+		m_b33 = 0;
+		m_n34 = 0;
+		if (a && !m_IsRay)
+		{
+			m_n34 = (float)sqrt(yy + xx);
+			if (m_n34 > 1e-6)
+				m_b33 = 1;
+		}
+	}
 	void sub_10042370();
 	void sub_100e91e0(const Vector &start, const Vector &end, const float *pMins, const float *pMaxs, char a, char b);
 	void sub_10005e00(const float *pStart, const float *pEnd);	// Ray_t::Init(start, end): delta = end - start, swept when the delta is not zero, the extents zeroed, IsRay set

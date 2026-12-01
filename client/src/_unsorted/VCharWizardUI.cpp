@@ -1,6 +1,39 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10174800 size=0x14a
+#include "VCharWizardUI.h"
+class IVScheme { public: virtual int v0(); virtual void *LoadScheme(const char *); };
+IVScheme *sub_101ac8c0();
+extern char g_102de300[];
+extern char g_105fb201, g_105fb1fe, g_105fb1fc, g_105fb1fd;
+extern VCharWizardUI *g_105fb1f8;
+extern void (*g_101e3108)(const char *pMsg, ...);
+extern "C" int sub_100cd0f0();
+extern "C" int sub_100cd100();
+VCharWizardUI::VCharWizardUI(int a)
+    : CHudElement(a), CBasePanel(0, a), m_bkg(this, "BkgFrame", g_102de300), m_txt(this, "Text")
+{
+	g_105fb201 = 0;
+	void *scheme = sub_101ac8c0()->LoadScheme("Resource/VampireScheme.res");
+	if (!scheme)
+		g_101e3108("Error loading '%s'\n", "Resource/VampireScheme.res");
+	CBasePanel::sub_101aa230(scheme);
+	CBasePanel::sub_10174c00(0);
+	CBasePanel::vfunc39(0);
+	CBasePanel::vfunc54(2);
+	CBasePanel::sub_101a9950(0, 0, (int)(1024.0 * (sub_100cd100() * 0.0009765625)), (int)(768.0 * (sub_100cd0f0() * 0.0013020833333333333)));
+	CBasePanel::sub_101aa0a0(0x4b0);
+	m_bkg.sub_101aa230(scheme);
+	m_txt.sub_101aa230(scheme);
+	g_105fb1fe = 1;
+	g_105fb1f8 = this;
+	g_105fb1fc = 0;
+	g_105fb1fd = 0;
+	CBasePanel::vfunc101();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10174950 size=0x1e
 #include "VCharWizardUI.h"
 
@@ -44,6 +77,11 @@ void VCharWizardUI::vfunc2()
 	p->sub_101aa0a0(0x4b0);
 	sub_101749c0();
 }
+// END FUNCTION
+
+// FUNCTION: 0x10174c30 size=0x1
+#include "VCharWizardUI.h"
+void VCharWizardUI::sub_10174c30() {}
 // END FUNCTION
 
 // FUNCTION: 0x10174c60 size=0x1b

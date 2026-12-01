@@ -623,6 +623,37 @@ void vgui2::Panel::vfunc33(int p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa050 size=0x25
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8();
+	virtual void vfunc9();
+	virtual void vfunc10();
+	virtual void vfunc11();
+	virtual void vfunc12();
+	virtual void vfunc13();
+	virtual void vfunc14();
+	virtual int SetEnabled(int vpanel, int state);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+int vgui2::Panel::vfunc32(int state)
+{
+	return sub_101ac900()->SetEnabled(vfunc0(), state);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa080 size=0x3
 #include "vgui2__Panel.h"
 void vgui2::Panel::vfunc10(int a0)
@@ -951,6 +982,22 @@ int vgui2::Panel::vfunc36()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aac10 size=0x45
+#include "vgui2__Panel.h"
+struct IT { virtual int t0(); virtual int t1(); };
+struct IA { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9();
+ virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(int, int); };
+struct IB { virtual int v0(); virtual IT *v1(int); };
+IA *sub_101ac900();
+// TARGET: ?vfunc37@Panel@vgui2@@UAEPAV12@H@Z
+vgui2::Panel *vgui2::Panel::vfunc37(int a)
+{
+	IA *s1 = sub_101ac900();
+	IB *s2 = (IB *)sub_101ac900();
+	return (vgui2::Panel *)s2->v1(s1->v17(vfunc0(), a))->t1();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aac60 size=0x22
 #include "vgui2__Panel.h"
 namespace lifted {
@@ -1244,12 +1291,44 @@ int vgui2::Panel::vfunc8(int a, int b, int c, int d)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab0d0 size=0x60
+#include "vgui2__Panel.h"
+
+struct VObj_101ab0d0 {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual void v4(int **a, int *b, int **c, int *d);
+};
+
+void vgui2::Panel::sub_101ab0d0(int *wide, int *tall)
+{
+	int *const t = tall;
+	int *const w = wide;
+	{ int a, b;
+	sub_101a9920(wide, tall);
+	VObj_101ab0d0 *o = *(VObj_101ab0d0 **)((char *)this + 0x14);
+	if (o)
+	{
+		o->v4(&wide, &a, &tall, &b);
+		*w -= (int)wide + (int)tall;
+		*t -= a + b;
+	} }
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab210 size=0x4
 #include "vgui2__Panel.h"
 bool vgui2::Panel::vfunc47()
 {
     return *(bool *)((char *)this + 0x19);
 }
+// END FUNCTION
+
+// FUNCTION: 0x101ab220 size=0x1d
+#include "vgui2__Panel.h"
+void vgui2::Panel::sub_101ab220(char a) { if (a != m_c19) { m_c19 = a; vfunc57(0, 0); } }
 // END FUNCTION
 
 // FUNCTION: 0x101ab260 size=0xf
@@ -1263,6 +1342,16 @@ bool vgui2::Panel::vfunc67()
         return 0;
     }
     return ((lifted::V *)(*(int *)((char *)this + 0x1c)))->f1();
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ab270 size=0x1d
+#include "vgui2__Panel.h"
+struct VObj { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void f6(); };
+void vgui2::Panel::vfunc68()
+{
+	if (vfunc31())
+		((VObj *)vfunc31())->f6();
 }
 // END FUNCTION
 

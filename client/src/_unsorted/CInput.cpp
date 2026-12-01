@@ -543,6 +543,46 @@ int CInput::KeyEvent(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10102520 size=0x83
+#include "CInput.h"
+struct kbutton_t { int down[2]; int state; };
+float CInput::KeyState(kbutton_t *key)
+{
+	float val = 0.0;
+	int impulsedown, impulseup, down;
+
+	impulsedown = key->state & 2;
+	impulseup	= key->state & 4;
+	down		= key->state & 1;
+
+	if ( impulsedown && !impulseup )
+	{
+		val = down ? 0.5 : 0.0;
+	}
+	if ( impulseup && !impulsedown )
+	{
+		val = down ? 0.0 : 0.0;
+	}
+	if ( !impulsedown && !impulseup )
+	{
+		val = down ? 1.0 : 0.0;
+	}
+	if ( impulsedown && impulseup )
+	{
+		if ( down )
+		{
+			val = 0.75;
+		}
+		else
+		{
+			val = 0.25;
+		}
+	}
+	key->state &= 1;
+	return val;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10103310 size=0x3
 #include "CInput.h"
 void CInput::MakeWeaponSelection(int a0)
@@ -939,6 +979,11 @@ bool CInput::vfunc26()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101047b0 size=0x7
+#include "CInput.h"
+float CInput::vfunc27() { return (float)m_n1bc; }
+// END FUNCTION
+
 // FUNCTION: 0x10105d50 size=0x13e
 #include "engineclient.h"
 #include "CInput.h"
@@ -1097,6 +1142,25 @@ void CInput::vfunc25()
 	int a = g_104a57d4->v47();
 	int b = g_104a57d4->v46(a);
 	sub_10106880(b);
+}
+// END FUNCTION
+
+// FUNCTION: 0x10106340 size=0xa2
+#include "CInput.h"
+#include "engineclient.h"
+
+void CInput::MouseEvent(int mstate, bool down)
+{
+	for (int i = 0; i < m_unk4c; i++)
+	{
+		if (i < 2 && (m_unkec || m_unk24))
+			continue;
+		if ((mstate & (1 << i)) && !(m_unk50 & (1 << i)))
+			engine->vfunc53(0xf1 + i, down);
+		if (!(mstate & (1 << i)) && (m_unk50 & (1 << i)))
+			engine->vfunc53(0xf1 + i, 0);
+	}
+	m_unk50 = mstate;
 }
 // END FUNCTION
 

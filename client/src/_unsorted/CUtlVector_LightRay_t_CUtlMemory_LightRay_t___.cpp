@@ -20,3 +20,15 @@ int CUtlVector<LightRay_t,CUtlMemory<LightRay_t> >::InsertMultipleBefore(int ele
     return elem;
 }
 // END FUNCTION
+
+// FUNCTION: 0x1004a240 size=0x95
+#include "CLightRays.h"
+void pcd_use(CUtlVector<LightRay_t> &v, const LightRay_t &r) { v.AddToTail(r); v.AddToTail(r); v.AddToTail(r); v.AddToHead(r); v.AddToHead(r); v.AddToHead(r); v.InsertBefore(2, r); v.InsertBefore(3, r); }
+// TARGET: ?GrowVector@?$CUtlVector@ULightRay_t@@V?$CUtlMemory@ULightRay_t@@@@@@QAEXH@Z
+// END FUNCTION
+
+// FUNCTION: 0x1004a2e0 size=0x49
+#include "CLightRays.h"
+void pcd_use(CUtlVector<LightRay_t> &v, const LightRay_t &r) { v.AddToTail(r); v.AddToTail(r); v.AddToTail(r); v.AddToHead(r); v.AddToHead(r); v.AddToHead(r); v.InsertBefore(2, r); v.InsertBefore(3, r); }
+// TARGET: ?ShiftElementsRight@?$CUtlVector@ULightRay_t@@V?$CUtlMemory@ULightRay_t@@@@@@QAEXHH@Z
+// END FUNCTION

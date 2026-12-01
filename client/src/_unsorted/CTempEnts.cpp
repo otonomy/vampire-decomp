@@ -632,6 +632,64 @@ void CTempEnts::vfunc16(int client)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003c650 size=0xb7
+#include "engineclient.h"
+#include "CTempEnts.h"
+#include "Vector.h"
+#include "C_BaseEntity.h"
+
+struct TempEntV5
+{
+	char m_pad000[0x48];
+	int m_n48;
+	int m_n4c;
+	char m_pad50[0x53 - 0x50];
+	unsigned char m_53;
+	char m_pad54[0x7ac - 0x54];
+	int m_flags;
+	float m_die;
+	char m_pad7b4[0x7c0 - 0x7b4];
+	float m_fl7c0;
+	char m_pad7c4[0x7ec - 0x7c4];
+	int m_n7ec;
+	float m_flScale;
+	char m_pad7f4[0x7fc - 0x7f4];
+	float m_flFrame;
+	void sub_1003a840(float, float, float);
+	void sub_100a2030(const void *);
+	void sub_1009f6c0(int, float);
+};
+
+#pragma auto_inline(off)
+void TempEntV5::sub_1003a840(float x, float y, float z)
+{
+	*(float *)((char *)this + 0x7c4) = x;
+	*(float *)((char *)this + 0x7c8) = y;
+	*(float *)((char *)this + 0x7cc) = z;
+}
+#pragma auto_inline(on)
+
+// TARGET: CTempEnts::vfunc5
+void CTempEnts::vfunc5(const Vector &pos, void *model, int arg3, float scale)
+{
+	TempEntV5 *t = (TempEntV5 *)sub_1003cdd0(&pos, model);
+	if (!t)
+		return;
+	t->m_n48 = 3;
+	t->m_n4c = 0x0e;
+	t->m_n7ec = (t->m_53 = 0xc8);
+	t->m_flags = 0x80;
+	t->m_flScale = scale;
+	t->sub_1003a840(0, 0, 0);
+	t->sub_100a2030(&pos);
+	t->m_fl7c0 = 8.0f;
+	t->m_die = engine->Time(0);
+	t->m_flFrame = 0.0f;
+	int r = enginerandom->RandomInt(0, 7);
+	t->sub_1009f6c0(2, (float)(r * 45));
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003c710 size=0x162
 #include "CTempEnts.h"
 
@@ -954,6 +1012,23 @@ void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, int n, int flags)
 	((unsigned char *)pEnt)[0x52] = 0xff;
 	e->sub_1009f680(2, sub_1009f670(2) + 10.0f);
 	pEnt->m_unk7f0 = n;
+}
+// END FUNCTION
+
+// FUNCTION: 0x1003cd80 size=0x4c
+#include "CTempEnts.h"
+
+int CTempEnts::vfunc3()
+{
+	int i;
+	for (i = 0; i < 500 - 1; i++) {
+		*(C_LocalTempEntity **)((char *)&m_TempEnts[i] + 0x7a8) = &m_TempEnts[i + 1];
+		m_TempEnts[i].vfunc143(0, 0);
+	}
+	*(C_LocalTempEntity **)((char *)&m_TempEnts[500 - 1] + 0x7a8) = 0;
+	m_pFreeTempEnts = m_TempEnts;
+	m_pHead = 0;
+	return 0;
 }
 // END FUNCTION
 

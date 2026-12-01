@@ -72,6 +72,39 @@ bool vgui2::BuildGroup::vfunc17()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c1230 size=0x100
+#include "vgui2__BuildGroup.h"
+#include "vgui2__Label.h"
+struct BGView {
+	virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+	virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+	virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
+	virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
+	virtual void f16(bool);
+	virtual void f17();
+	virtual void f18();
+};
+int vgui2::BuildGroup::vfunc15()
+{
+	m_bShowRulers = !m_bShowRulers;
+	if (!m_RulerNumber[0])
+	{
+		void *p;
+		p = Panel::operator new(0xb8);
+		m_RulerNumber[0] = p ? new(p) Label(m_pParent, "topHorizLeft", "") : 0;
+		p = Panel::operator new(0xb8);
+		m_RulerNumber[1] = p ? new(p) Label(m_pParent, "topVertLeft", "") : 0;
+		p = Panel::operator new(0xb8);
+		m_RulerNumber[2] = p ? new(p) Label(m_pParent, "bottomHorizRight", "") : 0;
+		p = Panel::operator new(0xb8);
+		m_RulerNumber[3] = p ? new(p) Label(m_pParent, "bottomVertRight", "") : 0;
+	}
+	((BGView *)this)->f16(m_bShowRulers);
+	((BGView *)this)->f18();
+	return m_pParent->vfunc6();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c1330 size=0x3d
 #include "vgui2__BuildGroup.h"
 namespace lifted {

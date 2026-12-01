@@ -58,6 +58,16 @@ void CUtlVectorDataOps<CUtlVector<int, CUtlMemory<int> >, 4>::vfunc1(SaveRestore
 }
 // END FUNCTION
 
+// FUNCTION: 0x101352b0 size=0x10
+#include "CUtlVectorDataOps.h"
+#include "datamap.h"
+#include "utlvector.h"
+void CUtlVectorDataOps<CUtlVector<int,CUtlMemory<int> >,4>::vfunc3(SaveRestoreFieldInfo_t *fieldInfo)
+{
+	((CUtlVector<int,CUtlMemory<int> > *)fieldInfo->pField)->RemoveAll();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101352c0 size=0x13
 struct S_101352c0 { int a, b, c, d; };
 bool __stdcall sub_101352c0(S_101352c0 **p)

@@ -9,6 +9,9 @@ class Button;
 class ScrollBar : public vgui2::Panel
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
+    // moved from vgui2::Panel (class-sizes push-down)
+    void *m_p58;
+    union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
     // the base slots the game's vtable fills with ScrollBar's own function
     ScrollBar(Panel *parent, const char *name, bool bVertical);
     virtual void vfunc11(int, int);

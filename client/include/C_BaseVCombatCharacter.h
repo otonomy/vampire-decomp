@@ -11,9 +11,16 @@ public:
 	void *sub_10157d10();
 };
 
+class CUnknown10157d20
+{
+public:
+	void sub_10157d20();
+};
+
 struct CBaseVCombatUnk10e0
 {
 	CBaseVCombatUnk10e0() { ((CUnknown10157d10 *)this)->sub_10157d10(); }
+	~CBaseVCombatUnk10e0() { ((CUnknown10157d20 *)this)->sub_10157d20(); }
 	char m_data[0x84];
 };
 
@@ -28,7 +35,7 @@ class C_BaseVCombatCharacter : public C_BaseCombatCharacter
 public:
 	C_BaseVCombatCharacter();
 	virtual ~C_BaseVCombatCharacter();
-	char m_pad0b80[0xfd0 - 0xb80];
+	char m_pad0fc8[0xfd0 - 0xfc8];
 	int m_unkfd0;
 	char m_pad0fd4[0x10b8 - 0xfd4];
 	unsigned int m_unk10b8;

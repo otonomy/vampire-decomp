@@ -16,6 +16,10 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc88(int);
 	virtual void vfunc89(int);
 	virtual void vfunc98();
-	char m_pad0004[0xc8 - 0x4];
+	// moved from vgui2::Label (class-sizes push-down)
+	int m_n0b8;
+	int m_n0bc;
+	CHUDSprite10059620 *m_pSprite;
+	char m_pad00c4_[0xc8 - 0xc4];
 	void sub_101a9980(int *, int *, int *, int *);
 };

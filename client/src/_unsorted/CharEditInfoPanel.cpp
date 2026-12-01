@@ -1,6 +1,11 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x1017b4f0 size=0x16
+#include "CharEditInfoPanel.h"
+CharEditInfoPanel::~CharEditInfoPanel() { sub_1017c140(); }
+// END FUNCTION
+
 // FUNCTION: 0x1017b510 size=0x16
 #define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
 struct O_1017b510 {

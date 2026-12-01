@@ -10,5 +10,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual ~CAnimatedTextureProxy() {}
     virtual bool vfunc0(void*, void*);
     virtual float vfunc4(int);
-    char m_pad0004[0x18 - 0x4];
+    char m_pad0014[0x18 - 0x14];
 };

@@ -69,6 +69,7 @@ public:
 		return elem;
 	}
 	void sub_101c2c10(const int *pArray, int size);
+	int sub_101c2d60(int num, const int *pToInsert);
 	void sub_101c9d10(int i, int val);
 	void sub_101c2b40(const int *pArray, int size);
 	int sub_101be160(int elem, const int *src);	// "CUtlVector::InsertBefore": grows by one, shifts the tail up, stores *src

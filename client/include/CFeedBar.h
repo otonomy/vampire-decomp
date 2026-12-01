@@ -19,6 +19,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc113();
 	// the slots CFeedBar adds to its base's vtable: 114-114, vfuncK at slot K
 	virtual void vfunc114(int, int);
+	virtual void vfunc5_hud(bool on);
 	CFeedBar(int a);
 	void sub_100503d0(int a, int b);
 	void sub_10050530();

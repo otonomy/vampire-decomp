@@ -11,9 +11,10 @@ inline IHandleEntity *CBaseHandle::Get() const
 	if ( m_Index != 0xffffffff )
 	{
 		CBaseEntityListEntry &e = g_pEntityList->m_EntPtrArray[m_Index & 0x1fff];
-		if ( e.m_SerialNumber != (int)(m_Index >> 13) )
+		if ( e.m_SerialNumber == (int)(m_Index >> 13) )
+			return (IHandleEntity *)e.m_pEntity;
+		else
 			return 0;
-		return (IHandleEntity *)e.m_pEntity;
 	}
 	return 0;
 }

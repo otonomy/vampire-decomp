@@ -1,6 +1,41 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x1005f180 size=0xfd
+#include "CMoneyBar.h"
+#include "StatOwner2.h"
+char *sub_1018c870(const char *);
+int sub_100cd0f0();
+int sub_100cd100();
+extern double g_10227eb8, g_1022a388, g_10227ec8, g_1022a380;
+extern "C" __declspec(dllimport) char *__cdecl Q_strncpy(char *dest, const char *src, int maxlen);
+
+struct IFontLike {
+	virtual int v0();
+	virtual int v1();
+	virtual int v2();
+	virtual int v3();
+	virtual int GetFont(const char *);
+};
+
+CMoneyBar::CMoneyBar(int a)
+	: CManagedHudElement(a, (int)"MoneyBar")
+{
+	vfunc63(0);
+	sub_101a9890(0, 0);
+	sub_101a98f0((int)(sub_100cd100() * g_1022a380 * g_10227ec8), (int)(sub_100cd0f0() * g_1022a388 * g_10227eb8));
+	m_b180 = false;
+	m_b182 = false;
+	m_b181 = false;
+	m_flCur178 = 255.0f;
+	IFontLike *p = (IFontLike *)sub_101ac830();
+	m_n1a4 = p->GetFont(sub_1018c870("BenguiatBig"));
+	vfunc112();
+	*(int *)&m_flTime17c = 0;
+	Q_strncpy(m_szText183, g_105f93c0.sub_1015f2f0("UI_Wallet_Strings")->sub_1015ecd0(0), 0x20);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1005f2a0 size=0x1e
 #include "CMoneyBar.h"
 

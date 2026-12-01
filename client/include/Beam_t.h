@@ -12,7 +12,8 @@ public:
 	void sub_10192f20();	// ComputeBounds
 	Vector m_Mins;		// 0x08
 	Vector m_Maxs;		// 0x14
-	int m_unk20;
+	unsigned short m_hRenderHandle;	// 0x20
+	short m_unk22;
 	int m_unk24;
 	int type;			// 0x28
 	int flags;			// 0x2c

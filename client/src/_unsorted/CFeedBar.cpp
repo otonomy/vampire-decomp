@@ -179,3 +179,22 @@ void CFeedBar::vfunc97()
 {
 }
 // END FUNCTION
+
+// FUNCTION: 0x10050930 size=0x55
+#include "CFeedBar.h"
+void CFeedBar::vfunc5_hud(bool on)
+{
+    if (!m_b1a4 && on) {
+        m_b1a5 = 1;
+        m_b1a6 = 0;
+    } else if (m_b1a4 && !on) {
+        m_b1a6 = 1;
+        m_b1a5 = 0;
+    }
+    m_b1a4 = on;
+    if (on) {
+        sub_10050270();
+        sub_101a9890(m_unk178, m_unk17c);
+    }
+}
+// END FUNCTION

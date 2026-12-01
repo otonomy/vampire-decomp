@@ -1,6 +1,35 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101bf420 size=0xad
+#include "vgui2__Menu.h"
+struct MenuScrollBarView : public vgui2::Panel
+{
+	MenuScrollBarView *sub_101beb90(vgui2::Panel *parent, const char *name, int vertical);
+};
+// TARGET: ??0Menu@vgui2@@QAE@PAVPanel@1@PBD@Z
+vgui2::Menu::Menu(vgui2::Panel *parent, const char *name) : vgui2::Panel(parent, name), m_i64(0), m_i68(0), m_i6c(0)
+{
+	m_i58 = 0;
+	m_i5c = 0;
+	m_i60 = 0x63;
+	MenuScrollBarView *sb = (MenuScrollBarView *)vgui2::Panel::operator new(0x70);
+	sb = sb ? sb->sub_101beb90(this, "MenuScrollBar", 1) : 0;
+	m_i70 = (int)sb;
+	sb->vfunc21(0);
+	((MenuScrollBarView *)m_i70)->vfunc41((int)this);
+	*(char *)&m_i74 = 0;
+	sub_101aa0a0(1);
+	vfunc28(0);
+	vfunc33((int)parent);
+	*(char *)((char *)this + 0x7c) = 1;
+	*(int *)((char *)this + 0x80) = -1;
+	m_unk8c = -1;
+	m_unk84 = 0;
+	*(int *)&m_b88 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bf4d0 size=0x1e
 #include "vgui2__Menu.h"
 

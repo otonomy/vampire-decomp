@@ -1,6 +1,11 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10178830 size=0x16
+#include "CharEditEquipPanel.h"
+CharEditEquipPanel::~CharEditEquipPanel() { sub_10179c40(); }
+// END FUNCTION
+
 // FUNCTION: 0x10178850 size=0x1e
 #include "CharEditEquipPanel.h"
 

@@ -217,6 +217,24 @@ int vgui2::Image::vfunc17()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b6b70 size=0x27
+#include "vgui2__Image.h"
+struct CSurface_101ac8d0 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual int v20(int, int);
+};
+CSurface_101ac8d0 *sub_101ac8d0();
+int vgui2::Image::vfunc19(int a, int b)
+{
+	a += m_unk04;
+	b += m_unk08;
+	return sub_101ac8d0()->v20(a, b);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b6ba0 size=0xc
 #include "vgui2__Image.h"
 namespace lifted {
@@ -284,6 +302,11 @@ int vgui2::Image::vfunc25()
 {
     return ((lifted::V *)(lifted::sub_101ac8d0()))->f33();
 }
+// END FUNCTION
+
+// FUNCTION: 0x101b6c80 size=0x10
+#include "vgui2__Image.h"
+void vgui2::Image::vfunc3(Color4b c) { *(Color4b *)&m_Color = c; vfunc18(c); }
 // END FUNCTION
 
 // FUNCTION: 0x101b6c90 size=0xc

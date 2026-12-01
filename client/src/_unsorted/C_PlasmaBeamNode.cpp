@@ -21,6 +21,13 @@ C_PlasmaBeamNode *pcd_emit_100057a0(const C_PlasmaBeamNode &other) { return new 
 // TARGET: ??_GC_PlasmaBeamNode@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x100057c0 size=0x3c
+#include "C_PlasmaBeamNode.h"
+C_PlasmaBeamNode::~C_PlasmaBeamNode()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x10005800 size=0x16
 #include "C_PlasmaBeamNode.h"
 namespace lifted {

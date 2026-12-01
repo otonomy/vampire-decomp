@@ -1,6 +1,11 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100e0280 size=0x3
+#include "CDetailModel.h"
+int CDetailModel::vfunc0(int a) { if (a != a) return 0; }
+// END FUNCTION
+
 // FUNCTION: 0x100e0290 size=0x3
 #include "CDetailModel.h"
 unsigned int * CDetailModel::vfunc1()

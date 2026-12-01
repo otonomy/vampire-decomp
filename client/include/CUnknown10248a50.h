@@ -35,6 +35,7 @@ public:
 	int sub_101284c0(const char *pszKeyName, int nDefault);	// "GetInt" (stub 0x1000461a)
 	float sub_10128540(const char *pszKeyName, float flDefault);	// "GetFloat" (stub 0x10009a9d)
 	CUnknown10248a50 *sub_10128430(const char *pszKeyName);	// the sub key of that name (case-insensitive walk of the sub key list), null when there is none; the name is also copied to the global buffer at 0x10753f68
+	CUnknown10248a50 *sub_10128360();	// the next key of the same name
 	CUnknown10248a50 *sub_101283a0();	// "GetFirstSubKey" (stub 0x10004c8c)
 	CUnknown10248a50 *sub_101283b0();	// "GetNextKey" (stub 0x1000fa65)
 };

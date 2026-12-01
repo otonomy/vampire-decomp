@@ -41,6 +41,7 @@ public:
     int vfunc12();
     void sub_10043230(int state);
     void sub_100442b0();
+    void sub_10044460();
     void sub_100433c0(Vector *a, char *b);
     void sub_100432a0(int a);
     void sub_10043860(const Vector &mins, const Vector &maxs, Vector *pWorldMins, Vector *pWorldMaxs);

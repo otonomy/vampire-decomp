@@ -97,3 +97,25 @@ void GP::sub_101b79f0(int x) {
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x101b7ab0 size=0x18
+struct V { virtual void u0(); virtual int f1(int); };
+V *sub_101ac8b0();
+void __fastcall sub_101b7ab0(char *self, int edx, int a)
+{
+	self[0x64] = 0;
+	a = 0;
+	sub_101ac8b0()->f1(a);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101b7ad0 size=0x1e
+#include "vgui2__Panel.h"
+vgui2::Panel * __fastcall sub_101b7ad0(vgui2::Panel *self, int edx, unsigned int flags)
+{
+	self->Panel::~Panel();
+	if (flags & 1)
+		vgui2::Panel::operator delete(self);
+	return self;
+}
+// END FUNCTION

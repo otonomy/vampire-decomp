@@ -11,5 +11,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual int vfunc2();
     virtual int vfunc8(int, int);
 public:
+    int sub_10028730();
     virtual unsigned int * vfunc1();
 };

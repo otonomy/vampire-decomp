@@ -43,6 +43,11 @@ CMoveHelperClient::~CMoveHelperClient()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010f240 size=0x8
+#include "CMoveHelperClient.h"
+const char *CMoveHelperClient::vfunc0(int) { return ""; }
+// END FUNCTION
+
 // FUNCTION: 0x1010f260 size=0x8
 #include "CMoveHelperClient.h"
 

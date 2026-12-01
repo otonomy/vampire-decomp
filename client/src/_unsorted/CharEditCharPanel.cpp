@@ -56,6 +56,11 @@ CharEditCharPanel *pcd_emit_101766a0(const CharEditCharPanel &other) { return ne
 // TARGET: ??_GCharEditCharPanel@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x101766c0 size=0x16
+#include "CharEditCharPanel.h"
+CharEditCharPanel::~CharEditCharPanel() { sub_10177000(); }
+// END FUNCTION
+
 // FUNCTION: 0x10177370 size=0xb7
 #include "engineclient.h"
 #include "CharEditCharPanel.h"
