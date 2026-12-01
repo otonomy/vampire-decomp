@@ -161145,6 +161145,68 @@ float CViewRender::sub_10190900()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10190a70 size=0x130
+#include "CViewRender.h"
+#include "C_BasePlayer.h"
+#include "ScopeTrace.h"
+#include "ConVar.h"
+#include "engineclient.h"
+#include <math.h>
+
+struct PlayerV_10190a70 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+	virtual const Vector &EyePosition();
+	virtual const QAngle &EyeAngles();
+};
+
+extern char g_102de300[];
+extern ConVar *g_105fc7fc;
+extern ConVar *g_105fbea4;
+extern ConVar *g_105fbdc4;
+extern ConVar *g_105fc644;
+extern ConVar *g_105fc5fc;
+extern ConVar *g_105fbd7c;
+
+#define CVF(p) ((p)->vfunc1() ? 0.0f : (p)->m_fValue)
+
+void CViewRender::sub_10190640()
+{
+	float s = *(float *)((char *)this + 0x28c);
+	*(float *)((char *)this + 0x68) += (float)sin(engine->Time(0) * CVF(g_105fc7fc)) * *(float *)((char *)this + 0x28c) * CVF(g_105fbea4);
+	*(float *)((char *)this + 0x60) += (float)sin(engine->Time(0) * CVF(g_105fbdc4)) * *(float *)((char *)this + 0x28c) * CVF(g_105fc644);
+	*(float *)((char *)this + 0x64) += (float)sin(engine->Time(0) * CVF(g_105fc5fc)) * *(float *)((char *)this + 0x28c) * CVF(g_105fbd7c);
+}
+
+// TARGET: CViewRender::sub_10190a70
+void CViewRender::sub_10190a70()
+{
+	ScopeTrace t("CViewRender::CalcIntermissionView", g_102de300);
+	Vector origin(0, 0, 0);
+	QAngle angles(0, 0, 0);
+	PlayerV_10190a70 *player = (PlayerV_10190a70 *)C_BasePlayer::GetLocalPlayer();
+	if (player)
+	{
+		origin = player->EyePosition();
+		angles = player->EyeAngles();
+	}
+	for (int i = 0; i < 2; i++)
+	{
+		char *p = (char *)vfunc6(i);
+		if (p)
+		{
+			View().origin = origin;
+			View().angles = angles;
+			*p = 0;
+		}
+	}
+	float *pScale = (float *)((char *)this + 0x28c);
+	float old = *pScale;
+	*pScale = 1.0f;
+	sub_10190640();
+	*pScale = old;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10190ba0 size=0x38b
 #include "CViewRender.h"
 #include "C_BasePlayer.h"
