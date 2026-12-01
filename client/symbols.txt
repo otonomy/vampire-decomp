@@ -9630,6 +9630,7 @@
 0x10188430 func   ??0QuestLogPanel@@QAE@XZ QuestLogPanel::QuestLogPanel
 0x10188580 func   ?vfunc101@QuestLogPanel@@UAEXXZ QuestLogPanel::vfunc101
 0x10188590 func   ?sub_10188590@@YAXPAUPanelBase@@PAPAUTextEntryProxy@@PBDHHHH22@Z sub_10188590
+0x10188730 func   ?sub_10188730@QuestLogPanel@@QAEXXZ QuestLogPanel::sub_10188730
 0x10189130 func   ?sub_10189130@@YAXXZ sub_10189130
 0x10189140 func   ?sub_10189140@CUnknown10189140@@QAEXXZ CUnknown10189140::sub_10189140
 0x101892d0 func   ?sub_101892d0@QuestLogPanel@@QAEXH@Z QuestLogPanel::sub_101892d0

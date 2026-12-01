@@ -152465,6 +152465,167 @@ void sub_10188590(PanelBase *parent, TextEntryProxy **out, const char *name, int
 }
 // END FUNCTION
 
+// FUNCTION: 0x10188730 size=0x9ff
+#include "QuestLogPanel.h"
+#include "VQQuestButton.h"
+#include "vgui2__Label.h"
+#include "CHUDSprite.h"
+#include "StatOwner2.h"
+#include <stdio.h>
+
+struct Color_10188730
+{
+    Color_10188730() {}
+    unsigned char c[4];
+};
+
+struct Scheme_10188730
+{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual int GetFont(const char *name);
+    virtual void v5();
+    virtual Color_10188730 GetColor(const char *name);
+};
+
+struct Obj_101ac830 { Scheme_10188730 *sub_101ac830(); };
+
+struct InfoText_10188730
+{
+    vgui2::Label *sub_10170e70(vgui2::Panel *parent, const char *name, const char *text, int flags);
+};
+
+struct QuestButton_10188730
+{
+    VQQuestButton *sub_10188070(vgui2::Panel *parent, const char *name, const char *text);
+};
+
+struct PanelBase;
+struct TextEntryProxy : public vgui2::Label
+{
+    virtual void v138();
+    virtual void v139();
+    virtual void vfunc140(int);
+};
+
+extern int g_105fb878;
+
+const char *sub_1018c870(const char *name);
+int sub_100cd0f0();
+int sub_100cd100();
+void sub_1018c2a0(QuestLogPanel *panel, void **out, const char *text, int x, int y, int w, int h, const char *font);
+void sub_1018c560(QuestLogPanel *panel, void **out, void *label, const char *name, int x, int y, int h);
+void sub_1018c710(QuestLogPanel *panel, void **out, void *label, const char *name, int x, int y, int h);
+void sub_10188590(PanelBase *panel, TextEntryProxy **out, const char *name, int x, int y, int w, int h, const char *scheme, const char *font);
+void sub_1018c8f0(QuestLogPanel *panel, void **out, const char *name, const char *text, int x, int y, int w, int h);
+
+#define XRES(x) ((int)((x) * (sub_100cd100() * (1.0 / 1024))))
+#define YRES(y) ((int)((y) * (sub_100cd0f0() * (1.0 / 768))))
+#define CM(type, off) (*(type *)((char *)this + (off)))
+
+void QuestLogPanel::sub_10188730()
+{
+    CM(char, 0xc0d8) = 1;
+    Scheme_10188730 *scheme = ((Obj_101ac830 *)this)->sub_101ac830();
+    int font = scheme->GetFont(sub_1018c870("Copperplate"));
+    char buf[48];
+    int i;
+
+    for (i = 0; i < 4; i++)
+    {
+        sprintf(buf, "QB%d", i + 1);
+        void *mem = vgui2::Panel::operator new(0xfc);
+        VQQuestButton *button = mem ? ((QuestButton_10188730 *)mem)->sub_10188070(this, buf, g_105f93c0.sub_1015f2f0("UIQuestStrs")->sub_1015ecd0(i + 3)) : NULL;
+        CM(VQQuestButton *, 0x7c + i * 4) = button;
+        button->sub_101a9950(XRES(0x27 + i * 200), YRES(15), XRES(150), YRES(19));
+        button->vfunc60(NULL);
+        button->vfunc152(0);
+        button->vfunc118(font);
+        button->vfunc41((int)this);
+        button->vfunc162((int)buf);
+    }
+    CM(VQQuestButton *, 0x7c)->vfunc166(1);
+
+    sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIQuestStrs")->sub_1015ecd0(0));
+    sub_1018c2a0(this, &CM(void *, 0x8c), buf, 0x43, 0x23, 0x200, 0x1f, "PercolatorMedium");
+    sprintf(buf, "Left%d", g_105fb878);
+    sub_1018c560(this, &CM(void *, 0x90), CM(void *, 0x8c), buf, 0x14, 0x26, 0x1f);
+    sprintf(buf, "Right%d", g_105fb878);
+    sub_1018c710(this, &CM(void *, 0x94), CM(void *, 0x8c), buf, 0x114, 0x26, 0x1f);
+    g_105fb878++;
+
+    void *mem = vgui2::Panel::operator new(0xc4);
+    vgui2::Label *info = mem ? ((InfoText_10188730 *)mem)->sub_10170e70(this, "ActiveF", "ActiveF", 0) : NULL;
+    CM(vgui2::Label *, 0x98) = info;
+    info->vfunc118(font);
+    info->vfunc108("");
+    info->vfunc63(false);
+    info->vfunc51(*(int *)&scheme->GetColor("TitleText"));
+    info->vfunc50(*(int *)&scheme->GetColor("GhostControlBG"));
+    info->vfunc111(4);
+    info->sub_101a9950(XRES(25), YRES(176), XRES(600), YRES(562));
+    info->vfunc60(NULL);
+    info->m_n0b8 = XRES(600);
+    info->m_n0bc = YRES(562);
+    *(CHUDSprite **)&info->m_pSprite = new CHUDSprite("interface/charactermaintenance/activequestwindow", 0, 0, 0x258, 0x232, 0x400, 0x400);
+    sub_10188590((PanelBase *)this, &CM(TextEntryProxy *, 0x9c), "ActiveText", 0x1d, 0x56, 0x24c, 0x225, "ParagraphText", "PercolatorSmall");
+
+    sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIQuestStrs")->sub_1015ecd0(1));
+    sub_1018c2a0(this, &CM(void *, 0xa0), buf, 0x2af, 0x23, 0x118, 0x1f, "PercolatorMedium");
+    sprintf(buf, "Left%d", g_105fb878);
+    sub_1018c560(this, &CM(void *, 0xa4), CM(void *, 0xa0), buf, 0x280, 0x26, 0x1f);
+    sprintf(buf, "Right%d", g_105fb878);
+    sub_1018c710(this, &CM(void *, 0xa8), CM(void *, 0xa0), buf, 0x30c, 0x26, 0x1f);
+    g_105fb878++;
+
+    mem = vgui2::Panel::operator new(0xc4);
+    info = mem ? ((InfoText_10188730 *)mem)->sub_10170e70(this, "CompleteF", "CompleteF", 0) : NULL;
+    CM(vgui2::Label *, 0xac) = info;
+    info->vfunc118(font);
+    info->vfunc108("");
+    info->vfunc63(false);
+    info->vfunc51(*(int *)&scheme->GetColor("TitleText"));
+    info->vfunc50(*(int *)&scheme->GetColor("GhostControlBG"));
+    info->vfunc111(4);
+    info->sub_101a9950(XRES(645), YRES(176), XRES(363), YRES(256));
+    info->vfunc60(NULL);
+    info->m_n0b8 = XRES(363);
+    info->m_n0bc = YRES(256);
+    *(CHUDSprite **)&info->m_pSprite = new CHUDSprite("interface/charactermaintenance/completedquest", 0, 0, 0x16b, 0x100, 0x200, 0x100);
+    sub_10188590((PanelBase *)this, &CM(TextEntryProxy *, 0xb0), "CompleteText", 0x289, 0x56, 0x160, 0xf2, "ParagraphText", "PercolatorSmall");
+
+    sprintf(buf, "%s", g_105f93c0.sub_1015f2f0("UIQuestStrs")->sub_1015ecd0(2));
+    sub_1018c2a0(this, &CM(void *, 0xb4), buf, 0x2af, 0x157, 0x118, 0x1f, "PercolatorMedium");
+    sprintf(buf, "Left%d", g_105fb878);
+    sub_1018c560(this, &CM(void *, 0xb8), CM(void *, 0xb4), buf, 0x280, 0x15a, 0x1f);
+    sprintf(buf, "Right%d", g_105fb878);
+    sub_1018c710(this, &CM(void *, 0xbc), CM(void *, 0xb4), buf, 0x30c, 0x15a, 0x1f);
+    g_105fb878++;
+
+    mem = vgui2::Panel::operator new(0xc4);
+    info = mem ? ((InfoText_10188730 *)mem)->sub_10170e70(this, "FailF", "FailF", 0) : NULL;
+    CM(vgui2::Label *, 0xac) = info;
+    info->vfunc118(font);
+    info->vfunc108("");
+    info->vfunc63(false);
+    info->vfunc51(*(int *)&scheme->GetColor("TitleText"));
+    info->vfunc50(*(int *)&scheme->GetColor("GhostControlBG"));
+    info->vfunc111(4);
+    info->sub_101a9950(XRES(645), YRES(484), XRES(363), YRES(255));
+    info->vfunc60(NULL);
+    info->m_n0b8 = XRES(363);
+    info->m_n0bc = YRES(254);
+    *(CHUDSprite **)&info->m_pSprite = new CHUDSprite("interface/charactermaintenance/failedquest", 0, 0, 0x16b, 0xfe, 0x200, 0x100);
+    sub_10188590((PanelBase *)this, &CM(TextEntryProxy *, 0xc4), "FailedText", 0x289, 0x18a, 0x160, 0xf1, "ParagraphText", "PercolatorSmall");
+
+    CM(TextEntryProxy *, 0x9c)->vfunc140(1);
+    CM(TextEntryProxy *, 0xb0)->vfunc140(1);
+    CM(TextEntryProxy *, 0xc4)->vfunc140(1);
+
+    CM(void *, 0xc8) = NULL;
+    sub_1018c8f0(this, &CM(void *, 0xc8), "Accept", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(6), 0x38d, 0x27e, 0x63, 0x1b);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10189130 size=0x1
 void sub_10189130()
 {
