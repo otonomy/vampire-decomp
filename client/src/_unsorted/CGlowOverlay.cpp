@@ -63,3 +63,29 @@ void CGlowOverlay::vfunc2(float flDot, CGlowSprite *pSprite, float *pflHorzSize,
 	*pColor = pSprite->m_vColor * flScale;
 }
 // END FUNCTION
+
+// FUNCTION: 0x100ef190 size=0x123
+#include "CGlowOverlay.h"
+
+const Vector &sub_10198d30();
+void sub_10045630(const Vector &, const Vector &, Vector &);
+extern volatile float g_102bba94;
+
+void CGlowOverlay::vfunc3(const Vector &vToGlow, float flHorzSize, float flVertSize, Vector &vBasePt, Vector &vUp, Vector &vRight)
+{
+	{ Vector vOffset;
+	vOffset.x = g_102bba94 * vToGlow.x;
+	vOffset.y = g_102bba94 * vToGlow.y;
+	vOffset.z = g_102bba94 * vToGlow.z;
+	vBasePt = sub_10198d30() + vOffset; }
+	vUp.Init(0.0f, 0.0f, 1.0f);
+	{ Vector tmp;
+	sub_10045630(vToGlow, vUp, tmp);
+	vRight = tmp; }
+	VectorNormalize(vRight);
+	vUp = vRight.Cross(vToGlow);
+	VectorNormalize(vUp);
+	vRight *= flHorzSize;
+	vUp *= flVertSize;
+}
+// END FUNCTION
