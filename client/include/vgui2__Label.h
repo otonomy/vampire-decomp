@@ -36,8 +36,12 @@ public:
 	char m_pad009c[0xa4 - 0x9c];
 	Panel *m_pA4;
 	struct ISubA8 *m_pA8;
-	struct ISubAC *m_pAC;
-	int m_unkb0[(0xb8 - 0xb0) / 4];
+	short m_sAC;
+	bool m_bAE;
+	bool m_bAF;
+	bool m_bB0;
+	bool m_bB1;
+	int m_unkb4;
 	Label(vgui2::Panel *, const char *, const char *);
 	void sub_101aa230(void *);
 	void sub_101b2610();
