@@ -174769,6 +174769,45 @@ void vgui2::Menu::sub_101bfd10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bfe20 size=0x72
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+
+struct ItemV
+{
+	virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+	virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+	virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+	virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+	virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+	virtual void f20(); virtual void f21();
+	virtual bool vfunc22();
+};
+
+struct MenuVec
+{
+	int m_Size;
+	int m_unk;
+	vgui2::MenuItem **m_pElements;
+	bool IsValidIndex(int i) const { return i >= 0 && i < m_Size; }
+	vgui2::MenuItem *&operator[](int i) { return m_pElements[i]; }
+};
+
+// TARGET: ?sub_101bfe20@Menu@vgui2@@QAEXXZ
+void vgui2::Menu::sub_101bfe20()
+{
+	int x, y, wide, tall;
+	vfunc8((int)&x, (int)&y, (int)&tall, (int)&wide);
+	for (int i = 0; i < m_i64; i++)
+	{
+		MenuVec *items = (MenuVec *)&m_i64;
+		vgui2::MenuItem *item = items->IsValidIndex(i) ? (*items)[i] : 0;
+		if (item && ((ItemV *)item)->vfunc22())
+			item->sub_101a98f0(m_unk78 - x - y, 0x16);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c0080 size=0x4f
 #include "vgui2__Menu.h"
 
