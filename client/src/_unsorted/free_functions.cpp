@@ -175628,6 +175628,27 @@ void * CUnknown101c9df0::sub_101c9df0(int a0, int a1, char a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cab50 size=0x21
+struct CB_101cab50_Dar
+{
+	int _count;
+	int _capacity;
+	int *_data;
+	int getCount() { return _count; }
+	int get(int index) { return (index >= 0 && index < _count) ? _data[index] : 0; }
+};
+struct CB_101cab50
+{
+	int m_unk[0x58 / 4];
+	CB_101cab50_Dar m_Dar;
+	int sub_101cab50(int i);
+};
+int CB_101cab50::sub_101cab50(int i)
+{
+	return (i >= 0 && i < m_Dar.getCount()) ? m_Dar.get(i) : 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cac70 size=0x8
 struct CUnknown101cac70 { void sub_101cac70(); };
 void CUnknown101cac70::sub_101cac70()
