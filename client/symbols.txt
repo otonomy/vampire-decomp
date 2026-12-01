@@ -9914,6 +9914,7 @@
 0x1018d4b0 func   ?sub_1018d4b0@@YAXXZ sub_1018d4b0
 0x1018d5f0 func   ?sub_1018d5f0@@YAXXZ sub_1018d5f0
 0x1018d670 func   ?sub_1018d670@@YAXXZ sub_1018d670
+0x1018d680 func   ?sub_1018d680@@YAXXZ sub_1018d680
 0x1018d6f0 func   ?sub_1018d6f0@@YAXXZ sub_1018d6f0
 0x1018d700 func   ?sub_1018d700@@YAXXZ sub_1018d700
 0x1018d770 func   ??0CVProfPanel@@QAE@PBD@Z CVProfPanel::CVProfPanel

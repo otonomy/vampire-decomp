@@ -158426,6 +158426,17 @@ void sub_1018d670()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018d680 size=0x11
+#include "CVProfile.h"
+
+extern "C" __declspec(dllimport) CVProfile g_VProfCurrentProfile;
+
+void sub_1018d680()
+{
+	g_VProfCurrentProfile.m_pRoot->ResetPeak();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018d6f0 size=0xb
 namespace lifted {
 extern char g_1018d700;
