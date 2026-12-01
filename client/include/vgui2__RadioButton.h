@@ -3,6 +3,8 @@
 // the destructor is slot 20 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "vgui2__ToggleButton.h"
+#include "vgui2__Image.h"
+typedef vgui2::Image::ImageColor ImageColor;
 
 namespace vgui2
 {
@@ -32,6 +34,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc167(int);
 	virtual int vfunc168();
 	virtual void vfunc169(int, int);
-	char m_pad00f4[0x104 - 0xf4];
+	RadioButton(vgui2::Panel *parent, const char *name, const char *text);
+	int m_unk0f4; int m_unk0f8; ImageColor m_c0fc; int m_unk100;
 };
 }
