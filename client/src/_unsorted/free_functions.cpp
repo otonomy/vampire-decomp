@@ -169909,6 +169909,81 @@ int CUnknown101a1950::sub_101a1950(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a1970 size=0x1ac
+#include "VMatrix.h"
+
+inline float FloatMakePositive(float f)
+{
+	int temp = *((int *)&f) & 0x7fffffff;
+	return *((float *)&temp);
+}
+
+bool sub_101a1970(const VMatrix &src, VMatrix &dst)
+{
+	int iRow, i, j, iTemp, iTest;
+	float mul, fTest, fLargest;
+	float mat[4][8];
+	int rowMap[4], iLargest;
+	float *pOut, *pRow, *pScaleRow;
+
+	for (i = 0; i < 4; i++)
+	{
+		const float *pIn = src.m[i];
+		pOut = mat[i];
+		for (j = 0; j < 4; j++)
+			pOut[j] = pIn[j];
+		pOut[4] = 0.0f;
+		pOut[5] = 0.0f;
+		pOut[6] = 0.0f;
+		pOut[7] = 0.0f;
+		pOut[i + 4] = 1.0f;
+		rowMap[i] = i;
+	}
+	for (i = 0; i < 4; i++)
+	{
+		fLargest = 0.001f;
+		iLargest = -1;
+		for (iTest = i; iTest < 4; iTest++)
+		{
+			fTest = (float)FloatMakePositive(mat[rowMap[iTest]][i]);
+			if (fTest > fLargest)
+			{
+				iLargest = iTest;
+				fLargest = fTest;
+			}
+		}
+		if (iLargest == -1)
+			return false;
+		iTemp = rowMap[iLargest];
+		rowMap[iLargest] = rowMap[i];
+		rowMap[i] = iTemp;
+		pRow = mat[rowMap[i]];
+		mul = 1.0f / pRow[i];
+		for (j = 0; j < 8; j++)
+			pRow[j] *= mul;
+		pRow[i] = 1.0f;
+		for (j = 0; j < 4; j++)
+		{
+			if (j == i)
+				continue;
+			pScaleRow = mat[rowMap[j]];
+			mul = -pScaleRow[i];
+			for (iRow = 0; iRow < 8; iRow++)
+				pScaleRow[iRow] += pRow[iRow] * mul;
+			pScaleRow[i] = 0.0f;
+		}
+	}
+	for (i = 0; i < 4; i++)
+	{
+		const float *pIn = mat[rowMap[i]] + 4;
+		pOut = dst.m[i];
+		for (j = 0; j < 4; j++)
+			pOut[j] = pIn[j];
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a1b20 size=0xbe
 #include "VMatrix.h"
 
