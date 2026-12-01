@@ -1883,6 +1883,21 @@ void *C_BaseEntity::sub_100a2d70()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a2db0 size=0x2d
+#include "CBaseEntityList.h"
+#include "C_BaseEntity.h"
+int C_BaseEntity::Collideable_vfunc13()
+{
+	unsigned int h = *(unsigned int *)((char *)this + 0x3e4);
+	if (h != 0xffffffff) {
+		CBaseEntityListEntry *e = &g_pEntityList->m_EntPtrArray[h & 0x1fff];
+		if (e->m_SerialNumber == (int)(h >> 13))
+			return (int)e->m_pEntity;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a2e10 size=0xd
 #include "C_BaseEntity.h"
 int C_BaseEntity::vfunc49(int a0)
