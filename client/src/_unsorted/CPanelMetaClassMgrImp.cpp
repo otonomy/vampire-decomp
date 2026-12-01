@@ -96,6 +96,38 @@ void CPanelMetaClassMgrImp::sub_101106a0(const char *pName, void *pElement)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10110d80 size=0x166
+#include "CPanelMetaClassMgrImp.h"
+#include "CKeyValuesX.h"
+#include "vgui2__Panel.h"
+
+struct IPanelFactoryView_10110d80
+{
+	virtual vgui2::Panel *Create(const char *pMetaClassName, CKeyValuesX *pKeyValues, void *pInitData, vgui2::Panel *pParent);
+};
+
+void sub_10110ef0(CKeyValuesX *pKeyValues, const char *pChainName);
+
+#define m_MetaClassDict (*(CPanelDict<MetaClassDict_t> *)((char *)this + 0x48))
+#define m_PanelTypeDict (*(CPanelDict<void *> *)((char *)this + 0x04))
+
+vgui2::Panel *CPanelMetaClassMgrImp::vfunc2(const char *pMetaClassName, int sortorder, void *pInitData, vgui2::Panel *pParent, const char *pChainName)
+{
+	int i = m_MetaClassDict.Find(pMetaClassName);
+	if (i == m_MetaClassDict.InvalidIndex())
+		return 0;
+
+	MetaClassDict_t &metaClass = m_MetaClassDict[i];
+	IPanelFactoryView_10110d80 *pFactory = (IPanelFactoryView_10110d80 *)m_PanelTypeDict[metaClass.m_TypeIndex];
+	if (pChainName)
+		sub_10110ef0(metaClass.m_pKeyValues, pChainName);
+	vgui2::Panel *newPanel = pFactory->Create(pMetaClassName, metaClass.m_pKeyValues, pInitData, pParent);
+	if (newPanel)
+		newPanel->sub_101aa0a0(sortorder);
+	return newPanel;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10110f50 size=0x18
 struct SubP { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(int a); };
 void __stdcall sub_10110f50(SubP *p)
