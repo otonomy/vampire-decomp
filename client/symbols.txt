@@ -10850,6 +10850,7 @@
 0x101bcb70 func   ?vfunc74@TreeNodeText@vgui2@@UAEHH@Z vgui2::TreeNodeText::vfunc74
 0x101bcba0 func   ?vfunc80@TreeNodeText@vgui2@@UAEXXZ vgui2::TreeNodeText::vfunc80
 0x101bcbb0 func   ?vfunc81@TreeNodeText@vgui2@@UAEXXZ vgui2::TreeNodeText::vfunc81
+0x101bcbc0 func   ?sub_101bcbc0@TreeNodeText@vgui2@@QAEXH@Z vgui2::TreeNodeText::sub_101bcbc0
 0x101bcbf0 func   ?vfunc87@TreeNodeText@vgui2@@UAEXH@Z vgui2::TreeNodeText::vfunc87
 0x101bcc20 func   ?vfunc88@TreeNodeText@vgui2@@UAEXH@Z vgui2::TreeNodeText::vfunc88
 0x101bcc50 func   ?vfunc90@TreeNodeText@vgui2@@UAEXH@Z vgui2::TreeNodeText::vfunc90
