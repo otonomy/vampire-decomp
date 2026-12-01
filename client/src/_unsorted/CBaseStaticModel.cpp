@@ -169,6 +169,11 @@ int CBaseStaticModel::DrawModel(int flags, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e0210 size=0x6
+#include "CBaseStaticModel.h"
+int CBaseStaticModel::ComputeFxBlend() { return m_unk3e; }
+// END FUNCTION
+
 // FUNCTION: 0x100e13b0 size=0x3
 #include "CBaseStaticModel.h"
 ICollideable * CBaseStaticModel::GetClientCollideable()
