@@ -179,7 +179,12 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	float m_fl1634;
 	char m_pad1638[0x1658 - 0x1638];
 	CPlayerLocalBlock1658 m_Local1658;
-	char m_pad168c[0x16b0 - 0x168c];
+	int m_unk168c;
+	int m_iFOV1690;
+	float m_flFOVRate1694;
+	int m_iFOVStart1698;
+	float m_flFOVTime169c;
+	char m_pad16a0[0x16b0 - 0x16a0];
 	int m_unk16b0;
 	int m_n16b4;
 	char m_pad16b8[0x19f4 - 0x16b8];
