@@ -17,4 +17,5 @@ public:
     virtual void vfunc9();
     virtual void vfunc10();
     virtual void vfunc11(int, int);
+    char m_pad0070[0x88 - 0x70];
 };

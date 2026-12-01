@@ -177,6 +177,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_100a73a0();
 	char sub_1008eb70();
 	void sub_100a6bd0(CUserCmd *cmd);
+	char m_pad1b0c[0x1b10 - 0x1b0c];
 };
 
 // the local player (2004 SDK c_baseplayer.h): read it as C_BasePlayer::GetLocalPlayer()

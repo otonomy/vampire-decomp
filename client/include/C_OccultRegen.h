@@ -10,4 +10,5 @@ public:
 public:
     virtual int vfunc15();
     virtual int vfunc17();
+	char m_pad0014[0x988 - 0x14];
 };
