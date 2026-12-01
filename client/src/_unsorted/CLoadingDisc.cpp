@@ -101,3 +101,20 @@ void CLoadingDisc::vfunc2(bool bOn)
 	m_pPanel->vfunc21(bOn);
 }
 // END FUNCTION
+
+// FUNCTION: 0x10167ad0 size=0x1c
+#include "CLoadingDisc.h"
+extern bool g_105fad08;
+extern float g_105fad0c;
+struct LoadingDiscPanelView_ {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(int);
+};
+void CLoadingDisc::vfunc3()
+{
+	g_105fad08 = false;
+	g_105fad0c = 0.0f;
+	((LoadingDiscPanelView_ *)m_pPanel)->v21(0);
+}
+// END FUNCTION
