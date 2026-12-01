@@ -70459,6 +70459,48 @@ template <> int ClientClassInit<DT_BaseFlex::ignored>(DT_BaseFlex::ignored *)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c3be0 size=0xec
+struct CVarView
+{
+	virtual void u0();
+	virtual bool vfunc1();
+	char pad[0x24];
+	float m_fl28;
+};
+extern CVarView *g_104a4c9c;
+extern CVarView *g_104a4ce4;
+
+struct FlexC { char pad[0xe8]; float m_flE8; float m_flEC; };
+struct FlexObj
+{
+	char pad[0x6ac];
+	FlexC *m_p6ac;
+	float sub_100c3be0(float value);
+};
+
+float FlexObj::sub_100c3be0(float value)
+{
+	float result = value;
+	float flMin = g_104a4c9c->vfunc1() ? 0.0f : g_104a4c9c->m_fl28;
+	float flMax = g_104a4ce4->vfunc1() ? 0.0f : g_104a4ce4->m_fl28;
+	if (flMin == 0.0f || flMax == 0.0f)
+	{
+		if (m_p6ac->m_flEC < value)
+			result = m_p6ac->m_flEC;
+		else if (m_p6ac->m_flE8 > value)
+			result = m_p6ac->m_flE8;
+	}
+	else
+	{
+		if (value > flMax)
+			result = flMax;
+		else if (value < flMin)
+			result = flMin;
+	}
+	return result;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c3f10 size=0x188
 #include "engineclient.h"
 #include "C_BaseFlex.h"

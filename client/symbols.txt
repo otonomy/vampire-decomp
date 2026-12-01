@@ -5171,6 +5171,7 @@
 0x100c38f0 func   ??_GC_BaseFlex@@UAEPAXI@Z ??_GC_BaseFlex@@UAEPAXI@Z
 0x100c3910 func   ??1C_BaseFlex@@UAE@XZ C_BaseFlex::~C_BaseFlex
 0x100c39b0 func   ?vfunc70@C_BaseFlex@@UAEHXZ C_BaseFlex::vfunc70
+0x100c3be0 func   ?sub_100c3be0@FlexObj@@QAEMM@Z FlexObj::sub_100c3be0
 0x100c3cd0 func   ?vfunc144@C_BaseFlex@@UAEXPAM@Z C_BaseFlex::vfunc144
 0x100c3f10 func   ?sub_100c3f10@C_BaseFlex@@QAEPADPBD@Z C_BaseFlex::sub_100c3f10
 0x100c40a0 func   ?sub_100c40a0@C_BaseFlex@@QAEXXZ C_BaseFlex::sub_100c40a0
