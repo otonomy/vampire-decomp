@@ -175689,6 +175689,61 @@ struct VBig { V10(0) V10(1) V10(2) V10(3) V10(4) V10(5) V10(6) V10(7) V10(8) V10
 bool VBig::sub_101affb0(int a) { int local; s159(a, &a, &local); return a <= 0; }
 // END FUNCTION
 
+// FUNCTION: 0x101b0220 size=0x8d
+#include "vgui2__TextEntry.h"
+
+struct DarInt101b0220
+{
+	int m_Count;
+	int m_Capacity;
+	int *m_pData;
+	int Count() const { return m_Count; }
+	int operator[](int i) const { return (i >= 0 && i < m_Count) ? m_pData[i] : 0; }
+};
+
+#define LINEBREAKS (*(DarInt101b0220 *)((char *)this + 0x64))
+#define CURSORPOS (*(int *)((char *)this + 0x70))
+
+bool vgui2::TextEntry::sub_101afaf0(int pos)
+{
+	for (int i = 0; i < LINEBREAKS.Count(); i++)
+	{
+		if (pos == LINEBREAKS[i])
+			return true;
+	}
+	return false;
+}
+
+// TARGET: vgui2::TextEntry::sub_101b0220
+int vgui2::TextEntry::sub_101b0220()
+{
+	if (!*((char *)this + 0xb1))
+		return *(int *)((char *)this + 0xd0);
+
+	int i;
+	if (sub_101afaf0(CURSORPOS))
+	{
+		for (i = 0; i < LINEBREAKS.Count(); i++)
+		{
+			if (CURSORPOS == LINEBREAKS[i])
+				break;
+		}
+		if (*((char *)this + 0x74))
+			return LINEBREAKS[i - 1];
+		return CURSORPOS;
+	}
+	else
+	{
+		for (i = 0; i < LINEBREAKS.Count(); i++)
+		{
+			if (CURSORPOS < LINEBREAKS[i])
+				return LINEBREAKS[i - 1];
+		}
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b02f0 size=0x95
 struct Vec2 {
 	int a; int b; int m_Size; int c; int *m_pData;
