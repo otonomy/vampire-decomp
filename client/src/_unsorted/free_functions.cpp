@@ -54683,6 +54683,11 @@ int CUnknown1009b2a0::sub_1009b2a0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009b8f0 size=0xe
+#include "C_BaseCombatWeapon.h"
+bool C_BaseCombatWeapon::sub_1009b8f0() { return (*(int *)((char *)this + 0x79c) == 0xff) ? false : true; }
+// END FUNCTION
+
 // FUNCTION: 0x1009be00 size=0x106
 #include "engineclient.h"
 #include "C_BaseCombatWeapon.h"
