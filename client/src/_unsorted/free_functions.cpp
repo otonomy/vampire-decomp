@@ -114621,6 +114621,23 @@ template <> int ClientClassInit<DT_Sprite::ignored>(DT_Sprite::ignored *)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10136310 size=0x34
+#include "C_Sprite.h"
+static inline const char *NullIfEmpty(const char *s)
+{
+    if (s[0])
+        return s;
+    return 0;
+}
+// TARGET: C_Sprite::sub_10136310
+void C_Sprite::sub_10136310(const char *name, int a)
+{
+    vfunc49((int)NullIfEmpty(name));
+    vfunc44(a);
+    vfunc19();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10136350 size=0x67
 namespace lifted {
 extern char g_102c5be8;
