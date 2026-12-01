@@ -4894,6 +4894,7 @@
 0x100b9c00 func   ?vfunc0@CBreakableSurfaceProxy@@UAE_NPAX0@Z CBreakableSurfaceProxy::vfunc0
 0x100b9c50 func   ?vfunc4@CBreakableSurfaceProxy@@UAEXPAVC_BaseEntity@@@Z CBreakableSurfaceProxy::vfunc4
 0x100b9cd0 func   ?sub_100b9cd0@@YAHXZ sub_100b9cd0
+0x100b9cf0 func   ?sub_100b9cf0@List10@@QAEXGG@Z List10::sub_100b9cf0
 0x100b9df0 func   ?sub_100b9df0@CUtlLinkedList10@@QAEG_N@Z CUtlLinkedList10::sub_100b9df0
 0x100b9f00 func   ?sub_100b9f00@List10@@QAEXGG@Z List10::sub_100b9f00
 0x100ba000 func   ?sub_100ba000@CUtlLinkedList10@@QAEXG@Z CUtlLinkedList10::sub_100ba000
