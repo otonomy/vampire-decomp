@@ -26,6 +26,7 @@ public:
 
 	unsigned short sub_100d89e0(bool multilist);	// "CUtlLinkedList::AllocInternal"
 	void sub_100d8900(unsigned short i);	// Unlink
+	void sub_100d8f00(unsigned short i);	// Unlink (second list of the same layout)
 
 	void sub_100ba000(unsigned short i);
 
