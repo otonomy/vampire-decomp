@@ -119582,6 +119582,69 @@ CObjList_10142050 *CObjList_10142050::sub_10142050(const CObjList_10142050 &othe
 }
 // END FUNCTION
 
+// FUNCTION: 0x101421c0 size=0x14f
+#include "CTraitPrereqList.h"
+
+extern void (*g_101e3108)(const char *pFormat, ...);
+extern char g_102c7144[];
+extern char g_102c6c44[];
+
+struct TraitListUnit : CTraitPrereqList
+{
+	inline CUnknown10141e80 *Alloc()
+	{
+		if (m_allocationCount == m_count)
+		{
+			m_allocationCount += m_growBy;
+			if (m_pItems)
+			{
+				CUnknown10141e80 **pNew = new CUnknown10141e80 *[m_allocationCount];
+				int i;
+				for (i = 0; i < m_count; i++)
+					pNew[i] = m_pItems[i];
+				for (; i < m_allocationCount; i++)
+					pNew[i] = 0;
+				delete m_pItems;
+				m_pItems = pNew;
+				m_count++;
+			}
+			else
+			{
+				m_pItems = new CUnknown10141e80 *[m_allocationCount];
+				for (int i = 0; i < m_allocationCount; i++)
+					m_pItems[i] = 0;
+				m_count++;
+			}
+		}
+		else
+		{
+			m_count++;
+		}
+		if (!m_pItems[m_count - 1])
+			m_pItems[m_count - 1] = new CUnknown10141e80(m_count - 1);
+		return m_pItems[m_count - 1];
+	}
+};
+
+bool CTraitPrereqList::sub_101421c0(CUnknown101dc5a0Keys *pKeys)
+{
+	if (pKeys) {
+		CUnknown101dc5a0Keys *pSub = pKeys->vfunc2(g_102c7144);
+		while (pSub) {
+			CUnknown10141e80 *pItem = ((TraitListUnit *)this)->Alloc();
+			if (!pItem) {
+				g_101e3108(g_102c6c44);
+				return false;
+			}
+			pItem->sub_10141ed0(pSub);
+			pSub = pSub->vfunc3();
+		}
+		return true;
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10142310 size=0x2e
 #include "CUnknown101439f0.h"
 
