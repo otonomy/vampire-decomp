@@ -9,6 +9,7 @@ class C_BaseCombatWeapon : public C_BaseAnimating
 public:
 	C_BaseCombatWeapon();
 	void *sub_1007b160();
+	bool sub_1007cdc0();
 	int sub_1007d520(class C_BasePlayer *pPlayer, int a2, bool bSell);
 	int sub_1007d600(class C_BasePlayer *pPlayer, int a2, bool bFlag);
 	char sub_1007d760(class C_BasePlayer *pPlayer, int a2, bool bFlag);
