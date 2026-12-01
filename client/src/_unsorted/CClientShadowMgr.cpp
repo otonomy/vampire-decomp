@@ -381,6 +381,38 @@ unsigned short CClientShadowMgr::vfunc9(CBaseHandle entity, int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d6210 size=0x10b
+#include "CClientShadowMgr.h"
+#include "engineclient.h"
+
+struct ShadowMgrView_100d6210
+{
+	virtual void v0();
+	virtual void DestroyShadow(unsigned short h);
+};
+struct LeafSys18_100d6210
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17();
+	virtual void vfunc18(unsigned short h);
+};
+extern LeafSys18_100d6210 *g_102b9060;
+
+struct ShadowRec_100d6210 { char pad0[4]; unsigned short m_ShadowHandle; unsigned short m_LeafHandle; };
+#define REC(h) ((ShadowRec_100d6210 *)&m_Shadows.m_pMemory[h])
+
+void CClientShadowMgr::vfunc10(unsigned short h)
+{
+	if (REC(h)->m_ShadowHandle != 0xffff)
+		((ShadowMgrView_100d6210 *)shadowmgr)->DestroyShadow(REC(h)->m_ShadowHandle);
+	g_102b9060->vfunc18(REC(h)->m_LeafHandle);
+	sub_100d5ca0(h);
+	m_Shadows.Remove(h);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d71d0 size=0x3c3
 #include "engineclient.h"
 #include "CClientShadowMgr.h"
