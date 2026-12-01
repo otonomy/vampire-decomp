@@ -68677,6 +68677,55 @@ void sub_100c0ec0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c1130 size=0x84
+#include "C_SoundscapeSystem.h"
+#include "engineclient.h"
+#include "utlvector.h"
+
+struct subsoundscapeparams_t
+{
+	int recurseLevel;
+	float masterVolume;
+	int startingPosition;
+	int positionOverride;
+	int ambientPositionOverride;
+	bool allowDSP;
+};
+
+struct loopingsound_t
+{
+	int m_unk00; int m_unk04; int m_unk08; int m_unk0c;
+	float volumeTarget;
+	int m_unk14; int m_unk18; int m_unk1c; int m_unk20; int m_unk24;
+};
+
+struct SndscapeZ
+{
+	void sub_100c11c0(int, subsoundscapeparams_t *);
+};
+
+void C_SoundscapeSystem::sub_100c1130(int pSoundscape)
+{
+	int i;
+	for (i = m_unk64 - 1; i >= 0; --i)
+	{
+		((loopingsound_t *)m_unk58)[i].volumeTarget = 0;
+	}
+	m_unk84++;
+	((CUtlVector<int> *)&m_entries)->RemoveAll();
+	m_next = engine->Time(0);
+
+	subsoundscapeparams_t params;
+	params.allowDSP = true;
+	params.masterVolume = 1.0f;
+	params.startingPosition = 0;
+	params.recurseLevel = 0;
+	params.positionOverride = -1;
+	params.ambientPositionOverride = -1;
+	((SndscapeZ *)this)->sub_100c11c0(pSoundscape, &params);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c11c0 size=0xc3
 #include "CKeyValuesX.h"
 extern "C" __declspec(dllimport) int __cdecl Q_strcasecmp(const char *, const char *);
