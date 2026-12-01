@@ -16,9 +16,11 @@ struct HairVec12P { CUtlMemory12 m_Memory; int m_Size; char *m_pElements;
 	~HairVec12P() { m_Size = 0; m_Memory.sub_1002d470(); m_pElements = m_Memory.m_pMemory; m_Memory.Purge(); } };
 struct HairVec12D { CUtlMemory12 m_Memory; int m_Size; char *m_pElements;
 	~HairVec12D() { m_Size = 0; m_Memory.Purge(); m_pElements = m_Memory.m_pMemory; m_Memory.Purge(); } };
+namespace CSimplePhysics { class IHelper { public: virtual void vfunc0(int, int, Vector *) = 0; virtual void vfunc1(void *, int) = 0; }; }
 class C_Hairball : public C_BaseEntity
 {
 public:
+	class CHairballDelegate : public CSimplePhysics::IHelper { public: virtual void vfunc0(int, int, Vector *); virtual void vfunc1(void *, int); };
 	C_Hairball();
 	void sub_1002ca30();
 	char m_pad14[0x410 - 0x14];
