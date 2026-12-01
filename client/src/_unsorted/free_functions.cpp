@@ -57976,6 +57976,20 @@ int sub_100a4a10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a4a70 size=0x39
+#include "C_BasePlayer.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_BasePlayer; its ClientClass's initializer stores its address
+IClientNetworkable *_C_BasePlayer_CreateObject(int entnum, int serialNum)
+{
+	C_BasePlayer *pRet = new C_BasePlayer;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a4b10 size=0x700
 #include "RecvTable.h"
 extern RecvTable g_1049fd54;
