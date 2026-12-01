@@ -68250,6 +68250,71 @@ void CUnknown100bdeb0::sub_100bdeb0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bded0 size=0xbe
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+extern "C" void *__cdecl memmove(void *, const void *, unsigned int);
+extern int g_104a3a4c;
+struct PredSys100bded0
+{
+	bool m_bSuppressEvent;
+	static bool DisableFiltering() { return (g_104a3a4c > 0) ? true : false; }
+	bool CanPredict() const
+	{
+		if (DisableFiltering())
+			return false;
+		return !m_bSuppressEvent;
+	}
+};
+extern PredSys100bded0 g_104a3a44;
+struct VecV100bded0 {
+    int *m_pMemory;
+    int m_allocationCount;
+    int m_growSize;
+    int m_size;
+    int *m_pElements;
+    void sub_100be200(int num);
+    int Find(const int &src)
+    {
+        for (int i = 0; i < m_size; i++)
+            if (m_pMemory[i] == src)
+                return i;
+        return -1;
+    }
+    int AddToTail(const int &src)
+    {
+        int elem = m_size;
+        if (m_size + 1 > m_allocationCount)
+            sub_100be200(m_size + 1 - m_allocationCount);
+        m_size++;
+        m_pElements = m_pMemory;
+        int n = m_size - elem - 1;
+        if (n > 0)
+            memmove(&m_pMemory[elem + 1], &m_pMemory[elem], n * 4);
+        int *p = &m_pMemory[elem];
+        if (p)
+            *p = src;
+        return elem;
+    }
+};
+
+void C_RecipientFilter::sub_100bded0(int iPlayer)
+{
+	int index = *(int *)(iPlayer + 0x44);
+	if (m_bUsingPredictionRules)
+	{
+		if (!g_104a3a44.CanPredict())
+			return;
+	}
+	VecV100bded0 &v = *(VecV100bded0 *)&m_Recipients;
+	if (v.Find(index) != -1)
+		return;
+	if (index != engine->vfunc34())
+		return;
+	v.AddToTail(index);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bdf90 size=0x5a
 #include "C_RecipientFilter.h"
 
