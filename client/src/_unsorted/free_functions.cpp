@@ -52863,6 +52863,22 @@ int sub_1008ede0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008ee40 size=0x39
+#include "C_BaseAnimating.h"
+
+inline void *operator new(size_t, void *p) { return p; }
+
+IClientNetworkable *_C_BaseAnimating_CreateObject(int entnum, int serialNum)
+{
+	// sizeof(C_BaseAnimating) is 0x790 in the game; include/ declares only its first 0x14 bytes
+	C_BaseAnimating *pRet = ::new (C_BaseEntity::operator new(0x790)) C_BaseAnimating;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008eee0 size=0x4ce
 #include "RecvTable.h"
 extern RecvTable g_10498f90;
