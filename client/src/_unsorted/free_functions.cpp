@@ -114346,6 +114346,49 @@ void CUnknown10133c80::sub_10133c80()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10133c90 size=0xd8
+#include "ehandle.h"
+
+struct INet_10133c90 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int entindex(); };
+struct Ent_10133c90 { int m_u0; int m_u4; INet_10133c90 m_net; };
+extern char g_102de300[];
+void sub_1012d1a0(void *, int, int, const char *, float, int, int, int, int, int, int);
+float __fastcall sub_10133a10(void *);
+
+struct SP_10133c90
+{
+	float m_flVolume;
+	int m_u04, m_u08, m_u0c, m_u10, m_u14, m_u18, m_u1c;
+	int m_u20, m_u24, m_u28;
+	const char *m_pszSound;
+	CBaseHandle m_hEnt;
+	int m_u34;
+	int m_u38;
+	int m_u3c;
+	int m_u40;
+	int m_u44;
+	unsigned char m_flags;
+	void sub_10133c90();
+};
+
+void SP_10133c90::sub_10133c90()
+{
+	m_u38 = 0;
+	if (m_flags & 1)
+	{
+		float vol = m_flVolume;
+		const char *name = m_pszSound ? m_pszSound : g_102de300;
+		int idx;
+		if (m_hEnt.Get())
+			idx = ((Ent_10133c90 *)m_hEnt.Get())->m_net.entindex();
+		else
+			idx = -1;
+		sub_1012d1a0(&m_u44, idx, m_u34, name, sub_10133a10(this), m_u20, 1, (int)vol, 0, 0, 0);
+	}
+	m_u3c = 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10133d70 size=0xd4
 #include "ehandle.h"
 #include "IClientNetworkable.h"
