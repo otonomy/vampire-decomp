@@ -172727,6 +172727,99 @@ int CUnknown101b5770::sub_101b5770(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b58f0 size=0x1cf
+extern "C" int __cdecl isspace(int);
+extern char g_1067b208[0x200];
+
+static inline char GetChar(char **ppBuf, int *pRemaining)
+{
+	if (*pRemaining)
+	{
+		char c = *(*ppBuf)++;
+		--*pRemaining;
+		return c;
+	}
+	return 0;
+}
+
+// TARGET: sub_101b58f0
+char * __cdecl sub_101b58f0(char **ppBuf, int *pRemaining)
+{
+	unsigned int n = 0;
+	char c;
+restart:
+	c = GetChar(ppBuf, pRemaining);
+	if (isspace(c))
+		goto restart;
+	if (c == '/')
+	{
+		c = GetChar(ppBuf, pRemaining);
+		if (c == '/')
+		{
+			for (;;)
+			{
+				if (c != '\n' && *pRemaining)
+				{
+					c = *(*ppBuf)++;
+					--*pRemaining;
+					if (c > 0)
+						continue;
+				}
+				break;
+			}
+			goto restart;
+		}
+		g_1067b208[0] = '/';
+		n = 1;
+	}
+	if (c == '"')
+	{
+		for (;;)
+		{
+			char ch = GetChar(ppBuf, pRemaining);
+			if (ch < 0)
+				goto fail;
+			if (ch == '"')
+				goto done;
+			if (ch == '\\')
+			{
+				ch = GetChar(ppBuf, pRemaining);
+				switch (ch)
+				{
+				case 'n': ch = '\n'; break;
+				case '\\': ch = '\\'; break;
+				case 't': ch = '\t'; break;
+				case '"': ch = '"'; break;
+				}
+			}
+			if (n < 0x200)
+				g_1067b208[n++] = ch;
+		}
+	}
+	while (*pRemaining)
+	{
+		if (c < 0)
+			goto fail;
+		if (isspace(c))
+			break;
+		if (n < 0x200)
+			g_1067b208[n++] = c;
+		c = GetChar(ppBuf, pRemaining);
+	}
+	if (c < 0)
+	{
+fail:
+		if (n == 0)
+			return 0;
+	}
+done:
+	if (n == 0x200)
+		n = 0x1ff;
+	g_1067b208[n] = 0;
+	return g_1067b208;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b5ac0 size=0xd5
 #include <string.h>
 #include <stdlib.h>

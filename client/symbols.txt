@@ -10800,6 +10800,7 @@
 0x101b57e0 func   ?vfunc0@KeyValues@vgui2@@UAEHXZ vgui2::KeyValues::vfunc0
 0x101b5800 func   ?vfunc1@KeyValues@vgui2@@UAEHXZ vgui2::KeyValues::vfunc1
 0x101b5810 func   ?vfunc2@KeyValues@vgui2@@UAE_NPAXPBD1@Z vgui2::KeyValues::vfunc2
+0x101b58f0 func   ?sub_101b58f0@@YAPADPAPADPAH@Z sub_101b58f0
 0x101b5ac0 func   ?sub_101b5ac0@KeyValues@vgui2@@QAEXPADH@Z vgui2::KeyValues::sub_101b5ac0
 0x101b5ba0 func   ?sub_101b5ba0@KeyValues@vgui2@@QAEXPADH@Z vgui2::KeyValues::sub_101b5ba0
 0x101b5c80 func   ?sub_101b5c80@@YAPADPAUTokFile@@H@Z sub_101b5c80
