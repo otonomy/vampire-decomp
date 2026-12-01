@@ -61,6 +61,46 @@ PanelListPanel::~PanelListPanel()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ca870 size=0x92
+#include "vgui2__PanelListPanel.h"
+
+struct PV {
+	int sub_101ab1a0();
+};
+struct PItem_101ca870 {
+	PV *panel;
+};
+struct PVec_101ca870 {
+	volatile int m_Size;
+	int m_unk;
+	PItem_101ca870 **volatile m_pMem;
+	int Count() const { return m_Size; }
+	bool IsValidIndex(int i) const { return (i >= 0) && (i < m_Size); }
+};
+
+#define max_101ca870(a, b) (((a) > (b)) ? (a) : (b))
+
+int vgui2::PanelListPanel::vfunc107()
+{
+	PVec_101ca870 &items = *(PVec_101ca870 *)&m_p58;
+	int pixels = 0;
+	for (int i = 0; i < items.Count(); i += 2) {
+		PItem_101ca870 *a = items.IsValidIndex(i) ? items.m_pMem[i] : 0;
+		if (!a)
+			continue;
+		PV *first = a->panel;
+		if (!first)
+			continue;
+		PItem_101ca870 *b = items.IsValidIndex(i + 1) ? items.m_pMem[i + 1] : 0;
+		if (!b)
+			continue;
+		PV *second = b->panel;
+		pixels += max_101ca870(first->sub_101ab1a0(), second->sub_101ab1a0()) + 5;
+	}
+	return pixels + 5;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ca910 size=0x21
 #include "vgui2__PanelListPanel.h"
 int vgui2::PanelListPanel::vfunc113(int a0)

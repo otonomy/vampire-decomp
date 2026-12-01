@@ -11582,6 +11582,7 @@
 0x101ca6a0 func   ??0PanelListPanel@vgui2@@QAE@PAVPanel@1@PBD@Z vgui2::PanelListPanel::PanelListPanel
 0x101ca820 func   ??_GPanelListPanel@vgui2@@UAEPAXI@Z ??_GPanelListPanel@vgui2@@UAEPAXI@Z
 0x101ca840 func   ??1PanelListPanel@vgui2@@UAE@XZ vgui2::PanelListPanel::~PanelListPanel
+0x101ca870 func   ?vfunc107@PanelListPanel@vgui2@@UAEHXZ vgui2::PanelListPanel::vfunc107
 0x101ca910 func   ?vfunc113@PanelListPanel@vgui2@@UAEHH@Z vgui2::PanelListPanel::vfunc113
 0x101ca940 func   ?vfunc108@PanelListPanel@vgui2@@UAEHPAVPanel@2@0@Z vgui2::PanelListPanel::vfunc108
 0x101cab10 func   ?vfunc109@PanelListPanel@vgui2@@UAEHXZ vgui2::PanelListPanel::vfunc109
