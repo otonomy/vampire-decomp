@@ -533,6 +533,20 @@ int C_BaseEntity::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009db90 size=0x183
+#include "C_BaseEntity.h"
+#define F(T,off) (*(T*)((char*)this+(off)))
+C_BaseEntity::C_BaseEntity()
+{
+	F(int,0x3dc) = -1;
+	sub_100a2e40(0);
+	F(char,0x2d4) = 0; F(char,0x12c) = 0;
+	F(int,0x90) = 0; F(int,0xf4) = -1; F(char,0xe0) = 1; F(int,0x17c) = 0; F(int,0xd0) = 0;
+	sub_1009deb0();
+	F(int,0x3ec) = 0; F(int,0x3f0) = 0; F(int,0x3f8) = 0; F(int,0x3fc) = 0; F(int,0x400) = 0; F(int,0x404) = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009dda0 size=0x1e
 #include "C_BaseEntity.h"
 
