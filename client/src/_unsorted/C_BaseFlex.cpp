@@ -52,6 +52,40 @@ C_BaseFlex::~C_BaseFlex()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c39b0 size=0x45
+#include "C_BaseFlex.h"
+#pragma warning(disable: 4716)
+
+struct Blob200 { int d[0x80]; };
+
+struct FlexView
+{
+	char m_pad0[0xb80];
+	volatile int m_b80;
+	volatile int m_b84;
+	volatile int m_b88;
+	Blob200 m_b8c;
+	char m_pad_d8c[0xd94 - 0xd8c];
+	volatile int m_d94;
+	volatile int m_d98;
+	volatile int m_d9c;
+	Blob200 m_da0;
+};
+
+int C_BaseFlex::vfunc70()
+{
+	C_BaseAnimatingOverlay::vfunc70();
+	FlexView *v = (FlexView *)this;
+	Blob200 *dst; { if (*(short *)&v == -1) dst = &v->m_da0; else dst = &v->m_da0; }
+	Blob200 *src = (Blob200 *)((char *)dst - 0x214);
+	src = &v->m_b8c;
+	*dst = *src;
+	v->m_d94 = v->m_b80;
+	v->m_d98 = v->m_b84;
+	v->m_d9c = v->m_b88;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c3cd0 size=0x234
 #include "C_BaseFlex.h"
 #include "ConVar.h"
