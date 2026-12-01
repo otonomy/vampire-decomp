@@ -9223,6 +9223,7 @@
 0x101666d0 func   ?sub_101666d0@CUnknown101666d0@@QAEPAXXZ CUnknown101666d0::sub_101666d0
 0x101666f0 func   ??_GCGrid@vgui2@@UAEPAXI@Z ??_GCGrid@vgui2@@UAEPAXI@Z
 0x10166710 func   ??1CGrid@vgui2@@UAE@XZ vgui2::CGrid::~CGrid
+0x10166730 func   ?sub_10166730@CGrid@vgui2@@QAE_NHH@Z vgui2::CGrid::sub_10166730
 0x101667f0 func   ?sub_101667f0@CUnkDelete101d7c90@@QAEPAXE@Z CUnkDelete101d7c90::sub_101667f0
 0x10166820 func   ?sub_10166820@CUnknown10166820@@QAEHXZ CUnknown10166820::sub_10166820
 0x10166850 func   ?sub_10166850@CUnknown10166850@@QAEHHH@Z CUnknown10166850::sub_10166850

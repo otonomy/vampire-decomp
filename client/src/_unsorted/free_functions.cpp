@@ -146344,6 +146344,36 @@ void * CUnknown101666d0::sub_101666d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10166730 size=0xb3
+#include "vgui2__CGrid.h"
+#include "vgui2__CGridEntry.h"
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+CGridEntry::CGridEntry()
+{
+	m_pPanel = 0;
+	m_bUnused = false;
+}
+// TARGET: vgui2::CGrid::sub_10166730
+bool vgui2::CGrid::sub_10166730(int xx, int yy)
+{
+	sub_10166820();
+	m_GridEntries = new CGridEntry[xx * yy];
+	m_Widths = new int[xx * 2 + yy * 2];
+	m_Heights = m_Widths + xx;
+	m_ColumnWidths = m_Heights + yy;
+	m_RowHeights = m_ColumnWidths + xx;
+	if (!m_GridEntries || !m_Widths)
+	{
+		sub_10166820();
+		return false;
+	}
+	memset(m_Widths, 0, sizeof(int) * (xx * 2 + yy * 2));
+	*(int *)((char *)this + 0x5c) = xx;
+	*(int *)((char *)this + 0x60) = yy;
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101667f0 size=0x21
 struct CUnkDelete101d7c90
 {
