@@ -6693,6 +6693,7 @@
 0x1010d4c0 func   ?vfunc1@CLinearRampProxy@@UAEXH@Z CLinearRampProxy::vfunc1
 0x1010d540 func   ?sub_1010d540@@YAHXZ sub_1010d540
 0x1010d570 func   ??_GCLinearRampProxy@@UAEPAXI@Z ??_GCLinearRampProxy@@UAEPAXI@Z
+0x1010d590 func   ?vfunc0@CUniformNoiseProxy@@UAE_NPAX0@Z CUniformNoiseProxy::vfunc0
 0x1010d5f0 func   ?vfunc1@CUniformNoiseProxy@@UAEXH@Z CUniformNoiseProxy::vfunc1
 0x1010d660 func   ?sub_1010d660@@YAHXZ sub_1010d660
 0x1010d690 func   ??_GCUniformNoiseProxy@@UAEPAXI@Z ??_GCUniformNoiseProxy@@UAEPAXI@Z
