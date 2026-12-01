@@ -91428,6 +91428,41 @@ QAngle sub_100fe500(const QAngle &from, const QAngle &to, float frac, int nDir)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fe600 size=0x1ef
+#include "Vector.h"
+#include "QAngle.h"
+
+void sub_10109340(const Vector &fwd, QAngle &ang);
+void sub_10109010(const QAngle &ang, Vector *fwd);
+QAngle sub_100fe500(const QAngle &from, const QAngle &to, float frac, int nDir);
+
+// TARGET: sub_100fe600
+void sub_100fe600(QAngle a, Vector b, QAngle c, Vector d, float t, int dir, QAngle *out1, Vector *out2)
+{
+	QAngle va = a;
+	float lenB = 0;
+	if (b.x != 0 || b.y != 0)
+	{
+		b = -b;
+		sub_10109340(b, va);
+		lenB = b.Length();
+	}
+	QAngle vc = c;
+	float lenD = 0;
+	if (d.x != 0 || d.x != 0 && d.y != 0)
+	{
+		d = -d;
+		sub_10109340(d, vc);
+		lenD = d.Length();
+	}
+	*out1 = sub_100fe500(a, c, t, dir);
+	QAngle ang = sub_100fe500(va, vc, t, dir);
+	Vector fwd;
+	sub_10109010(ang, &fwd);
+	*out2 = fwd * -((lenD - lenB) * t + lenB);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ff030 size=0x68
 #include "Vector.h"
 
