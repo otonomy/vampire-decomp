@@ -88947,6 +88947,32 @@ void sub_100f75c0(unsigned short *src, unsigned char *dst, int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f7650 size=0x7c
+struct BGRA4444_t
+{
+	unsigned short r : 4;
+	unsigned short g : 4;
+	unsigned short b : 4;
+	unsigned short a : 4;
+};
+
+void sub_100f7650(const BGRA4444_t *src, unsigned char *dst, int count)
+{
+	const BGRA4444_t *end = src + count;
+	for (; src < end; ++src, dst += 4)
+	{
+		int r = src->r;
+		int g = src->g;
+		int b = src->b;
+		int a = src->a;
+		dst[0] = (b >> 4) | (b << 4);
+		dst[1] = (g >> 4) | (g << 4);
+		dst[2] = (r >> 4) | (r << 4);
+		dst[3] = (a >> 4) | (a << 4);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f76d0 size=0x34
 void sub_100f76d0(unsigned char *src, unsigned char *dst, int n)
 {
