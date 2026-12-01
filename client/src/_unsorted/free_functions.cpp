@@ -56968,6 +56968,70 @@ int sub_100a1eb0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a1ef0 size=0xc9
+#include "C_BaseEntity.h"
+#include "utlvector.h"
+
+struct C_InterpData
+{
+	float m_flTime;
+	float m_vecOrigin[3];
+	float m_vecAngles[3];
+};
+
+struct CBaseEntityInterpView
+{
+	char pad[0x130];
+	CUtlVector<C_InterpData> m_Interp;
+};
+
+bool C_BaseEntity::sub_100a1ef0(float flTime, C_InterpData **ppPrev, C_InterpData **ppCur)
+{
+	bool bFound = true;
+	*ppPrev = 0;
+	*ppCur = 0;
+	int nCount = ((CBaseEntityInterpView *)this)->m_Interp.Count();
+	if (nCount < 2)
+		return true;
+
+	C_InterpData *pPrev = 0;
+	int i = 0;
+	while (i < nCount)
+	{
+		C_InterpData *pCur = &((CBaseEntityInterpView *)this)->m_Interp[i];
+		float t = pCur->m_flTime;
+		if (t == 0.0f)
+			break;
+		if (pPrev == 0)
+		{
+			if (flTime >= t)
+			{
+				*ppPrev = pCur;
+				*ppCur = pCur;
+			}
+		}
+		else
+		{
+			if (flTime >= t)
+			{
+				*ppPrev = pPrev;
+				*ppCur = pCur;
+				return false;
+			}
+		}
+		pPrev = pCur;
+		i++;
+	}
+	if (pPrev)
+	{
+		*ppPrev = pPrev;
+		*ppCur = pPrev;
+		bFound = false;
+	}
+	return bFound;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a1ff0 size=0xd
 struct CUnknown100a1ff0 { char sub_100a1ff0(char); };
 char CUnknown100a1ff0::sub_100a1ff0(char a0)
