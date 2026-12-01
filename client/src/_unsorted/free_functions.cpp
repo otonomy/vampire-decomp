@@ -80136,6 +80136,48 @@ float sub_100da370(CTriTol *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100da400 size=0x1ba
+#include "Ray_t.h"
+#include "CTriTol.h"
+
+float sub_100da370(CTriTol *p);
+
+inline float FloatMakePositive(float f)
+{
+	int i = *(int *)&f & 0x7fffffff;
+	return *(float *)&i;
+}
+
+// TARGET: sub_100da400
+bool sub_100da400(const Ray_t &ray, const Vector &v1, const Vector &v2, const Vector &v3, float &u, float &v, float *t)
+{
+	Vector edge1, edge2, org;
+	VectorSubtract(v2, v1, edge1);
+	VectorSubtract(v3, v1, edge2);
+
+	Vector dirCrossEdge2, orgCrossEdge1;
+	CrossProduct(*(const Vector *)ray.m_Delta, edge2, dirCrossEdge2);
+	float denom = DotProduct(dirCrossEdge2, edge1);
+	if (FloatMakePositive(denom) < 1e-6)
+		return false;
+	denom = 1.0f / denom;
+
+	VectorSubtract(*(const Vector *)ray.m_Start, v1, org);
+	u = DotProduct(dirCrossEdge2, org) * denom;
+
+	CrossProduct(org, edge1, orgCrossEdge1);
+	v = DotProduct(orgCrossEdge1, *(const Vector *)ray.m_Delta) * denom;
+
+	if (t) {
+		float boxt = sub_100da370((CTriTol *)&ray);
+		*t = DotProduct(orgCrossEdge1, edge2) * denom;
+		if ((*t < -boxt) || (*t > 1.0f + boxt))
+			return false;
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100da5c0 size=0x189
 #include "Vector.h"
 int sub_100da5c0(const Vector &p0, const Vector &p1, const Vector &p2, const float *plane, float *out)
