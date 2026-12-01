@@ -20,6 +20,26 @@ int C_ServerRagdollAttached::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101261b0 size=0x79
+#include "C_ServerRagdollAttached.h"
+#include "StudioHdr.h"
+
+int sub_10126230(int);
+
+bool C_ServerRagdollAttached::SetupBones(matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4)
+{
+	if (sub_100a1140())
+	{
+		int boneIndex = m_boneIndex[m_ragdollAttachedObjectIndex];
+		StudioHdr *hdr = (StudioHdr *)sub_1008f900(-1);
+		int flags = *(int *)&hdr->Bone(boneIndex)->m_bFlags88;
+		if (!(boneMask & flags))
+			boneMask |= sub_10126230(flags);
+	}
+	return C_ServerRagdoll::SetupBones(pBoneToWorldOut, nMaxBones, boneMask, currentTime, a4);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10126260 size=0x38f
 #include "C_ServerRagdollAttached.h"
 #include "StudioHdr.h"
