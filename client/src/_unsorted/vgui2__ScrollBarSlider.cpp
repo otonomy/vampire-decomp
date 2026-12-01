@@ -70,6 +70,54 @@ void vgui2::ScrollBarSlider::vfunc101()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c9f30 size=0x13c
+#include "vgui2__ScrollBarSlider.h"
+#define m_bVertical (*(char *)((char *)this + 0x58))
+#define m_nobStart (*(int *)((char *)this + 0x5c))
+#define m_nobEnd (*(int *)((char *)this + 0x60))
+#define m_rangeMin (*(int *)((char *)this + 0x74))
+#define m_rangeMax (*(int *)((char *)this + 0x78))
+#define m_value (*(int *)((char *)this + 0x7c))
+#define m_nobSize (*(int *)((char *)this + 0x80))
+// TARGET: vgui2::ScrollBarSlider::vfunc118
+void vgui2::ScrollBarSlider::vfunc118()
+{
+	int wide, tall;
+	vfunc65(wide, tall);
+	float fwide = (float)wide;
+	float ftall = (float)tall - 1.0f;
+	float frange = (float)(m_rangeMax - m_rangeMin);
+	float fvalue = (float)(m_value - m_rangeMin);
+	float fnob = (float)m_nobSize;
+	float fper = fvalue / (frange - fnob);
+	if (fnob > 0.0f) {
+		if (frange <= 0.0)
+			frange = 1.0f;
+		float len, thick;
+		if (m_bVertical) {
+			thick = fwide;
+			len = ftall;
+		} else {
+			thick = ftall;
+			len = fwide;
+		}
+		float size = fnob / frange * len;
+		if (size < thick)
+			size = thick;
+		float freepixels = len - size;
+		float first = fper * freepixels;
+		m_nobStart = (int)first;
+		int end = (int)(first + size);
+		m_nobEnd = end;
+		if (end > len) {
+			m_nobStart = (int)freepixels;
+			m_nobEnd = (int)len;
+		}
+	}
+	vfunc6();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ca070 size=0x120
 #include "vgui2__ScrollBarSlider.h"
 #define m_bVertical (*(bool *)((char *)this + 0x58))
