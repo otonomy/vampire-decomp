@@ -172353,6 +172353,31 @@ void UtlMem::sub_101c2cf0(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c2d60 size=0x90
+#include "CUtlVector4.h"
+struct UtlMem { void sub_100be200(int); };
+int CUtlVector4::sub_101c2d60(int num, const int *pToInsert)
+{
+	int elem = m_size;
+	if (num)
+	{
+		if (m_size + num > m_allocationCount)
+			((UtlMem *)this)->sub_100be200(m_size - m_allocationCount + num);
+		m_pElements = m_pMemory;
+		m_size += num;
+		int n = m_size - elem - num;
+		if (n > 0 && num > 0)
+			memmove(&m_pMemory[elem + num], &m_pMemory[elem], n * 4);
+		if (pToInsert)
+		{
+			for (int i = 0; i < num; i++)
+				m_pMemory[elem + i] = pToInsert[i];
+		}
+	}
+	return elem;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c2e30 size=0x7
 namespace lifted {
 extern char g_102539f4;
