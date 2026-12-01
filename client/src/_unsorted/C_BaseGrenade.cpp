@@ -49,6 +49,30 @@ int C_BaseGrenade::vfunc153(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007eec0 size=0xe9
+#include "C_BaseGrenade.h"
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+
+struct OriginV {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual const Vector &v9();
+};
+struct SubObj {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+    virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual int s9();
+};
+
+static inline const char *STRING(const char *const &s) { return s ? s : ""; }
+
+// TARGET: C_BaseGrenade::vfunc151
+void C_BaseGrenade::vfunc151()
+{
+    CPASAttenuationFilter filter(((OriginV *)this)->v9());
+    ((EngineGlobals::IEngineSoundSlot3Float *)enginesound)->EmitSound(filter, ((SubObj *)((char *)this + 8))->s9(), 2, !m_pszBounceSound ? "weapons/grenade_hit1.wav" : STRING(m_pszBounceSound), 1.0f, 0.8f, 0, 0x64, 0, 0, 1, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007f080 size=0x6c
 #include "C_BaseGrenade.h"
 namespace lifted {
