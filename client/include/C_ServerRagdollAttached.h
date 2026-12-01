@@ -6,6 +6,11 @@
 class C_ServerRagdollAttached : public C_ServerRagdoll
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
+    C_ServerRagdollAttached()
+    {
+        m_bHasParent = false;
+        m_vecOffset.Init();
+    }
     // the base slots the game's vtable fills with C_ServerRagdollAttached's own function
     virtual int vfunc15();
     virtual int vfunc16();
@@ -18,6 +23,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     int m_ragdollAttachedObjectIndex;	// 0xb14
     int m_boneIndexAttached;	// 0xb18
     float m_parentTime;	// 0xb1c
-    int m_unkb20;
+    bool m_bHasParent;	// 0xb20
     int m_unkb24;
 };
