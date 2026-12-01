@@ -74,6 +74,27 @@ void SBButton::sub_101bed80(int pScheme)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bee60 size=0x60
+#include "SBButton.h"
+namespace lifted { int sub_101ac8b0(); struct V2 { virtual int f0(); virtual int f1(int); }; }
+void SBButton::sub_101bee60(int a0)
+{
+	if (this->vfunc47())
+	{
+		if (this->vfunc149(a0))
+		{
+			if (this->vfunc146())
+			{
+				this->vfunc143(1);
+				this->vfunc6();
+				lifted::V2 *p = (lifted::V2 *)lifted::sub_101ac8b0();
+				p->f1(this->vfunc0());
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101beec0 size=0x1e
 #include "vgui2__Button.h"
 vgui2::Button * __fastcall sub_101beec0(vgui2::Button *self, int edx, unsigned int flags)
