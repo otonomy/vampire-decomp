@@ -55545,6 +55545,61 @@ float CObfEntity::sub_10099880()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10099ac0 size=0x10c
+#include "CVStatList_t.h"
+#include <new.h>
+#include <stdlib.h>
+
+struct CObfEntity { float sub_10099880(); };
+extern float g_1022dc48;
+extern float g_1022dc4c;
+extern float g_101e34f0;
+extern unsigned char g_10680f94;
+extern CVStatList_t g_10680fa0;
+float sub_10098720(float, float, float);
+void sub_1004c530();
+
+struct CUnknown10099ac0
+{
+	char m_pad0000[0x3f8];
+	CVStatListSet *m_p3f8;
+	CVStatListSet *m_p3fc;
+	float sub_10099ac0(bool b);
+};
+
+static inline CVStatList_t &FindList(CVStatListSet *s)
+{
+	for (int i = 0; i < s->m_nLists; i++) {
+		if (s->m_pLists[i]->m_field10 == 3)
+			return *s->m_pLists[i];
+	}
+	if (!(g_10680f94 & 1)) {
+		g_10680f94 |= 1;
+		new (&g_10680fa0) CVStatList_t(-1);
+		atexit(sub_1004c530);
+	}
+	return g_10680fa0;
+}
+
+float CUnknown10099ac0::sub_10099ac0(bool b)
+{
+	float f = ((CObfEntity *)this)->sub_10099880();
+	int n;
+	if (m_p3f8)
+		n = FindList((CVStatListSet *)((char *)m_p3f8 + 0x1164)).sub_1015dbd0(8);
+	else if (m_p3fc)
+		n = FindList((CVStatListSet *)((char *)m_p3fc + 0x1164)).sub_1015dbd0(8);
+	else
+		return g_101e34f0;
+	float r;
+	if (!b)
+		r = sub_10098720(f, (12 - n) * 16, g_1022dc48);
+	else
+		r = sub_10098720(f, g_1022dc4c, g_1022dc48);
+	return 1.0 - r;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10099bd0 size=0x2d
 #include "CBaseEntityList.h"
 #include "CBaseEntityList.h"

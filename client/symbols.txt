@@ -4174,6 +4174,7 @@
 0x10099850 func   ?vfunc143@C_BaseCombatCharacter@@UAEHXZ C_BaseCombatCharacter::vfunc143
 0x10099870 func   ?sub_10099870@CView@@QAEHXZ CView::sub_10099870
 0x10099880 func   ?sub_10099880@CObfEntity@@QAEMXZ CObfEntity::sub_10099880
+0x10099ac0 func   ?sub_10099ac0@CUnknown10099ac0@@QAEM_N@Z CUnknown10099ac0::sub_10099ac0
 0x10099bd0 func   ?sub_10099bd0@XHOwner@@QAEPAXXZ XHOwner::sub_10099bd0
 0x10099c00 func   ?vfunc127@C_BaseCombatCharacter@@UAEXABVVector@@ABVQAngle@@HPBD@Z C_BaseCombatCharacter::vfunc127
 0x1009a2b0 func   ?sub_1009a2b0@@YIXPAX0H0@Z sub_1009a2b0
