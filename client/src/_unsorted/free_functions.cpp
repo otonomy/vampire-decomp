@@ -76068,6 +76068,61 @@ void CUtlLinkedList8::sub_100d3a80(unsigned short elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d3b10 size=0xfe
+#include "CUtlLinkedList8.h"
+extern "C" void *(__cdecl *g_101e3100)(int);
+extern "C" void *(__cdecl *g_101e3104)(void *, int);
+extern "C" void (__cdecl *g_101e310c)(const char *, ...);
+
+// TARGET: CUtlLinkedList8::sub_100d3b10
+unsigned short CUtlLinkedList8::sub_100d3b10(bool multilist)
+{
+	unsigned short elem;
+	if (m_FirstFree == InvalidIndex())
+	{
+		if (m_NumAlloced == m_allocationCount && m_growSize != -1)
+		{
+			int nNew = m_allocationCount + 1;
+			while (m_allocationCount < nNew)
+			{
+				if (m_allocationCount != 0)
+				{
+					if (m_growSize)
+						m_allocationCount += m_growSize;
+					else
+						m_allocationCount += m_allocationCount;
+				}
+				else
+					m_allocationCount = 4;
+			}
+			if (m_pMemory)
+				m_pMemory = (CUtlLinkedList8Node *)g_101e3104(m_pMemory, m_allocationCount * 8);
+			else
+				m_pMemory = (CUtlLinkedList8Node *)g_101e3100(m_allocationCount * 8);
+		}
+		elem = m_NumAlloced;
+		m_NumAlloced++;
+		if (elem == InvalidIndex())
+			g_101e310c("CUtlLinkedList overflow!\n");
+	}
+	else
+	{
+		elem = m_FirstFree;
+		m_FirstFree = m_pMemory[m_FirstFree].m_Next;
+	}
+	if (!multilist)
+	{
+		InternalElement(elem).m_Next = InternalElement(elem).m_Previous = elem;
+	}
+	else
+	{
+		InternalElement(elem).m_Next = InternalElement(elem).m_Previous = InvalidIndex();
+	}
+	ResetDbgInfo();
+	return elem;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d3c10 size=0x1c
 struct V_100d3c10 { char pad[0xc]; unsigned short a, b, c, d, e; void sub_100d3c10(); };
 void V_100d3c10::sub_100d3c10() { a = 0xffff; b = 0xffff; c = 0xffff; e = 0; d = 0; }
