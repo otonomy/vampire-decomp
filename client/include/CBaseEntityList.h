@@ -68,6 +68,7 @@ public:
 	void *sub_1007aca0(unsigned int *h);
 	void sub_100e2590(unsigned int element);	// releases the entity of a live list node (stub 0x1000a362)
 	~CBaseEntityList();
+	void *sub_1007aca0(const void *pHandle);	// LookupEntity(handle)
 	void sub_100e21f0();	// destructor body: stores the vtable, releases every live node, then RemoveAll + Purge of both linked lists
 };
 
