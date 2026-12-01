@@ -704,6 +704,11 @@ void C_BaseEntity::GetRenderBoundsWorldspace(Vector &absMins, Vector &absMaxs)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009f5c0 size=0x7
+#include "C_BaseEntity.h"
+const Vector &C_BaseEntity::GetAbsOrigin() const { return *(const Vector *)((const char *)this + 0x23c); }
+// END FUNCTION
+
 // FUNCTION: 0x1009f5d0 size=0x6b
 #include "C_BaseEntity.h"
 #include "ehandle.h"
