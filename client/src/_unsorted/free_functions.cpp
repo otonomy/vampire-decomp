@@ -122863,6 +122863,14 @@ char CUnknown101daec0::sub_10146800(IKVNodeView *pKV, const char *pszName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10146880 size=0x9
+#include "CUnknown101daec0.h"
+bool CUnknown101daec0::sub_10146880(void)
+{
+	return m_nChance ? true : false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10146890 size=0xb6
 #include "CUnknown101daf60.h"
 #include "CUnknown101e09c0.h"
