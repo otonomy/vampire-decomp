@@ -76824,6 +76824,28 @@ void List10::sub_100d8e00(unsigned short before, unsigned short elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d8f00 size=0x99
+#include "CUtlLinkedList10.h"
+
+void CUtlLinkedList10::sub_100d8f00(unsigned short elem)
+{
+	if (elem < m_TotalElements && m_pMemory[elem].m_Previous != elem) {
+		CUtlLinkedList10Node *pBase = m_pMemory;
+		CUtlLinkedList10Node *pOldElem = &pBase[elem];
+		if (pOldElem->m_Previous != InvalidIndex())
+			pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+		else
+			m_Head = pOldElem->m_Next;
+		if (pOldElem->m_Next != InvalidIndex())
+			pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+		else
+			m_Tail = pOldElem->m_Previous;
+		pOldElem->m_Previous = pOldElem->m_Next = elem;
+		--m_ElementCount;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d90b0 size=0x28
 #include "UtlMem.h"
 extern void (__cdecl *g_101e30fc)(void *);
