@@ -290,6 +290,15 @@ X_100028c0::X_100028c0() {}
 // TARGET: ?GetIClientUnknown@C_BaseEntity@@W3AEPAVIClientUnknown@@XZ
 // END FUNCTION
 
+// FUNCTION: 0x100028d0 size=0x8
+#include "C_BaseEntity.h"
+
+struct X_100028d0 : C_BaseEntity { X_100028d0(); };
+X_100028d0::X_100028d0() {}
+
+// TARGET: ?Release@C_BaseEntity@@W7AEXXZ
+// END FUNCTION
+
 // FUNCTION: 0x1007dbb0 size=0x52
 // TARGET: CBaseEntView::sub_1007dbb0
 #include "C_BaseEntity.h"
