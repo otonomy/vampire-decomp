@@ -6993,6 +6993,7 @@
 0x10115293 func   ?sub_10115293@@YAPAVParticleSphereProxy@@XZ sub_10115293
 0x101152d0 func   ?sub_101152d0@ParticleSphereProxy@@QAEPAV1@XZ ParticleSphereProxy::sub_101152d0
 0x10115330 func   ?vfunc0@ParticleSphereProxy@@UAE_NPAX0@Z ParticleSphereProxy::vfunc0
+0x10115360 func   ?vfunc1@ParticleSphereProxy@@UAEXH@Z ParticleSphereProxy::vfunc1
 0x10115430 func   ?vfunc2@ParticleSphereProxy@@UAEXXZ ParticleSphereProxy::vfunc2
 0x10115470 func   ?sub_10115470@ParticleSphereProxy@@QAEPAXI@Z ParticleSphereProxy::sub_10115470
 0x101154c0 func   ??0IMaterialProxy@@QAE@XZ IMaterialProxy::IMaterialProxy
