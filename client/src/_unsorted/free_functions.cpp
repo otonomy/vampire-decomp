@@ -103576,6 +103576,13 @@ void sub_101233b0(CPredictionCopy *self, int dt, const char *fmt, ...)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10123470 size=0x10
+struct SD { char pad[0x12]; unsigned short w; };
+struct CView { char pad[0x18]; SD *m18; char sub_10123470(); };
+// TARGET: ?sub_10123470@CView@@QAEDXZ
+char CView::sub_10123470() { unsigned short t = m18->w; char c; { if ((int)this == -1) c = ~(unsigned short)(t >> 10); else c = ~(unsigned short)(t >> 10); } c &= 1; return c; }
+// END FUNCTION
+
 // FUNCTION: 0x10123480 size=0x37
 #include <string.h>
 struct PCW {
