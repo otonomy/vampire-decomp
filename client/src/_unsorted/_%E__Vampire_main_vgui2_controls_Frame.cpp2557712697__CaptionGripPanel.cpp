@@ -171,3 +171,9 @@ void CaptionGripView::sub_101b7af0(int dx, int dy)
 	m_frame->sub_101a9890(newX, newY);
 }
 // END FUNCTION
+
+// FUNCTION: 0x101b8070 size=0x1e
+#include "CaptionGripPanel.h"
+CaptionGripPanel *pcd_emit_101b8070(vgui2::Panel *p) { return new CaptionGripPanel(p); }
+// TARGET: ??_GCaptionGripPanel@@UAEPAXI@Z
+// END FUNCTION
