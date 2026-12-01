@@ -11,6 +11,7 @@ public:
 	QuestLogPanel();
 	virtual ~QuestLogPanel();
 	void sub_10188730();
+	void sub_10189140();
 	int sub_10189990(int);
 	static void operator delete(void *pMem) { free(pMem); }
 	void sub_101892d0(int);
