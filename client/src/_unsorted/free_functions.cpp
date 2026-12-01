@@ -53671,6 +53671,35 @@ bool __fastcall sub_100967e0(AnimView *p, int, int index)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10096830 size=0x6d
+#include "C_BaseAnimating.h"
+#include "StudioHdr.h"
+
+extern PoseDesc1008fa70 *sub_1008d9d0(StudioHdr *hdr, int seq);
+
+PoseDesc1008fa70 *C_BaseAnimating::sub_10096830(int iSequence)
+{
+	for (int i = -1; i < 2; i++)
+	{
+		StudioHdr *pStudioHdr = (StudioHdr *)sub_1008f900(i);
+		if (pStudioHdr)
+		{
+			PoseDesc1008fa70 *pSeq = sub_1008d9d0(pStudioHdr, iSequence);
+			if (pSeq)
+				return pSeq;
+
+			int nSeq;
+			if (pStudioHdr->m_nIncludeModels != 0)
+				nSeq = pStudioHdr->IncludeModel(pStudioHdr->m_nIncludeModels)[-1].m_nBase + pStudioHdr->IncludeModel(pStudioHdr->m_nIncludeModels)[-1].m_nCount;
+			else
+				nSeq = pStudioHdr->m_nLocalSeq;
+			iSequence -= nSeq;
+		}
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100968a0 size=0x26e
 #include "C_BaseAnimating.h"
 #include "vector.h"
