@@ -145102,6 +145102,70 @@ void CharEditPanel::sub_10172380(void *panel, int a2, int a3, int a4, int a5, in
 }
 // END FUNCTION
 
+// FUNCTION: 0x10172490 size=0x1c8
+#include "vgui2__Label.h"
+#include <stdio.h>
+
+extern int sub_100cd0f0();
+extern int sub_100cd100();
+extern char g_102de300[];
+#define XRES(x) ((x) * (sub_100cd100() * 0.0009765625))
+#define YRES(y) ((y) * (sub_100cd0f0() * 0.0013020833333333333))
+
+struct Color_10172490 { unsigned int rgba; Color_10172490() {} };
+
+struct IScheme_10172490
+{
+	virtual void v0() = 0;
+	virtual int v1(int, int) = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual Color_10172490 GetColor(const char *colorName) = 0;
+};
+
+#define F10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct LabelColorView_10172490
+{
+	F10(A) F10(B) F10(C) F10(D) F10(E)
+	virtual void SetBgColor(Color_10172490 c);
+	virtual void SetFgColor(Color_10172490 c);
+	F10(G) virtual void H0(); virtual void H1();
+	F10(I) F10(J) F10(K) F10(L) F10(M)
+	virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+	virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8();
+	virtual void v123(int, int);
+};
+
+struct CUnknown101a9950 { void sub_101a9950(int, int, int, int); };
+struct Obj_101ac830 { IScheme_10172490 *sub_101ac830(); };
+
+struct CScorePanelView_10172490 { char pad[0x10]; Obj_101ac830 base;
+	void sub_10172490(vgui2::Label **out, int font, int count, int x, int y, int w, int h, int step, int f, const char *name); };
+
+void CScorePanelView_10172490::sub_10172490(vgui2::Label **out, int font, int count, int x, int y, int w, int h, int step, int f, const char *name)
+{
+	IScheme_10172490 *pScheme = base.sub_101ac830();
+	for (int i = 0; i < count; i++) {
+		char buf[0x20];
+		sprintf(buf, "%s%d", name, i);
+		void *mem = vgui2::Panel::operator new(0xb8);
+		vgui2::Label *l = mem ? new (mem) vgui2::Label((vgui2::Panel *)(this ? &base : 0), buf, buf) : 0;
+		out[i] = l;
+		l->vfunc118(font);
+		l->vfunc108(g_102de300);
+		l->vfunc63(0);
+		((LabelColorView_10172490 *)l)->SetFgColor(pScheme->GetColor("TitleText"));
+		((LabelColorView_10172490 *)l)->SetBgColor(pScheme->GetColor("GhostControlBG"));
+		l->vfunc111(3);
+		int cx = x + i * step;
+		((CUnknown101a9950 *)l)->sub_101a9950((int)XRES(cx), (int)YRES(y), (int)XRES(w), (int)YRES(h));
+		((LabelColorView_10172490 *)l)->v123(0, pScheme->v1(f, 0));
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10172850 size=0x29
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
