@@ -72573,6 +72573,21 @@ int sub_100cd140( int index )
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cd160 size=0x5f
+float sub_100cd160(float a, float b)
+{
+    float d = a - b;
+    if (a > b) {
+        while (d >= 180.0f)
+            d -= 360.0f;
+    } else {
+        while (d <= -180.0f)
+            d += 360.0f;
+    }
+    return d;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cd1c0 size=0x1d
 namespace lifted {
 int __stdcall sub_100cd1f0(int);
