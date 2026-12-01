@@ -1015,6 +1015,23 @@ void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, int n, int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003cd80 size=0x4c
+#include "CTempEnts.h"
+
+int CTempEnts::vfunc3()
+{
+	int i;
+	for (i = 0; i < 500 - 1; i++) {
+		*(C_LocalTempEntity **)((char *)&m_TempEnts[i] + 0x7a8) = &m_TempEnts[i + 1];
+		m_TempEnts[i].vfunc143(0, 0);
+	}
+	*(C_LocalTempEntity **)((char *)&m_TempEnts[500 - 1] + 0x7a8) = 0;
+	m_pFreeTempEnts = m_TempEnts;
+	m_pHead = 0;
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003cfe0 size=0x278
 #define PCD_LPF_CTOR
 #include "CTempEnts.h"
