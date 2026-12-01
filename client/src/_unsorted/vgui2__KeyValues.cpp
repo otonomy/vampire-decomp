@@ -289,6 +289,27 @@ const char *KeyValues::vfunc11(const char *keyName, const char *defaultValue)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b65d0 size=0x6a
+#include <stdlib.h>
+#include <string.h>
+#include "vgui2__KeyValues.h"
+
+void vgui2::KeyValues::vfunc14(const char *keyName, const char *value)
+{
+	KeyValues *dat = vfunc4(keyName, true);
+	if (dat)
+	{
+		free(dat->m_pName);
+		if (!value)
+			value = "";
+		int len = strlen(value);
+		dat->m_pName = malloc(len + 1);
+		memcpy(dat->m_pName, value, len + 1);
+		dat->m_unk10 = 1;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b6640 size=0x21
 #include "vgui2__KeyValues.h"
 namespace lifted {
