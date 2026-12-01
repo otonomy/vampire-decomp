@@ -12046,6 +12046,7 @@
 0x101e4e34 vtable ??_7C_OccultRegen@@6BIClientRenderable@@@ C_OccultRegen::vftable
 0x101e4e8c vtable ??_7C_OccultRegen@@6B@ C_OccultRegen::vftable
 0x101e527c vtable ??_7C_ParticleStorm@@6BIPrototypeAppEffect@@@ C_ParticleStorm::vftable
+0x101e528c data   ??_7C_ParticleStorm@@6BC_BaseParticleEntity@@@ ??_7C_ParticleStorm@@6BC_BaseParticleEntity@@@
 0x101e528c vtable ??_7C_ParticleStorm@@6BIParticleEffect@@@ C_ParticleStorm::vftable
 0x101e52b0 vtable ??_7C_ParticleStorm@@6BIClientThinkable@@@ C_ParticleStorm::vftable
 0x101e52c4 vtable ??_7C_ParticleStorm@@6BIClientCollideable@@@ C_ParticleStorm::vftable
