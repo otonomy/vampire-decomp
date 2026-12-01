@@ -1383,6 +1383,20 @@ int sub_10003d80()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10003de0 size=0x5a
+#include "C_OccultRegen.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_OccultRegen; its ClientClass's initializer stores its address
+IClientNetworkable *_C_OccultRegen_CreateObject(int entnum, int serialNum)
+{
+	C_OccultRegen *pRet = new C_OccultRegen;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10003ea0 size=0xad
 #include "RecvTable.h"
 extern RecvTable g_102decf0;
