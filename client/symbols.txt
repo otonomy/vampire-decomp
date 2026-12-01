@@ -7654,6 +7654,7 @@
 0x10134fa0 func   ?sub_10134fa0@CAutoGameSystem@@QAEPAXI@Z CAutoGameSystem::sub_10134fa0
 0x10135100 func   ?sub_10135100@@YAHXZ sub_10135100
 0x101351e0 func   ?vfunc1@?$CUtlVectorDataOps@V?$CUtlVector@HV?$CUtlMemory@H@@@@$03@@UAEXPAUSaveRestoreFieldInfo_t@@PAVIRestore@@@Z CUtlVectorDataOps<CUtlVector<int,CUtlMemory<int> >,4>::vfunc1
+0x101352b0 func   ?vfunc3@?$CUtlVectorDataOps@V?$CUtlVector@HV?$CUtlMemory@H@@@@$03@@UAEXPAUSaveRestoreFieldInfo_t@@@Z CUtlVectorDataOps<CUtlVector<int,CUtlMemory<int> >,4>::vfunc3
 0x101352c0 func   ?sub_101352c0@@YG_NPAPAUS_101352c0@@@Z sub_101352c0
 0x101352e0 func   ?sub_101352e0@CUtlVector4@@QAEXHH@Z CUtlVector4::sub_101352e0
 0x10135310 func   ?sub_10135310@UtlVec8@@QAEXHH@Z UtlVec8::sub_10135310
