@@ -90454,6 +90454,51 @@ void sub_100f9920(DXTColorBGRA8888 *pOutputImage, DXTColBlock *pColorBlock, int 
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f9a00 size=0x120
+struct DXTColorRGB888 { unsigned char r, g, b; };
+struct DXTColorBGRA8888 { unsigned char b, g, r, a; };
+struct DXTColBlock { unsigned short col0; unsigned short col1; unsigned char row[4]; };
+
+// TARGET: sub_100f9a00
+void __cdecl sub_100f9a00(DXTColorRGB888 *pOut, DXTColBlock *pColorBlock, int width, DXTColorBGRA8888 *col_0, DXTColorBGRA8888 *col_1, DXTColorBGRA8888 *col_2, DXTColorBGRA8888 *col_3)
+{
+	unsigned long bits;
+	int r, n;
+	const unsigned long masks[] = { 3 << 0, 3 << 2, 3 << 4, 3 << 6 };
+	const int shift[] = { 0, 2, 4, 6 };
+	for (r = 0; r < 4; r++, pOut += width - 4)
+	{
+		for (n = 0; n < 4; n++)
+		{
+			bits = pColorBlock->row[r] & masks[n];
+			bits >>= shift[n];
+			switch (bits)
+			{
+			case 0:
+				pOut->r = col_0->r; pOut->g = col_0->g; pOut->b = col_0->b;
+				pOut++;
+				break;
+			case 1:
+				pOut->r = col_1->r; pOut->g = col_1->g; pOut->b = col_1->b;
+				pOut++;
+				break;
+			case 2:
+				pOut->r = col_2->r; pOut->g = col_2->g; pOut->b = col_2->b;
+				pOut++;
+				break;
+			case 3:
+				pOut->r = col_3->r; pOut->g = col_3->g; pOut->b = col_3->b;
+				pOut++;
+				break;
+			default:
+				pOut++;
+				break;
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f9b20 size=0x120
 struct DXTColBlock
 {
