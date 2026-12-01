@@ -18300,6 +18300,57 @@ void sub_10029e70(CLinkElem *pBase, CLinkElem *pNode)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10029eb0 size=0x183
+#include "Vector.h"
+#include "ConVar.h"
+struct CLinkElem;
+struct SparkParticle
+{
+	int state;
+	float age;
+	Vector pos;
+	Vector vel;
+	int m20, m24;
+	void *m28;
+	void *m2c;
+	int m30, m34;
+	int m38;
+	int m3c;
+};
+extern ConVar *g_102ea504;
+extern ConVar *g_102ea4bc;
+extern ConVar *g_102ea474;
+void sub_10029e70(CLinkElem *, CLinkElem *);
+int sub_10029c60(Vector, Vector, Vector *, void **, void **, int *);
+extern "C" double pow(double, double);
+#pragma intrinsic(pow)
+// TARGET: sub_10029eb0
+void sub_10029eb0(CLinkElem *owner, SparkParticle *p, float dt)
+{
+	p->age += dt;
+	if (p->state != 1)
+		return;
+	float limit = g_102ea504->vfunc1() ? 0.0f : g_102ea504->m_fValue;
+	if (limit < p->age) {
+		p->state = 4;
+		sub_10029e70(owner, (CLinkElem *)p);
+		return;
+	}
+	float fric = g_102ea4bc->vfunc1() ? 0.0f : g_102ea4bc->m_fValue;
+	float factor = (float)pow(fric, dt);
+	p->vel.x *= factor;
+	p->vel.y *= factor;
+	p->vel.z *= factor;
+	float grav = g_102ea474->vfunc1() ? 0.0f : g_102ea474->m_fValue;
+	p->vel.z -= grav * dt;
+	{ Vector end;
+	p->state = sub_10029c60(p->pos, p->vel * dt + p->pos, &end, &p->m28, &p->m2c, &p->m38);
+	p->pos = end; }
+	if (p->state != 1)
+		sub_10029e70(owner, (CLinkElem *)p);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002a040 size=0x33
 void sub_10029eb0(int *base, int *entry, int arg);
 
