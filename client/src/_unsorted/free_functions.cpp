@@ -158467,6 +158467,19 @@ void sub_1018d5f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018d600 size=0x1f
+#include "CVProfile.h"
+
+extern CVProfile *g_101e3138;
+
+void sub_1018d600()
+{
+	CVProfile *prof = g_101e3138;
+	prof->m_pRoot->Reset();
+	prof->m_nFrames = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018d670 size=0xb
 namespace lifted {
 extern char g_1018d680;
