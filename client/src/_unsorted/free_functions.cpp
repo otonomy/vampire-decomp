@@ -168459,6 +168459,85 @@ int CUnknown101b9d60::sub_101b9d60(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ba270 size=0x1a7
+#include "vgui2__TextImage.h"
+
+#define V1(n) virtual void n();
+struct ISurf_101ba270
+{
+	V1(a0) V1(a1) V1(a2) V1(a3) V1(a4) V1(a5) V1(a6) V1(a7) V1(a8) V1(a9)
+	V1(b0) V1(b1) V1(b2) V1(b3) V1(b4) V1(b5) V1(b6) V1(b7) V1(b8) V1(b9)
+	V1(c0) V1(c1) V1(c2) V1(c3) V1(c4) V1(c5) V1(c6) V1(c7) V1(c8) V1(c9)
+	V1(d0) V1(d1) V1(d2) V1(d3) V1(d4) V1(d5) V1(d6) V1(d7) V1(d8) V1(d9)
+	V1(e0) V1(e1) V1(e2) V1(e3) V1(e4) V1(e5) V1(e6) V1(e7) V1(e8) V1(e9)
+	V1(f0) V1(f1) V1(f2) V1(f3) V1(f4) V1(f5) V1(f6) V1(f7) V1(f8) V1(f9)
+	V1(g0) V1(g1) V1(g2) V1(g3)
+	virtual void GetCharABCwide(int font, int ch, int *a, int *b, int *c);	// slot 64
+	virtual int GetCharacterWidth(int font, int ch);	// slot 65
+};
+ISurf_101ba270 *sub_101ac8d0();
+
+void vgui2::TextImage::sub_101ba270(unsigned short *tempText, int stringLength)
+{
+	int wide, tall;
+	vfunc33(&wide, &tall, (int)m_pText);
+	if (m_unk28 < wide)
+	{
+		int ellipsisW = 3 * sub_101ac8d0()->GetCharacterWidth(vfunc31(), '.');
+		int i = stringLength - 1;
+		bool ok = true;
+		while (wide + ellipsisW > m_unk28)
+		{
+			if (i < 0)
+			{
+				ok = false;
+				break;
+			}
+			int cw = 0;
+			int a, b, c;
+			if (tempText[i] != '&')
+			{
+				sub_101ac8d0()->GetCharABCwide(vfunc31(), tempText[i], &a, &b, &c);
+				cw = a + b + c;
+			}
+			else if (i > 1 && tempText[i - 1] == '&')
+			{
+				sub_101ac8d0()->GetCharABCwide(vfunc31(), tempText[i], &a, &b, &c);
+				cw = a + b + c;
+				i--;
+			}
+			wide -= cw;
+			if (wide < 0)
+			{
+				ok = false;
+				break;
+			}
+			i--;
+		}
+		if (i < 0)
+			i = 0;
+		if (!ok)
+			return;
+		if (i == 0)
+		{
+			if (tempText[0] == '&' && tempText[1] == '&')
+				i = 2;
+			else
+				i = 1;
+		}
+		if (i == 1)
+		{
+			if (tempText[0] == '&' || tempText[0] == ' ')
+				i = 2;
+		}
+		tempText[i + 3] = 0;
+		tempText[i] = '.';
+		tempText[i + 1] = '.';
+		tempText[i + 2] = '.';
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bade0 size=0x8
 namespace lifted {
 struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23(); virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27(); virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35(); virtual void u36(); virtual void u37(); virtual void u38(); virtual void u39(); virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43(); virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47(); virtual void u48(); virtual void u49(); virtual void u50(); virtual void u51(); virtual void u52(); virtual void u53(); virtual void u54(); virtual void u55(); virtual void u56(); virtual void u57(); virtual void u58(); virtual void u59(); virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63(); virtual void u64(); virtual void u65(); virtual void u66(); virtual void u67(); virtual void u68(); virtual void u69(); virtual void u70(); virtual void u71(); virtual void u72(); virtual void u73(); virtual void u74(); virtual void u75(); virtual void u76(); virtual void u77(); virtual void u78(); virtual void u79(); virtual void u80(); virtual void u81(); virtual void u82(); virtual void u83(); virtual void u84(); virtual void u85(); virtual void u86(); virtual void u87(); virtual void u88(); virtual void u89(); virtual void u90(); virtual void u91(); virtual void u92(); virtual void u93(); virtual void u94(); virtual void u95(); virtual void u96(); virtual void u97(); virtual void u98(); virtual void u99(); virtual void u100(); virtual void u101(); virtual void u102(); virtual void u103(); virtual void u104(); virtual void u105(); virtual void u106(); virtual void u107(); virtual void u108(); virtual void u109(); virtual void u110(); virtual void u111(); virtual void u112(); virtual void u113(); virtual void u114(); virtual void u115(); virtual void u116(); virtual void u117(); virtual void u118(); virtual void u119(); virtual void u120(); virtual void u121(); virtual void u122(); virtual void u123(); virtual void u124(); virtual void u125(); virtual void u126(); virtual void u127(); virtual void u128(); virtual void u129(); virtual void u130(); virtual void u131(); virtual void u132(); virtual void u133(); virtual void u134(); virtual void u135(); virtual void u136(); virtual void u137(); virtual void u138(); virtual void u139(); virtual void u140(); virtual void u141(); virtual void u142(); virtual void u143(); virtual void u144(); virtual void u145(); virtual void u146(); virtual void u147(); virtual void u148(); virtual void u149(); virtual void u150(); virtual void u151(); virtual void u152(); virtual void u153(); virtual void u154(); virtual void u155(); virtual void u156(); virtual void u157(); virtual void u158(); virtual void u159(); virtual void u160(); virtual void u161(); virtual void u162(); virtual void u163(); virtual void u164(); virtual void u165(); virtual int f166(); };
