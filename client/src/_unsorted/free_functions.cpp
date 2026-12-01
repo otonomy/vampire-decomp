@@ -148848,6 +148848,26 @@ void sub_10174450(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10174470 size=0x49
+#include "CharEditPanel.h"
+#include "vgui2__Label.h"
+struct VisView_ {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual bool IsVisible();
+};
+void CharEditPanel::sub_10174470(const char *text)
+{
+	if (((VisView_ *)((char *)this + 0x10))->IsVisible())
+	{
+		vgui2::Label *label = (vgui2::Label *)((char *)this + 0x1bc);
+		label->vfunc108(text);
+		((vgui2::Panel *)((char *)this + 0x104))->vfunc21(1);
+		label->vfunc21(1);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101744c0 size=0xa9
 #include "CharEditCharPanel.h"
 
