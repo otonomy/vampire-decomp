@@ -145654,6 +145654,87 @@ void CUnknown1006c7d0::sub_1015ff70()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015ffa0 size=0x151
+#include "CVDmg_t.h"
+#include <stdio.h>
+
+#define SV(n) virtual void s##n();
+struct CInvKV
+{
+	SV(0) SV(1) SV(2) SV(3) SV(4) SV(5) SV(6) SV(7) SV(8) SV(9)
+	virtual int GetInt(const char *pszKey, int nDefault);
+	virtual float GetFloat(const char *pszKey, float fDefault);
+	SV(12)
+	virtual const char *GetString(const char *pszKey, const char *pszDefault);
+};
+
+struct CPooledStringX
+{
+	int m_iString;
+	CPooledStringX() {}
+};
+
+CPooledStringX sub_1015f7e0(CInvKV *pKV, const char *pszKey);
+CPooledStringX sub_1015f810(CInvKV *pKV);
+extern char g_102de300[];
+
+class CTraitDef_1015ffa0
+{
+public:
+	void *m_pVtbl;
+	int m_iInternalName;
+	int m_i08;
+	int m_nFlags;
+	int m_nCount;
+	float *m_pValues;
+	CVDmgBlock16_t m_dep;
+
+	bool sub_1015ffa0(CInvKV *pKV, const CVDmgBlock16_t *pDefault);
+};
+
+// TARGET: CTraitDef_1015ffa0::sub_1015ffa0
+bool CTraitDef_1015ffa0::sub_1015ffa0(CInvKV *pKV, const CVDmgBlock16_t *pDefault)
+{
+	if (!pKV)
+		return true;
+	m_iInternalName = sub_1015f7e0(pKV, "InternalName").m_iString;
+	m_i08 = sub_1015f810(pKV).m_iString;
+	const char *pszDep = pKV->GetString("TraitDependency", g_102de300);
+	if (!*pszDep)
+	{
+		if (pDefault)
+			m_dep = *pDefault;
+		else
+			m_dep.sub_10160670();
+	}
+	else
+		m_dep.sub_101608a0(pszDep);
+	if (pKV->GetInt("Clamping", 0))
+		m_nFlags |= 1;
+	char key[32];
+	const char *s;
+	do {
+		sprintf(key, "%d", m_nCount);
+		s = pKV->GetString(key, g_102de300);
+		if (!*s)
+			break;
+		m_nCount++;
+	} while (*s);
+	if (m_nCount > 0)
+	{
+		m_pValues = new float[m_nCount];
+		int n = 0;
+		for (int i = 0; n < m_nCount; i++)
+		{
+			sprintf(key, "%d", i);
+			if (*pKV->GetString(key, g_102de300))
+				m_pValues[n++] = pKV->GetFloat(key, 3.4028235e38f);
+		}
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10160100 size=0x53
 struct CFloatTable1006c9d0 {
 	char m_pad[0xc];
