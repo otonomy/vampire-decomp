@@ -5344,6 +5344,7 @@
 0x100cc040 func   ?sub_100cc040@S100cc040@@QAEXXZ S100cc040::sub_100cc040
 0x100cc070 func   ?sub_100cc070@@YAHH@Z sub_100cc070
 0x100cc2e0 func   ?sub_100cc2e0@@YAXH@Z sub_100cc2e0
+0x100cc4a0 func   ?sub_100cc4a0@@YAXXZ sub_100cc4a0
 0x100cc560 func   ?sub_100cc560@@YAXXZ sub_100cc560
 0x100cc570 func   ?sub_100cc570@@YAXXZ sub_100cc570
 0x100cc620 func   ?sub_100cc620@@YAHXZ sub_100cc620

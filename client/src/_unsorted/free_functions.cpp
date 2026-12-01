@@ -71680,6 +71680,29 @@ void sub_100cc2e0(int elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cc4a0 size=0xbc
+#include "CClientEntityList.h"
+#include "C_BaseEntity.h"
+CClientEntityList *sub_1009e230();
+void sub_100cc4a0()
+{
+	CBaseHandle h = cl_entitylist->FirstHandle();
+	do
+	{
+		if (!h.IsValid())
+			return;
+		C_BaseEntity *ent = sub_1009e230()->sub_100d0dc0(h);
+		if (ent)
+		{
+			ent->vfunc77();
+			ent->vfunc61();
+		}
+		CBaseHandle n = sub_1009e230()->NextHandle(h);
+		h = n;
+	} while (true);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cc560 size=0x1
 void sub_100cc560()
 {
