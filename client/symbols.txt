@@ -3854,6 +3854,7 @@
 0x10081850 func   ?sub_10081850@CBeamSegDraw@@QAEXABVVector@@@Z CBeamSegDraw::sub_10081850
 0x10081b90 func   ?sub_10081b90@CBeamSegDraw@@QAEXXZ CBeamSegDraw::sub_10081b90
 0x10081cd0 func   ?sub_10081cd0@@YAPAVCSpriteHandle@@PBDHH@Z sub_10081cd0
+0x10081d70 func   ?sub_10081d70@@YAXPAXABVVector@@MPBM@Z sub_10081d70
 0x10082200 func   ?sub_10082200@@YAXPAVIClientEntity@@PAVCSpriteHandle@@ABVVector@@MMHHHHH222@Z sub_10082200
 0x100825b0 func   ?sub_100825b0@@YAXPAVCSpriteHandle@@ABVVector@@MHHHH111@Z sub_100825b0
 0x10082a50 func   ?sub_10082a50@@YAXABVVector@@MMUcolor32@@@Z sub_10082a50
