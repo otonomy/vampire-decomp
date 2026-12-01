@@ -1436,6 +1436,41 @@ bool C_BaseAnimating::vfunc57(int index, int arg2, int arg3)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10095fc0 size=0x99
+#include "C_BaseAnimating.h"
+#include "engineclient.h"
+
+struct IViewRender95fc0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20();
+	virtual void *vfunc21();
+};
+extern IViewRender95fc0 *g_102d43d8;
+
+int C_BaseAnimating::Renderable_vfunc10(int flags, int a1)
+{
+	int drawn = 0;
+	if (flags & 1)
+	{
+		modelrender->vfunc3(g_102d43d8->vfunc21());
+		int skin = *(int *)((char *)this + 0x55c);
+		drawn = modelrender->vfunc2(flags, this,
+			*(unsigned short *)((char *)this + 0x164),
+			*(const void **)((char *)this + 0x40),
+			GetRenderOrigin(), GetRenderAngles(),
+			skin, *(int *)((char *)this + 0x560),
+			(const Vector *)a1);
+		modelrender->vfunc3(0);
+	}
+	*(int *)((char *)this + 0x74) &= ~0x400;
+	return drawn;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100965d0 size=0x72
 #include "C_BaseAnimating.h"
 
