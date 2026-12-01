@@ -26623,6 +26623,23 @@ void MeshDim::sub_100421f0(int type, int value)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100422e0 size=0x4e
+#include "CMeshBuilder.h"
+
+void CMeshBuilder::sub_100422e0()
+{
+	m_i98 = 0;
+	m_nIndexCount = 0;
+	m_a8 = m_unk40[1];
+	m_ac = m_unk40[4];
+	m_b0 = m_unk40[7];
+	m_b4 = m_unk40[8];
+	m_b8 = m_unk40[9];
+	m_bc = m_unk40[10];
+	m_c0 = m_unk40[5];
+}
+// END FUNCTION
+
 // FUNCTION: 0x10042330 size=0x37
 struct Obj10042330 { char pad[0xc0]; unsigned long *m_pc0; void sub_10042330(unsigned char r, unsigned char g, unsigned char b); };
 // TARGET: Obj10042330::sub_10042330
