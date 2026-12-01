@@ -187,3 +187,24 @@ C_BaseGrenade *pcd_emit_1007f1e0(const C_BaseGrenade &other) { return new C_Base
 
 // TARGET: ??_GC_BaseGrenade@@UAEPAXI@Z
 // END FUNCTION
+
+// FUNCTION: 0x1007f200 size=0x55
+#include "C_BaseGrenade.h"
+
+inline const CBaseHandle &CBaseHandle::Set(const IHandleEntity *pEntity)
+{
+	if (pEntity)
+		m_Index = ((IHandleEntity *)pEntity)->vfunc1()[0];
+	else
+		m_Index = 0xffffffff;
+	return *this;
+}
+
+C_BaseGrenade::C_BaseGrenade()
+{
+	m_hThrower.Set(0);
+	m_bIsLive = false;
+	m_flDetonateTime = 0;
+	m_DmgRadius = 100.0f;
+}
+// END FUNCTION
