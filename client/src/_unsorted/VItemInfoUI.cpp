@@ -93,3 +93,11 @@ void VItemInfoUI::sub_10186890()
 // FUNCTION: 0x101869a0 size=0x1
 void sub_101869a0() {}
 // END FUNCTION
+
+// FUNCTION: 0x101869d0 size=0x21
+#include "VItemInfoUI.h"
+bool VItemInfoUI::vfunc9()
+{
+	return CHudElement::sub_100f05b0() && m_b420;
+}
+// END FUNCTION
