@@ -35949,6 +35949,31 @@ void sub_10064cf0(bool flag, float t)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10064d50 size=0x7d
+struct SEnt { int m_unk0[33]; void *m_unk84; };
+class CHUDSprite;
+extern void *g_103eef38, *g_103eef00, *g_103eef98;
+extern CHUDSprite *g_103eef4c[4];
+void sub_10065050(int);
+void sub_10064d50(SEnt *a, SEnt *b, SEnt *c)
+{
+	g_103eef38 = 0;
+	g_103eef00 = 0;
+	g_103eef98 = 0;
+	if (a) {
+		g_103eef38 = a->m_unk84;
+		g_103eef98 = a->m_unk84;
+		if (b)
+			g_103eef00 = b->m_unk84;
+		if (c)
+			g_103eef98 = c->m_unk84;
+	}
+	for (int i = 0; i < 4; i++)
+		g_103eef4c[i] = 0;
+	sub_10065050(2);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10064dd0 size=0x14
 namespace lifted {
 extern char g_103eee59;
