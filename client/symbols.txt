@@ -2948,6 +2948,7 @@
 0x1004d300 func   ?sub_1004d300@CBloodBar@@QAEXXZ CBloodBar::sub_1004d300
 0x1004d390 func   ?vfunc114@CBloodBar@@UAEHH@Z CBloodBar::vfunc114
 0x1004d3c0 func   ?vfunc115@CBloodBar@@UAEHH@Z CBloodBar::vfunc115
+0x1004d3f0 func   ?sub_1004d3f0@GridView_1004d3f0@@QAEXH@Z GridView_1004d3f0::sub_1004d3f0
 0x1004d410 func   ?sub_1004d410@@YGXHH@Z sub_1004d410
 0x1004d420 func   ?sub_1004d420@XKey30@@QAEXD@Z XKey30::sub_1004d420
 0x1004d460 func   ?sub_1004d460@CBloodBar@@QAEXXZ CBloodBar::sub_1004d460

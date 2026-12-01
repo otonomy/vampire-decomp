@@ -29941,6 +29941,19 @@ void CBloodBar::sub_1004d300()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004d3f0 size=0x18
+struct GridView_1004d3f0
+{
+	void sub_1004d410(int col, int row);
+	void sub_1004d3f0(int index);
+};
+
+void GridView_1004d3f0::sub_1004d3f0(int index)
+{
+	sub_1004d410(index % 5, index / 5);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004d410 size=0x3
 void __stdcall sub_1004d410(int a0, int a1)
 {
