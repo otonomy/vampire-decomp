@@ -1,6 +1,95 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10134110 size=0xe5
+extern "C" __declspec(dllimport) void *__cdecl Plat_Realloc(void *, int);
+extern "C" __declspec(dllimport) void *__cdecl Plat_Alloc(int);
+extern "C" void *__cdecl memmove(void *, const void *, unsigned int);
+
+struct CUnknown10133c80 {
+	char pad[0x24];
+	int m_unk24;
+	char pad2[0x14];
+	int m_unk3c;
+	void sub_10133c80();
+};
+
+#pragma auto_inline(off)
+void CUnknown10133c80::sub_10133c80()
+{
+	m_unk24 = 0;
+}
+#pragma auto_inline(on)
+
+struct VCmd : CUnknown10133c80 {
+	void sub_10133980(float, float);
+	void sub_10133960(float, float);
+	void sub_10133c90();
+};
+
+struct VVec {
+	VCmd **m_pMemory;
+	int m_alloc;
+	int m_grow;
+	int m_size;
+	VCmd **m_pElems;
+};
+
+struct VSelf {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(VCmd *);
+	int m_unk04;
+	int m_unk08;
+	VVec m_vec;
+	void sub_10134110(VCmd *cmd, float a, float b);
+};
+
+// TARGET: VSelf::sub_10134110
+void VSelf::sub_10134110(VCmd *cmd, float a, float b)
+{
+	cmd->sub_10133c80();
+	cmd->sub_10133980(a, 0);
+	cmd->sub_10133960(b, 0);
+
+	if (cmd->m_unk3c) {
+		v4(cmd);
+		return;
+	}
+
+	int elem = m_vec.m_size;
+	if (m_vec.m_size + 1 > m_vec.m_alloc) {
+		if (m_vec.m_grow != -1) {
+			int need = m_vec.m_size + 1;
+			if (m_vec.m_alloc < need) {
+				while (m_vec.m_alloc < need) {
+					if (m_vec.m_alloc)
+						if (m_vec.m_grow)
+							m_vec.m_alloc += m_vec.m_grow;
+						else
+							m_vec.m_alloc += m_vec.m_alloc;
+					else
+						m_vec.m_alloc = 8;
+				}
+			}
+			if (m_vec.m_pMemory)
+				m_vec.m_pMemory = (VCmd **)Plat_Realloc(m_vec.m_pMemory, m_vec.m_alloc * 4);
+			else
+				m_vec.m_pMemory = (VCmd **)Plat_Alloc(m_vec.m_alloc * 4);
+		}
+	}
+	m_vec.m_size += 1;
+	m_vec.m_pElems = m_vec.m_pMemory;
+	int numToMove = m_vec.m_size - elem - 1;
+	if (numToMove > 0)
+		memmove(&m_vec.m_pMemory[elem + 1], &m_vec.m_pMemory[elem], numToMove * 4);
+	VCmd **p = &m_vec.m_pMemory[elem];
+	if (p)
+		*p = cmd;
+
+	cmd->sub_10133c90();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10134280 size=0x5f
 #include "CSoundControllerImp.h"
 #include "Pool.h"
