@@ -117387,6 +117387,22 @@ void sub_1013ab40(CUnknown1006c1c0 *pBuf, CUnknownImgInfo *pInfo, unsigned char 
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013aba0 size=0x68
+#include "CUnknown1006c1c0.h"
+
+void sub_1013aba0(CUnknown1006c1c0 *reader, CUnknownImgInfo *info, unsigned char *out)
+{
+	for ( int i = 0; i < info->m_nCount; i++, out += 2 )
+	{
+		unsigned char *p = reader->m_pData + reader->m_nC;
+		unsigned short v = (unsigned short)((((unsigned short)(p[1] & 0x3f) | ((unsigned short)p[0] << 6)) << 5) | (unsigned short)(p[2] & 0x1f));
+		out[0] = (unsigned char)v;
+		out[1] = (unsigned char)(v >> 8);
+		reader->sub_1013cbe0(1, 4);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013ac10 size=0x6e
 #include "CUnknown1006c1c0.h"
 
