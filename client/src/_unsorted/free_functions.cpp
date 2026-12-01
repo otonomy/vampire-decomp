@@ -2425,6 +2425,17 @@ template <> int ClientClassInit<DT_WeaponRanged_Thaumaturgy::ignored>(DT_WeaponR
 }
 // END FUNCTION
 
+// FUNCTION: 0x10006d00 size=0x17
+#include "C_WeaponRanged_Targeted.h"
+
+void sub_10064cf0(bool, float);
+
+void C_WeaponRanged_Targeted::sub_10006d00()
+{
+	sub_10064cf0(*(bool *)&m_b990, m_fl994);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10006d60 size=0xd
 struct CUnknown10006d60 { void * sub_10006d60(int); };
 void * CUnknown10006d60::sub_10006d60(int a0)

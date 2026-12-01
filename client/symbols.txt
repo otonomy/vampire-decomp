@@ -270,6 +270,7 @@
 0x10006b20 func   ?ClientClassInit@@YAHPAUignored@DT_WeaponRanged_Thaumaturgy@@@Z ClientClassInit
 0x10006c70 func   ?vfunc188@C_WeaponRanged_Animalism@@UAE_NXZ C_WeaponRanged_Animalism::vfunc188
 0x10006ce0 func   ?vfunc189@C_WeaponRanged_Animalism@@UAE_NH@Z C_WeaponRanged_Animalism::vfunc189
+0x10006d00 func   ?sub_10006d00@C_WeaponRanged_Targeted@@QAEXXZ C_WeaponRanged_Targeted::sub_10006d00
 0x10006d20 func   ?vfunc167@C_WeaponRanged_Animalism@@UAEXXZ C_WeaponRanged_Animalism::vfunc167
 0x10006d60 func   ??0CBaseHandle@@QAE@ABV0@@Z CBaseHandle::CBaseHandle
 0x10006d60 func   ?sub_10006d60@CUnknown10006d60@@QAEPAXH@Z CUnknown10006d60::sub_10006d60
