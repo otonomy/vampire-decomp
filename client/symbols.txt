@@ -3754,6 +3754,7 @@
 0x1007f1d0 func   ?vfunc160@C_BaseGrenade@@UAEHH@Z C_BaseGrenade::vfunc160
 0x1007f1e0 func   ??_GC_BaseGrenade@@UAEPAXI@Z ??_GC_BaseGrenade@@UAEPAXI@Z
 0x1007f200 func   ??0C_BaseGrenade@@QAE@XZ C_BaseGrenade::C_BaseGrenade
+0x1007f260 func   ??_9@$BCFI@AE ??_9@$BCFI@AE
 0x1007f260 func   ?sub_1007f260@CUnknown1007f260@@QAEHXZ CUnknown1007f260::sub_1007f260
 0x1007f270 func   ??_GCPVSFilter@@UAEPAXI@Z ??_GCPVSFilter@@UAEPAXI@Z
 0x1007f2e0 func   ?vfunc16@C_BaseParticleEntity@@UAEHXZ C_BaseParticleEntity::vfunc16
