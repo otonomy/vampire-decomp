@@ -10,6 +10,7 @@ class CClientEntityList : public CBaseEntityList, public IClientEntityList
 public:
 	CClientEntityList();
 	void sub_100d0b40();
+	void sub_100d0cc0();
 	~CClientEntityList();
 	void *vfunc2(char);
 	class C_BaseEntity *sub_100d0dc0(CBaseHandle h);	// GetBaseEntityFromHandle
