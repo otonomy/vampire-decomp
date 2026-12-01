@@ -43466,6 +43466,17 @@ float sub_1007b150()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007b160 size=0x11
+#include "C_BaseCombatWeapon.h"
+
+void *sub_101a4770(unsigned short handle);
+
+void *C_BaseCombatWeapon::sub_1007b160()
+{
+	return sub_101a4770(*(unsigned short *)((char *)this + 0x95e));
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007b180 size=0xb4
 #include "C_BaseCombatWeapon.h"
 #include "CVDmg_t.h"
