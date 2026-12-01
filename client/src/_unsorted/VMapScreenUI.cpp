@@ -90,3 +90,7 @@ void VMapScreenUI::vfunc2()
 	sub_10187400();
 }
 // END FUNCTION
+
+// FUNCTION: 0x10187ad0 size=0x1
+void sub_10187ad0() {}
+// END FUNCTION
