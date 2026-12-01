@@ -26,7 +26,7 @@ public:
 	void sub_10181b80(int);
 	void sub_1017dbc0();
 	void sub_10182230(int, int);
-	char m_pad0[0x1f0 - sizeof(vgui2::PropertyPage)];
+	char m_pad0[0x1f0 - 0x170];
 	vgui2::Label *m_p1f0;	// the selected feat label
 	int m_n1f4;
 	int m_n1f8;

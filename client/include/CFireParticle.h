@@ -5,6 +5,6 @@
 
 class CFireParticle : public CSimpleEmitter
 {
-	char m_pad0004[0x78 - 0x4];
+	char m_pad0070[0x78 - 0x70];
 	Vector vfunc12(const SimpleParticleC_t *p, float unused);
 };
