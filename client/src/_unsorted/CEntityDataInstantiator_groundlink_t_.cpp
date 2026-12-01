@@ -204,3 +204,37 @@ void CEntityDataInstantiator<groundlink_t>::vfunc3(unsigned int instance)
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x1011e5c0 size=0xa3
+struct BucketV { int *pElems; int a; int b; int m_Size; int m_pad10; void sub_1011f140(); };
+struct VecV { BucketV *m_p; int m_Alloc; int m_Grow; int m_Num; int m_Elems; int m_Count; int m_Cap; void sub_1011f080(); void sub_1011f110(); };
+struct InstV { void *vt; VecV v; };
+extern "C" __declspec(dllimport) void Plat_Free(void *);
+extern char vt_10235b4c[];
+void *__fastcall sub_1011e5c0(InstV *self, int, int flags)
+{
+	VecV *v = &self->v;
+	int n = v->m_Num;
+	for (int i = 0; i < n; i++) {
+		BucketV *b = &v->m_p[i];
+		b->m_Size = 0;
+		b->sub_1011f140();
+		b->m_pad10 = (int)b->pElems;
+	}
+	v->sub_1011f080();
+	v->sub_1011f110();
+	v->m_Count = 0;
+	v->m_Elems = (int)v->m_p;
+	v->m_Cap = 0;
+	v->sub_1011f080();
+	v->sub_1011f110();
+	v->m_Elems = (int)v->m_p;
+	if (v->m_Grow != -1) {
+		if (v->m_p) { Plat_Free(v->m_p); v->m_p = 0; }
+		v->m_Alloc = 0;
+	}
+	*(void **)self = vt_10235b4c;
+	if (flags & 1) operator delete(self);
+	return self;
+}
+// END FUNCTION
