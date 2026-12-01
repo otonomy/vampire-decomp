@@ -18,7 +18,9 @@ public:
 	int m_i98c;
 	char m_b990;
 	char m_b991;
-	char m_pad0992[6];
+	char m_b992;
+	char m_b993;
+	float m_fl994;
 	int m_i998;
 	int m_i99c;
 	CBaseHandle m_h9a0;
