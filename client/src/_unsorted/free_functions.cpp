@@ -45766,6 +45766,23 @@ int sub_10080840(int a0, int a1, int a2, int a3, int a4, int a5)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10080960 size=0x2a
+#include "C_Beam.h"
+
+struct color32_10080960 { unsigned char r, g, b, a; };
+
+// TARGET: C_Beam::sub_10080960
+void C_Beam::sub_10080960(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
+{
+	color32_10080960 clr;
+	clr.r = r;
+	clr.g = g;
+	clr.b = b;
+	clr.a = a;
+	*(color32_10080960 *)((char *)this + 0x50) = clr;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10080990 size=0x74
 #include "C_Beam.h"
 #include "Vector.h"
