@@ -168181,6 +168181,30 @@ void vgui2::Panel::sub_101a9af0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa0a0 size=0x25
+#include "vgui2__Panel.h"
+
+struct IPanel_101ac900
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8(int vpanel, int a);
+};
+
+IPanel_101ac900 *sub_101ac900();
+
+void vgui2::Panel::sub_101aa0a0(int a)
+{
+	sub_101ac900()->vfunc8(vfunc0(), a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa220 size=0x4
 struct CUnknown101aa220 { int sub_101aa220(); };
 int CUnknown101aa220::sub_101aa220()
