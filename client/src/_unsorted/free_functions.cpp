@@ -169275,6 +169275,56 @@ PanelX *CUnknown101ac6b0::sub_101ac6b0(PanelX *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac6f0 size=0x98
+#include "vgui2__Panel.h"
+
+struct LocViewF
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5();
+	virtual void *v6(const char *);
+	virtual void v7();
+	virtual void v8(void *, char *, int);
+};
+
+struct TooltipViewF
+{
+	TooltipViewF *sub_101be500(void *owner, const char *text);
+	void sub_101be640(const char *);
+};
+
+LocViewF *sub_101ac920();
+
+void vgui2::Panel::sub_101ac6f0(const char *text)
+{
+	char buf[0x100];
+
+	if (!text)
+		return;
+
+	if (text[0] == '#')
+	{
+		void *tok = sub_101ac920()->v6(text);
+		if (tok)
+		{
+			sub_101ac920()->v8(tok, buf, 0x100);
+			text = buf;
+		}
+	}
+
+	TooltipViewF *&tip = *(TooltipViewF **)((char *)this + 0x50);
+	if (tip)
+	{
+		tip->sub_101be640(text);
+	}
+	else
+	{
+		TooltipViewF *p = (TooltipViewF *)::operator new(0x18);
+		tip = p ? p->sub_101be500(this, text) : 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac830 size=0x1d
 struct IFace_101ac830 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
