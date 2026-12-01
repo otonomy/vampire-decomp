@@ -286,6 +286,11 @@ int vgui2::Image::vfunc25()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b6c80 size=0x10
+#include "vgui2__Image.h"
+void vgui2::Image::vfunc3(Color4b c) { *(Color4b *)&m_Color = c; vfunc18(c); }
+// END FUNCTION
+
 // FUNCTION: 0x101b6c90 size=0xc
 #include "vgui2__Image.h"
 int vgui2::Image::vfunc8(int a0)
