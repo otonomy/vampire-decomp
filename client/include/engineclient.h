@@ -257,6 +257,11 @@ public:
 extern IEngineTrace *g_104a582c;
 
 // render = g_104a57e4, asked for as "VEngineRenderView008"
+// slot 0 with the SDK's bool bSort, as the brush draw 0x100b6c50 calls it (C_BaseEntity::vfunc80 forwards an int)
+struct IVRenderViewSlot0Bool
+{
+	virtual void DrawBrushModel(C_BaseEntity *, const void *, const Vector &, const QAngle &, bool);
+};
 class IVRenderView
 {
 public:
