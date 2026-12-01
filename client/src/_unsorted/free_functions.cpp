@@ -65351,6 +65351,15 @@ void List10::sub_100b9f00(unsigned short before, unsigned short elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ba000 size=0x99
+#include "CUtlLinkedList10.h"
+
+void CUtlLinkedList10::sub_100ba000(unsigned short i)
+{
+	Unlink(i);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ba0a0 size=0x1c
 struct CUnknown100ba0a0 { int sub_100ba0a0(int, int); };
 int CUnknown100ba0a0::sub_100ba0a0(int a0, int a1)
