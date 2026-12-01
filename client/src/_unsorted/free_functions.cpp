@@ -35119,6 +35119,98 @@ const char *__stdcall sub_10061c40(CKeyValuesX *kv)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10061f60 size=0x302
+#include "CSignUI.h"
+#include "CSignLabel.h"
+#include "CKeyValuesX.h"
+#include "utlvector.h"
+
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+
+char *sub_1004ba40(const char *pszFormat, ...);
+int sub_10061640(const char *pszAlignment);
+
+class SignColor
+{
+public:
+	SignColor();
+	unsigned char m_rgba[4];
+};
+SignColor sub_10061690(const char *pszRGBA);
+
+class ISignScheme
+{
+public:
+	virtual void vfunc0();
+	virtual void *vfunc1(const char *pszName);
+};
+struct Obj_101ac830
+{
+	ISignScheme *sub_101ac830();
+};
+
+struct CSignLabelData
+{
+	char pad[0xb8];
+	char *m_pszText;
+	char *m_pszFont;
+	SignColor m_TextColor;
+	SignColor m_BgColor;
+	int m_nXPos;
+	int m_nYPos;
+	int m_nWide;
+	int m_nTall;
+	int m_nAlignment;
+};
+
+void CSignUI::sub_10061f60(CKeyValuesX *pData)
+{
+	CUtlVector<CSignLabel *> *pVec = (CUtlVector<CSignLabel *> *)&m_vecA;
+	ISignScheme *pScheme = ((Obj_101ac830 *)this)->sub_101ac830();
+
+	const char *pszText = pData->sub_10128590("Text", "");
+	if (!pszText || !strlen(pszText))
+		return;
+
+	CSignLabel *pLabel;
+	{
+		void *pMem = vgui2::Panel::operator new(0xdc);
+		pLabel = pMem ? ::new (pMem, (CUtlPlacement *)0) CSignLabel(this, sub_1004ba40("SignUITextBlock%d", pVec->Count()), pszText) : 0;
+	}
+	CSignLabelData *pInfo = (CSignLabelData *)pLabel;
+
+	pInfo->m_pszText = new char[strlen(pszText) + 2];
+	Q_strncpy(pInfo->m_pszText, pszText, strlen(pszText) + 1);
+
+	pszText = sub_10061c40(pData);
+	pInfo->m_pszFont = new char[strlen(pszText) + 2];
+	Q_strncpy(pInfo->m_pszFont, pszText, strlen(pszText) + 1);
+
+	pInfo->m_nAlignment = sub_10061640(pData->sub_10128590("Alignment", "center"));
+	pInfo->m_nXPos = pData->sub_101284c0("XPos", 50);
+	pInfo->m_nYPos = pData->sub_101284c0("YPos", 50);
+	pInfo->m_nWide = pData->sub_101284c0("Wide", 200);
+	pInfo->m_nTall = pData->sub_101284c0("Tall", 200);
+	pInfo->m_TextColor = sub_10061690(pData->sub_10128590("TextRGBA", "[0,0,0,0]"));
+	pInfo->m_BgColor = sub_10061690(pData->sub_10128590("BackgroundRGBA", "[255,255,255,0]"));
+
+	{ if (*(short *)&pszText == -1) pszText = pData->sub_10128590("Image", ""); else pszText = pData->sub_10128590("Image", ""); }
+	if (strlen(pszText))
+	{
+		void *pImage = pScheme->vfunc1(pszText);
+		pLabel->vfunc123(0, (int)pImage, 0);
+		pLabel->vfunc21(1);
+	}
+
+	if (strlen(pData->sub_10128590("Columns", "")))
+		pInfo->m_nWide /= pData->sub_101284c0("Columns", 1);
+
+	pVec->AddToTail(pLabel);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10062280 size=0x1e
 struct CUnknown10062280 { char sub_10062280(char, char, char, char); };
 char CUnknown10062280::sub_10062280(char a0, char a1, char a2, char a3)
