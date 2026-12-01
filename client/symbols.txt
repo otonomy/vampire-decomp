@@ -2123,6 +2123,7 @@
 0x1002d160 func   ?sub_1002d160@Rope_1002d160@@QAEHHH@Z Rope_1002d160::sub_1002d160
 0x1002d430 func   ?sub_1002d430@CUtlMemory12@@QAEPAU1@HH@Z CUtlMemory12::sub_1002d430
 0x1002d470 func   ?sub_1002d470@UtlMem@@QAEXXZ UtlMem::sub_1002d470
+0x1002d4a0 func   ?sub_1002d4a0@HairVec36@@QAEHHHPBX@Z HairVec36::sub_1002d4a0
 0x1002d570 func   ?sub_1002d570@CUtlVector12_1002d570@@QAEHHHPBVVector@@@Z CUtlVector12_1002d570::sub_1002d570
 0x1002d620 func   ?sub_1002d620@CUtlMemory36@@QAEXH@Z CUtlMemory36::sub_1002d620
 0x1002d690 func   ?sub_1002d690@CUtlMemory12@@QAEXH@Z CUtlMemory12::sub_1002d690

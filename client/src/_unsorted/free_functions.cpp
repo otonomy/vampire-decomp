@@ -19633,6 +19633,50 @@ void UtlMem::sub_1002d470()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002d4a0 size=0xcf
+#include "C_Hairball.h"
+
+struct Element36
+{
+	Vector a, b, c;
+};
+
+class CUtlMemory36
+{
+public:
+	char *m_pMemory;
+	int m_allocationCount;
+	int m_growSize;
+	void sub_1002d620(int num);
+};
+
+extern "C" void *__cdecl memmove(void *, const void *, unsigned int);
+
+int HairVec36::sub_1002d4a0(int where, int num, const void *p)
+{
+	if (num == 0)
+		return where;
+
+	if (m_Size + num > m_alloc)
+		((CUtlMemory36 *)this)->sub_1002d620(m_Size + num - m_alloc);
+	m_Size += num;
+	m_pElements = m_pMemory;
+
+	int numToMove = m_Size - where - num;
+	if ((numToMove > 0) && (num > 0))
+		memmove(m_pMemory + (where + num) * 36, m_pMemory + where * 36, numToMove * 36);
+
+	if (p)
+	{
+		for (int i = 0; i < num; i++)
+		{
+			((Element36 *)m_pMemory)[where + i] = ((const Element36 *)p)[i];
+		}
+	}
+	return where;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002d570 size=0xab
 #include "CUtlMemory12.h"
 #include "Vector.h"
