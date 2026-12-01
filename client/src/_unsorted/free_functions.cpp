@@ -63052,6 +63052,56 @@ void sub_100b14c0(Vector *pOrigin, Vector *pForward, Vector *pRight, CRenderColo
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b15c0 size=0x118
+#include "Vector.h"
+extern float (__cdecl *g_101e31a0)(float, float);
+struct Seg { float f0, f4, f8, fc, f10, f14, f18, f1c; int f20; float f24, f28, f2c; };
+struct Key { char p0[0xc]; float len; Vector a; Vector v; char p28[0x3c]; };
+struct Prov { virtual void v0(); virtual const Vector &v1(); };
+struct Obj
+{
+	int pad0; Prov sub;
+	char pad8[0x420];
+	float f428, f42c, f430, f434, f438; int f43c;
+	char pad440[0x30];
+	Key *keys;
+	int pad474, pad478;
+	int count;
+	int pad480, pad484;
+	int f488;
+};
+// TARGET: sub_100b15c0
+void __cdecl sub_100b15c0(Vector &out, int a1, int a2, Seg *s, bool b, int a5, Obj *o)
+{
+	if (o->count < 1)
+	{
+		out = o->sub.v1();
+		return;
+	}
+	if (b)
+	{
+		s->f2c = g_101e31a0(0, (float)o->f488);
+		s->f0 *= o->f42c;
+		s->f4 *= o->f430;
+		s->f8 *= o->f434;
+		s->f10 *= o->f438;
+		s->f28 *= o->f428;
+		s->f20 = o->f43c;
+	}
+	float t = s->f2c;
+	int i;
+	for (i = 0; i < o->count - 1; i++)
+	{
+		if (t < o->keys[i].len)
+			break;
+		t -= o->keys[i].len;
+	}
+	Key &k = o->keys[i];
+	t /= k.len;
+	out = k.a + k.v * t;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b19a0 size=0xf9
 #include "ehandle.h"
 #include "CBaseHandle.h"
