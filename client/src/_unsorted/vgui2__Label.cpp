@@ -1,6 +1,17 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101b1fc0 size=0xb2
+#include "vgui2__Label.h"
+
+vgui2::Label::Label(vgui2::Panel *parent, const char *name, const char *text)
+	: vgui2::Panel(parent, name), m_unk60(0), m_unk64(0), m_unk68(0), m_unk6c(0),
+	  m_i70(0), m_i74(0), m_unk78(0), m_w7c(0), m_h80(0), m_unk84(0)
+{
+	sub_101b2160(text);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b2080 size=0x1e
 #include "vgui2__Label.h"
 
