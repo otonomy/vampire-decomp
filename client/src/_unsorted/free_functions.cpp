@@ -136532,6 +136532,25 @@ int CUnknown10154750::sub_10154750()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10154780 size=0x44
+#include "VKeyValues.h"
+
+struct VKeyValuesPool_10154780 { void sub_1010e440(void *p); };	// the pool VKeyValues are freed into
+extern VKeyValuesPool_10154780 g_105eb308;
+
+inline void VKeyValues::operator delete(void *p)
+{
+	g_105eb308.sub_1010e440(p);
+}
+
+// the constructor is compiled here only so that the compiler emits VKeyValues' vtables and
+// its scalar deleting destructor (with the virtual bases' destruction) in this object
+VKeyValues::VKeyValues(const char *pszName)
+{
+}
+// TARGET: ??_GVKeyValues@@UAEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x101547d0 size=0x8
 namespace lifted {
 struct C10153ef0 { int sub_10153ef0(); };
