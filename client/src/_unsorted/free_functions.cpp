@@ -68374,6 +68374,103 @@ template <> int ClientClassInit<DT_BaseFlex::ignored>(DT_BaseFlex::ignored *)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c3f10 size=0x188
+#include "engineclient.h"
+#include "C_BaseFlex.h"
+#include <string.h>
+
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+
+struct FlexFile
+{
+	char m_name[0x80];
+	char *m_pData;
+};
+
+struct FlexFileVec
+{
+	FlexFile **m_pMemory;
+	int m_alloc;
+	int m_grow;
+	int m_size;
+	FlexFile **m_pElements;
+
+	void sub_100c4c10(int num);
+
+	void GrowN(int num)
+	{
+		if (m_size + num > m_alloc)
+			sub_100c4c10(m_size + num - m_alloc);
+		m_size += num;
+		m_pElements = m_pMemory;
+	}
+
+	void ShiftRightN(int elem, int num)
+	{
+		int n = m_size - elem - num;
+		if (n > 0)
+			memmove(&m_pMemory[elem + num], &m_pMemory[elem], n * 4);
+	}
+
+	int AddToTail(FlexFile *pf)
+	{
+		int elem = m_size;
+		GrowN(1);
+		ShiftRightN(elem, 1);
+		FlexFile **p = &m_pMemory[elem];
+		if (p)
+			*p = pf;
+		return elem;
+	}
+};
+
+struct FlexV
+{
+	char pad[0xfb4];
+	FlexFileVec m_Files;
+};
+#define FV(this) (((FlexV *)(this))->m_Files)
+
+struct FlexData
+{
+	char pad[0xa0];
+	int numkeys;
+	int keynameindex;
+	int keymappingindex;
+	inline char *pLocalName(int i) const { return (char *)this + *(int *)((unsigned char *)this + keynameindex + i * 4); }
+	inline int &LocalToGlobal(int i) const { return *(int *)((unsigned char *)this + keymappingindex + i * 4); }
+};
+
+// TARGET: C_BaseFlex::sub_100c3f10
+char *C_BaseFlex::sub_100c3f10(const char *filename)
+{
+	int i;
+	for (i = 0; i < FV(this).m_size; i++)
+	{
+		FlexFile *f = *(FV(this).m_pMemory + i);
+		if (f && !_strcmpi(f->m_name, filename))
+			return f->m_pData;
+	}
+	int h = (int)filesystem->Open(filename, "rb", 0);
+	if (!h)
+		return 0;
+	int size = filesystem->vfunc6(h);
+	char *buf = new char[size];
+	filesystem->vfunc2(buf, size, h);
+	filesystem->Close(h);
+	FlexFile *pf = (FlexFile *)::operator new(sizeof(FlexFile));
+	strcpy(pf->m_name, filename);
+	{ if (*(short *)&filename == -1) pf->m_pData = buf; else pf->m_pData = buf; }
+	FV(this).AddToTail(pf);
+	FlexData *d = (FlexData *)pf->m_pData;
+	for (int j = 0; j < d->numkeys; j++)
+	{
+		d->LocalToGlobal(j) = sub_100c4880(d->pLocalName(j));
+	}
+	return pf->m_pData;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c4210 size=0x53
 #include "Tier1.h"
 

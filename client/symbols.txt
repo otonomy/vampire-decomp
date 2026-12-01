@@ -5075,6 +5075,7 @@
 0x100c3910 func   ??1C_BaseFlex@@UAE@XZ C_BaseFlex::~C_BaseFlex
 0x100c39b0 func   ?vfunc70@C_BaseFlex@@UAEHXZ C_BaseFlex::vfunc70
 0x100c3cd0 func   ?vfunc144@C_BaseFlex@@UAEXPAM@Z C_BaseFlex::vfunc144
+0x100c3f10 func   ?sub_100c3f10@C_BaseFlex@@QAEPADPBD@Z C_BaseFlex::sub_100c3f10
 0x100c4110 func   ?vfunc145@C_BaseFlex@@UAEXXZ C_BaseFlex::vfunc145
 0x100c4200 func   ?vfunc143@C_BaseFlex@@UAEHXZ C_BaseFlex::vfunc143
 0x100c4210 func   ?sub_100c4210@@YIXPAUAnimHolder@@HPBDPADH@Z sub_100c4210
