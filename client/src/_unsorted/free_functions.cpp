@@ -89563,6 +89563,52 @@ void CColor16_4V::sub_100f9770(const unsigned char *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f97e0 size=0x138
+struct DXTColorBGRA8888 { unsigned char b, g, r, a; };
+struct DXTColorRGBA8888 { unsigned char r, g, b, a; };
+struct DXTColBlock { unsigned short col0; unsigned short col1; unsigned char row[4]; };
+// TARGET: sub_100f97e0
+void sub_100f97e0(DXTColorRGBA8888 *pImPos, DXTColBlock *pColorBlock, int width,
+                  DXTColorBGRA8888 *col_0, DXTColorBGRA8888 *col_1,
+                  DXTColorBGRA8888 *col_2, DXTColorBGRA8888 *col_3)
+{
+	unsigned long masks[] = { 3, 12, 3 << 4, 3 << 6 };
+	int shift[] = { 0, 2, 4, 6 };
+	int r, n;
+	unsigned long bits;
+	for (r = 0; r < 4; r++, pImPos += width - 4)
+	{
+		for (n = 0; n < 4; n++)
+		{
+			bits = pColorBlock->row[r] & masks[n];
+			bits >>= shift[n];
+			switch (bits)
+			{
+			case 0:
+				pImPos->r = col_0->r; pImPos->g = col_0->g; pImPos->b = col_0->b; pImPos->a = col_0->a;
+				pImPos++;
+				break;
+			case 1:
+				pImPos->r = col_1->r; pImPos->g = col_1->g; pImPos->b = col_1->b; pImPos->a = col_1->a;
+				pImPos++;
+				break;
+			case 2:
+				pImPos->r = col_2->r; pImPos->g = col_2->g; pImPos->b = col_2->b; pImPos->a = col_2->a;
+				pImPos++;
+				break;
+			case 3:
+				pImPos->r = col_3->r; pImPos->g = col_3->g; pImPos->b = col_3->b; pImPos->a = col_3->a;
+				pImPos++;
+				break;
+			default:
+				pImPos++;
+				break;
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f9920 size=0xe0
 struct DXTColBlock
 {
