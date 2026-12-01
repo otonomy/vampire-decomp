@@ -10531,6 +10531,7 @@
 0x101afac0 func   ?vfunc143@TextEntry@vgui2@@UAEHH@Z vgui2::TextEntry::vfunc143
 0x101afad0 func   ?vfunc144@TextEntry@vgui2@@UAE_ND@Z vgui2::TextEntry::vfunc144
 0x101afae0 func   ?vfunc142@TextEntry@vgui2@@UAE_ND@Z vgui2::TextEntry::vfunc142
+0x101afaf0 func   ?sub_101afaf0@UV@@QAE_NH@Z UV::sub_101afaf0
 0x101afb30 func   ?vfunc110@TextEntry@vgui2@@UAEHXZ vgui2::TextEntry::vfunc110
 0x101afb80 func   ?vfunc111@TextEntry@vgui2@@UAEHXZ vgui2::TextEntry::vfunc111
 0x101afbf0 func   ?sub_101afbf0@TextEntry@vgui2@@QAEHXZ vgui2::TextEntry::sub_101afbf0

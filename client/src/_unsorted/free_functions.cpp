@@ -170425,6 +170425,40 @@ void vgui2::TextEntry::sub_101af9e0(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101afaf0 size=0x39
+template <class ELEMTYPE> struct Dar_101afaf0
+{
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+	int getCount() { return _count; }
+	ELEMTYPE operator[](int index)
+	{
+		if ((index < 0) || (index >= _count))
+			return 0;
+		return _data[index];
+	}
+};
+
+struct UV
+{
+	char pad[0x64];
+	Dar_101afaf0<int> m_LineBreaks;
+	bool sub_101afaf0(int index);
+};
+
+// TARGET: UV::sub_101afaf0
+bool UV::sub_101afaf0(int index)
+{
+	for (int i = 0; i < m_LineBreaks.getCount(); i++)
+	{
+		if (index == m_LineBreaks[i])
+			return true;
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101afbf0 size=0x3f
 #include "vgui2__TextEntry.h"
 struct VecView
