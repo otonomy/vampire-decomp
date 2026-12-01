@@ -28,9 +28,11 @@ public:
 	char m_c8a;
 	char m_c8b;
 	int m_unk8c;
-	int m_unk90;
-	int m_i94;
-	int m_i98;
+	// colors (4 bytes each, zeroed byte by byte by their constructor)
+	struct LColor { unsigned char c[4]; LColor() { c[0] = 0; c[1] = 0; c[2] = 0; c[3] = 0; } };
+	LColor _disabledFgColor1;	// 0x90
+	LColor _disabledFgColor2;	// 0x94
+	LColor _associateColor;	// 0x98
 	char m_pad009c[0xa4 - 0x9c];
 	Panel *m_pA4;
 	struct ISubA8 *m_pA8;
