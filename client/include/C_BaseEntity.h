@@ -43,6 +43,14 @@ class C_BaseEntity : public CBaseEntityHead
 {
 public:
 	C_BaseEntity();
+	void sub_1011d5b0();
+	void sub_100a2410(int f);
+	void sub_1011ac00();
+	void sub_1011abe0();
+	void sub_1011abf0();
+	void sub_1011ac10();
+	void sub_1011abc0();
+	void sub_100a2da0();
 	bool sub_100a1ef0(float flTime, C_InterpData **ppPrev, C_InterpData **ppCur);
 	bool sub_1011c5c0();
 	void sub_1009deb0();
