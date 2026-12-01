@@ -1105,6 +1105,25 @@ void CInput::vfunc25()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10106340 size=0xa2
+#include "CInput.h"
+#include "engineclient.h"
+
+void CInput::MouseEvent(int mstate, bool down)
+{
+	for (int i = 0; i < m_unk4c; i++)
+	{
+		if (i < 2 && (m_unkec || m_unk24))
+			continue;
+		if ((mstate & (1 << i)) && !(m_unk50 & (1 << i)))
+			engine->vfunc53(0xf1 + i, down);
+		if (!(mstate & (1 << i)) && (m_unk50 & (1 << i)))
+			engine->vfunc53(0xf1 + i, 0);
+	}
+	m_unk50 = mstate;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101067d0 size=0x8f
 #include "engineclient.h"
 #include "CInput.h"
