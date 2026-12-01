@@ -620,6 +620,17 @@ int __stdcall sub_1007b650(int nIndex)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007b680 size=0x27
+#include "CWeaponOwner.h"
+struct CWeaponOwner;
+CWeaponOwner *sub_1007b160();
+
+int __stdcall sub_1007b680(int nIndex)
+{
+	return *(int *)((char *)sub_1007b160() + 0x2670 + nIndex * 0x1093c);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007b6b0 size=0x1a
 #include "C_BaseCombatWeapon.h"
 // TARGET: C_BaseCombatWeapon::vfunc150
