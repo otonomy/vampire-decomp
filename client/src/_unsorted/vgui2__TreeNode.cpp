@@ -326,3 +326,17 @@ void vgui2::TreeNode::vfunc87(int a)
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x101bd360 size=0x6e
+#include "vgui2__TreeNode.h"
+#include "utlvector.h"
+
+vgui2::TreeNode *vgui2::TreeNode::sub_101bd360(unsigned int flags)
+{
+	((CUtlVector<int> *)((char *)this + 0x74))->~CUtlVector<int>();
+	this->Panel::~Panel();
+	if (flags & 1)
+		Panel::operator delete(this);
+	return this;
+}
+// END FUNCTION
