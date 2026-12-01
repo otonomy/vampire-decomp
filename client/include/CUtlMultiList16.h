@@ -32,6 +32,7 @@ public:
 	unsigned short m_n2c;
 	unsigned short m_n2e;
 	unsigned short m_nCount;	// +0x30
+	CUtlMultiList16Node *m_pElements;	// +0x34 (debug pointer to m_pNodes)
 
 	void sub_100d86c0();
 	void sub_100d8550(int nList, int nIndex);
