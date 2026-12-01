@@ -119604,6 +119604,62 @@ int CVPopUpInfoMgr::sub_10142b50(const char *name, int arg)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10142c90 size=0x66
+struct CValV
+{
+	char m_pad[0xc];
+	int sub_10141bd0() const;
+};
+
+struct CTraitEntryV
+{
+	char m_pad0[0x54];
+	CValV m_a;
+	char m_pad1[0x9c - 0x54 - sizeof(CValV)];
+	CValV m_b;
+};
+
+struct CTraitListV
+{
+	char m_pad[8];
+	int m_nCount;
+	CTraitEntryV **m_pArray;
+	int sub_10142c90(int a, int b);
+};
+
+namespace block_10141bd0 {
+#pragma auto_inline(off)
+struct CUnknown10141bd0 { int sub_10141bd0(); };
+struct V : CUnknown10141bd0 { int sub_10141bd0(); };
+int V::sub_10141bd0()
+{
+    return *(int *)((char *)this + 0xc);
+}
+
+#pragma auto_inline(on)
+}
+// TARGET: CTraitListV::sub_10142c90
+int CTraitListV::sub_10142c90(int a, int b)
+{
+	int nCount = m_nCount;
+	for (int i = 0; i < nCount; i++)
+	{
+		CTraitEntryV *p = m_pArray[i];
+		if (((block_10141bd0::V *)&(p->m_a))->sub_10141bd0() == a)
+		{
+			if (((block_10141bd0::V *)&(p->m_b))->sub_10141bd0() == b)
+				return i;
+		}
+		else if (((block_10141bd0::V *)&(p->m_b))->sub_10141bd0() == a)
+		{
+			if (((block_10141bd0::V *)&(p->m_a))->sub_10141bd0() == b)
+				return i;
+		}
+	}
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10142d00 size=0x127
 #include "CVPopUpInfoMgr.h"
 #include "CUnknown10141210.h"
