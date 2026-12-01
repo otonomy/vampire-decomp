@@ -118612,6 +118612,29 @@ bool SecListV::sub_101414b0(IObjV *obj)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101415e0 size=0x6e
+#include "CUnknown101415e0.h"
+
+void CUnknown101415e0::sub_101415e0()
+{
+	if (m_pData) {
+		for (int i = 0; i < m_count; i++) {
+			CUnknown10141240 *p = m_pData[i];
+			if (p) {
+				p->sub_10141240();
+				delete p;
+			}
+			m_pData[i] = 0;
+		}
+		delete m_pData;
+		m_pData = 0;
+	}
+	m_count = 0;
+	m_unk4 = 0;
+	m_unk10 = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10141650 size=0x48
 namespace lifted {
 extern char g_102c6f64;
