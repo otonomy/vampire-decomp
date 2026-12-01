@@ -1,6 +1,40 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10134280 size=0x5f
+#include "CSoundControllerImp.h"
+#include "Pool.h"
+#include "UTIL_BloodStream.h"
+
+extern Pool g_105e5a7c;
+
+struct CUnknown101bc750V
+{
+	void sub_10134200(void *);
+};
+
+struct SoundCommand_t
+{
+	SoundCommand_t(void *pSound, float time, int command, float deltaTime, float value)
+		: m_pPatch(pSound), m_time(time), m_deltaTime(deltaTime), m_command(command), m_value(value) {}
+	void *operator new(unsigned int size) { return g_105e5a7c.sub_1010e3e0(size); }
+
+	void *m_pPatch;
+	float m_time;
+	float m_deltaTime;
+	int m_command;
+	float m_value;
+	int m_unk14;
+};
+
+// TARGET: CSoundControllerImp::vfunc3
+void CSoundControllerImp::vfunc3(void *pSound, float executeDeltaTime, int command, float commandTime, float value)
+{
+	SoundCommand_t *pCommand = new SoundCommand_t(pSound, g_102ba388->vfunc9() + executeDeltaTime, command, commandTime, value);
+	((CUnknown101bc750V *)this)->sub_10134200(pCommand);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101342e0 size=0x48
 #include "utlvector.h"
 
