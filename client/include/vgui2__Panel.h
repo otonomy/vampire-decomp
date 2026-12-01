@@ -114,7 +114,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc42(Panel *);
 	virtual int vfunc43(void *);
 	virtual bool vfunc44(int, int);
-	virtual void vfunc45();
+	virtual void vfunc45(int childName, void *message);
 	virtual int vfunc46(int);
 	virtual bool vfunc47();
 	virtual int vfunc48();
