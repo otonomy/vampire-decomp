@@ -83617,6 +83617,15 @@ void CHud::sub_100f0f30(CHudElement *pElem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f1060 size=0x53
+#include "CHud.h"
+#include "utlvector.h"
+void CHud::sub_100f1060(CHudElement *pElem)
+{
+	((CUtlVector<CHudElement *> *)&m_HudListMem)->FindAndRemove(pElem);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f10c0 size=0x4
 struct CUnknown100f10c0 { float sub_100f10c0(); };
 float CUnknown100f10c0::sub_100f10c0()
