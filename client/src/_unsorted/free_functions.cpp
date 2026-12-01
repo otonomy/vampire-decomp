@@ -107763,6 +107763,33 @@ int CUnknown10124440::sub_10124440(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10124490 size=0x88
+#include "datamap.h"
+int sub_10124520(const char *name, datamap_t *map, typedescription_t *desc, int num);
+void sub_10124490(datamap_t *map, typedescription_t *desc, int num)
+{
+	*((char *)map + 0x10) = 1;
+	for (int i = 0; i < num; i++) {
+		typedescription_t *td = &desc[i];
+		if (td->fieldType == 0)
+			continue;
+		if (td->fieldType == 9) {
+			sub_10124490(td->td, td->td->dataDesc, td->td->dataNumFields);
+			continue;
+		}
+		if (!(td->flags & 0x80))
+			continue;
+		if (map->baseMap) {
+			int r = sub_10124520(td->fieldName, map->baseMap, map->baseMap->dataDesc, map->baseMap->dataNumFields);
+			if (r)
+				td->fieldSizeInBytes = r;
+		}
+	}
+	if (map->baseMap && !*((char *)map->baseMap + 0x10))
+		sub_10124490(map->baseMap, map->baseMap->dataDesc, map->baseMap->dataNumFields);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101245d0 size=0x164
 #include <string.h>
 #include <stdarg.h>
