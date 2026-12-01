@@ -6049,6 +6049,7 @@
 0x100e4d80 func   ?vfunc8@CExplosionParticle@@QAEMPAUPartT@@M@Z CExplosionParticle::vfunc8
 0x100e4db0 func   ?vfunc12@CExplosionParticle@@QAEPAUVec3x@@PAU2@PAUExpPartColor@@M@Z CExplosionParticle::vfunc12
 0x100e4e30 func   ??_GCExplosionParticle@@UAEPAXI@Z ??_GCExplosionParticle@@UAEPAXI@Z
+0x100e4e50 func   ?vfunc3@C_BaseExplosionEffect@@UAEXXZ C_BaseExplosionEffect::vfunc3
 0x100e53a0 func   ?vfunc4@C_BaseExplosionEffect@@UAEXXZ C_BaseExplosionEffect::vfunc4
 0x100e53b0 func   ?vfunc5@C_BaseExplosionEffect@@UAEXXZ C_BaseExplosionEffect::vfunc5
 0x100e5430 func   ?vfunc1@C_BaseExplosionEffect@@UAEXXZ C_BaseExplosionEffect::vfunc1
