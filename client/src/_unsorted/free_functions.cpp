@@ -126301,6 +126301,37 @@ bool CProj10147e90::sub_10147e90(VKeyValuesInterface *kv)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10147f40 size=0xde
+#include "CUnknown101dd910.h"
+
+__declspec(dllimport) void Msg(const char *pMsg, ...);
+__declspec(dllimport) int Q_snprintf(char *pDest, int nSize, const char *pFmt, ...);
+
+void CUnknown101dd910::sub_10147f40()
+{
+	char buf[0x200];
+	if (!sub_10147e80())
+		return;
+
+	Msg("%s", "[Projectile]:\n");
+
+	Q_snprintf(buf, sizeof(buf), "   Speed: %d\n", m_nSpeed);
+	Msg("%s", buf);
+
+	Q_snprintf(buf, sizeof(buf), "   Model: %s\n", m_pszModel ? m_pszModel : "");
+	Msg("%s", buf);
+
+	Q_snprintf(buf, sizeof(buf), "   Particle: %s\n", m_pszParticle ? m_pszParticle : "");
+	Msg("%s", buf);
+
+	if (m_bParticleDiesOnHit)
+	{
+		Q_snprintf(buf, sizeof(buf), "   ParticleDiesOnHit: True\n");
+		Msg("%s", buf);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10148040 size=0x52
 #include <stdlib.h>
 #include <string.h>
