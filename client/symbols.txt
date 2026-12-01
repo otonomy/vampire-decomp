@@ -2269,6 +2269,7 @@
 0x10033f30 func   ??_GC_TEBeamSpline@@UAEPAXI@Z ??_GC_TEBeamSpline@@UAEPAXI@Z
 0x10033f50 func   ??1C_TEBeamSpline@@UAE@XZ C_TEBeamSpline::~C_TEBeamSpline
 0x10033f50 func   ?sub_10033f50@CUnknown10033f50@@QAEHXZ CUnknown10033f50::sub_10033f50
+0x10033f70 func   ?TE_BeamSpline@@YAXAAVIRecipientFilter@@MHPAVVector@@@Z TE_BeamSpline
 0x10033f70 func   ?sub_10033f70@@YAXAAVIRecipientFilter@@MHPAVVector@@@Z sub_10033f70
 0x10033f90 func   ?sub_10033f90@CUnknown10033f90@@QAEXH@Z CUnknown10033f90::sub_10033f90
 0x10033fb0 func   ?vfunc9@C_TEBeamSpline@@UAEHXZ C_TEBeamSpline::vfunc9
