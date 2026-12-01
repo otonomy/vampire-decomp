@@ -3009,6 +3009,7 @@
 0x10050550 func   ?vfunc113@CFeedBar@@UAEXXZ CFeedBar::vfunc113
 0x10050560 func   ?vfunc98@CFeedBar@@UAEXXZ CFeedBar::vfunc98
 0x10050920 func   ?vfunc97@CFeedBar@@UAEXXZ CFeedBar::vfunc97
+0x10050930 func   ?vfunc5_hud@CFeedBar@@UAEX_N@Z CFeedBar::vfunc5_hud
 0x100509a0 func   ?sub_100509a0@CUnknown100509a0@@QAEDXZ CUnknown100509a0::sub_100509a0
 0x100509b0 func   ?sub_100509b0@@YAHXZ sub_100509b0
 0x100509c0 func   ??0CFrenzyBar@@QAE@H@Z CFrenzyBar::CFrenzyBar
