@@ -4,12 +4,14 @@
 #pragma once
 #include "IClientEntity.h"
 class IPhysicsObject;
+struct C_InterpData;
 struct CGameTrace;
 
 class C_BaseEntity : public IClientEntity
 {
 public:
 	C_BaseEntity();
+	bool sub_100a1ef0(float flTime, C_InterpData **ppPrev, C_InterpData **ppCur);
 	bool sub_1011c5c0();
 	void sub_1009e150();
 	void sub_1011b9a0();
