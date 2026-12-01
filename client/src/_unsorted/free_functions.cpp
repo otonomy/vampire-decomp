@@ -132460,6 +132460,49 @@ found:
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014fe30 size=0x13d
+#include "ItemRec.h"
+extern "C" int __cdecl sprintf(char *, const char *, ...);
+extern "C" void sub_1015fbb0(const char *);
+extern int g_105e856c;
+extern int **g_105e8570;
+struct OwnerV_1014fe30
+{
+	int m_a; int m_b; const char *m_name; int m_ids[3];
+	void sub_1014fe30();
+};
+inline ItemRec *FindItem(int id)
+{
+	for (int i = 0; i < g_105e856c; i++)
+	{
+		if (*g_105e8570[i] == id)
+			return (ItemRec *)g_105e8570[i];
+	}
+	static ItemRec s_default(-1);
+	return &s_default;
+}
+inline const char *ItemName(int id)
+{
+	const char *n = FindItem(id)->m_name;
+	return n ? n : "";
+}
+// TARGET: OwnerV_1014fe30::sub_1014fe30
+void OwnerV_1014fe30::sub_1014fe30()
+{
+	char buf[0x80];
+	sprintf(buf, "%s:\n", m_name ? m_name : "");
+	sub_1015fbb0(buf);
+	for (int i = 0; i < 3; i++)
+	{
+		if (i < 2)
+			sprintf(buf, "\t\t(%d):\t\t%s\n", i + 1, ItemName(m_ids[i]));
+		else
+			sprintf(buf, "\t\t(%d+):\t\t%s\n", i + 1, ItemName(m_ids[i]));
+		sub_1015fbb0(buf);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014ff70 size=0x23f
 #include "CBotchTables.h"
 
