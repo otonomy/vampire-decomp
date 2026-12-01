@@ -30589,6 +30589,14 @@ void CUnkFade::sub_10050f20(bool on)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10050f60 size=0xb
+extern int g_103ede98;
+bool sub_10050f60(void)
+{
+	return g_103ede98 ? true : false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10051100 size=0xb0
 #include "CHealthAnkh.h"
 int sub_100cd0f0();
