@@ -696,6 +696,28 @@ bool vgui2::Panel::vfunc34(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa170 size=0x86
+#include "vgui2__Panel.h"
+extern "C" int _strcmpi(const char *, const char *);
+// TARGET: vgui2::Panel::vfunc38
+vgui2::Panel *vgui2::Panel::vfunc38(int name, bool recurse)
+{
+    int n = vfunc36();
+    for (int i = 0; i < n; i++)
+    {
+        if (!_strcmpi(vfunc37(i)->vfunc18(), (const char *)name))
+            return vfunc37(i);
+        if (recurse)
+        {
+            Panel *p = vfunc37(i)->vfunc38(name, recurse);
+            if (p)
+                return p;
+        }
+    }
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa200 size=0xa
 #include "vgui2__Panel.h"
 bool vgui2::Panel::vfunc39(char a0)
