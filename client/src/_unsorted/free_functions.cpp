@@ -76409,6 +76409,28 @@ void CUnknown100d3f70::sub_100d3f70()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d4560 size=0x27
+#include <string.h>
+
+// CTextureAllocator of clientshadowmgr.cpp (at CClientShadowMgr + 0x48): the shadow texture page and its free lists
+struct TexAlloc100d4560
+{
+	int m_unk0;		// the texture page reference (CTextureReference)
+	char m_pad4[0x54];
+	unsigned short m_FreeList[9];
+	void sub_100cd2e0(int, int, int, int);
+	void sub_100d4560();
+};
+
+// TARGET: ?sub_100d4560@TexAlloc100d4560@@QAEXXZ
+void TexAlloc100d4560::sub_100d4560()
+{
+	for (int i = 0; i < 9; ++i)
+		m_FreeList[i] = 0xffff;
+	sub_100cd2e0(0x400, 0x400, 0xb, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d45a0 size=0x167
 extern "C" __declspec(dllimport) void *Plat_Alloc(unsigned int);
 extern "C" __declspec(dllimport) void *Plat_Realloc(void *, unsigned int);
