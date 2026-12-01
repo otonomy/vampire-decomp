@@ -30971,6 +30971,19 @@ char CUnknown10052ea0::sub_10052ea0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10052ed0 size=0x15
+#include "CHudDialog.h"
+
+extern CHudDialog *g_103ee138;
+
+bool sub_10052ed0()
+{
+	if (!g_103ee138)
+		return false;
+	return g_103ee138->vfunc116();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10052ef0 size=0x6
 namespace lifted {
 extern int g_103ee138;
