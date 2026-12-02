@@ -150731,6 +150731,17 @@ const char *CVDmgBlock16_t::sub_10160740()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160890 size=0xa
+namespace lifted {
+extern int g_105f986c;
+}
+int sub_10160890(int a0)
+{
+    lifted::g_105f986c = a0;
+    return a0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101608a0 size=0x1af
 #include "CVStatInfoList_t.h"
 #include "StatOwner2.h"
