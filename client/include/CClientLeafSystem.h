@@ -26,6 +26,7 @@ public:
     void vfunc19(unsigned short, const class Vector &, const class Vector &, const float *, float);
     void vfunc18(unsigned short);
     void sub_100d2220(unsigned short);
+    void sub_100d1790();	// LevelInitPreEntity
 public:
     int vfunc10(int, int, int);
     void vfunc13(void *a1, int leaf, int a3, void *info);

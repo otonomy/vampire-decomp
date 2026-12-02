@@ -110,7 +110,7 @@ public:
 	virtual int vfunc83(int);
 	virtual int vfunc84(int);
 	virtual bool vfunc85(int, void *, int);
-	virtual void vfunc86();
+	virtual int vfunc86();	// slot 86: LevelLeafCount (CClientLeafSystem::LevelInitPreEntity 0x100d1790)
 	virtual void *vfunc87();
 	virtual void vfunc88();
 	virtual void vfunc89(int, void *);
