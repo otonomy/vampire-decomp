@@ -2453,6 +2453,7 @@
 0x10037b10 func   ?PostDataUpdate@C_TEFootprintDecal@@UAEXH@Z C_TEFootprintDecal::PostDataUpdate
 0x10037b90 func   ?sub_10037b90@@YAXPAXMPBVVector@@1HHH@Z sub_10037b90
 0x10037c20 func   ?vfunc0@ClientEffectRegister@PrecacheEffectGlassShatter@@UAEX_N@Z PrecacheEffectGlassShatter::ClientEffectRegister::vfunc0
+0x10037cb0 func   ??0C_TEShatterSurface@@QAE@XZ C_TEShatterSurface::C_TEShatterSurface
 0x10037d20 func   ??_GC_TEShatterSurface@@UAEPAXI@Z ??_GC_TEShatterSurface@@UAEPAXI@Z
 0x10037d40 func   ??1C_TEShatterSurface@@UAE@XZ C_TEShatterSurface::~C_TEShatterSurface
 0x10037d40 func   ?sub_10037d40@CUnknown10037d40@@QAEHXZ CUnknown10037d40::sub_10037d40
