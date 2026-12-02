@@ -20,6 +20,28 @@ int C_BaseTerminal::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c6b30 size=0xb4
+#include "C_BaseTerminal.h"
+#include <string.h>
+// TARGET: ??0C_BaseTerminal@@QAE@XZ
+C_BaseTerminal::C_BaseTerminal()
+{
+	memset(m_rgData, 0x20, sizeof(m_rgData));
+	m_b7a8 = 1;
+	m_nMax = 0x18;
+	m_nStride = 0x24;
+	m_bE74 = 0x80;
+	m_nE78 = 0;
+	m_nE7c = 0;
+	m_nE80 = 0;
+	m_nE84 = 0;
+	m_bF04 = 0;
+	m_pad0f05[0] = 0;
+	m_bF0c = 0;
+	m_bF0d = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c6bf0 size=0x1e
 #include "C_BaseTerminal.h"
 
