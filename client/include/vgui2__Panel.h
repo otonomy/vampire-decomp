@@ -92,7 +92,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual ~Panel();
 	virtual int vfunc21(int);
 	virtual int vfunc22();
-	virtual void vfunc23(void *, void *, void *);
+	virtual void vfunc23(Panel *, void *, float);	// PostMessage(Panel *target, KeyValues *message, float delay) (0x101ac470)
 	virtual void vfunc24(int, int, float);	// PostMessage(target, message, delay)
 	virtual bool vfunc25(int, int);
 	virtual void vfunc26(int *, int *);
