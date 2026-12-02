@@ -51108,6 +51108,42 @@ bool CUnknown10088780::sub_10088780(void *pBuf, int nBytes)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100887a0 size=0x6f
+#include "bf_read.h"
+
+// TARGET: bf_read::sub_100887a0
+bool bf_read::sub_100887a0(char *pStr, int maxLen, bool bLine, int *pOutNumChars)
+{
+	bool bTooSmall = false;
+	int iChar = 0;
+	while(1)
+	{
+		char val = sub_10088650();
+		if ( val == 0 )
+			break;
+		else if ( bLine && val == '\n' )
+			break;
+
+		if ( iChar < (maxLen-1) )
+		{
+			pStr[iChar] = val;
+			++iChar;
+		}
+		else
+		{
+			bTooSmall = true;
+		}
+	}
+
+	pStr[iChar] = 0;
+
+	if ( pOutNumChars )
+		*pOutNumChars = iChar;
+
+	return !m_bOverflow && !bTooSmall;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10088880 size=0x2f
 // TARGET: bf_read::sub_10088880
 #include "bf_read.h"
