@@ -102708,6 +102708,56 @@ void sub_1010b210(const matrix3x4_t &transform, const Vector &vecMinsIn, const V
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010b400 size=0x1e1
+#include "matrix3x4_t.h"
+
+// VectorITransform (0x10108080, matched): a same-unit copy, as in the game's mathlib unit
+#pragma auto_inline(off)
+void sub_10108080(const float *in1, const float in2[3][4], float *out)
+{
+	float tx = in1[0] - in2[0][3];
+	float ty = in1[1] - in2[1][3];
+	float tz = in1[2] - in2[2][3];
+	out[0] = tx * in2[0][0] + ty * in2[1][0] + tz * in2[2][0];
+	out[1] = tx * in2[0][1] + ty * in2[1][1] + tz * in2[2][1];
+	out[2] = tx * in2[0][2] + ty * in2[1][2] + tz * in2[2][2];
+}
+#pragma auto_inline(on)
+
+static inline float FloatMakePositive(float f)
+{
+	unsigned long bits = (*(unsigned long *)&f) & 0x7FFFFFFF;
+	return *(float *)&bits;
+}
+
+// TARGET: sub_1010b400
+// ITransformAABB: uses the inverse transform of in1
+void sub_1010b400(const matrix3x4_t &transform, const Vector &vecMinsIn, const Vector &vecMaxsIn, Vector &vecMinsOut, Vector &vecMaxsOut)
+{
+	Vector worldCenter = (vecMinsIn + vecMaxsIn) * 0.5f;
+
+	Vector worldExtents;
+	VectorSubtract(vecMaxsIn, worldCenter, worldExtents);
+
+	Vector localCenter;
+	sub_10108080(worldCenter.Base(), transform.m_flMatVal, localCenter.Base());
+
+	Vector localExtents;
+	localExtents.x = FloatMakePositive(worldExtents.x * transform.m_flMatVal[0][0]) +
+		FloatMakePositive(worldExtents.y * transform.m_flMatVal[1][0]) +
+		FloatMakePositive(worldExtents.z * transform.m_flMatVal[2][0]);
+	localExtents.y = FloatMakePositive(worldExtents.x * transform.m_flMatVal[0][1]) +
+		FloatMakePositive(worldExtents.y * transform.m_flMatVal[1][1]) +
+		FloatMakePositive(worldExtents.z * transform.m_flMatVal[2][1]);
+	localExtents.z = FloatMakePositive(worldExtents.x * transform.m_flMatVal[0][2]) +
+		FloatMakePositive(worldExtents.y * transform.m_flMatVal[1][2]) +
+		FloatMakePositive(worldExtents.z * transform.m_flMatVal[2][2]);
+
+	vecMinsOut = localCenter - localExtents;
+	vecMaxsOut = localCenter + localExtents;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010b5f0 size=0x1e7
 #include "matrix3x4_t.h"
 
