@@ -70543,6 +70543,70 @@ void sub_100c0ec0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c0f30 size=0xfa
+#include "C_SoundscapeSystem.h"
+#include <string.h>
+#include "ConVar.h"
+extern ConVar g_104a4210;	// soundscape_fadetime
+
+
+float sub_1010c2e0(float, float, float);
+
+struct SSRec
+{
+	char pad[0x10];
+	float m_fTarget;
+	float m_fCur;
+	char pad2[0x28 - 0x18];
+};
+
+struct SSView
+{
+	char pad[0x58];
+	SSRec *m_p;
+	char pad2[0x64 - 0x5c];
+	int m_n;
+	void sub_100c1ad0(void *entry);
+	void sub_100c1b00(void *entry);
+};
+
+void C_SoundscapeSystem::sub_100c0f30(int a)
+{
+    float dt = *(float *)&a;
+    SSView *v = (SSView *)this;
+    float period = g_104a4210.GetFloat();
+    float amount = dt;
+    if ( period > 0 )
+    {
+        amount *= 1.0 / period;
+    }
+
+    int i = v->m_n;
+    while ( i > 0 )
+    {
+        i--;
+        SSRec *entry = &v->m_p[i];
+        if ( entry->m_fCur != entry->m_fTarget )
+        {
+            entry->m_fCur = sub_1010c2e0(entry->m_fTarget, entry->m_fCur, amount);
+            if ( entry->m_fTarget == 0.0f && entry->m_fCur == 0.0f )
+            {
+                v->sub_100c1ad0(entry);
+                if ( v->m_n > 0 )
+                {
+                    memmove(&v->m_p[i], &v->m_p[v->m_n - 1], 0x28);
+                    v->m_n--;
+                }
+            }
+            else
+            {
+                v->sub_100c1b00(entry);
+            }
+        }
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c1060 size=0xc9
 #include "Vector.h"
 #include "utlvector.h"
