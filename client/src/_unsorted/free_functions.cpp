@@ -70248,6 +70248,28 @@ int sub_100c0c90(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c0dd0 size=0x3f
+#include "utlvector.h"
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+inline int Q_stricmp(const char *s1, const char *s2) { return _strcmpi(s1, s2); }
+struct CUnknown10127c70 { const char *sub_10127c70(); };
+struct SoundscapeSys
+{
+	int m_unk0, m_unk4;
+	CUtlVector<CUnknown10127c70 *> m_soundscapes;
+	CUnknown10127c70 *sub_100c0dd0(const char *pSoundscapeName);
+};
+CUnknown10127c70 *SoundscapeSys::sub_100c0dd0(const char *pSoundscapeName)
+{
+	for (int i = m_soundscapes.Count() - 1; i >= 0; --i)
+	{
+		if (!Q_stricmp(m_soundscapes[i]->sub_10127c70(), pSoundscapeName))
+			return m_soundscapes[i];
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c0ec0 size=0x6d
 #include "C_SoundscapeSystem.h"
 #include "Vector.h"
