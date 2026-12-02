@@ -179866,6 +179866,38 @@ void vgui2::Menu::sub_101bfe20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c0050 size=0x21
+#include "vgui2__Menu.h"
+// vgui's Dar<MenuItem *> m_MenuItems at +0x64 (_count, _capacity, _data)
+template<class ELEMTYPE> class Dar101c0050
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+protected:
+	int       _count;
+	int       _capacity;
+	ELEMTYPE *_data;
+};
+// TARGET: vgui2::Menu::sub_101c0050
+void *vgui2::Menu::sub_101c0050(int itemID)
+{
+	if (itemID > ((Dar101c0050<vgui2::MenuItem *> *)&m_i64)->GetCount())
+		return 0;
+	return (*(Dar101c0050<vgui2::MenuItem *> *)&m_i64)[itemID];
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c0080 size=0x4f
 #include "vgui2__Menu.h"
 
