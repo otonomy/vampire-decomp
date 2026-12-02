@@ -63872,6 +63872,101 @@ void C_BasePlayer::sub_100aa720()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100aa8d0 size=0x1af
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "engineclient.h"
+#include "ehandle.h"
+
+void __cdecl sub_10186e20(C_BasePlayer *, bool);
+
+namespace block_100aa8d0
+{
+	struct CWpnPair
+	{
+		int m_type;
+		int m_val;
+		void sub_100a5280(int v);
+		void sub_100a5290(int v);
+		inline int GetType() const { return m_type; }
+	};
+
+	struct CPlayerUnit : C_BasePlayer
+	{
+		int sub_100aa450();
+	};
+	int CPlayerUnit::sub_100aa450() { return *(int *)((char *)this + 0x1628); }
+}
+using namespace block_100aa8d0;
+
+struct CPlayerView_100aa8d0
+{
+	char pad0[0x1614];
+	CWpnPair m_Pair[2];
+	int m_nPair;
+	char pad1628[0x1a08 - 0x1628];
+	CBaseHandle m_hActiveWeapon;
+	inline C_BaseCombatWeapon *GetActiveWeapon() const { return (C_BaseCombatWeapon *)m_hActiveWeapon.Get(); }
+};
+
+// TARGET: C_BasePlayer::sub_100aa8d0
+void C_BasePlayer::sub_100aa8d0()
+{
+	CPlayerView_100aa8d0 *pv = (CPlayerView_100aa8d0 *)this;
+	if (!((CPlayerUnit *)this)->sub_100aa450())
+	{
+		if (!vfunc148())
+			return;
+		vfunc168((int)vfunc148());
+		int group = 0;
+		int slot = 0;
+		if (vfunc167())
+		{
+			sub_10186e20(this, false);
+			group = vfunc167()->vfunc220();
+			slot = vfunc167()->vfunc221() - 1;
+			if (group >= 3)
+			{
+				group = 0;
+				slot = 0;
+				pv->m_Pair[0].sub_100a5280(1);
+			}
+		}
+		int pass = 0;
+		do
+		{
+			for (; group >= 0; slot = 6, group--)
+			{
+				for (; slot >= 0; slot--)
+				{
+					C_BaseCombatWeapon *w = vfunc166(group, slot, 0);
+					if (w && w->vfunc176())
+					{
+						vfunc168((int)w);
+						sub_10186e20(this, false);
+						vfunc157(true);
+						return;
+					}
+				}
+			}
+			group = 2;
+			pass++;
+		} while (pass <= 1);
+		pv->m_Pair[pv->m_nPair].sub_100a5290(0);
+		vfunc168((int)vfunc165(pv->m_Pair[pv->m_nPair].GetType() - 1, 0));
+		if (pv->GetActiveWeapon())
+		{
+			sub_10186e20(this, false);
+			vfunc157(true);
+		}
+	}
+	else
+	{
+		engine->vfunc27("VLastDiscipline_Prev", 1);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100aaab0 size=0xf1
 #include "CGlobalVarsBase.h"
 #include "CVDmg_t.h"

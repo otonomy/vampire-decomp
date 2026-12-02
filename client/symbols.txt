@@ -4716,6 +4716,7 @@
 0x100aa5f0 func   ?sub_100aa5f0@@YIMPAVC_BasePlayer@@@Z sub_100aa5f0
 0x100aa6d0 func   ?sub_100aa6d0@@YIMPAVC_BasePlayer@@@Z sub_100aa6d0
 0x100aa720 func   ?sub_100aa720@C_BasePlayer@@QAEXXZ C_BasePlayer::sub_100aa720
+0x100aa8d0 func   ?sub_100aa8d0@C_BasePlayer@@QAEXXZ C_BasePlayer::sub_100aa8d0
 0x100aaab0 func   ?sub_100aaab0@@YAXXZ sub_100aaab0
 0x100aabb0 func   ?sub_100aabb0@@YAXPAUCVDmgEntry@@HPAD@Z sub_100aabb0
 0x100aac90 func   ?sub_100aac90@@YAXXZ sub_100aac90
