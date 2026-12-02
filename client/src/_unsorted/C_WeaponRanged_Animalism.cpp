@@ -110,6 +110,18 @@ int C_WeaponRanged_Animalism::vfunc246(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10006dc0 size=0x6a
+// sibling test with the CTargetState draft
+#include "C_WeaponRanged_Animalism.h"
+#include "StatOwner2.h"
+// TARGET: ??0C_WeaponRanged_Animalism@@QAE@XZ
+C_WeaponRanged_Animalism::C_WeaponRanged_Animalism()
+{
+	m_i978 = 0;
+	m_i99c = g_105f93c0.sub_1015f160("UI_Animalism_Targeting");
+}
+// END FUNCTION
+
 // FUNCTION: 0x10006f90 size=0x1e
 #include "C_WeaponRanged_Animalism.h"
 
