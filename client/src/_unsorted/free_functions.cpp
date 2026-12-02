@@ -121718,6 +121718,173 @@ void CUnknown101bcc40::sub_101345d0(int id, void *pSave)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10134680 size=0x16a
+#include "CSoundControllerImp.h"
+#include "IRestore.h"
+#include "Pool.h"
+#include "UtlVec8.h"
+#include "CBaseHandle.h"
+
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+extern Pool g_105e5aac;
+extern Pool g_105e5a7c;
+struct datamap_t;
+extern datamap_t g_102c50d4;	// CSoundPatch::m_DataMap
+extern datamap_t g_102c532c;	// SoundCommand_t::m_DataMap
+
+struct CSoundEnvelope
+{
+	float m_current;
+	float m_dest;
+	float m_delta;
+	bool m_active;
+
+	CSoundEnvelope()
+	{
+		m_current = 0.0f;
+		m_dest = 0.0f;
+		m_delta = 0.0f;
+		m_active = false;
+	}
+};
+
+struct CUnknown101bcef0
+{
+	char m_pad[0x28];
+	void sub_101347f0();
+	CUnknown101bcef0() { sub_101347f0(); }
+};
+
+struct CSoundPatch
+{
+	CSoundEnvelope m_pitch;
+	CSoundEnvelope m_volume;
+	int m_pad20[3];
+	const char *m_iszSoundName;
+	CBaseHandle m_hEnt;
+	int m_entityChannel;
+	int m_flags;
+	int m_isPlaying;
+	float m_flScriptVolume;
+	CUnknown101bcef0 m_filter;
+
+
+	CSoundPatch()
+	{
+		m_iszSoundName = 0;
+	}
+
+	static void *operator new(unsigned int nSize)
+	{
+		return g_105e5aac.sub_1010e3e0(nSize);
+	}
+
+	int IsPlaying() { return m_isPlaying; }
+};
+
+struct SoundCommand_t
+{
+	SoundCommand_t(void) { memset(this, 0, sizeof(*this)); }
+	void *operator new(unsigned int size) { return g_105e5a7c.sub_1010e3e0(size); }
+
+	CSoundPatch *m_pPatch;
+	float m_time;
+	float m_deltaTime;
+	int m_command;
+	float m_value;
+	SoundCommand_t *m_pNext;
+};
+
+struct UtlMem
+{
+	int *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	void sub_10135380(int num);
+};
+
+inline void *operator new(unsigned int, void *p) { return p; }
+
+struct CSoundPatchList
+{
+	UtlMem m_Memory;
+	int m_Size;
+	CSoundPatch **m_pElements;
+
+	void GrowVector(int num = 1)
+	{
+		if (m_Size + num > m_Memory.m_nAllocationCount)
+			m_Memory.sub_10135380(m_Size + num - m_Memory.m_nAllocationCount);
+		m_Size += num;
+		m_pElements = (CSoundPatch **)m_Memory.m_pMemory;
+	}
+	void ShiftElementsRight(int elem, int num = 1) { ((UtlVec8 *)this)->sub_10135310(elem, num); }
+	CSoundPatch *&Element(int i) { return ((CSoundPatch **)m_Memory.m_pMemory)[i]; }
+	int InsertBefore(int elem, CSoundPatch *const &src)
+	{
+		GrowVector();
+		ShiftElementsRight(elem);
+		new (&Element(elem)) CSoundPatch *(src);
+		return elem;
+	}
+	int AddToTail(CSoundPatch *const &src) { return InsertBefore(m_Size, src); }
+};
+
+struct CSoundControllerImpH3
+{
+	void *m_vtbl;
+	int m_unk04;
+	int m_unk08;
+	CSoundPatchList m_soundList;	// 0x0c
+
+	void sub_10134200(SoundCommand_t *pCommand);	// CommandInsert
+	void sub_10134680(CSoundPatch **ppSoundPatch, IRestore *pRestore);
+};
+
+void CSoundControllerImpH3::sub_10134680(CSoundPatch **ppSoundPatch, IRestore *pRestore)
+{
+	CSoundPatch *pPatch = new CSoundPatch;
+
+	// read the sound patch data from the memory block
+	pRestore->vfunc5();
+	bool bOk = ( pRestore->vfunc2((CBaseEntity *)pPatch, (int)&g_102c50d4) != 0 );
+	pRestore->vfunc8();
+	bOk = (bOk && pPatch->IsPlaying()) ? true : false;
+
+	if (bOk)
+	{
+		m_soundList.AddToTail( pPatch );
+	}
+
+	// Count the number of commands that refer to the sound patch
+	pRestore->vfunc5();
+
+	if ( bOk )
+	{
+		int nCount;
+		pRestore->vfunc15( &nCount, 1, 0 );
+		while ( --nCount >= 0 )
+		{
+			SoundCommand_t *pCommand = new SoundCommand_t;
+
+			pRestore->vfunc5();
+			if ( pRestore->vfunc2((CBaseEntity *)pCommand, (int)&g_102c532c) )
+			{
+				pCommand->m_pPatch = pPatch;
+				sub_10134200( pCommand );
+			}
+
+			pRestore->vfunc8();
+		}
+	}
+
+	pRestore->vfunc8();
+	*ppSoundPatch = pPatch;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101347f0 size=0x2a
 namespace lifted {
 extern char g_102366ac;
