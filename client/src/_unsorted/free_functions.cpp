@@ -98692,6 +98692,48 @@ double sub_10109fa0(float x)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10109fc0 size=0x5f
+#include <math.h>
+extern float g_104df5b4;
+
+// same-unit copies of the matched mathlib.cpp callees (Bias, Gain, SmoothCurve) placed before the target
+float sub_10109f00(float a, float b)
+{
+	if (-1.0f != b)
+		g_104df5b4 = (float)(log(b) * -1.4427000284194946);
+	return (float)pow(a, g_104df5b4);
+}
+
+float sub_10109f40(float x, float g)
+{
+	if (x < 0.5)
+		return sub_10109f00(x + x, 1.0f - g) * 0.5f;
+	return 1.0f - sub_10109f00(2.0f - (x + x), 1.0f - g) * 0.5f;
+}
+
+double sub_10109fa0(float x)
+{
+	return (1.0 - cos(x * 3.141592653589793)) * 0.5;
+}
+
+inline float MovePeak( float x, float flPeakPos )
+{
+	// Todo: make this higher-order?
+	if( x < flPeakPos )
+		return x * 0.5f / flPeakPos;
+	else
+		return 0.5 + 0.5 * (x - flPeakPos) / (1 - flPeakPos);
+}
+
+// TARGET: sub_10109fc0
+float sub_10109fc0(float x, float flPeakPos, float flPeakSharpness)
+{
+	float flMovedPeak = MovePeak( x, flPeakPos );
+	float flSharpened = sub_10109f40( flMovedPeak, flPeakSharpness );
+	return sub_10109fa0( flSharpened );
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010a020 size=0x82
 #include "Quaternion.h"
 

@@ -6783,6 +6783,7 @@
 0x10109f00 func   ?sub_10109f00@@YAMMM@Z sub_10109f00
 0x10109f40 func   ?sub_10109f40@@YAMMM@Z sub_10109f40
 0x10109fa0 func   ?sub_10109fa0@@YANM@Z sub_10109fa0
+0x10109fc0 func   ?sub_10109fc0@@YAMMMM@Z sub_10109fc0
 0x1010a020 func   ?sub_1010a020@@YAXABVQuaternion@@0AAV1@@Z sub_1010a020
 0x1010a0b0 func   ?sub_1010a0b0@@YAXHHHH@Z sub_1010a0b0
 0x1010a0f0 func   ?sub_1010a0f0@@YAXABVQuaternion@@0MAAV1@@Z sub_1010a0f0
