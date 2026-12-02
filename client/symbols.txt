@@ -5843,6 +5843,7 @@
 0x100d9540 func   ?sub_100d9540@@YAHPBVVector@@0MMPBDE@Z sub_100d9540
 0x100d95a0 func   ?sub_100d95a0@@YAXABVVector@@0MMMMMPBD@Z sub_100d95a0
 0x100d9600 func   ?sub_100d9600@@YAXPBH@Z sub_100d9600
+0x100d9640 func   ?sub_100d9640@@YAXABVVector@@0MMMMMMMM0MPBDI@Z sub_100d9640
 0x100d9740 func   ?sub_100d9740@@YAXXZ sub_100d9740
 0x100d9750 func   ?sub_100d9750@@YAMABVVector@@00AAV1@@Z sub_100d9750
 0x100d9830 func   ?FX_PlayerTracer@@YAXAAVVector@@0@Z FX_PlayerTracer

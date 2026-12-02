@@ -82738,6 +82738,47 @@ void sub_100d9600(const int *a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d9640 size=0xfd
+#include "CFXQuad.h"
+#include "engineclient.h"
+
+struct IMaterial100d9640 {
+	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+	virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+	virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+	virtual void IncrementReferenceCount(int);	// slot 12 (+0x30); VtMB passes 0
+};
+void sub_100d9600(const FXQuadData_t &data);	// FX_AddQuad(const FXQuadData_t &)
+
+// FX_AddQuad, the parameter-heavy version (cl_dll/clientsideeffects_test.cpp)
+// TARGET: sub_100d9640
+void sub_100d9640(const Vector &origin, const Vector &normal, float startSize, float endSize, float sizeBias,
+	float startAlpha, float endAlpha, float alphaBias, float yaw, float deltaYaw, const Vector &color,
+	float lifeTime, const char *shader, unsigned int flags)
+{
+	FXQuadData_t data;
+
+	data.m_flStartAlpha = startAlpha;
+	data.m_flEndAlpha = endAlpha;
+	data.m_flStartScale = startSize;
+	data.m_flEndScale = endSize;
+	data.m_uiFlags |= flags;
+	data.m_pMaterial = materials->FindMaterial(shader, 0, true);
+	if (data.m_pMaterial != 0)
+		((IMaterial100d9640 *)data.m_pMaterial)->IncrementReferenceCount(0);
+	data.m_vecNormal = normal;
+	data.m_vecOrigin = origin;
+	data.m_flA = lifeTime;
+	data.m_Color = Vector(color[0], color[1], color[2]);
+	data.m_flScaleBias = sizeBias;
+	data.m_flAlphaBias = alphaBias;
+	data.m_flYaw = yaw;
+	data.m_flDeltaYaw = deltaYaw;
+
+	sub_100d9600(data);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d9740 size=0x1
 void sub_100d9740()
 {
