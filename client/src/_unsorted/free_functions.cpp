@@ -55484,6 +55484,45 @@ int RendX::sub_10092540(int flags, int arg)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10093cf0 size=0x122
+#include "C_BaseAnimating.h"
+struct SeqEntX { int a, b, f8, f12; char pad[116 - 16]; };
+struct StudioHdrX { char pad0[0x110]; int m_n110; char pad114[0x194 - 0x114]; int m_n194; int m_o198; SeqEntX *pSeq(int i) const { return (SeqEntX *)((char *)this + m_o198) + i; } };
+int sub_100797e0(StudioHdrX *pHdr, int activity, int *pSeqOut, int *pWeightOut, int base, char bExclude100, char bExclude200, int maxWeight);
+int sub_10079950(int count, int *values, int *weights);
+// TARGET: C_BaseAnimating::sub_10093cf0
+void C_BaseAnimating::sub_10093cf0(int activity)
+{
+    int weights[0x800];
+    int seqs[0x800];
+    if (activity == -1)
+        return;
+    int n = 0;
+    int base = 0;
+    for (int i = -1; i < 2; i++)
+    {
+        StudioHdrX *p = (StudioHdrX *)sub_1008f900(i);
+        if (!p)
+            continue;
+        n += sub_100797e0(p, activity, seqs + n, weights + n, base, *(int *)((char *)this + 0x3f8) != 0, *(int *)((char *)this + 0x3f0) && !*(int *)((char *)this + 0x3f8), -1);
+        int v;
+        if (p->m_n194)
+            v = p->pSeq(p->m_n194 - 1)->f8 + p->pSeq(p->m_n194 - 1)->f12;
+        else
+            v = p->m_n110;
+        base += v;
+    }
+    int r = sub_10079950(n, seqs, weights);
+    if (r >= 0)
+    {
+        *(int *)((char *)this + 0x63c) = r;
+        *(int *)((char *)this + 0x648) = 0;
+    }
+    if (*(float *)((char *)this + 0x648) >= 1.0f)
+        *(int *)((char *)this + 0x648) = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10093e20 size=0x1c
 namespace lifted {
 int sub_100681e0(int);
