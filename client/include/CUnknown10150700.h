@@ -6,6 +6,7 @@ class CUnknown10150700
 public:
 	CUnknown10150700(int nId);
 	~CUnknown10150700();
+	bool sub_10150730(struct IObj102038e0 *kv);	// loads InternalName, the excluded / required flag lists from a key group
 
 	int m_nId;           // +0x00
 	int m_unk04;         // +0x04
