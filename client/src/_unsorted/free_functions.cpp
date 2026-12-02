@@ -146053,6 +146053,33 @@ void __fastcall sub_10154590(void *pThis, int dummy, void *pKV)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101545c0 size=0x7c
+#include "VKeyValues.h"
+#include "Pool.h"
+inline void *operator new(unsigned int, void *p) { return p; }
+extern Pool g_105eb308;
+void *sub_10154640(void *p);
+void __cdecl sub_10154670(int a, char *p);
+// TARGET: sub_101545c0
+IKeyValues *sub_101545c0(const char *pszName, void *pFileSystem)
+{
+	VKeyValues *kv = (VKeyValues *)sub_10154640((void *)pszName);
+	if (!kv)
+	{
+		void *p = g_105eb308.sub_1010e3e0(0x38);
+		kv = p ? new (p) VKeyValues(pszName) : 0;
+		if (kv->sub_10153c50(pszName, pFileSystem))
+			sub_10154670((int)pszName, (char *)kv);
+		else
+		{
+			delete kv;
+			kv = 0;
+		}
+	}
+	return kv;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10154640 size=0x26
 extern int g_102ca65c[];
 extern int g_102ca694[];
