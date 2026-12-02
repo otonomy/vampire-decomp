@@ -51,9 +51,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc101();
 	virtual int vfunc102();
 	// the slots Menu adds to its base's vtable: 107-137, vfuncK at slot K
-	virtual int vfunc107(vgui2::MenuItem *);
+	virtual void vfunc107(vgui2::MenuItem *);	// AddMenuItem
 	virtual int vfunc108(int, int);
-	virtual int vfunc109(int, int, int, int);
+	virtual void vfunc109(int, int, int, int);
 	virtual int vfunc110(int, int, int);
 	virtual int vfunc111(int, int, int, int);
 	virtual int vfunc112(int, int, int);
@@ -63,9 +63,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc116(int, int, int, int);
 	virtual int vfunc117(int, int, int);
 	virtual int vfunc118(int, int, int);
-	virtual int vfunc119(int, int, int, int, int);
+	virtual void vfunc119(int, int, int, int, int);
 	virtual int vfunc120(int, int, int, int);
-	virtual int vfunc121(int, int, int, int, int);
+	virtual void vfunc121(int, int, int, int, int);
 	virtual int vfunc122(int, int, int, int);
 	virtual void vfunc123(int, const char *, int);	// UpdateMenuItem(itemID, itemText, message) (0x101bf9e0)
 	virtual void vfunc124(const char *, int);

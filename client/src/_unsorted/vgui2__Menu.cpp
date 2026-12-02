@@ -171,13 +171,13 @@ inline void *operator new(unsigned int, void *p) { return p; }
 
 extern void *sub_101ac650(int);
 
-int vgui2::Menu::vfunc109(int a, int b, int c, int d)
+void vgui2::Menu::vfunc109(int a, int b, int c, int d)
 {
 	void *mem = sub_101ac650(0x104);
 	vgui2::MenuItem *item = mem ? ::new(mem) vgui2::MenuItem((int)this, a, b, 0, 0) : 0;
 	item->vfunc161(c);
 	item->vfunc41(d);
-	return this->vfunc107(item);
+	this->vfunc107(item);
 }
 // END FUNCTION
 
@@ -415,7 +415,7 @@ void *sub_101ac650(unsigned int);
 inline void *operator new(unsigned int, void *p) { return p; }
 
 // TARGET: vgui2::Menu::vfunc121
-int vgui2::Menu::vfunc121(int a1, int a2, int a3, int a4, int a5)
+void vgui2::Menu::vfunc121(int a1, int a2, int a3, int a4, int a5)
 {
     void *mem = sub_101ac650(0x104);
     vgui2::MenuItem *item;
@@ -425,7 +425,7 @@ int vgui2::Menu::vfunc121(int a1, int a2, int a3, int a4, int a5)
         item = 0;
     item->vfunc162(a3);
     item->vfunc41(a4);
-    return vfunc107(item);
+    vfunc107(item);
 }
 // END FUNCTION
 
@@ -448,7 +448,7 @@ void *sub_101ac650(unsigned int);
 inline void *operator new(unsigned int, void *p) { return p; }
 
 // TARGET: vgui2::Menu::vfunc119
-int vgui2::Menu::vfunc119(int a1, int a2, int a3, int a4, int a5)
+void vgui2::Menu::vfunc119(int a1, int a2, int a3, int a4, int a5)
 {
     void *mem = sub_101ac650(0x104);
     vgui2::MenuItem *item;
@@ -458,7 +458,7 @@ int vgui2::Menu::vfunc119(int a1, int a2, int a3, int a4, int a5)
         item = 0;
     item->vfunc161(a3);
     item->vfunc41(a4);
-    return vfunc107(item);
+    vfunc107(item);
 }
 // END FUNCTION
 
