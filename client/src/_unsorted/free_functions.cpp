@@ -149008,6 +149008,16 @@ int CUnknown101615a0::sub_101615a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101615c0 size=0x10
+struct CUnknown101615c0 { int sub_101615c0(int); };
+int CUnknown101615c0::sub_101615c0(int a0)
+{
+    *(int *)this = 3;
+    *(int *)((char *)this + 4) = a0;
+    return a0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101615d0 size=0x2b
 #include "CParsedValue.h"
 
