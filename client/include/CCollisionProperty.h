@@ -22,7 +22,7 @@ public:
     virtual void vfunc11x();
     virtual int vfunc12x();
     virtual void vfunc13();
-    virtual void vfunc14();
+    virtual int vfunc14();	// GetSolid
     virtual void vfunc15(Vector &mins, Vector &maxs);	// slot 15: the world-space bounds (C_ServerRagdoll's GetRenderBoundsWorldspace forwards to it)
     virtual bool vfunc16();
     virtual void vfunc17();
