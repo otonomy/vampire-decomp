@@ -2039,6 +2039,19 @@ void vgui2::Panel::vfunc45(int childName, void *message)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac540 size=0x21
+#include "vgui2__Panel.h"
+#include "vgui2__KeyValues.h"
+// TARGET: vgui2::Panel::vfunc14
+// the SDK's Panel::RequestInfo(KeyValues *): ask the parent
+bool vgui2::Panel::vfunc14(vgui2::KeyValues *data)
+{
+	if (vfunc31())
+		return vfunc31()->vfunc14(data);
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac640 size=0xc
 #include "vgui2__Panel.h"
 namespace lifted {
