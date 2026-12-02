@@ -125671,6 +125671,12 @@ struct CUnknown101416f0 { unsigned int a, b, c, d; CUnknown101416f0 *sub_101416f
 CUnknown101416f0 *CUnknown101416f0::sub_101416f0() { a = 0; b = 0; c = 0; d = 0; return this; }
 // END FUNCTION
 
+// FUNCTION: 0x10141700 size=0x1
+void sub_10141700()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x10141710 size=0x74
 namespace lifted {
 extern char g_102bb2e4;
