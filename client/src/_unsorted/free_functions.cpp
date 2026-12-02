@@ -151487,6 +151487,16 @@ CTwoInts10161a20 *CTwoInts10161a20::sub_10161a20(const int *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10161a20 size=0x14
+struct CUnknown10161a20 { void * sub_10161a20(int); };
+void * CUnknown10161a20::sub_10161a20(int a0)
+{
+    *(int *)((char *)this + 4) = *(int *)((char *)a0);
+    *(int *)((char *)this + 8) = *(int *)((char *)a0 + 4);
+    return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10161a40 size=0x169
 #include "CUnknown10205f70.h"
 
