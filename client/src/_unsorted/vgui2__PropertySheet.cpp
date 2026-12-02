@@ -1,6 +1,26 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101c8410 size=0x8d
+#include "vgui2__PropertySheet.h"
+#include "CheckImage.h"
+
+// TARGET: ??0PropertySheet@vgui2@@QAE@PAVPanel@1@PBD@Z
+vgui2::PropertySheet::PropertySheet(Panel *parent, const char *panelName) : Panel(parent, panelName)
+{
+	int w, h;
+	sub_101ac8d0()->GetScreenSize(w, h);
+	m_i70 = 0;
+	m_i74 = 0;
+	m_unk78 = (int)(64 * (w / 1024.0));
+	m_h80 = 0;
+	m_w7c = 0;
+	m_unk84 = 3;
+	m_b88 = false;
+	m_bA8 = true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c84a0 size=0x1e
 #include "vgui2__PropertySheet.h"
 
