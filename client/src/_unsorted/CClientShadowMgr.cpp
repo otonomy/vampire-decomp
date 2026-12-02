@@ -69,6 +69,40 @@ bool SM_100d5830::sub_100d5830()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d5900 size=0xaa
+#include "CClientShadowMgr.h"
+#include "engineclient.h"
+
+struct MatRef_100d5900
+{
+	void *m_p;
+	void sub_100cd260();
+};
+
+struct TexRef_100d5900
+{
+	void *m_p;
+	void sub_100d4590();
+};
+
+extern void sub_100d58f0();
+
+void CClientShadowMgr::vfunc1()
+{
+	((MatRef_100d5900 *)((char *)this + 0x18))->sub_100cd260();
+	m_Shadows.RemoveAll();
+	if (*((char *)this + 0xd8))
+	{
+		((MatRef_100d5900 *)((char *)this + 0x1c))->sub_100cd260();
+		((MatRef_100d5900 *)((char *)this + 0x20))->sub_100cd260();
+		((MatRef_100d5900 *)((char *)this + 0x24))->sub_100cd260();
+		((MatRef_100d5900 *)((char *)this + 0x28))->sub_100cd260();
+		((TexRef_100d5900 *)((char *)this + 0x48))->sub_100d4590();
+	}
+	materials->vfunc121(sub_100d58f0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d59b0 size=0x7a
 #include "CClientShadowMgr.h"
 
