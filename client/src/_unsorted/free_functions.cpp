@@ -116231,6 +116231,102 @@ int sub_1012b3d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012b3f0 size=0xf7
+#include "engineclient.h"
+#include "CClientEntityList.h"
+
+// IClientEntityList's slots 5/6 (SDK NumberOfEntities / GetHighestEntityIndex); the header still has slot 5 as void
+struct IClientEntityListCounts
+{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual int NumberOfEntities();
+    virtual int GetHighestEntityIndex();
+};
+
+// the entity's IClientNetworkable part (+8): slot 9 entindex
+struct NetworkableView
+{
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+    virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8();
+    virtual int entindex();
+};
+
+struct HandleV
+{
+    unsigned long m_Index;
+    void Set( IHandleEntity *pEntity ) { if ( pEntity ) m_Index = *pEntity->vfunc1(); else m_Index = 0xffffffff; }
+};
+
+struct entitytable_t
+{
+    int id;
+    int edictindex;
+    int saveentityindex;
+    int restoreentityindex;
+    HandleV hEnt;
+    int location;
+    int size;
+    int unk1c;
+    int flags;
+    int unk24;
+    int classname;
+    int unk2c;
+};
+
+class CSaveRestoreData
+{
+public:
+    char pad[0x1330];
+    int tableCount;
+    entitytable_t *pTable;
+    entitytable_t *GetEntityInfo( int i ) { return (pTable + i); }
+    int NumEntities() { return tableCount; }
+    void InitEntityTable( entitytable_t *pNewTable, int size ) { pTable = pNewTable; tableCount = size; }
+};
+
+class CSRHandlerView
+{
+public:
+    bool sub_1012b3f0( CSaveRestoreData *pSaveData );
+};
+
+// TARGET: CSRHandlerView::sub_1012b3f0
+bool CSRHandlerView::sub_1012b3f0( CSaveRestoreData *pSaveData )
+{
+    int number_of_entities;
+    number_of_entities = ((IClientEntityListCounts *)((char *)&ClientEntityList() + 0x1803c))->NumberOfEntities();
+    entitytable_t *pEntityTable = ( entitytable_t *)engine->vfunc117( (sizeof(entitytable_t) * number_of_entities), sizeof(char) );
+    pSaveData->InitEntityTable( pEntityTable, number_of_entities );
+
+    C_BaseEntity *pEnt = 0;
+    int i = 0;
+
+    int last = ((IClientEntityListCounts *)((char *)&ClientEntityList() + 0x1803c))->GetHighestEntityIndex();
+    for ( int e = 0; e <= last; e++ )
+    {
+        pEnt = ClientEntityList().sub_100d0cf0( e );
+        if ( !pEnt )
+            continue;
+
+        entitytable_t *pEntInfo = pSaveData->GetEntityInfo( i );
+        pEntInfo->id = i;
+        pEntInfo->edictindex = -1;
+        pEntInfo->restoreentityindex = -1;
+        pEntInfo->saveentityindex = ((NetworkableView *)((char *)pEnt + 8))->entindex();
+        pEntInfo->hEnt.Set( (IHandleEntity *)(void *)pEnt );
+        pEntInfo->flags = 0;
+        pEntInfo->unk24 = 0;
+        pEntInfo->location = 0;
+        pEntInfo->size = 0;
+        pEntInfo->classname = 0;
+
+        i++;
+    }
+
+    return ( i == pSaveData->NumEntities() );
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012b820 size=0x6
 namespace lifted {
 extern char g_105e54c4;
