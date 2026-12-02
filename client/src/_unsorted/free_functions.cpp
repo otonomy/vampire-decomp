@@ -170218,6 +170218,91 @@ void __fastcall sub_10192eb0(BeamRenderView *self, int unused, Vector *out1, Vec
 }
 // END FUNCTION
 
+// FUNCTION: 0x10192f20 size=0x334
+#include "Beam_t.h"
+
+float sub_10004d50(const Vector &v);	// VectorLength, not inlined
+
+struct BeamTrail_t
+{
+	BeamTrail_t *next;	// 0x00
+	float die;			// 0x04
+	Vector org;			// 0x08
+};
+
+void Beam_t::sub_10192f20()
+{
+	switch (type)
+	{
+	case 25:
+		{
+			m_Mins.Init(0, 0, 0);
+			m_Maxs.Init(0, 0, 0);
+			for (int i = 1; i < numAttachments; i++)
+			{
+				Vector d;
+				VectorSubtract(attachment[i], attachment[0], d);
+				Vector vecMin;
+				vecMin.sub_10049f20(m_Mins.x < d.x ? m_Mins.x : d.x, m_Mins.y < d.y ? m_Mins.y : d.y, m_Mins.z < d.z ? m_Mins.z : d.z);
+				m_Mins = vecMin;
+				Vector vecMax;
+				vecMax.sub_10049f20(m_Maxs.x > d.x ? m_Maxs.x : d.x, m_Maxs.y > d.y ? m_Maxs.y : d.y, m_Maxs.z > d.z ? m_Maxs.z : d.z);
+				m_Maxs = vecMax;
+			}
+		}
+		break;
+
+	case 20:
+	case 21:
+		{
+			int radius = delta[2];
+			m_Mins.Init(-radius, -radius, -radius);
+			m_Maxs.Init(radius, radius, radius);
+		}
+		break;
+
+	case 24:
+	case 26:
+		{
+			int radius = sub_10004d50(delta) * 0.5f;
+			m_Mins.Init(-radius, -radius, -radius);
+			m_Maxs.Init(radius, radius, radius);
+		}
+		break;
+
+	default:
+		{
+			for (int i = 0; i < 3; ++i)
+			{
+				if (delta[i] > 0.0f)
+				{
+					m_Mins[i] = 0.0f;
+					m_Maxs[i] = delta[i];
+				}
+				else
+				{
+					m_Mins[i] = delta[i];
+					m_Maxs[i] = 0.0f;
+				}
+			}
+		}
+		break;
+	}
+
+	Vector org = GetRenderOrigin();
+	BeamTrail_t *pFollow = (BeamTrail_t *)trail;
+	while (pFollow)
+	{
+		Vector followDelta;
+		VectorSubtract(pFollow->org, org, followDelta);
+		m_Mins = m_Mins.Min(followDelta);
+		m_Maxs = m_Maxs.Max(followDelta);
+
+		pFollow = pFollow->next;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10193270 size=0x3
 char sub_10193270()
 {
