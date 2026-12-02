@@ -154593,6 +154593,52 @@ int CUnknown10160e80::sub_10160f00(CVStatCost_t *cost, int base, int level)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160f90 size=0x94
+#include "CVStatInfoList_t.h"
+
+extern CVStatInfoList_t g_105f9220;
+extern CVStatInfoList_t g_105f90b8;
+extern CVStatInfoList_t g_105f8c60;
+
+struct CStatRef_10160f90
+{
+	int m_type;
+	int m_index;
+
+	int sub_10160f90(int a);
+};
+
+// TARGET: CStatRef_10160f90::sub_10160f90
+int CStatRef_10160f90::sub_10160f90(int a)
+{
+	if (m_index == -1)
+		return 0;
+	switch (m_type) {
+	case 0:
+		return g_105f9220.sub_1015cfe0(m_index)->sub_1015c0e0(a);
+	case 1:
+		return g_105f90b8.sub_1015cfe0(m_index)->sub_1015c0e0(a);
+	case 2:
+		return g_105f8c60.sub_1015cfe0(m_index)->sub_1015c0e0(a);
+	case 3:
+		return 0;
+	case 4:
+		return 0;
+	case 5:
+		return 0;
+	case 6:
+		return 0;
+	case 7:
+		return 0;
+	case 8:
+		return 0;
+	case 9:
+		return 0;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101613a0 size=0x13
 namespace lifted {
 int __stdcall sub_101608a0(int);
