@@ -153,6 +153,125 @@ void SoundCtl_101342e0::sub_101342e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101344c0 size=0x10c
+#include "CSoundControllerImp.h"
+extern "C" void *memmove(void *, const void *, unsigned int);
+
+template <class T> class Vec_101344c0
+{
+public:
+	T &operator[](int i) { return m_pMemory[i]; }
+	T &Element(int i) { return m_pMemory[i]; }
+	T const &Element(int i) const { return m_pMemory[i]; }
+	int Count() const { return m_Size; }
+	void FastRemove(int elem)
+	{
+		if (m_Size > 0)
+		{
+			memmove(&Element(elem), &Element(m_Size - 1), sizeof(T));
+			--m_Size;
+		}
+	}
+	T *m_pMemory; int m_nAllocationCount; int m_nGrowSize; int m_Size; T *m_pElements;
+};
+
+struct PoolV_101344c0
+{
+	void sub_1010e440(void *);
+};
+extern PoolV_101344c0 g_105e5a7c;
+
+struct SoundCommand_t
+{
+	void operator delete(void *p) { g_105e5a7c.sub_1010e440(p); }
+
+	void *m_pPatch;
+	float m_time;
+	float m_deltaTime;
+	int m_command;
+	float m_value;
+	int m_unk14;
+};
+
+template <class T>
+class CUtlPriorityQueue
+{
+public:
+	typedef bool (*LessFunc_t)(T const &, T const &);
+	void RemoveAt(int index);
+	inline int Count() const { return m_heap.Count(); }
+	inline const T &Element(int index) const { return m_heap.Element(index); }
+protected:
+	Vec_101344c0<T> m_heap;
+	void Swap(int index1, int index2);
+	LessFunc_t m_LessFunc;
+};
+
+template <class T>
+inline void CUtlPriorityQueue<T>::Swap(int index1, int index2)
+{
+	T tmp = m_heap[index1];
+	m_heap[index1] = m_heap[index2];
+	m_heap[index2] = tmp;
+}
+
+template <class T>
+inline void CUtlPriorityQueue<T>::RemoveAt(int index)
+{
+	m_heap.FastRemove(index);
+
+	int count = Count();
+	if (!count)
+		return;
+
+	int half = count / 2;
+	int larger = index;
+	while (index < half)
+	{
+		int child = ((index + 1) * 2) - 1;
+		if (child < count)
+		{
+			if (m_LessFunc(m_heap[index], m_heap[child]))
+			{
+				larger = child;
+			}
+		}
+		child++;
+		if (child < count)
+		{
+			if (m_LessFunc(m_heap[larger], m_heap[child]))
+				larger = child;
+		}
+
+		if (larger == index)
+			break;
+
+		Swap(index, larger);
+		index = larger;
+	}
+}
+
+struct SndCtlView_101344c0
+{
+	char m_pad[0x20];
+	CUtlPriorityQueue<SoundCommand_t *> m_commandList;
+};
+
+// TARGET: CSoundControllerImp::vfunc4
+void CSoundControllerImp::vfunc4(void *pSound)
+{
+	for (int i = ((SndCtlView_101344c0 *)this)->m_commandList.Count() - 1; i >= 0; i--)
+	{
+		SoundCommand_t *pCmd = ((SndCtlView_101344c0 *)this)->m_commandList.Element(i);
+		if (pCmd->m_pPatch == pSound)
+		{
+			((SndCtlView_101344c0 *)this)->m_commandList.RemoveAt(i);
+			delete pCmd;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101349b0 size=0x28
 #include "CSoundControllerImp.h"
 #include "CSoundList101340a0.h"
