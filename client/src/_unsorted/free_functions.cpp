@@ -113094,6 +113094,21 @@ Tail_101245a0::Tail_101245a0(int a, bool b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101245a0 size=0x30
+struct CUnknown101245a0 { void * sub_101245a0(int, char, int); };
+void * CUnknown101245a0::sub_101245a0(int a0, char a1, int a2)
+{
+    *(int *)this = a0;
+    *(int *)((char *)this + 8) = 0;
+    *(int *)((char *)this + 0x10) = 0;
+    *(int *)((char *)this + 0xc) = 0;
+    *(char *)((char *)this + 0x14) = 0;
+    *(int *)((char *)this + 4) = (int)(a1 != 0);
+    *(int *)((char *)this + 0x18) = a2;
+    return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101245d0 size=0x164
 #include <string.h>
 #include <stdarg.h>
