@@ -77308,6 +77308,25 @@ int sub_100cd890(const char *name, int extra, int nMin, int nMax)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cd8c0 size=0x70
+#include "Vector.h"
+extern void (*g_101e31c8)(int);	// RandomSeed
+extern float (*g_101e31a0)(float flMinVal, float flMaxVal);	// RandomFloat
+int sub_1007ddc0(const char *, int);
+int sub_100cd830(int);
+
+// the SDK's UTIL_SharedRandomVector: seed from the shared name, then three RandomFloat
+Vector sub_100cd8c0(const char *sharedname, int additionalSeed, float minVal, float maxVal)
+{
+	g_101e31c8(sub_100cd830(sub_1007ddc0(sharedname, additionalSeed)));
+	Vector random;
+	random.x = (*g_101e31a0)(minVal, maxVal);
+	random.y = (*g_101e31a0)(minVal, maxVal);
+	random.z = (*g_101e31a0)(minVal, maxVal);
+	return random;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cd9a0 size=0x39
 #include "C_BaseEntity.h"
 #include "IClientNetworkable.h"
