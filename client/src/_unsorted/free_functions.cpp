@@ -95925,6 +95925,43 @@ void sub_100fbdf0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fbe30 size=0xd6
+#include <stdlib.h>
+// TARGET: sub_100fbe30
+float sub_100fbe30(float a, float b)
+{
+	if (a != b)
+	{
+		if (abs((int)(a - b)) > 180.0)
+		{
+			if (a < b)
+				a += 360.0;
+			else
+				a -= 360.0;
+		}
+		if (a < b)
+		{
+			if (a < b - 1.0)
+				a = a + (b - a) * 0.25;
+			else
+				a = b;
+		}
+		else
+		{
+			if (a > b + 1.0)
+				a = a - (a - b) * 0.25;
+			else
+				a = b;
+		}
+	}
+	if (a < 0.0f)
+		a += 360.0;
+	else if (a >= 360.0f)
+		a -= 360.0f;
+	return a;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100fc000 size=0x108
 float sub_100fc000(float a1, float a2, float a3, float a4, float a5, float a6, bool a7)
 {
