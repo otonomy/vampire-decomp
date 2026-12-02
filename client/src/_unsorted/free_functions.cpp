@@ -52483,6 +52483,48 @@ int sub_1008cc70(ModelV *model, const char *name)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008cdc0 size=0x50
+extern "C" int _strcmpi(const char *, const char *);
+
+struct TableEntry
+{
+	int m_nNameIndex;
+	char m_pad[0x9c];
+	char *pszName() { return (char *)this + m_nNameIndex; }
+};
+
+struct TableView
+{
+	char m_pad00f0[0xf0];
+	int m_n0f0;
+	int m_off0f4;
+	char m_pad00f8[0x188 - 0xf8];
+	int m_off188;
+};
+
+// TARGET: sub_1008cdc0
+int sub_1008cdc0(TableView *self, const char *name)
+{
+	int count = self->m_n0f0;
+	if (count > 0)
+	{
+		TableEntry *array = (TableEntry *)((char *)self + self->m_off0f4);
+		for (int i = 0; i < count; i++)
+		{
+			if (!_strcmpi(name, array[i].pszName()))
+				return i;
+		}
+	}
+	return -1;
+}
+
+void *sub_1008ce10(TableView *self)
+{
+	return (char *)self + self->m_off188;
+}
+void *pcd_keep_1008ce10 = (void *)sub_1008ce10;
+// END FUNCTION
+
 // FUNCTION: 0x1008ce20 size=0x7
 namespace lifted {
 extern float g_101e34f0;
