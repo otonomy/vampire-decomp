@@ -55826,6 +55826,32 @@ int __stdcall sub_100958f0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10095910 size=0x80
+#include "C_BaseAnimating.h"
+#include "StudioHdr.h"
+float sub_1008c2d0(void *hdr, int iSequence, const float *poseParameter);
+// TARGET: C_BaseAnimating::sub_10095910
+float C_BaseAnimating::sub_10095910(int iSequence, void *pose)
+{
+	for (int i = -1; i < 2; i++)
+	{
+		StudioHdr *pStudioHdr = (StudioHdr *)sub_1008f900(i);
+		if (pStudioHdr)
+		{
+			int nSeq;
+			if (pStudioHdr->m_nIncludeModels != 0)
+				nSeq = pStudioHdr->IncludeModel(pStudioHdr->m_nIncludeModels)[-1].m_nBase + pStudioHdr->IncludeModel(pStudioHdr->m_nIncludeModels)[-1].m_nCount;
+			else
+				nSeq = pStudioHdr->m_nLocalSeq;
+			if (iSequence >= 0 && iSequence < nSeq)
+				return sub_1008c2d0(pStudioHdr, iSequence, (const float *)pose);
+			iSequence -= nSeq;
+		}
+	}
+	return 0.1f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10095990 size=0xcc
 #include "C_BaseAnimating.h"
 
