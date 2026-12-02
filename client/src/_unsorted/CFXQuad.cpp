@@ -1,6 +1,14 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100e5c70 size=0xa5
+#include "CFXQuad.h"
+CFXQuad::CFXQuad(const FXQuadData_t &data) : CClientSideEffect((int)"Quad")
+{
+	m_FXData = data;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e5d20 size=0x1e
 #include "CFXQuad.h"
 
