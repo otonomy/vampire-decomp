@@ -48,6 +48,26 @@ public:
 			--m_ElementCount;
 		}
 	}
+	bool IsValidIndex(unsigned short i) const { return (i < m_TotalElements) && (i >= 0) && ((m_pMemory[i].m_Previous != i) || (m_pMemory[i].m_Next == i)); }
+	static void Destruct(void *) {}
+	void RemoveAll()
+	{
+		if (m_TotalElements == 0)
+			return;
+		unsigned short prev = InvalidIndex();
+		for (int i = (int)m_TotalElements; --i >= 0; )
+		{
+			if (IsValidIndex((unsigned short)i))
+				Destruct(&InternalElement((unsigned short)i));
+			InternalElement((unsigned short)i).m_Next = prev;
+			InternalElement((unsigned short)i).m_Previous = (unsigned short)i;
+			prev = (unsigned short)i;
+		}
+		m_FirstFree = 0;
+		m_Head = InvalidIndex();
+		m_Tail = InvalidIndex();
+		m_ElementCount = 0;
+	}
 	void Remove(unsigned short elem)
 	{
 		Unlink(elem);

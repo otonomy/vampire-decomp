@@ -468,7 +468,7 @@ public:
 	virtual void vfunc118();
 	virtual void vfunc119();
 	virtual void AddRestoreFunc(int);	// slot 120; shapes differ
-	virtual void vfunc121();
+	virtual void vfunc121(void (*)());	// slot 121: RemoveRestoreFunc (CClientShadowMgr::vfunc1)
 	virtual void vfunc122();
 	virtual void vfunc123();
 	virtual void vfunc124(int, int, int);
