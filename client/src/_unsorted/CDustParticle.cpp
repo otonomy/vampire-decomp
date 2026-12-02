@@ -24,6 +24,45 @@ float CDustParticle::vfunc10(SimpleParticleAux_t *p, float dt)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002f330 size=0xfa
+#include "CDustParticle.h"
+#include "Vector.h"
+#include <math.h>
+
+extern float g_10680fcc;
+extern float g_10680fd0;
+
+struct SimpleParticle1002f330
+{
+	char m_unk00[0x18];
+	Vector m_vecVelocity;	// 0x18
+};
+struct CDustParticle1002f330 : public CDustParticle
+{
+	void sub_1002f330(SimpleParticle1002f330 *pParticle, float timeDelta);
+};
+// TARGET: CDustParticle1002f330::sub_1002f330
+void CDustParticle1002f330::sub_1002f330(SimpleParticle1002f330 *pParticle, float timeDelta)
+{
+	Vector saveVelocity = pParticle->m_vecVelocity;
+
+	if ( g_10680fcc != timeDelta )
+	{
+		g_10680fcc = timeDelta;
+		float expected = 0.5;
+		g_10680fd0 = exp( log( 0.0001f ) * g_10680fcc / expected );
+	}
+
+	pParticle->m_vecVelocity = pParticle->m_vecVelocity * g_10680fd0;
+
+	if ( pParticle->m_vecVelocity.LengthSqr() < (32.0f*32.0f) )
+	{
+		VectorNormalize( saveVelocity );
+		pParticle->m_vecVelocity = saveVelocity * 32.0f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002f430 size=0x24
 #include "CDustParticle.h"
 // TARGET: ?vfunc8@CDustParticle@@QAEMPAUPartT@@M@Z
