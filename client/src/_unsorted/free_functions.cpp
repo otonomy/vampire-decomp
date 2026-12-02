@@ -80042,6 +80042,128 @@ void LeafSysIGS::sub_100d1630()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d1790 size=0x1cc
+#include "CClientLeafSystem.h"
+#include "engineclient.h"
+extern "C" __declspec(dllimport) void *Plat_Alloc(unsigned int);
+extern "C" __declspec(dllimport) void *Plat_Realloc(void *, unsigned int);
+extern "C" void *memmove(void *, const void *, unsigned int);
+
+// CUtlMemory<T>::EnsureCapacity (2003 tier0 utlmemory.h), inline for these element sizes
+#define LEAF_MEMORY(Name, size) \
+struct Name \
+{ \
+	char *m_pMemory; int m_nAllocationCount; int m_nGrowSize; \
+	char *Base() { return m_pMemory; } \
+	void EnsureCapacity(int num) \
+	{ \
+		if (m_nAllocationCount >= num) \
+			return; \
+		if (m_nGrowSize == -1) \
+			return; \
+		m_nAllocationCount = num; \
+		if (m_pMemory) \
+			m_pMemory = (char *)Plat_Realloc(m_pMemory, m_nAllocationCount * size); \
+		else \
+			m_pMemory = (char *)Plat_Alloc(m_nAllocationCount * size); \
+	} \
+	void sub_100d3e30(int num); \
+};
+LEAF_MEMORY(LeafMem52, 52)
+LEAF_MEMORY(LeafMem12, 12)
+struct LeafMem8 { char *m_pMemory; int m_nAllocationCount; int m_nGrowSize; char *Base() { return m_pMemory; } void sub_100d3c70(int num); };
+
+// CUtlLinkedList<T, unsigned short>: memory, head, tail, first free, count, total, m_pElements (0x1c bytes)
+struct LeafList52 { LeafMem52 m_Memory; unsigned short m_Head, m_Tail, m_FirstFree, m_ElementCount, m_TotalElements; char *m_pElements;
+	void EnsureCapacity(int num) { m_Memory.EnsureCapacity(num); m_pElements = m_Memory.Base(); } };
+struct LeafList12 { LeafMem12 m_Memory; unsigned short m_Head, m_Tail, m_FirstFree, m_ElementCount, m_TotalElements; char *m_pElements;
+	void EnsureCapacity(int num) { m_Memory.EnsureCapacity(num); m_pElements = m_Memory.Base(); } };
+struct LeafList8 { LeafMem8 m_Memory; unsigned short m_Head, m_Tail, m_FirstFree, m_ElementCount, m_TotalElements; char *m_pElements;
+	void EnsureCapacity(int num) { m_Memory.sub_100d3c70(num); m_pElements = m_Memory.Base(); } };
+
+// CBidirectionalSet<..., unsigned short>
+struct LeafBidirSet { LeafList8 m_ElementsInBucket; LeafList12 m_BucketsUsedByElement; void *m_FirstBucket; void *m_FirstElement;
+	void EnsureCapacity(int count) { m_ElementsInBucket.EnsureCapacity(count); m_BucketsUsedByElement.m_Memory.EnsureCapacity(count); m_BucketsUsedByElement.m_pElements = m_BucketsUsedByElement.m_Memory.Base(); } };
+
+struct ClientLeaf_t
+{
+	unsigned short m_FirstElement;
+	unsigned short m_FirstShadow;
+	unsigned short m_FirstDetailProp;
+	unsigned short m_DetailPropCount;
+	int m_DetailPropRenderFrame;
+};
+
+// CUtlVector<ClientLeaf_t> (2003 utlvector.h)
+struct LeafVector
+{
+	LeafMem12 m_Memory;
+	int m_Size;
+	ClientLeaf_t *m_pElements;
+
+	ClientLeaf_t &Element(int i) { return ((ClientLeaf_t *)m_Memory.m_pMemory)[i]; }
+	void ResetDbgInfo() { m_pElements = (ClientLeaf_t *)m_Memory.Base(); }
+	void EnsureCapacity(int num) { m_Memory.EnsureCapacity(num); ResetDbgInfo(); }
+	void GrowVector(int num = 1)
+	{
+		if (m_Size + num > m_Memory.m_nAllocationCount)
+			m_Memory.sub_100d3e30(m_Size + num - m_Memory.m_nAllocationCount);
+		m_Size += num;
+		ResetDbgInfo();
+	}
+	void ShiftElementsRight(int elem, int num = 1)
+	{
+		int numToMove = m_Size - elem - num;
+		if ((numToMove > 0) && (num > 0))
+			memmove(&Element(elem + num), &Element(elem), numToMove * sizeof(ClientLeaf_t));
+	}
+	int InsertBefore(int elem, const ClientLeaf_t &src)
+	{
+		GrowVector();
+		ShiftElementsRight(elem);
+		ClientLeaf_t *pMemory = &Element(elem);
+		if (pMemory)
+			*pMemory = src;
+		return elem;
+	}
+	int AddToTail(const ClientLeaf_t &src) { return InsertBefore(m_Size, src); }
+};
+
+struct LeafSystemView
+{
+	char pad0[8];
+	LeafVector m_Leaf;	// 0x08
+	LeafList52 m_Renderables;	// 0x1c
+	char pad38[0x54 - 0x38];
+	LeafBidirSet m_RenderablesInLeaf;	// 0x54
+	LeafBidirSet m_ShadowsInLeaf;	// 0x94
+};
+
+// TARGET: CClientLeafSystem::sub_100d1790
+void CClientLeafSystem::sub_100d1790()
+{
+	LeafSystemView *p = (LeafSystemView *)this;
+	p->m_Renderables.EnsureCapacity(1024);
+	p->m_RenderablesInLeaf.EnsureCapacity(1024);
+	p->m_ShadowsInLeaf.EnsureCapacity(256);
+
+	// Add all the leaves we'll need
+	int leafCount = engine->vfunc86();
+	p->m_Leaf.EnsureCapacity(leafCount);
+
+	ClientLeaf_t newLeaf;
+	newLeaf.m_FirstElement = 0xffff;
+	newLeaf.m_FirstShadow = 0xffff;
+	newLeaf.m_FirstDetailProp = 0;
+	newLeaf.m_DetailPropCount = 0;
+	newLeaf.m_DetailPropRenderFrame = -1;
+	while (--leafCount >= 0)
+	{
+		p->m_Leaf.AddToTail(newLeaf);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d1960 size=0x1
 void sub_100d1960()
 {
