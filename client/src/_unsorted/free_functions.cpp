@@ -110821,6 +110821,22 @@ int sub_10125e70()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10125ed0 size=0x39
+#include "C_ServerRagdoll.h"
+
+inline void *operator new(unsigned int, void *p) { return p; }
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_ServerRagdoll (the game's class is 0xaf0 bytes; the header still ends at 0xadc)
+IClientNetworkable *_C_ServerRagdoll_CreateObject(int entnum, int serialNum)
+{
+	C_ServerRagdoll *pRet = ::new (C_BaseEntity::operator new(0xaf0)) C_ServerRagdoll;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10125f70 size=0x130
 #include "RecvTable.h"
 extern RecvTable g_104e1b88;
