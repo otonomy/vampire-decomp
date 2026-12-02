@@ -2922,6 +2922,7 @@
 0x1004b270 func   ?sub_1004b270@@YAMABVVector@@@Z sub_1004b270
 0x1004b2f0 func   ?sub_1004b2f0@@YAMPBUmatrix3x4_t@@PBVVector@@@Z sub_1004b2f0
 0x1004b3a0 func   ?sub_1004b3a0@@YAMPBUmatrix3x4_t@@PBVVector@@@Z sub_1004b3a0
+0x1004b450 func   ?sub_1004b450@@YA?AVVector@@M@Z sub_1004b450
 0x1004b4b0 func   ?sub_1004b4b0@@YADPAUIEntry1004b4b0@@0@Z sub_1004b4b0
 0x1004b510 func   ?sub_1004b510@@YA_NPAXH@Z sub_1004b510
 0x1004b5c0 func   ?sub_1004b5c0@CUnknown1004b5c0@@QAEPAXHH@Z CUnknown1004b5c0::sub_1004b5c0

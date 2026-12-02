@@ -29748,6 +29748,36 @@ float sub_1004b3a0(const matrix3x4_t *pMatrix, const Vector *pVec)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004b450 size=0x59
+#include "Vector.h"
+
+inline void SinCos(float radians, float *sine, float *cosine)
+{
+	__asm
+	{
+		fld		DWORD PTR [radians]
+		fsincos
+
+		mov edx, DWORD PTR [cosine]
+		mov eax, DWORD PTR [sine]
+
+		fstp DWORD PTR [edx]
+		fstp DWORD PTR [eax]
+	}
+}
+#define M_PI 3.14159265358979323846
+#define DEG2RAD( x  )  ( (float)(x) * (float)(M_PI / 180.f) )
+
+Vector sub_1004b450(float degrees)
+{
+	Vector v;
+	float radians = DEG2RAD(degrees);
+	v.z = 0.0f;
+	SinCos(radians, &v.y, &v.x);
+	return v;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004b4b0 size=0x57
 struct IEntry1004b4b0;
 
