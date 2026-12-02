@@ -129,7 +129,7 @@ void CClientLeafSystem::vfunc1(unsigned short elem)
 #include "CClientLeafSystem.h"
 struct LeafRec { int a0, a4, a8, ac; unsigned short w10; short w12; int a14, a18, a1c, a20, a24, a28, a2c, a30; };
 // TARGET: ?vfunc5@CClientLeafSystem@@UAE_NG@Z
-bool CClientLeafSystem::vfunc5(unsigned short h) { return ((LeafRec *)m_pData)[h].w10 != 0xffff; }
+bool CClientLeafSystem::vfunc5(unsigned short h) { return ((LeafRec *)m_a.m_pData)[h].w10 != 0xffff; }
 // END FUNCTION
 
 // FUNCTION: 0x100d1eb0 size=0x29
@@ -299,9 +299,9 @@ void CClientLeafSystem::vfunc2(unsigned short arg, int count, unsigned short *li
 {
     for (int i = 0; i < count; i++)
         sub_100d2560(list[i], arg);
-    char *base = (char *)m_pData + (arg & 0xffff) * 0x34;
+    char *base = (char *)m_a.m_pData + (arg & 0xffff) * 0x34;
     *(unsigned short *)(base + 0x16) = ((LSView *)this)->sub_100d1e10(arg);
-    char *item = (char *)m_pData + (arg & 0xffff) * 0x34;
+    char *item = (char *)m_a.m_pData + (arg & 0xffff) * 0x34;
     (*(IVf **)item)->v19(item + 0x18, item + 0x24);
 }
 // END FUNCTION
@@ -333,7 +333,7 @@ struct LeafV {
 // TARGET: CClientLeafSystem::sub_100d2a40
 void CClientLeafSystem::sub_100d2a40(int handle, int group)
 {
-    CClientLeafSystem::Item_t *p = &((CClientLeafSystem::Item_t *)m_pData)[handle & 0xffff];
+    CClientLeafSystem::Item_t *p = &((CClientLeafSystem::Item_t *)m_a.m_pData)[handle & 0xffff];
     unsigned char flags = *(unsigned char *)&p->m_a14;
     if (group == 3) {
         group = 2;
@@ -708,5 +708,5 @@ next:
 // FUNCTION: 0x100d3310 size=0x19
 #include "CClientLeafSystem.h"
 // TARGET: CClientLeafSystem::vfunc21
-void *CClientLeafSystem::vfunc21(unsigned short h) { return &m_pData->m_Items[h]; }
+void *CClientLeafSystem::vfunc21(unsigned short h) { return &m_a.m_pData->m_Items[h]; }
 // END FUNCTION

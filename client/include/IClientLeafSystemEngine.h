@@ -4,4 +4,7 @@
 
 class IClientLeafSystemEngine
 {
+public:
+	// slot 0: CreateRenderableHandle (CClientLeafSystem::vfunc0, 0x100d1c10)
+	virtual void vfunc0(class IClientRenderable *pRenderable, bool bRenderWithViewModels) = 0;
 };

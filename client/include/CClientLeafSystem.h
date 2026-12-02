@@ -3,15 +3,47 @@
 #pragma once
 #include "IClientLeafSystem.h"
 #include "ISpatialLeafEnumerator.h"
+#include "UtlMem.h"
+struct CUnk100d33b0 { void sub_100d33b0(); };
+struct CUnk100d3450 { void sub_100d3450(); };
+struct CUnk100d3c10 { void sub_100d3c10(); };
+struct CUnk100d34a0 { void sub_100d34a0(int, int); };
+struct CUnk100d3550 { void sub_100d3550(int, int); };
+void sub_100d1550();
+void sub_100d1530();
+void sub_100d1590();
+void sub_100d1570();
+// CClientLeafSystem's renderable records (0x34 bytes) and the list they sit in (records from +0x18)
+struct CClientLeafSystemItem_t { int m_a0; int m_a4; int m_a8; int m_ac; int m_a10; int m_a14; int m_a18; int m_a1c; int m_a20; int m_a24; int m_a28; int m_a2c; int m_a30; };
+struct CClientLeafSystemData_t { int m_u0; int m_u4; int m_u8; int m_uc; int m_u10; int m_u14; CClientLeafSystemItem_t m_Items[1]; };
+struct CLS_A { CClientLeafSystemData_t *m_pData; int m4, m8, mc, m10, m14, m18; CLS_A() : m_pData(0), m4(0), m8(0) { ((CUnk100d33b0 *)this)->sub_100d33b0(); m18 = (int)m_pData; } };
+struct CLS_B { int m0, m4, m8, mc, m10, m14, m18; CLS_B() : m0(0), m4(0), m8(0) { ((CUnk100d3450 *)this)->sub_100d3450(); m18 = m0; } };
+struct CLS_Mem3 { int r0, r4, r8; CLS_Mem3() { ((UtlMem *)this)->sub_100d3c30(0, 0); } };
+struct CLS_X { int r0, r4, r8, rc, r10, r14, r18; CLS_X() { ((CUnk100d3550 *)this)->sub_100d3550(0, 0); } };
+struct CLS_M34 { int r0, r4, r8, rc, r10, r14, r18; CLS_M34() { ((CUnk100d34a0 *)this)->sub_100d34a0(0, 0); } };
+struct CLS_C
+{
+	CLS_Mem3 m_mem; int m_c, m_10, m_14; int m_18; CLS_X m_x; int m_38, m_3c;
+	CLS_C() : m_18(Init()), m_38(0), m_3c(0) {}
+	int Init() { ((CUnk100d3c10 *)this)->sub_100d3c10(); return *(int *)this; }
+	void SetFns(void (*a)(), void (*b)()) { m_38 = (int)a; m_3c = (int)b; }
+};
+struct CLS_D { CLS_M34 m_m; CLS_X m_x; int m_38, m_3c; CLS_D() : m_38(0), m_3c(0) {} void SetFns(void (*a)(), void (*b)()) { m_38 = (int)a; m_3c = (int)b; } };
+
 
 class CClientLeafSystem : public IClientLeafSystem, public ISpatialLeafEnumerator
 {
 public:
+    CClientLeafSystem();	// 0x100d13e0
 public:
-    struct Item_t { int m_a0; int m_a4; int m_a8; int m_ac; int m_a10; int m_a14; int m_a18; int m_a1c; int m_a20; int m_a24; int m_a28; int m_a2c; int m_a30; };
-    struct Data_t { int m_u0; int m_u4; int m_u8; int m_uc; int m_u10; int m_u14; Item_t m_Items[1]; };
-    int m_unk8; int m_unkc; int m_unk10; int m_unk14; int m_unk18; int m_unk1c;
-    Data_t *m_pData;
+    typedef CClientLeafSystemItem_t Item_t;
+    typedef CClientLeafSystemData_t Data_t;
+    int m_unkc; int m_unk10; int m_unk14; int m_unk18; int m_unk1c;
+    CLS_A m_a;	// 0x20: m_a.m_pData = the renderable records
+    CLS_B m_b;	// 0x3c
+    CLS_C m_c;	// 0x58
+    CLS_D m_d;	// 0x98
+    bool m_bd8, m_bd9;	// 0xd8
     void *vfunc21(unsigned short);
     unsigned short vfunc17(unsigned short);
     bool vfunc15(char);
