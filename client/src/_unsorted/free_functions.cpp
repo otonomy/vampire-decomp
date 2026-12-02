@@ -129720,6 +129720,48 @@ int CNamedListY_10140eb0::sub_10140eb0(const char *name, int start)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10140f60 size=0xf9
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+extern "C" __declspec(dllimport) void Msg(const char *pMsg, ...);
+#include "CUnknown101d7520.h"
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+struct CNamedListY_10140f60
+{
+	int m_unk0;
+	int m_nCount;
+	CUnknown101d7520Entry **m_ppEntries;
+	int sub_10140db0(const char *name);	// index of the entry named name, -1 when none
+	void sub_10140f60(const char *name);
+};
+// the "Auto-Level Manager" dump: every entry's name (name null), one entry, or "ALL" entries
+void CNamedListY_10140f60::sub_10140f60(const char *name)
+{
+	char szText[0x200];
+	Q_snprintf(szText, sizeof(szText), "[[Auto-Level Manager]]:\n");
+	Msg("%s", szText);
+	if (!name)
+	{
+		for (int i = 0; i < m_nCount; i++)
+		{
+			Q_snprintf(szText, sizeof(szText), "   (%d)  %s\n", i, m_ppEntries[i]->m_name.Get());
+			Msg("%s", szText);
+		}
+		return;
+	}
+	int index = sub_10140db0(name);
+	if (index != -1)
+	{
+		m_ppEntries[index]->sub_10140840();
+		return;
+	}
+	if (!_strcmpi(name, "ALL"))
+	{
+		for (int i = 0; i < m_nCount; i++)
+			m_ppEntries[i]->sub_10140840();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10141210 size=0x27
 namespace lifted {
 struct C10142340 { int sub_10142340(int); };
