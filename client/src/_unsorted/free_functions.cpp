@@ -150609,6 +150609,71 @@ void CVStatInfoList_t::sub_1015c4b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015c720 size=0x1cc
+#include "CVStatInfoList_t.h"
+#include "ScopeTrace.h"
+#include "Tier1.h"
+#include <stdio.h>
+
+int sub_1015eb00(int);
+
+struct KVFileBase_1015c720
+{
+	virtual void a0();
+	virtual void Release();
+};
+struct KVFile_1015c720 : virtual KVFileBase_1015c720
+{
+	virtual void b0();
+	virtual void b1();
+	virtual CVStatKV *FindKey(const char *pszName);
+};
+extern void *g_104a580c;
+KVFile_1015c720 *sub_101545c0(const char *pszFile, void *pFS);
+
+class CVStatInfoList_t1015c720 : public CVStatInfoList_t
+{
+public:
+	void sub_1015c720();
+};
+
+// TARGET: CVStatInfoList_t1015c720::sub_1015c720
+void CVStatInfoList_t1015c720::sub_1015c720()
+{
+	ScopeTrace st("CVStatInfoList_t::PostCache", g_102de300);
+	KVFile_1015c720 *pFile;
+	CVStatKV *pList;
+	char szFile[128];
+	sprintf(szFile, "%s%s.txt", "vdata\\system\\", "stats");
+	pFile = sub_101545c0(szFile, g_104a580c);
+	if (pFile) {
+		pList = pFile->FindKey(m_szName);
+		if (pList) {
+			if (m_nStats > 0) {
+				CVDmgBlock16_t block;
+				CVStatKV *pStat = pList->vfunc2("Stat");
+				for (int i = 0; i < m_nStats; i++) {
+					block.sub_10160690(sub_1015eb00(m_field2c), i);
+					m_pStats[i].sub_1015b990(pStat, (int)&block);
+					pStat = pStat->vfunc3();
+				}
+				m_cost.sub_10159d10(pList);
+				pStat = pList->vfunc2("Stat");
+				for (int j = 0; j < m_nStats; j++) {
+					m_pStats[j].sub_1015bb30(pStat, this);
+					pStat = pStat->vfunc3();
+				}
+			}
+		} else {
+			g_101e3108("Unable to open Stat data file for: %s\n", m_szName);
+		}
+		pFile->Release();
+	} else {
+		g_101e3108("Unable to load Stat data for: %s\n", szFile);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015c8f0 size=0xb8
 #include "ScopeTrace.h"
 #include "CVStatInfoList_t.h"

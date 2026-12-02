@@ -9123,6 +9123,7 @@
 0x1015c3a0 func   ?sub_1015c3a0@CVStatInfoList_t@@QAEXXZ CVStatInfoList_t::sub_1015c3a0
 0x1015c440 func   ?sub_1015c440@CVStatInfo_t@@QAEPAXI@Z CVStatInfo_t::sub_1015c440
 0x1015c4b0 func   ?sub_1015c4b0@CVStatInfoList_t@@QAEXXZ CVStatInfoList_t::sub_1015c4b0
+0x1015c720 func   ?sub_1015c720@CVStatInfoList_t1015c720@@QAEXXZ CVStatInfoList_t1015c720::sub_1015c720
 0x1015c8f0 func   ?sub_1015c8f0@CVStatInfoList_t@@QAEHPBD@Z CVStatInfoList_t::sub_1015c8f0
 0x1015c9b0 func   ?sub_1015c9b0@CVStatInfoList_t@@QAEHPBD@Z CVStatInfoList_t::sub_1015c9b0
 0x1015ca70 func   ?sub_1015ca70@CVStatInfoList_t@@QAEHPBD@Z CVStatInfoList_t::sub_1015ca70
