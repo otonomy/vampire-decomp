@@ -32084,6 +32084,58 @@ void CHudDialog::sub_10054e20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10054f70 size=0x1b4
+#include "CHudDialog.h"
+#include "ScopeTrace.h"
+#include "Tier1.h"
+
+extern "C" unsigned int __cdecl strlen(const char *);
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(strlen, memset)
+
+struct DlgItem_10054f70
+{
+	int m_type;
+	int m_unk4;
+};
+
+// TARGET: CHudDialog::sub_10054f70
+void CHudDialog::sub_10054f70(int type, const char *text)
+{
+	ScopeTrace st("CHudDialog::AddHistory", g_102de300);
+	m_b190 = true;
+	int w1 = sub_100556d0(m_nFonts[0], text);
+	int w2 = sub_100556d0(m_nFonts[1], text);
+	int width = (w1 > w2) ? w1 : w2;
+	int pos = width - 1;
+	int newType = (type != 0) + 2;
+	for (int i = 0; i < m_n184; i++)
+	{
+		DlgItem_10054f70 *p = &((DlgItem_10054f70 *)m_n178)[i];
+		if (p->m_type == type)
+			p->m_type = newType;
+	}
+	while (text && (int)strlen(text) > width)
+	{
+		char buf[256];
+		memset(buf, 0, sizeof(buf));
+		while (pos != 0 && text[pos] != '-' && text[pos] != ' ')
+			pos--;
+		g_101e3188(buf, text, pos + 1);
+		sub_10055130(type, buf);
+		text += pos;
+		while (*text == ' ')
+			text++;
+		w1 = sub_100556d0(m_nFonts[0], text);
+		w2 = sub_100556d0(m_nFonts[1], text);
+		width = (w1 > w2) ? w1 : w2;
+		pos = width + 1;
+	}
+	if (text && strlen(text))
+		sub_10055130(type, text);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10055360 size=0x8b
 #include "CHudDialog.h"
 #include "ScopeTrace.h"
