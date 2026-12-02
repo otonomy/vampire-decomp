@@ -151540,6 +151540,34 @@ const char *sub_1015e720(int type)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015e7d0 size=0xcc
+#include "ScopeTrace.h"
+#include "CVStatInfoList_t.h"
+#include "CVStatInfo_t.h"
+
+extern CVStatInfoList_t g_105f9220;
+extern CVStatInfoList_t g_105f90b8;
+extern CVStatInfoList_t g_105f8c60;
+extern CVStatInfoList_t g_105f91c8;
+
+// vampStats_IdxToStr: the title of record idx of the stat list of this type (the twin of 0x1015e720)
+const char *sub_1015e7d0(int type, int idx)
+{
+	ScopeTrace st("vampStats_IdxToStr", g_102de300);
+	if (type == -1)
+		return "<ERROR>";
+	const char *const *ppTitle;
+	switch (type) {
+	case 0: ppTitle = &g_105f9220.sub_1015cfe0(idx)->m_pszTitle; break;
+	case 1: ppTitle = &g_105f90b8.sub_1015cfe0(idx)->m_pszTitle; break;
+	case 2: ppTitle = &g_105f8c60.sub_1015cfe0(idx)->m_pszTitle; break;
+	case 3: ppTitle = &g_105f91c8.sub_1015cfe0(idx)->m_pszTitle; break;
+	default: return "<ERROR>";
+	}
+	return *ppTitle ? *ppTitle : g_102de300;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015e8a0 size=0x13c
 template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "ScopeTrace.h"
