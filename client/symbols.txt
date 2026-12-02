@@ -9009,6 +9009,7 @@
 0x10158120 func   ?sub_10158120@CVTraitEffectList_t@@QAEHHHH@Z CVTraitEffectList_t::sub_10158120
 0x101581e0 func   ?sub_101581e0@CTraitIdListX@@QAEHHHH@Z CTraitIdListX::sub_101581e0
 0x10158250 func   ?sub_10158250@CTraitIdListY@@QAEHHHH@Z CTraitIdListY::sub_10158250
+0x101584a0 func   ?sub_101584a0@DbgList@@QAEXXZ DbgList::sub_101584a0
 0x101586f0 func   ??0CVDmg_t@@QAE@XZ CVDmg_t::CVDmg_t
 0x10158790 func   ??1CVDmg_t@@QAE@XZ CVDmg_t::~CVDmg_t
 0x10158790 func   ?sub_10158790@@YAXXZ sub_10158790

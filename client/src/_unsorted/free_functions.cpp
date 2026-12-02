@@ -147590,6 +147590,36 @@ int CTraitIdListY::sub_10158250(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101584a0 size=0x80
+extern "C" int sprintf(char *, const char *, ...);
+extern "C" __declspec(dllimport) void DevMsg(int, const char *, ...);
+extern char *g_105f8ba8;
+struct DbgEntry { void sub_101571b0(); };
+struct DbgTable { DbgEntry *sub_10157c20(int); };
+extern DbgTable g_105f8b98;
+struct DbgList
+{
+	int m_nCount;
+	int m_aItems[1];
+	void sub_101584a0();
+};
+
+// TARGET: DbgList::sub_101584a0
+void DbgList::sub_101584a0()
+{
+	char szText[128];
+	const char *pszName = g_105f8ba8 ? g_105f8ba8 : "";
+	sprintf(szText, "\n   %s:\n\n", pszName);
+	DevMsg(1, szText);
+	if (m_nCount > 0)
+	{
+		for (int n = 0; n < m_nCount; n++)
+			g_105f8b98.sub_10157c20(m_aItems[n])->sub_101571b0();
+	}
+	DevMsg(1, "\n");
+}
+// END FUNCTION
+
 // FUNCTION: 0x10158790 size=0x56
 #include "ScopeTrace.h"
 
