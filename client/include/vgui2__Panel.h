@@ -77,7 +77,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc4();
 	virtual void vfunc5();
 	virtual int vfunc6();
-	virtual int vfunc7(int, int, int);
+	virtual int vfunc7(int, int, bool);	// slot 7: IsWithinTraverse(x, y, traversePopups)
 	virtual int vfunc8(int, int, int, int);
 	virtual int vfunc9(int, int, int, int);
 	virtual void vfunc10(int);

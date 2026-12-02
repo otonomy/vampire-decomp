@@ -3,7 +3,7 @@
 
 // FUNCTION: 0x1016a760 size=0x5
 #include "CTextMessagePanel.h"
-int CTextMessagePanel::vfunc7(int a0, int a1, int a2)
+int CTextMessagePanel::vfunc7(int x, int y, bool traversePopups)	// IsWithinTraverse
 {
     return 0;
 }
