@@ -5,8 +5,68 @@
 #include "C_BaseEntity.h"
 #include "IBrushRenderer.h"
 #include "Vector.h"
+#include "CMaterialReference.h"
 
-class C_BreakableSurface : public C_BaseEntity, public IBrushRenderer
+// the SDK's CTextureReference (materialsystem helper): one ITexture *; its constructor body is 0x100cd290
+class CTextureReference
+{
+public:
+	CTextureReference() { sub_100cd290(); }
+	void *sub_100cd290();	// stores 0, returns this
+	void *m_pTexture;	// ITexture *
+};
+
+// C_BreakableSurface's Panel_t and its CUtlLinkedList<Panel_t, unsigned short> (inline constructor of tier1)
+struct C_BreakableSurfacePanel_t
+{
+	char m_nWidth;
+	char m_nHeight;
+	char m_nSide;
+	char m_nEdgeType;
+	char m_nStyle;
+};
+struct C_BreakableSurfaceRenderList
+{
+	struct ListElem_t { C_BreakableSurfacePanel_t m_Element; unsigned short m_Previous; unsigned short m_Next; };
+	C_BreakableSurfaceRenderList()
+	{
+		m_pMemory = 0;
+		m_nAllocationCount = 0;
+		m_nGrowSize = 0;
+		ConstructList();
+		ResetDbgInfo();
+	}
+	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+	void ConstructList()
+	{
+		m_Head = InvalidIndex();
+		m_Tail = InvalidIndex();
+		m_FirstFree = InvalidIndex();
+		m_ElementCount = m_TotalElements = 0;
+	}
+	void ResetDbgInfo() { m_pElements = m_pMemory; }
+	unsigned short Head() const { return m_Head; }
+	unsigned short Next(unsigned short i) const { return m_pMemory[i].m_Next; }
+	C_BreakableSurfacePanel_t &operator[](unsigned short i) { return m_pMemory[i].m_Element; }
+	ListElem_t *m_pMemory;	// 0x00 (CUtlMemory)
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	unsigned short m_Head;	// 0x0c
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+	ListElem_t *m_pElements;	// 0x18
+};
+
+// C_BaseEntity's members up to 0x410 are not declared yet: this head puts IBrushRenderer at the game's 0x410
+class __declspec(novtable) C_BreakableSurfaceHead : public C_BaseEntity
+{
+public:
+	char m_pad0014[0x410 - 0x14];
+};
+
+class C_BreakableSurface : public C_BreakableSurfaceHead, public IBrushRenderer
 {
 public:
 	C_BreakableSurface();
@@ -19,7 +79,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc79();
 	virtual bool IsTransparent();
 	virtual void ReceiveMessage(int classID, bf_read &msg);
-	char m_pad0018[0x414 - 0x18];
 	int m_nWidth;
 	int m_nHeight;
 	float m_flPanelWidth;	// 0x41c
@@ -35,23 +94,21 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	char m_c43d; char m_c43e; char m_c43f;
 	int m_unk440;
 	void *m_pCurrentDetailTexture;	// 0x444
-	void *m_pArray;
-	int m_unk44c;
-	int m_unk450;
-	unsigned short m_n454;
-	unsigned short m_n456;
-	unsigned short m_n458;
-	unsigned short m_n45a;
-	unsigned short m_n45c;
-	unsigned short m_n45e;
+	C_BreakableSurfaceRenderList m_RenderList;	// 0x448
 	int sub_100b83f0(int a0, int a1, int a2);
-	int m_n460;
-	int m_nPanelFlags[1];
-	char m_pad0468[0x884 - 0x468];
-	struct EdgeTexture_t { void *m_pTexture; int m_unk4; int m_unk8; int m_unkc; } m_EdgeTextures[11];	// 0x884: [edge type * 3 + style]
-	int m_unk934;
-	void *m_pMaterialEdge;	// 0x938
-	int m_unk93c;
+	int m_nPanelFlags[(0x864 - 0x464) / 4];	// 0x464: the panel bit array (SDK m_RawPanelBitVec)
+	struct EdgeTexture_t
+	{
+		int m_nRenderIndex;
+		int m_nStyle;
+		CMaterialReference m_pMaterialEdge;
+		CTextureReference m_pMaterialEdgeTexture;
+	};
+	CMaterialReference m_pMaterialBox;	// 0x864
+	EdgeTexture_t m_pSolid;	// 0x868
+	EdgeTexture_t m_pEdge[4][3];	// 0x878: [edge type][style]
+	CMaterialReference m_pCrackedMaterial;	// 0x938
+	CTextureReference m_pMaterialBoxTexture;	// 0x93c
 	void sub_100b7bf0(class IBrushSurface *pBrushSurface);	// DrawRenderList
 	void sub_100b7e60(class IBrushSurface *pBrushSurface);	// DrawRenderListHighlights
 	bool sub_100b80f0(int x, int y);

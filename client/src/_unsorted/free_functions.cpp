@@ -69099,18 +69099,6 @@ struct IMesh;
 void sub_10109340(const Vector &forward, QAngle &angles);	// VectorAngles
 void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
 
-struct EdgeRenderInfo_b7bf0
-{
-	char m_nWidth;	// 0
-	char m_nHeight;	// 1
-	char m_nSide;	// 2
-	char m_nEdgeType;	// 3
-	char m_nStyle;	// 4
-	char m_pad5;
-	unsigned short m_Previous;	// 6
-	unsigned short m_Next;	// 8
-};
-
 class MeshBuilder_b7bf0
 {
 public:
@@ -69143,15 +69131,6 @@ public:
 	}
 };
 
-struct RenderList_b7bf0
-{
-	EdgeRenderInfo_b7bf0 *m_pMemory;
-	EdgeRenderInfo_b7bf0 &operator[](unsigned short i) { return m_pMemory[i]; }
-	unsigned short Next(unsigned short i) { return m_pMemory[i].m_Next; }
-};
-
-#define m_RenderList (*(RenderList_b7bf0 *)&m_pArray)
-
 void C_BreakableSurface::sub_100b7bf0(IBrushSurface *pBrushSurface)
 {
 	QAngle vAngles;
@@ -69168,15 +69147,15 @@ void C_BreakableSurface::sub_100b7bf0(IBrushSurface *pBrushSurface)
 	IMesh *pMesh = 0;
 	int nCurStyle = -1;
 	int nCurEdgeType = -1;
-	for (unsigned short i = m_n454; i != 0xffff; i = m_RenderList.Next(i))
+	for (unsigned short i = m_RenderList.Head(); i != 0xffff; i = m_RenderList.Next(i))
 	{
 		if (nCurStyle != m_RenderList[i].m_nStyle || nCurEdgeType != m_RenderList[i].m_nEdgeType)
 		{
 			nCurEdgeType = m_RenderList[i].m_nEdgeType;
 			nCurStyle = m_RenderList[i].m_nStyle;
-			m_pCurrentDetailTexture = m_EdgeTextures[nCurEdgeType * 3 + nCurStyle].m_pTexture;
+			m_pCurrentDetailTexture = m_pEdge[nCurEdgeType][nCurStyle].m_pMaterialEdgeTexture.m_pTexture;
 			materials->vfunc65(0);
-			materials->Bind(m_pMaterialEdge, (char *)this + 4);
+			materials->Bind((const void *)m_pCrackedMaterial.m_unk0, (char *)this + 4);
 			pMesh = (IMesh *)materials->GetDynamicMesh(true, 0, 0, 0);
 		}
 
@@ -69197,18 +69176,6 @@ struct IMesh;
 
 void sub_10109340(const Vector &forward, QAngle &angles);	// VectorAngles
 void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
-
-struct EdgeRenderInfo_b7e60
-{
-	char m_nWidth;	// 0
-	char m_nHeight;	// 1
-	char m_nSide;	// 2
-	char m_nEdgeType;	// 3
-	char m_nStyle;	// 4
-	char m_pad5;
-	unsigned short m_Previous;	// 6
-	unsigned short m_Next;	// 8
-};
 
 class MeshBuilder_b7e60
 {
@@ -69242,15 +69209,6 @@ public:
 	}
 };
 
-struct RenderList_b7e60
-{
-	EdgeRenderInfo_b7e60 *m_pMemory;
-	EdgeRenderInfo_b7e60 &operator[](unsigned short i) { return m_pMemory[i]; }
-	unsigned short Next(unsigned short i) { return m_pMemory[i].m_Next; }
-};
-
-#define m_RenderList (*(RenderList_b7e60 *)&m_pArray)
-
 void C_BreakableSurface::sub_100b7e60(IBrushSurface *pBrushSurface)
 {
 	QAngle vAngles;
@@ -69267,14 +69225,14 @@ void C_BreakableSurface::sub_100b7e60(IBrushSurface *pBrushSurface)
 	IMesh *pMesh = 0;
 	int nCurStyle = -1;
 	int nCurEdgeType = -1;
-	for (unsigned short i = m_n454; i != 0xffff; i = m_RenderList.Next(i))
+	for (unsigned short i = m_RenderList.Head(); i != 0xffff; i = m_RenderList.Next(i))
 	{
 		if (nCurStyle != m_RenderList[i].m_nStyle ||
 			nCurEdgeType != m_RenderList[i].m_nEdgeType)
 		{
 			nCurStyle = m_RenderList[i].m_nStyle;
 			nCurEdgeType = m_RenderList[i].m_nEdgeType;
-			void *pMaterial = (void *)m_EdgeTextures[nCurEdgeType * 3 + nCurStyle - 1].m_unkc;
+			void *pMaterial = (void *)m_pEdge[nCurEdgeType][nCurStyle].m_pMaterialEdge.m_unk0;
 			pMesh = (IMesh *)materials->GetDynamicMesh(true, 0, 0, pMaterial);
 		}
 
@@ -69435,10 +69393,10 @@ struct SurfEntry
 
 int C_BreakableSurface::sub_100b83f0(int a0, int a1, int a2)
 {
-	unsigned short i = m_n454;
+	unsigned short i = m_RenderList.Head();
 	if ( i != 0xffff )
 	{
-		SurfEntry *table = (SurfEntry *)m_pArray;
+		SurfEntry *table = (SurfEntry *)m_RenderList.m_pMemory;
 		do
 		{
 			SurfEntry &e = table[i];
@@ -69465,10 +69423,10 @@ struct BreakPanel
 
 int C_BreakableSurface::sub_100b8460(int x, int y)
 {
-	unsigned short i = m_n454;
+	unsigned short i = m_RenderList.Head();
 	while (i != 0xffff)
 	{
-		BreakPanel *p = &((BreakPanel *)m_pArray)[i];
+		BreakPanel *p = &((BreakPanel *)m_RenderList.m_pMemory)[i];
 		if (p->m_b4 == y && p->m_b3 == x)
 			return i;
 		i = p->m_n8;
