@@ -157244,6 +157244,234 @@ void CUnknown101764f0::sub_101764f0(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101766e0 size=0x7a3
+#include "CharEditCharPanel.h"
+#include "CHud.h"
+#include "C_BasePlayer.h"
+#include "ConVar.h"
+#include "StatOwner2.h"
+#include "CHUDSprite.h"
+#include "CVStatList_t.h"
+
+struct SchemeColor { int v; SchemeColor() {} };
+
+struct SchemeView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual int GetFont(int name);
+	virtual void v5();
+	virtual SchemeColor GetColor(const char *name);
+};
+
+#define V10(n) virtual void n##0(int); virtual void n##1(int); virtual void n##2(int); virtual void n##3(int); virtual void n##4(int); virtual void n##5(int); virtual void n##6(int); virtual void n##7(int); virtual void n##8(int); virtual void n##9(int);
+
+struct CharPanelView
+{
+	V10(a0) V10(a1) V10(a2) V10(a3)
+	virtual void a40(int); virtual void a41(int); virtual void a42(int); virtual void a43(int); virtual void a44(int);
+	virtual void a45(int); virtual void a46(int); virtual void a47(int); virtual void a48(int);
+	virtual void a49();
+	virtual void SetBgColor(int c);
+	virtual void SetFgColor(int c);
+	virtual void a52(int); virtual void a53(int); virtual void a54(int); virtual void a55(int); virtual void a56(int);
+	virtual void a57(int); virtual void a58(int); virtual void a59(int);
+	virtual void v60(int);
+	virtual void a61(int);
+	virtual void v62(int);
+	virtual void v63(int);
+	V10(b6) V10(b7) V10(b8) V10(b9)
+	virtual void a104(int); virtual void a105(int); virtual void a106(int);
+	virtual void v107(const char *);
+	virtual void v108(const char *);
+	virtual void a109(int); virtual void a110(int);
+	virtual void v111(int);
+	virtual void a112(int); virtual void a113(int); virtual void a114(int); virtual void a115(int); virtual void a116(int); virtual void a117(int);
+	virtual void v118(int);
+	virtual void a119(int);
+	V10(c2)
+	virtual void a130(int); virtual void a131(int);
+	virtual void v132(int);
+	virtual void a133(int);
+	virtual void v134(int);
+	virtual void a135(int); virtual void a136(int); virtual void a137(int);
+	virtual void v138(int);
+	virtual void a139(int);
+	virtual void v140(int);
+	void sub_101a9950(int x, int y, int w, int h);
+	CharPanelView *sub_10170e70(void *parent, const char *name, const char *text, int a);
+	CharPanelView *sub_10176360(void *parent, const char *name);
+};
+
+struct InfoL3View
+{
+	int m_unk[0xb8 / 4];
+	int m_nb8;
+	int m_nbc;
+	CHUDSprite *m_pc0;
+};
+
+struct CharSlotView { void sub_101764f0(int); };
+
+struct CharEditCtrl_10177080
+{
+	int m_unk0;
+	int m_unk4;
+	int m_unk8;
+	CharSlotView *m_pPanel;
+};
+
+struct CharEditView
+{
+	int m_unk[0x7c / 4];
+	CharPanelView *m_p7c;
+	void *m_p80;
+	CharPanelView *m_p84;
+	CharPanelView *m_p88;
+	CharEditCtrl_10177080 m_ctrls[3];
+	bool m_bbc;
+	int m_nc0;
+	bool m_bc4;
+};
+
+struct StatInfo { int m_unk[5]; const char *m_pszName; };
+struct StatInfoListView { StatInfo *sub_1015cfe0(int); };
+extern StatInfoListView g_105f9220;
+
+struct EditPanelView { bool sub_10172ac0(); };
+
+struct VPlayerView
+{
+	int sub_1008ebb0();
+	int sub_1008eb90();
+	bool sub_1008eb70();
+};
+
+struct ClanList_105e8548
+{
+	int m_nCount;
+	int m_unk4;
+	int m_unk8;
+	const char *m_pszName;
+};
+
+extern ConVar g_105fb2e0;
+extern int g_105fb444;
+extern int g_102d0820;
+extern ClanList_105e8548 g_105e8548;
+
+int sub_1018c870(const char *);
+void sub_1018cac0(void *, void **, const char *, int, int, int, int, const char *);
+void sub_1018c8f0(void *, CharPanelView **, const char *, const char *, int, int, int, int);
+const char *sub_1015f420(int);
+int sub_1015f460(int);
+int sub_1015f660(int);
+const char *sub_1015f680(int);
+int sub_1015f6d0(int);
+bool sub_10176e90(int);
+bool sub_10176f30(int);
+int sub_10176f60(int);
+
+typedef const char *(*GetStrFn)(int);
+
+int sub_100cd0f0();
+int sub_100cd100();
+#define XRES(x) ((int)((x) * (sub_100cd100() * (1.0 / 1024.0))))
+#define YRES(y) ((int)((y) * (sub_100cd0f0() * (1.0 / 768.0))))
+
+static inline const char *StatName(int stat)
+{
+	const char *const &name = g_105f9220.sub_1015cfe0(stat)->m_pszName;
+	return name ? name : "";
+}
+
+void CharEditCharPanel::sub_101766e0()
+{
+	CharEditView *self = (CharEditView *)this;
+	SchemeView *pScheme = (SchemeView *)sub_101ac830();
+	int fontPara = pScheme->GetFont(sub_1018c870("ParagraphText"));
+	int fontPerc = pScheme->GetFont(sub_1018c870("PercolatorMedium"));
+
+	void *mem = vgui2::Panel::operator new(0xc4);
+	CharPanelView *p = mem ? ((CharPanelView *)mem)->sub_10170e70(this, "InfoL3", "InfoL3", 0) : 0;
+	self->m_p7c = p;
+	p->v118(fontPerc);
+	p->v108("");
+	p->v63(0);
+	p->SetFgColor(pScheme->GetColor("TitleText").v);
+	p->SetBgColor(pScheme->GetColor("GhostControlBG").v);
+	p->v111(4);
+	p->sub_101a9950(XRES(18), YRES(455), XRES(512), YRES(512));
+	self->m_p7c->v60(0);
+	((InfoL3View *)self->m_p7c)->m_nb8 = XRES(512);
+	((InfoL3View *)self->m_p7c)->m_nbc = YRES(304);
+	((InfoL3View *)self->m_p7c)->m_pc0 = new CHUDSprite("interface/charactermaintenance/infowindow3", 0, 0, 0x200, 0x130, 0x200, 0x200);
+	sub_1018cac0(this, &self->m_p80, "InfoTitle", 0x25, 0x177, 0x1e6, 0x1e, "PercolatorMedium");
+
+	mem = vgui2::Panel::operator new(0x128);
+	self->m_p84 = mem ? ((CharPanelView *)mem)->sub_10176360(this, "InfoWin") : 0;
+	self->m_p84->v132(fontPara);
+	self->m_p84->v107("");
+	self->m_p84->v62(0);
+	self->m_p84->SetFgColor(pScheme->GetColor("VUnselectedText").v);
+	self->m_p84->sub_101a9950(XRES(37), YRES(405), XRES(486), YRES(213));
+	self->m_p84->v138(1);
+	self->m_p84->v140(1);
+	self->m_p84->v134(0);
+	self->m_bc4 = true;
+
+	if (!((EditPanelView *)gHUD.FindElement("CharEditPanel"))->sub_10172ac0())
+	{
+		C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+		if (pPlayer)
+		{
+			int off = 0;
+			if (!g_105fb2e0.GetInt())
+				off = 30;
+			sub_10177080(&self->m_ctrls[0], off + 0x90, StatName(10), 7, 2, sub_1015f420, sub_1015f460, 0, ((VPlayerView *)pPlayer)->sub_1008ebb0());
+			CVStatList_t *pList = ((CVStatListSet *)((char *)pPlayer + 0x1164))->Find(0);
+			sub_10177080(&self->m_ctrls[1], off + 0xf4, StatName(11), 2, 0, (GetStrFn)sub_1015f660, sub_1015f660, sub_10176f30, pList->sub_1015dbd0(11));
+			g_105fb444 = pPlayer->entindex();
+			g_102d0820 = ((VPlayerView *)pPlayer)->sub_1008eb90();
+			if (g_105fb2e0.GetInt())
+			{
+				const char *pszName = g_105e8548.m_pszName;
+				int nCount = g_105e8548.m_nCount;
+				if (!pszName)
+					pszName = "";
+				sub_10177080(&self->m_ctrls[2], 0x158, pszName, nCount + 1, -1, sub_1015f680, sub_1015f6d0, sub_10176e90, *(int *)((char *)pPlayer + 0x14c0));
+			}
+			self->m_ctrls[self->m_nc0].m_pPanel->sub_101764f0(1);
+		}
+		sub_1018c8f0(this, &self->m_p88, "next", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(15), 0x384, 0x26c, 0x6e, 0x1b);
+		self->m_p88->a49();
+	}
+	else
+	{
+		C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+		if (pPlayer)
+		{
+			sub_10177080(&self->m_ctrls[0], 0x90, g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(3), 2, 0, (GetStrFn)sub_10176f60, sub_10176f60, 0, (unsigned char)(self->m_bbc = ((VPlayerView *)pPlayer)->sub_1008eb70()));
+			if (self->m_bbc)
+				sub_10177080(&self->m_ctrls[1], 0xf4, StatName(10), 7, 2, sub_1015f420, sub_1015f460, 0, ((VPlayerView *)pPlayer)->sub_1008ebb0());
+			else
+				sub_10177080(&self->m_ctrls[1], 0xf4, g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(4), 3, 9, sub_1015f420, sub_1015f460, 0, ((VPlayerView *)pPlayer)->sub_1008ebb0());
+			g_105fb444 = pPlayer->entindex();
+			g_102d0820 = ((VPlayerView *)pPlayer)->sub_1008eb90();
+			if (self->m_bbc)
+			{
+				CVStatList_t *pList = ((CVStatListSet *)((char *)pPlayer + 0x1164))->Find(0);
+				sub_10177080(&self->m_ctrls[2], 0x158, StatName(11), 2, 0, (GetStrFn)sub_1015f660, sub_1015f660, sub_10176f30, pList->sub_1015dbd0(11));
+			}
+			if (!self->m_ctrls[self->m_nc0].m_pPanel)
+				self->m_nc0 = 0;
+			self->m_ctrls[self->m_nc0].m_pPanel->sub_101764f0(1);
+		}
+		sub_1018c8f0(this, &self->m_p88, "play", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(7), 0x384, 0x273, 0x6e, 0x1b);
+		self->m_p88->a49();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10176e90 size=0x97
 #include "C_BasePlayer.h"
 #include "CVStatList_t.h"
