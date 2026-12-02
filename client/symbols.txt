@@ -4012,6 +4012,7 @@
 0x1008c770 func   ?sub_1008c770@@YA_NPAXHMMPBMAAVVector@@2@Z sub_1008c770
 0x1008c8e0 func   ?sub_1008c8e0@@YA_NPBXHMPBMAAVVector@@@Z sub_1008c8e0
 0x1008c9e0 func   ?sub_1008c9e0@@YA_NPAUStudioHdr@@HMPBMPAVVector@@PAVQAngle@@@Z sub_1008c9e0
+0x1008cb40 func   ?sub_1008cb40@@YAMPAUStudioHdr@@HPBMM@Z sub_1008cb40
 0x1008cbc0 func   ?sub_1008cbc0@@YAHPADPBD@Z sub_1008cbc0
 0x1008cc70 func   ?sub_1008cc70@@YAHPAUModelV@@PBD@Z sub_1008cc70
 0x1008cdc0 func   ?sub_1008cdc0@@YAHPAUTableView@@PBD@Z sub_1008cdc0

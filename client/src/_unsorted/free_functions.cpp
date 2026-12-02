@@ -53411,6 +53411,28 @@ bool sub_1008c9e0(StudioHdr *pStudioHdr, int iSequence, float flCycle, const flo
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008cb40 size=0x71
+struct StudioHdr;
+struct StudioAnimDesc;
+void sub_1008c060(StudioHdr *, int, const float *, StudioAnimDesc **, float *);
+float sub_1008c690(StudioAnimDesc *panim, float flCycle);
+
+// the blend of the sequence's four animations, weighted (the SDK's Studio_SeqAnims blend; the callee 0x1008c690 reads a float at flCycle)
+float sub_1008cb40(StudioHdr *pStudioHdr, int iSequence, const float *poseParameter, float flCycle)
+{
+	StudioAnimDesc *panim[4];
+	float weight[4];
+	sub_1008c060(pStudioHdr, iSequence, poseParameter, panim, weight);
+	float t = 0;
+	for (int i = 0; i < 4; i++)
+	{
+		if (weight[i] != 0)
+			t += sub_1008c690(panim[i], flCycle) * weight[i];
+	}
+	return t;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008cbc0 size=0xa0
 #include <string.h>
 struct SModelLoader {
