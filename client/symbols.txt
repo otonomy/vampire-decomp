@@ -5602,6 +5602,7 @@
 0x100d0cb0 func   ?sub_100d0cb0@CUnknown100d0cb0@@QAEHXZ CUnknown100d0cb0::sub_100d0cb0
 0x100d0cc0 func   ?sub_100d0cc0@CClientEntityList@@QAEXXZ CClientEntityList::sub_100d0cc0
 0x100d0cf0 func   ?sub_100d0cf0@CClientEntityList@@QAEPAVC_BaseEntity@@H@Z CClientEntityList::sub_100d0cf0
+0x100d0d10 func   ?sub_100d0d10@CUnknown100d0d10@@QAEHH@Z CUnknown100d0d10::sub_100d0d10
 0x100d0d30 func   ?sub_100d0d30@List_100d0d30@@QAEHVCBaseHandle@@@Z List_100d0d30::sub_100d0d30
 0x100d0d60 func   ?sub_100d0d60@List_100d0d60@@QAEHVCBaseHandle@@@Z List_100d0d60::sub_100d0d60
 0x100d0d90 func   ?sub_100d0d90@CClientEntityList@@QAEHVCBaseHandle@@@Z CClientEntityList::sub_100d0d90

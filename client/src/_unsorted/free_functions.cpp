@@ -78287,6 +78287,22 @@ C_BaseEntity *CClientEntityList::sub_100d0cf0(int entnum)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d0d10 size=0x20
+namespace lifted {
+struct V { virtual void u0(); virtual void u1(); virtual int f2(); };
+}
+struct CUnknown100d0d10 { int sub_100d0d10(int); };
+int CUnknown100d0d10::sub_100d0d10(int a0)
+{
+    if (a0 >= 0) {
+        if ((*(int *)((char *)this + (a0 * 3) * 4 + 4)) != 0) {
+            return ((lifted::V *)(*(int *)((char *)this + (a0 * 3) * 4 + 4)))->f2();
+        }
+    }
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d0d30 size=0x21
 #include "CBaseHandle.h"
 struct Ent_100d0d30
