@@ -68836,6 +68836,104 @@ char sub_100baba0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100babb0 size=0x2d9
+#include "C_Func_Dust.h"
+#include "engineclient.h"
+
+extern "C" int __cdecl rand(void);
+
+struct DustPMaterial_view
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5();
+	virtual int v6();
+};
+
+struct DustMaterialList_view
+{
+	DustPMaterial_view *sub_101165c0(unsigned char hMaterial);
+};
+
+struct DustEffect_view
+{
+	void *sub_101180c0(int nSize, unsigned char hMaterial, const Vector *pPos);	// AddParticle
+};
+
+struct CFuncDustParticle_view
+{
+	int m_unk00; int m_unk04; int m_unk08;
+	Vector m_Pos;			// 0x0c
+	Vector m_vVelocity;		// 0x18
+	float m_flLifetime;		// 0x24
+	float m_flDieTime;		// 0x28
+	float m_flSize;			// 0x2c
+	int m_Color;			// 0x30
+	int m_unk34;
+	int m_unk38;
+	int m_unk3c;
+};
+
+inline void Vector::sub_10004ce0(float minVal, float maxVal)
+{
+	float scale = (maxVal - minVal) * 3.051851e-5f;
+	x = rand() * scale + minVal;
+	y = rand() * scale + minVal;
+	z = rand() * scale + minVal;
+}
+static inline Vector RandomVector(float minVal, float maxVal)
+{
+	Vector random;
+	random.sub_10004ce0(minVal, maxVal);
+	return random;
+}
+
+static inline float RandomFloatRange(float minVal, float maxVal)
+{
+	return rand() * (maxVal - minVal) * (1.0f / 32767.0f) + minVal;
+}
+
+void C_Func_Dust::sub_100babb0()
+{
+	static int nTests = 10;
+
+	if (engine->vfunc18(vfunc51()) == -1)
+		return;
+
+	for (int iTest = 0; iTest < nTests; iTest++)
+	{
+		Vector vPercent = RandomVector(0, 1);
+		Vector vTest = vfunc52() + (vfunc53() - vfunc52()) * vPercent;
+
+		int contents = enginetrace->vfunc1(GetClientCollideable(), vTest);
+		if (contents & 1)
+		{
+			CFuncDustParticle_view *pParticle = (CFuncDustParticle_view *)((DustEffect_view *)&m_ParticleEffect)->sub_101180c0(10, m_hMaterial, &vTest);
+			if (pParticle)
+			{
+				pParticle->m_vVelocity = RandomVector(-m_SpeedMax, m_SpeedMax);
+				pParticle->m_flLifetime = 0;
+				pParticle->m_flDieTime = RandomFloatRange(m_LifetimeMin, m_LifetimeMax);
+
+				if (m_DustFlags & 2)
+					pParticle->m_flSize = RandomFloatRange(m_flSizeMin * 0.0001f, m_flSizeMax * 0.0001f);
+				else
+					pParticle->m_flSize = RandomFloatRange(m_flSizeMin, m_flSizeMax);
+
+				pParticle->m_Color = *(int *)m_Color;
+				pParticle->m_unk34 = 0;
+				pParticle->m_unk38 = 0;
+				DustPMaterial_view *pMat = ((DustMaterialList_view *)&m_ParticleEffect.m_unk08)->sub_101165c0(m_hMaterial);
+				if (pMat)
+					pParticle->m_unk3c = pMat->v6();
+				else
+					pParticle->m_unk3c = 0;
+			}
+			break;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bb170 size=0x6
 namespace lifted {
 extern char g_104a26a0;

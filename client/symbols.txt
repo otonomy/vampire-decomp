@@ -4946,6 +4946,7 @@
 0x100ba980 func   ??1C_Func_Dust@@UAE@XZ C_Func_Dust::~C_Func_Dust
 0x100ba9c0 func   ?PostDataUpdate@C_Func_Dust@@UAEXH@Z C_Func_Dust::PostDataUpdate
 0x100baba0 func   ?sub_100baba0@@YADXZ sub_100baba0
+0x100babb0 func   ?sub_100babb0@C_Func_Dust@@QAEXXZ C_Func_Dust::sub_100babb0
 0x100bb150 func   ?vfunc9@C_TEDust@@UAEHXZ C_TEDust::vfunc9
 0x100bb160 func   ?vfunc8@C_TEDust@@UAEHXZ C_TEDust::vfunc8
 0x100bb170 func   ?sub_100bb170@@YAHXZ sub_100bb170
