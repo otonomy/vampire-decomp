@@ -139390,6 +139390,54 @@ void sub_10150720()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10150730 size=0xd0
+#include "ScopeTrace.h"
+#include "CParsedValue.h"
+#include "CUnknown10150700.h"
+
+struct IObj102038e0;
+int sub_1015f7e0(int, IObj102038e0 *, int);
+int sub_1015f810(int, int);
+void sub_101a5b60(const char *, unsigned int *);
+
+class KVGroup
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5();
+	virtual KVGroup *FindSubKey(const char *name);
+	virtual KVGroup *NextKey();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12();
+	virtual const char *GetString(const char *name, const char *def);
+};
+
+
+// TARGET: CUnknown10150700::sub_10150730
+bool CUnknown10150700::sub_10150730(IObj102038e0 *kv)
+{
+	if ( kv )
+	{
+		int tmp;
+		m_unk04 = *(int *)sub_1015f7e0((int)&tmp, kv, (int)(const void *)"InternalName");
+		m_psz08 = *(const char **)sub_1015f810((int)&tmp, (int)kv);
+		KVGroup *sub = ((KVGroup *)kv)->FindSubKey("ExcludedFlag");
+		while ( sub )
+		{
+			sub_101a5b60(sub_1015fb60(sub->GetString(0, g_102de300)), (unsigned int *)&m_unk0c);
+			sub = sub->NextKey();
+		}
+		sub = ((KVGroup *)kv)->FindSubKey("RequiredFlag");
+		while ( sub )
+		{
+			sub_101a5b60(sub_1015fb60(sub->GetString(0, g_102de300)), (unsigned int *)&m_unk10);
+			sub = sub->NextKey();
+		}
+		return true;
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10150820 size=0xcb
 #include "CUnknown101eccd0.h"
 extern char g_102de300[];
