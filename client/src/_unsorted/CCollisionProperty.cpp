@@ -17,6 +17,18 @@ struct V { virtual void v0(); virtual void v1(); virtual void v2(); virtual void
 void __fastcall sub_100431e0(CCollisionProperty *self, int edx) { ((V *)((char *)self->m_unk3c + 0xc))->v12(); }
 // END FUNCTION
 
+// FUNCTION: 0x100431f0 size=0x1a
+#include "CCollisionProperty.h"
+// TARGET: CCollisionProperty::vfunc16
+bool CCollisionProperty::vfunc16()
+{
+	bool notSolid = (m_unk44 >> 3) & 1;
+	if (!notSolid && vfunc14() != 1)
+		return true;
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10043210 size=0xa
 #include "CCollisionProperty.h"
 namespace lifted {
