@@ -3,8 +3,12 @@
 #pragma once
 #include "ITextureRegenerator.h"
 
+class CCamoMaterialProxy;
 class CCamoTextureRegen : public ITextureRegenerator
 {
+public:
+	CCamoTextureRegen(CCamoMaterialProxy *pProxy) : m_pProxy(pProxy) {}
+	CCamoMaterialProxy *m_pProxy;	// 0x04
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CCamoTextureRegen adds to its base's vtable: 0-1, vfuncK at slot K
     virtual int vfunc0(int, int, int);
