@@ -108080,6 +108080,92 @@ void C_BaseEntity::sub_1011cbd0(CGameTrace &trace, Vector &move)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1011cf40 size=0x24f
+#include "C_BaseEntity.h"
+#include "ScopeTrace.h"
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+
+struct CEntityBoundsView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void WorldSpaceAABB(Vector *pMins, Vector *pMaxs);
+};
+struct IEngineSoundW
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual void EmitSound(IRecipientFilter &filter, int ent, int channel, const char *sample, float vol, float attn, int flags, int pitch, const Vector *origin, const Vector *dir, bool upd, float soundtime);
+};
+struct CWaterView_1011cf40
+{
+	char m_pad0000[0x90];
+	int m_nWaterLevel;
+	int m_nWaterType;
+	char m_pad0098[0x148 - 0x98];
+	Vector m_vecViewOffset;
+	int GetWaterType() const { return m_nWaterType; }
+	const Vector &GetViewOffset() const { return m_vecViewOffset; }
+	CEntityBoundsView *CollisionProp() { return (CEntityBoundsView *)((char *)this + 0x190); }
+};
+
+#define CONTENTS_WATERMASK 0x4030
+
+// TARGET: C_BaseEntity::sub_1011cf40
+void C_BaseEntity::sub_1011cf40()
+{
+	ScopeTrace trace("CBaseEntity::PhysicsCheckWaterTransition", this ? "clientside entity" : "NULL CLIENT ENTITY");
+	CWaterView_1011cf40 *pView = (CWaterView_1011cf40 *)this;
+	Vector point;
+	Vector vecMins, vecMaxs;
+	pView->CollisionProp()->WorldSpaceAABB(&vecMins, &vecMaxs);
+	point[0] = (vecMaxs[0] + vecMins[0]) * 0.5;
+	point[1] = (vecMaxs[1] + vecMins[1]) * 0.5;
+	point[2] = vecMins[2] + 1.0f;
+	int cont = enginetrace->GetPointContents(point, 0);
+	if (pView->GetWaterType() == 0)
+	{
+		pView->m_nWaterType = cont;
+		pView->m_nWaterLevel = 0;
+		return;
+	}
+	else if (cont & CONTENTS_WATERMASK)
+	{
+		pView->m_nWaterType = cont;
+		pView->m_nWaterLevel = 1;
+		if (vecMins[2] == vecMaxs[2])
+		{
+			pView->m_nWaterLevel = 3;
+			return;
+		}
+		point[2] = (vecMaxs[2] + vecMins[2]) * 0.5;
+		cont = enginetrace->GetPointContents(point, 0);
+		if (cont & CONTENTS_WATERMASK)
+		{
+			pView->m_nWaterLevel = 2;
+			point[2] += pView->m_vecViewOffset[2];
+			cont = enginetrace->GetPointContents(point, 0);
+			if (cont & CONTENTS_WATERMASK)
+			{
+				pView->m_nWaterLevel = 3;
+				return;
+			}
+		}
+		return;
+	}
+	else
+	{
+		{
+			CPASAttenuationFilter filter(GetAbsOrigin());
+			((IEngineSoundW *)enginesound)->EmitSound(filter, entindex(), 0, "player/pl_wade2.wav", 1.0f, 1.0f, 0, 100, 0, 0, true, 0.0f);
+		}
+		pView->m_nWaterType = 0;
+	}
+	pView->m_nWaterLevel = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1011d190 size=0xba
 #include "C_BaseEntity.h"
 #include "ScopeTrace.h"

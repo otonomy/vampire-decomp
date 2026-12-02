@@ -7282,6 +7282,7 @@
 0x1011c9a0 func   ?sub_1011c9a0@C_BaseEntity@@QAEXAAVVector@@@Z C_BaseEntity::sub_1011c9a0
 0x1011cac0 func   ?sub_1011cac0@C_BaseEntity@@QAEHAAVVector@@ABV2@0M@Z C_BaseEntity::sub_1011cac0
 0x1011cbd0 func   ?sub_1011cbd0@C_BaseEntity@@QAEXAAUCGameTrace@@AAVVector@@@Z C_BaseEntity::sub_1011cbd0
+0x1011cf40 func   ?sub_1011cf40@C_BaseEntity@@QAEXXZ C_BaseEntity::sub_1011cf40
 0x1011d190 func   ?sub_1011d190@C_BaseEntity@@QAEXM@Z C_BaseEntity::sub_1011d190
 0x1011d250 func   ?sub_1011d250@C_BaseEntity@@QAEXXZ C_BaseEntity::sub_1011d250
 0x1011d590 func   ?sub_1011d590@@YAXXZ sub_1011d590
