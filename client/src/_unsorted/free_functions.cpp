@@ -122146,6 +122146,81 @@ void __fastcall sub_101355e0(V_101355e0 *self, int edx, int i, int v)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101355f0 size=0x12f
+class CSplinePatch
+{
+public:
+	int m_is;           // 0x00
+	int m_it;           // 0x04
+	float m_fs;         // 0x08
+	float m_ft;         // 0x0c
+	int m_Width;        // 0x10
+	int m_Height;       // 0x14
+	int m_pad18[6];     // 0x18..0x30
+	int m_SampleIndices[4][4];	// 0x30
+
+	void sub_101355f0();
+};
+
+static inline void ComputeIndex( int i, int maxval, int* idx )
+{
+	if (i == 0)
+	{
+		idx[0] = 0; idx[1] = 0; idx[2] = 1; 
+		idx[3] = (maxval > 2) ? 2 : 1;
+	}
+	else
+	{
+		idx[0] = i-1; idx[1] = i;
+		if (i >= maxval - 1)
+		{
+			idx[2] = i; idx[3] = i;
+		}
+		else
+		{
+			idx[2] = i+1;
+			if (i >= maxval - 2)
+				idx[3] = i+1;
+			else
+				idx[3]=  i+2;
+		}
+	}
+}
+
+void CSplinePatch::sub_101355f0( )
+{
+	int s[4];
+	int t[4];
+
+	ComputeIndex( m_is, m_Width, s );
+	ComputeIndex( m_it, m_Height, t );
+
+	int base = t[0] * m_Width;
+	m_SampleIndices[0][0] = base + s[0];
+	m_SampleIndices[1][0] = base + s[1];
+	m_SampleIndices[2][0] = base + s[2];
+	m_SampleIndices[3][0] = base + s[3];
+
+	base = t[1] * m_Width;
+	m_SampleIndices[0][1] = base + s[0];
+	m_SampleIndices[1][1] = base + s[1];
+	m_SampleIndices[2][1] = base + s[2];
+	m_SampleIndices[3][1] = base + s[3];
+
+	base = t[2] * m_Width;
+	m_SampleIndices[0][2] = base + s[0];
+	m_SampleIndices[1][2] = base + s[1];
+	m_SampleIndices[2][2] = base + s[2];
+	m_SampleIndices[3][2] = base + s[3];
+
+	base = t[3] * m_Width;
+	m_SampleIndices[0][3] = base + s[0];
+	m_SampleIndices[1][3] = base + s[1];
+	m_SampleIndices[2][3] = base + s[2];
+	m_SampleIndices[3][3] = base + s[3];
+}
+// END FUNCTION
+
 // FUNCTION: 0x10135720 size=0x1e9
 // TARGET: ?sub_10135720@CSplinePatch@@QAEXMM@Z
 #include "VMatrix.h"
