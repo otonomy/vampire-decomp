@@ -173352,6 +173352,266 @@ void CViewRender::sub_10199cc0(void *pInfo, void *pRenderList, bool bA, bool bC,
 }
 // END FUNCTION
 
+// FUNCTION: 0x10199ed0 size=0x51f
+#include "ScopeTrace.h"
+#include "ConVar.h"
+struct DTTimer { virtual double Get(); };
+struct DTStats	// C_ClientStats (CBaseClientStats<27, 6>)
+{
+	int m_0;
+	int m_NumCounted[6];	// 0x4
+	char pad1c[0x80 - 0x1c];
+	double m_StatFrameTime[27];	// 0x80
+	double m_StatStartTime[27];	// 0x158
+	double m_TotalStatTime[27];	// 0x230
+	DTTimer *m_pTime;	// 0x308
+	void BeginTimedStat( int stat )
+	{
+		if (m_pTime)
+			m_StatStartTime[stat] = m_pTime->Get();
+	}
+	void EndTimedStat( int stat )
+	{
+		if (m_pTime)
+			m_StatFrameTime[stat] += m_pTime->Get() - m_StatStartTime[stat];
+	}
+	void IncrementCountedStat( int stat, int increment )
+	{
+		m_NumCounted[stat] += increment;
+	}
+};
+extern DTStats *sub_100ad7a0();	// ClientStats()
+enum { CS_TRANSLUCENT_RENDER_TIME = 14, CS_COPYFB_TIME = 20 };
+enum { CS_NUM_COPYFB = 2 };
+class C_MeasureTimedStat
+{
+public:
+	C_MeasureTimedStat( int stat ) : m_Stat(stat)
+	{
+		sub_100ad7a0()->BeginTimedStat(m_Stat);
+	}
+	~C_MeasureTimedStat()
+	{
+		sub_100ad7a0()->EndTimedStat(m_Stat);
+	}
+private:
+	int m_Stat;
+};
+#define MEASURE_TIMED_STAT( _id )	C_MeasureTimedStat _stat ## _id ( _id )
+extern void *sub_10198260();
+struct DTRender
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void SetBlend(float f); virtual void v7(); virtual void SetColorModulation(float *v);
+	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+	virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void DrawTranslucentLeaf(int leaf, int flags);
+};
+extern DTRender *g_104a57e4;
+struct DTMat
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+	virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+	virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+	virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+	virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
+	virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60();
+	virtual void SetRenderTarget(void *tex);	// 61
+	virtual void CopyRenderTarget(void *tex, int n);	// 62
+	virtual void v63(); virtual void v64();
+	virtual void Flush(int n);	// 65
+};
+extern DTMat *g_104a57ec;
+struct DTDetail
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+	virtual void RenderTranslucent(float *origin, float *forward);	// 18
+	virtual void v19a(int n);	// 19
+	virtual void v20a();	// 20
+};
+extern DTDetail *g_104a581c;
+struct DTRend
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual bool UsesFrameBufferTexture();	// 5
+	virtual void v6(); virtual void v7(); virtual void v8();
+	virtual void Draw1(int f, void *x); virtual void Draw2(int f, void *x);
+	virtual int GetAlpha(); virtual void v12(); virtual void GetOrigin(float *v);
+};
+struct DTEntry { DTRend *pRend; unsigned short leaf; unsigned short flags; void *extra; };
+struct DTInfo { int a; int m_LeafCount; int c; int *m_pLeafFogVolume; };
+struct DTList { DTEntry m_RenderGroups[6][0x1000]; int m_RenderGroupCounts[6]; };
+struct DTSetup { char pad0[0x38]; float origin[3]; char pad44[0x6c - 0x44]; float forward[3]; };
+struct DTExtra { char pad[8]; float f8; };
+extern ConVar g_10619338;
+extern ConVar g_10619458;
+extern ConVar g_10618878;
+extern ConVar g_10618a70;
+extern int g_102d55f0;
+extern int g_10619924;
+extern char g_106198ed;
+extern float g_106198f0;
+struct VView380
+{
+	char pad0[0x374];
+	int m_374;
+	char pad378[8];
+	void *m_380;
+	bool sub_10198e70();
+	void sub_1019a560(bool b);
+	void sub_10199ed0(DTSetup *setup, DTInfo &info, DTList &renderList, bool bA, bool bB, bool bTwo);
+};
+
+inline void UpdateRefractTexture()
+{
+	g_104a57ec->Flush(0);
+	void *tex = sub_10198260();
+	g_104a57ec->SetRenderTarget(tex);
+	g_104a57ec->CopyRenderTarget(tex, 0);
+}
+
+static inline void DrawTranslucentRenderable( DTRend *pEnt, void *extra, bool twoPass, bool bTwo )
+{
+	// Determine blending amount and tell engine
+	float blend = (float)( pEnt->GetAlpha() * (1.0f / 255.0f) );
+
+	// Totally gone
+	if ( blend <= 0.0f )
+		return;
+
+	// Tell engine
+	g_104a57e4->SetBlend( blend );
+
+	float color[3];
+	pEnt->GetOrigin( color );
+	g_104a57e4->SetColorModulation( color );
+
+	int flags = 0x80000009;
+	if (twoPass)
+		flags = 0x80000019;
+
+	if (!bTwo)
+		pEnt->Draw1( flags, extra );
+	else
+		pEnt->Draw2( flags, extra );
+}
+
+void VView380::sub_10199ed0(DTSetup *setup, DTInfo &info, DTList &renderList, bool bA, bool bB, bool bTwo)
+{
+	ScopeTrace trace("CViewRender::DrawTranslucentRenderables", g_102de300);
+	if (!g_10619338.GetBool())
+		return;
+	bool bDrawTranslucentWorld = g_10619458.GetBool();
+	int drawFlags = 0;
+	if (bB)
+		drawFlags = bA ? 7 : 5;
+	else if (bA)
+		drawFlags = 6;
+	static ConVar r_drawwatersurface("r_drawwatersurface", "1", 0);
+
+	MEASURE_TIMED_STAT( CS_TRANSLUCENT_RENDER_TIME );
+
+	int lastFogVolume = -1;
+
+	int iCurLeaf = info.m_LeafCount - 1;
+	if( sub_10198e70() )
+	{
+		int flags = 0;
+		if (bA)
+			flags = 8;
+		if (bB)
+			flags |= 0x10;
+
+		DTEntry *pEntities = renderList.m_RenderGroups[2];
+		int iCurTranslucentEntity = renderList.m_RenderGroupCounts[2] - 1;
+		while( iCurTranslucentEntity >= 0 )
+		{
+			// Seek the current leaf up to our current translucent-entity leaf.
+			int iNextLeaf = pEntities[iCurTranslucentEntity].leaf;
+
+			if (bDrawTranslucentWorld)
+			{
+				for( ; iCurLeaf >= iNextLeaf; iCurLeaf-- )
+				{
+					g_104a57e4->DrawTranslucentLeaf( iCurLeaf, drawFlags );
+				}
+			}
+			else
+			{
+				iCurLeaf = iNextLeaf;
+			}
+
+			// Draw the entities in this leaf.
+			int iThisLeaf = pEntities[iCurTranslucentEntity].leaf;
+			if( info.m_pLeafFogVolume[iThisLeaf] != lastFogVolume )
+			{
+				lastFogVolume = info.m_pLeafFogVolume[iThisLeaf];
+			}
+
+			// Draw all the translucent entities with this leaf.
+			while( pEntities[iCurTranslucentEntity].leaf == iThisLeaf && iCurTranslucentEntity >= 0 )
+			{
+				if( ( g_10618878.GetBool() || m_374 != g_102d55f0 ) &&
+					pEntities[iCurTranslucentEntity].pRend->UsesFrameBufferTexture() &&
+					g_10618a70.GetBool() )
+				{
+					MEASURE_TIMED_STAT( CS_COPYFB_TIME );
+					sub_100ad7a0()->IncrementCountedStat( CS_NUM_COPYFB, 1 );
+					UpdateRefractTexture();
+					g_102d55f0 = m_374;
+				}
+
+				if( flags & pEntities[iCurTranslucentEntity].flags )
+				{
+					g_10619924++;
+					if( g_106198ed )
+					{
+						if( ((DTExtra *)pEntities[iCurTranslucentEntity].extra)->f8 > g_106198f0 )
+						{
+							--iCurTranslucentEntity;
+							continue;
+						}
+					}
+					DrawTranslucentRenderable( pEntities[iCurTranslucentEntity].pRend, pEntities[iCurTranslucentEntity].extra,
+						(pEntities[iCurTranslucentEntity].flags & 1) != 0, bTwo );
+				}
+				--iCurTranslucentEntity;
+			}
+		}
+	}
+
+	// Draw the rest of the surfaces in world leaves
+	if (bDrawTranslucentWorld)
+	{
+		while( iCurLeaf >= 0 )
+		{
+			g_104a57e4->DrawTranslucentLeaf( iCurLeaf, drawFlags );
+			--iCurLeaf;
+		}
+	}
+
+	MEASURE_TIMED_STAT( CS_COPYFB_TIME );
+	sub_100ad7a0()->IncrementCountedStat( CS_NUM_COPYFB, 1 );
+	UpdateRefractTexture();
+
+	g_104a581c->RenderTranslucent(setup->origin, setup->forward);
+	g_104a581c->v19a(0);
+	g_104a581c->v20a();
+
+	// Reset the blend state.
+	g_104a57e4->SetBlend( 1 );
+	sub_1019a560(bTwo);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1019a560 size=0x26c
 #include "CViewRender.h"
 #include "ScopeTrace.h"
