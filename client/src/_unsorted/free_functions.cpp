@@ -186557,6 +186557,16 @@ void sub_101cb0f0(int a0, int a1, int a2, int a3, int a4, int a5)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cb0f0 size=0x2d
+namespace lifted {
+int sub_101cb120(int, int, int, int, int, int, int, int, int);
+}
+int sub_101cb0f0(int a0, int a1, int a2, int a3, int a4, int a5)
+{
+    return lifted::sub_101cb120(a0, a1, a2, a3, a4, a5, 0, 0, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cbdf0 size=0xf
 struct S { int a, b, w, h; };
 int sub_101cbdf0(S *p) { return p->h * p->w * 4; }
