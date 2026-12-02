@@ -30,6 +30,18 @@ int C_WeaponRanged_Dementation::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10006fb0 size=0x6d
+// sibling test with the CTargetState draft
+#include "C_WeaponRanged_Dementation.h"
+#include "StatOwner2.h"
+// TARGET: ??0C_WeaponRanged_Dementation@@QAE@XZ
+C_WeaponRanged_Dementation::C_WeaponRanged_Dementation()
+{
+	m_i978 = 5;
+	m_i99c = g_105f93c0.sub_1015f160("UI_Dem_Targeting");
+}
+// END FUNCTION
+
 // FUNCTION: 0x10007020 size=0x1e
 #include "C_WeaponRanged_Dementation.h"
 
