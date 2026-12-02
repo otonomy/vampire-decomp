@@ -484,6 +484,37 @@ int vgui2::Menu::vfunc118(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bf9e0 size=0x5d
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+
+namespace vgui2
+{
+struct MenuItemList101bf9e0
+{
+	int m_Size;
+	int m_unk;
+	MenuItem **m_pItems;
+	bool IsValidIndex(const int &i) const { return (i >= 0) && (i < m_Size); }
+	MenuItem *Get(const int &i) const { return IsValidIndex(i) ? m_pItems[i] : 0; }
+};
+
+// Menu::UpdateMenuItem(int itemID, const char *itemText, KeyValues *message) (vgui2/controls/Menu.cpp)
+// TARGET: vgui2::Menu::vfunc123
+void Menu::vfunc123(int itemID, const char *itemText, int message)
+{
+	if (itemID >= m_i64)
+		return;
+	MenuItem *menuItem = dynamic_cast<MenuItem *>(((MenuItemList101bf9e0 *)&m_i64)->Get(itemID));
+	if (menuItem)
+	{
+		menuItem->vfunc108(itemText);
+		menuItem->vfunc161(message);
+	}
+}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bfa40 size=0x16
 #include "vgui2__Menu.h"
 namespace lifted {
