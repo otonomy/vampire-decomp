@@ -3,8 +3,11 @@
 
 // FUNCTION: 0x101c5560 size=0x68
 #include "vgui2__AnimatingImagePanel.h"
+
+// VC6 writes AnimatingImagePanel's scalar deleting destructor where it emits the class's vtable; its constructor is
+// out of line (0x101c5500), so the implicit copy constructor in a function nothing calls makes it emit both here
 // TARGET: ??_GAnimatingImagePanel@vgui2@@UAEPAXI@Z
-vgui2::AnimatingImagePanel *pcd_emit_101c5560() { return new vgui2::AnimatingImagePanel(0, 0); }
+vgui2::AnimatingImagePanel *pcd_emit_101c5560(const vgui2::AnimatingImagePanel &other) { return new vgui2::AnimatingImagePanel(other); }
 // END FUNCTION
 
 // FUNCTION: 0x101c55d0 size=0x10

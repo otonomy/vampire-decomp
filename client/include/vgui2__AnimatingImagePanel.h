@@ -43,7 +43,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     char m_c0ee;
     char m_c0ef;
     int m_unk0f0[(0x170 - 0xf0) / 4];
-    AnimatingImagePanel(Panel *p, const char *n) : Panel(p, n) {}
+    AnimatingImagePanel(Panel *parent, const char *name);	// out of line: 0x101c5500
     // the base slots the game's vtable fills with AnimatingImagePanel's own function
     virtual void vfunc75(int);
     virtual int vfunc76(int);
