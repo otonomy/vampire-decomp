@@ -118418,6 +118418,29 @@ int __stdcall sub_1012f830(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012f840 size=0x3b
+extern "C" __declspec(dllimport) int Q_snprintf(char *pDest, int maxLen, const char *pFormat, ...);
+namespace lifted {
+extern char g_102c22bc;
+extern char g_102c4280;
+extern char g_102c4370;
+extern char g_105e59e0;
+}
+int __stdcall sub_1012f840(int a0)
+{
+    int r0;
+    r0 = (int)&lifted::g_102c4280;
+    do {
+        if ((*(int *)((char *)r0)) == a0) {
+            return *(int *)((char *)r0 + 4);
+        }
+        r0 = r0 + 8;
+    } while (r0 < ((int)&lifted::g_102c4370));
+    Q_snprintf((char *)((int)&lifted::g_105e59e0), 0x20, (const char *)((int)&lifted::g_102c22bc), a0);
+    return (int)&lifted::g_105e59e0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012f880 size=0x3b
 extern "C" __declspec(dllimport) int Q_snprintf(char *pDest, int maxLen, const char *pFormat, ...);
 namespace lifted {
