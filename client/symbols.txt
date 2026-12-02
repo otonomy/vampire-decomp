@@ -6091,6 +6091,7 @@
 0x100e34b0 func   ?vfunc0@CFunctionProxy@@UAE_NPAX0@Z CFunctionProxy::vfunc0
 0x100e3560 func   ?sub_100e3560@CFunctionProxy@@QAEXPAH0@Z CFunctionProxy::sub_100e3560
 0x100e35f0 func   ?sub_100e35f0@@YAXPAVVector@@00HPAX@Z sub_100e35f0
+0x100e36a0 func   ?vfunc1@FX_Cube@@UAEXN@Z FX_Cube::vfunc1
 0x100e3b10 func   ?sub_100e3b10@@YGXPAMHHHMMM@Z sub_100e3b10
 0x100e3f10 func   ?vfunc3@FX_Cube@@UAE_NXZ FX_Cube::vfunc3
 0x100e3f30 func   ??_GFX_Cube@@UAEPAXI@Z ??_GFX_Cube@@UAEPAXI@Z
