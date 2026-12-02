@@ -80764,6 +80764,57 @@ void CUtlLinkedList52::sub_100d3600(unsigned short before, unsigned short elem)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d3710 size=0x11b
+#include "CUtlLinkedList52.h"
+
+extern "C" __declspec(dllimport) void *__cdecl Plat_Alloc(unsigned int);
+extern "C" __declspec(dllimport) void *__cdecl Plat_Realloc(void *, unsigned int);
+extern "C" __declspec(dllimport) void __cdecl Error(const char *, ...);
+
+static inline CUtlLinkedList52Node &InternalElement(CUtlLinkedList52 *l, unsigned short i) { return l->m_pMemory[i]; }
+static inline unsigned short InvalidIndex() { return (unsigned short)~0; }
+
+// TARGET: CUtlLinkedList52::sub_100d3710
+unsigned short CUtlLinkedList52::sub_100d3710(bool multilist)
+{
+	unsigned short elem;
+	if (m_FirstFree == 0xffff) {
+		if (m_NumAlloced == m_allocationCount) {
+			if (m_growSize != -1) {
+				int nAllocationRequested = m_allocationCount + 1;
+				while (m_allocationCount < nAllocationRequested) {
+					if (m_allocationCount != 0) {
+						if (m_growSize)
+							m_allocationCount += m_growSize;
+						else
+							m_allocationCount += m_allocationCount;
+					} else {
+						m_allocationCount = 1;
+					}
+				}
+				if (m_pMemory)
+					m_pMemory = (Node *)Plat_Realloc(m_pMemory, m_allocationCount * sizeof(Node));
+				else
+					m_pMemory = (Node *)Plat_Alloc(m_allocationCount * sizeof(Node));
+			}
+		}
+		elem = m_NumAlloced;
+		++m_NumAlloced;
+		if (elem == 0xffff)
+			Error("CUtlLinkedList overflow!\n");
+	} else {
+		elem = m_FirstFree;
+		m_FirstFree = m_pMemory[m_FirstFree].m_Next;
+	}
+	if (!multilist)
+		InternalElement(this, elem).m_Next = InternalElement(this, elem).m_Previous = elem;
+	else
+		InternalElement(this, elem).m_Next = InternalElement(this, elem).m_Previous = InvalidIndex();
+	m_pElements = m_pMemory;
+	return elem;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d3830 size=0xf7
 struct Node12
 {
