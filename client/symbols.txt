@@ -8454,6 +8454,7 @@
 0x1014a0f0 func   ?sub_1014a0f0@CDiscTable_101e1800@@QAEHH@Z CDiscTable_101e1800::sub_1014a0f0
 0x1014a130 func   ?sub_1014a130@@YGHH@Z sub_1014a130
 0x1014a140 func   ?sub_1014a140@@YGHH@Z sub_1014a140
+0x1014a150 func   ?sub_1014a150@CUnknown1014a150@@QAEHH@Z CUnknown1014a150::sub_1014a150
 0x1014a170 func   ?sub_1014a170@S_1014a170@@QAEHH@Z S_1014a170::sub_1014a170
 0x1014a190 func   ?sub_1014a190@@YGHH@Z sub_1014a190
 0x1014a1a0 func   ?sub_1014a1a0@@YGDH@Z sub_1014a1a0
