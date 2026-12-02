@@ -69708,6 +69708,25 @@ int sub_100be930()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100beb90 size=0x85
+#include "Vector.h"
+
+inline void VectorLerpSDK(const Vector &src1, const Vector &src2, vec_t t, Vector &dest)
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+
+void sub_100beb90(const Vector &a1, Vector &a2, const Vector &a3)
+{
+	Vector d = a2 - a1;
+	Vector t;
+	VectorLerpSDK(d, a3, 0.3f, t);
+	a2 = t + a1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100befd0 size=0x3e
 struct CCycleCount {
 	unsigned __int64 m_Int64;
