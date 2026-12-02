@@ -83,6 +83,7 @@ public:
 	bool sub_100923a0();	// IsBoneAccessAllowed
 	virtual void OnDataChanged(int updateType);
 	void sub_10094930();
+	void sub_10093cf0(int activity);
 	void sub_10090b70(struct EntView_10090b70 *pEnt);
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_BaseAnimating's own function
@@ -120,7 +121,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc132(bool);
 	virtual int vfunc133();
 	virtual void vfunc134(int numbones, const matrix3x4_t &cameraTransform, void *pBoneAccessor);
-	virtual void vfunc135();
+	virtual bool vfunc135(Vector *pos, Quaternion *q);	// copies the cached bone pose (0x10090e80)
 	virtual float vfunc136(float flInterval);
 	virtual float vfunc137(float);
 	virtual float vfunc138(int iSequence);
