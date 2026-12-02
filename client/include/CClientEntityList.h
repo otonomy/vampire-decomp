@@ -34,7 +34,9 @@ public:
 		return CBaseHandle(index, m_EntPtrArray[index].m_SerialNumber);
 	}
 	int sub_100d0d90(CBaseHandle h);
-	class C_BaseEntity *sub_100d0cf0(int entnum);
+	class C_BaseEntity *sub_100d0cf0(int entnum);	// GetBaseEntity
+	// the SDK's inline GetEnt: its parameter copy is what moves VC6's scratch picks (10037b10)
+	class C_BaseEntity *GetEnt(int entnum) { return sub_100d0cf0(entnum); }
 	int m_i18040; int m_i18044; int m_i18048;
 	char m_pad1804c[0x2804c - 0x1804c];
 	struct Tail {
