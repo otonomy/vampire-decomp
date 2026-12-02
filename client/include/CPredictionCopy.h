@@ -28,6 +28,7 @@ public:
 	void *m_FieldCompareFunc;
 	void ReportFieldsDiffer(const char *fmt, ...);
 	char sub_10123470();
+	int sub_10123d50(const class Vector &outValue, const class Vector &inValue);	// CompareVector
 	int sub_10123bd0(const float *outvalue, const float *invalue, int count);
 	int sub_10123cd0(const char *, const char *);
 	void sub_10123760(int dt, struct Vector &outValue, const struct Vector &inValue);
