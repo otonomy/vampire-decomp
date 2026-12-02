@@ -56155,6 +56155,20 @@ int sub_100981f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10098250 size=0x39
+#include "C_BaseCombatCharacter.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_Corpse; its ClientClass's initializer stores its address
+IClientNetworkable *_C_BaseCombatCharacter_CreateObject(int entnum, int serialNum)
+{
+	C_BaseCombatCharacter *pRet = new C_BaseCombatCharacter;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100982f0 size=0xa1
 #include "RecvTable.h"
 extern RecvTable g_1049d890;
