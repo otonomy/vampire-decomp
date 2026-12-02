@@ -536,6 +536,39 @@ void vgui2::PropertySheet::vfunc126(int panel)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c8d40 size=0x24
+#include "vgui2__PropertySheet.h"
+template<class ELEMTYPE> class DarH3
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int       _count;
+	int       _capacity;
+	ELEMTYPE *_data;
+};
+// TARGET: vgui2::PropertySheet::vfunc116
+int vgui2::PropertySheet::vfunc116(int i)
+{
+
+	if(i<0 && i>((DarH3<int> *)((char *)this + 0x58))->GetCount())
+	{
+		return 0;
+	}
+	return (*(DarH3<int> *)((char *)this + 0x58))[i];
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c8d70 size=0x12
 #include "vgui2__PropertySheet.h"
 namespace lifted {
