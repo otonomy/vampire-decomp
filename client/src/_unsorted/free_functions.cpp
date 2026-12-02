@@ -149008,6 +149008,15 @@ int CUnknown101615a0::sub_101615a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101615b0 size=0x10
+#include "CParsedValue.h"
+void CParsedValue::sub_101615b0(int index)
+{
+	m_data[0] = index;
+	m_type = 2;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101615c0 size=0x10
 struct CUnknown101615c0 { int sub_101615c0(int); };
 int CUnknown101615c0::sub_101615c0(int a0)
