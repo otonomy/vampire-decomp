@@ -44763,6 +44763,20 @@ int sub_1007ce10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007ce70 size=0x39
+#include "C_BaseCombatWeapon.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_Corpse; its ClientClass's initializer stores its address
+IClientNetworkable *_C_BaseCombatWeapon_CreateObject(int entnum, int serialNum)
+{
+	C_BaseCombatWeapon *pRet = new C_BaseCombatWeapon;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007cee0 size=0x1b
 namespace lifted {
 struct C1007a9f0 { int sub_1007a9f0(); };
