@@ -155470,6 +155470,37 @@ void CExperienceTable::sub_10163290()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10163350 size=0xb8
+#include "CExperienceTable.h"
+#include "ScopeTrace.h"
+#include "Tier1.h"
+#include "engineclient.h"
+
+struct CExperienceTable10163350 : public CExperienceTable
+{
+	void sub_10163350();
+};
+// TARGET: CExperienceTable10163350::sub_10163350
+void CExperienceTable10163350::sub_10163350()
+{
+	ScopeTrace st("ExperienceTable::PreCache", g_102de300);
+	if (m_flag14)
+		return;
+	int file = filesystem->Open("vdata\\system\\Experience_Table.txt", "rt", 0);
+	if (file)
+	{
+		sub_101636a0(file);
+		filesystem->Close(file);
+		m_flag14 = 1;
+	}
+	else
+	{
+		g_101e3140("Could not open experience table file: %s\n", "vdata\\system\\Experience_Table.txt");
+		m_flag14 = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10163410 size=0xc3
 #include "CExperienceTable.h"
 extern int *g_101e3128;

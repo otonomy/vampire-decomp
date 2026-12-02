@@ -9330,6 +9330,7 @@
 0x10163180 func   ?sub_10163180@QuestJournal@@QAEPADH@Z QuestJournal::sub_10163180
 0x10163260 func   ?sub_10163260@CUnknown102221d0@@QAEPAXXZ CUnknown102221d0::sub_10163260
 0x10163290 func   ?sub_10163290@CExperienceTable@@QAEXXZ CExperienceTable::sub_10163290
+0x10163350 func   ?sub_10163350@CExperienceTable10163350@@QAEXXZ CExperienceTable10163350::sub_10163350
 0x10163410 func   ?sub_10163410@CExperienceTable@@QAEXXZ CExperienceTable::sub_10163410
 0x10163600 func   ?sub_10163600@CExperienceTable@@QAEPAUCExperienceAward@@H@Z CExperienceTable::sub_10163600
 0x101636a0 func   ?sub_101636a0@CExperienceTable@@QAEXH@Z CExperienceTable::sub_101636a0
