@@ -46239,6 +46239,43 @@ int sub_1007e4b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007e4f0 size=0x19a
+#include "C_BaseGrenade.h"
+#include "engineclient.h"
+#include "CPVSFilter.h"
+#include "CGlobalVarsBase.h"
+
+struct CTEIface_1007e4f0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+	virtual void Explosion(IRecipientFilter &filter, int delay, const Vector *origin, int modelindex, float scale, int framerate);
+};
+extern CTEIface_1007e4f0 *g_102b6980;
+extern short g_104a5472;
+void sub_100cd410(const Vector &mins, const Vector &maxs, int count);
+
+// TARGET: C_BaseGrenade::sub_1007e4f0
+void C_BaseGrenade::sub_1007e4f0()
+{
+	const Vector *p = (const Vector *)vfunc43();
+	if (enginetrace->GetPointContents(*p, 0) & 0x4030)
+	{
+		Vector vecSize(64, 64, 64);
+		sub_100cd410(*(const Vector *)vfunc43() - vecSize, *(const Vector *)vfunc43() + vecSize, 100);
+	}
+	else
+	{
+		CPVSFilter filter(*(const Vector *)vfunc43());
+		g_102b6980->Explosion(filter, 0, (const Vector *)vfunc43(), g_104a5472, m_DmgRadius * .03, 24);
+	}
+	*(int *)((char *)this + 0x88) = 2;
+	*(float *)((char *)this + 0x78) = gpGlobals->curtime;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007e6a0 size=0x37
 #pragma pointers_to_members(full_generality, virtual_inheritance)
 #include "C_BaseGrenade.h"
