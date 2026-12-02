@@ -186421,6 +186421,29 @@ int sub_101cb0b0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cb0c0 size=0x30
+// TARGET: sub_101cb0c0
+void sub_101cb120(int, int, int, int, int, int, int, int, int);
+
+struct TexQ
+{
+	int m_unk0;
+	int m_unk4;
+	unsigned int m_w;
+	unsigned int m_h;
+};
+
+int sub_101cb0c0(TexQ *hdr, int flags)
+{
+	return ((flags & 0xff00) ? 16 : 8) * ((hdr->m_h + 3) >> 2) * ((hdr->m_w + 3) >> 2);
+}
+
+void sub_101cb0f0(int a0, int a1, int a2, int a3, int a4, int a5)
+{
+	sub_101cb120(a0, a1, a2, a3, a4, a5, 0, 0, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cbdf0 size=0xf
 struct S { int a, b, w, h; };
 int sub_101cbdf0(S *p) { return p->h * p->w * 4; }
