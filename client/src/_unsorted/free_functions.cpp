@@ -111050,6 +111050,33 @@ CPhysObjectIface *sub_10120230(void *pWorld, WorldCollide *pWorldCollide, const 
 }
 // END FUNCTION
 
+// FUNCTION: 0x10120560 size=0x30
+class ObjView
+{
+public:
+	virtual void v0();
+	virtual bool vfunc1();
+	virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual int vfunc6();
+	virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+	virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+	virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+	virtual void v23(); virtual void v24();
+	virtual void vfunc25();
+};
+
+void sub_10120560(ObjView *a, ObjView *b)
+{
+	bool asleep = a->vfunc1();
+	if (!asleep)
+		a->vfunc25();
+	asleep = b->vfunc1();
+	if (!asleep)
+		b->vfunc25();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101205d0 size=0x39
 struct CUnknown10158b40Obj {
     virtual void vfunc0();
