@@ -80432,6 +80432,65 @@ bool sub_100d7910(IClientRenderable *p1, IClientRenderable *p2, const Vector &ou
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d7fc0 size=0x260
+#include "ConVar.h"
+#include "engineclient.h"
+
+extern ConVar g_105fb208;	// the shadow render type
+extern ConVar g_104cefc0;	// the max shadow count
+extern ConVar g_104cf060;
+extern ConVar g_1049dbd8;
+extern ConVar g_105fb370;
+extern ConVar g_104cf010;
+
+#define CSM_CLAMP(val, mn, mx) (((val) > (mx)) ? (mx) : (((val) < (mn)) ? (mn) : (val)))
+
+// TARGET: sub_100d7fc0
+void sub_100d7fc0()
+{
+	int nShadowType = g_105fb208.GetInt();
+	int nDXLevel = g_pMaterialSystemHardwareConfig->GetDXSupportLevel();
+	int nMaxType = 1;
+	if (nDXLevel >= 80)
+		nMaxType = 2;
+	if (nDXLevel >= 81)
+		nMaxType = 3;
+	int nMaxShadows = g_104cefc0.GetInt();
+	if (nMaxShadows < 1)
+		nMaxShadows = 1;
+	if (nShadowType < 0 || nShadowType > nMaxType)
+		nShadowType = nMaxType;
+	g_105fb208.sub_100dfa90(nShadowType);
+	switch (nShadowType)
+	{
+	case 0:
+		g_104cf060.sub_100dfa90(0);
+		g_1049dbd8.sub_100dfa90(1);
+		g_105fb370.sub_100dfa90(0);
+		g_104cf010.sub_100dfa90(0);
+		break;
+	case 1:
+		g_104cf060.sub_100dfa90(1);
+		g_1049dbd8.sub_100dfa90(1);
+		g_105fb370.sub_100dfa90(nMaxShadows);
+		g_104cf010.sub_100dfa90(0);
+		break;
+	case 2:
+		g_104cf060.sub_100dfa90(1);
+		g_1049dbd8.sub_100dfa90(0);
+		g_105fb370.sub_100dfa90(CSM_CLAMP(g_105fb370.GetInt(), 1, nMaxShadows));
+		g_104cf010.sub_100dfa90(0);
+		break;
+	case 3:
+		g_104cf060.sub_100dfa90(1);
+		g_1049dbd8.sub_100dfa90(0);
+		g_105fb370.sub_100dfa90(CSM_CLAMP(g_105fb370.GetInt(), 1, nMaxShadows));
+		g_104cf010.sub_100dfa90(1);
+		break;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d8260 size=0x7
 namespace lifted {
 extern char g_10227c5c;
