@@ -44497,6 +44497,20 @@ int sub_1007a400(XA1007a400 *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007a410 size=0x1e
+namespace lifted {
+int sub_1008d9d0(int, int);
+}
+int sub_1007a410(int a0, int a1)
+{
+    int t0 = lifted::sub_1008d9d0(a0, a1);
+    if (t0 == 0) {
+        return -1;
+    }
+    return *(int *)((char *)t0 + 0xc);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007a430 size=0xd
 int sub_1007a430(int a0)
 {
