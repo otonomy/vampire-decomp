@@ -176502,6 +176502,71 @@ void sub_101a1010(VMatrix &dst, const Vector &scale)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a1060 size=0x1ad
+#include "Vector.h"
+struct VPlane_101a1060
+{
+	Vector m_Normal;
+	float m_Dist;
+	Vector GetPointOnPlane() const { return m_Normal * m_Dist; }
+};
+struct VMx_101a1060
+{
+	float m[4][4];
+	VMx_101a1060() {}
+	void Init(float m00, float m01, float m02, float m03,
+		float m10, float m11, float m12, float m13,
+		float m20, float m21, float m22, float m23,
+		float m30, float m31, float m32, float m33)
+	{
+		m[0][0] = m00; m[0][1] = m01; m[0][2] = m02; m[0][3] = m03;
+		m[1][0] = m10; m[1][1] = m11; m[1][2] = m12; m[1][3] = m13;
+		m[2][0] = m20; m[2][1] = m21; m[2][2] = m22; m[2][3] = m23;
+		m[3][0] = m30; m[3][1] = m31; m[3][2] = m32; m[3][3] = m33;
+	}
+	void SetTranslation(const Vector &vTrans)
+	{
+		m[0][3] = vTrans.x;
+		m[1][3] = vTrans.y;
+		m[2][3] = vTrans.z;
+	}
+	VMx_101a1060 *sub_101a1650(const VMx_101a1060 &mOther);	// operator=
+	void Identity();
+	VMx_101a1060 sub_101a1920(const VMx_101a1060 &vm) const;	// operator*
+};
+VMx_101a1060 sub_101a0f80();	// SetupMatrixIdentity
+inline void VMx_101a1060::Identity()
+{
+	sub_101a1650(sub_101a0f80());
+}
+
+// TARGET: sub_101a1060
+VMx_101a1060 sub_101a1060(const VPlane_101a1060 &thePlane)
+{
+	VMx_101a1060 mReflect, mBack, mForward;
+	Vector vOrigin, N;
+
+	N = thePlane.m_Normal;
+
+	mReflect.Init(
+		-2.0f*N.x*N.x + 1.0f,	-2.0f*N.x*N.y,			-2.0f*N.x*N.z,			0.0f,
+		-2.0f*N.y*N.x,			-2.0f*N.y*N.y + 1.0f,	-2.0f*N.y*N.z,			0.0f,
+		-2.0f*N.z*N.x,			-2.0f*N.z*N.y,			-2.0f*N.z*N.z + 1.0f,	0.0f,
+		0.0f,					0.0f,					0.0f,					1.0f
+		);
+
+	vOrigin = thePlane.GetPointOnPlane();
+
+	mBack.Identity();
+	mBack.SetTranslation(-vOrigin);
+
+	mForward.Identity();
+	mForward.SetTranslation(vOrigin);
+
+	return mForward.sub_101a1920(mReflect).sub_101a1920(mBack);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a1210 size=0xe7
 #include "VMatrix.h"
 
