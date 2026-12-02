@@ -48058,6 +48058,148 @@ void sub_10083660(int a0, int a1, int a2, float *a3, int a4, Vector *a5, float a
 }
 // END FUNCTION
 
+// FUNCTION: 0x100837c0 size=0x593
+#include "ConVar.h"
+#include "Vector.h"
+#include "CMeshBuilder.h"
+#include <math.h>
+
+struct model_t;
+extern ConVar g_104870e0;
+
+struct CBeamSeg
+{
+	Vector m_vPos;
+	Vector m_vColor;
+	float m_flTexCoord;
+	float m_flWidth;
+	float m_flAlpha;
+};
+
+class CBeamSegDraw : public CMeshBuilder
+{
+public:
+	CBeamSegDraw()
+	{
+		m_unk80[0] = 0;
+		m_unk80[2] = 0;
+		m_unk80[3] = 0;
+		m_n90 = 0;
+		m_nCurrentIndex = 0;
+		m_i98 = 0;
+		m_nIndexCount = 0;
+		*(char *)&m_unka0[1] = 0;
+	}
+	void sub_100813c0(int nSegs, int pMaterial);
+	void sub_100814e0(CBeamSeg *pSeg);
+	void sub_10081b90();
+	int m_unkc4[(0xfc - 0xc4) / 4];
+};
+
+void *sub_10081cd0(const model_t *pModel, int frame, int rendermode);
+const Vector &sub_10198d50();
+void sub_100835e0(const Vector &delta, const Vector &viewOrigin, Vector *pPerp);
+void sub_10083660(CBeamSeg *pSeg, int i, int noise_divisions, float *prgNoise, const Vector &source, const Vector &delta, const Vector &perp, int segments, float freq, float scale, float fraction, int flags);
+const Vector &sub_1018f370();
+const Vector &sub_1018f380();
+
+#define FBEAM_SHADEIN 0x40
+#define FBEAM_SHADEOUT 0x80
+
+void sub_100837c0(int noise_divisions, float *prgNoise, const model_t *spritemodel, float frame, int rendermode,
+	const Vector &source, const Vector &delta, float startWidth, float endWidth, float scale, float freq, float speed,
+	int segments, int flags, float *color, float fadeLength)
+{
+	if (!g_104870e0.GetInt())
+		return;
+	if (!sub_10081cd0(spritemodel, frame, rendermode))
+		return;
+	if (segments < 2)
+		return;
+	if (segments > noise_divisions)
+		segments = noise_divisions;
+
+	float div = 1.0 / (segments - 1);
+	float vStep = div * (delta.Length() * 0.01);
+	float vLast = fmod(freq * speed, 1.0);
+	float brightness = 1.0f;
+	if (flags & FBEAM_SHADEIN)
+		brightness = 0;
+
+	float fadeFraction = fadeLength / delta.Length();
+	fadeFraction = (fadeFraction > 1.f) ? 1.0 : ((fadeFraction < 1.e-6) ? 1.e-6 : fadeFraction);
+
+	Vector perp1;
+	sub_100835e0(delta, sub_10198d50(), &perp1);
+
+	CBeamSegDraw segDraw;
+	segDraw.sub_100813c0(segments, 0);
+
+	int count = 0;
+	float startW = 0;
+	float endW = 0;
+	Vector savedPos;
+	Vector newDelta;
+	for (int i = 0; i < segments; i++) {
+		CBeamSeg curSeg;
+		curSeg.m_flAlpha = 1.0f;
+		float fraction = i * div;
+		if ((flags & FBEAM_SHADEIN) && (flags & FBEAM_SHADEOUT)) {
+			if (fraction < 0.5)
+				brightness = 2 * (fraction / fadeFraction);
+			else
+				brightness = 2 * (1.0 - (fraction / fadeFraction));
+		} else if (flags & FBEAM_SHADEIN) {
+			brightness = fraction / fadeFraction;
+		} else if (flags & FBEAM_SHADEOUT) {
+			brightness = 1.0 - (fraction / fadeFraction);
+		}
+		if (brightness < 0.0f)
+			brightness = 0;
+		else if (brightness > 1.0f)
+			brightness = 1.0f;
+
+		curSeg.m_vColor.x = brightness * color[0];
+		curSeg.m_vColor.y = brightness * color[1];
+		curSeg.m_vColor.z = brightness * color[2];
+		sub_10083660(&curSeg, i, noise_divisions, prgNoise, source, delta, perp1, segments, freq, scale, fraction, flags);
+
+		if (endWidth == startWidth)
+		{
+			curSeg.m_flWidth = startWidth * 2;
+		}
+		else
+		{
+			curSeg.m_flWidth = ((fraction * (endWidth - startWidth)) + startWidth) * 2;
+		}
+		while (i < count)
+			curSeg.m_flWidth *= 0.5;
+		curSeg.m_flTexCoord = vLast;
+		segDraw.sub_100814e0(&curSeg);
+		vLast += vStep;
+
+		if (i == segments * 0.5) {
+			startW = curSeg.m_flWidth * 0.25;
+			if (startW > 1.0f) {
+				count++;
+				savedPos = curSeg.m_vPos;
+				Vector vecA = sub_1018f370() * 32.0f;
+				Vector vecB = sub_1018f380() * 32.0f;
+				Vector vecEnd = source + delta + vecB + vecA;
+				VectorSubtract(vecEnd, savedPos, newDelta);
+				endW = endWidth;
+				while (i < count)
+					endW *= 0.5;
+			}
+		}
+	}
+	segDraw.sub_10081b90();
+	if (count)
+		sub_100837c0(noise_divisions, prgNoise, spritemodel, frame, rendermode, savedPos, newDelta, startW, endW,
+			scale, freq, speed, segments, flags, color, fadeLength);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10084560 size=0x35
 struct CUnknown10084560 { void * sub_10084560(); };
 void * CUnknown10084560::sub_10084560()
