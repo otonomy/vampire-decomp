@@ -173324,6 +173324,52 @@ bool CViewRender::sub_1019fea0(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a00a0 size=0x1c0
+#include "ScopeTrace.h"
+#include "CViewRender.h"
+#include "C_BasePlayer.h"
+#include "CVStatList_t.h"
+#include "ConVar.h"
+#include "engineclient.h"
+#include "CInput.h"
+
+struct CViewRenderHelper_101a00a0
+{
+	char pad[0x440];
+	void *m_pMat440;
+	void sub_1019e530(void *view, void *mat, float f1, float f2, int a4, int a5, int a6, int a7);
+	bool sub_101a00a0(void *view);
+};
+
+extern ConVar g_10618f38;
+extern ConVar g_10619810;
+extern void sub_10198640();
+
+// TARGET: CViewRenderHelper_101a00a0::sub_101a00a0
+bool CViewRenderHelper_101a00a0::sub_101a00a0(void *view)
+{
+	ScopeTrace trace("CViewRender::DrawBloodshieldOverlay", g_102de300);
+
+	if (!g_pMaterialSystemHardwareConfig->vfunc10())
+		return false;
+
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return false;
+
+	if (((CVStatListSet *)&pPlayer->m_StatListManager)->Find(0)->sub_1015dbd0(0x19) < 1)
+		return false;
+
+	if (input->vfunc29())
+		return false;
+
+	float f1 = (g_10618f38.GetFloat());
+	sub_10198640();
+	sub_1019e530(view, m_pMat440, f1, g_10619810.GetFloat(), 0, 255, 255, 255);
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a03a0 size=0xae8
 #include "engineclient.h"
 #include "CViewRender.h"
