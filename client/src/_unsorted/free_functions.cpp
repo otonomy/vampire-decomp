@@ -155778,6 +155778,16 @@ void sub_101746d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101746f0 size=0x10
+extern void *g_105fb14c;
+struct CUnknown10173350 { void sub_10173350(); };
+void sub_101746f0()
+{
+    if (g_105fb14c)
+        ((CUnknown10173350 *)g_105fb14c)->sub_10173350();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10174790 size=0x23
 namespace lifted {
 extern char g_1027b3dc;
