@@ -180580,6 +180580,40 @@ void *__fastcall sub_101be500(void *self, int, void *owner, const char *text)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101be5c0 size=0x70
+#include "utlvector.h"
+
+struct TooltipV
+{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual ~TooltipV();
+};
+
+extern TooltipV *g_1067b410;
+extern int g_1067b414;
+
+struct Owner_101be5c0
+{
+    CUtlVector<int> m_vec;
+    void sub_101be5c0();
+};
+
+void Owner_101be5c0::sub_101be5c0()
+{
+    if (--g_1067b414 < 1)
+    {
+        if (g_1067b410)
+            delete g_1067b410;
+        g_1067b410 = 0;
+    }
+    m_vec.~CUtlVector();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101be640 size=0xdf
 #include "CUtlVectorChar.h"
 #include <string.h>
