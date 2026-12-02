@@ -2570,6 +2570,7 @@
 0x1003c5d0 func   ?vfunc16@CTempEnts@@UAEXH@Z CTempEnts::vfunc16
 0x1003c650 func   ?vfunc5@CTempEnts@@UAEXABVVector@@PAXHM@Z CTempEnts::vfunc5
 0x1003c710 func   ?vfunc4@CTempEnts@@UAEXPBXHHHHHMM@Z CTempEnts::vfunc4
+0x1003c880 func   ?vfunc12@CTempEnts@@UAEPAVC_LocalTempEntity@@ABVVector@@HM@Z CTempEnts::vfunc12
 0x1003c9b0 func   ?vfunc13@CTempEnts@@UAEXPAVC_LocalTempEntity@@H@Z CTempEnts::vfunc13
 0x1003ca30 func   ?vfunc19@CTempEnts@@UAEXABVVector@@ABVQAngle@@1H0@Z CTempEnts::vfunc19
 0x1003cc90 func   ?vfunc6@CTempEnts@@UAEHHHHHDHHHH@Z CTempEnts::vfunc6
