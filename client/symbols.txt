@@ -10423,6 +10423,7 @@
 0x10193790 func   ?sub_10193790@@YGXPAUBeamV@@PAUBeamInfoV@@@Z sub_10193790
 0x101937e0 func   ?sub_101937e0@@YGHABVVector@@0H@Z sub_101937e0
 0x101938a0 func   ?sub_101938a0@CViewRenderBeams@@QAEPAVBeam_t@@PAX@Z CViewRenderBeams::sub_101938a0
+0x101938f0 func   ?vfunc7@CViewRenderBeams@@UAEXHHHHMMMMMMMMHMMMMH@Z CViewRenderBeams::vfunc7
 0x10193a40 func   ?vfunc8@CViewRenderBeams@@UAEPAVBeam_t@@PAUBeamInfoV@@@Z CViewRenderBeams::vfunc8
 0x10193d30 func   ?vfunc10@CViewRenderBeams@@UAEPAVBeam_t@@PAUBeamInfoV@@@Z CViewRenderBeams::vfunc10
 0x10193e70 func   ?vfunc11@CViewRenderBeams@@UAEXAAVVector@@0HHMMMMMMMMHMMMM@Z CViewRenderBeams::vfunc11

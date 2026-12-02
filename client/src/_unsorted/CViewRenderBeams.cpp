@@ -137,6 +137,95 @@ void CViewRenderBeams::vfunc6(IHandleEntity *pDeadEntity)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101938f0 size=0x147
+#include "CViewRenderBeams.h"
+#include "CClientEntityList.h"
+
+class C_BaseEntity;
+
+struct BeamInfo_t
+{
+	int m_nType;
+	C_BaseEntity *m_pStartEnt;
+	int m_nStartAttachment;
+	C_BaseEntity *m_pEndEnt;
+	int m_nEndAttachment;
+	Vector m_vecStart;
+	Vector m_vecEnd;
+	int m_nModelIndex;
+	const char *m_pszModelName;
+	int m_nHaloIndex;
+	const char *m_pszHaloName;
+	float m_flHaloScale;
+	float m_flLife;
+	float m_flWidth;
+	float m_flEndWidth;
+	float m_flFadeLength;
+	float m_flAmplitude;
+	float m_flBrightness;
+	float m_flSpeed;
+	int m_nStartFrame;
+	float m_flFrameRate;
+	float m_flRed;
+	float m_flGreen;
+	float m_flBlue;
+	bool m_bRenderable;
+	int m_nSegments;
+	int m_nFlags;
+	Vector m_vecCenter;
+	float m_flStartRadius;
+	float m_flEndRadius;
+
+	BeamInfo_t()
+	{
+		m_nType = 0;
+		m_nSegments = -1;
+		m_pszModelName = 0;
+		m_pszHaloName = 0;
+		m_nModelIndex = -1;
+		m_nHaloIndex = -1;
+		m_bRenderable = true;
+		m_nFlags = 0;
+	}
+};
+
+struct BeamsEntsV
+{
+	virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
+	virtual void a5(); virtual void a6(); virtual void a7();
+	virtual Beam_t *CreateBeamEnts(BeamInfo_t &beamInfo);
+};
+
+// TARGET: CViewRenderBeams::vfunc7
+void CViewRenderBeams::vfunc7(int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b, int type)
+{
+	BeamInfo_t beamInfo;
+
+	beamInfo.m_nType = type;
+	beamInfo.m_pStartEnt = cl_entitylist->GetEnt(startEnt & 0xfff);
+	beamInfo.m_nStartAttachment = (startEnt >> 12) & 0xf;
+	beamInfo.m_pEndEnt = cl_entitylist->GetEnt(endEnt & 0xfff);
+	beamInfo.m_nEndAttachment = (endEnt >> 12) & 0xf;
+	beamInfo.m_nModelIndex = modelIndex;
+	beamInfo.m_nHaloIndex = haloIndex;
+	beamInfo.m_flHaloScale = haloScale;
+	beamInfo.m_flLife = life;
+	beamInfo.m_flWidth = width;
+	beamInfo.m_flEndWidth = endWidth;
+	beamInfo.m_flFadeLength = fadeLength;
+	beamInfo.m_flAmplitude = amplitude;
+	beamInfo.m_flBrightness = brightness;
+	beamInfo.m_flSpeed = speed;
+	beamInfo.m_nStartFrame = startFrame;
+	beamInfo.m_flFrameRate = framerate;
+	beamInfo.m_flRed = r;
+	beamInfo.m_flGreen = g;
+	beamInfo.m_flBlue = b;
+
+	((BeamsEntsV *)this)->CreateBeamEnts(beamInfo);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10193a40 size=0x12b
 #include "CViewRenderBeams.h"
 #include "vector.h"
