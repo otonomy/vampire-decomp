@@ -145918,6 +145918,67 @@ int __fastcall sub_10156770(CUnknownStat101f69a0 *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101567e0 size=0x109
+#include "string_t.h"
+
+extern "C" char *strstr(const char *, const char *);
+extern "C" int isdigit(int);
+extern "C" int atoi(const char *);
+struct CVDmgBlock16_t;
+int sub_1015e9e0(CVDmgBlock16_t *, int);
+string_t sub_1015fc40(const char *);
+
+struct ModTable_101567e0
+{
+	char m_pad0[0x1c];
+	const char *m_names[11];	// 0x1c
+	int m_offsets[11];	// 0x48
+	const char *GetName(int i) { const char *s = m_names[i]; return s ? s : ""; }
+};
+extern ModTable_101567e0 g_105f8b98;
+
+struct ModView {
+	int m_pad0, m_pad4, m_pad8, m_padc;
+	int m_type;
+	int m_value;
+	void sub_101567e0(const char *str);
+};
+
+void ModView::sub_101567e0(const char *str)
+{
+	if (!str)
+		return;
+	for (int i = 1; i < 11; i++)
+	{
+		if (strstr(str, g_105f8b98.GetName(i)) == str)
+		{
+			m_type = i;
+			const char *p = str + g_105f8b98.m_offsets[i];
+			while (*p == ' ')
+				p++;
+			if (isdigit(*p) || *p == '-')
+				m_value = atoi(p);
+			else if (m_type != 6)
+			{
+				bool b = sub_1015fc40(p).pszValue != 0;
+				m_value = b;
+			}
+			else
+				m_value = sub_1015e9e0((CVDmgBlock16_t *)this, (int)p);
+			return;
+		}
+	}
+	m_type = 0;
+	const char *q = str;
+	while (*q == ' ')
+		q++;
+	int skip = 0;
+	if (*q == '+')
+		skip = 1;
+	m_value = atoi(q + skip);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101568f0 size=0x7b
 extern "C" __declspec(dllimport) void Msg(const char *pszFormat, ...);
 namespace lifted {
