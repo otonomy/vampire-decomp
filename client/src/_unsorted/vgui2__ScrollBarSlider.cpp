@@ -184,11 +184,11 @@ bool vgui2::ScrollBarSlider::vfunc116()
 #include "vgui2__ScrollBarSlider.h"
 struct KV101b56c0 { KV101b56c0 *sub_101b56c0(const char *, const char *, int); };
 void *sub_101b6840(int);
-// TARGET: ?vfunc120@ScrollBarSlider@vgui2@@UAEHXZ
-int vgui2::ScrollBarSlider::vfunc120()
+// TARGET: ?vfunc120@ScrollBarSlider@vgui2@@UAEXXZ
+void vgui2::ScrollBarSlider::vfunc120()
 {
 	KV101b56c0 *kv = (KV101b56c0 *)sub_101b6840(0x1c);
-	return vfunc43(kv ? kv->sub_101b56c0("ScrollBarSliderMoved", "position", m_w7c) : 0);
+	vfunc43(kv ? kv->sub_101b56c0("ScrollBarSliderMoved", "position", m_w7c) : 0);
 }
 // END FUNCTION
 
