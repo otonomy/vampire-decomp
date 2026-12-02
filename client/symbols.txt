@@ -4087,6 +4087,7 @@
 0x10090b60 func   ?vfunc124@C_BaseAnimating@@UAEXHH@Z C_BaseAnimating::vfunc124
 0x10090b70 func   ?sub_10090b70@C_BaseAnimating@@QAEXPAUEntView_10090b70@@@Z C_BaseAnimating::sub_10090b70
 0x10090d30 func   ?vfunc134@C_BaseAnimating@@UAEXHABUmatrix3x4_t@@PAX@Z C_BaseAnimating::vfunc134
+0x10090e80 func   ?vfunc135@C_BaseAnimating@@UAE_NPAVVector@@PAVQuaternion@@@Z C_BaseAnimating::vfunc135
 0x10090f80 func   ?vfunc129@C_BaseAnimating@@UAEMHMMM@Z C_BaseAnimating::vfunc129
 0x10091020 func   ?sub_10091020@@YGMMMM_N@Z sub_10091020
 0x100910f0 func   ?vfunc66@C_BaseAnimating@@UAEHXZ C_BaseAnimating::vfunc66

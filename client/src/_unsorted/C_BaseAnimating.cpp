@@ -422,6 +422,39 @@ void C_BaseAnimating::vfunc134(int numbones, const matrix3x4_t &cameraTransform,
 }
 // END FUNCTION
 
+// FUNCTION: 0x10090e80 size=0xa7
+#include "C_BaseAnimating.h"
+#include "Vector.h"
+#include "Quaternion.h"
+struct BoneCache_10090e80
+{
+	char m_bValid;
+	char m_pad1[7];
+	int m_nBones;
+	Vector m_Pos[350];
+	Quaternion m_Quat[1];
+};
+struct BAView_10090e80
+{
+	char pad[0x6d4];
+	char m_bHas;
+	char pad2[3];
+	BoneCache_10090e80 *m_pCache;
+};
+// TARGET: C_BaseAnimating::vfunc135
+bool C_BaseAnimating::vfunc135(Vector *pos, Quaternion *q)
+{
+	if (!((BAView_10090e80 *)this)->m_bHas || !((BAView_10090e80 *)this)->m_pCache || !((BAView_10090e80 *)this)->m_pCache->m_bValid)
+		return false;
+	for (int i = 0; i < ((BAView_10090e80 *)this)->m_pCache->m_nBones; i++)
+	{
+		pos[i] = ((BAView_10090e80 *)this)->m_pCache->m_Pos[i];
+		q[i] = ((BAView_10090e80 *)this)->m_pCache->m_Quat[i];
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10090f80 size=0x98
 #include "C_BaseAnimating.h"
 struct SPoseHdr { char pad[0x10]; float m10; };
