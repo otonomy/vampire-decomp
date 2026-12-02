@@ -2278,6 +2278,107 @@ void vgui2::TextEntry::vfunc122()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b08c0 size=0xf1
+#include "vgui2__TextEntry.h"
+
+struct TEView
+{
+	char m_pad0[0x58];
+	int m_58;
+	char m_pad5c[0x8];
+	int m_64;
+	char m_pad68[0x4];
+	int *m_6c;
+	int m_70;
+	char m_pad74[0xa0];
+	int m_114;
+};
+
+#pragma auto_inline(off)
+void vgui2::TextEntry::sub_101b0650()
+{
+	TEView *v = (TEView *)this;
+	if ( v->m_70 == v->m_58 )
+	{
+		v->m_114 = v->m_64 - 2;
+		return;
+	}
+
+	v->m_114 = 0;
+	while ( v->m_70 > ((v->m_114 >= 0 && v->m_114 < v->m_64) ? v->m_6c[v->m_114] : 0) )
+	{
+		v->m_114++;
+	}
+	v->m_114--;
+}
+#pragma auto_inline(on)
+
+template<class ELEMTYPE> class Dar_101b08c0
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void SetCount(int count)
+	{
+		if ((count < 0) || (count > _capacity))
+		{
+			return;
+		}
+		_count = count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if ((index < 0) || (index >= _count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+struct TEView_101b08c0 { char pad[0x58]; Dar_101b08c0<char> m_TextStream; char pad64[0x70 - 0x64]; int _cursorPos; };
+#define TS (((TEView_101b08c0 *)this)->m_TextStream)
+
+// TARGET: vgui2::TextEntry::vfunc123
+void vgui2::TextEntry::vfunc123()
+{
+	if (!*(char *)((char *)this + 0x8a))
+		return;
+	if (TS.GetCount() == 0)
+		return;
+
+	int x0, x1;
+	bool selection = vfunc158((int)&x0, (int)&x1);
+	if (!selection)
+	{
+		x0 = ((TEView_101b08c0 *)this)->_cursorPos;
+		x1 = x0 + 1;
+		if (((TEView_101b08c0 *)this)->_cursorPos >= TS.GetCount())
+			return;
+	}
+
+	vfunc131();
+
+	int dif = x1 - x0;
+	for (int i = x1; i < TS.GetCount(); i++)
+	{
+		vfunc156(TS[i], i - dif);
+	}
+	TS.SetCount(TS.GetCount() - dif);
+
+	vfunc109();
+	vfunc124();
+	*(char *)((char *)this + 0xb0) = 1;
+	((TEView_101b08c0 *)this)->_cursorPos = x0;
+	sub_101b0650();
+	vfunc150();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b09c0 size=0xf
 #include "vgui2__TextEntry.h"
 namespace lifted {
