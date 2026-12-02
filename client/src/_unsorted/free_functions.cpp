@@ -95819,6 +95819,17 @@ int sub_100fbde0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fbdf0 size=0x40
+#include "ConVar.h"
+extern ConVar g_104d17f8;
+
+// TARGET: sub_100fbdf0
+void sub_100fbdf0()
+{
+	g_104d17f8.sub_100dfa90( !g_104d17f8.GetInt() );
+}
+// END FUNCTION
+
 // FUNCTION: 0x100fc000 size=0x108
 float sub_100fc000(float a1, float a2, float a3, float a4, float a5, float a6, bool a7)
 {
