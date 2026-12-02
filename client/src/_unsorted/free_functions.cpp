@@ -117726,6 +117726,44 @@ int CSave::sub_10129a30(void *pEntity)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10129aa0 size=0x5f
+// the SDK's CSave::EntityFlagsSet with VtMB's 64-bit flags (second function of the old merged row 0x10129a30)
+#include "CSave.h"
+#include "ehandle.h"
+
+struct entitytable_t
+{
+	int id;
+	int m_unk4, m_unk8, m_unkC;
+	CBaseHandle hEnt;
+	int m_unk14, m_unk18, m_unk1c;
+	__int64 flags;
+	int m_unk28, m_unk2c;
+};
+
+struct CGameSaveRestoreInfo
+{
+	char pad[0x1318];
+	int m_nEntities;
+	entitytable_t *m_pEntityTable;
+	int NumEntities() { return m_nEntities; }
+	entitytable_t *GetEntityInfo(int i) { return m_pEntityTable + i; }
+};
+
+#define m_pGameInfo ((CGameSaveRestoreInfo *)m_pEntityBlock)
+__int64 CSave::sub_10129aa0(int entityIndex, __int64 flags)
+{
+	if (!m_pGameInfo || entityIndex < 0)
+		return 0;
+	if (entityIndex > m_pGameInfo->NumEntities())
+		return 0;
+
+	m_pGameInfo->GetEntityInfo(entityIndex)->flags |= flags;
+
+	return m_pGameInfo->GetEntityInfo(entityIndex)->flags;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012a060 size=0x110
 #include "CSave.h"
 
