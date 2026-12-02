@@ -117589,6 +117589,49 @@ const char *CKeyValuesX::sub_10128590(const char *keyName, const char *defaultVa
 }
 // END FUNCTION
 
+// FUNCTION: 0x10128620 size=0xc0
+#include "CKeyValuesX.h"
+#include <string.h>
+#include <stdio.h>
+
+class CKeyValuesX10128620 : public CKeyValuesX
+{
+public:
+	int sub_10128620(const char *pszKey, const char **ppszChoices, int nChoices, int nDefault);
+	bool sub_101286e0(const char *pszKey, int nMax, const char *pszFormat, const char **ppszName, const char ***pppszList, int *pnCount);
+};
+
+// TARGET: CKeyValuesX10128620::sub_10128620
+
+int CKeyValuesX10128620::sub_10128620(const char *pszKey, const char **ppszChoices, int nChoices, int nDefault)
+{
+    CKeyValuesX *kv = this;
+    if ( pszKey )
+        kv = sub_101282e0(pszKey, false);
+    if ( !kv )
+        return nDefault;
+    char buf[64];
+    switch ( kv->m_iDataType )
+    {
+    case 1:
+    case 3:
+        sprintf(buf, "%d", kv->m_nValue);
+        sub_101288c0(pszKey, buf);
+        break;
+    case 2:
+        sprintf(buf, "%f", kv->m_flValue);
+        sub_101288c0(pszKey, buf);
+        break;
+    }
+    for ( int i = 0; i < nChoices; i++ )
+    {
+        if ( !_strcmpi(kv->m_sValue, ppszChoices[i]) )
+            return i;
+    }
+    return nDefault;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101287e0 size=0xdc
 extern char g_102de300[];
 
