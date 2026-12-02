@@ -106402,6 +106402,115 @@ int CUnknown10116df0::sub_10116df0(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10116e10 size=0xe9
+#include <stddef.h>
+#include "CParticleEffectBinding.h"
+
+extern char g_104e09c0;	// g_bParticleMgrConstructed
+extern void (__cdecl *g_101e30fc)(void *);	// free
+
+struct Particle
+{
+	int m_unk0;
+	Particle *m_pPrev;
+	Particle *m_pNext;
+};
+struct PGroupV { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void f13(int); };
+struct CEffectMaterial
+{
+	Particle m_Particles;
+	int m_unkc; int m_unk10; int m_unk14;
+	PGroupV *m_pMaterial;	// 0x18
+};
+struct MatListElem { CEffectMaterial *m_Element; unsigned short m_Previous; unsigned short m_Next; };
+struct MatMemory	// CUtlMemory<ListElem_t>
+{
+	MatListElem *m_pMemory; int m_nAllocationCount; int m_nGrowSize;
+	MatListElem &operator[](int i) { return m_pMemory[i]; }
+	const MatListElem &operator[](int i) const { return m_pMemory[i]; }
+	MatListElem *Base() { return m_pMemory; }
+	bool IsExternallyAllocated() const { return m_nGrowSize == -1; }
+	void Purge()
+	{
+		if (!IsExternallyAllocated())
+		{
+			if (m_pMemory)
+			{
+				g_101e30fc(m_pMemory);
+				m_pMemory = 0;
+			}
+			m_nAllocationCount = 0;
+		}
+	}
+};
+struct MatList	// CUtlLinkedList<CEffectMaterial *, unsigned short> at +0x38
+{
+	MatMemory m_Memory;
+	unsigned short m_Head; unsigned short m_Tail; unsigned short m_FirstFree; unsigned short m_ElementCount;
+	unsigned short m_TotalElements; short m_pad16;
+	MatListElem *m_pElements;
+
+	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+	unsigned short Head() const { return m_Head; }
+	unsigned short Next(unsigned short i) const { return m_Memory[i].m_Next; }
+	CEffectMaterial *&operator[](unsigned short i) { return m_Memory[i].m_Element; }
+	MatListElem &InternalElement(unsigned short i) { return m_Memory[i]; }
+	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
+	void RemoveAll()
+	{
+		if (m_TotalElements == 0)
+			return;
+		unsigned short prev = InvalidIndex();
+		for (int i = (int)m_TotalElements; --i >= 0; )
+		{
+			InternalElement((unsigned short)i).m_Next = prev;
+			InternalElement((unsigned short)i).m_Previous = (unsigned short)i;
+			prev = (unsigned short)i;
+		}
+		m_FirstFree = 0;
+		m_Head = InvalidIndex();
+		m_Tail = InvalidIndex();
+		m_ElementCount = 0;
+	}
+	void Purge()
+	{
+		RemoveAll();
+		m_Memory.Purge();
+		m_FirstFree = InvalidIndex();
+		m_TotalElements = 0;
+		ResetDbgInfo();
+	}
+};
+struct BindV { void sub_10116f00(Particle *); };	// RemoveParticle
+
+#define m_Materials (*(MatList *)&m_List)
+
+void CParticleEffectBinding::sub_10116e10()
+{
+	if( !m_unk30 || !g_104e09c0 )
+		return;
+
+	// Free materials.
+	for( int iMaterial=m_Materials.Head(); iMaterial != m_Materials.InvalidIndex(); iMaterial = m_Materials.Next( iMaterial ) )
+	{
+		CEffectMaterial *pMaterial = m_Materials[iMaterial];
+
+		// Remove all particles tied to this effect.
+		Particle *pNext = NULL;
+		for(Particle *pCur = pMaterial->m_Particles.m_pNext; pCur != &pMaterial->m_Particles; pCur=pNext )
+		{
+			pNext = pCur->m_pNext;
+
+			((BindV *)this)->sub_10116f00( pCur );
+		}
+
+		pMaterial->m_pMaterial->f13(0);	// DecrementReferenceCount
+		delete pMaterial;
+	}
+	m_Materials.Purge();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10116f00 size=0x35
 struct PNode { int m_0; PNode *m_pPrev; PNode *m_pNext; };
 struct IPObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(PNode *); };
