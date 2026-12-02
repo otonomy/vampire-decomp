@@ -61420,6 +61420,12 @@ int __stdcall sub_100a8ba0(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a8d90 size=0x10
+struct V8d90 { int a, b; V8d90 *sub_100a8d90(); };
+// TARGET: V8d90::sub_100a8d90
+V8d90 *V8d90::sub_100a8d90() { V8d90 *p = this; p->a = 0; p->b = 0; return p; }
+// END FUNCTION
+
 // FUNCTION: 0x100a8db0 size=0x10
 struct CView { int a, b; char sub_100a8db0(); };
 // TARGET: ?sub_100a8db0@CView@@QAEDXZ
