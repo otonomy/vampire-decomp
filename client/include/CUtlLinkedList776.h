@@ -21,6 +21,8 @@ public:
 	unsigned short m_pad16;
 	CUtlLinkedList776Node *m_pElements;	// 0x18 (debug pointer)
 
+	CUtlLinkedList776() { sub_1002b400(); m_pElements = m_Memory.m_pMemory; }
+	void sub_1002b400();	// ClearIndices (0x1002b400)
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }
 	CUtlLinkedList776Node &InternalElement(unsigned short i) { return m_Memory[i]; }
 
