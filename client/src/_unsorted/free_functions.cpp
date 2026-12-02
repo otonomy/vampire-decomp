@@ -154116,6 +154116,56 @@ int CUnknown10204c60::sub_10160de0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160f00 size=0x88
+#include "CVStatCost_t.h"
+struct CUnknown10160e80
+{
+	int m_type;
+	int m_n4;
+	int sub_10160f00(CVStatCost_t *cost, int base, int level);
+};
+// TARGET: CUnknown10160e80::sub_10160f00
+int CUnknown10160e80::sub_10160f00(CVStatCost_t *cost, int base, int level)
+{
+	if (m_n4 != -1)
+	{
+		switch (m_type)
+		{
+		case 0:
+			if (level <= 1 && base <= 0)
+				return cost->sub_10159e90(level, true);
+			else
+				return cost->sub_10159e90(level, false);
+		case 1:
+			if (level > 1)
+				return cost->sub_10159e90(level, false);
+			else
+				return cost->sub_10159e90(level, true);
+		case 2:
+			if (level > 1)
+				return cost->sub_10159e90(level, false);
+			else
+				return cost->sub_10159e90(level, true);
+		case 3:
+			return 0;
+		case 4:
+			return 0;
+		case 5:
+			return 0;
+		case 6:
+			return 0;
+		case 7:
+			return 0;
+		case 8:
+			return 0;
+		case 9:
+			return 0;
+		}
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101613a0 size=0x13
 namespace lifted {
 int __stdcall sub_101608a0(int);
