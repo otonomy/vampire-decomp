@@ -4622,6 +4622,7 @@
 0x100a8bc0 func   ?vfunc172@C_BasePlayer@@UAEXPAVC_BaseCombatWeapon@@@Z C_BasePlayer::vfunc172
 0x100a8c50 func   ?vfunc190@C_BasePlayer@@UAEXPAVC_BaseCombatWeapon@@@Z C_BasePlayer::vfunc190
 0x100a8d90 func   ?sub_100a8d90@V8d90@@QAEPAU1@XZ V8d90::sub_100a8d90
+0x100a8da0 func   ?sub_100a8da0@CUnknown100a8da0@@QAEXXZ CUnknown100a8da0::sub_100a8da0
 0x100a8db0 func   ?sub_100a8db0@CView@@QAEDXZ CView::sub_100a8db0
 0x100a8dc0 func   ?sub_100a8dc0@CUnknown100a8dc0@@QAEDXZ CUnknown100a8dc0::sub_100a8dc0
 0x100a8de0 func   ?sub_100a8de0@CUnknown100a8dc0@@QAEXPAVC_BasePlayer@@_N@Z CUnknown100a8dc0::sub_100a8de0

@@ -61468,6 +61468,15 @@ struct V8d90 { int a, b; V8d90 *sub_100a8d90(); };
 V8d90 *V8d90::sub_100a8d90() { V8d90 *p = this; p->a = 0; p->b = 0; return p; }
 // END FUNCTION
 
+// FUNCTION: 0x100a8da0 size=0xe
+struct CUnknown100a8da0 { void sub_100a8da0(); };
+void CUnknown100a8da0::sub_100a8da0()
+{
+    *(int *)this = -1;
+    *(int *)((char *)this + 4) = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a8db0 size=0x10
 struct CView { int a, b; char sub_100a8db0(); };
 // TARGET: ?sub_100a8db0@CView@@QAEDXZ
