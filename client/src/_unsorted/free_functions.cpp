@@ -180528,6 +180528,33 @@ void vgui2::Panel::sub_101aaaf0(int wide, int tall)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aab20 size=0x2a
+struct IPanel_101aab20
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void GetMinimumSize(int vpanel, int &wide, int &tall);
+};
+
+IPanel_101aab20 *sub_101ac900();
+
+struct CUnknown101aab20
+{
+	virtual int GetVPanel();
+	void sub_101aab20(int &wide, int &tall);	// GetMinimumSize
+};
+
+void CUnknown101aab20::sub_101aab20(int &wide, int &tall)
+{
+	sub_101ac900()->GetMinimumSize(GetVPanel(), wide, tall);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aab50 size=0x7
 struct CUnknown101aab50 { int sub_101aab50(); };
 int CUnknown101aab50::sub_101aab50()
