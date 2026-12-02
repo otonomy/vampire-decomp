@@ -3,6 +3,7 @@
 #pragma once
 #include "C_BaseCombatWeapon.h"
 #include "CBaseHandle.h"
+#include "ehandle.h"
 
 struct CTargetState
 {
@@ -24,7 +25,7 @@ struct CTargetState
 	{
 		m_i980 = -2;
 		m_b991 = 0;
-		m_h9a0 = CBaseHandle();
+		m_h9a0.Set(0);
 	}
 };
 #define m_i978 m_State.m_i978

@@ -6,6 +6,15 @@
 
 extern CBaseEntityList *g_102b8e98;
 
+inline const CBaseHandle &CBaseHandle::Set(const IHandleEntity *pEntity)
+{
+	if (pEntity)
+		m_Index = ((IHandleEntity *)pEntity)->vfunc1()[0];
+	else
+		m_Index = 0xffffffff;
+	return *this;
+}
+
 inline IHandleEntity *CBaseHandle::Get() const
 {
 	if ( m_Index != 0xffffffff )
