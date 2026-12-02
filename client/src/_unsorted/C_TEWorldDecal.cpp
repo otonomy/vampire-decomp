@@ -6,8 +6,8 @@
 C_TEWorldDecal::C_TEWorldDecal()
 {
 	m_vecOrigin.Init();
-	m_unk1c = 0;
-	m_unk20 = 0;
+	m_nIndex = 0;
+	m_pDecals = 0;
 }
 // END FUNCTION
 
