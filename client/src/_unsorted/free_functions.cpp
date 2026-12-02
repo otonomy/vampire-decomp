@@ -22583,6 +22583,33 @@ int CUnknown10035280::sub_10035280()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100352c0 size=0x9d
+#include "CClientEntityList.h"
+#include "engineclient.h"
+#include "ConVar.h"
+#include "C_BaseEntity.h"
+#include "Vector.h"
+#include "QAngle.h"
+extern "C++" __declspec(dllimport) void DevMsg(int, const char *, ...);
+// TARGET: sub_100352c0
+void sub_100352c0(void *filter, float delay, const Vector *pos, int entity, int index)
+{
+	C_BaseEntity *ent;
+	if (!(ent = cl_entitylist->sub_100d0cf0(entity)))
+	{
+		DevMsg(1, "Decal: entity = %i", entity);
+		return;
+	}
+
+	const ConVar *decals = cvar->FindVar("r_decals");
+
+	if (decals && ((ConVar *)decals)->GetInt())
+	{
+		effects->DecalShoot(effects->Draw_DecalIndex(index), entity, *(int *)((char *)ent + 0x40), ent->GetAbsOrigin(), ent->GetAbsAngles(), *pos, 0, 1);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10035360 size=0x97
 #include "engineclient.h"
 #include "ConVar.h"
