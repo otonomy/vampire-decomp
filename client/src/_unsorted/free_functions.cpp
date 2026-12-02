@@ -48858,6 +48858,284 @@ void sub_100837c0(int noise_divisions, float *prgNoise, const model_t *spritemod
 }
 // END FUNCTION
 
+// FUNCTION: 0x10083d60 size=0x7fa
+#include "engineclient.h"
+#include "Vector.h"
+#include "CSpriteHandle.h"
+#include "CMeshBuilder.h"
+#include <math.h>
+
+#define M_PI 3.14159265358979323846
+
+const Vector &sub_10198d30();	// CurrentViewOrigin
+const Vector &sub_10198d60();	// CurrentViewRight
+const Vector &sub_10198d70();	// CurrentViewUp
+void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);	// VectorMA
+void sub_1010a980(const Vector &p1, const Vector &p2, const Vector &p3, const Vector &p4, float t, Vector &output);	// Catmull_Rom_Spline
+CSpriteHandle *sub_10081cd0(const void *model, int frame, int rendermode);	// Draw_SetSpriteTexture
+void sub_10081d70(void *pMaterial, Vector &origin, float scale, Vector *color);	// DrawHalo
+
+struct CBeamSeg
+{
+	Vector m_vPos;
+	Vector m_vColor;
+	float m_flTexCoord;
+	float m_flWidth;
+	float m_flAlpha;
+};
+
+struct CBeamSegDraw
+{
+	CMeshBuilder m_Mesh;
+	Vector m_vNormalLast;
+	int m_nTotalSegs;
+	int m_nSegsDrawn;
+	CBeamSeg m_Seg;
+
+	void sub_10084560();	// constructor
+	void sub_100813c0(int nSegs, void *pMaterial);	// Start
+	void sub_100814e0(CBeamSeg *pSeg);	// NextSeg
+	void sub_10081b90();	// End
+};
+
+inline void VectorScale(const float *in, vec_t scale, float *out)
+{
+	out[0] = in[0] * scale;
+	out[1] = in[1] * scale;
+	out[2] = in[2] * scale;
+}
+
+static inline void SinCos(float radians, float *sine, float *cosine)
+{
+	_asm
+	{
+		fld		DWORD PTR [radians]
+		fsincos
+
+		mov edx, DWORD PTR [cosine]
+		mov eax, DWORD PTR [sine]
+
+		fstp DWORD PTR [edx]
+		fstp DWORD PTR [eax]
+	}
+}
+
+void sub_10083d60(int noise_divisions, float *prgNoise, const void *beammodel, const void *halomodel,
+	float flHaloScale, float frame, int rendermode, int numAttachments, Vector *attachment,
+	float startWidth, float endWidth, float scale, float freq, float speed, int segments,
+	int flags, float *color, float fadeLength)
+{
+	int noiseIndex, noiseStep;
+	float div, length, fraction, factor, vLast, vStep, brightness;
+	float scaledColor[3];
+
+	CSpriteHandle *pBeamSprite = sub_10081cd0(beammodel, (int)frame, rendermode);
+	if (!pBeamSprite)
+		return;
+
+	if (segments < 2)
+		return;
+
+	if (segments > noise_divisions)
+		segments = noise_divisions;
+
+	if (flags & 0x10)
+	{
+		if (segments < 16)
+			segments = 16;
+	}
+
+	void *pBeamMaterial = pBeamSprite->m_pMaterial;
+	CBeamSegDraw segDraw;
+	segDraw.sub_10084560();
+	segDraw.sub_100813c0((segments - 1) * (numAttachments - 1), pBeamMaterial);
+
+	CSpriteHandle *pHaloSprite = modelinfo->vfunc7(halomodel);
+	void *pHaloMaterial = 0;
+	if (pHaloSprite)
+	{
+		pHaloSprite->sub_10136f90(rendermode);
+		pHaloMaterial = pHaloSprite->m_pMaterial;
+	}
+
+	float widthStep;
+	if (startWidth != endWidth)
+	{
+		widthStep = (endWidth - startWidth) / numAttachments;
+	}
+	else
+	{
+		widthStep = 0;
+	}
+
+	float flBeamLength = (attachment[0] - attachment[numAttachments - 1]).Length();
+
+	float fadeFraction = fadeLength / flBeamLength;
+	if (fadeFraction > 1)
+	{
+		fadeFraction = 1;
+	}
+
+	Vector vLastPoint(0, 0, 0);
+	Vector pPre;
+	Vector pStart;
+	Vector pEnd;
+	Vector pNext;
+
+	for (int j = 0; j < numAttachments - 1; j++)
+	{
+		if (j == 0)
+		{
+			VectorCopy(attachment[0], pPre);
+			VectorCopy(pPre, vLastPoint);
+		}
+		else
+		{
+			VectorCopy(attachment[j - 1], pPre);
+		}
+
+		VectorCopy(attachment[j], pStart);
+		VectorCopy(attachment[j + 1], pEnd);
+
+		if (j + 2 >= numAttachments - 1)
+		{
+			VectorCopy(attachment[j + 1], pNext);
+		}
+		else
+		{
+			VectorCopy(attachment[j + 2], pNext);
+		}
+
+		Vector vDelta;
+		VectorSubtract(pEnd, pStart, vDelta);
+		length = VectorLength(vDelta) * 0.01;
+		if (length < 0.5)
+			length = 0.5;
+		div = 1.0 / (segments - 1);
+
+		vStep = length * div;
+
+		vLast = fmod(freq * speed, 1);
+
+		if (flags & 0x10)
+		{
+			scale = scale * 100;
+			length = segments * (1.0 / 10);
+		}
+		else
+			scale = scale * length;
+
+		noiseStep = (int)((float)(noise_divisions - 1) * div * 65536.0f);
+		noiseIndex = noiseStep;
+
+		if (flags & 0x10)
+			noiseIndex = 0;
+
+		brightness = 1.0;
+		if (flags & 0x40)
+			brightness = 0;
+
+		CBeamSeg seg;
+		seg.m_flAlpha = 1;
+
+		VectorScale(color, brightness, scaledColor);
+		seg.m_vColor.Init(scaledColor[0], scaledColor[1], scaledColor[2]);
+
+		float startSegWidth = startWidth + (widthStep * j);
+		float endSegWidth = startWidth + (widthStep * (j + 1));
+
+		float fBestFraction = -1;
+		float bestDot = 0;
+		for (int i = 1; i < segments; i++)
+		{
+			fraction = i * div;
+
+			if (flags & 0x40)
+			{
+				brightness = fraction / fadeFraction;
+				if (brightness > 1)
+				{
+					brightness = 1;
+				}
+			}
+			else if (flags & 0x80)
+			{
+				float fadeFraction = fadeLength / length;
+				brightness = 1.0 - (fraction / fadeFraction);
+				if (brightness < 0)
+				{
+					brightness = 0;
+				}
+			}
+
+			Vector vTarget(0, 0, 0);
+
+			sub_1010a980(pPre, pStart, pEnd, pNext, fraction, vTarget);
+
+			seg.m_vPos[0] = vTarget.x;
+			seg.m_vPos[1] = vTarget.y;
+			seg.m_vPos[2] = vTarget.z;
+
+			if (pHaloMaterial)
+			{
+				Vector vBeamDir1;
+				VectorSubtract(seg.m_vPos, vLastPoint, vBeamDir1);
+				VectorNormalize(vBeamDir1);
+
+				Vector vLookDir;
+				VectorSubtract(sub_10198d30(), seg.m_vPos, vLookDir);
+				VectorNormalize(vLookDir);
+
+				float dotpr = fabs(DotProduct(vBeamDir1, vLookDir));
+				if (dotpr > 0.85f && dotpr > bestDot)
+				{
+					bestDot = dotpr;
+					fBestFraction = fraction;
+				}
+				VectorCopy(seg.m_vPos, vLastPoint);
+			}
+
+			if (scale != 0)
+			{
+				factor = prgNoise[noiseIndex >> 16] * scale;
+				if (flags & 0x10)
+				{
+					float s, c;
+					SinCos(fraction * M_PI * length + freq, &s, &c);
+					sub_10108fd0(seg.m_vPos, factor * s, sub_10198d70(), seg.m_vPos);
+					sub_10108fd0(seg.m_vPos, factor * c, sub_10198d60(), seg.m_vPos);
+				}
+				else
+				{
+					sub_10108fd0(seg.m_vPos, factor, sub_10198d70(), seg.m_vPos);
+					factor = prgNoise[noiseIndex >> 16] * scale * cos(fraction * M_PI * 3 + freq);
+					sub_10108fd0(seg.m_vPos, factor, sub_10198d60(), seg.m_vPos);
+				}
+			}
+
+			if (startWidth != endWidth)
+				seg.m_flWidth = ((fraction * (endSegWidth - startSegWidth)) + startSegWidth) * 2;
+			else
+				seg.m_flWidth = startWidth * 2;
+
+			seg.m_flTexCoord = vLast;
+			segDraw.sub_100814e0(&seg);
+
+			vLast += vStep;
+			noiseIndex += noiseStep;
+		}
+	}
+
+	segDraw.sub_10081b90();
+
+	if (pHaloMaterial)
+	{
+		materials->Bind(pHaloMaterial, 0);
+		sub_10081d70(pHaloMaterial, pEnd, flHaloScale, (Vector *)scaledColor);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10084560 size=0x35
 struct CUnknown10084560 { void * sub_10084560(); };
 void * CUnknown10084560::sub_10084560()
