@@ -25,6 +25,7 @@ public:
 	virtual float vfunc121_slot();
 	virtual int vfunc122();
 	virtual void vfunc19();
+	virtual void vfunc21();	// OnRestore (0x10136220)
 	void sub_10136580(int, int);
 	void sub_101365a0(float, int);
 	void sub_101365d0();
