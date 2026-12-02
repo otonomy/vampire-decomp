@@ -16,4 +16,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc8();
 	virtual int vfunc9();
 	virtual void vfunc13();
+	virtual void PostDataUpdate(int updateType);	// IClientNetworkable slot 7 (0x10037b10): footprint decal on the entity
 };
