@@ -21,5 +21,6 @@ public:
 	bool vfunc144();
 	virtual int DrawModel(int flags, int a1);
 	int sub_1003a870(int flags, const Vector *pLightingOrigin);
+	int m_unk7a8[(0x7f0 - 0x7a8) / 4];
 	int m_unk7f0; int m_unk7f4; int m_unk7f8; int m_unk7fc; int m_unk800; int m_unk804; int m_unk808; int m_unk80c;
 };
