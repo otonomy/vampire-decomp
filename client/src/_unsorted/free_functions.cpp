@@ -77327,6 +77327,26 @@ Vector sub_100cd8c0(const char *sharedname, int additionalSeed, float minVal, fl
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cd930 size=0x66
+#include "Vector.h"
+#include "QAngle.h"
+extern void (*g_101e31c8)(int);	// RandomSeed
+extern float (*g_101e31a0)(float flMinVal, float flMaxVal);	// RandomFloat
+int sub_1007ddc0(const char *, int);
+int sub_100cd830(int);
+
+// the SDK's UTIL_SharedRandomAngle: seed from the shared name, then three RandomFloat
+QAngle sub_100cd930(const char *sharedname, int additionalSeed, float minVal, float maxVal)
+{
+	g_101e31c8(sub_100cd830(sub_1007ddc0(sharedname, additionalSeed)));
+	Vector random;
+	random.x = (*g_101e31a0)(minVal, maxVal);
+	random.y = (*g_101e31a0)(minVal, maxVal);
+	random.z = (*g_101e31a0)(minVal, maxVal);
+	return QAngle( random.x, random.y, random.z );
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cd9a0 size=0x39
 #include "C_BaseEntity.h"
 #include "IClientNetworkable.h"
