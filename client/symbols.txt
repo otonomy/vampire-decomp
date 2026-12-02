@@ -7224,6 +7224,7 @@
 0x10118c80 func   ?sub_10118c80@@YA_NP6APAXPBDPAH@Z@Z sub_10118c80
 0x10118cf0 func   ?sub_10118cf0@@YAXXZ sub_10118cf0
 0x10118dd0 func   ?sub_10118dd0@@YAXXZ sub_10118dd0
+0x10118e30 func   ?sub_10118e30@@YGHPAUPhObj@@0PAX1@Z sub_10118e30
 0x10118f90 func   ?sub_10118f90@@YGHHHHHH@Z sub_10118f90
 0x10119060 func   ?vfunc8@CPhysicsSystem@@UAEPAVCAutoGameSystem@@I@Z CPhysicsSystem::vfunc8
 0x101190d0 func   ?sub_101190d0@@YAHXZ sub_101190d0

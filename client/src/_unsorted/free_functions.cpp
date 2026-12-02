@@ -108198,6 +108198,72 @@ void sub_10118dd0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10118e30 size=0x158
+#include "C_BaseEntity.h"
+#include "ConVar.h"
+#define V4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
+#define V16(p) V4(p##a) V4(p##b) V4(p##c) V4(p##d)
+struct PhObj {
+    V4(a) V4(b) virtual unsigned int GetGameFlags();
+    V16(c) V16(d) V16(e) V4(f) V4(g)
+    virtual int GetContentsMask();
+};
+struct PhPairSet {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual bool IsObjectPairInHash(void *, void *);
+};
+struct PhRules {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual bool ShouldCollide(int, int);
+};
+extern PhPairSet *g_104e0c98;
+extern PhRules *g_104a56fc;
+inline PhRules *GameRules() { return g_104a56fc; }
+extern ConVar g_104e0a30;
+// TARGET: sub_10118e30
+int __stdcall sub_10118e30(PhObj *pObj0, PhObj *pObj1, void *pGameData0, void *pGameData1)
+{
+	C_BaseEntity *pEntity0 = static_cast<C_BaseEntity *>(pGameData0);
+	C_BaseEntity *pEntity1 = static_cast<C_BaseEntity *>(pGameData1);
+
+	if (!pEntity0 || !pEntity1)
+		return 1;
+
+	unsigned int gameFlags0 = pObj0->GetGameFlags();
+	unsigned int gameFlags1 = pObj1->GetGameFlags();
+
+	if (pEntity0 == pEntity1)
+	{
+		if ((gameFlags0 | gameFlags1) & 0x8000)
+			return 0;
+		if (g_104e0c98->IsObjectPairInHash(pObj0, pObj1))
+			return 0;
+		return 1;
+	}
+
+	if (GameRules())
+	{
+		if (!GameRules()->ShouldCollide(pEntity0->GetCollisionGroup(), pEntity1->GetCollisionGroup()))
+			return 0;
+	}
+
+	if ((pObj0->GetGameFlags() & 8) && (pObj1->GetGameFlags() & 8))
+	{
+		if (!g_104e0a30.GetBool())
+			return 0;
+	}
+
+	if (!(pObj0->GetContentsMask() & pEntity1->vfunc102()) || !(pObj1->GetContentsMask() & pEntity0->vfunc102()))
+		return 0;
+
+	if (g_104e0c98->IsObjectPairInHash(pGameData0, pGameData1))
+		return 0;
+	if (g_104e0c98->IsObjectPairInHash(pObj0, pObj1))
+		return 0;
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10118f90 size=0x8
 int __stdcall sub_10118f90(int a0, int a1, int a2, int a3, int a4)
 {
