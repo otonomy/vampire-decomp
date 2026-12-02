@@ -170323,6 +170323,13 @@ void Beam_t::sub_10192f20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10193260 size=0x3
+char sub_10193260()
+{
+    return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10193270 size=0x3
 char sub_10193270()
 {
