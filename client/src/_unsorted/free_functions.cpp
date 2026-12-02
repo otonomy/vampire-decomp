@@ -123950,6 +123950,50 @@ int CUnknown101365c0::sub_101365c0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101365d0 size=0x87
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+#include "C_BaseAnimating.h"
+#include "CGlobalVarsBase.h"
+struct __multiple_inheritance CThink101365d0;
+struct CThink101365d0 : public C_BaseAnimating
+{
+	void sub_101363c0();
+};
+typedef void (C_BaseAnimating::*ThinkFn101365d0)();
+typedef void (CThink101365d0::*ThinkMI101365d0)();
+struct SpriteView101365d0
+{
+	int m_unk0[0x20 / 4];
+	ThinkFn101365d0 m_pfnThink;
+	int m_unk30[(0x74 - 0x30) / 4];
+	int m_fEffects;
+	float m_fl78;
+	int m_unk7c[(0x430 - 0x7c) / 4];
+	float m_flFrameRate;
+	int m_n434;
+	int m_unk438[(0x44c - 0x438) / 4];
+	float m_flLastTime;
+	float m_flMaxFrame;
+	void sub_101365d0();
+};
+// TARGET: SpriteView101365d0::sub_101365d0
+void SpriteView101365d0::sub_101365d0()
+{
+	m_fEffects &= ~0x40;
+	if (m_flFrameRate != 0.0f && m_flMaxFrame > 1.0)
+	{
+		m_pfnThink = static_cast<ThinkFn101365d0>(&CThink101365d0::sub_101363c0);
+		m_fl78 = gpGlobals->curtime;
+		m_flLastTime = gpGlobals->curtime;
+		m_n434 = 0;
+	}
+	else
+	{
+		m_n434 = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101367e0 size=0xa9
 #include "engineclient.h"
 extern "C" __declspec(dllimport) void Msg(const char *fmt, ...);
