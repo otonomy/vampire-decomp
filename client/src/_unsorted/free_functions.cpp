@@ -82731,6 +82731,116 @@ void CDetailObjectSystem::sub_100e0900(Buf_100e0900 &buf)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e0a40 size=0x172
+#include "CDetailObjectSystem.h"
+#include "CUtlLinkedList80.h"
+
+extern "C" void sub_1013ce00(Buf_100e0900 *buf, const char *fmt, ...);
+
+struct Buf_100e0900
+{
+	char *m_pBuffer;	// 0x00
+	int m_nSize;	// 0x04
+	int m_nGrow;	// 0x08
+	int m_nGet;	// 0x0c
+	int m_nPut;	// 0x10
+	unsigned char m_nError;	// 0x14
+	unsigned char m_nFlags;	// 0x15
+	bool sub_1013cbb0(int nAdd);	// CheckGet
+	void sub_1013c970(void *pMem, int size);	// Get
+
+	int GetInt()
+	{
+		int i;
+		if (!(m_nFlags & 1))
+		{
+			if (sub_1013cbb0(4))
+			{
+				i = *(int *)(m_pBuffer + m_nGet);
+				m_nGet += 4;
+			}
+			else
+				i = 0;
+		}
+		else
+			sub_1013ce00(this, "%d", &i);
+		return i;
+	}
+};
+
+struct DetailObjectLump_t
+{
+	float m_Origin[3];
+	float m_Angles[3];
+	unsigned short m_DetailModel;
+	unsigned short m_Leaf;
+	int m_Lighting;
+	int m_LightStyles;
+	unsigned char m_LightStyleCount;
+};
+
+struct CDetailModel_100e0a40
+{
+	void sub_100e0250();	// constructor
+	void sub_100e02c0(int index, const float *origin, const float *angles, void *pModel, int lighting, int lightstyle, unsigned char lightstylecount);	// Init
+};
+
+struct DetailList_100e0a40 : public CUtlLinkedList80
+{
+	unsigned short sub_100e1180(bool multilist);	// AllocInternal
+	CDetailModel_100e0a40 &Element(unsigned short i) { return *(CDetailModel_100e0a40 *)&m_pMemory[i]; }
+	unsigned short AddToTail()
+	{
+		unsigned short newNode = sub_100e1180(false);
+		sub_100e1070(0xffff, newNode);
+		CDetailModel_100e0a40 *p = &Element(newNode);
+		if (p)
+			p->sub_100e0250();
+		return newNode;
+	}
+};
+
+struct LeafSystem_100e0a40
+{
+	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
+	virtual void SetDetailObjectsInLeaf(int leaf, int firstDetailObject, int detailObjectCount);
+};
+extern LeafSystem_100e0a40 *g_102b9060;
+
+#define m_DetailObjects (*(DetailList_100e0a40 *)&m_data.m_unk1c)
+
+void CDetailObjectSystem::sub_100e0a40(Buf_100e0900 &buf)
+{
+	int firstDetailObject = 0;
+	int detailObjectCount = 0;
+	int detailObjectLeaf = -1;
+
+	int count = buf.GetInt();
+	DetailObjectLump_t lump;
+	while (--count >= 0)
+	{
+		buf.sub_1013c970(&lump, sizeof(DetailObjectLump_t));
+
+		if (detailObjectLeaf != lump.m_Leaf)
+		{
+			if (detailObjectLeaf != -1)
+				g_102b9060->SetDetailObjectsInLeaf(detailObjectLeaf, firstDetailObject, detailObjectCount);
+
+			detailObjectLeaf = lump.m_Leaf;
+			firstDetailObject = m_data.m_w2e;
+			detailObjectCount = 0;
+		}
+
+		int i = m_DetailObjects.AddToTail();
+		m_DetailObjects.Element(i).sub_100e02c0(i, lump.m_Origin, lump.m_Angles, ((void **)m_data.m_unk8)[lump.m_DetailModel], lump.m_Lighting, lump.m_LightStyles, lump.m_LightStyleCount);
+		++detailObjectCount;
+	}
+
+	if (detailObjectLeaf != -1)
+		g_102b9060->SetDetailObjectsInLeaf(detailObjectLeaf, firstDetailObject, detailObjectCount);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e0bc0 size=0xc2
 #include "CDetailObjectSystem.h"
 #include <string.h>
