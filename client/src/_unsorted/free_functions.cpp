@@ -150965,6 +150965,31 @@ void sub_1015e630()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015e720 size=0xa8
+#include "ScopeTrace.h"
+
+extern const char *g_105f9244;
+extern const char *g_105f90dc;
+extern const char *g_105f8c84;
+extern const char *g_105f91ec;
+
+const char *sub_1015e720(int type)
+{
+	ScopeTrace st("vampStats_STypeToStr", g_102de300);
+	const char *p = 0;
+	switch (type) {
+	case 0: p = g_105f9244; break;
+	case 1: p = g_105f90dc; break;
+	case 2: p = g_105f8c84; break;
+	case 3: p = g_105f91ec; break;
+	default: return "<ERROR>";
+	}
+	if (p == 0)
+		p = g_102de300;
+	return p;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015e8a0 size=0x13c
 template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "ScopeTrace.h"
