@@ -136,6 +136,27 @@ void C_VampireProjectile::vfunc143()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10152180 size=0x8e
+#include "Vector.h"
+#include "QAngle.h"
+#include "C_VampireProjectile.h"
+#include "C_Beam.h"
+void sub_100cd5f0(C_VampireProjectile *, int);
+void sub_10109340(const Vector &forward, QAngle &angles);
+
+// TARGET: C_VampireProjectile::vfunc146
+void C_VampireProjectile::vfunc146(int a1, const Vector *dir, int a3, int a4, float speed, int a6, int a7)
+{
+	sub_100cd5f0(this, a1);
+	QAngle angles;
+	sub_10109340(*dir, angles);
+	vfunc46((int)&angles);
+	((CUnknown100a2de0 *)this)->sub_100a2de0(a3);
+	vfunc19();
+	sub_100a2220(*dir * speed);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10152210 size=0x3
 #include "C_VampireProjectile.h"
 void C_VampireProjectile::vfunc147(int a0)
