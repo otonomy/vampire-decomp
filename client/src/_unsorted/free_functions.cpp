@@ -92697,6 +92697,60 @@ void sub_100f63b0(float *table, float a, float b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f6400 size=0xdb
+#include "utlmemory.h"
+
+int sub_100f4440(int width, int height, int imageFormat, bool mipmap);	// ImageLoader::GetMemRequired
+bool sub_100f5b90(unsigned char *src, unsigned char *dst, int srcWidth, int srcHeight, int dstWidth, int dstHeight,
+	float srcGamma, float dstGamma, float a8, float a9, int a10);	// ResampleRGBA8888 (VtMB's 11 arguments)
+bool sub_100f45f0(unsigned char *src, int srcImageFormat, unsigned char *dst, int dstImageFormat, int width, int height,
+	int srcStride, int dstStride);	// ConvertImageFormat
+
+// TARGET: sub_100f6400
+void sub_100f6400( unsigned char* pSrc, unsigned char* pDst, int width,
+	int height, int imageFormat, float srcGamma, float dstGamma, int numLevels, float a8, float a9, int a10 )
+{
+	int dstWidth = width;
+	int dstHeight = height;
+
+	// temporary storage for the mipmaps
+	int tempMem = sub_100f4440( dstWidth, dstHeight, 0, false );
+	CUtlMemory<unsigned char> tmpImage;
+	tmpImage.EnsureCapacity( tempMem );
+
+	while( true )
+	{
+		// This generates a mipmap in RGBA8888, linear space
+		sub_100f5b90( pSrc, tmpImage.Base(),
+			width, height, dstWidth, dstHeight, srcGamma, dstGamma, a8, a9, a10 );
+
+		// each mipmap level needs to be color converted separately
+		sub_100f45f0( tmpImage.Base(), 0,
+			pDst, imageFormat, dstWidth, dstHeight, 0, 0 );
+
+		if (numLevels == 0)
+		{
+			// We're done after we've made the 1x1 mip level
+			if (dstWidth == 1 && dstHeight == 1)
+				return;
+		}
+		else
+		{
+			if (--numLevels <= 0)
+				return;
+		}
+
+		// Figure out where the next level goes
+		int memRequired = sub_100f4440( dstWidth, dstHeight, imageFormat, false);
+		pDst += memRequired;
+
+		// shrink by a factor of 2, but clamp at 1 pixel (non-square textures)
+		dstWidth = dstWidth > 1 ? dstWidth >> 1 : 1;
+		dstHeight = dstHeight > 1 ? dstHeight >> 1 : 1;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f66a0 size=0x4a
 void sub_100f66a0(unsigned char *src, int w, int h, unsigned char *dst) {
  unsigned char *end = src + w * h * 4;
