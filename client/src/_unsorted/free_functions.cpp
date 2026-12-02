@@ -19933,6 +19933,57 @@ void sub_1002d7b0(Vector &origin, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002d8f0 size=0x1b2
+#include "CGameTrace.h"
+#include "Vector.h"
+#include "QAngle.h"
+#include "engineclient.h"
+extern "C" double pow(double, double);
+extern "C" __declspec(dllimport) void Warning(const char *, ...);
+
+struct ICollideable1002d8f0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual int GetCollisionModelIndex();
+	virtual void v7();
+	virtual const Vector &GetCollisionOrigin();
+	virtual const QAngle &GetCollisionAngles();
+};
+struct IClientUnknown1002d8f0
+{
+	virtual void v0(); virtual void v1();
+	virtual ICollideable1002d8f0 *GetCollideable();
+};
+
+void sub_1002d8f0(CGameTrace *trace, Vector *color)
+{
+	Vector baseColor, diffuseColor;
+	Vector end = *(Vector *)trace->m_startpos + ((Vector)*(Vector *)trace->m_endpos - (Vector)*(Vector *)trace->m_startpos) * 1.1f;
+
+	if ((trace->sub_100ee8e0() && trace->m_hitbox == 0) || !trace->m_pEnt)
+	{
+		if (!trace->m_pEnt)
+			Warning("GetColorForSurface() ERROR: trace did not hit anything.\n");
+		engine->vfunc69(*(Vector *)trace->m_startpos, end, diffuseColor, baseColor);
+	}
+	else if (trace->sub_100ee8e0())
+	{
+		staticpropmgr->vfunc8(trace, trace->m_hitbox - 1, diffuseColor, baseColor);
+	}
+	else
+	{
+		ICollideable1002d8f0 *pCollide = ((IClientUnknown1002d8f0 *)trace->m_pEnt)->GetCollideable();
+		int modelIndex = pCollide->GetCollisionModelIndex();
+		void *pModel = modelinfo->GetModel(modelIndex);
+		modelinfo->vfunc15(pModel, pCollide->GetCollisionOrigin(), pCollide->GetCollisionAngles(), 0, trace, diffuseColor, baseColor);
+	}
+
+	color->x = pow(diffuseColor.x, 0.4545454446934474) * baseColor.x;
+	color->y = pow(diffuseColor.y, 0.4545454446934474) * baseColor.y;
+	color->z = pow(diffuseColor.z, 0.4545454446934474) * baseColor.z;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002dce0 size=0x9f2
 #include "engineclient.h"
 #include "Vector.h"
