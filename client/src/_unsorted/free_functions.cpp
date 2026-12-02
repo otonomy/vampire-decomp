@@ -65017,6 +65017,88 @@ void sub_100b1f80(V3 *a, V3 *b, int c, int d, int e, int f, EPView *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b2210 size=0x24e
+#include "Vector.h"
+#include "Tier1.h"
+#include <math.h>
+extern float (*g_101e31a0)(float, float);
+
+struct PBoxRest { int r[12]; };
+struct PBox {
+	int a, b, c, d;
+	Vector mins;
+	Vector maxs;
+	Vector v3;
+	PBoxRest rest;
+	PBox &operator=(const PBox &o)
+	{
+		a = o.a;
+		b = o.b;
+		c = o.c;
+		d = o.d;
+		mins.sub_10039080(o.mins);
+		maxs.sub_10039080(o.maxs);
+		v3.sub_10039080(o.v3);
+		rest = o.rest;
+		return *this;
+	}
+};
+struct PEnvParticleView {
+	int m_unk[0x428 / 4];
+	int m428;
+	float f42c, f430, f434, f438;
+	int m43c;
+	int m_unk440[(0x44c - 0x440) / 4];
+	float f44c;
+	int m_unk450[(0x470 - 0x450) / 4];
+	PBox *m470;
+	int m474, m478;
+	int m47c;
+};
+struct PParticleData { float f0, f4, f8, fc, f10; int m14, m18, m1c; int m20, m24, m28, m2c; };
+
+// TARGET: sub_100b2210
+void sub_100b2210(Vector *pos, int a2, int a3, PParticleData *pd, bool init, int a6, PEnvParticleView *e)
+{
+	if (e->m47c != 2) {
+		g_101e311c("C_EnvParticle::PlayerBoxCallback ERROR\n");
+		return;
+	} pd->m28 = e->m428;
+	PBox box;
+	if (init) {
+		box = e->m470[0];
+		pd->f0 = pd->f0 * e->f42c;
+		pd->f4 = e->f430 * pd->f4;
+		pd->f8 = e->f434 * pd->f8;
+		pd->f10 *= e->f438;
+		pd->m20 = e->m43c;
+		pd->m2c = 0;
+		Vector rnd;
+		rnd[0] = g_101e31a0(0, 1.0f);
+		rnd[1] = g_101e31a0(0, 1.0f);
+		rnd[2] = g_101e31a0(0, 1.0f);
+		Vector d;
+		d = box.maxs - box.mins;
+		*pos = box.mins + (rnd * d);
+	} else {
+		box = e->m470[1];
+		bool changed = false;
+		float *p = &pos->x;
+		float *mn = &box.mins.x;
+		float *mx = &box.maxs.x;
+		{ short i = 0; while (i < 3) { if (p[i] > mx[i]) {
+				p[i] = mn[i] + fabs(p[i] / e->f44c);
+				changed = true;
+			} else if (p[i] < mn[i]) {
+				*(i + p) = mx[i] - fabs(p[i] / e->f44c);
+				changed = true;
+			} i++; } }
+		if (changed)
+			pd->m2c = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b2460 size=0x180
 #include "Vector.h"
 
