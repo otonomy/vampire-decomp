@@ -67962,6 +67962,101 @@ int C_BreakableSurface::sub_100b8460(int x, int y)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b84c0 size=0x12d
+#include "C_BreakableSurface.h"
+#include "engineclient.h"
+struct EdgeRenderInfo_t { char m_nWidth, m_nHeight, m_nSide, m_nEdgeType; signed char m_nStyle; };
+struct SurfNode { EdgeRenderInfo_t m_Element; unsigned short m_Previous; unsigned short m_Next; };
+struct SurfMemory
+{
+	SurfNode *m_pMemory;
+	int m_allocationCount;
+	int m_growSize;
+	SurfNode &operator[](int i) { return m_pMemory[i]; }
+	const SurfNode &operator[](int i) const { return m_pMemory[i]; }
+};
+struct List10
+{
+	SurfMemory m_Memory;
+	unsigned short m_Head, m_Tail, m_FirstFree, m_ElementCount, m_TotalElements;
+	void sub_100b9f00(unsigned short, unsigned short);
+	unsigned short sub_100b9df0(bool);
+	void sub_100b9cf0(unsigned short, unsigned short);
+	void sub_100ba000(unsigned short);
+	static unsigned short InvalidIndex() { return (unsigned short)~0; }
+	bool IsValidIndex(unsigned short i) const
+	{
+		return (i < m_TotalElements) && (i >= 0) &&
+			((m_Memory[i].m_Previous != i) || (m_Memory[i].m_Next == i));
+	}
+	EdgeRenderInfo_t &operator[](unsigned short i) { return m_Memory[i].m_Element; }
+	EdgeRenderInfo_t &Element(unsigned short i) { return m_Memory[i].m_Element; }
+	SurfNode &InternalElement(unsigned short i) { return m_Memory[i]; }
+	void Free(unsigned short elem)
+	{
+		sub_100ba000(elem);
+		SurfNode &internalElem = InternalElement(elem);
+		internalElem.m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
+	void Remove(unsigned short elem) { Free(elem); }
+	unsigned short InsertAfter(unsigned short after)
+	{
+		unsigned short newNode = sub_100b9df0(false);
+		sub_100b9cf0(after, newNode);
+		return newNode;
+	}
+	unsigned short InsertBefore(unsigned short before)
+	{
+		unsigned short newNode = sub_100b9df0(false);
+		sub_100b9f00(before, newNode);
+		return newNode;
+	}
+	unsigned short AddToTail() { return InsertBefore(InvalidIndex()); }
+};
+void C_BreakableSurface::sub_100b84c0(int nWidth, int nHeight, int nSide, int nEdgeType)
+{
+#define m_RenderList (*(List10 *)((char *)this + 0x448))
+	// Try to find old panel
+	int nOldPanelIndex = sub_100b83f0(nWidth, nHeight, nSide);
+
+	// If I have an old panel, get it's style and remove it
+	// otherwise randomly chose a style
+	int nStyle;
+	if (m_RenderList.IsValidIndex(nOldPanelIndex))
+	{
+		nStyle = m_RenderList[nOldPanelIndex].m_nStyle;
+		m_RenderList.Remove(nOldPanelIndex);
+	}
+	else
+	{
+		nStyle = enginerandom->RandomInt(0, 2);
+	}
+
+	// If my new panel has an edge, add it to render list
+	if (nEdgeType != -1)
+	{
+		unsigned short nTexIndex = sub_100b8460(nEdgeType, nStyle);
+
+		unsigned short nNewIndex;
+		if (m_RenderList.IsValidIndex(nTexIndex))
+		{
+			nNewIndex = m_RenderList.InsertAfter(nTexIndex);
+		}
+		else
+		{
+			nNewIndex = m_RenderList.AddToTail();
+		}
+
+		m_RenderList[nNewIndex].m_nHeight = nHeight;
+		m_RenderList[nNewIndex].m_nWidth = nWidth;
+		m_RenderList[nNewIndex].m_nEdgeType = nEdgeType;
+		m_RenderList[nNewIndex].m_nSide = nSide;
+		m_RenderList[nNewIndex].m_nStyle = nStyle;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b8a00 size=0x521
 #include "C_BreakableSurface.h"
 #include "Vector.h"
