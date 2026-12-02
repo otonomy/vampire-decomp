@@ -180118,6 +180118,15 @@ void vgui2::Slider::sub_101bbc40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bc7e0 size=0xa
+struct CUnknown101bc7e0 { int sub_101bc7e0(int); };
+int CUnknown101bc7e0::sub_101bc7e0(int a0)
+{
+    *(int *)((char *)this + 0x70) = a0;
+    return a0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bc860 size=0x42
 #include "utlvector.h"
 
