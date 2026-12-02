@@ -63412,6 +63412,45 @@ void C_BaseViewModel::sub_100ab890(void *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ab990 size=0x64
+extern "C" void *memmove(void *, const void *, unsigned int);
+struct SubModelView { void sub_100a2970(int); };
+template <class T> class Vec_100ab990
+{
+public:
+	T &operator[](int i) { return m_pMemory[i]; }
+	T &Element(int i) { return m_pMemory[i]; }
+	int Count() const { return m_Size; }
+	void FastRemove(int elem)
+	{
+		if (m_Size > 0)
+		{
+			memmove(&Element(elem), &Element(m_Size - 1), sizeof(T));
+			--m_Size;
+		}
+	}
+	T *m_pMemory; int m_nAllocationCount; int m_nGrowSize; int m_Size; T *m_pElements;
+};
+struct CUnknown100ab990
+{
+	char pad[0x7bc];
+	Vec_100ab990<SubModelView *> m_vec;
+	void sub_100ab990(SubModelView *p);
+};
+
+void CUnknown100ab990::sub_100ab990(SubModelView *p)
+{
+	for (int i = 0; i < m_vec.Count(); )
+	{
+		if (m_vec[i] == p)
+			m_vec.FastRemove(i);
+		else
+			++i;
+	}
+	p->sub_100a2970(0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100abdb0 size=0x31
 #include "C_BasePlayer.h"
 namespace lifted {
