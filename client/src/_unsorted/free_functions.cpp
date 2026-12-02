@@ -22583,6 +22583,35 @@ int CUnknown10035280::sub_10035280()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10035360 size=0x97
+#include "engineclient.h"
+#include "ConVar.h"
+#include "CClientEntityList.h"
+#include "C_BaseEntity.h"
+#include "Vector.h"
+#include "QAngle.h"
+extern "C" __declspec(dllimport) void DevMsg(int level, const char *fmt, ...);
+struct BSP35360 {
+	char pad[0xc]; Vector m_vecOrigin; int m_nEntity; int m_nIndex; const ConVar *m_pDecals;
+	void sub_10035360(int updateType);
+};
+void BSP35360::sub_10035360(int updateType)
+{
+	C_BaseEntity *ent;
+	int entnum = m_nEntity;
+	if (!(ent = cl_entitylist->sub_100d0cf0(entnum)))
+	{
+		DevMsg(1, "Decal: entity = %i", m_nEntity);
+		return;
+	}
+
+	if (m_pDecals && ((ConVar *)m_pDecals)->GetInt())
+	{
+		effects->DecalShoot(effects->Draw_DecalIndex(m_nIndex), m_nEntity, *(int *)((char *)ent + 0x40), ent->GetAbsOrigin(), ent->GetAbsAngles(), m_vecOrigin, 0, 1);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10035420 size=0x6
 namespace lifted {
 extern char g_102eccfc;
