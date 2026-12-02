@@ -139595,6 +139595,25 @@ bool CUnknown10150700::sub_10150730(IObj102038e0 *kv)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10150800 size=0x1c
+// a hook the game fills in at run time (0x105e8658, like 0x105e8640 for 0x101501d0): called with this and the
+// argument when set, false otherwise
+extern bool (__cdecl *g_105e8658)(void *, int);
+
+struct CUnk10150800
+{
+	bool sub_10150800(int a);
+};
+
+// TARGET: CUnk10150800::sub_10150800
+bool CUnk10150800::sub_10150800(int a)
+{
+	if (g_105e8658)
+		return g_105e8658(this, a);
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10150820 size=0xcb
 #include "CUnknown101eccd0.h"
 extern char g_102de300[];
