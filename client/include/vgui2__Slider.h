@@ -72,5 +72,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc119();
     virtual void vfunc120();
     virtual void vfunc121(int &x, int &y, int &w, int &h);
+    void sub_101bbde0();	// DrawNob
 };
 }
