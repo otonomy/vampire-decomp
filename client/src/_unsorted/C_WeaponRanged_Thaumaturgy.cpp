@@ -30,6 +30,17 @@ int C_WeaponRanged_Thaumaturgy::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100070d0 size=0x6d
+#include "C_WeaponRanged_Thaumaturgy.h"
+#include "StatOwner2.h"
+// TARGET: ??0C_WeaponRanged_Thaumaturgy@@QAE@XZ
+C_WeaponRanged_Thaumaturgy::C_WeaponRanged_Thaumaturgy()
+{
+	m_i978 = 12;
+	m_i99c = g_105f93c0.sub_1015f160("UI_Thaum_Targeting");
+}
+// END FUNCTION
+
 // FUNCTION: 0x10007140 size=0x1e
 #include "C_WeaponRanged_Thaumaturgy.h"
 
