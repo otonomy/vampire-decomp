@@ -154740,6 +154740,45 @@ int SelfT::sub_10161170(Chr *c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10161270 size=0xfa
+#include "CVStatList_t.h"
+struct Sub10e0 { int sub_101582c0(int a, int b); };
+struct Chr { char pad[0x10e0]; Sub10e0 s10e0; };
+int sub_1015eb10(int);
+struct SelfT {
+	unsigned m_type;
+	int m_stat;
+	int sub_10160f90(Chr *c);
+	int sub_10160e80(int a, int b, int c);
+	int sub_101610d0(Chr *c);
+	int sub_10160f00(int a, int b, int c);
+	int sub_10161170(Chr *c);
+	int sub_10161270(Chr *c);
+};
+// TARGET: ?sub_10161270@SelfT@@QAEHPAUChr@@@Z
+int SelfT::sub_10161270(Chr *c)
+{
+	int stat = m_stat;
+	CVStatListSet *set = (CVStatListSet *)((char *)c + 0x1164);
+	CVStatList_t *list = set->Find(sub_1015eb10(m_type));
+	int v = list->sub_1015d6e0(stat);
+	int w = sub_101610d0(c);
+	if (m_stat != -1)
+	{
+		switch (m_type) {
+		case 0: case 1: case 2: {
+			int r = c->s10e0.sub_101582c0(m_type, m_stat);
+			return sub_10160f00(r, w, v);
+		}
+		case 3: case 4: case 5: case 6: case 7: case 8: case 9:
+			return 0x7530;
+		}
+		return 0x7530;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101613a0 size=0x13
 namespace lifted {
 int __stdcall sub_101608a0(int);

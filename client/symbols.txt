@@ -9279,6 +9279,7 @@
 0x10160f00 func   ?sub_10160f00@CUnknown10160e80@@QAEHPAVCVStatCost_t@@HH@Z CUnknown10160e80::sub_10160f00
 0x10160f90 func   ?sub_10160f90@CStatRef_10160f90@@QAEHH@Z CStatRef_10160f90::sub_10160f90
 0x10161170 func   ?sub_10161170@SelfT@@QAEHPAUChr@@@Z SelfT::sub_10161170
+0x10161270 func   ?sub_10161270@SelfT@@QAEHPAUChr@@@Z SelfT::sub_10161270
 0x10161370 func   ??0CVDmgBlock16_t@@QAE@XZ CVDmgBlock16_t::CVDmgBlock16_t
 0x10161380 func   ??0CVDmgBlock16_t@@QAE@HH@Z CVDmgBlock16_t::CVDmgBlock16_t
 0x101613a0 func   ?sub_101613a0@CUnknown101613a0@@QAEPAXH@Z CUnknown101613a0::sub_101613a0
