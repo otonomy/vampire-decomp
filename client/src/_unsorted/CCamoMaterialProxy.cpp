@@ -24,6 +24,32 @@ CCamoMaterialProxy *pcd_emit_100cab70() { return new CCamoMaterialProxy; }
 // TARGET: ??_GCCamoMaterialProxy@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x100cab90 size=0x3f
+#define PCDECOMP_CTEXTCONSOLE_PROXY
+#include "CCamoMaterialProxy.h"
+class CCamoObjB { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void Release(int); };
+class CCamoObjA { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual CCamoObjB *GetB(); };
+struct CCamoMaterialProxyData
+{
+	void *vt;
+	char *m_pBuf4;
+	int m_unk8;
+	CCamoObjA *m_pA;
+	int m_unk10;
+	char *m_pBuf14;
+};
+// TARGET: ??1CCamoMaterialProxy@@UAE@XZ
+CCamoMaterialProxy::~CCamoMaterialProxy()
+{
+	CCamoMaterialProxyData *d = (CCamoMaterialProxyData *)this;
+	CCamoObjB *p;
+	if (d->m_pA && (p = d->m_pA->GetB()) != 0)
+		p->Release(0);
+	delete d->m_pBuf4;
+	delete d->m_pBuf14;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cabd0 size=0x5
 #include "CCamoMaterialProxy.h"
 bool CCamoMaterialProxy::vfunc0(void* a0, void* a1)
