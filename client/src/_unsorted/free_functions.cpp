@@ -148149,6 +148149,38 @@ void DbgList::sub_101584a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10158520 size=0x8c
+#include "CVTraitEffectGroup_t.h"
+extern "C" int sprintf(char *, const char *, ...);
+extern char *g_105f8ba8;
+void sub_1015fbc0(void *pOut, const char *pszText);
+struct DbgTable { CVTraitEffectGroup_t *sub_10157c20(int); };
+extern DbgTable g_105f8b98;
+struct DbgList
+{
+	int m_nCount;
+	int m_aItems[1];
+	void sub_10158520(void *pOut);
+};
+
+// the output twin of 0x101584a0 (DevMsg there): the same list written to pOut
+void DbgList::sub_10158520(void *pOut)
+{
+	if (!pOut)
+		return;
+	char szText[128];
+	const char *pszName = g_105f8ba8 ? g_105f8ba8 : "";
+	sprintf(szText, "\n   %s:\n\n", pszName);
+	sub_1015fbc0(pOut, szText);
+	if (m_nCount > 0)
+	{
+		for (int n = 0; n < m_nCount; n++)
+			g_105f8b98.sub_10157c20(m_aItems[n])->sub_10157280(pOut);
+	}
+	sub_1015fbc0(pOut, "\n");
+}
+// END FUNCTION
+
 // FUNCTION: 0x10158790 size=0x56
 #include "ScopeTrace.h"
 
