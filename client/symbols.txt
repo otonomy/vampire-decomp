@@ -7321,6 +7321,7 @@
 0x1011d5b0 func   ?PhysicsSimulate@C_BaseEntity@@QAEXXZ C_BaseEntity::PhysicsSimulate
 0x1011d5b0 func   ?sub_1011d5b0@C_BaseEntity@@QAEXXZ C_BaseEntity::sub_1011d5b0
 0x1011d900 func   ?vfunc1@?$CEntityDataInstantiator@Utouchlink_t@@@@UAEHI@Z CEntityDataInstantiator<touchlink_t>::vfunc1
+0x1011d9c0 func   ?vfunc2@?$CEntityDataInstantiator@Utouchlink_t@@@@UAEPAXI@Z CEntityDataInstantiator<touchlink_t>::vfunc2
 0x1011db00 func   ?vfunc3@?$CEntityDataInstantiator@Utouchlink_t@@@@UAEXI@Z CEntityDataInstantiator<touchlink_t>::vfunc3
 0x1011dc00 func   ?vfunc1@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEHI@Z CEntityDataInstantiator<groundlink_t>::vfunc1
 0x1011dcc0 func   ?vfunc2@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEPAXI@Z CEntityDataInstantiator<groundlink_t>::vfunc2
