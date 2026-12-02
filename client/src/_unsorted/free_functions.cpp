@@ -102410,6 +102410,18 @@ void sub_1010bb70(const Vector &a, const Vector &b, const Vector &c, Vector &out
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010bbd0 size=0x60
+#include "vector.h"
+void sub_1010bb70(const Vector &point, const Vector &a, const Vector &b, Vector &closest, float *t);
+float sub_1010bbd0(const Vector &point, const Vector &a, const Vector &b, float *t)
+{
+	Vector c;
+	sub_1010bb70(point, a, b, c, t);
+	Vector d = point - c;
+	return d.Length();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010bc90 size=0x85
 #include "Vector.h"
 float sub_1010bae0(const Vector &a, const Vector &b, const Vector &c, Vector &out);
