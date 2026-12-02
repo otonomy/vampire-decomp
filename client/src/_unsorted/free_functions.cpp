@@ -159215,6 +159215,140 @@ int CUnknown1017d660::sub_1017d660()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1017d750 size=0x1d3
+struct CColor_1017d750
+{
+	unsigned char r, g, b, a;
+	CColor_1017d750() {}
+};
+
+struct IScheme_1017d750
+{
+	virtual void v0() = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void *GetBorder(const char *name) = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual CColor_1017d750 GetColor(const char *name) = 0;
+};
+
+struct CBaseA_1017d750 { int a[4]; };
+struct CBaseB_1017d750 { int b; };
+struct CParentHolder_1017d750 : CBaseA_1017d750, CBaseB_1017d750 {};
+
+extern CParentHolder_1017d750 *sub_10170f60();
+extern int sub_100cd100();
+extern int sub_100cd0f0();
+extern void *g_1024d9bc;
+extern void *g_105fb6e4;
+
+struct CMember7C_1017d750
+{
+	char data[0x38];
+	void sub_1017c7b0();
+};
+
+struct CMemberC0_1017d750
+{
+	char data[0x4c];
+	void sub_1017f850();
+};
+
+class CCharEditStatsPanel_1017d750
+{
+public:
+	void *vptr;
+	char m_pad04[0x78];
+	CMember7C_1017d750 m_Subpools;
+	int m_unkb4;
+	int m_unkb8;
+	int m_unkbc;
+	CMemberC0_1017d750 m_grp0;
+	CMemberC0_1017d750 m_grp1;
+	CMemberC0_1017d750 m_grp2;
+	CMemberC0_1017d750 m_grp3;
+	void *m_unk1f0;
+	void *m_unk1f4;
+	void *m_unk1f8;
+	void *m_unk1fc;
+	void *m_unk200;
+
+	void sub_101bb3d0();
+	void sub_101a9ff0(CBaseB_1017d750 *);
+	void sub_10182360(int);
+	void sub_101aa200(int);
+	IScheme_1017d750 *sub_101ac830();
+	void sub_101a9950(int x, int y, int w, int h);
+	void sub_101ab290(CColor_1017d750 c);
+	void sub_101aaad0(int);
+	void sub_101aa0a0(int);
+	int sub_1017d930(int);
+	void sub_101aafb0(void *);
+	void sub_101ab050(int);
+	void sub_101ab060(int);
+	void sub_1017dc20();
+	void sub_101ab2f0();
+	void sub_1017f610();
+
+	void ResetPools(int clan)
+	{
+		m_unkbc = clan;
+		m_unkb4 = clan;
+		m_unkb8 = 0;
+		sub_1017d930(clan);
+	}
+
+	CCharEditStatsPanel_1017d750 *sub_1017d750();
+};
+
+#define XRES(x) ((sub_100cd100() / 1024.0) * (x))
+#define YRES(y) ((sub_100cd0f0() / 768.0) * (y))
+
+// TARGET: ?sub_1017d750@CCharEditStatsPanel_1017d750@@QAEPAV1@XZ
+CCharEditStatsPanel_1017d750 *CCharEditStatsPanel_1017d750::sub_1017d750()
+{
+	sub_101bb3d0();
+	m_Subpools.sub_1017c7b0();
+	m_grp0.sub_1017f850();
+	m_grp1.sub_1017f850();
+	m_grp2.sub_1017f850();
+	m_grp3.sub_1017f850();
+	vptr = &g_1024d9bc;
+
+	sub_101a9ff0(sub_10170f60());
+	sub_10182360(0);
+	sub_101aa200(0);
+	g_105fb6e4 = this;
+
+	int x = (int)XRES(0.0);
+	int y = (int)YRES(90.0);
+	int w = sub_100cd100() - x * 2;
+	int h = (int)((sub_100cd0f0() - (y * 2)) - (YRES(90.0) * 2.0));
+	IScheme_1017d750 *pScheme = sub_101ac830();
+	sub_101a9950(x, y, w, h);
+
+	sub_101ab290(pScheme->GetColor("GhostBgColor"));
+	sub_101aaad0(2);
+	sub_101aa0a0(1000);
+
+	m_unk1f0 = 0;
+	m_unk1fc = 0;
+	m_unk200 = 0;
+	ResetPools(-1);
+
+	sub_101aafb0(pScheme->GetBorder("ToolTipBorder"));
+	sub_101ab050(0);
+	sub_101ab060(0);
+	sub_1017dc20();
+	sub_101ab2f0();
+	sub_1017f610();
+	m_unk1f4 = 0;
+	m_unk1f8 = 0;
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017d930 size=0x26a
 #include "C_BasePlayer.h"
 #include "C_BasePlayer.h"
