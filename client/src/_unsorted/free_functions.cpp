@@ -93177,6 +93177,63 @@ void sub_100f6780(unsigned char *pData, int count)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f6860 size=0x1d6
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
+
+struct ImageFormatInfo_t
+{
+	const char *m_pName;
+	int m_NumBytes;
+	int m_NumRedBits;
+	int m_NumGreeBits;
+	int m_NumBlueBits;
+	int m_NumAlphaBits;
+	bool m_IsCompressed;
+};
+ImageFormatInfo_t *sub_100f4420(int fmt);	// ImageFormatInfo(fmt)
+
+inline int SizeInBytes(int fmt) { return sub_100f4420(fmt)->m_NumBytes; }
+inline bool IsCompressed(int fmt) { return sub_100f4420(fmt)->m_IsCompressed; }
+
+// RotateImageLeft (public/imageloader.cpp)
+// TARGET: sub_100f6860
+bool sub_100f6860(unsigned char *src, unsigned char *dst, int widthHeight, int imageFormat)
+{
+#define SRC(x,y) src[((x)+(y)*widthHeight)*sizeInBytes]
+#define DST(x,y) dst[((x)+(y)*widthHeight)*sizeInBytes]
+	ImageFormatInfo_t *pInfo = sub_100f4420( imageFormat );
+	if( pInfo->m_IsCompressed )
+	{
+		return false;
+	}
+
+	int x, y;
+
+	unsigned char tmp[4][4];
+	int halfWidthHeight = widthHeight >> 1;
+	int sizeInBytes = pInfo->m_NumBytes;
+
+	for( y = 0; y < halfWidthHeight; y++ )
+	{
+		for( x = 0; x < halfWidthHeight; x++ )
+		{
+			memcpy( tmp[0], &SRC( x, y ), sizeInBytes );
+			memcpy( tmp[1], &SRC( y, widthHeight-x-1 ), sizeInBytes );
+			memcpy( tmp[2], &SRC( widthHeight-x-1, widthHeight-y-1 ), sizeInBytes );
+			memcpy( tmp[3], &SRC( widthHeight-y-1, x ), sizeInBytes );
+			memcpy( &DST( x, y ),                             tmp[3], sizeInBytes );
+			memcpy( &DST( y, widthHeight-x-1 ),               tmp[0], sizeInBytes );
+			memcpy( &DST( widthHeight-x-1, widthHeight-y-1 ), tmp[1], sizeInBytes );
+			memcpy( &DST( widthHeight-y-1, x ),               tmp[2], sizeInBytes );
+		}
+	}
+#undef SRC
+#undef DST
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f6a40 size=0x39
 namespace lifted {
 bool sub_100f6860(int, int, int, int);
