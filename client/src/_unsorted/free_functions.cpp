@@ -155096,6 +155096,41 @@ int S10162b50::sub_10162b50(CKeyValuesX *kv)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10162e30 size=0xcb
+#include <string.h>
+#include "ScopeTrace.h"
+#include "utlvector.h"
+
+__declspec(dllimport) int Q_strnicmp(const char *s1, const char *s2, int n);
+__declspec(dllimport) void DevWarning(const char *pMsg, ...);
+
+struct QuestRec_10162e30	// one quest (0x68 bytes)
+{
+	char *name;
+	char m_pad04[0x64];
+};
+
+struct QuestJournal_10162e30
+{
+	char m_pad00[0x14];
+	CUtlVector<QuestRec_10162e30> m_Quests;	// 0x14
+	int sub_10162e30(const char *pName);
+};
+
+// QuestJournal::GetQuestIndex: the first quest whose name starts pName, -1 (with a warning) when none
+int QuestJournal_10162e30::sub_10162e30(const char *pName)
+{
+	ScopeTrace trace("QuestJournal::GetQuestIndex", g_102de300);
+	for (int i = 0; i < m_Quests.Count(); i++)
+	{
+		if (!Q_strnicmp(m_Quests[i].name, pName, strlen(m_Quests[i].name)))
+			return i;
+	}
+	DevWarning("Could not find quest: %s!\n", pName);
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10162f00 size=0x9e
 #include "ScopeTrace.h"
 #include "QuestJournal.h"
