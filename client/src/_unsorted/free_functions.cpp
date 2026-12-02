@@ -161925,6 +161925,17 @@ void sub_10186d70(int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10186da0 size=0x26
+#include "CHud.h"
+#include "VItemInfoUI.h"
+extern int g_105fb7e8;
+extern char g_105fb7e4;
+void sub_10186da0()
+{
+	((VItemInfoUI *)gHUD.FindElement("VItemInfoUI"))->sub_10184bc0(g_105fb7e8, g_105fb7e4, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10186dd0 size=0x23
 namespace lifted {
 extern char g_102bbe88;

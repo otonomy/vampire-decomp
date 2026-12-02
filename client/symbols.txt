@@ -9921,6 +9921,7 @@
 0x10186ce0 func   ?sub_10186ce0@@YAHXZ sub_10186ce0
 0x10186d00 func   ?sub_10186d00@@YAXH@Z sub_10186d00
 0x10186d70 func   ?sub_10186d70@@YAXH@Z sub_10186d70
+0x10186da0 func   ?sub_10186da0@@YAXXZ sub_10186da0
 0x10186dd0 func   ?sub_10186dd0@@YAHHH@Z sub_10186dd0
 0x10186e00 func   ?sub_10186e00@@YAXH@Z sub_10186e00
 0x10186e20 func   ?sub_10186e20@@YAXPAVC_BasePlayer@@_N@Z sub_10186e20
