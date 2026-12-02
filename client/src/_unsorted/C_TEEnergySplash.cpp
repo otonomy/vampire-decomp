@@ -6,7 +6,7 @@
 
 // VC6 writes C_TEEnergySplash's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-C_TEEnergySplash *pcd_emit_10036540() { return new C_TEEnergySplash; }
+C_TEEnergySplash *pcd_emit_10036540(const C_TEEnergySplash &other) { return new C_TEEnergySplash(other); }
 
 // TARGET: ??_GC_TEEnergySplash@@UAEPAXI@Z
 // END FUNCTION
