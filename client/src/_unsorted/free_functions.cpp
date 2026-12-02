@@ -129839,6 +129839,75 @@ int CUnknown101445f0::sub_101445f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10144600 size=0x137
+extern "C" int atexit(void (__cdecl *)(void));
+extern "C" __declspec(dllimport) void DevMsg(int, const char *, ...);
+#pragma auto_inline(off)
+struct V3f60 { char pad[0x10]; int a[3]; int sub_10143f60(int v); };
+int V3f60::sub_10143f60(int v) { for (int i = 0; i < 3; i++) if (a[i] == v) return i; return -1; }
+#pragma auto_inline(on)
+extern V3f60 g_105e7754;
+struct IdRec
+{
+	int m_n0;
+	const char *m_pszName;
+	int m_n8;
+	int m_nCount;
+	IdRec *sub_101439f0(int);
+};
+extern int g_105e775c;
+extern IdRec **g_105e7760;
+extern int g_105e77a4[][3];
+extern unsigned char g_10680e28;
+extern IdRec g_10680e30;
+void sub_10144c90();
+inline IdRec *GetRec(int id)
+{
+	if (id >= 0 && id < g_105e775c)
+		return g_105e7760[id];
+	if (!(g_10680e28 & 1))
+	{
+		g_10680e28 |= 1;
+		g_10680e30.sub_101439f0(-1);
+		atexit(sub_10144c90);
+	}
+	return &g_10680e30;
+}
+struct S144
+{
+	int m_n0;
+	int m_n4;
+	int m_ids[3][2];
+	int m_nTotal;
+	void sub_10144600();
+};
+// TARGET: S144::sub_10144600
+void S144::sub_10144600()
+{
+	int total = 0;
+	for (int i = 0; i < 3; ++i)
+	{
+		for (int j = 0; j < 2; j++)
+		{
+			int id = m_ids[i][j];
+			if (-1 == id)
+				continue;
+			int idx = g_105e7754.sub_10143f60(id);
+			if (idx == -1)
+				continue;
+			if (GetRec(id)->m_nCount > 0)
+			{
+				int val; val = g_105e77a4[idx][i];
+				total = val + total;
+				const char *name = GetRec(id)->m_pszName;
+				DevMsg(3, " %s(+%d)", name ? name : "", val);
+			}
+		}
+	}
+	m_nTotal = total;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10144740 size=0x2b
 struct S_10144740 {
 	int m_n0, m_n4, m_n8, m_nc;
