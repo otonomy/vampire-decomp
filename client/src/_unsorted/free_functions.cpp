@@ -111243,6 +111243,28 @@ void sub_10120560(ObjView *a, ObjView *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10120590 size=0x39
+#include "IPhysicsObject.h"
+
+// the SDK's PhysEnableObjectCollisions (physics_shared.cpp): the pair hash beside the physics interfaces drops the two
+// objects' game data, then both re-check their collision filters (0x10120560); 0x101205d0 is the Disable twin (slot 1)
+class IPhysicsObjectPairHash10120590
+{
+public:
+	virtual void vfunc0();
+	virtual void AddObjectPair(void *pObject0, void *pObject1);
+	virtual void RemoveObjectPair(void *pObject0, void *pObject1);
+};
+extern IPhysicsObjectPairHash10120590 *g_104e0c98;
+void sub_10120560(IPhysicsObject *pObject0, IPhysicsObject *pObject1);
+
+void sub_10120590(IPhysicsObject *pObject0, IPhysicsObject *pObject1)
+{
+	g_104e0c98->RemoveObjectPair(pObject0->vfunc6(), pObject1->vfunc6());
+	sub_10120560(pObject0, pObject1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101205d0 size=0x39
 struct CUnknown10158b40Obj {
     virtual void vfunc0();
