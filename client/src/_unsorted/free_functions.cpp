@@ -18697,6 +18697,20 @@ int sub_1002a430()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002a490 size=0x39
+#include "C_BatSwarm.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_Corpse; its ClientClass's initializer stores its address
+IClientNetworkable *_C_BatSwarm_CreateObject(int entnum, int serialNum)
+{
+	C_BatSwarm *pRet = new C_BatSwarm;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002a530 size=0xfa
 #include "RecvTable.h"
 extern RecvTable g_102eab98;
