@@ -1,6 +1,18 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10125710 size=0x51
+#include "C_ServerRagdoll.h"
+// TARGET: ??0C_ServerRagdoll@@QAE@XZ
+C_ServerRagdoll::C_ServerRagdoll()
+{
+	m_elementCount = 0;
+	m_flBlendWeight = 0.0f;
+	m_flBlendWeightCurrent = 0.0f;
+	m_nOverlaySequence = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10125770 size=0x1e
 #include "C_ServerRagdoll.h"
 
