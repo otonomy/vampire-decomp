@@ -155340,6 +155340,52 @@ int CStatRef_10161030::sub_10161030(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101610d0 size=0x94
+#include "CVStatInfoList_t.h"
+
+extern CVStatInfoList_t g_105f9220;
+extern CVStatInfoList_t g_105f90b8;
+extern CVStatInfoList_t g_105f8c60;
+
+struct CStatRef_101610d0
+{
+	int m_type;
+	int m_index;
+
+	int sub_101610d0(int a);
+};
+
+// TARGET: CStatRef_101610d0::sub_101610d0
+int CStatRef_101610d0::sub_101610d0(int a)
+{
+	if (m_index == -1)
+		return 0;
+	switch (m_type) {
+	case 0:
+		return g_105f9220.sub_1015cfe0(m_index)->sub_1015c120(a);
+	case 1:
+		return g_105f90b8.sub_1015cfe0(m_index)->sub_1015c120(a);
+	case 2:
+		return g_105f8c60.sub_1015cfe0(m_index)->sub_1015c120(a);
+	case 3:
+		return 0;
+	case 4:
+		return 0;
+	case 5:
+		return 0;
+	case 6:
+		return 0;
+	case 7:
+		return 0;
+	case 8:
+		return 0;
+	case 9:
+		return 0;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10161170 size=0xfa
 #include "CVStatList_t.h"
 struct Sub10e0 { int sub_101582c0(int a, int b); };
