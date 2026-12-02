@@ -7824,6 +7824,7 @@
 0x1012f5c0 func   ?sub_1012f5c0@CSoundEmitterSystemBase@@QAEH_N@Z CSoundEmitterSystemBase::sub_1012f5c0
 0x1012f720 func   ?sub_1012f720@@YGMPBD@Z sub_1012f720
 0x1012f7e0 func   ?sub_1012f7e0@@YAHPBD@Z sub_1012f7e0
+0x1012f830 func   ?sub_1012f830@@YGHH@Z sub_1012f830
 0x1012f880 func   ?sub_1012f880@@YGHH@Z sub_1012f880
 0x1012f8c0 func   ?sub_1012f8c0@@YGPBDM@Z sub_1012f8c0
 0x1012f910 func   ?sub_1012f910@@YGPBDM@Z sub_1012f910

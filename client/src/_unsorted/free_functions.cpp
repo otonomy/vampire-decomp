@@ -118329,6 +118329,16 @@ int sub_1012f7e0(const char *pName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012f830 size=0x10
+int sub_1012f7e0(int);
+
+int __stdcall sub_1012f830(int a)
+{
+	int r = sub_1012f7e0(a);
+	return r;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012f880 size=0x3b
 extern "C" __declspec(dllimport) int Q_snprintf(char *pDest, int maxLen, const char *pFormat, ...);
 namespace lifted {
