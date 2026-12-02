@@ -87548,6 +87548,48 @@ void CGameMovement::sub_100ed720()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ed850 size=0xf8
+#include "CGameMovement.h"
+
+struct CNetVec100ed850 {
+	Vector m_Value;
+	const Vector &Get() const { return m_Value; }
+	const Vector &operator=(const Vector &v) { m_Value = v; return m_Value; }
+};
+
+struct CGMPlayer {
+	char m_pad0000[0x148];
+	CNetVec100ed850 m_vecViewOffset;
+	char m_pad0154[0x16f8 - 0x154];
+	char m_b16f8;
+	const Vector &GetViewOffset() const { return m_vecViewOffset.Get(); }
+	void SetViewOffset(const Vector &v) { m_vecViewOffset = v; }
+};
+
+struct IGMView {
+	virtual void v0();
+	virtual void v1();
+	virtual const Vector &GetPlayerMins(char ducked, char flag);
+	virtual void v3();
+	virtual const Vector &GetPlayerViewOffset(int ducked, char flag);
+};
+
+#define player ((CGMPlayer *)m_pMove)
+
+// TARGET: CGameMovement::sub_100ed850
+void CGameMovement::sub_100ed850(float duckFraction)
+{
+	Vector vDuckHullMin = ((IGMView *)this)->GetPlayerMins(1, player->m_b16f8);
+	Vector vStandHullMin = ((IGMView *)this)->GetPlayerMins(0, player->m_b16f8);
+	float fMore = ( vDuckHullMin.z - vStandHullMin.z );
+	Vector vecDuckViewOffset = ((IGMView *)this)->GetPlayerViewOffset(1, player->m_b16f8);
+	Vector vecStandViewOffset = ((IGMView *)this)->GetPlayerViewOffset(0, player->m_b16f8);
+	Vector temp = player->GetViewOffset();
+	temp.z = ((vecDuckViewOffset.z - fMore) * duckFraction) + (vecStandViewOffset.z * (1 - duckFraction));
+	player->SetViewOffset(temp);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ed9a0 size=0x342
 #include "CGameMovement.h"
 #include "CGameMovementViews.h"
