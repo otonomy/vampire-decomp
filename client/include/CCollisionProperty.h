@@ -20,7 +20,7 @@ public:
     virtual const Vector &vfunc8();
     virtual const QAngle &vfunc9(int);
     virtual const struct matrix3x4_t &vfunc10();
-    virtual void vfunc11x();
+    virtual int vfunc11x();	// slot 11: GetSolid (SOLID_CUSTOM 5, SOLID_VPHYSICS 6)
     virtual int vfunc12x();
     virtual void vfunc13();
     virtual int vfunc14();	// GetSolid
@@ -28,7 +28,10 @@ public:
     virtual bool vfunc16();
     virtual void vfunc17();
     Vector m_vecMins;	// +0x4
-    int m_unk10; int m_unk14; int m_unk18; int m_unk1c; float m_flBloat; int m_unk24; int m_unk28; int m_unk2c; int m_unk30; int m_unk34; int m_unk38;
+    int m_unk10; int m_unk14; int m_unk18; unsigned char m_nSurroundType; char m_pad1d[3];	// 0x1c: SurroundingBoundsType_t
+    float m_flBloat;
+    Vector m_vecSpecifiedSurroundingMins;	// 0x24
+    Vector m_vecSpecifiedSurroundingMaxs;	// 0x30
     void *m_unk3c;
     int m_unk40;
     unsigned short m_unk44;
@@ -40,6 +43,10 @@ public:
     C_BaseEntity *GetOuter() { return (C_BaseEntity *)m_unk3c; }
     void sub_100430f0(int arg);
     int *sub_100432f0(char a);
+    void sub_10044070(bool bUseVPhysics, Vector *pVecWorldMins, Vector *pVecWorldMaxs);	// ComputeCollisionSurroundingBox
+    void sub_10043ef0(Vector *pVecWorldMins, Vector *pVecWorldMaxs);	// ComputeHitboxSurroundingBox
+    void sub_10043f10(Vector *pVecWorldMins, Vector *pVecWorldMaxs);	// ComputeRotationExpandedBounds
+    void sub_10044240(int type, const Vector *pMins, const Vector *pMaxs);	// SetSurroundingBoundsType
     void sub_10043a40(const Vector &vecWorldPt, Vector *pVecNearestWorldPt);
     void sub_10043da0(Vector *pMins, Vector *pMaxs);
     int vfunc11();
