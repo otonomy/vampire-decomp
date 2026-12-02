@@ -102620,6 +102620,20 @@ float sub_1010bbd0(const Vector &point, const Vector &a, const Vector &b, float 
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010bc30 size=0x54
+#include "Vector.h"
+
+extern void sub_1010bb70(const Vector &P, const Vector &vLineA, const Vector &vLineB, Vector &vClosest, float *t);
+
+// the SDK's CalcDistanceSqrToLine (mathlib)
+float sub_1010bc30(const Vector &P, const Vector &vLineA, const Vector &vLineB, float *t)
+{
+	Vector vClosest;
+	sub_1010bb70(P, vLineA, vLineB, vClosest, t);
+	return P.DistToSqr(vClosest);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010bc90 size=0x85
 #include "Vector.h"
 float sub_1010bae0(const Vector &a, const Vector &b, const Vector &c, Vector &out);
