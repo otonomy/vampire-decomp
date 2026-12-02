@@ -177218,6 +177218,91 @@ ElemView *__cdecl sub_101a7c00(ElemView *pArray, const char *pName, int nId, int
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a7c80 size=0x206
+#include "CUnknown10248a50.h"
+#include "engineclient.h"
+extern "C" void *calloc(unsigned int, unsigned int);
+extern "C" int atoi(const char *);
+struct HudTex_7c80
+{
+	char m_szName[0x40];
+	char m_szFile[0x40];
+	int m_u80;
+	int m_nRes;
+	int m_x0;
+	int m_x1;
+	int m_y0;
+	int m_y1;
+};
+struct SKVName_7c80 { const char *sub_10127c70(); };
+struct SKVStr_7c80 { const char *sub_10128590(const char *pszKeyName, const char *pszDefault); };
+#define GETNAME(k) ((SKVName_7c80 *)(k))->sub_10127c70()
+#define GETSTR(k, a, b) ((SKVStr_7c80 *)(k))->sub_10128590(a, b)
+// TARGET: sub_101a7c80
+HudTex_7c80 *sub_101a7c80(const char *fileName, int *pCount)
+{
+	int nCount = 0;
+	CUnknown10248a50 *pKV = new CUnknown10248a50("WeaponDatafile");
+	CUnknown10248a50 *pSprites;
+	HudTex_7c80 *pTex;
+	IFileSys *pFileSys = (IFileSys *)filesystem;
+	if (!pKV->sub_10127c90(fileName, pFileSys, 0, true))
+		goto fail;
+	pSprites = pKV->sub_10128350("SpriteData", false);
+	if (!pSprites)
+		goto fail;
+	{
+		for (CUnknown10248a50 *pSection = pSprites->sub_101283a0(); pSection; pSection = pSection->sub_101283b0())
+		{
+			for (CUnknown10248a50 *pEntry = pSection->sub_101283a0(); pEntry; pEntry = pEntry->sub_101283b0())
+				nCount++;
+		}
+	}
+	if (!nCount)
+		goto fail;
+	pTex = (HudTex_7c80 *)calloc((unsigned int)nCount * sizeof(HudTex_7c80), 1);
+	if (!pTex)
+	{
+fail:
+		if (pKV)
+		{
+			pKV->sub_10127c60();
+			operator delete(pKV);
+		}
+		if (pCount)
+			*pCount = 0;
+		return 0;
+	}
+	HudTex_7c80 *pResult = pTex;
+	for (CUnknown10248a50 *pSection = pSprites->sub_101283a0(); pSection; pSection = pSection->sub_101283b0())
+	{
+		for (CUnknown10248a50 *pEntry = pSection->sub_101283a0(); pEntry; pEntry = pEntry->sub_101283b0(), pTex++)
+		{
+			const char *p = GETNAME(pSection);
+			char *d = pTex->m_szName;
+			char c;
+			do { c = *p++; *d++ = c; } while (c);
+			pTex->m_nRes = atoi(GETNAME(pEntry));
+			p = GETSTR(pEntry, "file", "");
+			d = pTex->m_szFile;
+			do { c = *p++; *d++ = c; } while (c);
+			pTex->m_x0 = pEntry->sub_101284c0("x", 0);
+			pTex->m_y0 = pEntry->sub_101284c0("y", 0);
+			pTex->m_x1 = pEntry->sub_101284c0("width", 0) + pTex->m_x0;
+			pTex->m_y1 = pEntry->sub_101284c0("height", 0) + pTex->m_y0;
+		}
+	}
+	if (pCount)
+		*pCount = nCount;
+	if (pKV)
+	{
+		pKV->sub_10127c60();
+		operator delete(pKV);
+	}
+	return pResult;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a7e90 size=0x8d
 struct Obj_101a7e90;
 struct Vt_101a7e90 {
