@@ -114734,6 +114734,20 @@ void * CUnknown10127a80::sub_10127a80(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10127c40 size=0x1a
+namespace lifted {
+struct C10127a20 { int sub_10127a20(); };
+struct C10127a90 { int sub_10127a90(int); };
+}
+struct CUnknown10127c40 { void * sub_10127c40(int); };
+void * CUnknown10127c40::sub_10127c40(int a0)
+{
+    ((lifted::C10127a20 *)this)->sub_10127a20();
+    ((lifted::C10127a90 *)this)->sub_10127a90(a0);
+    return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10127c70 size=0x3
 struct CUnknown10127c70 { int sub_10127c70(); };
 int CUnknown10127c70::sub_10127c70()
