@@ -121346,6 +121346,34 @@ int CUnknown101b9140::sub_10132db0(int elem, int num, const CUnknown101b9140Elem
 }
 // END FUNCTION
 
+// FUNCTION: 0x10132e80 size=0x1f3
+#include "CUtlRBTree232.h"
+// TARGET: CUtlRBTree232::sub_10132e80
+// tier1's CUtlRBTree::RotateLeft
+void CUtlRBTree232::sub_10132e80(int elem)
+{
+	CUtlRBTree232At<0x105e5a20> *tree = (CUtlRBTree232At<0x105e5a20> *)this;
+	int right = sub_10131a70(elem).m_Right;
+	int l = sub_10131a70(right).m_Left;
+	m_pElements[elem].m_Links.m_Right = l;
+	if (sub_10131a70(right).m_Left != -1)
+		m_pElements[sub_10131a70(right).m_Left].m_Links.m_Parent = elem;
+	if (right != -1)
+		m_pElements[right].m_Links.m_Parent = tree->Links(elem).m_Parent;
+	if (elem != m_Root) {
+		if (tree->Links(sub_10131a70(elem).m_Parent).m_Left == elem)
+			m_pElements[tree->Links(elem).m_Parent].m_Links.m_Left = right;
+		else
+			m_pElements[tree->Links(elem).m_Parent].m_Links.m_Right = right;
+	} else {
+		m_Root = right;
+	}
+	m_pElements[right].m_Links.m_Left = elem;
+	if (elem != -1)
+		m_pElements[elem].m_Links.m_Parent = right;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10133080 size=0x1f6
 #include "CUtlRBTree232.h"
 // TARGET: CUtlRBTree232::sub_10133080
