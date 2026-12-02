@@ -28385,6 +28385,28 @@ void CCollisionProperty::sub_100440a0(Vector *pVecWorldMins, Vector *pVecWorldMa
 }
 // END FUNCTION
 
+// FUNCTION: 0x10044240 size=0x65
+#include "CCollisionProperty.h"
+#include "Vector.h"
+
+// TARGET: CCollisionProperty::sub_10044240
+void CCollisionProperty::sub_10044240(int type, const Vector *pMins, const Vector *pMaxs)
+{
+	m_nSurroundType = type;
+	if (type != 3)	// USE_SPECIFIED_BOUNDS
+	{
+		sub_100442b0();	// MarkSurroundingBoundsDirty
+	}
+	else
+	{
+		m_vecSpecifiedSurroundingMins = *pMins;
+		m_vecSpecifiedSurroundingMaxs = *pMaxs;
+		m_vecMinsOff = *pMins;
+		m_vecMaxsOff = *pMaxs;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100442b0 size=0x12
 struct CUnknown10044460_Outer { char m_pad[0x184]; unsigned int m_flags184; };
 struct CUnknown10044460 {
