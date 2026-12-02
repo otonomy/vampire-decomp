@@ -28315,6 +28315,76 @@ int CUnknown10044070::sub_10044070(char a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100440a0 size=0x198
+#include "CCollisionProperty.h"
+#include "Vector.h"
+
+struct IPhysicsObjectV { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual bool IsAsleep(); };
+struct MoveTypeV { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual int GetMoveType(); };
+// the owning entity as ComputeSurroundingBox reaches it: slot 38, the move type through the part at +0xc, the
+// physics object at +0xec
+struct OuterView {
+	virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9();
+	virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19();
+	virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29();
+	virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual void a36(); virtual void a37();
+	virtual void ComputeWorldSpaceSurroundingBox(Vector *pVecWorldMins, Vector *pVecWorldMaxs);
+	char p4[0xc - 4]; MoveTypeV m_move; char p10[0xec - 0x10]; IPhysicsObjectV *m_pPhysicsObject;
+	IPhysicsObjectV *VPhysicsGetObject() const { return m_pPhysicsObject; }
+};
+
+// TARGET: CCollisionProperty::sub_100440a0
+void CCollisionProperty::sub_100440a0(Vector *pVecWorldMins, Vector *pVecWorldMaxs)
+{
+	if ((vfunc11x() == 5) && (m_nSurroundType != 4))
+	{
+		*pVecWorldMins = vfunc8();
+		*pVecWorldMaxs = *pVecWorldMins;
+		return;
+	}
+
+	switch (m_nSurroundType)
+	{
+	case 0:
+		{
+			bool bUseVPhysics = false;
+			if ((vfunc11x() == 6) && (((OuterView *)GetOuter())->m_move.GetMoveType() == 7))
+			{
+				IPhysicsObjectV *pPhysics = ((OuterView *)GetOuter())->VPhysicsGetObject();
+				bUseVPhysics = pPhysics && pPhysics->IsAsleep();
+			}
+			sub_10044070(bUseVPhysics, pVecWorldMins, pVecWorldMaxs);
+		}
+		break;
+
+	case 1:
+		sub_10044070((vfunc11x() == 6), pVecWorldMins, pVecWorldMaxs);
+		break;
+
+	case 6:
+		sub_10044070(false, pVecWorldMins, pVecWorldMaxs);
+		break;
+
+	case 2:
+		sub_10043ef0(pVecWorldMins, pVecWorldMaxs);
+		break;
+
+	case 5:
+		sub_10043f10(pVecWorldMins, pVecWorldMaxs);
+		break;
+
+	case 3:
+		VectorAdd(vfunc8(), m_vecSpecifiedSurroundingMins, *pVecWorldMins);
+		VectorAdd(vfunc8(), m_vecSpecifiedSurroundingMaxs, *pVecWorldMaxs);
+		break;
+
+	case 4:
+		((OuterView *)GetOuter())->ComputeWorldSpaceSurroundingBox(pVecWorldMins, pVecWorldMaxs);
+		return;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100442b0 size=0x12
 struct CUnknown10044460_Outer { char m_pad[0x184]; unsigned int m_flags184; };
 struct CUnknown10044460 {

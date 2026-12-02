@@ -2841,6 +2841,7 @@
 0x10043ef0 func   ?sub_10043ef0@CUnknown10043ef0@@QAE_NHH@Z CUnknown10043ef0::sub_10043ef0
 0x10043f10 func   ?sub_10043f10@CCollisionProperty10043f10@@QAEXPAVVector@@0@Z CCollisionProperty10043f10::sub_10043f10
 0x10044070 func   ?sub_10044070@CUnknown10044070@@QAEHDHH@Z CUnknown10044070::sub_10044070
+0x100440a0 func   ?sub_100440a0@CCollisionProperty@@QAEXPAVVector@@0@Z CCollisionProperty::sub_100440a0
 0x100442b0 func   ?sub_100442b0@CUnknown10044460@@QAEXXZ CUnknown10044460::sub_100442b0
 0x100442d0 func   ?sub_100442d0@CCollisionProperty@@QAE_NXZ CCollisionProperty::sub_100442d0
 0x10044340 func   ?vfunc15@CCollisionProperty@@UAEXAAVVector@@0@Z CCollisionProperty::vfunc15
