@@ -148183,6 +148183,29 @@ void *CVTraitEffectList_t::sub_101582c0(int type, int stat)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101583e0 size=0xb5
+#include "CVModInfo_t.h"
+#include "ScopeTrace.h"
+struct TraitGroupView { void sub_10157170(int a, CVModInfo_t *pMod, int c); };
+struct TraitMgrView { TraitGroupView *sub_10157c20(int); };
+extern TraitMgrView g_105f8b98;
+class CVTraitEffectList_t
+{
+public:
+	int m_nCount;
+	int m_ids[1];
+	void sub_101583e0(int a, int type, int stat, int c);
+};
+// Effect_ModInfo: hands a CVModInfo_t of (type, stat) to every trait group of the list (the twin of 0x101582c0)
+void CVTraitEffectList_t::sub_101583e0(int a, int type, int stat, int c)
+{
+	ScopeTrace st("CVTraitEffectList_t::Effect_ModInfo", g_102de300);
+	CVModInfo_t mod(type, stat, 0);
+	for (int i = 0; i < m_nCount; i++)
+		g_105f8b98.sub_10157c20(m_ids[i])->sub_10157170(a, &mod, c);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101584a0 size=0x80
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" __declspec(dllimport) void DevMsg(int, const char *, ...);
