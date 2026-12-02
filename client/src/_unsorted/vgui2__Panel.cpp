@@ -991,6 +991,100 @@ bool vgui2::Panel::vfunc25(int x, int y)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa840 size=0x1b8
+#include "vgui2__Panel.h"
+
+#define V1(n) virtual void n();
+#define V10(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3) V1(p##4) V1(p##5) V1(p##6) V1(p##7) V1(p##8) V1(p##9)
+struct Target_101aa840
+{
+	V1(a0) V1(a1) V1(a2) V1(a3) V1(a4) V1(a5) V1(a6)
+	virtual int vfunc7(int x, int y, bool bFlag);
+};
+struct IPanelV_101aa840
+{
+	V1(a0)
+	virtual Target_101aa840 *vfunc1(int vpanel);
+	V10(b)
+	V1(c0) V1(c1) V1(c2) V1(c3) V1(c4)
+	virtual int vfunc17(int vpanel, int index);
+	V1(d0) V1(d1) V1(d2)
+	virtual bool vfunc21(int vpanel);
+};
+extern IPanelV_101aa840 *sub_101ac900();
+
+// TARGET: vgui2::Panel::vfunc7
+// IsWithinTraverse(int x, int y, bool traversePopups)
+int vgui2::Panel::vfunc7(int x, int y, bool traversePopups)
+{
+	// if this one is not visible, its children won't be either
+	if (!(char)vfunc22())	// IsVisible() (bool: the header slot is still int)
+		return 0;
+
+	if (traversePopups)
+	{
+		int i, childCount = vfunc36();
+		// check popups first
+		for (i = childCount - 1; i >= 0; i--)
+		{
+			int panel = sub_101ac900()->vfunc17(vfunc0(), i);
+			if (sub_101ac900()->vfunc21(panel))
+			{
+				panel = sub_101ac900()->vfunc1(panel)->vfunc7(x, y, true);
+				if (panel != 0)
+				{
+					return panel;
+				}
+			}
+		}
+
+		// check children recursive, if you find one, just return first one
+		for (i = childCount - 1; i >= 0; i--)
+		{
+			int panel = sub_101ac900()->vfunc17(vfunc0(), i);
+			// we've already checked popups so ignore
+			if (!sub_101ac900()->vfunc21(panel))
+			{
+				panel = sub_101ac900()->vfunc1(panel)->vfunc7(x, y, true);
+				if (panel != 0)
+				{
+					return panel;
+				}
+			}
+		}
+
+		// check ourself
+		if (vfunc25(x, y))
+		{
+			return vfunc0();
+		}
+	}
+	else
+	{
+		// since we're not checking popups, it must be within us, so we can check ourself first
+		if (vfunc25(x, y))
+		{
+			for (int i = vfunc36() - 1; i >= 0; i--)
+			{
+				int panel = sub_101ac900()->vfunc17(vfunc0(), i);
+				// ignore popups
+				if (!sub_101ac900()->vfunc21(panel))
+				{
+					panel = sub_101ac900()->vfunc1(panel)->vfunc7(x, y, false);
+					if (panel != 0)
+					{
+						return panel;
+					}
+				}
+			}
+			return vfunc0();
+		}
+	}
+
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aaa00 size=0x48
 #include "vgui2__Panel.h"
 struct IPanelView {
