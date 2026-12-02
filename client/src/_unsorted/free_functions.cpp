@@ -136828,6 +136828,30 @@ void * CUnknown101472e0::sub_101472e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10147300 size=0x50
+#include "CUnknown101dc5a0.h"
+
+// TARGET: CUnknown101dc5a0::sub_10147300
+void CUnknown101dc5a0::sub_10147300()
+{
+	if (m_pItems)
+	{
+		int i = 0;
+		while (i < m_count)
+		{
+			CUnknown101dbe30 *p = m_pItems[i];
+			if (p)
+				delete p;
+			m_pItems[i++] = 0;
+		}
+		delete[] m_pItems;
+		m_pItems = 0;
+	}
+	m_count = 0;
+	m_allocationCount = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101474a0 size=0x131
 void *operator new(unsigned int);
 void operator delete(void *);

@@ -8539,6 +8539,7 @@
 0x10147220 func   ?sub_10147220@CFoo@@QAE_NPAUKV@@@Z CFoo::sub_10147220
 0x10147290 func   ?sub_10147290@CUnknown101dbe30@@QAEXXZ CUnknown101dbe30::sub_10147290
 0x101472e0 func   ?sub_101472e0@CUnknown101472e0@@QAEPAXXZ CUnknown101472e0::sub_101472e0
+0x10147300 func   ?sub_10147300@CUnknown101dc5a0@@QAEXXZ CUnknown101dc5a0::sub_10147300
 0x101474a0 func   ?sub_101474a0@CItemVec@@QAEXPBU1@@Z CItemVec::sub_101474a0
 0x101475e0 func   ?sub_101475e0@CUnknown101dc5a0@@QAE_NPAUCUnknown101dc5a0Keys@@@Z CUnknown101dc5a0::sub_101475e0
 0x10147730 func   ?sub_10147730@CUnknown101e0f00SrcSub@@QAEDXZ CUnknown101e0f00SrcSub::sub_10147730
