@@ -17,6 +17,8 @@ public:
 	void sub_10096fc0(int elem, int num, const matrix3x4_t *pSrc);	// "CUtlVector::InsertMultipleBefore": grows, shifts the tail up by num, copies pSrc
 
 	int Count() const { return m_size; }
+	matrix3x4_t *Base() { return m_pMemory; }
+	matrix3x4_t &operator[](int i) { return Base()[i]; }
 	void RemoveAll() { m_size = 0; }
 	void AddMultipleToTail(int num) { sub_10096fc0(m_size, num, 0); }
 	void SetSize(int n) { RemoveAll(); AddMultipleToTail(n); }

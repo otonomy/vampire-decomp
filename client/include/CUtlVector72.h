@@ -24,4 +24,10 @@ public:
 
 	void sub_10097160(int num);	// "CUtlMemory::Grow": grows the allocation to hold num more elements
 	int sub_1018be70(int elem, int num, const Elem72 *pToCopy);	// "CUtlVector::InsertMultipleBefore": grows by num, shifts the tail, copies pToCopy
+	int Count() const { return m_size; }
+	void RemoveAll() { m_size = 0; }
+	int AddMultipleToTail(int num) { return sub_1018be70(m_size, num, 0); }
+	void SetSize(int n) { RemoveAll(); AddMultipleToTail(n); }
+	Elem72 *Base() { return m_pMemory; }
+	Elem72 &operator[](int i) { return Base()[i]; }
 };

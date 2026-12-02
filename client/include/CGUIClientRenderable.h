@@ -2,12 +2,22 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "CDefaultClientRenderable.h"
+#include "BoneVec48.h"
+#include "CUtlVector72.h"
+
+// the bone accessor at +0x44 (studio header, bone matrices): one Init stores both (the bones argument is read first)
+struct CGUIBoneAccessor
+{
+	void *m_pStudioHdr;
+	matrix3x4_t *m_pBones;
+	void Init(void *pStudioHdr, matrix3x4_t *pBones) { m_pStudioHdr = pStudioHdr; m_pBones = pBones; }
+};
 
 class CGUIClientRenderable : public CDefaultClientRenderable
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CGUIClientRenderable adds to its base's vtable: 9-13, vfuncK at slot K
-    virtual void vfunc9();
+    virtual bool vfunc9();
     virtual void vfunc10(class Vector *pos, class Quaternion *q);
     virtual void vfunc11();
     virtual char * vfunc12();
@@ -20,13 +30,15 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     void *m_pModel;
     float m_flCycle;
     int m_unk34; int m_unk38; int m_unk3c;
-    int m_unk40; int m_unk44; int m_unk48; int m_unk4c;
-    int m_unk50; int m_unk54; int m_unk58; int m_unk5c;
-    int m_unk60; int m_unk64;
+    int m_unk40;
+    CGUIBoneAccessor m_BoneAccessor;	// 0x44
+    int m_unk4c;
+    int m_unk50;
+    BoneVec48 m_Bones;
     void *m_pStudioHdr;
     int m_unk6c;
-    int m_unk70; int m_unk74; int m_unk78; int m_unk7c;
-    int m_unk80; int m_unk84;
+    int m_unk70;
+    CUtlVector72 m_Attachments;
     float m_flPoseParameter[24];
     float m_flPrevPoseParameter[24];
     float m_flPlaybackRate;

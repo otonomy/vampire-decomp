@@ -33,8 +33,7 @@ unsigned int * CDefaultClientRenderable::vfunc1()
 // FUNCTION: 0x100286e0 size=0x3
 #include "CDefaultClientRenderable.h"
 
-// TARGET: CDefaultClientRenderable::vfunc2
-int CDefaultClientRenderable::vfunc2()
+ICollideable *CDefaultClientRenderable::GetClientCollideable()
 {
 	return 0;
 }
