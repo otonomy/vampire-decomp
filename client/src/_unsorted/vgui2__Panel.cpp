@@ -696,6 +696,27 @@ bool vgui2::Panel::vfunc34(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa130 size=0x38
+#include "vgui2__Panel.h"
+struct IPanel_101aa130
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual bool HasParent(int vpanel, int potentialParent);
+};
+IPanel_101aa130 *sub_101ac900();
+// TARGET: vgui2::Panel::vfunc35
+// the SDK's Panel::HasParent, taking a Panel: ipanel()->HasParent(GetVPanel(), potentialParent->GetVPanel())
+bool vgui2::Panel::vfunc35(vgui2::Panel *potentialParent)
+{
+	if (!potentialParent)
+		return false;
+	return sub_101ac900()->HasParent(vfunc0(), potentialParent->vfunc0());
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa170 size=0x86
 #include "vgui2__Panel.h"
 extern "C" int _strcmpi(const char *, const char *);
