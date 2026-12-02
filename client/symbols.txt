@@ -7691,6 +7691,7 @@
 0x10129860 func   ?sub_10129860@CSave@@QAEXPBXH@Z CSave::sub_10129860
 0x101299c0 func   ?sub_101299c0@CSave@@QAE_NPBXH@Z CSave::sub_101299c0
 0x10129a20 func   ?sub_10129a20@@YGHH@Z sub_10129a20
+0x10129a30 func   ?sub_10129a30@CSave@@QAEHPAX@Z CSave::sub_10129a30
 0x10129b00 func   ?vfunc26@CSave@@UAEXPBDPAXH@Z CSave::vfunc26
 0x10129b60 func   ?vfunc25@CSave@@UAEXPBMH@Z CSave::vfunc25
 0x10129ba0 func   ?vfunc30@CSave@@UAEXPBDABVVector@@@Z CSave::vfunc30

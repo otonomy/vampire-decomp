@@ -117367,6 +117367,47 @@ int __stdcall sub_10129a20(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10129a30 size=0x70
+#include "CSave.h"
+#include "ehandle.h"
+
+struct entitytable_t
+{
+	int id;
+	int m_unk4, m_unk8, m_unkC;
+	CBaseHandle hEnt;
+	int m_unk14, m_unk18, m_unk1c, flags, flags2, m_unk28, m_unk2c;
+};
+
+struct CGameSaveRestoreInfo
+{
+	char pad[0x1318];
+	int m_nEntities;
+	entitytable_t *m_pEntityTable;
+	int NumEntities() { return m_nEntities; }
+	entitytable_t *GetEntityInfo(int i) { return m_pEntityTable + i; }
+};
+
+// TARGET: CSave::sub_10129a30
+int CSave::sub_10129a30(void *pEntity)
+{
+	CGameSaveRestoreInfo *m_pGameInfo = (CGameSaveRestoreInfo *)m_pEntityBlock;
+	if (!m_pGameInfo || pEntity == 0)
+		return -1;
+
+	int i;
+	entitytable_t *pTable;
+
+	for (i = 0; i < m_pGameInfo->NumEntities(); i++)
+	{
+		pTable = m_pGameInfo->GetEntityInfo(i);
+		if (pTable->hEnt.Get() == (IHandleEntity *)pEntity)
+			return pTable->id;
+	}
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012a060 size=0x110
 #include "CSave.h"
 
