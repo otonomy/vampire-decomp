@@ -156556,6 +156556,37 @@ void CExperienceTable::sub_10163410()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101634e0 size=0x115
+// needs header_patch.md (declare int sub_101634e0(const char *pszName);)
+#include <string.h>
+#include "ScopeTrace.h"
+#include "CExperienceTable.h"
+#pragma intrinsic(strlen)
+
+__declspec(dllimport) int Q_strnicmp(const char *s1, const char *s2, int n);
+__declspec(dllimport) void DevWarning(const char *pMsg, ...);
+extern char g_102de300[];
+
+#include "utlvector.h"
+// CExperienceTable is the game's CUtlVector of award records (its header spells the fields out)
+#define AWARDS (*(CUtlVector<CExperienceAward> *)this)
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+
+
+// "ExperienceTable::FindIndex"
+int CExperienceTable::sub_101634e0(const char *pszName)
+{
+	ScopeTrace trace("ExperienceTable::FindIndex", g_102de300);
+	for (int i = 0; i < AWARDS.Count(); i++)
+	{
+		if (!Q_strnicmp(pszName, (const char *)AWARDS[i].m_a, MAX((int)strlen(pszName), (int)strlen((const char *)AWARDS[i].m_a))))
+			return i;
+	}
+	DevWarning("Could not find %s in the experience table\n", pszName);
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10163600 size=0x95
 #include "ScopeTrace.h"
 #include "CExperienceTable.h"
