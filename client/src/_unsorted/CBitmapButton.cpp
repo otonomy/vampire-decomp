@@ -1,6 +1,18 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10164210 size=0x54
+#include "CBitmapButton.h"
+
+// vgui_bitmapbutton.cpp (SDK): SetPaintBackgroundEnabled(false) is Panel slot 63; the bool loop folds into one dword store
+CBitmapButton::CBitmapButton(vgui2::Panel *parent, const char *panelName, const char *text) : vgui2::Button((int)parent, (int)panelName, (int)text)
+{
+	vfunc63(0);
+	for (int i = 0; i < 4; ++i)
+		m_bImageLoaded[i] = false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10164270 size=0x1
 #include "CBitmapButton.h"
 void CBitmapButton::vfunc97()
