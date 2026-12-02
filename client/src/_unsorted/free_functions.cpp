@@ -112997,6 +112997,53 @@ void sub_10124490(datamap_t *map, typedescription_t *desc, int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10124520 size=0x80
+#include "datamap.h"
+extern "C" int _strcmpi(const char *, const char *);
+
+struct Tail_101245a0
+{
+	int m_0;
+	int m_4;
+	int m_8;
+	int m_c;
+	int m_10;
+	bool m_14;
+	int m_18;
+	Tail_101245a0(int a, bool b, int c);
+};
+
+// TARGET: sub_10124520
+typedescription_t *sub_10124520(const char *name, datamap_t *dmap, typedescription_t *desc, int num)
+{
+	for (;;) {
+		for (int i = 0; i < num; i++) {
+			typedescription_t *f = &desc[i];
+			if (f->fieldType == 0)
+				continue;
+			if (f->fieldType == 9) {
+				typedescription_t *r = sub_10124520(name, f->td, f->td->dataDesc, f->td->dataNumFields);
+				if (r)
+					return r;
+			}
+			if (!_strcmpi(f->fieldName, name))
+				return f;
+		}
+		datamap_t *base = dmap->baseMap;
+		if (!base)
+			return 0;
+		num = base->dataNumFields;
+		desc = base->dataDesc;
+		dmap = base;
+	}
+}
+
+Tail_101245a0::Tail_101245a0(int a, bool b, int c)
+	: m_0(a), m_4(b), m_8(0), m_c(0), m_10(0), m_14(false), m_18(c)
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x101245d0 size=0x164
 #include <string.h>
 #include <stdarg.h>
