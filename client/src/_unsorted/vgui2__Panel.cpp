@@ -1424,6 +1424,30 @@ void vgui2::Panel::vfunc43(void *pv)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aafb0 size=0x89
+#include "vgui2__Panel.h"
+struct PanelParentView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int *, int *, int *, int *); };
+struct PanelSurfaceView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(int, int, int, int, int); };
+PanelSurfaceView *sub_101ac900();
+// TARGET: vgui2::Panel::vfunc60
+void vgui2::Panel::vfunc60(void *parent)
+{
+    if (*(void **)((char *)this + 0x14) == parent)
+        return;
+    *(void **)((char *)this + 0x14) = parent;
+    if (parent)
+    {
+        int x, y, wide, tall;
+        ((PanelParentView *)parent)->v4(&x, &y, &wide, &tall);
+        sub_101ac900()->v11(vfunc0(), x, y, wide, tall);
+    }
+    else
+    {
+        sub_101ac900()->v11(vfunc0(), 0, 0, 0, 0);
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab040 size=0x4
 #include "vgui2__Panel.h"
 int vgui2::Panel::vfunc61()
