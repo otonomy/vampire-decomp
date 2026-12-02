@@ -32753,6 +32753,80 @@ void CMem8b_t::sub_10055900(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10055d30 size=0x1d4
+#include "CHudInfo.h"
+#include "StatOwner2.h"
+
+void sub_10114660(int a, int b);
+int sub_10114690();
+const char *sub_101146e0();
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+__declspec(dllimport) void DevMsg(const char *, ...);
+
+struct CHudInfo_10055d30 : public CHudInfo
+{
+	void sub_10055c10();
+	void sub_10055d30(int a, int b, int c);
+};
+
+// TARGET: CHudInfo_10055d30::sub_10055d30
+void CHudInfo_10055d30::sub_10055d30(int a, int b, int c)
+{
+	sub_10114660(c, b);
+	switch (sub_10114690()) {
+	case 1:
+		m_unk31c = 1;
+		m_unk178 = 0;
+		{
+			const char *s = sub_101146e0();
+			Q_strncpy((char *)m_arr198, s, 0x180);
+		}
+		sub_10055c10();
+		break;
+	case 2:
+		sub_10114690();
+	case 0:
+		m_unk31c = 2;
+		break;
+	case 3:
+		{
+			int n = sub_10114690();
+			m_unk178 = m_unk31c = 1;
+			Q_strncpy((char *)m_arr198, g_105f93c0.sub_1015f2f0("Hacking_Strings")->sub_1015ecd0(0), 0x180);
+		}
+		sub_10055c10();
+		break;
+	case 4:
+		{
+			int n = sub_10114690();
+			m_unk178 = m_unk31c = 1;
+			Q_snprintf((char *)m_arr198, 0x180, "%s%d", g_105f93c0.sub_1015f2f0("Hacking_Strings")->sub_1015ecd0(0x25), n);
+		}
+		sub_10055c10();
+		break;
+	case 6:
+		{
+			int n = sub_10114690();
+			m_unk178 = m_unk31c = 1;
+			Q_snprintf((char *)m_arr198, 0x180, "%s%d", g_105f93c0.sub_1015f2f0("Hacking_Strings")->sub_1015ecd0(0x26), n);
+		}
+		sub_10055c10();
+		break;
+	case 5:
+		{
+			int n = sub_10114690();
+			m_unk178 = m_unk31c = 1;
+			Q_snprintf((char *)m_arr198, 0x180, "%s%d", g_105f93c0.sub_1015f2f0("Hacking_Strings")->sub_1015ecd0(0x28), n);
+		}
+		sub_10055c10();
+		break;
+	default:
+		DevMsg("Unrecognized message sent to CHudInfo::InfoControl");
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10055f20 size=0xa
 struct CUnknown10055f20 { char sub_10055f20(char); };
 char CUnknown10055f20::sub_10055f20(char a0)
