@@ -6873,6 +6873,7 @@
 0x1010bb70 func   ?sub_1010bb70@@YAXABVVector@@00AAV1@PAM@Z sub_1010bb70
 0x1010bbd0 func   ?sub_1010bbd0@@YAMABVVector@@00PAM@Z sub_1010bbd0
 0x1010bc90 func   ?sub_1010bc90@@YAXABVVector@@00AAV1@PAM@Z sub_1010bc90
+0x1010bd20 func   ?sub_1010bd20@@YAMABVVector@@00PAM@Z sub_1010bd20
 0x1010bde0 func   ?sub_1010bde0@@YAMPAM000@Z sub_1010bde0
 0x1010be50 func   ?sub_1010be50@@YAXPAM0000@Z sub_1010be50
 0x1010bea0 func   ?sub_1010bea0@@YAMABUVector2D@@00PAM@Z sub_1010bea0

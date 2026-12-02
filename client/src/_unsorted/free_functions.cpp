@@ -102441,6 +102441,19 @@ void sub_1010bc90(const Vector &a, const Vector &b, const Vector &c, Vector &out
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010bd20 size=0x60
+#include "Vector.h"
+
+extern void sub_1010bc90(const Vector &P, const Vector &vLineA, const Vector &vLineB, Vector &vClosest, float *t);
+
+float sub_1010bd20(const Vector &vPoint, const Vector &vLineA, const Vector &vLineB, float *t)
+{
+	Vector vClosest;
+	sub_1010bc90(vPoint, vLineA, vLineB, vClosest, t);
+	return vPoint.DistTo(vClosest);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010bde0 size=0x62
 float sub_1010bde0(float *p, float *a, float *b, float *d)
 {
