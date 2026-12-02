@@ -153,6 +153,124 @@ void SoundCtl_101342e0::sub_101342e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10134330 size=0x18a
+#include "CSoundControllerImp.h"
+#include "CUtlVector4.h"
+#include "Pool.h"
+
+extern Pool g_105e5a7c;
+struct PoolFree_10134330 { void sub_1010e440(void *p); };	// Pool::Free (header patch)
+struct SndSoundView { bool sub_10133ac0(float time, float deltaTime); void sub_10133c80(); };
+struct IEffectsTime_10134330 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual float Time(); };
+extern IEffectsTime_10134330 *g_102ba388;
+
+struct SndCmd
+{
+	int m_unk0;
+	float m_time;	// 0x04
+};
+
+// CUtlPriorityQueue<SoundCommand_t *>: the heap vector and the less function
+struct SndQueue
+{
+	CUtlVector4 m_heap;
+	bool (*m_LessFunc)(SndCmd *const &lhs, SndCmd *const &rhs);
+
+	int Count() const { return m_heap.m_size; }
+	SndCmd *const &Element(int i) const { return *(SndCmd *const *)&m_heap.m_pMemory[i]; }
+	SndCmd *ElementAtHead() const { return Element(0); }
+	void Swap(int index1, int index2) { m_heap.sub_101352e0(index1, index2); }
+	void RemoveAtHead()
+	{
+		if (m_heap.m_size > 0)
+		{
+			memmove((void *)&Element(0), &Element(m_heap.m_size - 1), 4);
+			--m_heap.m_size;
+		}
+		int index = 0;
+		int count = Count();
+		if (!count)
+			return;
+		int half = count / 2;
+		int larger = index;
+		while (index < half)
+		{
+			int child = ((index + 1) * 2) - 1;
+			if (child < count)
+			{
+				if (m_LessFunc(Element(index), Element(child)))
+					larger = child;
+			}
+			child++;
+			if (child < count)
+			{
+				if (m_LessFunc(Element(larger), Element(child)))
+					larger = child;
+			}
+			if (larger == index)
+				break;
+			Swap(index, larger);
+			index = larger;
+		}
+	}
+};
+
+// the members CSoundControllerImp.h does not declare yet (0x1c..0x3c), as a view
+struct SCI : public CSoundControllerImp
+{
+	int m_unk1c;
+	SndQueue m_commandList;	// 0x20
+	float m_flLastTime;	// 0x38
+	void sub_10134060(SndCmd *pCmd);	// Process
+};
+
+// TARGET: CSoundControllerImp::vfunc1
+void CSoundControllerImp::vfunc1()
+{
+	SCI *self = (SCI *)this;
+	float time = g_102ba388->Time();
+	float deltaTime = time - self->m_flLastTime;
+
+	if (deltaTime < 0)
+		deltaTime = 0;
+
+	self->m_flLastTime = time;
+
+	{
+		while (self->m_commandList.Count())
+		{
+			SndCmd *pCmd = self->m_commandList.ElementAtHead();
+			if (time >= pCmd->m_time)
+			{
+				self->m_commandList.RemoveAtHead();
+				self->sub_10134060(pCmd);
+				((PoolFree_10134330 *)&g_105e5a7c)->sub_1010e440(pCmd);
+			}
+			else
+			{
+				break;
+			}
+		}
+	}
+
+	{
+		for (int i = m_nSoundCount - 1; i >= 0; i--)
+		{
+			SndSoundView *pSound = (SndSoundView *)m_ppSounds[i];
+			if (!pSound->sub_10133ac0(time, deltaTime))
+			{
+				pSound->sub_10133c80();
+				if (m_nSoundCount > 0)
+				{
+					memmove(&m_ppSounds[i], &m_ppSounds[m_nSoundCount - 1], 4);
+					--m_nSoundCount;
+				}
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101344c0 size=0x10c
 #include "CSoundControllerImp.h"
 extern "C" void *memmove(void *, const void *, unsigned int);
