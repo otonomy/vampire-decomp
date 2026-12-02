@@ -2129,6 +2129,7 @@
 0x1002ca30 func   ?sub_1002ca30@C_Hairball@@QAEXXZ C_Hairball::sub_1002ca30
 0x1002ca90 func   ?ClientThink@C_Hairball@@UAEXXZ C_Hairball::ClientThink
 0x1002d160 func   ?sub_1002d160@Rope_1002d160@@QAEHHH@Z Rope_1002d160::sub_1002d160
+0x1002d2b0 func   ?sub_1002d2b0@@YAXXZ sub_1002d2b0
 0x1002d430 func   ?sub_1002d430@CUtlMemory12@@QAEPAU1@HH@Z CUtlMemory12::sub_1002d430
 0x1002d470 func   ?sub_1002d470@UtlMem@@QAEXXZ UtlMem::sub_1002d470
 0x1002d4a0 func   ?sub_1002d4a0@HairVec36@@QAEHHHPBX@Z HairVec36::sub_1002d4a0

@@ -19904,6 +19904,45 @@ int Rope_1002d160::sub_1002d160(int a, int b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002d2b0 size=0x130
+#include "C_Hairball.h"
+#include "C_BasePlayer.h"
+#include "Vector.h"
+#include "QAngle.h"
+#include <stdlib.h>
+
+void sub_10109010(const QAngle &angles, Vector *forward);	// AngleVectors
+
+inline void Vector::sub_10004ce0(float minVal, float maxVal)
+{
+	float scale = (maxVal - minVal) * 3.051851e-5f;
+	x = rand() * scale + minVal;
+	y = rand() * scale + minVal;
+	z = rand() * scale + minVal;
+}
+static inline Vector RandomVector(float minVal, float maxVal)
+{
+	Vector random;
+	random.sub_10004ce0(minVal, maxVal);
+	return random;
+}
+
+void sub_1002d2b0()
+{
+	for (int i = 0; i < 20; i++)
+	{
+		C_Hairball *pHairball = new C_Hairball;
+		pHairball->sub_1002ca30();
+
+		// Put it a short distance in front of the player.
+		C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+		Vector vForward;
+		sub_10109010(pPlayer->GetAbsAngles(), &vForward);
+		pHairball->SetLocalOrigin(pPlayer->GetAbsOrigin() + vForward * 300 + RandomVector(0, 100));
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002d430 size=0x33
 #include "CUtlMemory12.h"
 extern void *(*g_101e3100)(int);
