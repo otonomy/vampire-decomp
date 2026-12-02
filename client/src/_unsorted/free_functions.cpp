@@ -90148,6 +90148,21 @@ bool __stdcall sub_100f10d0(int mask)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f1190 size=0x20
+struct Q1Elem100f1190 { int m_unk[0x80 / 4]; int m_n80; int m_unk84; int m_a88[(152 - 0x88) / 4]; };
+struct Q1 {
+  int m_unk[0x54 / 4]; Q1Elem100f1190 *m_p54;
+  int sub_100f1190(int i);
+};
+int Q1::sub_100f1190(int i)
+{
+  if (i < 0)
+    return 0;
+  Q1Elem100f1190 *e = &m_p54[i];
+  return e->m_n80;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f11d0 size=0x27
 #include "CHud.h"
 
