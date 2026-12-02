@@ -977,6 +977,35 @@ void vgui2::Panel::vfunc26(int *x, int *y)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aaa50 size=0x48
+#include "vgui2__Panel.h"
+
+struct IPanel_101aaa50
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8();
+	virtual void GetAbsPos(int vpanel, int &x, int &y);
+};
+
+IPanel_101aaa50 *sub_101ac900();
+
+void vgui2::Panel::vfunc27(int *x, int *y)
+{
+	int px, py;
+	sub_101ac900()->GetAbsPos(vfunc0(), px, py);
+
+	*x = *x - px;
+	*y = *y - py;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aaaa0 size=0x2a
 #include "vgui2__Panel.h"
 #include "CheckImage.h"
