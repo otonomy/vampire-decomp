@@ -42,6 +42,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_101a9ff0(int);
 	void sub_10054670(int n);
 	void sub_10054f70(int type, const char *text);
+	void sub_10055130(int type, const char *text);
 	void sub_10054860();
 	void sub_10053ff0(bool bDraw, const char *pszText, int nFlags, int nType, int *pY);	// "CHudDialog::PaintResponseLine"
 	void sub_100549f0(int a, bool force);
