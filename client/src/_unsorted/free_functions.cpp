@@ -114941,6 +114941,42 @@ int CUnknown10123d30::sub_10123d30(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10123d50 size=0xdb
+#include "CPredictionCopy.h"
+#include "Vector.h"
+#include <math.h>
+
+char CPredictionCopy::sub_10123470()
+{
+	unsigned short t = m_pCurrentField->m_Flags;
+	t >>= 10;
+	char c = ~t;
+	c &= 1;
+	return c;
+}
+// TARGET: CPredictionCopy::sub_10123d50
+int CPredictionCopy::sub_10123d50(const Vector &outValue, const Vector &inValue)
+{
+	if (!m_bErrorCheck)
+		return 0;
+	if (sub_10123470())
+	{
+		if (outValue != inValue)
+		{
+			float tol = 0.0f;
+			char b = (m_pCurrentField->m_Flags >> 11) & 1;
+			if (b)
+				tol = 0.125f;
+			Vector delta = outValue - inValue;
+			if (fabs(delta.x) <= tol && fabs(delta.y) <= tol && fabs(delta.z) <= tol)
+				return 2;
+		}
+		return 0;
+	}
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10123e30 size=0x35
 #include <string.h>
 struct PCV {
