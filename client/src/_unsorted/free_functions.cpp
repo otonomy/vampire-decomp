@@ -165977,6 +165977,191 @@ bool CUnknown1018a020::sub_1018a020(CMat3x4 *pBoneToWorldOut, int nMaxBones, int
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018a350 size=0x37e
+#include <string.h>
+#include "engineclient.h"
+#include "CGUIClientRenderable.h"
+#include "Vector.h"
+#include "Quaternion.h"
+#include "CUnknown100c7f30.h"
+#include "CUtlVector76.h"
+
+struct SBoneMask_1018a350
+{
+	CUnknown100c7f30 m_bits;
+	unsigned int m_extra[10];
+};
+
+struct AnimLayer_1018a350
+{
+	int nSequence;
+	float flCycle;
+	float flPlaybackRate;
+	float flWeight;
+	float flAnimtime;
+	float flFadeOuttime;
+	char pad[0x4c - 0x18];
+};
+
+struct AnimMem_1018a350
+{
+	AnimLayer_1018a350 *m_pMemory;
+	int m_allocationCount;
+	int m_growSize;
+	inline AnimLayer_1018a350 *Base() { return m_pMemory; }
+	inline AnimLayer_1018a350 &operator[](int i) { return Base()[i]; }
+};
+
+struct AnimQueue_1018a350
+{
+	AnimMem_1018a350 m_Memory;
+	int m_size;
+	AnimLayer_1018a350 *m_pElements;
+
+	inline int Count() const { return m_size; }
+	inline AnimLayer_1018a350 &Element(int i) { return m_Memory[i]; }
+	inline AnimLayer_1018a350 &operator[](int i) { return Element(i); }
+	inline int AddToTail()
+	{
+		int elem = m_size;
+		((CUtlVector76 *)this)->sub_10096d80(1);
+		((CUtlVector76 *)this)->sub_10096e20(elem, 1);
+		return elem;
+	}
+	inline void RemoveAll()
+	{
+		for (int i = m_size; --i >= 0;)
+			Element(i).~AnimLayer_1018a350();
+		m_size = 0;
+	}
+	inline void Remove(int elem)
+	{
+		int numToMove = m_size - elem - 1;
+		if (numToMove > 0)
+		{
+			memmove(&Element(elem), &Element(elem + 1), numToMove * sizeof(AnimLayer_1018a350));
+		}
+		m_size--;
+	}
+};
+
+struct CUnknown1018a6f0
+{
+	void sub_1018a6f0(int mask, bool val);
+};
+
+struct CEffectHelper_1018a350
+{
+	bool sub_1018a6d0(int mask);
+};
+
+
+extern void *sub_1008d9d0(void *hdr, int seq);
+extern float sub_1008de30(void *pSeqFrom, void *pSeqTo, float flCycle);
+extern void sub_10089c40(void *hdr, Vector *pos, Quaternion *q, int seq, float cycle, float *poseParameter, SBoneMask_1018a350 *boneMask);
+extern void sub_10088e10(void *hdr, Quaternion *q1, Vector *pos1, int seq, const Quaternion *q2, const Vector *pos2, float s, const SBoneMask_1018a350 *boneMask, int nRemap, const void *remap);
+
+#define m_animationQueue (*(AnimQueue_1018a350 *)&m_unk154[1])
+
+
+void CGUIClientRenderable::sub_1018a350(float cycle, float *poseParameter, Vector *pos, Quaternion *q)
+{
+	void *hdr = !m_pModel ? 0 : modelrender->GetStudiomodel(m_pModel);
+	SBoneMask_1018a350 boneComputed;
+	boneComputed.m_bits.sub_1008e230((CUnknown100c7f30Hdr *)hdr, 0xfffc);
+
+	if (m_animationQueue.Count() == 0)
+	{
+		m_animationQueue.AddToTail();
+		m_animationQueue[0].nSequence = 0;
+		m_animationQueue[0].flAnimtime = 0.0f;
+		m_animationQueue[0].flCycle = 0.0f;
+		m_animationQueue[0].flPlaybackRate = 0.0f;
+	}
+
+	AnimLayer_1018a350 *currentblend = &m_animationQueue[m_animationQueue.Count() - 1];
+
+	if (currentblend->flAnimtime != 0.0f &&
+		(currentblend->nSequence != m_nSequence || ((CEffectHelper_1018a350 *)this)->sub_1018a6d0(0x100)))
+	{
+		((CUnknown1018a6f0 *)this)->sub_1018a6f0(0x100, false);
+		void *pseqdesc = sub_1008d9d0(m_pStudioHdr, m_nSequence);
+		if (pseqdesc)
+		{
+			currentblend->flFadeOuttime = 0.0f;
+			if (!((CEffectHelper_1018a350 *)this)->sub_1018a6d0(0x10))
+			{
+				float dt = (float)(engine->Time(0) - currentblend->flAnimtime);
+				float curCycle = sub_1018a990(
+					currentblend->flCycle,
+					currentblend->nSequence,
+					poseParameter,
+					currentblend->flPlaybackRate,
+					dt);
+				void *pPrevSeq = sub_1008d9d0(m_pStudioHdr, currentblend->nSequence);
+				currentblend->flFadeOuttime = sub_1008de30(pPrevSeq, pseqdesc, curCycle);
+			}
+
+			if (currentblend->flFadeOuttime <= 0.0f)
+			{
+				m_animationQueue.RemoveAll();
+			}
+
+			m_animationQueue.AddToTail();
+			currentblend = &m_animationQueue[m_animationQueue.Count() - 1];
+		}
+	}
+
+	currentblend->nSequence = m_nSequence;
+	currentblend->flAnimtime = engine->Time(0);
+	currentblend->flCycle = cycle;
+	currentblend->flPlaybackRate = m_flPlaybackRate;
+
+	int i;
+	for (i = 0; i < m_animationQueue.Count() - 1;)
+	{
+		float s;
+		if (m_animationQueue[i].flFadeOuttime <= 0.0f)
+		{
+			s = 0;
+		}
+		else
+		{
+			s = (float)(1.0 - (engine->Time(0) - m_animationQueue[i].flAnimtime) / m_animationQueue[i].flFadeOuttime);
+			if (s > 0.0f && s <= 1.0)
+			{
+				s = 3.0f * s * s - 2.0f * s * s * s;
+			}
+		}
+
+		if (s > 0.0f)
+		{
+			m_animationQueue[i].flWeight = s;
+			i++;
+		}
+		else
+		{
+			m_animationQueue.Remove(i);
+		}
+	}
+
+	Vector pos2[350];
+	Quaternion q2[350];
+	for (i = m_animationQueue.Count() - 2; i >= 0; i--)
+	{
+		float dt = (float)(engine->Time(0) - m_animationQueue[i].flAnimtime);
+		float curCycle = sub_1018a990(
+			m_animationQueue[i].flCycle,
+			m_animationQueue[i].nSequence,
+			poseParameter,
+			m_animationQueue[i].flPlaybackRate,
+			dt);
+		sub_10089c40(m_pStudioHdr, pos2, q2, m_animationQueue[i].nSequence, curCycle, poseParameter, &boneComputed);
+		sub_10088e10(m_pStudioHdr, q, pos, m_animationQueue[i].nSequence, q2, pos2, m_animationQueue[i].flWeight, &boneComputed, 0, 0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018a6d0 size=0x15
 struct S_1018a6d0 { char pad[0x18c]; int m_fl; };
 bool __fastcall sub_1018a6d0(S_1018a6d0 *self, int edx, int mask)
