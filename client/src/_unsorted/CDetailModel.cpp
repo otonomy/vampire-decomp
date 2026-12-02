@@ -19,7 +19,7 @@ unsigned int * CDetailModel::vfunc1()
 
 // VC6 writes CDetailModel's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-CDetailModel *pcd_emit_100e02a0() { return new CDetailModel; }
+CDetailModel *pcd_emit_100e02a0(const CDetailModel &other) { return new CDetailModel(other); }
 
 // TARGET: ??_GCDetailModel@@UAEPAXI@Z
 // END FUNCTION
