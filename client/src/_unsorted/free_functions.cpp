@@ -18473,6 +18473,21 @@ float sub_10029b90()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10029c10 size=0x1c
+namespace lifted {
+extern int g_102ea594;
+struct V { virtual void u0(); virtual bool f1(); };
+}
+int sub_10029c10()
+{
+    bool t0 = ((lifted::V *)lifted::g_102ea594)->f1();
+    if (t0 != 0) {
+        return 0;
+    }
+    return *(int *)((char *)lifted::g_102ea594 + 0x2c);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10029c30 size=0x2e
 struct XG { virtual void v0(); virtual char v1(); char u[0x2c - 4]; int m_i2c; };
 extern XG *g_102ea42c;
