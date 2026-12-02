@@ -103285,6 +103285,14 @@ float sub_10114730()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10114750 size=0x10
+class bf_read_10114750 { public: void sub_100882d0(int); void sub_100884f0(int); };
+extern bf_read_10114750 g_104dff38;
+void sub_10114760(int p) { g_104dff38.sub_100884f0(p); }
+// TARGET: sub_10114750
+void sub_10114750(int p) { g_104dff38.sub_100882d0(p); }
+// END FUNCTION
+
 // FUNCTION: 0x10114770 size=0x12
 namespace lifted {
 extern char g_1023579c;
