@@ -123105,6 +123105,16 @@ bool sub_1013a3f0(void *bf, unsigned int *pWide, unsigned int *pTall, int *pForm
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013a4b0 size=0x11
+namespace lifted {
+struct C1013c970 { int sub_1013c970(int, int); };
+}
+int sub_1013a4b0(int a0, int a1)
+{
+    return ((lifted::C1013c970 *)a0)->sub_1013c970(a1, 0x12);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013a4d0 size=0x19
 typedef void *(*CreateInterfaceFn)(const char *, int *);
 extern void *g_105e74bc;
