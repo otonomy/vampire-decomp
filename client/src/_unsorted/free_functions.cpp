@@ -78375,6 +78375,16 @@ void * CUnknown100d10d0::sub_100d10d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d10e0 size=0x10
+struct EntListX { char pad[0x2804c]; void *m_pEntries; int m_u28050; int m_u28054; unsigned short m_u28058; };
+extern EntListX *g_102b8e9c;
+struct CUnknown100d10d0 {
+	unsigned short m_h;
+	void sub_100d10e0();
+};
+void CUnknown100d10d0::sub_100d10e0() { m_h = (unsigned short)g_102b8e9c->m_u28058; }
+// END FUNCTION
+
 // FUNCTION: 0x100d1120 size=0xc
 namespace lifted {
 int sub_100d1130();
