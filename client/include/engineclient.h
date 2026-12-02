@@ -76,7 +76,7 @@ public:
 	virtual void GetViewAngles(QAngle &);	// slot 49
 	virtual void SetViewAngles(QAngle &);	// slot 50
 	virtual int GetMaxClients();	// slot 51
-	virtual void vfunc52();
+	virtual int vfunc52(const char *, int);	// slot 52: FindParm-like (CInput::Init_Joystick "-nojoy")
 	virtual void vfunc53(int, int);
 	virtual const char *vfunc54(const char *);
 	virtual void vfunc55();
