@@ -71,6 +71,7 @@ public:
 
 		// ORs flags into the entity table entry (0x30 bytes, flags at +0x20); returns the new flags, 0 when out of range
 	int sub_10129a30(void *pEntity);	// index of the entity in the table, or -1
+	__int64 sub_10129aa0(int entityIndex, __int64 flags);	// EntityFlagsSet: ors flags into the entry's flags, returns them
 		// "CSave::EntityIndex" (edict): -1 for null, else sub_101a08f0 of the entity of the edict (CBaseEntity::Instance scope trace around slot 4 of the object at edict+0x40)
 	void sub_10129830(int a, int bytes, int b);
 	void sub_10129860(const void *p, int a);	// called by vfunc5 through the stub at 0x1000950c
