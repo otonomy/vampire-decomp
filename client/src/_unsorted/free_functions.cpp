@@ -92556,6 +92556,52 @@ bool sub_100f6a80(unsigned char *src, unsigned char *dst, int widthHeight, int i
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f6b90 size=0x103
+#include <string.h>
+
+struct PixFmtInfo {
+    int m_unk0;
+    int m_nPixelSize;
+    int m_unk8;
+    int m_unkc;
+    int m_unk10;
+    int m_unk14;
+    char m_bFlag18;
+};
+PixFmtInfo *sub_100f4420(int fmt);
+
+// TARGET: sub_100f6b90
+bool sub_100f6b90(unsigned char *src, unsigned char *dst, int widthHeight, int imageFormat)
+{
+#define SRC(x,y) src[((x)+(y)*widthHeight)*sizeInBytes]
+#define DST(x,y) dst[((x)+(y)*widthHeight)*sizeInBytes]
+	PixFmtInfo *info = sub_100f4420( imageFormat );
+	if( info->m_bFlag18 )
+	{
+		return false;
+	}
+
+	int x, y;
+
+	unsigned char tmp[4];
+	int halfWidthHeight = widthHeight >> 1;
+	int sizeInBytes = info->m_nPixelSize;
+
+	for( y = 0; y < widthHeight; y++ )
+	{
+		for( x = 0; x < halfWidthHeight; x++ )
+		{
+			memcpy( tmp, &SRC( x, y ), sizeInBytes );
+			memcpy( &SRC( x, y ), &DST( widthHeight - x - 1, y ), sizeInBytes );
+			memcpy( &SRC( widthHeight - x - 1, y ), tmp, sizeInBytes );
+		}
+	}
+#undef SRC
+#undef DST
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f6ca0 size=0x3a
 extern "C" void *sub_100f4330(unsigned int);
 
