@@ -570,7 +570,7 @@ public:
 	virtual int GetModelIndex(const char *);	// slot 12
 	virtual void vfunc13();
 	virtual void vfunc14();
-	virtual void vfunc15(void *, int);	// slot 15: GetColorForSurface hands it the model and a collideable's result
+	virtual void vfunc15(const void *model, const Vector &origin, const QAngle &angles, int, CGameTrace *pTrace, Vector &lighting, Vector &matColor);	// slot 15: GetModelMaterialColorAndLighting (GetColorForSurface 0x1002d8f0)
 	virtual bool vfunc16(void *);	// slot 16; seen as IsModelVertexLit 1
 	virtual void vfunc17();
 	virtual void *vfunc18(int);	// slot 18; seen as GetVCollide 1
