@@ -62690,6 +62690,38 @@ usehandle:
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a7990 size=0xba
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+float sub_100cd9e0(float, float, float, float);
+struct PlayerView100a7990 {
+	char m_pad[0x1638];
+	float m_fl1638;
+	int m_n163c;
+	char m_pad2[0x16e4 - 0x1640];
+	int m_n16e4;
+	int m_n16e8;
+};
+float C_BasePlayer::sub_100a7990()
+{
+	PlayerView100a7990 *p = (PlayerView100a7990 *)this;
+	if (p->m_n163c != engine->vfunc44())
+	{
+		p->m_n163c = engine->vfunc44();
+		if (!p->m_n16e4)
+			p->m_fl1638 = sub_100cd9e0(p->m_fl1638, 0, engine->vfunc41(1), 0.8f);
+		else
+		{
+			float target = 0.8f * (p->m_n16e8 / 255.0);
+			p->m_fl1638 = sub_100cd9e0(p->m_fl1638, target, engine->vfunc41(1), 0.8f);
+		}
+		if (p->m_fl1638 < 0.1)
+			return 0;
+	}
+	return p->m_fl1638;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a7a50 size=0x5c
 #include "CInput.h"
 #include "C_BasePlayer.h"
