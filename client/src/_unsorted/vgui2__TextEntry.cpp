@@ -2908,6 +2908,48 @@ int vgui2::TextEntry::vfunc172(int *pLineIdx)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b1300 size=0x89
+#include "vgui2__TextEntry.h"
+template<class ELEMTYPE> class Dar_101b1300
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+struct TEView_101b1300 { char pad[0x58]; Dar_101b1300<char> m_TextStream; };
+// TARGET: vgui2::TextEntry::vfunc108
+void vgui2::TextEntry::vfunc108(int offset, char *buf, int bufLen)
+{
+	if (!buf)
+		return;
+	int i;
+	for (i = offset; i < bufLen - 1; i++)
+	{
+		if (!vfunc163(&((TEView_101b1300 *)this)->m_TextStream, &i))
+		{
+			if (i >= ((TEView_101b1300 *)this)->m_TextStream.GetCount())
+				break;
+			buf[i - offset] = ((TEView_101b1300 *)this)->m_TextStream[i];
+		}
+	}
+	buf[i - offset] = 0;
+	buf[bufLen - 1] = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b1390 size=0x43
 #include "vgui2__TextEntry.h"
 struct KV101b5670 { KV101b5670 *sub_101b5670(const char *); };
