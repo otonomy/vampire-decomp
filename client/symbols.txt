@@ -6481,6 +6481,7 @@
 0x100f79a0 func   ?sub_100f79a0@@YAXXZ sub_100f79a0
 0x100f7b10 func   ?sub_100f7b10@@YAXXZ sub_100f7b10
 0x100f7b20 func   ?sub_100f7b20@@YAXXZ sub_100f7b20
+0x100f7b30 func   ?sub_100f7b30@@YAXPAE0HHHH@Z sub_100f7b30
 0x100f7d40 func   ?sub_100f7d40@@YAXXZ sub_100f7d40
 0x100f7d50 func   ?sub_100f7d50@@YAXXZ sub_100f7d50
 0x100f7d60 func   ?sub_100f7d60@@YAHXZ sub_100f7d60

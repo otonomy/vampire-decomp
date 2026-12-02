@@ -93515,6 +93515,72 @@ void sub_100f7b20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f7b30 size=0x206
+// TARGET: sub_100f7b30
+void sub_100f7b30( unsigned char *src, unsigned char *dst, int srcWidth, int srcHeight, int dstWidth, int dstHeight )
+{
+	int x, y;
+#define SRCINDEX(x,y) ( ( (x) + (y) * srcWidth ) )
+#define DSTINDEX(x,y) ( ( (x) + (y) * dstWidth ) )
+
+	if( ( srcWidth == 1 ) && ( dstWidth == 1 ) )
+	{
+		for( y = 0; y < dstHeight; y++ )
+		{
+			dst[DSTINDEX(0,y)] = 
+				( src[SRCINDEX(0,(y<<1)+0)] +
+				src[SRCINDEX(0,(y<<1)+1)] ) >> 2;
+		}
+	}
+	else if( ( srcHeight == 1 ) && ( dstHeight == 1 ) )
+	{
+		for( x = 0; x < dstWidth; x++ )
+		{
+			dst[DSTINDEX(x,0)] = 
+				( src[SRCINDEX((x<<1)+0,0)] +
+				src[SRCINDEX((x<<1)+1,0)] ) >> 2;
+		}
+	}
+	else if ( dstHeight == (srcHeight>>1) && dstWidth == (srcWidth>>1) )
+	{
+		for( y = 0; y < dstHeight; y++ )
+		{
+			for( x = 0; x < dstWidth; x++ )
+			{
+				dst[DSTINDEX(x,y)] = 
+					( src[SRCINDEX((x<<1)+0,(y<<1)+0)] + 
+					src[SRCINDEX((x<<1)+1,(y<<1)+0)] + 
+					src[SRCINDEX((x<<1)+1,(y<<1)+1)] + 
+					src[SRCINDEX((x<<1)+0,(y<<1)+1)] ) >> 2;
+			}
+		}
+	}
+	else
+	{
+		// HACKHACK: Bugly 2x2 filter over arbitrary sized texture
+		float dx = (float)srcWidth / (float)dstWidth;
+		float dy = (float)srcHeight / (float)dstHeight;
+
+		for ( y = 0 ; y < dstHeight; y++ )
+		{
+			for( x = 0; x < dstWidth; x++ )
+			{
+				int u = (int)(x*dx);
+				int v = (int)(y*dy);
+				dst[DSTINDEX(x,y)] = 
+					( src[SRCINDEX(u+0,v+0)] + 
+					src[SRCINDEX(u+1,v+0)] + 
+					src[SRCINDEX(u+1,v+1)] + 
+					src[SRCINDEX(u+0,v+1)] ) >> 2;
+			}
+		}
+	}
+
+#undef SRCINDEX
+#undef DSTINDEX
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f7d40 size=0x1
 void sub_100f7d40()
 {
