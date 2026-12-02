@@ -124671,6 +124671,51 @@ char *CStringPool::sub_10137f30(const char *pszValue)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10138140 size=0x1da
+#include "utlrbtree.h"
+#include "CGameStringPool.h"
+extern "C" void free(void *);
+
+// TARGET: CStringPool::sub_10138140
+
+typedef CUtlRBTree<const char *, unsigned short> CStringPoolTreeBase;
+
+// The string tree with the 2003 SDK's RemoveAll (the elements are plain string pointers there:
+// Destruct does nothing, IsValidIndex stays as a test without effect).
+struct CStringPoolTree : CStringPoolTreeBase
+{
+	void RemoveAll()
+	{
+		unsigned short prev = InvalidIndex();
+		for (int i = (int)m_TotalElements; --i >= 0; )
+		{
+			unsigned short idx = (unsigned short)i;
+			if (IsValidIndex(idx))
+				Destruct(&Element(idx));
+			SetRightChild(idx, prev);
+			SetLeftChild(idx, idx);
+			prev = idx;
+		}
+		m_FirstFree = m_TotalElements ? 0 : InvalidIndex();
+		m_Root = InvalidIndex();
+		m_NumElements = 0;
+	}
+};
+
+void CStringPool::sub_10138140()
+{
+	CStringPoolTree &t = *(CStringPoolTree *)this;
+
+	unsigned short i = t.FirstInorder();
+	while (i != t.InvalidIndex())
+	{
+		free((void *)t[i]);
+		i = t.NextInorder(i);
+	}
+	t.RemoveAll();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10138700 size=0x6a
 extern "C" __declspec(dllimport) void *__cdecl Plat_Realloc(void *, int);
 extern "C" __declspec(dllimport) void *__cdecl Plat_Alloc(int);

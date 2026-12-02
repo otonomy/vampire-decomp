@@ -8071,6 +8071,7 @@
 0x10137dc0 func   ?sub_10137dc0@@YIHPAUCSelf10137dc0@@@Z sub_10137dc0
 0x10137dd0 func   ?sub_10137dd0@CUtlRBTree12@@QAEHH@Z CUtlRBTree12::sub_10137dd0
 0x10137f30 func   ?sub_10137f30@CStringPool@@QAEPADPBD@Z CStringPool::sub_10137f30
+0x10138140 func   ?sub_10138140@CStringPool@@QAEXXZ CStringPool::sub_10138140
 0x10138320 func   ?LinkToParent@?$CUtlRBTree@PBDG@@QAEXGG_N@Z CUtlRBTree<char const *,unsigned short>::LinkToParent
 0x101386a0 func   ?Links@?$CUtlRBTree@PBDG@@QBEABULinks_t@1@G@Z CUtlRBTree<char const *,unsigned short>::Links
 0x10138700 func   ?Grow@?$CUtlMemory@UNode_t@?$CUtlRBTree@PBDG@@@@QAEXH@Z CUtlMemory<CUtlRBTree<char const *,unsigned short>::Node_t>::Grow
