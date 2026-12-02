@@ -67,6 +67,64 @@ void vgui2::Menu::vfunc125()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bf560 size=0x100
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+extern "C" __declspec(noreturn) void __cdecl exit(int);
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+// vgui's Dar<MenuItem *> _menuItems at +0x64 (count, capacity, data)
+struct MenuItemDar
+{
+	int _count;
+	int _capacity;
+	vgui2::MenuItem **_data;
+
+	void EnsureCapacity(int wantedCapacity)
+	{
+		if (wantedCapacity <= _capacity)
+			return;
+		int newCapacity = _capacity;
+		if (newCapacity == 0)
+			newCapacity = 1;
+		while (newCapacity < wantedCapacity)
+			newCapacity *= 2;
+		vgui2::MenuItem **newData = new vgui2::MenuItem *[newCapacity];
+		if (newData == 0)
+			exit(0);
+		memset(newData, 0, sizeof(vgui2::MenuItem *) * newCapacity);
+		_capacity = newCapacity;
+		for (int i = 0; i < _count; i++)
+			newData[i] = _data[i];
+		delete[] _data;
+		_data = newData;
+	}
+	void AddElement(vgui2::MenuItem *elem)
+	{
+		EnsureCapacity(_count + 1);
+		_data[_count] = elem;
+		_count++;
+	}
+};
+
+// TARGET: vgui2::Menu::vfunc107
+void vgui2::Menu::vfunc107(vgui2::MenuItem *panel)
+{
+	panel->vfunc33((int)this);	// SetParent(this)
+	((MenuItemDar *)((char *)this + 0x64))->AddElement(panel);
+	vfunc57(0, 0);	// InvalidateLayout(false)
+	*((bool *)((char *)this + 0x7c)) = true;	// _recalculateWidth
+	if (vfunc131() != -1)
+		panel->vfunc118(vfunc131());
+	if (panel->sub_101c74f0())
+	{
+		int tall;
+		panel->sub_101c7440(*(int *)((char *)this + 0x88), tall);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bf660 size=0x5f
 #include "vgui2__Menu.h"
 #include "vgui2__MenuItem.h"
