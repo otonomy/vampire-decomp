@@ -157520,6 +157520,40 @@ int CUnknown1016a790::sub_1016a790()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016a830 size=0x3a
+#include "CTextMessagePanel.h"
+struct TMMessage	// the SDK's message_t (vgui_textmessagepanel.cpp)
+{
+	int type;
+	TMMessage *next;
+	int x, y;
+	int r, g, b, a;
+	unsigned short ch;
+	int font;
+};
+struct TMMessages	// CTextMessagePanel's members from 0x60 on (the header has none there yet)
+{
+	char pad[0x60];
+	TMMessage m_Messages[2048];
+	TMMessage *m_pActive;
+	TMMessage *m_pFree;
+};
+// TARGET: CTextMessagePanel::sub_1016a830
+void CTextMessagePanel::sub_1016a830()
+{
+	TMMessages *v = (TMMessages *)this;
+	v->m_pActive = 0;
+	int i;
+	for (i = 0; i < 2048 - 1; i++)
+	{
+		v->m_Messages[i].next = &v->m_Messages[i + 1];
+	}
+	v->m_Messages[i].next = 0;
+	v->m_pFree = &v->m_Messages[0];
+	vfunc21(false);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016a870 size=0x49
 namespace lifted {
 struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20(); virtual int f21(int); };
