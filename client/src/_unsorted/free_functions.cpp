@@ -53407,6 +53407,21 @@ void *sub_1008ce10(TableView *self)
 void *pcd_keep_1008ce10 = (void *)sub_1008ce10;
 // END FUNCTION
 
+// FUNCTION: 0x1008ce10 size=0xd
+// TARGET: ?sub_1008ce10@@YAPAXPAX@Z
+struct TableView1008ce10
+{
+	char m_pad0000[0x188];
+	int m_off188;
+};
+
+void *sub_1008ce10(void *p)
+{
+	TableView1008ce10 *self = (TableView1008ce10 *)p;
+	return (char *)self + self->m_off188;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008ce20 size=0x7
 namespace lifted {
 extern float g_101e34f0;
