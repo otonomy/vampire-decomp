@@ -30457,6 +30457,25 @@ void * CUnknown1004b5c0::sub_1004b5c0(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004b770 size=0x2d
+namespace lifted {
+extern char g_10227c84;
+int __stdcall sub_1004b5c0(int, int);
+}
+struct CUnknown1004b770 { void * sub_1004b770(int); };
+void * CUnknown1004b770::sub_1004b770(int a0)
+{
+    int t0 = lifted::sub_1004b5c0(0, a0);
+    *(int *)((char *)this + 0xc) = 0;
+    *(int *)((char *)this + 0x10) = 0;
+    *(int *)((char *)this + 0x14) = 0;
+    *(int *)((char *)this + 0x18) = 0;
+    *(int *)((char *)this + 0x1c) = 0;
+    *(int *)this = (int)&lifted::g_10227c84;
+    return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004b7e0 size=0xa7
 #include "CTraceEntList.h"
 
