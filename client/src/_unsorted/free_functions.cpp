@@ -125789,6 +125789,59 @@ char sub_1013b620(void *obj, S620 *s, T620 *t)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013b710 size=0xb2
+struct Hdr_1013b710 { char pad[2]; unsigned char m_type; };
+
+typedef int (*PFN_1013b710)(void);
+int sub_1013ac80(void);
+int sub_1013ae60(void);
+int sub_1013b160(void);
+int sub_1013b350(void);
+int sub_1013aff0(void);
+int sub_1013aee0(void);
+int sub_1013b440(void);
+int sub_1013b3c0(void);
+
+#define W5(p) (*(unsigned short *)((char *)(p) + 5))
+#define B10(p) (*((unsigned char *)(p) + 0x10))
+
+// TARGET: sub_1013b710
+PFN_1013b710 sub_1013b710(Hdr_1013b710 *p)
+{
+	switch (p->m_type)
+	{
+	case 1:
+	case 3:
+		if (W5(p))
+			return sub_1013ac80;
+		return sub_1013ae60;
+	case 9:
+		if (W5(p))
+			return sub_1013b160;
+		return sub_1013b350;
+	case 2:
+		if (W5(p) == 0)
+		{
+			unsigned char b = B10(p);
+			if (b != 0x18)
+				return b == 0x20 ? sub_1013aff0 : 0;
+			return sub_1013aee0;
+		}
+		break;
+	case 10:
+		if (W5(p) == 0)
+		{
+			unsigned char b = B10(p);
+			if (b != 0x18)
+				return b == 0x20 ? sub_1013b440 : 0;
+			return sub_1013b3c0;
+		}
+		break;
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013b970 size=0xd5
 #include "CUnknown1006c1c0.h"
 
