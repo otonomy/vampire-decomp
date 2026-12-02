@@ -67975,6 +67975,63 @@ void C_FireSmoke::sub_100b5d90()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b5e30 size=0x1de
+#include "C_FireSmoke.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "CTraceFilterSimple.h"
+#include "ConVar.h"
+#include "engineclient.h"
+extern ConVar g_103edd98;
+void sub_101659b0(const Vector &, const Vector &, int, int, int, int, float);
+
+struct VPlane_100b5e30	// the SDK's VPlane (m_planeClip at 0x438)
+{
+	Vector m_Normal;
+	float m_Dist;
+	void Init(const Vector &vNormal, float dist) { m_Normal = vNormal; m_Dist = dist; }
+};
+
+inline void UTIL_TraceLine_100b5e30(const Vector &vecAbsStart, const Vector &vecAbsEnd, unsigned int mask,
+	const void *ignore, int collisionGroup, CGameTrace *ptr)
+{
+	Ray_t ray;
+	ray.Init(vecAbsStart, vecAbsEnd);
+	CTraceFilterSimple traceFilter;
+	traceFilter.sub_1004b5c0(ignore, collisionGroup);
+	enginetrace->vfunc4((int)&ray, mask, &traceFilter, (int)ptr);
+}
+
+// TARGET: C_FireSmoke::sub_100b5e30
+void C_FireSmoke::sub_100b5e30()	// FindClipPlane
+{
+	m_bClipTested = true;
+	m_fl448 = 1.0f;	// m_flClipPerc
+
+	CGameTrace tr;
+	Vector end(0.0f, 0.0f, 184.0f);
+
+	UTIL_TraceLine_100b5e30(GetAbsOrigin(), GetAbsOrigin() + end, 0x400b, 0, 0, &tr);
+
+	if (g_103edd98.GetBool())
+		sub_101659b0(*(Vector *)tr.m_startpos, *(Vector *)tr.m_endpos, 0xff, 0, 0, 1, -1.0f);
+
+	//If the ceiling is too close, reject smoke
+	if (tr.m_fraction < 0.5f)
+	{
+		m_nFlags &= ~2;
+		return;
+	}
+
+	if (tr.m_fraction < 1.0f)
+	{
+		((VPlane_100b5e30 *)m_pad438)->Init(*(Vector *)tr.m_planeNormal, tr.m_planeDist);
+		m_nFlags |= 4;
+		m_fl448 = tr.m_fraction * 0.5f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b6010 size=0x3ba
 #include "C_FireSmoke.h"
 #include "engineclient.h"
