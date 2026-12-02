@@ -77578,6 +77578,121 @@ void CClientLeafSystem::sub_100d2220(int handle)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d2560 size=0x20c
+#include "CUtlLinkedList8.h"
+struct Node12X { int a; unsigned short b; unsigned short pad; unsigned short prev; unsigned short next; };
+struct Tbl12
+{
+	Node12X *m_pMemory; int m_alloc; int m_grow;
+	unsigned short m_Head; unsigned short m_Tail; unsigned short m_FirstFree; unsigned short m_Count; unsigned short m_NumAlloced;
+	Node12X *m_pDbg;
+	bool sub_100d3ea0(unsigned short i);
+	unsigned short sub_100d3cf0(bool b);
+	Node12X &InternalElement(unsigned short i) { return m_pMemory[i]; }
+	void Unlink(unsigned short elem)
+	{
+		if (sub_100d3ea0(elem))
+		{
+			Node12X *pBase = m_pMemory;
+			Node12X *pOldElem = &pBase[elem];
+			if (pOldElem->prev != 0xffff)
+				pBase[pOldElem->prev].next = pOldElem->next;
+			else
+				m_Head = pOldElem->next;
+			if (pOldElem->next != 0xffff)
+				pBase[pOldElem->next].prev = pOldElem->prev;
+			else
+				m_Tail = pOldElem->prev;
+			pOldElem->next = elem;
+			pOldElem->prev = elem;
+			m_Count--;
+		}
+	}
+	void LinkBefore(unsigned short before, unsigned short elem)
+	{
+		Unlink(elem);
+		Node12X &newElem = InternalElement(elem);
+		newElem.next = before;
+		if (before == 0xffff)
+		{
+			newElem.prev = m_Tail;
+			m_Tail = elem;
+		}
+		else
+		{
+			Node12X &beforeElem = InternalElement(before);
+			newElem.prev = beforeElem.prev;
+			beforeElem.prev = elem;
+		}
+		if (newElem.prev == 0xffff)
+			m_Head = elem;
+		else
+			InternalElement(newElem.prev).next = elem;
+		++m_Count;
+	}
+};
+struct ElemPair_2560 { unsigned short m_Element; unsigned short m_BucketListIndex; };
+struct LL8Alloc : CUtlLinkedList8
+{
+	unsigned short sub_100d3b10(bool b);
+	ElemPair_2560 &operator[](unsigned short i) { return *(ElemPair_2560 *)&m_pMemory[i].m_Data; }
+	void LinkBefore(unsigned short before, unsigned short elem)
+	{
+		sub_100d3a80(elem);
+		CUtlLinkedList8Node &newElem = InternalElement(elem);
+		newElem.m_Next = before;
+		if (before == 0xffff)
+		{
+			newElem.m_Previous = m_Tail;
+			m_Tail = elem;
+		}
+		else
+		{
+			CUtlLinkedList8Node &beforeElem = InternalElement(before);
+			newElem.m_Previous = beforeElem.m_Previous;
+			beforeElem.m_Previous = elem;
+		}
+		if (newElem.m_Previous == 0xffff)
+			m_Head = elem;
+		else
+			InternalElement(newElem.m_Previous).m_Next = elem;
+		++m_ElementCount;
+	}
+};
+struct LeafMultiX
+{
+	LL8Alloc m_A;
+	Tbl12 m_B;
+	unsigned short &(__cdecl *m_pfnRendHead)(unsigned short);
+	unsigned short &(__cdecl *m_pfnLeafHead)(int);
+};
+struct LeafSysX
+{
+	char pad[0x58];
+	LeafMultiX m_Multi;
+	void sub_100d2560(int leaf, unsigned short renderable);
+};
+// TARGET: ?sub_100d2560@LeafSysX@@QAEXHG@Z
+void LeafSysX::sub_100d2560(int bucket, unsigned short element)
+{
+	LeafMultiX *s = &m_Multi;
+	unsigned short idx = s->m_A.sub_100d3b10(true);
+	unsigned short list = s->m_B.sub_100d3cf0(true);
+	s->m_A[idx].m_Element = element;
+	s->m_A[idx].m_BucketListIndex = list;
+	s->m_B.InternalElement(list).a = bucket;
+	s->m_B.InternalElement(list).b = idx;
+	unsigned short &first = s->m_pfnLeafHead(bucket);
+	if (first != 0xffff)
+		s->m_A.LinkBefore(first, idx);
+	first = idx;
+	unsigned short &firstB = s->m_pfnRendHead(element);
+	if (firstB != 0xffff)
+		s->m_B.LinkBefore(firstB, list);
+	firstB = list;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d27e0 size=0x17
 namespace lifted {
 struct C100d2560 { int sub_100d2560(int, int); };
