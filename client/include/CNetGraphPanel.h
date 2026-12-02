@@ -43,6 +43,7 @@ public:
 	char m_c0ee;
 	char m_c0ef;
 	int m_unk0f0[(0x170 - 0xf0) / 4];
+	CNetGraphPanel(vgui2::Panel *parent);
 	virtual ~CNetGraphPanel();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CNetGraphPanel's own function
