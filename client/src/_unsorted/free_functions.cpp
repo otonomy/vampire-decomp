@@ -124572,6 +124572,51 @@ void sub_1013cee0(CUtlBuffer *buf, const char *pFmt, ...)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013cf00 size=0xa0
+#include "CUtlBuffer.h"
+extern "C" __declspec(dllimport) void *Plat_Alloc(unsigned long size);
+extern "C" __declspec(dllimport) void *Plat_Realloc(void *ptr, unsigned long size);
+
+// CUtlBuffer::CheckPut with CUtlMemory<char>::Grow() inlined (m_pBuffer / m_nSize / m_nGrow are the CUtlMemory part)
+bool CUtlBuffer::sub_1013cf00(int nSize)
+{
+	if (m_nError)
+		return false;
+
+	while (m_nSize < m_nPut + nSize)
+	{
+		// externally allocated memory cannot grow
+		if (m_nGrow == -1)
+		{
+			m_nError |= 1;	// PUT_OVERFLOW
+			return false;
+		}
+
+		int nAllocationRequested = m_nSize + 1;
+		while (m_nSize < nAllocationRequested)
+		{
+			if (m_nSize != 0)
+			{
+				if (m_nGrow)
+					m_nSize += m_nGrow;
+				else
+					m_nSize += m_nSize;
+			}
+			else
+			{
+				m_nSize = (31 + sizeof(char)) / sizeof(char);
+			}
+		}
+
+		if (m_pBuffer)
+			m_pBuffer = (char *)Plat_Realloc(m_pBuffer, m_nSize * sizeof(char));
+		else
+			m_pBuffer = (char *)Plat_Alloc(m_nSize * sizeof(char));
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013cfe0 size=0x43
 #include "CUnknown1024b2d0.h"
 extern CUnknown1024b2d0 *g_105e74d8;

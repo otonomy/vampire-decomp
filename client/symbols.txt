@@ -8104,6 +8104,7 @@
 0x1013ce60 func   ?sub_1013ce60@CUnit1006c4f0@@QAEXPBD@Z CUnit1006c4f0::sub_1013ce60
 0x1013ce90 func   ?sub_1013ce90@CUtlBuffer@@QAEXPBDPAD@Z CUtlBuffer::sub_1013ce90
 0x1013cee0 func   ?sub_1013cee0@@YAXPAVCUtlBuffer@@PBDZZ sub_1013cee0
+0x1013cf00 func   ?sub_1013cf00@CUtlBuffer@@QAE_NH@Z CUtlBuffer::sub_1013cf00
 0x1013cfe0 func   ?sub_1013cfe0@@YAXXZ sub_1013cfe0
 0x1013d090 func   ?sub_1013d090@@YAHXZ sub_1013d090
 0x1013d0a0 func   ?sub_1013d0a0@CUnknown1024b000@@QAEPAU1@H@Z CUnknown1024b000::sub_1013d0a0
