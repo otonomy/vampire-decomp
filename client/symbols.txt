@@ -9358,6 +9358,7 @@
 0x10165270 func   ?vfunc74@CConnectMessagePanel@@UAEHH@Z CConnectMessagePanel::vfunc74
 0x101652a0 func   ?vfunc2@CConnectMessagePanel@@UAEXXZ CConnectMessagePanel::vfunc2
 0x101652c0 func   ?vfunc107@CConnectMessagePanel@@UAEDXZ CConnectMessagePanel::vfunc107
+0x10165320 func   ?vfunc98@CConnectMessagePanel@@UAEXXZ CConnectMessagePanel::vfunc98
 0x101655f0 func   ?vfunc0@CConnectMsg@@UAEHH@Z CConnectMsg::vfunc0
 0x10165620 func   ?vfunc1@CConnectMsg@@UAEXXZ CConnectMsg::vfunc1
 0x10165680 func   ?vfunc0@CConsole@@UAEXH@Z CConsole::vfunc0
