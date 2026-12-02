@@ -7530,6 +7530,7 @@
 0x10124840 func   ?sub_10124840@CUnknown10124840@@QAEXPBMH@Z CUnknown10124840::sub_10124840
 0x10124870 func   ?sub_10124870@CUnknown10124870@@QAEHHH@Z CUnknown10124870::sub_10124870
 0x10124890 func   ?sub_10124890@CPredictionDescribeData@@QAEXHPAUdatamap_t@@PAUtypedescription_t@@H@Z CPredictionDescribeData::sub_10124890
+0x10124a70 func   ?sub_10124a70@CPredictionDescribeData@@QAEXPAUdatamap_chains_t@@HH@Z CPredictionDescribeData::sub_10124a70
 0x10124ae0 func   ?sub_10124ae0@CView@@QAEXXZ CView::sub_10124ae0
 0x10124af0 func   ?vfunc1@CBreakableSurfaceProxy@@UAEXH@Z CBreakableSurfaceProxy::vfunc1
 0x10124b20 func   ?vfunc0@CPlayerProximityProxy@@UAE_NPAX0@Z CPlayerProximityProxy::vfunc0

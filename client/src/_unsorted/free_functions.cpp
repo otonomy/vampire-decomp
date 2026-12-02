@@ -114906,6 +114906,45 @@ void CPredictionDescribeData::sub_10124890(int chain_count, datamap_t *pRootMap,
 }
 // END FUNCTION
 
+// FUNCTION: 0x10124a70 size=0x67
+#include "datamap.h"
+
+extern int g_102c2468;	// g_nChainCount
+void sub_10124490(datamap_t *pMap, int a1, int a2);	// CPredictionCopy::ValidateChains_R-like
+
+// VtMB's datamap_t carries the SDK's chains_validated after baseMap (datamap.h stops at baseMap)
+struct datamap_chains_t : datamap_t
+{
+	bool chains_validated;	// 0x10
+};
+
+class CPredictionDescribeData
+{
+public:
+	const void *m_pSrc;				// 0x00
+	int m_nSrcOffsetIndex;			// 0x04
+	typedescription_t *m_pCurrentField;	// 0x08
+	const char *m_pCurrentClassName;	// 0x0c
+	datamap_t *m_pCurrentMap;		// 0x10
+	bool m_bShouldReport;			// 0x14
+
+	void sub_10124890(int chain_count, datamap_t *pRootMap, typedescription_t *pFields, int fieldCount);
+	void sub_10124a70(datamap_chains_t *pMap, int a1, int a2);
+};
+
+// the SDK's CPredictionDescribeData::DumpDescription: the map's fields, then its base map's
+void CPredictionDescribeData::sub_10124a70(datamap_chains_t *pMap, int a1, int a2)
+{
+	++g_102c2468;
+	if (!pMap->chains_validated)
+		sub_10124490(pMap, a1, a2);
+	sub_10124890(g_102c2468, pMap, pMap->dataDesc, pMap->dataNumFields);
+	datamap_t *pBase = pMap->baseMap;
+	if (pBase)
+		sub_10124890(g_102c2468, pBase, pBase->dataDesc, pBase->dataNumFields);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10124c00 size=0x26
 namespace lifted {
 extern char g_10235c4c;
