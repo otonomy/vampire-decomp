@@ -1953,6 +1953,25 @@ bool vgui2::Panel::vfunc44(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac470 size=0x33
+#include "vgui2__Panel.h"
+struct IVGuiPM {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void PostMessage(int target, void *params, int from, float delaySeconds);
+};
+extern IVGuiPM *sub_101ac8f0();
+
+// Panel::PostMessage(Panel *target, KeyValues *message, float delay) (vgui_controls/Panel.cpp)
+// TARGET: vgui2::Panel::vfunc23
+void vgui2::Panel::vfunc23(Panel *target, void *message, float delay)
+{
+	sub_101ac8f0()->PostMessage(target->vfunc0(), message, vfunc0(), delay);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac4b0 size=0x2f
 #include "vgui2__Panel.h"
 
