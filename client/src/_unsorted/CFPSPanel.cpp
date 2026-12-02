@@ -120,6 +120,25 @@ void CFPSPanel::vfunc2()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10166030 size=0x5b
+#include "CFPSPanel.h"
+#include "ConVar.h"
+#include "engineclient.h"
+extern ConVar g_105fab38;
+extern ConVar g_105fab88;
+// TARGET: CFPSPanel::vfunc107
+// the SDK's CFPSPanel::ShouldDraw (cl_dll/vgui_fpspanel.cpp): cl_showfps / cl_showpos
+bool CFPSPanel::vfunc107()
+{
+	if ( ( !g_105fab38.GetInt() || ( engine->vfunc41(1) <= 0 ) ) &&
+		 ( !g_105fab88.GetInt() ) )
+	{
+		return false;
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10166090 size=0x4a0
 #include "CFPSPanel.h"
 #include "ConVar.h"
