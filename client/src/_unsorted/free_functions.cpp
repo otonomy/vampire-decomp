@@ -27081,6 +27081,181 @@ bool sub_100424c0(const Vector *a, const Vector *b, Vector *out1, Vector *out2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100425c0 size=0x30b
+#include "CMeshBuilder.h"
+
+class IClientStatsTimer
+{
+public:
+	virtual double GetTime();
+};
+struct CClientStatsView
+{
+	int m_unk00;
+	int m_nTracerPolys;	// 0x04
+	char m_pad08[0x80 - 0x08];
+	double m_flTimerTotal[27];	// 0x80
+	double m_flTimerStart[54];	// 0x158
+	IClientStatsTimer *m_pTimer;	// 0x308
+
+	void sub_100429a0(int i);
+	void sub_100429c0(int i);
+	void IncrementPolys(int n) { m_nTracerPolys += n; }
+	void StartTimer1() { if (m_pTimer) m_flTimerStart[1] = m_pTimer->GetTime(); }
+	void EndTimer1() { if (m_pTimer) m_flTimerTotal[1] += m_pTimer->GetTime() - m_flTimerStart[1]; }
+};
+CClientStatsView *sub_100ad7a0();
+
+class C_MeasureTimedStat
+{
+public:
+	C_MeasureTimedStat(int stat) : m_Stat(stat)
+	{
+		sub_100ad7a0()->sub_100429a0(m_Stat);
+	}
+	~C_MeasureTimedStat()
+	{
+		sub_100ad7a0()->sub_100429c0(m_Stat);
+	}
+private:
+	int m_Stat;
+};
+
+struct ParticleDrawView
+{
+	CMeshBuilder *m_pMeshBuilder;
+	CMeshBuilder *GetMeshBuilder() { return m_pMeshBuilder; }
+};
+
+#include <math.h>
+#pragma intrinsic(sqrt)
+extern "C" bool sub_100424c0(const Vector *, const Vector *, Vector *, Vector *);
+namespace block_10042380 {
+#pragma auto_inline(off)
+bool sub_10042380(const Vector *a, const Vector *b, float width, Vector *out)
+{
+    Vector P, Q;
+    if (sub_100424c0(a, b, &P, &Q))
+        return false;
+    Vector v;
+    CrossProduct(Q, P, v);
+    float len2 = DotProduct(v, v);
+    if (len2 < 0.001)
+        return false;
+    v *= width * 0.5f / (float)sqrt(len2);
+    VectorSubtract(P, v, out[0]);
+    VectorAdd(P, v, out[1]);
+    VectorAdd(Q, out[0], out[2]);
+    VectorAdd(Q, out[1], out[3]);
+    return true;
+}
+#pragma auto_inline(on)
+}
+
+static inline unsigned char FastFToC(float c)
+{
+	volatile float dc;
+	dc = c * 255.0f + (float)(1 << 23);
+	return *(unsigned char *)&dc;
+}
+
+static inline void MB_Position3fv(CMeshBuilder *pMB, const Vector &v)
+{
+	float *pDst = (float *)pMB->m_a8;
+	*pDst++ = v[0];
+	*pDst++ = v[1];
+	*pDst = v[2];
+}
+
+static inline void MB_TexCoord2f(CMeshBuilder *pMB, float s, float t)
+{
+	float *pDst = (float *)pMB->m_b0;
+	*pDst++ = s;
+	*pDst = t;
+}
+
+static inline void MB_Color4f(CMeshBuilder *pMB, float r, float g, float b, float a)
+{
+	int col = (FastFToC(b)) | (FastFToC(g) << 8) | (FastFToC(r) << 16) | (FastFToC(a) << 24);
+	*(int *)pMB->m_pCurrColor = col;
+}
+
+static inline void MB_Color4ub(CMeshBuilder *pMB)
+{
+	*(int *)pMB->m_pCurrColor = 0xffffffff;
+}
+
+static inline void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+{
+	pBufferPointer = (float *)((unsigned char *)pBufferPointer + vertexSize);
+}
+
+static inline void MB_AdvanceVertex(CMeshBuilder *pMB)
+{
+	if (++pMB->m_i98 > pMB->m_n90)
+		pMB->m_n90 = pMB->m_i98;
+	IncrementFloatPointer((float *&)pMB->m_a8, pMB->m_i0);
+	IncrementFloatPointer((float *&)pMB->m_ac, pMB->m_ic);
+	IncrementFloatPointer((float *&)pMB->m_b0, pMB->m_i18);
+	IncrementFloatPointer((float *&)pMB->m_b4, pMB->m_i1c);
+	IncrementFloatPointer((float *&)pMB->m_b8, pMB->m_i20);
+	IncrementFloatPointer((float *&)pMB->m_bc, pMB->m_i24);
+	pMB->m_pCurrColor += pMB->m_i10;
+}
+
+void sub_100425c0(ParticleDrawView *pDraw, const Vector &start, const Vector &delta, float width, float *color)
+{
+	if (!pDraw->GetMeshBuilder())
+		return;
+
+	C_MeasureTimedStat _stat0(0);
+
+	sub_100ad7a0()->StartTimer1();
+
+	Vector verts[4];
+	if (!block_10042380::sub_10042380(&start, &delta, width, verts))
+		return;
+
+	sub_100ad7a0()->EndTimer1();
+
+	CMeshBuilder *pMeshBuilder = pDraw->GetMeshBuilder();
+
+			MB_Position3fv(pMeshBuilder, verts[0]);
+			MB_TexCoord2f(pMeshBuilder, 0.0f, 0.0f);
+			if (color)
+				MB_Color4f(pMeshBuilder, 0, 0, 0, 0);
+			else
+				MB_Color4ub(pMeshBuilder);
+			MB_AdvanceVertex(pMeshBuilder);
+
+			MB_Position3fv(pMeshBuilder, verts[1]);
+			MB_TexCoord2f(pMeshBuilder, 1.0f, 0.0f);
+			if (color)
+				MB_Color4f(pMeshBuilder, 0, 0, 0, 0);
+			else
+				MB_Color4ub(pMeshBuilder);
+			pMeshBuilder->sub_10005230();
+
+			MB_Position3fv(pMeshBuilder, verts[3]);
+			MB_TexCoord2f(pMeshBuilder, 1.0f, 1.0f);
+			if (color)
+				pMeshBuilder->sub_100428d0(color);
+			else
+				MB_Color4ub(pMeshBuilder);
+			pMeshBuilder->sub_10005230();
+
+			pMeshBuilder->sub_100319d0(verts[2].x, verts[2].y, verts[2].z);
+			pMeshBuilder->sub_10031a20(0, 0.0f, 1.0f);
+			if (color)
+				pMeshBuilder->sub_100428d0(color);
+			else
+				pMeshBuilder->sub_10042960(255, 255, 255, 255);
+			pMeshBuilder->sub_10005230();
+
+			sub_100ad7a0()->IncrementPolys(2);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100428d0 size=0x88
 #include "CMeshBuilder.h"
 static inline unsigned char FastFToC(float c)
