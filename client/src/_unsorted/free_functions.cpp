@@ -44485,6 +44485,18 @@ int sub_1007a3d0(CTable10428e20 *p, int idx)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007a400 size=0x10
+struct XA1007a400 { char u[0x140]; int m_i140; };
+
+int sub_1007a400(XA1007a400 *p)
+{
+	if (!p)
+		return 0;
+	else
+		return p->m_i140;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007a430 size=0xd
 int sub_1007a430(int a0)
 {
