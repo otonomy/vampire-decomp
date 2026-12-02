@@ -10707,6 +10707,7 @@
 0x101ad500 func   ?sub_101ad500@VTE@@QAEXXZ VTE::sub_101ad500
 0x101ad530 func   ?vfunc133@TextEntry@vgui2@@UAEHD@Z vgui2::TextEntry::vfunc133
 0x101ad550 func   ?sub_101ad550@@YAHHH@Z sub_101ad550
+0x101ad5b0 func   ?vfunc159@TextEntry@vgui2@@UAEXHPAH0@Z vgui2::TextEntry::vfunc159
 0x101ad710 func   ?vfunc160@TextEntry@vgui2@@UAEHHH@Z vgui2::TextEntry::vfunc160
 0x101ad940 func   ?vfunc153@TextEntry@vgui2@@UAEHDHHHH@Z vgui2::TextEntry::vfunc153
 0x101ada50 func   ?vfunc154@TextEntry@vgui2@@UAEXHH@Z vgui2::TextEntry::vfunc154

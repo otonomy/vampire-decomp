@@ -384,6 +384,72 @@ int vgui2::TextEntry::vfunc133(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ad5b0 size=0x157
+#include "vgui2__TextEntry.h"
+
+int sub_101ad550(int font, char ch);
+
+template <class T> struct DarY
+{
+	int _count;
+	int _capacity;
+	T *_data;
+	int getCount() { return _count; }
+	T getAt(int index)
+	{
+		if (index < 0 || index >= _count)
+			return 0;
+		return _data[index];
+	}
+};
+
+struct TextEntryMem159
+{
+	char m_pad0[0x58];
+	DarY<char> m_text;	// 0x58
+	DarY<int> m_lines;	// 0x64
+	char m_pad70[5];
+	char m_75;
+	char m_pad76[0x89 - 0x76];
+	char m_89;
+	char m_pad8a[0xa4 - 0x8a];
+	int m_a4;
+	char m_padA8[0x124 - 0xa8];
+	int m_font;	// 0x124
+};
+
+// TARGET: vgui2::TextEntry::vfunc159
+void vgui2::TextEntry::vfunc159(int cursorPos, int *cx, int *cy)
+{
+	TextEntryMem159 *m = (TextEntryMem159 *)this;
+	int yStart = vfunc162();
+	int x = 3, y = yStart;
+	m->m_a4 = 0;
+	int lineBreakIndexIndex = 0;
+	for (int i = vfunc172(&lineBreakIndexIndex); i < m->m_text.getCount(); i++) {
+		char ch = m->m_text.getAt(i);
+		if (vfunc164(ch, (int)&i, (int)&x, (int)&y))
+			continue;
+		if (m->m_89)
+			ch = '*';
+		if (cursorPos == i) {
+			if (!m->m_75) {
+				if (m->m_lines.getAt(lineBreakIndexIndex) == i)
+					vfunc161(&x, &y);
+			}
+			break;
+		}
+		if (m->m_lines.getAt(lineBreakIndexIndex) == i) {
+			vfunc161(&x, &y);
+			lineBreakIndexIndex++;
+		}
+		x += sub_101ad550(m->m_font, ch);
+	}
+	*cx = x;
+	*cy = y;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ad710 size=0x22f
 #include "vgui2__TextEntry.h"
 
