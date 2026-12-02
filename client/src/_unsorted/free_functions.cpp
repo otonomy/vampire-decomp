@@ -89244,6 +89244,37 @@ void sub_100f2c00(int *r, int *g, int *b, int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f2c40 size=0xb4
+struct ISurf100f2c40 {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2(int, int);
+	virtual void v3(int, int, int, int, char);
+	virtual void v4(int *, int *, const char *);
+	virtual void v5();
+	virtual void v6(int);
+	virtual void v7();
+};
+extern ISurf100f2c40 *g_102cf598;
+struct CUnknown100f2c40
+{
+	int sub_100f2c40(int x, int y, int unused, const char *text, int r, int g, int b, int font);
+};
+int CUnknown100f2c40::sub_100f2c40(int x, int y, int unused, const char *text, int r, int g, int b, int font)
+{
+	int w, h;
+	if (font)
+		g_102cf598->v6(font);
+	g_102cf598->v4(&w, &h, text);
+	g_102cf598->v2(x, y);
+	for (const char *p = text; *p && *p != '\n'; p++)
+		g_102cf598->v3(r, g, b, 255, *p);
+	if (font)
+		g_102cf598->v7();
+	return x + w;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f2d00 size=0x53
 extern int (*g_101e3190)(char *pDest, int nSize, const char *pFmt, ...);
 struct CUnknown100f2d00 { void sub_100f2d00(int a0, int a1, int a2, int a3, int a4, int a5, int a6); void sub_100f2d60(int a0, int a1, int a2, const char *s, int a4, int a5, int a6, int a7); };
