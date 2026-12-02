@@ -99701,6 +99701,16 @@ void __declspec(naked) sub_101085e0(const float *start, float scale, const float
 }
 // END FUNCTION
 
+// FUNCTION: 0x10108610 size=0x3b
+// mathlib's CrossProduct(const float *v1, const float *v2, float *cross), next to _SSE_VectorMA (0x101085e0)
+void sub_10108610(const float *v1, const float *v2, float *cross)
+{
+	cross[0] = v1[1] * v2[2] - v1[2] * v2[1];
+	cross[1] = v1[2] * v2[0] - v1[0] * v2[2];
+	cross[2] = v1[0] * v2[1] - v1[1] * v2[0];
+}
+// END FUNCTION
+
 // FUNCTION: 0x10108650 size=0x10
 // TARGET: sub_10108650
 int sub_10108650(int x) { int n = 0; while (x >>= 1) n++; return n; }
