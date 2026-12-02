@@ -18462,6 +18462,17 @@ void * CUnknown100295b0::sub_100295b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10029b90 size=0x20
+struct CVarW { virtual void v0(); virtual bool IsOff(); char pad[0x24]; float m28; int i2c; };
+extern CVarW *g_102ea54c;
+float sub_10029b90()
+{
+    if (g_102ea54c->IsOff())
+        return 0;
+    return g_102ea54c->m28;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10029c30 size=0x2e
 struct XG { virtual void v0(); virtual char v1(); char u[0x2c - 4]; int m_i2c; };
 extern XG *g_102ea42c;
