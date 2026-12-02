@@ -1,6 +1,32 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101c5500 size=0x56
+// header patch: out-of-line AnimatingImagePanel ctor
+#include "vgui2__AnimatingImagePanel.h"
+
+struct IVGui_101c5500
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17();
+	virtual void AddTickSignal(int panel, int intervalMilliseconds);
+};
+IVGui_101c5500 *sub_101ac8f0();
+
+// TARGET: vgui2::AnimatingImagePanel::AnimatingImagePanel
+vgui2::AnimatingImagePanel::AnimatingImagePanel(Panel *parent, const char *name) : Panel(parent, name)
+{
+	int vpanel = m_unk4[0];
+	m_p58 = 0;
+	m_unk5c[1] = 100;
+	m_unk5c[0] = 0;
+	m_unk78 = 0;
+	sub_101ac8f0()->AddTickSignal(vpanel, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c5560 size=0x68
 #include "vgui2__AnimatingImagePanel.h"
 
