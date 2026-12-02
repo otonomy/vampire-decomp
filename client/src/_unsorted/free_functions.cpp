@@ -60240,6 +60240,26 @@ void C_BaseEntity_100a1b40::sub_100a1b40(const Ray_t &ray, int hitbox, int decal
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a1ce0 size=0x75
+#include "C_BaseEntity.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "engineclient.h"
+
+
+// TARGET: C_BaseEntity::sub_100a1ce0
+void C_BaseEntity::sub_100a1ce0(Ray_t &ray, const Vector &center, int decal, bool doTrace, CGameTrace &tr, char lod)
+{
+	if (doTrace)
+	{
+		enginetrace->vfunc2(&ray, 0x46004003, this, &tr);
+		if (tr.m_fraction == 1.0f)
+			return;
+	}
+	effects->DecalShoot(decal, *(int *)((char *)this + 0x44), *(int *)((char *)this + 0x40), GetAbsOrigin(), GetAbsAngles(), center, 0, lod ? 4 : 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a1d60 size=0x14c
 #include "C_BaseEntity.h"
 #include "Ray_t.h"
