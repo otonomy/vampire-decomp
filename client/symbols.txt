@@ -4465,6 +4465,7 @@
 0x100a2220 func   ?sub_100a2220@CUnknown100a2220@@QAEHHHH@Z CUnknown100a2220::sub_100a2220
 0x100a2260 func   ?sub_100a2260@C_BaseEntity@@QAEXABVVector@@@Z C_BaseEntity::sub_100a2260
 0x100a2350 func   ?vfunc43@C_BaseEntity@@UAEPADXZ C_BaseEntity::vfunc43
+0x100a2360 func   ?SetLocalOrigin@C_BaseEntity@@UAEXABVVector@@@Z C_BaseEntity::SetLocalOrigin
 0x100a2360 func   ?vfunc44@C_BaseEntity@@UAEHH@Z C_BaseEntity::vfunc44
 0x100a2390 func   ?vfunc45@C_BaseEntity@@UAEPADXZ C_BaseEntity::vfunc45
 0x100a23a0 func   ?vfunc46@C_BaseEntity@@UAEHH@Z C_BaseEntity::vfunc46
