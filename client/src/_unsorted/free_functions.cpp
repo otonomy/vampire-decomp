@@ -131567,6 +131567,12 @@ struct S10148020 { void *a; void *b; S10148020 *sub_10148020(); };
 S10148020 *S10148020::sub_10148020() { b = a = 0; return this; }
 // END FUNCTION
 
+// FUNCTION: 0x10148030 size=0x1
+void sub_10148030()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x10148040 size=0x52
 #include <stdlib.h>
 #include <string.h>
