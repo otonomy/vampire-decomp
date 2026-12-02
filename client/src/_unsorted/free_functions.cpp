@@ -103374,6 +103374,17 @@ void sub_10114760(int p) { g_104dff38.sub_100884f0(p); }
 void sub_10114750(int p) { g_104dff38.sub_100882d0(p); }
 // END FUNCTION
 
+// FUNCTION: 0x10114760 size=0x10
+namespace lifted {
+extern char g_104dff38;
+struct C100884f0 { int sub_100884f0(int); };
+}
+int sub_10114760(int a0)
+{
+    return ((lifted::C100884f0 *)((int)&lifted::g_104dff38))->sub_100884f0(a0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10114770 size=0x12
 namespace lifted {
 extern char g_1023579c;
