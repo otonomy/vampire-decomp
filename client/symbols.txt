@@ -9575,6 +9575,7 @@
 0x101685e0 func   ?vfunc0@CMessageChars@@UAEHH@Z CMessageChars::vfunc0
 0x10168630 func   ?vfunc1@CMessageChars@@UAEXXZ CMessageChars::vfunc1
 0x10168660 func   ?vfunc5@CMessageChars@@UAAHMHHHHHHHPBDHZZ CMessageChars::vfunc5
+0x10168710 func   ?vfunc4@CMessageChars@@UAAHHHHHPBDHZZ CMessageChars::vfunc4
 0x101687c0 func   ?vfunc6@CMessageChars@@UAEHXZ CMessageChars::vfunc6
 0x101687d0 func   ?vfunc3@CMessageChars@@UAAHHHHHHHHPBDHZZ CMessageChars::vfunc3
 0x10168820 func   ?sub_10168820@@YAXPAUIMsg_10168820@@HHHHH@Z sub_10168820

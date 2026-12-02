@@ -91,6 +91,40 @@ int CMessageChars::vfunc5(float time, int a1, int a2, int a3, int a4, int a5, in
 }
 // END FUNCTION
 
+// FUNCTION: 0x10168710 size=0xa9
+#include "CMessageChars.h"
+#include "ConVar.h"
+#include <stdarg.h>
+extern "C" int __cdecl sscanf(const char *, const char *, ...);
+
+// TARGET: CMessageChars::vfunc4
+int CMessageChars::vfunc4(int a0, int hCustomFont, int x, int y, const char *fmt, int messageID, ...)
+{
+	int r = 192, g = 192, b = 192;
+	ConVar *pVar = *(ConVar **)((char *)this + 8);
+	if (pVar)
+	{
+		const char *psz;
+		if (pVar->m_pParent->vfunc1())
+			psz = "";
+		else if (pVar->m_nFlags & 0x1000)
+			psz = "FCVAR_NEVER_AS_STRING";
+		else
+		{
+			pVar = pVar->m_pParent;
+			psz = pVar->m_pszString ? pVar->m_pszString : "";
+		}
+		sscanf(psz, "%i %i %i", &r, &g, &b);
+	}
+
+	va_list argptr;
+	va_start(argptr, fmt);
+	int result = vfunc3(hCustomFont, x, y, r, g, b, 255, fmt, messageID, argptr);
+	va_end(argptr);
+	return result;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101687c0 size=0x8
 #include "CMessageChars.h"
 namespace lifted {
