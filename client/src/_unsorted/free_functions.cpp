@@ -57970,6 +57970,46 @@ int CUnknown1009b2a0::sub_1009b2a0(int a0)
 bool C_BaseCombatWeapon::sub_1009b8f0() { return (*(int *)((char *)this + 0x79c) == 0xff) ? false : true; }
 // END FUNCTION
 
+// FUNCTION: 0x1009b900 size=0x87
+#include "CBaseEntityList.h"
+#include "C_BaseCombatWeapon.h"
+#include "CBaseHandle.h"
+#include "ehandle.h"
+
+struct WepView
+{
+	char pad0[0x910];
+	CBaseHandle m_h910;	// 0x910
+};
+
+// TARGET: C_BaseCombatWeapon::sub_1009b900
+bool C_BaseCombatWeapon::sub_1009b900()
+{
+	WepView *w = (WepView *)this;
+	if ( !w->m_h910.Get() )
+		return false;
+
+	C_BaseEntity *p;
+	unsigned int h = w->m_h910.m_Index;
+	if ( h == 0xffffffff )
+		goto fail;
+	{
+		int idx = (int)(h & 0x1fff);
+		int serial = (int)(h >> 13);
+		CBaseEntityListEntry *e = &g_pEntityList->m_EntPtrArray[idx];
+		if ( e->m_SerialNumber == serial )
+		{
+			p = (C_BaseEntity *)e->m_pEntity;
+			goto done;
+		}
+	}
+fail:
+	p = 0;
+done:
+	return p->vfunc84() > 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009be00 size=0x106
 #include "engineclient.h"
 #include "C_BaseCombatWeapon.h"
