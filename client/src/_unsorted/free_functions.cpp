@@ -188015,6 +188015,40 @@ void vgui2::Slider::sub_101bbc40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bbde0 size=0xa6
+#include "vgui2__Slider.h"
+struct ISurf10 { virtual void v0(); virtual void v1(int a, int b, int c, int d); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(int); virtual void v11(); virtual void v12(int a, int b, int c, int d); };
+int sub_101ac8d0();
+// TARGET: vgui2::Slider::sub_101bbde0
+void vgui2::Slider::sub_101bbde0()
+{
+	int x, y;
+	int wide, tall;
+	vfunc121(x, y, wide, tall);
+	int col;
+	vfunc53((int)&col);
+	((ISurf10 *)sub_101ac8d0())->v10(col);
+
+	int nobheight = 16;
+
+	((ISurf10 *)sub_101ac8d0())->v12(
+		*(int *)((char *)this + 0x60),
+		y + tall / 2 - nobheight / 2,
+		*(int *)((char *)this + 0x64),
+		y + tall / 2 + nobheight / 2);
+	// border
+	ISurf10 *border = *(ISurf10 **)((char *)this + 0x88);
+	if (border)
+	{
+		border->v1(
+			*(int *)((char *)this + 0x60),
+			y + tall / 2 - nobheight / 2,
+			*(int *)((char *)this + 0x64),
+			y + tall / 2 + nobheight / 2);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bc7e0 size=0xa
 struct CUnknown101bc7e0 { int sub_101bc7e0(int); };
 int CUnknown101bc7e0::sub_101bc7e0(int a0)
