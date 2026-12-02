@@ -83387,6 +83387,254 @@ void sub_100dbb00(int a, int b, const Vector *pOrigin, const Vector *pAngles, co
 }
 // END FUNCTION
 
+// FUNCTION: 0x100dbbf0 size=0xa15
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "matrix3x4_t.h"
+
+struct SVec3;
+struct SOut1023f3d0;
+SOut1023f3d0 *sub_100da050(const SVec3 *start, const SVec3 *delta, SOut1023f3d0 *pTrace);
+bool sub_100da9e0(const Vector *start, const Vector *delta, const Vector *center, float radius, float tol);
+bool sub_100db7e0(const Vector &start, const Vector &delta, const matrix3x4_t &mat, const Vector &mins, const Vector &maxs, float tol, CGameTrace *pTrace);
+void sub_10108080(const Vector &in, const matrix3x4_t &mat, Vector &out);
+void sub_101082f0(const Vector &in, const matrix3x4_t &mat, Vector &out);
+void sub_10108510(const matrix3x4_t &mat, int column, Vector &out);
+void sub_10108fd0(const Vector &start, float scale, const Vector &dir, Vector &dest);
+
+extern const int g_102b9b28[3][2];
+extern const int g_102b9b40[3][2];
+
+inline void Collision_ClearTrace(const Vector &vecRayStart, const Vector &vecRayDelta, CGameTrace *pTrace)
+{
+	sub_100da050((const SVec3 *)&vecRayStart, (const SVec3 *)&vecRayDelta, (SOut1023f3d0 *)pTrace);
+}
+
+inline void VectorCopy(const vec_t *src, vec_t *dst)
+{
+	dst[0] = src[0];
+	dst[1] = src[1];
+	dst[2] = src[2];
+}
+
+inline unsigned long &FloatBits(vec_t &f) { return *reinterpret_cast<unsigned long *>(&f); }
+inline vec_t BitsToFloat(unsigned long i) { return *reinterpret_cast<vec_t *>(&i); }
+inline vec_t FloatMakePositive(vec_t f) { return BitsToFloat(FloatBits(f) & 0x7FFFFFFF); }
+
+struct cplane_local
+{
+	Vector normal;
+	float dist;
+	unsigned char type;
+	unsigned char signbits;
+	unsigned char pad[2];
+};
+
+inline void MatrixITransformPlane(const matrix3x4_t &src, const cplane_local &inPlane, cplane_local &outPlane)
+{
+	Vector vecTranslation;
+	sub_10108510(src, 3, vecTranslation);
+
+	Vector vecInvTranslation;
+	sub_101082f0(vecTranslation, src, vecInvTranslation);
+
+	sub_101082f0(inPlane.normal, src, outPlane.normal);
+	outPlane.dist = inPlane.dist * DotProduct(outPlane.normal, outPlane.normal);
+	outPlane.dist -= (vecInvTranslation.x * outPlane.normal.x + vecInvTranslation.y * outPlane.normal.y) + vecInvTranslation.z * outPlane.normal.z;
+}
+
+static inline void ComputeSupportMap(const Vector &vecDirection, const Vector &vecBoxMins, const Vector &vecBoxMaxs, float pDist[2])
+{
+	int nIndex = (vecDirection.x > 0.0f);
+	pDist[nIndex] = vecBoxMaxs.x * vecDirection.x;
+	pDist[1 - nIndex] = vecBoxMins.x * vecDirection.x;
+
+	nIndex = (vecDirection.y > 0.0f);
+	pDist[nIndex] += vecBoxMaxs.y * vecDirection.y;
+	pDist[1 - nIndex] += vecBoxMins.y * vecDirection.y;
+
+	nIndex = (vecDirection.z > 0.0f);
+	pDist[nIndex] += vecBoxMaxs.z * vecDirection.z;
+	pDist[1 - nIndex] += vecBoxMins.z * vecDirection.z;
+}
+
+static inline void ComputeSupportMap(const Vector &vecDirection, int i1, int i2, const Vector &vecBoxMins, const Vector &vecBoxMaxs, float pDist[2])
+{
+	int nIndex = (vecDirection[i1] > 0.0f);
+	pDist[nIndex] = vecBoxMaxs[i1] * vecDirection[i1];
+	pDist[1 - nIndex] = vecBoxMins[i1] * vecDirection[i1];
+
+	nIndex = (vecDirection[i2] > 0.0f);
+	pDist[nIndex] += vecBoxMaxs[i2] * vecDirection[i2];
+	pDist[1 - nIndex] += vecBoxMins[i2] * vecDirection[i2];
+}
+
+bool sub_100dbbf0(const Ray_t &ray, const matrix3x4_t &matOBBToWorld, const Vector &vecOBBMins, const Vector &vecOBBMaxs, float flTolerance, CGameTrace *pTrace)
+{
+	if (ray.m_IsRay)
+	{
+		return sub_100db7e0(*(const Vector *)ray.m_Start, *(const Vector *)ray.m_Delta, matOBBToWorld, vecOBBMins, vecOBBMaxs, flTolerance, pTrace);
+	}
+
+	Collision_ClearTrace(*(const Vector *)ray.m_Start + *(const Vector *)ray.m_Extents, *(const Vector *)ray.m_Delta, pTrace);
+
+	{
+		Vector vecOBBCenter;
+		VectorAdd(vecOBBMins, vecOBBMaxs, vecOBBCenter);
+		vecOBBCenter *= 0.5f;
+		vecOBBCenter.x += matOBBToWorld[0][3];
+		vecOBBCenter.y += matOBBToWorld[1][3];
+		vecOBBCenter.z += matOBBToWorld[2][3];
+
+		Vector vecOBBHalfDiagonal;
+		VectorSubtract(vecOBBMaxs, vecOBBMins, vecOBBHalfDiagonal);
+		vecOBBHalfDiagonal *= 0.5f;
+
+		float flRadius = vecOBBHalfDiagonal.Length() + ((const Vector *)ray.m_StartOffset)->Length();
+		if (!sub_100da9e0((const Vector *)ray.m_Start, (const Vector *)ray.m_Delta, &vecOBBCenter, flRadius, flTolerance))
+			return false;
+	}
+
+	Vector vecLocalStart, vecLocalDelta;
+	sub_10108080(*(const Vector *)ray.m_Start, matOBBToWorld, vecLocalStart);
+	sub_101082f0(*(const Vector *)ray.m_Delta, matOBBToWorld, vecLocalDelta);
+
+	Vector normals[15];
+	float dists[15][2];
+	int i;
+	for (i = 0; i < 3; ++i)
+	{
+		// box axis i
+		normals[i].Init();
+		normals[i][i] = 1.0f;
+		float flExtent = FloatMakePositive(matOBBToWorld[0][i] * ray.m_StartOffset[0]) + (FloatMakePositive(matOBBToWorld[1][i] * ray.m_StartOffset[1]) + FloatMakePositive(matOBBToWorld[2][i] * ray.m_StartOffset[2]));
+		dists[i][0] = vecOBBMins[i] - flExtent;
+		dists[i][1] = vecOBBMaxs[i] + flExtent;
+
+		// world axis i
+		VectorCopy(matOBBToWorld[i], normals[3 + i].Base());
+		ComputeSupportMap(normals[3 + i], vecOBBMins, vecOBBMaxs, dists[3 + i]);
+		dists[3 + i][0] -= (*(const Vector *)ray.m_StartOffset)[i];
+		dists[3 + i][1] += (*(const Vector *)ray.m_StartOffset)[i];
+
+		float flExt0 = ray.m_StartOffset[g_102b9b28[i][0]];
+		float flExt1 = ray.m_StartOffset[g_102b9b28[i][1]];
+		const float *pRow0 = matOBBToWorld[g_102b9b40[i][0]];
+		const float *pRow1 = matOBBToWorld[g_102b9b40[i][1]];
+
+		// box x cross world axis i
+		normals[6 + i].Init(0.0f, -matOBBToWorld[i][2], matOBBToWorld[i][1]);
+		ComputeSupportMap(normals[6 + i], 1, 2, vecOBBMins, vecOBBMaxs, dists[6 + i]);
+		flExtent = FloatMakePositive(pRow0[0]) * flExt0 + FloatMakePositive(pRow1[0]) * flExt1;
+		dists[6 + i][0] -= flExtent;
+		dists[6 + i][1] += flExtent;
+
+		// box y cross world axis i
+		normals[9 + i].Init(matOBBToWorld[i][2], 0.0f, -matOBBToWorld[i][0]);
+		ComputeSupportMap(normals[9 + i], 0, 2, vecOBBMins, vecOBBMaxs, dists[9 + i]);
+		flExtent = FloatMakePositive(pRow0[1]) * flExt0 + FloatMakePositive(pRow1[1]) * flExt1;
+		dists[9 + i][0] -= flExtent;
+		dists[9 + i][1] += flExtent;
+
+		// box z cross world axis i
+		normals[12 + i].Init(-matOBBToWorld[i][1], matOBBToWorld[i][0], 0.0f);
+		ComputeSupportMap(normals[12 + i], 0, 1, vecOBBMins, vecOBBMaxs, dists[12 + i]);
+		flExtent = FloatMakePositive(pRow0[2]) * flExt0 + FloatMakePositive(pRow1[2]) * flExt1;
+		dists[12 + i][0] -= flExtent;
+		dists[12 + i][1] += flExtent;
+	}
+
+	int nMinPlane = -1;
+	int nMinSide = -1;
+	float flEnterFrac = -1.0f;
+	float flLeaveFrac = 1.0f;
+	{
+		Vector vecLocalEnd;
+		VectorAdd(vecLocalStart, vecLocalDelta, vecLocalEnd);
+
+		pTrace->m_startsolid = true;
+
+		for (i = 0; i < 15; ++i)
+		{
+			float flStartDot = DotProduct(vecLocalStart, normals[i]);
+			float flEndDot = DotProduct(vecLocalEnd, normals[i]);
+			float flStartDist[2], flEndDist[2];
+			flStartDist[0] = -(flStartDot - dists[i][0]);
+			flEndDist[0] = -(flEndDot - dists[i][0]);
+			flStartDist[1] = flStartDot - dists[i][1];
+			flEndDist[1] = flEndDot - dists[i][1];
+
+			for (int j = 0; j < 2; ++j)
+			{
+				if (flStartDist[j] > 0.0f && flEndDist[j] > 0.0f)
+					return false;
+
+				if (flStartDist[j] <= 0.0f && flEndDist[j] <= 0.0f)
+					continue;
+
+				if (flStartDist[j] > 0.0f)
+					pTrace->m_startsolid = false;
+
+				float flDenom = 1.0f / (flStartDist[j] - flEndDist[j]);
+				if (flStartDist[j] > flEndDist[j])
+				{
+					float flDist = flStartDist[j] - flTolerance;
+					if (flDist < 0.0f)
+						flDist = 0.0f;
+					float t = flDist * flDenom;
+					if (t > flEnterFrac)
+					{
+						flEnterFrac = t;
+						nMinPlane = i;
+						nMinSide = j;
+					}
+				}
+				else
+				{
+					float t = (flTolerance + flStartDist[j]) * flDenom;
+					if (t < flLeaveFrac)
+						flLeaveFrac = t;
+				}
+			}
+		}
+	}
+
+	if (flEnterFrac < flLeaveFrac && flEnterFrac >= 0.0f)
+	{
+		pTrace->m_fraction = flEnterFrac;
+		sub_10108fd0(*(Vector *)pTrace->m_startpos, flEnterFrac, *(const Vector *)ray.m_Delta, *(Vector *)pTrace->m_endpos);
+		pTrace->m_contents = 1;
+
+		cplane_local plane;
+		plane.normal = normals[nMinPlane];
+		plane.dist = dists[nMinPlane][nMinSide];
+		if (nMinSide == 0)
+		{
+			plane.normal *= -1.0f;
+			plane.dist *= -1.0f;
+		}
+		plane.type = 3;
+
+		MatrixITransformPlane(matOBBToWorld, plane, *(cplane_local *)pTrace->m_planeNormal);
+		return true;
+	}
+
+	if (pTrace->m_startsolid)
+	{
+		pTrace->m_allsolid = (flLeaveFrac <= 0.0f) || (flLeaveFrac >= 1.0f);
+		pTrace->m_fraction = 0;
+		*(Vector *)pTrace->m_endpos = *(Vector *)pTrace->m_startpos;
+		pTrace->m_contents = 1;
+		pTrace->m_planeDist = (*(Vector *)pTrace->m_startpos)[0];
+		((Vector *)pTrace->m_planeNormal)->Init(1.0f, 0.0f, 0.0f);
+		pTrace->m_planeType = 0;
+		return true;
+	}
+
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100dc610 size=0x113
 #include "Vector.h"
 
