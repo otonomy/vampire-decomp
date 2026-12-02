@@ -154525,6 +154525,100 @@ void QuestJournal::sub_10162940(CUnknown10248a50 *pKey, int index)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10162b50 size=0x2e0
+#include <string.h>
+#include "ScopeTrace.h"
+#include "CKeyValuesX.h"
+
+__declspec(dllimport) void __cdecl Q_trimspace(const char *pStr, char *pOut, int nMaxLen);
+__declspec(dllimport) void __cdecl Q_strncpy(char *pDest, const char *pSrc, int nSize);
+__declspec(dllimport) char *__cdecl Q_stristr(const char *pStr, const char *pSearch);
+
+extern char g_105f9a18[4096];
+
+struct CompletionRec {
+    int id;
+    char *desc;
+    int type;
+    int money;
+    char *xp;
+    char *event;
+};
+
+struct CompletionVec {
+    CompletionRec *mem;
+    int alloc;
+    int grow;
+    int size;
+    CompletionRec *dbg;
+    void sub_10163970(int delta);
+    int InsertBefore(int elem, const CompletionRec &src) {
+        if (size + 1 > alloc)
+            sub_10163970(size + 1 - alloc);
+        dbg = mem;
+        size++;
+        int num = size - elem - 1;
+        if (num > 0)
+            memmove(&mem[elem + 1], &mem[elem], num * sizeof(CompletionRec));
+        if (&mem[elem])
+            mem[elem] = src;
+        return elem;
+    }
+    int AddToTail(const CompletionRec &src) {
+        return InsertBefore(size, src);
+    }
+};
+
+struct S10162b50 {
+    CompletionVec m_completions;
+    int sub_10162b50(CKeyValuesX *kv);
+};
+
+// TARGET: S10162b50::sub_10162b50
+int S10162b50::sub_10162b50(CKeyValuesX *kv)
+{
+    ScopeTrace trace("QuestJournal::AddCompletion", g_102de300, g_102de300);
+    CompletionRec rec;
+    memset(&rec, 0, sizeof(rec));
+
+    rec.money = kv->sub_101284c0("AwardMoney", 0);
+
+    Q_trimspace(kv->sub_10128590("AwardXP", g_102de300), g_105f9a18, 0x1000);
+    rec.xp = new char[strlen(g_105f9a18) + 1];
+    Q_strncpy(rec.xp, g_105f9a18, strlen(g_105f9a18) + 1);
+
+    rec.id = kv->sub_101284c0("ID", -1);
+    if (rec.id == -1)
+        return -1;
+
+    Q_trimspace(kv->sub_10128590("Description", "!!DESCRIPTION!!"), g_105f9a18, 0x1000);
+    rec.desc = new char[strlen(g_105f9a18) + 1];
+    Q_strncpy(rec.desc, g_105f9a18, strlen(g_105f9a18) + 1);
+
+    Q_trimspace(kv->sub_10128590("Event", g_102de300), g_105f9a18, 0x1000);
+    if (strlen(g_105f9a18) != 0) {
+        int n = strlen(g_105f9a18) + 1;
+        rec.event = new char[n];
+        memset(rec.event, 0, n);
+        Q_trimspace(g_105f9a18, rec.event, n);
+    }
+
+    Q_trimspace(kv->sub_10128590("Type", "incomplete"), g_105f9a18, 0x1000);
+    if (Q_stristr(g_105f9a18, "incomplete"))
+        rec.type = 1;
+    else if (Q_stristr(g_105f9a18, "success"))
+        rec.type = 2;
+    else if (Q_stristr(g_105f9a18, "fail"))
+        rec.type = 3;
+    else if (Q_stristr(g_105f9a18, "botch"))
+        rec.type = 4;
+    else
+        rec.type = 1;
+
+    return m_completions.AddToTail(rec);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10162f00 size=0x9e
 #include "ScopeTrace.h"
 #include "QuestJournal.h"
