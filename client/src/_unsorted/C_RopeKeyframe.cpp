@@ -20,6 +20,39 @@ int C_RopeKeyframe::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bf010 size=0x117
+#include "C_RopeKeyframe.h"
+
+inline const CBaseHandle &CBaseHandle::Set(const IHandleEntity *pEntity)
+{
+	if (pEntity)
+		m_Index = *((IHandleEntity *)pEntity)->vfunc1();
+	else
+		m_Index = 0xffffffff;
+	return *this;
+}
+
+C_RopeKeyframe::C_RopeKeyframe()
+{
+	m_PhysicsDelegate.m_pKeyframe = this;
+	m_pMaterial = 0;
+	m_b411 = 0;
+	m_RopeFlags = 0;
+	m_unk6ec = 1;
+	m_hEndPoint.Set(0);
+	m_hStartPoint.Set(0);
+	m_iEndAttachment = 0;
+	m_iStartAttachment = 0;
+	m_vColorMod.Init(1, 1, 1);
+	m_nLinksTouchingSomething = 0;
+	m_fPrevLockedPoints = 0;
+	m_iForcePointMoveCounter = 0;
+	m_unk448 = 0;
+	m_unk444 = 0;
+	m_vForce.Init();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bf130 size=0x1e
 #include "C_RopeKeyframe.h"
 

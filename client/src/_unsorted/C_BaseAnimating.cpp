@@ -36,6 +36,57 @@ int C_BaseAnimating::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008f3c0 size=0x1e0
+#include "vector.h"
+#include "C_BaseAnimating.h"
+#include "CUtlMemory76.h"
+#include <string.h>
+inline void ClearBounds3(Vector &mins, Vector &maxs)
+{
+	mins.x = 3.402823466e+38F;
+	mins.y = 3.402823466e+38F;
+	mins.z = 3.402823466e+38F;
+	maxs.x = -3.402823466e+38F;
+	maxs.y = -3.402823466e+38F;
+	maxs.z = -3.402823466e+38F;
+}
+#define I(off) (*(int *)((char *)this + (off)))
+#define B(off) (*(char *)((char *)this + (off)))
+#define FL(off) (*(float *)((char *)this + (off)))
+#define V(off) (*(Vector *)((char *)this + (off)))
+// TARGET: C_BaseAnimating::C_BaseAnimating
+C_BaseAnimating::C_BaseAnimating()
+{
+	I(0x634) = -1;
+	I(0x638) = -1;
+	I(0x6ac) = 0;
+	I(0x6b0) = 0;
+	memset((char *)this + 0x66c, 0, 16);
+	memset((char *)this + 0x65c, 0, 16);
+	I(0x6e0) = -1;
+	I(0x6dc) = -1;
+	I(0x658) = -1;
+	I(0x6b4) = 0;
+	B(0x6d4) = 0;
+	I(0x6d8) = 0;
+	B(0x6b8) = 0;
+	B(0x6a8) = 0;
+	I(0x524) = 0;
+	I(0x528) = 0;
+	for (int k = 0; k < 4; k++) {
+		I(0x52c + k * 4) = -2;
+		I(0x53c + k * 4) = 0;
+		I(0x54c + k * 4) = 0;
+	}
+	I(0x708) = 0;
+	I(0x404) = (int)this;
+	FL(0x41c) = -3.402823466e+38F;
+	I(0x73c) = -2;
+	ClearBounds3(V(0x740), V(0x74c));
+	ClearBounds3(V(0x758), V(0x764));
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008f5a0 size=0x1e
 #include "C_BaseAnimating.h"
 
@@ -467,6 +518,38 @@ void C_BaseAnimating::vfunc130(const CBitVecWords *boneMask, Vector *pos, Quater
 	vfunc120(tmp, f);
 	sub_1008a1e0(v->m_p6ac, pos, q, tmp, boneMask);
 	v->m_fl654 = cycle;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100917a0 size=0xbb
+#include "C_BaseAnimating.h"
+#include "CGlobalVarsBase.h"
+extern int g_1049c4d4;
+struct Mat100917a0 { float m[12]; };
+void sub_10108a50(const Mat100917a0 &a, const Mat100917a0 &b, Mat100917a0 &c);
+struct AttachRec100917a0 { char m_pad[8]; int m_bone; Mat100917a0 m_matrix; };
+struct StudioHdr100917a0
+{
+	char m_pad[0x148]; int m_numAttachments; int m_attachmentIndex;
+	AttachRec100917a0 *pAttachment(int i) { return (AttachRec100917a0 *)((char *)this + m_attachmentIndex) + i; }
+};
+struct AnimView100917a0 { char m_pad[0x6ac]; StudioHdr100917a0 *m_pHdr; char m_pad2[0x6e0 - 0x6b0]; int m_nFrame; char m_pad3[4]; Mat100917a0 *m_pBones; };
+bool C_BaseAnimating::vfunc140()
+{
+	AnimView100917a0 *v = (AnimView100917a0 *)this;
+	if (v->m_nFrame != g_1049c4d4) {
+		if (!SetupBones(0, -1, 8, gpGlobals->curtime, 0))
+			return false;
+		AttachRec100917a0 *pAtt = v->m_pHdr->pAttachment(0);
+		for (int i = 0; i < v->m_pHdr->m_numAttachments; i++) {
+			Mat100917a0 m;
+			sub_10108a50(v->m_pBones[pAtt[i].m_bone], pAtt[i].m_matrix, m);
+			sub_10095ac0(i + 1, (int)&m);
+		}
+		v->m_nFrame = g_1049c4d4;
+		vfunc141();
+	}
+	return true;
 }
 // END FUNCTION
 
@@ -1401,6 +1484,41 @@ bool C_BaseAnimating::vfunc57(int index, int arg2, int arg3)
     sub_10107eb0(entry, arg3);
     sub_10108510(entry, 3, arg2);
     return true;
+}
+// END FUNCTION
+
+// FUNCTION: 0x10095fc0 size=0x99
+#include "C_BaseAnimating.h"
+#include "engineclient.h"
+
+struct IViewRender95fc0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20();
+	virtual void *vfunc21();
+};
+extern IViewRender95fc0 *g_102d43d8;
+
+int C_BaseAnimating::Renderable_vfunc10(int flags, int a1)
+{
+	int drawn = 0;
+	if (flags & 1)
+	{
+		modelrender->vfunc3(g_102d43d8->vfunc21());
+		int skin = *(int *)((char *)this + 0x55c);
+		drawn = modelrender->vfunc2(flags, this,
+			*(unsigned short *)((char *)this + 0x164),
+			*(const void **)((char *)this + 0x40),
+			GetRenderOrigin(), GetRenderAngles(),
+			skin, *(int *)((char *)this + 0x560),
+			(const Vector *)a1);
+		modelrender->vfunc3(0);
+	}
+	*(int *)((char *)this + 0x74) &= ~0x400;
+	return drawn;
 }
 // END FUNCTION
 

@@ -313,6 +313,40 @@ void vgui2::EditablePanel::vfunc105(vgui2::Panel *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b4fa0 size=0x46
+#include "vgui2__EditablePanel.h"
+struct Sub5c { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual vgui2::Panel *v6(); };
+#define V(n) virtual void f##n();
+#define V10(a) V(a##0) V(a##1) V(a##2) V(a##3) V(a##4) V(a##5) V(a##6) V(a##7) V(a##8) V(a##9)
+struct FocusV_101b4fa0
+{
+	virtual int GetVPanel();	// 0
+	V(a1) V(a2) V(a3) V(a4) V(a5) V(a6) V(a7) V(a8) V(a9) V(b0) V(b1) V(b2) V(b3) V(b4) V(b5) V(b6)
+	virtual int GetCurrentKeyFocus();	// 17
+	V10(c) V10(d) V10(e)
+	virtual bool IsPopup();	// 48
+};
+#undef V
+#undef V10
+// TARGET: vgui2::EditablePanel::vfunc17
+int vgui2::EditablePanel::vfunc17()
+{
+	FocusV_101b4fa0 *focus = (FocusV_101b4fa0 *)((Sub5c *)((char *)this + 0x5c))->v6();
+	if (focus == (FocusV_101b4fa0 *)this)
+		return 0;
+	if (focus)
+	{
+		if (focus->IsPopup())
+			return Panel::vfunc17();
+		int subFocus = focus->GetCurrentKeyFocus();
+		if (subFocus)
+			return subFocus;
+		return focus->GetVPanel();
+	}
+	return Panel::vfunc17();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b4ff0 size=0x48
 #include "vgui2__EditablePanel.h"
 // TARGET: ?vfunc72@EditablePanel@vgui2@@UAEHH@Z

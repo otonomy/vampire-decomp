@@ -696,6 +696,28 @@ bool vgui2::Panel::vfunc34(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa170 size=0x86
+#include "vgui2__Panel.h"
+extern "C" int _strcmpi(const char *, const char *);
+// TARGET: vgui2::Panel::vfunc38
+vgui2::Panel *vgui2::Panel::vfunc38(int name, bool recurse)
+{
+    int n = vfunc36();
+    for (int i = 0; i < n; i++)
+    {
+        if (!_strcmpi(vfunc37(i)->vfunc18(), (const char *)name))
+            return vfunc37(i);
+        if (recurse)
+        {
+            Panel *p = vfunc37(i)->vfunc38(name, recurse);
+            if (p)
+                return p;
+        }
+    }
+    return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa200 size=0xa
 #include "vgui2__Panel.h"
 bool vgui2::Panel::vfunc39(char a0)
@@ -935,6 +957,72 @@ bool vgui2::Panel::vfunc25(int x, int y)
 		return false;
 	bool inside = y < b;
 	return inside;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101aaa00 size=0x48
+#include "vgui2__Panel.h"
+struct IPanelView {
+	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+	virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8();
+	virtual void GetAbsPos(int vguiPanel, int &x, int &y);
+};
+IPanelView *sub_101ac900();
+void vgui2::Panel::vfunc26(int *x, int *y)
+{
+	int px, py;
+	sub_101ac900()->GetAbsPos(vfunc0(), px, py);
+	*x = *x + px;
+	*y = *y + py;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101aaa50 size=0x48
+#include "vgui2__Panel.h"
+
+struct IPanel_101aaa50
+{
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8();
+	virtual void GetAbsPos(int vpanel, int &x, int &y);
+};
+
+IPanel_101aaa50 *sub_101ac900();
+
+void vgui2::Panel::vfunc27(int *x, int *y)
+{
+	int px, py;
+	sub_101ac900()->GetAbsPos(vfunc0(), px, py);
+
+	*x = *x - px;
+	*y = *y - py;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101aaaa0 size=0x2a
+#include "vgui2__Panel.h"
+#include "CheckImage.h"
+
+struct ISurfacePopup_101aaaa0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+	virtual int CreatePopup(int panel, bool minimised, bool showTaskbarIcon);
+};
+
+int vgui2::Panel::vfunc28(bool showTaskbarIcon)
+{
+	return ((ISurfacePopup_101aaaa0 *)sub_101ac8d0())->CreatePopup(vfunc0(), false, showTaskbarIcon);
 }
 // END FUNCTION
 
@@ -1231,6 +1319,80 @@ void PanelV42::sub_101aae60(P42Target *pTarget)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aaed0 size=0xd2
+#include "vgui2__Panel.h"
+#include "vgui2__KeyValues.h"
+
+struct IVGui101aaed0
+{
+	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+	virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+	virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+	virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+	virtual unsigned int HandleToPanel(int index);
+	virtual void s17(); virtual void s18(); virtual void s19();
+	virtual void PostMessage(unsigned int target, vgui2::KeyValues *params, unsigned int from, float delaySeconds = 0.0f);
+};
+IVGui101aaed0 *sub_101ac8f0();
+
+template <class ELEMTYPE> class Dar101aaed0
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if ((index < 0) || (index >= _count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+
+struct PanelDarView101aaed0
+{
+	char pad[0x38];
+	Dar101aaed0<int> _actionSignalTargetDar;
+};
+
+// TARGET: vgui2::Panel::vfunc43
+void vgui2::Panel::vfunc43(void *pv)
+{
+	vgui2::KeyValues *message = (vgui2::KeyValues *)pv;
+	// add who it was from the message
+	message->vfunc17((int)"panel", (int)this);
+
+	for (int i = ((PanelDarView101aaed0 *)this)->_actionSignalTargetDar.GetCount() - 1; i > 0; i--)
+	{
+		unsigned int panel = sub_101ac8f0()->HandleToPanel(((PanelDarView101aaed0 *)this)->_actionSignalTargetDar[i]);
+		if (panel)
+		{
+			sub_101ac8f0()->PostMessage(panel, message->vfunc18(), vfunc0());
+		}
+	}
+
+	// do this so we can save on one MakeCopy() call
+	if (i == 0)
+	{
+		unsigned int panel = sub_101ac8f0()->HandleToPanel(((PanelDarView101aaed0 *)this)->_actionSignalTargetDar[i]);
+		if (panel)
+		{
+			sub_101ac8f0()->PostMessage(panel, message, vfunc0());
+		}
+	}
+	else
+	{
+		message->vfunc21();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab040 size=0x4
 #include "vgui2__Panel.h"
 int vgui2::Panel::vfunc61()
@@ -1329,6 +1491,26 @@ bool vgui2::Panel::vfunc47()
 // FUNCTION: 0x101ab220 size=0x1d
 #include "vgui2__Panel.h"
 void vgui2::Panel::sub_101ab220(char a) { if (a != m_c19) { m_c19 = a; vfunc57(0, 0); } }
+// END FUNCTION
+
+// FUNCTION: 0x101ab240 size=0x12
+#include "vgui2__Panel.h"
+
+// vgui2::BuildGroup: slot 11 is PanelAdded(Panel *)
+struct BuildGroupView101ab240
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10();
+	virtual int PanelAdded(vgui2::Panel *panel);
+};
+
+// SetBuildGroup
+int vgui2::Panel::vfunc66(int buildGroup)
+{
+	m_unk1c[0] = buildGroup;
+	return ((BuildGroupView101ab240 *)buildGroup)->PanelAdded(this);
+}
 // END FUNCTION
 
 // FUNCTION: 0x101ab260 size=0xf
@@ -1563,6 +1745,40 @@ void vgui2::Panel::vfunc75(int p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab750 size=0x10e
+#include "vgui2__Panel.h"
+struct CUnknown101ab480 { int pad[0x12]; int m_n48; int sub_101ab480(); };
+struct CUnknown101ab460 { int pad[0x11]; int m_n44; int sub_101ab460(); };
+int CUnknown101ab480::sub_101ab480() { return m_n48; }
+int CUnknown101ab460::sub_101ab460() { return m_n44; }
+struct KVX {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+	virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void SetString(const char *key, int val);
+	virtual void SetInt(const char *key, int val);
+};
+#pragma warning(disable: 4716)
+// TARGET: vgui2::Panel::vfunc76
+int vgui2::Panel::vfunc76(int a)
+{
+	KVX *kv = (KVX *)a;
+	int x, y, wide, tall;
+	kv->SetString("ControlName", vfunc19());
+	kv->SetString("fieldName", *(int *)((char *)this + 0x2c));
+	sub_101a98c0(&x, &y);
+	kv->SetInt("xpos", x);
+	kv->SetInt("ypos", y);
+	sub_101a9920(&wide, &tall);
+	kv->SetInt("wide", wide);
+	kv->SetInt("tall", tall);
+	kv->SetInt("autoResize", ((CUnknown101ab480 *)this)->sub_101ab480());
+	kv->SetInt("pinCorner", ((CUnknown101ab460 *)this)->sub_101ab460());
+	kv->SetInt("visible", vfunc22() & 0xff);
+	kv->SetInt("enabled", vfunc47() & 0xff);
+	kv->SetInt("tabPosition", vfunc30());
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab860 size=0x6
 #include "vgui2__Panel.h"
 namespace lifted {
@@ -1713,6 +1929,63 @@ bool vgui2::Panel::vfunc44(int a0, int a1)
         return ((lifted::V *)t0)->f14(a1);
     }
     return 0;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ac4b0 size=0x2f
+#include "vgui2__Panel.h"
+
+struct IVGuiView24
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void PostMessage(int target, int message, int from, float delay);	// slot 20
+};
+int sub_101ac8f0();
+
+// PostMessage(target, message, delay): ivgui()->PostMessage(target, message, GetVPanel(), delay)
+void vgui2::Panel::vfunc24(int target, int message, float delay)
+{
+	((IVGuiView24 *)sub_101ac8f0())->PostMessage(target, message, vfunc0(), delay);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ac4e0 size=0x55
+#include "vgui2__Panel.h"
+struct IVGuiView101ac4e0
+{
+	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+	virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+	virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+	virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+	virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+	virtual void PostMessage(int target, void *message, int from, float delay);
+};
+struct KeyValuesView101ac4e0
+{
+	virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+	virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+	virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+	virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+	virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+	virtual void d20();
+	virtual void deleteThis();
+};
+IVGuiView101ac4e0 *sub_101ac8f0();
+// TARGET: vgui2::Panel::vfunc45
+void vgui2::Panel::vfunc45(int childName, void *message)
+{
+	Panel *child = vfunc38(childName, false);
+	if (child)
+	{
+		sub_101ac8f0()->PostMessage(child->vfunc0(), message, vfunc0(), 0.0f);
+	}
+	else
+	{
+		((KeyValuesView101ac4e0 *)message)->deleteThis();
+	}
 }
 // END FUNCTION
 

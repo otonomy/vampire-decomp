@@ -519,6 +519,66 @@ C_LocalTempEntity *CTempEnts::vfunc14(const Vector &pos, const Vector &dir, floa
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003c1b0 size=0x228
+#include "engineclient.h"
+#include "CTempEnts.h"
+#include "Vector.h"
+extern "C" __declspec(dllimport) void __cdecl Warning(const char *, ...);
+
+struct TV17 {
+    char pad0[0x48]; int m_n48; int m_n4c; unsigned char m_r, m_g, m_b, m_a;
+    char pad54[0x7ac - 0x54]; int m_flags; float m_die; char pad7b4[0x7c0 - 0x7b4]; float m_flFadeSpeed;
+    char pad7c4[0x7ec - 0x7c4]; int m_alpha; float m_scale; int m_pad7f4; float m_frameRate; float m_frame;
+    float m_vx, m_vy, m_vz;
+    void sub_1003a840(float, float, float);
+    void sub_100a2030(const void *);
+};
+void TV17::sub_1003a840(float x, float y, float z)
+{
+    m_vx = x;
+    m_vy = y;
+    m_vz = z;
+}
+// TARGET: CTempEnts::vfunc17
+void CTempEnts::vfunc17(const Vector &pos, const Vector &dir, int modelIndex, int count, int speed, int iRand)
+{
+    float noise = (float)iRand * 0.01f;
+    float znoise = noise * 1.5;
+    if (znoise > 1)
+        znoise = 1;
+    const void *pModel = modelinfo->GetModel(modelIndex);
+    if (!pModel) {
+        Warning("No model %d!\n", modelIndex);
+        return;
+    }
+    int frameCount = modelinfo->GetModelFrameCount(pModel) - 1;
+    for (int i = 0; i < count; i++) {
+        TV17 *pTemp = (TV17 *)sub_1003cdd0(&pos, (void *)pModel);
+        if (!pTemp)
+            return;
+        pTemp->m_n48 = 4;
+        pTemp->m_r = 255;
+        pTemp->m_g = 255;
+        pTemp->m_b = 255;
+        pTemp->m_a = 255;
+        pTemp->m_alpha = 255;
+        pTemp->m_n4c = 14;
+        pTemp->m_scale = 0.5f;
+        pTemp->m_flags |= 0x88;
+        pTemp->m_flFadeSpeed = 2.0f;
+        Vector velocity;
+        velocity.x = dir[0] + enginerandom->RandomFloat(-noise, noise);
+        velocity.y = dir[1] + enginerandom->RandomFloat(-noise, noise);
+        velocity.z = dir[2] + enginerandom->RandomFloat(0, znoise);
+        velocity *= enginerandom->RandomFloat((speed * 0.8), (speed * 1.2));
+        pTemp->sub_1003a840(velocity.x, velocity.y, velocity.z);
+        pTemp->sub_100a2030(&pos);
+        pTemp->m_die = engine->Time(0) + 0.35;
+        pTemp->m_frame = enginerandom->RandomInt(0, frameCount);
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003c3e0 size=0x1e3
 #include "CClientEntityList.h"
 #include "CTempEnts.h"

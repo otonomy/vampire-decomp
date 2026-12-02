@@ -25,7 +25,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc13();
     virtual class C_LocalTempEntity *vfunc14(const Vector &pos, const Vector &dir, float scale, int modelIndex, int rendermode, int renderfx, float a, float life, int flags, int r, int g, int b);
     virtual void vfunc15();
-    virtual void vfunc16();
+    virtual void vfunc16(int client);	// KillAttachedTents
     virtual void vfunc17(int, int, int, int, int, int);
     virtual void vfunc18(class C_LocalTempEntity *pTemp, float damp);	// PlaySound: the bounce sound of a temp entity
     virtual void vfunc19(const Vector &, const QAngle &, const QAngle &, int, const Vector &);

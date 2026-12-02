@@ -36,3 +36,118 @@ void CMeasureTimePanel::vfunc2()
     ((lifted::V *)this)->f21(((lifted::V *)this)->f107());
 }
 // END FUNCTION
+
+// FUNCTION: 0x10167ef0 size=0x21
+#include "CMeasureTimePanel.h"
+#include "ConVar.h"
+extern ConVar g_105fad58;
+// TARGET: CMeasureTimePanel::vfunc107
+bool CMeasureTimePanel::vfunc107()
+{
+	if (g_105fad58.GetInt() < 3)
+		return false;
+	return true;
+}
+// END FUNCTION
+
+// FUNCTION: 0x10167f20 size=0x194
+#include "CMeasureTimePanel.h"
+#include "ConVar.h"
+
+struct CMeasureNode_10167f20
+{
+	void sub_1010df00();
+	const char *sub_1010df40();
+	const __int64 *sub_1010df60();
+	const __int64 *sub_1010df70();
+	CMeasureNode_10167f20 *sub_1010dfc0();
+};
+
+CMeasureNode_10167f20 *sub_1010dfd0();
+char *sub_100ccea0(const char *fmt, ...);
+
+struct IEngine_10167f20
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+	virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+	virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual double v41(int); virtual void v42(); virtual void v43();
+	virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+	virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+	virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+	virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+	virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
+	virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+	virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
+	virtual void v76(); virtual void v77();
+	virtual CMeasureNode_10167f20 *GetMeasureSectionList();
+};
+
+struct IMatSurf_10167f20
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual int DrawColoredText(void *font, int x, int y, int r, int g, int b, int a, const char *fmt, ...);
+};
+
+extern IEngine_10167f20 *g_104a57d4;
+extern IMatSurf_10167f20 *g_104a5820;
+extern ConVar *g_105fad14;
+
+
+// same-unit copy of the matched FormatTimeModeString (0x10167cb0), compiled before Paint as in the game's unit
+extern "C" int sprintf(char *, const char *, ...);
+extern double *g_101e3168;
+extern double *g_101e3144;
+extern double *g_101e316c;
+void sub_10167cb0(int mode, const __int64 *elapsed, char *str)
+{
+	switch (mode)
+	{
+	case 0: sprintf(str, "%lu cycles", *(unsigned long *)elapsed); break;
+	case 1: sprintf(str, "%.1fu", (double)*elapsed * *g_101e3168); break;
+	case 2: sprintf(str, "%.3fms", (double)*elapsed * *g_101e3144); break;
+	case 3: sprintf(str, "%.4f seconds", (double)*elapsed * *g_101e316c); break;
+	case 4: sprintf(str, "%.3f%%%%", 100.0 * ((double)*elapsed * *g_101e316c) / g_104a57d4->v41(0)); break;
+	default: sprintf(str, "<INVALID TIMEMODE>"); break;
+	}
+}
+
+// TARGET: CMeasureTimePanel::vfunc98
+void CMeasureTimePanel::vfunc98()
+{
+	int nIndex = 1;
+	for (int i = 0; i < 2; i++)
+	{
+		CMeasureNode_10167f20 *p = (i == 0) ? g_104a57d4->GetMeasureSectionList() : sub_1010dfd0();
+		while (p)
+		{
+			__int64 t[2];
+			t[0] = *p->sub_1010df60();
+			t[1] = *p->sub_1010df70();
+
+			g_104a5820->DrawColoredText(m_p58, 20, 20 + nIndex * 15, 255, 255, 255, 255, "%s : ", p->sub_1010df40());
+
+			char szCur[256];
+			char szMax[256];
+			sub_10167cb0(g_105fad14->vfunc1() ? 0 : g_105fad14->m_nValue, &t[0], szCur);
+			sub_10167cb0(g_105fad14->vfunc1() ? 0 : g_105fad14->m_nValue, &t[1], szMax);
+
+			g_104a5820->DrawColoredText(m_p58, 200, 20 + nIndex * 15, 255, 255, 255, 255, sub_100ccea0("%10s : %10s", szCur, szMax));
+
+			nIndex++;
+			p->sub_1010df00();
+			p = p->sub_1010dfc0();
+		}
+	}
+}
+// END FUNCTION

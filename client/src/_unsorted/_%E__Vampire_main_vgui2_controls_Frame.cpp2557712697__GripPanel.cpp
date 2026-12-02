@@ -49,6 +49,36 @@ void __fastcall sub_101b78e0(GP *self, int edx, int dx, int dy)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b79a0 size=0x4b
+#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+struct O5 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); };
+struct O72 {
+	V4(a) V4(b) V4(c) V4(d) V4(e) V4(f) V4(g) V4(h) V4(i) V4(j) V4(k) V4(l) V4(m) V4(n) V4(o) V4(p) V4(q) V4(r)
+	virtual void GetCursorPos(int &x, int &y);
+};
+struct GPV {
+	V4(a) V4(b) V4(c) V4(d) V4(e) V4(f) V4(g) V4(h) V4(i) V4(j) V4(k) V4(l) V4(m) V4(n) V4(o) V4(p) V4(q) V4(r) V4(s) V4(t) V4(u) V4(v) V4(w) V4(x) V4(y) V4(z)
+	virtual void s104(); virtual void s105(); virtual void s106();
+	virtual void moved(int, int);
+	void sub_101b79a0(int x, int y);
+	int m_unk4[(0x58 - 4) / 4];
+	O5 *_frame;
+	int m_unk5c[2];
+	bool _dragging;
+	int m_unk68[4];
+	int _dragStart[2];
+};
+O72 *sub_101ac8d0();
+void GPV::sub_101b79a0(int x, int y)
+{
+	if (!_dragging)
+		return;
+	sub_101ac8d0()->GetCursorPos(x, y);
+	moved(x - _dragStart[0], y - _dragStart[1]);
+	_frame->a5();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b79f0 size=0xba
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct O72 {

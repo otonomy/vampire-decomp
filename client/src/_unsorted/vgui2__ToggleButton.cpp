@@ -1,6 +1,17 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101bc310 size=0x3f
+#include "vgui2__ToggleButton.h"
+namespace vgui2
+{
+ToggleButton::ToggleButton(Panel *parent, const char *name, const char *text)
+    : Button((int)parent, (int)name, (int)text)
+{
+}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bc350 size=0x1e
 #include "vgui2__ToggleButton.h"
 

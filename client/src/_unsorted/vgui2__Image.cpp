@@ -178,6 +178,25 @@ int vgui2::Image::vfunc14(int a, int b, int c, int d)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b6ac0 size=0x44
+#include "vgui2__Image.h"
+struct Pt { int x, y; };
+struct SurfV { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual int v16(Pt *, int); };
+SurfV *sub_101ac8d0();
+int vgui2::Image::vfunc15(int a, int n)
+{
+	Pt *p = (Pt *)a;
+	for (int i = 0; i < n; i++)
+	{
+		int x = p[i].x + m_unk04;
+		int y = p[i].y + m_unk08;
+		p[i].x = x;
+		p[i].y = y;
+	}
+	return sub_101ac8d0()->v16(p, n);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b6b10 size=0xc
 #include "vgui2__Image.h"
 namespace lifted {
@@ -244,6 +263,26 @@ struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void
 int vgui2::Image::vfunc21()
 {
     return ((lifted::V *)(lifted::sub_101ac8d0()))->f21();
+}
+// END FUNCTION
+
+// FUNCTION: 0x101b6bb0 size=0x3d
+#include "vgui2__Image.h"
+struct CSurface_101ac8d0 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual int v20(int, int);
+	virtual int v21(int, int);
+};
+CSurface_101ac8d0 *sub_101ac8d0();
+int vgui2::Image::vfunc20(int a, int b, int c, int d)
+{
+	a += m_unk04;
+	b += m_unk08;
+	sub_101ac8d0()->v20(a, b);
+	return sub_101ac8d0()->v21(c, d);
 }
 // END FUNCTION
 

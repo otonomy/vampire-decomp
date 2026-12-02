@@ -6,7 +6,7 @@
 class C_BatSwarm : public C_BaseAnimating
 {
 public:
-	C_BatSwarm() {}
+	C_BatSwarm();	// out of line: 0x1002a640 (its factory 0x1002a490 calls it)
 	void sub_1002aa30();
 	virtual void vfunc38(int a, int b);
 	int sub_1002a8e0(int flags, int a1);

@@ -59,6 +59,17 @@ VCharWizardUI::~VCharWizardUI()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10174b50 size=0x25
+#include "VCharWizardUI.h"
+int sub_1016a6b0();
+void VCharWizardUI::sub_10174b50()
+{
+	int n = sub_1016a6b0();
+	((CBasePanel *)((char *)this + 0x10))->vfunc33(n);
+	((CBasePanel *)((char *)this + 0x10))->sub_101aa0a0(0x4b0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10174b80 size=0x7a
 #include "VCharWizardUI.h"
 

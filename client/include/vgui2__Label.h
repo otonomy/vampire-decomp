@@ -11,8 +11,12 @@ class Label : public vgui2::Panel
 {
 public:
 	// moved from vgui2::Panel (class-sizes push-down)
-	void *m_p58;
-	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
+	void *m_p58;	// 0x58
+	union { int m_unk5c[1]; char *m_psz5c; };
+	int m_unk60;
+	int m_unk64;
+	int m_unk68;
+	int m_unk6c;
 	int m_i70;
 	int m_i74;
 	int m_unk78;
@@ -24,17 +28,21 @@ public:
 	char m_c8a;
 	char m_c8b;
 	int m_unk8c;
-	int m_unk90;
-	int m_i94;
-	int m_i98;
+	// colors (4 bytes each, zeroed byte by byte by their constructor)
+	struct LColor { unsigned char c[4]; LColor() { c[0] = 0; c[1] = 0; c[2] = 0; c[3] = 0; } };
+	LColor _disabledFgColor1;	// 0x90
+	LColor _disabledFgColor2;	// 0x94
+	LColor _associateColor;	// 0x98
 	char m_pad009c[0xa4 - 0x9c];
 	Panel *m_pA4;
 	struct ISubA8 *m_pA8;
-	struct ISubAC *m_pAC;
-	int m_unkb0[(0xb8 - 0xb0) / 4];
+	short m_sAC;
+	LColor m_colorAE;	// 0xae
+	int m_unkb4;
 	Label(vgui2::Panel *, const char *, const char *);
 	void sub_101aa230(void *);
 	void sub_101b2610();
+	void sub_101b24a0(bool state);	// slot 46 (SetEnabled): forwards to Panel's 0x101ab220; the vtable slot is still declared int vfunc46(int)
 	void sub_101b2f70(int);
 	void sub_101b2160(const char *);
 	void sub_101a9920(int *, int *);

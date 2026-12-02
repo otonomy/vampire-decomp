@@ -7,12 +7,53 @@ class IPhysicsObject;
 struct C_InterpData;
 struct CGameTrace;
 
-class C_BaseEntity : public IClientEntity
+#include "CMouthInfo.h"
+extern "C" void __stdcall sub_10001000(void *, int, int, void *);
+void sub_1009dd60();
+struct V10120720 { void sub_10120720(); };
+struct V100430c0 { void sub_100430c0(); };
+struct VecA { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_100a33d0(int, int); void init() { sub_100a33d0(0,0); m_size = 0; m_ptr = m_mem; } };
+struct VecB { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_100a3410(int, int); void init() { sub_100a3410(0,0); m_size = 0; m_ptr = m_mem; } };
+struct HH { int m_Index; HH() { m_Index = -1; } };
+class __declspec(novtable) CBaseEntityHead : public IClientEntity
+{
+public:
+#define F(T,off) (*(T*)((char*)this+(off)))
+#define H(off) ((HH*)((char*)this+(off)))->HH::HH()
+	CBaseEntityHead()
+	{
+	H(0x98);
+	((V10120720*)((char*)this+0xcc))->sub_10120720();
+	H(0xe4);
+	sub_10001000((char*)this+0x108, 8, 4, (void*)sub_1009dd60);
+	{ CMouthInfo mouth; F(void*,0xfc) = *(void**)&mouth; }
+	F(int,0x128) = 0;
+	((VecA*)((char*)this+0x130))->init();
+	((VecB*)((char*)this+0x168))->init();
+	H(0x188);
+	((V100430c0*)((char*)this+0x190))->sub_100430c0();
+	H(0x208); H(0x210); H(0x214); H(0x218); H(0x21c); H(0x220);
+	H(0x3e4); H(0x408);
+	}
+#undef F
+#undef H
+};
+
+class C_BaseEntity : public CBaseEntityHead
 {
 public:
 	C_BaseEntity();
+	void sub_1011d5b0();
+	void sub_100a2410(int f);
+	void sub_1011ac00();
+	void sub_1011abe0();
+	void sub_1011abf0();
+	void sub_1011ac10();
+	void sub_1011abc0();
+	void sub_100a2da0();
 	bool sub_100a1ef0(float flTime, C_InterpData **ppPrev, C_InterpData **ppCur);
 	bool sub_1011c5c0();
+	void sub_1009deb0();
 	void sub_1009e150();
 	void sub_1009f0d0();	// DestroyModelInstance: frees the model instance handle (unsigned short at +0x164)
 	void sub_1011b9a0();
@@ -260,6 +301,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc106();
 	virtual int vfunc107(int);
 	virtual int vfunc108();
+	void sub_1002a3e0(Vector *forward, Vector *right, Vector *up);
 	virtual char * vfunc109();
 	virtual int vfunc110(int);
 	virtual void vfunc111();

@@ -46,7 +46,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual Beam_t *vfunc16(BeamInfoV *);
 	virtual void vfunc17(int type, Vector &start, Vector &end, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b);
 	virtual void vfunc18(BeamInfo_t &beamInfo);
-	virtual void vfunc19();
+	virtual void vfunc19(int startEnt, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float r, float g, float b, float brightness);
 	virtual Beam_t *vfunc20(struct InfoView101942b0 *info);
 	void sub_10194830(Beam_t *pBeam, float frametime);
 	bool sub_10195d00(Beam_t *pBeam);

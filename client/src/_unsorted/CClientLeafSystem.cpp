@@ -156,6 +156,29 @@ void CClientLeafSystem::vfunc7(int idx, unsigned int *a, unsigned int *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d1f10 size=0x50
+#include "CClientLeafSystem.h"
+#include "CUtlLinkedList12S.h"
+
+// stand-in for the proposed header member: CUtlLinkedList12S m_Shadows at +0x3c (header_patch.md)
+struct LeafSystemView100d1f10
+{
+	char m_pad[0x3c];
+	CUtlLinkedList12S m_Shadows;
+};
+
+// TARGET: CClientLeafSystem::vfunc17
+unsigned short CClientLeafSystem::vfunc17(unsigned short userId)
+{
+	unsigned short idx = ((LeafSystemView100d1f10 *)this)->m_Shadows.sub_100d3970(false);
+	((LeafSystemView100d1f10 *)this)->m_Shadows.sub_100d3830(0xffff, idx);
+	((LeafSystemView100d1f10 *)this)->m_Shadows.InternalElement(idx).m_a2 = userId;
+	((LeafSystemView100d1f10 *)this)->m_Shadows.InternalElement(idx).m_a0 = 0xffff;
+	((LeafSystemView100d1f10 *)this)->m_Shadows.InternalElement(idx).m_a4 = 0;
+	return idx;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d1f60 size=0xaa
 #include "CClientLeafSystem.h"
 #include "CUtlLinkedList12S.h"
@@ -225,6 +248,45 @@ void CClientLeafSystem::vfunc19(unsigned short elem, const Vector &origin, const
 	ray.m_IsSwept = true;
 	CShadowLeafEnum e;
 	((ILeafQuery *)engine->vfunc87())->EnumerateLeavesAlongRay(ray, &e, elem);
+}
+// END FUNCTION
+
+// FUNCTION: 0x100d2490 size=0xc2
+template <class T> __forceinline T pcd_stage(T x) { return x; }
+struct LeafEnumV { virtual bool Enum(unsigned short leaf); };
+struct LLeaf { unsigned short m_0; unsigned short m_id; int m_tag; int m_8; };
+struct LInfo { unsigned short m_leaf; unsigned short m_2; };
+struct LNode { LInfo m_Element; unsigned short m_prev; unsigned short m_next; };
+struct LNodeList {
+	LNode *m_pMemory;
+	LInfo &Element(int i) { return m_pMemory[i].m_Element; }
+	int Next(int i) { return m_pMemory[i].m_next; }
+};
+struct CLSView {
+	char pad0[0x3c]; LLeaf *m_pLeaves;
+	char pad1[0x98 - 0x40]; LNodeList m_Nodes;
+	char pad2[0xd4 - 0x9c]; unsigned short *(__cdecl *m_pfnGetHead)(int);
+	int pad3; int m_enumTag;
+};
+// TARGET: sub_100d2490
+void __fastcall sub_100d2490(CLSView *s, int edx, int nCount, int *pHandles, LeafEnumV *e)
+{
+	if (!nCount)
+		return;
+	s->m_enumTag += 1;
+	for (long i = 0; i < nCount; i++) {
+		int h = *(pHandles + i);
+		unsigned short idx; idx = *s->m_pfnGetHead(h);
+		while (0xffff != idx) {
+			LLeaf &l = *(s->m_pLeaves + pcd_stage(s->m_Nodes.Element(idx).m_leaf));
+			if (l.m_tag != s->m_enumTag) {
+				if (!e->Enum(l.m_id))
+					return;
+				int t0; t0 = s->m_enumTag; l.m_tag = t0;
+			}
+			idx = s->m_Nodes.Next(idx);
+		}
+	}
 }
 // END FUNCTION
 

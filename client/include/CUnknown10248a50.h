@@ -25,6 +25,7 @@ public:
 	bool sub_10127c90(const char *pszFile, IFileSys *pFileSys, const char *pszPathID, bool bRefresh);	// "LoadFromFile"-like (stub 0x100108b6)
 	bool sub_10127f20(int unused, const char *pszBuffer, int a);	// "RecursiveLoadFromBuffer"-like (ret 0xc): parses the text with the cursor taken by address: for each token a node is made (a new node linked after the previous one, or this node renamed on the first round: its name freed and sub_10247cf0 stores the new one); a following '{' hands the cursor and a to sub_10248510; true at the end of the text
 	void sub_101283c0(int pNext);	// stores the argument at +0x10 (the link to the next node)
+	void sub_10127a90(const CUnknown10248a50 *pSrc);	// KeyValues::RecursiveCopyKeyValues (loop over m_pPeer)
 		// copies the node, its children and its peers from pSrc into this node (stub 0x10011153)
 		// the jump stub of sub_10247e40, as its own recursion calls it
 	void sub_101279a0(const char *pszName);	// stub 0x10013958: sets the node's name

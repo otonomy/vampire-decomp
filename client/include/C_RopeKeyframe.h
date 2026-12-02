@@ -37,7 +37,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     bool m_b410;
     char m_b411;
     short m_n412;
-    unsigned int m_LockedPoints[1];	// 0x414 (SDK m_LinksTouchingSomething, a CBitVec)
+    struct CBitVec32 { CBitVec32() { m_Ints[0] = 0; } unsigned int &operator[](int i) { return m_Ints[i]; } unsigned int m_Ints[1]; } m_LockedPoints;	// 0x414 (SDK m_LinksTouchingSomething, a CBitVec)
     int m_nLinksTouchingSomething;	// 0x418
     bool m_bApplyWind;
     char m_b41d;
@@ -47,7 +47,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     bool m_bPrevEndPointPos[2];
     short m_n42a;
     Vector m_vPrevEndPointPos[2];
-    char m_pad0444[0x44c - 0x444];
+    int m_unk444;
+    int m_unk448;
     unsigned int m_RopeFlags;
     char m_pad0450[0x458 - 0x450];
     CRopePhysics<10> m_RopePhysics;	// 0x458
@@ -59,13 +60,16 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     unsigned char m_nSubdivs;
     char m_pad06c9[0x6d8 - 0x6c9];
     int m_fLockedPoints;
-    char m_pad06dc[0x6f0 - 0x6dc];
+    char m_pad06dc[0x6e0 - 0x6dc];
+    CPhysicsDelegate m_PhysicsDelegate;	// 0x6e0
+    void *m_pMaterial;	// 0x6e8
+    int m_unk6ec;
     Vector m_vForce;
     float m_flCurWindTime;
     float m_flWindDuration;
     float m_flTimeToNextGust;	// 0x704
     Vector m_vWindDir;
-    char m_pad0714[0x720 - 0x714];
+    Vector m_vColorMod;	// 0x714
     int m_nLastFrame;	// 0x720: engine slot 44 frame count of the last think
     int m_unk724;
 };

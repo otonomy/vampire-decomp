@@ -5,6 +5,7 @@
 #include "Vector.h"
 #include "QAngle.h"
 #include "matrix3x4_t.h"
+#include "CBaseHandle.h"
 
 struct CBoneAccessor	// Source's bone accessor: the entity, its bone matrices and the readable / writable bone masks
 {
@@ -36,5 +37,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     QAngle m_ragAngles[30];	// 0x8f8
     int m_elementCount;	// 0xa60
     int m_boneIndex[30];	// 0xa64
-    // ends at 0xadc on purpose: the matched C_ServerRagdoll::vfunc37 views +0xae0 / +0xae4 past sizeof(C_ServerRagdoll); +0xae4 m_flBlendWeight, +0xae8 the blend sequence
+    CBaseHandle m_hUnragdoll;	// 0xadc (SDK: CNetworkVar(CHandle<C_BaseAnimating>, m_hUnragdoll); its ctor's -1 store comes before the vtables)
+    float m_flBlendWeight;	// 0xae0
+    float m_flBlendWeightCurrent;	// 0xae4 (vfunc37: Approach(m_flBlendWeight, m_flBlendWeightCurrent, frametime * 5))
+    int m_nOverlaySequence;	// 0xae8
+    int m_unkaec;	// 0xaec (the factory allocates 0xaf0)
 };

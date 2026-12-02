@@ -43,6 +43,53 @@ vgui2::TreeView *pcd_emit_101bc700(const vgui2::TreeView &other) { return new vg
 // TARGET: ??_GTreeView@vgui2@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x101bc720 size=0xc0
+#include "vgui2__TreeView.h"
+#include "CUtlLinkedList12.h"
+#include "CUtlVectorDel4.h"
+extern "C" __declspec(dllimport) void Plat_Free(void *);
+struct TVViewD {
+	char pad0[0x78];
+	CUtlLinkedList12 m_list;
+};
+vgui2::TreeView::~TreeView()
+{
+	delete *(vgui2::Panel **)((char *)this + 0x5c);
+	delete (vgui2::Panel *)m_p58;
+	if (m_pTree68)
+	{
+		if (m_bTree64)
+		{
+			delete m_pTree68;
+		}
+	}
+	CUtlLinkedList12 &l = ((TVViewD *)this)->m_list;
+	if (l.m_NumAlloced)
+	{
+		int next = -1;
+		for (int i = l.m_NumAlloced - 1; i >= 0; --i)
+		{
+			l.m_pMemory[i].m_Next = next;
+			l.m_pMemory[i].m_Previous = i;
+			next = i;
+		}
+		l.m_FirstFree = 0;
+		l.m_Head = -1;
+		l.m_Tail = -1;
+		l.m_ElementCount = 0;
+	}
+	if (l.m_growSize != -1)
+	{
+		if (l.m_pMemory)
+		{
+			Plat_Free(l.m_pMemory);
+			l.m_pMemory = 0;
+		}
+		l.m_allocationCount = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bc7f0 size=0x62
 #include "vgui2__TreeView.h"
 

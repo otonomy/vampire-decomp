@@ -18,18 +18,20 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc16();
 	virtual void OnDataChanged(int updateType);
 	void sub_10031d80();	// UpdateLightingRamp
-	char m_pad046c[0x470 - 0x46c];
+	float m_SpreadSpeed;	// 0x46c
 	float m_Speed;		// 0x470
-	int m_unk474;
-	int m_unk478;
+	float m_StartSize;	// 0x474
+	float m_EndSize;	// 0x478
 	float m_Rate;		// 0x47c
 	float m_JetLength;	// 0x480
-	int m_unk484;
+	int m_bEmit;		// 0x484
 	int m_nType;		// 0x488
 	bool m_bFaceLeft;	// 0x48c
 	Vector m_vLastRampUpdatePos;	// 0x490
 	QAngle m_vLastRampUpdateAngles;	// 0x49c
 	float m_Lifetime;	// 0x4a8
 	Vector m_Ramps[5];	// 0x4ac
-	char m_pad04e8[0x4f8 - 0x4e8];
+	CParticleMgr *m_pParticleMgr;	// 0x4e8
+	unsigned char m_MaterialHandle;	// 0x4ec
+	struct TimedEvent { float m_TimeBetweenEvents; float m_fNextEvent; TimedEvent() { m_TimeBetweenEvents = -1; m_fNextEvent = 0; } } m_ParticleSpawn;	// 0x4f0
 };

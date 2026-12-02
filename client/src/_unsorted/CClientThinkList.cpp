@@ -1,6 +1,20 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100cfd10 size=0x66
+#define CCLIENTTHINKLIST_DATA
+#include "CClientThinkList.h"
+
+extern void sub_100d0480();
+
+CClientThinkList::CClientThinkList()
+{
+	int &lf = *(int *)&m_unk20.m_LessFunc;
+	if (lf == 0)
+		lf = (int)sub_100d0480;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cfd80 size=0x1
 #include "CClientThinkList.h"
 void CClientThinkList::vfunc2()

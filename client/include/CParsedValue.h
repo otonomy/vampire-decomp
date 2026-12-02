@@ -16,6 +16,8 @@ public:
 	void sub_101615d0(CVStatKV *pKV, const char *pszKey);	// stub 0x1000f5fb: loads the value from the key of the node (GetString(key, ""), lowercased by sub_10203d60) and parses it with sub_102059a0 (ret 8)
 	void sub_10161600(const char *psz);	// stub 0x1000ded6: parses the text: empty clears (-1); a number or "-..." is a plain number; a stat name (sub_10204570) is a block or a named index; "ObfuscateCanInc" is the function sub_101467b0; else the number -1
 	void sub_101616b0(void *pCtx, const char *psz);	// the same parse without the empty test, the fallback being sub_102025f0(pCtx, psz)
+	void sub_101615b0(int index);	// named index setter: m_type = 2, m_data[0] = index
+	void sub_101615c0(void *pfn);	// function setter: m_type = 3, m_data[0] = pfn
 };
 
 char *sub_1015fb60(const char *psz);	// copies psz into one of two 256 byte global buffers and lowercases it (cdecl, returns the buffer)

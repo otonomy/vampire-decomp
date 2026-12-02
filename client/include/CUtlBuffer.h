@@ -30,5 +30,6 @@ public:
 		// CheckPut (stub 0x10005583)	// makes room for nSize more bytes at the write cursor (stub 0x10005583), false when the buffer cannot take them
 	void sub_1013ce90(const char *pFmt, char *list);
 	bool sub_1013cf00(int nSize);	// CheckPut
+	void sub_1013cfa0(int type, int offset);	// SeekPut: 0 head, 1 current, 2 tail (m_nPut = m_nSize - offset)
 	void sub_1013ce20(const void *pMem, int nSize);	// copies nSize bytes to the write cursor and moves the cursor past them, when sub_10005583(nSize) holds
 };

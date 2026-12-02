@@ -45,7 +45,10 @@ struct CMovePlayerView	// CGameMovement::m_pPlayer: the "mv" (CMoveData-like) re
 
 struct CMoveFlagsView	// the same object as CMoveDataView, data side
 {
-	char m_pad0000[0x18c];
+	char m_pad0000[0x154];
+	Vector m_vecBaseVelocity;	// 0x154
+	float m_flGravity;	// 0x160: the entity's gravity scale (0 = 1.0f)
+	char m_pad0164[0x18c - 0x164];
 	float m_fl018C;	// 0x18c: eye height offset added to the origin z for the probe point (0x101200c0)
 	char m_pad0190[0x360 - 0x190];
 	int m_n0360;	// 0x360: cleared after a ladder mount / jump off (vfunc20)
@@ -57,7 +60,9 @@ struct CMoveFlagsView	// the same object as CMoveDataView, data side
 	int m_n03EC;
 	char m_pad03f0[0x1488 - 0x3f0];
 	float m_fl1488;		// 0x1488: the punch-angle decay scale (CBaseCombatCharacter::m_flFrenzyRate)
-	char m_pad148c[0x1edc - 0x148c];
+	char m_pad148c[0x199c - 0x148c];
+	float m_fl199C;	// 0x199c: gravity is skipped while it is set
+	char m_pad19a0[0x1edc - 0x19a0];
 	char m_b1edc;	// 0x1edc: copied by 0x10126cb0 into GetEyeOffset's second argument
 	char m_bDucked;	// 0x1edd: picks the ducked hulls (0x10126cb0 sets it to 1 during the unduck)
 	char m_b1ede;	// 0x1ede

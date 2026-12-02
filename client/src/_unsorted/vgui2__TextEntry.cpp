@@ -169,6 +169,45 @@ int vgui2::TextEntry::vfunc137(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101acf10 size=0x131
+#include "vgui2__TextEntry.h"
+struct IVInput_101acf10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual bool v5(int); virtual void v6(); virtual bool v7(int); virtual void v8(); virtual void v9(); virtual bool v10(int); };
+struct IVSurface_101acf10 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual int v63(int); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(int *, int *); };
+IVInput_101acf10 *sub_101ac8b0();
+IVSurface_101acf10 *sub_101ac8d0();
+struct TEView_101acf10 { char pad[0xb0]; char m_b0b0; char pad2[0x124 - 0xb1]; int m_font; };
+void vgui2::TextEntry::vfunc81()
+{
+	TEView_101acf10 *v = (TEView_101acf10 *)this;
+	if (v->m_b0b0) {
+		vfunc157();
+		v->m_b0b0 = 0;
+	}
+	bool mouseRightClicked = sub_101ac8b0()->v5(1);
+	bool mouseRightUp = sub_101ac8b0()->v10(1);
+	bool mouseRightDown = sub_101ac8b0()->v7(1);
+	if (mouseRightClicked || mouseRightDown || mouseRightUp) {
+		int start, end;
+		if (vfunc158((int)&start, (int)&end)) {
+			int startX, startY;
+			vfunc159(start, &startX, &startY);
+			int endX, endY;
+			vfunc159(end, &endX, &endY);
+			int cursorY, cursorX;
+			sub_101ac8d0()->v72(&cursorX, &cursorY);
+			vfunc27(&cursorX, &cursorY);
+			if ((startX < cursorX) && (endX > cursorX)) {
+				endY += sub_101ac8d0()->v63(v->m_font);
+				if ((startY < cursorY) && (endY > cursorY))
+					return;
+			}
+		}
+	}
+	vfunc124();
+	vfunc5();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ad120 size=0x23f
 #include "vgui2__TextEntry.h"
 
@@ -345,6 +384,72 @@ int vgui2::TextEntry::vfunc133(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ad5b0 size=0x157
+#include "vgui2__TextEntry.h"
+
+int sub_101ad550(int font, char ch);
+
+template <class T> struct DarY
+{
+	int _count;
+	int _capacity;
+	T *_data;
+	int getCount() { return _count; }
+	T getAt(int index)
+	{
+		if (index < 0 || index >= _count)
+			return 0;
+		return _data[index];
+	}
+};
+
+struct TextEntryMem159
+{
+	char m_pad0[0x58];
+	DarY<char> m_text;	// 0x58
+	DarY<int> m_lines;	// 0x64
+	char m_pad70[5];
+	char m_75;
+	char m_pad76[0x89 - 0x76];
+	char m_89;
+	char m_pad8a[0xa4 - 0x8a];
+	int m_a4;
+	char m_padA8[0x124 - 0xa8];
+	int m_font;	// 0x124
+};
+
+// TARGET: vgui2::TextEntry::vfunc159
+void vgui2::TextEntry::vfunc159(int cursorPos, int *cx, int *cy)
+{
+	TextEntryMem159 *m = (TextEntryMem159 *)this;
+	int yStart = vfunc162();
+	int x = 3, y = yStart;
+	m->m_a4 = 0;
+	int lineBreakIndexIndex = 0;
+	for (int i = vfunc172(&lineBreakIndexIndex); i < m->m_text.getCount(); i++) {
+		char ch = m->m_text.getAt(i);
+		if (vfunc164(ch, (int)&i, (int)&x, (int)&y))
+			continue;
+		if (m->m_89)
+			ch = '*';
+		if (cursorPos == i) {
+			if (!m->m_75) {
+				if (m->m_lines.getAt(lineBreakIndexIndex) == i)
+					vfunc161(&x, &y);
+			}
+			break;
+		}
+		if (m->m_lines.getAt(lineBreakIndexIndex) == i) {
+			vfunc161(&x, &y);
+			lineBreakIndexIndex++;
+		}
+		x += sub_101ad550(m->m_font, ch);
+	}
+	*cx = x;
+	*cy = y;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ad710 size=0x22f
 #include "vgui2__TextEntry.h"
 
@@ -447,6 +552,60 @@ int vgui2::TextEntry::vfunc160(int cx, int cy)
 		x += wide;
 	}
 	return i;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ad940 size=0x10b
+#include "vgui2__TextEntry.h"
+extern int (*g_101e31cc)(int);
+int sub_101ac8d0();
+int sub_101ad550(int, char);
+#define VV(n) virtual void v##n();
+class ISurfaceY
+{
+public:
+	VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+	virtual void SetColor(int);
+	VV(11)
+	virtual void DrawFilledRect(int, int, int, int);
+	VV(13) VV(14) VV(15) VV(16) VV(17)
+	virtual void SetTextColor(int);
+	VV(19)
+	virtual void SetTextPos(int, int);
+	VV(21)
+	virtual void DrawChar(short);
+	VV(23) VV(24) VV(25) VV(26) VV(27) VV(28) VV(29) VV(30) VV(31) VV(32) VV(33) VV(34) VV(35) VV(36) VV(37) VV(38) VV(39)
+	VV(40) VV(41) VV(42) VV(43) VV(44) VV(45) VV(46) VV(47) VV(48) VV(49)
+	VV(50) VV(51) VV(52) VV(53) VV(54) VV(55) VV(56) VV(57) VV(58) VV(59)
+	VV(60) VV(61) VV(62)
+	virtual int GetFontTall(int);
+};
+#define surface() ((ISurfaceY *)sub_101ac8d0())
+
+// TARGET: vgui2::TextEntry::vfunc153
+int vgui2::TextEntry::vfunc153(char ch, int font, int index, int x, int y)
+{
+	int charWide = sub_101ad550(font, ch);
+	int fontTall = surface()->GetFontTall(font);
+	if (g_101e31cc((unsigned char)ch))
+	{
+		int selection0 = -1, selection1 = -1;
+		vfunc158((int)&selection0, (int)&selection1);
+		if (index >= selection0 && index < selection1)
+		{
+			surface()->SetColor(*(int *)((char *)this + 0xc4));
+			surface()->DrawFilledRect(x, y, x + charWide, y + 1 + fontTall);
+			surface()->SetTextColor(*(int *)((char *)this + 0xc8));
+		}
+		else
+		{
+			surface()->SetTextColor(*(int *)((char *)this + 0xd5));
+		}
+		surface()->SetTextPos(x, y);
+		surface()->DrawChar(ch);
+		return charWide;
+	}
+	return 0;
 }
 // END FUNCTION
 
@@ -1694,6 +1853,68 @@ int vgui2::TextEntry::vfunc111()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101afc30 size=0x60
+#include "vgui2__TextEntry.h"
+
+int vgui2::TextEntry::sub_101afbf0()
+{
+	int count = *(int *)((char *)this + 0x64);
+	int i;
+	for (i = 0; i < count; i++)
+	{
+		int v = (i >= 0 && i < *(int *)((char *)this + 0x64)) ? (*(int **)((char *)this + 0x6c))[i] : 0;
+		if (*(int *)((char *)this + 0x70) < v)
+			break;
+	}
+	if (*((char *)this + 0x75) && *(int *)((char *)this + 0x70) != *(int *)((char *)this + 0x58))
+		i--;
+	return i;
+}
+
+// TARGET: vgui2::TextEntry::vfunc112
+void vgui2::TextEntry::vfunc112()
+{
+	vfunc165();
+	if (*((char *)this + 0x74))
+	{
+		if (sub_101afbf0() - 1 == 0)
+		{
+			*((char *)this + 0x75) = 1;
+			return;
+		}
+		(*(int *)((char *)this + 0x70))--;
+	}
+	int cx, cy;
+	vfunc159(*(int *)((char *)this + 0x70), &cx, &cy);
+	vfunc136(sub_101afbf0() - 1, cx);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101afc90 size=0x85
+#include "vgui2__TextEntry.h"
+// TARGET: vgui2::TextEntry::vfunc113
+void vgui2::TextEntry::vfunc113()
+{
+	vfunc165();
+	if (((char *)&m_i74)[0])
+	{
+		m_i70--;
+		if (m_i70 < 0)
+			m_i70 = 0;
+	}
+	int cx, cy;
+	vfunc159(m_i70, &cx, &cy);
+	((void (__stdcall *)(int, int))(*(void ***)this)[136])(sub_101afbf0() + 1, cx);
+	if (!((char *)&m_i74)[1] && ((char *)&m_i74)[0])
+	{
+		m_i70++;
+		if (m_i70 > *(int *)((char *)this + 0x58))
+			m_i70 = *(int *)((char *)this + 0x58);
+	}
+	vfunc150();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101afd20 size=0x49
 #include "vgui2__TextEntry.h"
 struct SurfView63 {
@@ -2398,6 +2619,33 @@ bool vgui2::TextEntry::vfunc164(int a1, int a2, int a3, int a4)
 		int *p = (int *)a2;
 		*p = vfunc171((char *)this + 0x58, *p, a3, a4);
 		return true;
+	}
+	return false;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101b1090 size=0x46
+#include "vgui2__TextEntry.h"
+struct TEVec
+{
+	int m_count; int m4; char *m_pData;
+	char Get(int i)
+	{
+		if (i >= 0 && i < m_count)
+			return m_pData[i];
+		return 0;
+	}
+};
+bool vgui2::TextEntry::vfunc163(void *pText, int *pIndex)
+{
+	if (*((char *)this + 0x8b))
+	{
+		TEVec *v = (TEVec *)((char *)this + 0x58);
+		if (v->Get(*pIndex) == 1)
+		{
+			*pIndex = vfunc171(v, *pIndex, 0, 0);
+			return true;
+		}
 	}
 	return false;
 }

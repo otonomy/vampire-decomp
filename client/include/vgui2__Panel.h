@@ -57,7 +57,9 @@ public:
 	void sub_101a9950(int, int, int, int);
 	void sub_101ab0d0(int *wide, int *tall);
 	void sub_101ab4e0(int);
-	  
+	void sub_101ac6f0(const char *text);
+	void sub_101ac790();
+	void sub_101ac7e0();
 	 
 	   
 	void sub_101aaaa0(int);
@@ -91,7 +93,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc21(int);
 	virtual int vfunc22();
 	virtual void vfunc23(void *, void *, void *);
-	virtual int vfunc24(int, int, int);
+	virtual void vfunc24(int, int, float);	// PostMessage(target, message, delay)
 	virtual bool vfunc25(int, int);
 	virtual void vfunc26(int *, int *);
 	virtual void vfunc27(int *, int *);
@@ -105,14 +107,14 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc35();
 	virtual int vfunc36();
 	virtual Panel *vfunc37(int);
-	virtual vgui2::Panel *vfunc38(int, int);
+	virtual vgui2::Panel *vfunc38(int, bool);
 	virtual bool vfunc39(char);
 	virtual bool vfunc40();
 	virtual void vfunc41(int);
 	virtual void vfunc42(Panel *);
-	virtual int vfunc43(void *);
+	virtual void vfunc43(void *);
 	virtual bool vfunc44(int, int);
-	virtual void vfunc45();
+	virtual void vfunc45(int childName, void *message);
 	virtual int vfunc46(int);
 	virtual bool vfunc47();
 	virtual int vfunc48();

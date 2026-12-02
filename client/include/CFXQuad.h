@@ -5,19 +5,13 @@
 #include "CClientSideEffect.h"
 #include "Vector.h"
 
-class CFXQuad : public CClientSideEffect
+struct FXQuadData_t
 {
-public:
-	CFXQuad *sub_100e5c70(const int *p);
-	virtual ~CFXQuad();
-public:	// vtable-slot layer (2026-11-22), from the game's vtables
-	// the base slots the game's vtable fills with CFXQuad's own function
-	virtual void vfunc1(double frametime);	// Draw (overrides CClientSideEffect::vfunc1(double))
-	virtual bool vfunc3();
-	virtual void vfunc4();
-	// the slots CFXQuad adds to its base's vtable: 5-5, vfuncK at slot K
-	virtual void vfunc5(double frametime);	// Update
-	char m_pad0004[0xc - 0x4];
+	FXQuadData_t()
+	{
+		m_flA = m_flB = 0;
+		m_uiFlags = 0;
+	}
 	unsigned int m_uiFlags;	// 0x0c (1 bias scale, 2 bias alpha)
 	void *m_pMaterial;	// 0x10
 	Vector m_vecOrigin;	// 0x14
@@ -33,4 +27,21 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	float m_flDeltaYaw;	// 0x54
 	float m_flScaleBias;	// 0x58
 	float m_flAlphaBias;	// 0x5c
+};
+
+class CFXQuad : public CClientSideEffect
+{
+public:
+	CFXQuad(const FXQuadData_t &data);
+	CFXQuad *sub_100e5c70(const int *p);	// the same address as 0x100d9600 calls it
+	virtual ~CFXQuad();
+public:	// vtable-slot layer (2026-11-22), from the game's vtables
+	// the base slots the game's vtable fills with CFXQuad's own function
+	virtual void vfunc1(double frametime);	// Draw (overrides CClientSideEffect::vfunc1(double))
+	virtual bool vfunc3();
+	virtual void vfunc4();
+	// the slots CFXQuad adds to its base's vtable: 5-5, vfuncK at slot K
+	virtual void vfunc5(double frametime);	// Update
+	char m_pad0004[0xc - 0x4];
+	FXQuadData_t m_FXData;	// 0x0c
 };

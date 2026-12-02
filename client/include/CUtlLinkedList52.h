@@ -24,4 +24,5 @@ public:
 	Node *m_pElements;	// 0x18 (debug pointer)
 
 	void sub_100d3600(unsigned short before, unsigned short node);	// LinkBefore
+	unsigned short sub_100d3710(bool multilist);	// Alloc
 };

@@ -1,6 +1,18 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10125710 size=0x51
+#include "C_ServerRagdoll.h"
+// TARGET: ??0C_ServerRagdoll@@QAE@XZ
+C_ServerRagdoll::C_ServerRagdoll()
+{
+	m_elementCount = 0;
+	m_flBlendWeight = 0.0f;
+	m_flBlendWeightCurrent = 0.0f;
+	m_nOverlaySequence = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10125770 size=0x1e
 #include "C_ServerRagdoll.h"
 
@@ -110,13 +122,11 @@ void C_ServerRagdoll::GetRenderBoundsWorldspace(Vector &mins, Vector &maxs)
 #include "CGlobalVarsBase.h"
 #include "C_ServerRagdoll.h"
 float sub_1010c2e0(float target, float value, float speed);
-struct RagView : public C_ServerRagdoll { char pad[0xae0 - sizeof(C_ServerRagdoll)]; float m_fae0; float m_fae4; };
 // TARGET: C_ServerRagdoll::vfunc37
 void C_ServerRagdoll::vfunc37()
 {
     C_BaseAnimating::vfunc37();
-    RagView *r = (RagView *)this;
-    r->m_fae4 = sub_1010c2e0(r->m_fae0, r->m_fae4, gpGlobals->frametime * 5.0f);
+    m_flBlendWeightCurrent = sub_1010c2e0(m_flBlendWeight, m_flBlendWeightCurrent, gpGlobals->frametime * 5.0f);
 }
 // END FUNCTION
 
@@ -174,14 +184,6 @@ bool sub_1008b180(StudioHdr *pHdr, int iBone, CBoneAccessor *pAccessor);
 void sub_1010a570(const Quaternion &q, matrix3x4_t &matrix);
 void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);
 
-// the blend members behind C_ServerRagdoll's declared ones (C_ServerRagdoll::vfunc37's matched source views +0xae0 / +0xae4 from sizeof(C_ServerRagdoll))
-struct C_ServerRagdollBlendView : public C_ServerRagdoll
-{
-	int m_unkadc;
-	float m_unkae0;
-	float m_flBlendWeight;	// 0xae4
-	int m_iBlendSequence;	// 0xae8
-};
 
 void C_ServerRagdoll::vfunc123(const Vector *pos, const Quaternion *q, const matrix3x4_t &cameraTransform, const StudioBoneMask *pBoneComputed)
 {
@@ -194,10 +196,9 @@ void C_ServerRagdoll::vfunc123(const Vector *pos, const Quaternion *q, const mat
 	memset(boneSimulated, 0, sizeof(boneSimulated));
 	StudioBone *pbones = hdr->Bone(0);
 
-	C_ServerRagdollBlendView *pThis = (C_ServerRagdollBlendView *)this;
 	StudioSeqDesc *pSeqDesc = 0;
-	if (pThis->m_iBlendSequence >= 0 && pThis->m_iBlendSequence < hdr->m_nLocalSeq)
-		pSeqDesc = hdr->pSeqdesc(pThis->m_iBlendSequence);
+	if (m_nOverlaySequence >= 0 && m_nOverlaySequence < hdr->m_nLocalSeq)
+		pSeqDesc = hdr->pSeqdesc(m_nOverlaySequence);
 
 	int i;
 	for (i = 0; i < m_elementCount; i++)
@@ -207,7 +208,7 @@ void C_ServerRagdoll::vfunc123(const Vector *pos, const Quaternion *q, const mat
 		{
 			matrix3x4_t &matrix = m_BoneAccessor.m_pBones[index];
 			boneSimulated[index] = true;
-			if (pThis->m_flBlendWeight != 0.0f && pSeqDesc && pSeqDesc->weight(index) != 0.0f)
+			if (m_flBlendWeightCurrent != 0.0f && pSeqDesc && pSeqDesc->weight(index) != 0.0f)
 			{
 				boneSimulated[index] = false;
 				continue;

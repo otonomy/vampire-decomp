@@ -3,6 +3,9 @@
 // the destructor is slot 8 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "C_BaseAnimating.h"
+#include "utlvector.h"
+
+class CTextConsoleProxy;
 
 class C_BaseTerminal : public C_BaseAnimating
 {
@@ -16,11 +19,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc25(int);
 	virtual void vfunc29(char);
 	char m_pad0014[0x790 - 0x14];
-	void *m_pMem;
-	int m_alloc;
-	int m_grow;
-	int m_size;
-	void *m_pElements;
+	CUtlVector<CTextConsoleProxy *> m_Consoles;	// 0x790: the consoles showing this terminal (CTextConsoleProxy::sub_100c8580 adds, sub_100c8670 removes)
 	void *m_pTexture;
 	bool m_b7a8;
 	char m_pad07a9[0x7ac - 0x7a9];

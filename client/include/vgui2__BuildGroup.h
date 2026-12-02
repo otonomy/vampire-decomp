@@ -42,7 +42,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual int vfunc16(int);
     virtual bool vfunc17();
     virtual void vfunc18();
-    virtual void vfunc19();
+    virtual void vfunc19(int x, int y, Panel *panel);
     virtual void vfunc20(int, int);
     virtual void vfunc21();
     virtual int vfunc22(Panel *);
@@ -54,12 +54,13 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	Panel *sub_101c26d0(int, int, int);
 	Panel *sub_101c2770(KeyValues *, int, int);
 	void sub_101c2860(char *, Panel *);
+	void sub_101c2310(Panel *);
 	int m_unk4; int m_unk8; int m_unkc;
 	int m_n10; int m_n14; int m_n18; int m_unk1c; int m_n20;
 	union { int m_unk24; bool m_bDragging; }; int m_unk28; int m_unk2c; int m_unk30; int m_unk34; int m_unk38; union { int m_unk3c; Panel *m_pCurrentPanel; };
 	CUtlVector<Panel *> m_Panels;
 	int m_unk54; union { int m_unk58; Panel *m_pBuildDialog; }; union { int m_unk5c; Panel *m_pParent; }; int m_unk60;
-	CUtlVector<Panel *> m_Controls;
+	CUtlVector<PHandle> m_Controls;
 	CUtlVector<int> m_DeltaX;	// 0x78
 	CUtlVector<int> m_DeltaY;	// 0x8c
 	Panel *m_RulerNumber[4];	// 0xa0

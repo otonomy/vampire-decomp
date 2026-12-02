@@ -3,6 +3,7 @@
 // the destructor is slot 20 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "vgui2__Button.h"
+#include "BitmapImage.h"
 
 class CBitmapButton : public vgui2::Button
 {
@@ -14,7 +15,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc97();
 	virtual void vfunc98();
 	CBitmapButton *sub_10164210(vgui2::Panel *, const char *, const char *);
-	// moved from vgui2::Label (class-sizes push-down)
-	int m_unk0f0[(0x170 - 0xf0) / 4];
-	char m_pad0170[0x224 - 0x170];
+	CBitmapButton(vgui2::Panel *parent, const char *panelName, const char *text);
+	BitmapImage m_pImage[4];	// +0xf0 (BitmapImage is 0x4c)
+	bool m_bImageLoaded[4];	// +0x220
 };

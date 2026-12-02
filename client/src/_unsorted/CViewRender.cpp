@@ -528,6 +528,223 @@ void CViewRender::CopyViewModelInfoToEntities()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10191f10 size=0x62a
+#include "CViewRender.h"
+#include "CViewSetup.h"
+#include "ScopeTrace.h"
+#include "engineclient.h"
+#include "ConVar.h"
+#include "IClientMode.h"
+#include "CClientEntityList.h"
+#include "C_World.h"
+#include "C_BasePlayer.h"
+
+extern "C" double tan(double);
+#pragma intrinsic(tan)
+
+struct ScreenFade_t
+{
+	unsigned short duration;
+	unsigned short holdTime;
+	short fadeFlags;
+	unsigned char r, g, b, a;
+};
+
+class IViewEffects_102d5238
+{
+public:
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4(const char *, int, ScreenFade_t *);
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8();
+	virtual void vfunc9();
+	virtual void vfunc10();
+	virtual void vfunc11();
+	virtual bool vfunc12();
+	virtual void vfunc13();
+	virtual void vfunc14(float);
+	virtual void vfunc15();
+};
+
+struct vrect_t
+{
+	int x, y, width, height;
+	vrect_t *pnext;
+};
+
+struct CViewRender_10192550 { void sub_10192550(const CViewSetup &view, bool drawViewModel); };
+
+struct CViewRenderVis_10191f10
+{
+	char m_pad[0xa4];
+	bool m_bForceNoVis;	// 0xa4
+	bool m_bOverrideVisOrigin;	// 0xa5
+	int m_nNumVisOrigins;	// 0xa8
+	char m_pad00ac[0x478 - 0xac];
+	bool m_b478;	// 0x478
+};
+
+extern IClientMode *g_105f99d8;
+extern IViewEffects_102d5238 *g_102d5238;
+extern ConVar g_105fbd30;
+extern Vector g_105fc3d8;
+extern Vector g_105fc594;
+extern Vector g_105fc4c4;
+extern Vector g_105fbee4;
+extern QAngle g_105fc430;
+extern Vector g_105fc464;
+extern QAngle g_105fbe04;
+
+void sub_1018f490();
+void sub_100f4230();
+void sub_101670a0();
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);
+
+#define m_View View()
+#define VIS ((CViewRenderVis_10191f10 *)this)
+
+void CViewRender::vfunc4(vrect_t *rect)
+{
+	ScopeTrace st("CViewRender::Render", g_102de300);
+
+	bool drawViewModel;
+
+	engine->vfunc112();
+
+	VIS->m_bForceNoVis = false;
+	VIS->m_bOverrideVisOrigin = false;
+	VIS->m_nNumVisOrigins = 0;
+
+	static ConVar r_anamorphic("r_anamorphic", "0", 0);
+	if (r_anamorphic.GetInt())
+		m_View.fov *= 1.3333334f;
+
+	sub_101090a0(m_View.angles, &g_105fc3d8, &g_105fc594, &g_105fc4c4);
+	sub_1018f490();
+
+	g_105fbee4 = m_View.origin;
+	g_105fc430 = m_View.angles;
+	g_105fc464 = m_View.origin;
+	g_105fbe04 = m_View.angles;
+
+	m_View.m_flTanHalfFov = tan(0.5f * (m_View.fov * 0.017453292f));
+	m_View.m_flTanHalfFovViewmodel = tan(0.5f * (m_View.fovViewmodel * 0.017453292f));
+	m_View.m_vForward = g_105fc3d8;
+	m_View.m_vRight = g_105fc594;
+	m_View.m_vUp = g_105fc4c4;
+
+	sub_100f4230();
+	g_105f99d8->vfunc29((int)&m_View);
+
+	if (g_105fbd30.GetInt())
+	{
+		C_BaseEntity *pEnt = cl_entitylist->sub_100d0cf0(0);
+		C_World *pWorld = dynamic_cast<C_World *>(pEnt);
+		if (pWorld)
+		{
+			Vector mins, maxs;
+			VectorCopy(pWorld->m_WorldMins, mins);
+			VectorCopy(pWorld->m_WorldMaxs, maxs);
+			if (mins.LengthSqr() == 0.0f && maxs.LengthSqr() == 0.0f)
+			{
+				mins.Init(-5000.0f, -5000.0f, -5000.0f);
+				maxs.Init(5000.0f, 5000.0f, 5000.0f);
+			}
+			Vector size;
+			VectorSubtract(maxs, mins, size);
+			m_View.m_bOrtho = true;
+			VectorScale(size, 0.5f, size);
+			m_View.m_OrthoLeft = -size.x;
+			m_View.m_OrthoTop = -size.y;
+			m_View.m_OrthoRight = size.x;
+			m_View.m_OrthoBottom = size.y;
+			VectorAdd(maxs, mins, m_View.origin);
+			m_View.origin *= 0.5f;
+			m_View.origin.z = maxs.z;
+			m_View.angles.Init(90.0f, 90.0f, 0.0f);
+			vfunc16();
+			vfunc5(m_View, false, false);
+		}
+		g_105f99d8->vfunc31();
+		return;
+	}
+
+	vrect_t vr = *rect;
+	g_105f99d8->vfunc28((int)&vr.x, (int)&vr.y, (int)&vr.width, (int)&vr.height);
+	m_View.x = vr.x;
+	m_View.y = vr.y;
+	m_View.width = vr.width;
+	m_View.height = vr.height;
+
+	drawViewModel = g_105f99d8->vfunc26();
+	bool bFade;
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (pPlayer)
+	{
+		if (!*(bool *)((char *)pPlayer + 0x1730))
+			drawViewModel = false;
+		bFade = engine->Time(0) < *(float *)((char *)pPlayer + 0x10cc);
+	}
+	else
+	{
+		bFade = false;
+	}
+
+	if (g_102d5238->vfunc12())
+	{
+		if (!bFade)
+		{
+			g_102d5238->vfunc11();
+			ScreenFade_t fade;
+			fade.r = fade.g = fade.b = fade.a = 0xff;
+			fade.duration = 0xc00;
+			fade.holdTime = 0;
+			fade.fadeFlags = 1;
+			g_102d5238->vfunc4(g_102de300, 0, &fade);
+			g_102d5238->vfunc15();
+		}
+	}
+	else if (bFade)
+	{
+		g_102d5238->vfunc10();
+		g_102d5238->vfunc14(1.0f);
+		ScreenFade_t fade;
+		fade.r = fade.g = fade.b = fade.a = 0xff;
+		fade.duration = 0x800;
+		fade.holdTime = 0;
+		fade.fadeFlags = 1;
+		g_102d5238->vfunc4(g_102de300, 0, &fade);
+		fade.duration = (unsigned short)((*(float *)((char *)pPlayer + 0x10cc) - engine->Time(0)) * (1 << 12));
+		fade.holdTime = 0;
+		fade.fadeFlags = 2;
+		g_102d5238->vfunc4(g_102de300, 0, &fade);
+	}
+
+	VIS->m_b478 = false;
+	sub_101919e0(m_View);
+	((CViewRender_10192550 *)this)->sub_10192550(m_View, drawViewModel);
+	vfunc5(m_View, drawViewModel, true);
+	g_105f99d8->vfunc31();
+	engine->vfunc113();
+	sub_101670a0();
+
+	CViewSetup view2d;
+	view2d.x = rect->x;
+	view2d.y = rect->y;
+	view2d.width = rect->width;
+	view2d.height = rect->height;
+	view2d.clearColor = false;
+	view2d.clearDepth = false;
+	render->vfunc30(&view2d);
+	render->vfunc31();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10192780 size=0xcc
 #include "CViewRender.h"
 #include "ScopeTrace.h"

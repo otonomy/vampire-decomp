@@ -47,6 +47,9 @@ public:
 	}
 #endif
 	virtual int vfunc16();
+	virtual int DrawModel(int flags, int a1);	// IClientRenderable slot 9
+	bool sub_100c9300();
+	bool sub_100c9790(int);
 	virtual void ClientThink();	// IClientThinkable slot 0
 	void sub_100c9270(int);
 	virtual void OnDataChanged(int type);

@@ -65,7 +65,7 @@ public:
 	virtual float vfunc38();	// slot 38; seen as Time 1
 	virtual double Time(int);	// slot 39
 	virtual double vfunc40();	// slot 40: compared with Time(0) by C_BaseAnimating::DoAnimationEvents
-	virtual float vfunc41(int);	// slot 41; seen as GetFrameTime 1, Time 1
+	virtual double vfunc41(int);	// slot 41; seen as GetFrameTime 1, Time 1; returns double (0x100bab00: min(vfunc41(0), 0.1f) compares against the qword (double)0.1f)
 	virtual float vfunc42();	// slot 42
 	virtual void vfunc43(float);	// slot 43: C_BasePlayer::OnDataChanged hands it 1 / +0x1078 (0.2f when dead)
 	virtual int vfunc44();	// slot 44; seen as FrameCount 1
@@ -257,6 +257,11 @@ public:
 extern IEngineTrace *g_104a582c;
 
 // render = g_104a57e4, asked for as "VEngineRenderView008"
+// slot 0 with the SDK's bool bSort, as the brush draw 0x100b6c50 calls it (C_BaseEntity::vfunc80 forwards an int)
+struct IVRenderViewSlot0Bool
+{
+	virtual void DrawBrushModel(C_BaseEntity *, const void *, const Vector &, const QAngle &, bool);
+};
 class IVRenderView
 {
 public:
@@ -463,7 +468,7 @@ public:
 	virtual void vfunc118();
 	virtual void vfunc119();
 	virtual void AddRestoreFunc(int);	// slot 120; shapes differ
-	virtual void vfunc121();
+	virtual void vfunc121(void (*)());	// slot 121: RemoveRestoreFunc (CClientShadowMgr::vfunc1)
 	virtual void vfunc122();
 	virtual void vfunc123();
 	virtual void vfunc124(int, int, int);
@@ -565,7 +570,7 @@ public:
 	virtual int GetModelIndex(const char *);	// slot 12
 	virtual void vfunc13();
 	virtual void vfunc14();
-	virtual void vfunc15();
+	virtual void vfunc15(const void *model, const Vector &origin, const QAngle &angles, int, CGameTrace *pTrace, Vector &lighting, Vector &matColor);	// slot 15: GetModelMaterialColorAndLighting (GetColorForSurface 0x1002d8f0)
 	virtual bool vfunc16(void *);	// slot 16; seen as IsModelVertexLit 1
 	virtual void vfunc17();
 	virtual void *vfunc18(int);	// slot 18; seen as GetVCollide 1
@@ -717,10 +722,19 @@ public:
 	virtual bool vfunc3(void *);	// slot 3
 	virtual void vfunc4();
 	virtual void vfunc5(const Vector &start, const Vector &pos, int hitbox, int decal, bool, CGameTrace &tr, int);	// slot 5: AddDecalToStaticProp (TE_Decal 0x10035d30)
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8(CGameTrace *, int, Vector &, Vector &);	// slot 8: GetStaticPropMaterialColorAndLighting (GetColorForSurface)
 };
 extern IStaticPropMgrClient *g_104a5814;
 
 // enginesound = g_104a5818, asked for as "IEngineSoundClient003"
+// slot 3 with a float attenuation, as C_BaseGrenade::vfunc151 calls it (0.8f)
+struct IEngineSoundSlot3Float
+{
+	virtual void s0(); virtual void s1(); virtual void s2();
+	virtual void EmitSound(IRecipientFilter &, int, int, const char *, float, float, int, int, int, int, int, int);
+};
 class IEngineSound
 {
 public:
@@ -732,7 +746,7 @@ public:
 	virtual void vfunc5();
 	virtual void vfunc6();
 	virtual void vfunc7(int, int, const char *);	// slot 7; seen as EmitAmbient 1
-	virtual void vfunc8();
+	virtual void vfunc8(IRecipientFilter &, int);	// slot 8: SetRoomType(filter, dsp) (C_SoundscapeSystem::ProcessDSP 0x100c1290)
 	virtual void vfunc9();
 	virtual void vfunc10(int, int, int, int, int);	// slot 10; seen as EmitAmbientSound 1; shapes differ
 	virtual void vfunc11();
@@ -784,6 +798,7 @@ public:
 	virtual void vfunc13(int, int, int, int, int, int, int, int, int, const char *, ...);	// slot 13: text in a box (font, x, y, w, h, r, g, b, a, fmt, ...) (CProgBar)
 	virtual void vfunc14(int, int, int *, const char *, ...);	// slot 14: text size with a wrap width (CCredits)
 	virtual int vfunc15(int, const char *, ...);	// slot 15; seen as DrawTextLen 1
+	virtual void vfunc16(int, const VMatrix &, int, int, float, float);	// slot 16: DrawPanelIn3DSpace (C_VGuiScreen::DrawModel)
 };
 extern IMatSystemSurface *g_104a5820;
 

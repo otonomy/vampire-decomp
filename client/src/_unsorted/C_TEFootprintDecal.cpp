@@ -51,3 +51,25 @@ void C_TEFootprintDecal::vfunc13()
     *(int *)((char *)this + 0x40) = t0;
 }
 // END FUNCTION
+
+// FUNCTION: 0x10037b10 size=0x7f
+#include "engineclient.h"
+#include "ConVar.h"
+#include "CClientEntityList.h"
+#include "C_BaseEntity.h"
+#include "C_TEFootprintDecal.h"
+
+// TARGET: C_TEFootprintDecal::PostDataUpdate
+void C_TEFootprintDecal::PostDataUpdate(int updateType)
+{
+	if (m_unk40 && ((ConVar *)m_unk40)->GetInt())	// m_pDecals (r_decals)
+	{
+		C_BaseEntity *ent = cl_entitylist->GetEnt(m_unk34);	// m_nEntity
+		if (ent)
+		{
+			effects->DecalShoot(effects->Draw_DecalIndex(m_unk38),	// m_nIndex
+				m_unk34, *(int *)((char *)ent + 0x40), ent->GetAbsOrigin(), ent->GetAbsAngles(), m_vecOrigin, &m_vecDirection, 0);
+		}
+	}
+}
+// END FUNCTION

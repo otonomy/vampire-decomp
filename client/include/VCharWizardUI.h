@@ -14,6 +14,7 @@ class VCharWizardUI : public CHudElement, public CBasePanel
 public:
 	virtual ~VCharWizardUI();
 	virtual void vfunc2();
+	void sub_10174b50();	// CHudElement slot 1 (vfunc1; not declared virtual: Panel::vfunc1 has the same name and another return type)
 	void sub_10174b20();
 	void sub_10174c30();
 	void sub_101749c0();

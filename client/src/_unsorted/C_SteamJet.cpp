@@ -20,6 +20,27 @@ int C_SteamJet::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10030ee0 size=0xee
+#include "C_SteamJet.h"
+// TARGET: ??0C_SteamJet@@QAE@XZ
+C_SteamJet::C_SteamJet()
+{
+	m_pParticleMgr = 0;
+	m_MaterialHandle = 0xff;
+	m_SpreadSpeed = 15;
+	m_Speed = 120;
+	m_StartSize = 10;
+	m_EndSize = 25;
+	m_Rate = 26;
+	m_JetLength = 80;
+	m_bEmit = true;
+	m_bFaceLeft = false;
+	((CParticleEffectBinding *)&m_ParticleEffect)->SetAlwaysSimulate(false);
+	m_vLastRampUpdatePos.Init(1e24f, 1e24f, 1e24f);
+	m_vLastRampUpdateAngles.Init(1e24f, 1e24f, 1e24f);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10030fd0 size=0x1e
 #include "C_SteamJet.h"
 
@@ -28,6 +49,17 @@ int C_SteamJet::vfunc15()
 C_SteamJet *pcd_emit_10030fd0(const C_SteamJet &other) { return new C_SteamJet(other); }
 
 // TARGET: ??_GC_SteamJet@@UAEPAXI@Z
+// END FUNCTION
+
+// FUNCTION: 0x10030ff0 size=0x76
+#include "C_SteamJet.h"
+#include "CParticleMgr.h"
+// TARGET: ??1C_SteamJet@@UAE@XZ
+C_SteamJet::~C_SteamJet()
+{
+	if (m_pParticleMgr)
+		m_pParticleMgr->sub_101176b0((CParticleEffectBinding *)&m_ParticleEffect);
+}
 // END FUNCTION
 
 // FUNCTION: 0x10031070 size=0x3e

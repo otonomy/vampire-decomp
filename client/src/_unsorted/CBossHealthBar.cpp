@@ -45,6 +45,50 @@ CBossHealthBar::~CBossHealthBar()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004d710 size=0x108
+#include "engineclient.h"
+#include "CBossHealthBar.h"
+#include "CStatDefault3List.h"
+extern CStatDefault3List g_105e74fc;
+extern char g_102de300[];
+
+// TARGET: CBossHealthBar::vfunc114
+void CBossHealthBar::vfunc114(int count, const char *flags, const int *ids, bool bShow)
+{
+	m_unk1b8 = engine->Time(0);
+	m_unk1b4 = 100;
+	if (count > 2)
+		count = 2;
+	m_unk1a0 = count;
+	bool bAllZero = true;
+	if (count <= 0)
+	{
+		vfunc5_hud(false);
+	}
+	else
+	{
+		for (int i = 0; i < count; i++)
+		{
+			if (flags[i])
+				bAllZero = false;
+			m_unk1a4[i] = flags[i];
+			const char *const &name = g_105e74fc.sub_10140000(ids[i])->m_pszName0c;
+			m_unk1ac[i] = name ? name : g_102de300;
+		}
+	}
+	if (bAllZero)
+	{
+		vfunc5_hud(false);
+		return;
+	}
+	if (bShow)
+	{
+		vfunc5_hud(true);
+		m_unk1bc = m_unk1b8 + 3.0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004d820 size=0x23
 #include "CBossHealthBar.h"
 bool sub_10163bf0();

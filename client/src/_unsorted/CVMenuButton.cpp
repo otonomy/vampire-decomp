@@ -31,6 +31,31 @@ CVMenuButton *pcd_emit_10065390(const CVMenuButton &other) { return new CVMenuBu
 // TARGET: ??_GCVMenuButton@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x100653b0 size=0x87
+#include "CVMenuButton.h"
+#include "vgui2__Label.h"
+
+extern int g_103ef0b4;
+
+struct SColor_100653b0
+{
+	unsigned char r, g, b, a;
+	SColor_100653b0(int rr, int gg, int bb, int aa) { r = rr; g = gg; b = bb; a = aa; }
+};
+
+// TARGET: CVMenuButton::vfunc98
+void CVMenuButton::vfunc98()
+{
+	SColor_100653b0 fg(0xa8, 0, 0, *(float *)((char *)g_103ef0b4 + 0x2e0) * 0.75);
+	SColor_100653b0 armed(0xff, 0, 0, *(float *)((char *)g_103ef0b4 + 0x2e0) * 0.75);
+	SColor_100653b0 black(0, 0, 0, *(float *)((char *)g_103ef0b4 + 0x2e0) * 0.75);
+	vfunc51(*(int *)&fg);
+	*(SColor_100653b0 *)((char *)vfunc127() + 0x31) = armed;
+	*(SColor_100653b0 *)((char *)this + 0xae) = black;
+	Button::vfunc98();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10065440 size=0x25
 #include "CVMenuButton.h"
 namespace lifted {

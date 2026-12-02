@@ -1,6 +1,15 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10188070 size=0x5d
+#include "VQQuestButton.h"
+
+VQQuestButton::VQQuestButton(int parent, int name, int text)
+	: vgui2::Button(parent, name, text)
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x101880d0 size=0x1e
 #include "VQQuestButton.h"
 

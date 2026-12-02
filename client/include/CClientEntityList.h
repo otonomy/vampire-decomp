@@ -11,6 +11,8 @@ public:
 	CClientEntityList();
 	void sub_100d0b40();
 	void sub_100d0cc0();
+	virtual void vfunc0(int pEnt, int handle);	// OnAddEntity
+	virtual void vfunc1(int pEnt, int handle);	// OnRemoveEntity
 	~CClientEntityList();
 	void *vfunc2(char);
 	class C_BaseEntity *sub_100d0dc0(CBaseHandle h);	// GetBaseEntityFromHandle
@@ -32,7 +34,9 @@ public:
 		return CBaseHandle(index, m_EntPtrArray[index].m_SerialNumber);
 	}
 	int sub_100d0d90(CBaseHandle h);
-	class C_BaseEntity *sub_100d0cf0(int entnum);
+	class C_BaseEntity *sub_100d0cf0(int entnum);	// GetBaseEntity
+	// the SDK's inline GetEnt: its parameter copy is what moves VC6's scratch picks (10037b10)
+	class C_BaseEntity *GetEnt(int entnum) { return sub_100d0cf0(entnum); }
 	int m_i18040; int m_i18044; int m_i18048;
 	char m_pad1804c[0x2804c - 0x1804c];
 	struct Tail {

@@ -130,6 +130,17 @@ void vgui2::MenuItem::vfunc101()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c6f40 size=0x30
+#include "vgui2__MenuItem.h"
+struct CUnknown101c0c10 { int sub_101c0c10(); };
+void vgui2::MenuItem::vfunc84(int a, int b)
+{
+	if (((CUnknown101c0c10 *)vfunc31())->sub_101c0c10() == 1)
+		vfunc85();
+	((Panel *)vfunc31())->vfunc84(a, b);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c6f70 size=0x61
 #include "vgui2__MenuItem.h"
 
@@ -245,6 +256,35 @@ struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void
 void vgui2::MenuItem::vfunc81()
 {
     ((lifted::V *)(((lifted::V *)this)->f31()))->f81();
+}
+// END FUNCTION
+
+// FUNCTION: 0x101c70f0 size=0xb1
+#include "vgui2__MenuItem.h"
+struct MIKV { MIKV *sub_101b5670(const char *name); };
+struct MIMenu { int sub_101c0c10(); };
+struct MIVGui { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void PostMessage(int target, MIKV *params, int from, float delay = 0.0f); };
+struct MIAccess { void sub_101c7510(bool b); };
+void *sub_101b6840(int);
+MIVGui *sub_101ac8f0();
+void vgui2::MenuItem::vfunc150()
+{
+	if (*(int *)((char *)this + 0xf0) == 0) {
+		MIKV *kv;
+		void *p = sub_101b6840(0x1c);
+		if (p)
+			kv = ((MIKV *)p)->sub_101b5670("MenuItemSelected");
+		else
+			kv = 0;
+		Panel *parent = (Panel *)vfunc31();
+		sub_101ac8f0()->PostMessage(parent->vfunc0(), kv, vfunc0());
+		Button::vfunc150();
+		if (*((char *)this + 0xf4))
+			((MIAccess *)this)->sub_101c7510(!*((char *)this + 0xf5));
+	} else {
+		if (((MIMenu *)vfunc31())->sub_101c0c10() == 1)
+			sub_101c71b0();
+	}
 }
 // END FUNCTION
 

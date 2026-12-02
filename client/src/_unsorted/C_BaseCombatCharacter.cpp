@@ -1,6 +1,32 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10097df0 size=0xc8
+#include "C_BaseCombatCharacter.h"
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+// TARGET: ??0C_BaseCombatCharacter@@QAE@XZ
+C_BaseCombatCharacter::C_BaseCombatCharacter() : C_BaseFlex()
+{
+	memset(m_arr0fdc, 0, sizeof(m_arr0fdc));
+	m_i1074 = 0;
+	m_i10bc = -100;
+	m_i10c0 = -100;
+	m_f1078 = 1.0f;
+	m_f10c4 = 255.0f;
+	m_f10c8 = 255.0f;
+	m_i106c = 0;
+	m_i1070 = 0;
+	m_i10a8 = 0;
+	m_i10ac = 0;
+	m_i10b0 = 0;
+	m_i0fc8 = 0;
+	m_c0fcc = 0;
+	m_i1068 = -1;
+	*(C_BaseCombatCharacter **)((char *)this + 0x3f0) = this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10097ec0 size=0x1e
 #include "C_BaseCombatCharacter.h"
 

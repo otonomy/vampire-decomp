@@ -4,6 +4,8 @@
 #pragma once
 #include "vgui2__Panel.h"
 
+class CGridEntry;
+
 namespace vgui2
 {
 class CGrid : public vgui2::Panel
@@ -11,11 +13,11 @@ class CGrid : public vgui2::Panel
 public:
 	// moved from vgui2::Panel (class-sizes push-down)
 	void *m_p58;
-	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
-	int m_i70;
-	int m_i74;
-	int m_unk78;
-	int m_w7c;
+	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; int *m_Widths; }; };
+	union { int m_i70; int *m_Heights; };
+	union { int m_i74; int *m_ColumnWidths; };
+	union { int m_unk78; int *m_RowHeights; };
+	union { int m_w7c; ::CGridEntry *m_GridEntries; };
 	int m_h80;
 	int m_unk84;
 	bool m_b88;

@@ -35,6 +35,36 @@ void C_LocalTempEntity::vfunc143(int a, float b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003a940 size=0xbf
+#include "engineclient.h"
+#include "C_LocalTempEntity.h"
+#include "CClientEntityList.h"
+
+int C_LocalTempEntity::DrawModel(int flags, int a1)
+{
+	int drawn = 0;
+	if (!*(const void **)((char *)this + 0x40))
+		return 0;
+	switch (modelinfo->GetModelType(*(const void **)((char *)this + 0x40))) {
+	case 3:
+		drawn = sub_1003a870(flags, (const Vector *)a1);
+		break;
+	case 2:
+	{
+		C_BaseEntity *pAttached = m_nBody > 0 ? cl_entitylist->sub_100d0cf0(m_nBody) : 0;
+		int skin = m_nSkin;
+		drawn = sub_100c3480(this, *(const void **)((char *)this + 0x40), GetAbsOrigin(), GetAbsAngles(),
+			*(float *)((char *)this + 0x7fc), pAttached, skin,
+			*(int *)((char *)this + 0x48), *(int *)((char *)this + 0x4c),
+			*(unsigned char *)((char *)this + 0x53), *(unsigned char *)((char *)this + 0x50), *(unsigned char *)((char *)this + 0x51), *(unsigned char *)((char *)this + 0x52),
+			*(float *)((char *)this + 0x7f0));
+		break;
+	}
+	}
+	return drawn;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003aa00 size=0x86
 #include "engineclient.h"
 #include "C_LocalTempEntity.h"

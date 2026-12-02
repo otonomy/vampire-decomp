@@ -114,6 +114,7 @@ public:
 	void sub_100e9430(Vector &wishdir, float wishspeed, float accel);
 	void sub_100e8170();
 	void sub_100eb7a0();
+	void sub_100eb8f0();	// "StartGravity"-like: full-frame gravity and base velocity, skipped while the moved entity's +0x199c is set
 	void sub_100ea590();	// plays a random "surfaces/wade/step*.wav" footstep sound at the player's origin (+0x70) with a clamped volume
 	void sub_100ec390();
 	void sub_100e7e90();	// copies the player's +0x24 to +0x28 and the move data's +0x3e0 / +0x3e4 to the player's +0xc8 / +0xcc

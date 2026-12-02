@@ -34,6 +34,7 @@ public:
 	void sub_10116720(bool bBucketSort, bool bNoRender, void *pMaterial, float flFrameTime, Vector *pMins, Vector *pMaxs, bool *pbWireframe, bool bWireframePass);	// DrawMaterialParticles
 	void sub_10116010(bool bBucketSort, bool bWireframe, Vector *pMins, Vector *pMaxs);
 	virtual int DrawModel(int flags, int a1);	// IClientRenderable slot 9 (0x10116070)
+	void SetAlwaysSimulate(bool bAlwaysSimulate) { if (bAlwaysSimulate) m_unk34 |= 0x10; else m_unk34 &= ~0x10; }
 	void SetDrawn(bool bDrawn) { if (bDrawn) m_unk34 |= 0x20; else m_unk34 &= ~0x20; }	// the flags at +0x34 (FLAGS_DRAWN)
 	unsigned short m_unk08; unsigned short m_unk0a;
 	Vector m_Min; Vector m_Max;

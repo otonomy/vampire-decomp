@@ -20,6 +20,28 @@ int C_BaseTerminal::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c6b30 size=0xb4
+#include "C_BaseTerminal.h"
+#include <string.h>
+// TARGET: ??0C_BaseTerminal@@QAE@XZ
+C_BaseTerminal::C_BaseTerminal()
+{
+	memset(m_rgData, 0x20, sizeof(m_rgData));
+	m_b7a8 = 1;
+	m_nMax = 0x18;
+	m_nStride = 0x24;
+	m_bE74 = 0x80;
+	m_nE78 = 0;
+	m_nE7c = 0;
+	m_nE80 = 0;
+	m_nE84 = 0;
+	m_bF04 = 0;
+	m_pad0f05[0] = 0;
+	m_bF0c = 0;
+	m_bF0d = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c6bf0 size=0x1e
 #include "C_BaseTerminal.h"
 
@@ -33,28 +55,11 @@ C_BaseTerminal *pcd_emit_100c6bf0(const C_BaseTerminal &other) { return new C_Ba
 // FUNCTION: 0x100c6c10 size=0xa6
 #include "engineclient.h"
 #include "C_BaseTerminal.h"
-extern "C" __declspec(dllimport) void __cdecl Plat_Free(void *);
 // TARGET: ??1C_BaseTerminal@@UAE@XZ
 C_BaseTerminal::~C_BaseTerminal()
 {
 	engine->vfunc12(this);
 	sub_100c7550();
-	m_size = 0;
-	if (m_grow != -1) {
-		if (m_pMem) {
-			Plat_Free(m_pMem);
-			m_pMem = 0;
-		}
-		m_alloc = 0;
-	}
-	m_pElements = m_pMem;
-	if (m_grow != -1) {
-		if (m_pMem) {
-			Plat_Free(m_pMem);
-			m_pMem = 0;
-		}
-		m_alloc = 0;
-	}
 }
 // END FUNCTION
 

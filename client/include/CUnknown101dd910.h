@@ -13,6 +13,8 @@ public:
 	char m_bSyncs;	// 0x0d
 	char m_pad000e[2];
 
+	bool sub_10147e80();
+
 		// fires the projectile at the target (ret 0x14, stub 0x10002068)
 		// stub 0x100047ff: whether the projectile description is in use
 	void sub_10147f40();	// prints the description with Msg ("[Projectile]:", speed, model, particle, "ParticleDiesOnHit: True"); nothing when sub_101dd4f0() is false

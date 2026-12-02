@@ -335,6 +335,105 @@ void CPrediction::vfunc16(C_BasePlayer *player, CUserCmdView *ucmd, void *pHelpe
 }
 // END FUNCTION
 
+// FUNCTION: 0x10122240 size=0x10c
+#include "CPrediction.h"
+#include "CBaseHandle.h"
+#include "CBaseEntityList.h"
+
+#define PV1(a) virtual void a();
+#define PV10(p) PV1(p##0) PV1(p##1) PV1(p##2) PV1(p##3) PV1(p##4) PV1(p##5) PV1(p##6) PV1(p##7) PV1(p##8) PV1(p##9)
+
+struct PredSub
+{
+	virtual void v0();
+	virtual int *vfunc1();
+	virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+	virtual void vfunc7(void *pPlayer, void *pCmd, void *pMove);
+};
+struct PredEnt
+{
+	PV10(a) PV10(b) PV10(c) PV10(d) PV10(e) PV10(f)
+	virtual void g0(); virtual void g1(); virtual void g2();
+	virtual PredSub *vfunc63();
+};
+struct PredPlayer
+{
+	PV10(a) PV10(b) PV10(c) PV10(d)
+	virtual void vfunc40(int *pVec);
+	PV10(e) PV10(f) PV10(g) PV10(h) PV10(i) PV10(j)
+	virtual void k0(); virtual void k1(); virtual void k2();
+	virtual PredSub *vfunc104();
+	char m_pad[0xa8 - 4];
+	int m_nA8; int m_nAC; int m_nB0;
+	char m_padB4[0xe4 - 0xb4];
+	int m_nE4;
+	char m_padE8[0x2b4 - 0xe8];
+	int m_n2b4; int m_n2b8; int m_n2bc;
+	char m_pad2c0[0x1644 - 0x2c0];
+	int m_n1644;
+	char m_pad1648[0x1708 - 0x1648];
+	int m_n1708;
+	char m_pad170c[0x18cc - 0x170c];
+	int m_n18cc;
+	char m_pad18d0[0x19c4 - 0x18d0];
+	CBaseHandle m_h19c4;
+};
+struct PredMove
+{
+	char m_pad0[4];
+	int m_n04;
+	char m_pad08[0x24 - 8];
+	int m_n24;
+	char m_pad28[0x3c - 0x28];
+	int m_n3c;
+	int m_n40; int m_n44; int m_n48;
+	char m_pad4c[0x70 - 0x4c];
+	int m_n70[3];
+	char m_pad7c[0xc0 - 0x7c];
+	int m_nC0;
+};
+
+
+// the SDK's CBaseEntityList::LookupEntity (CBaseHandle::Get)
+inline void *LookupEntity(const CBaseHandle &handle)
+{
+	if ( handle.m_Index == 0xffffffff )
+		return 0;
+	const CBaseEntityListEntry *pInfo = &g_pEntityList->m_EntPtrArray[ handle.GetEntryIndex() ];
+	if ( pInfo->m_SerialNumber == handle.GetSerialNumber() )
+		return pInfo->m_pEntity;
+	else
+		return 0;
+}
+
+// TARGET: CPrediction::vfunc17
+void CPrediction::vfunc17(void *pPlayer, void *ucmd, void *pMove)
+{
+	PredPlayer *player = (PredPlayer *)pPlayer;
+	PredMove *move = (PredMove *)pMove;
+	int *pOrg = move->m_n70;
+	player->m_nE4 = move->m_n04;
+	player->m_nA8 = move->m_n40;
+	player->m_nAC = move->m_n44;
+	player->m_nB0 = move->m_n48;
+	player->m_n2b4 = pOrg[0];
+	player->m_n2b8 = pOrg[1];
+	player->m_n2bc = pOrg[2];
+	player->m_n1708 = move->m_n24;
+	player->m_n18cc = move->m_n3c;
+	PredSub *pSub = player->vfunc104();
+	if (pSub)
+		*(int *)((char *)this + 0x1c) = *pSub->vfunc1();
+	else
+		*(int *)((char *)this + 0x1c) = -1;
+	player->vfunc40(pOrg);
+	PredEnt *pVehicleEnt = (PredEnt *)LookupEntity(player->m_h19c4);
+	if (pVehicleEnt)
+		pVehicleEnt->vfunc63()->vfunc7(player, ucmd, move);
+	player->m_n1644 = move->m_nC0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10122440 size=0x1ab
 #include "CPrediction.h"
 #include "ehandle.h"

@@ -30,6 +30,14 @@ C_ParticleStorm *pcd_emit_10004400(const C_ParticleStorm &other) { return new C_
 // TARGET: ??_GC_ParticleStorm@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10004420 size=0x60
+#include "C_ParticleStorm.h"
+
+C_ParticleStorm::~C_ParticleStorm()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x10004510 size=0x42
 #include "C_ParticleStorm.h"
 #include "Vector.h"

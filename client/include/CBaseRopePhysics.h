@@ -8,6 +8,7 @@
 
 struct CRopeNode	// CSimplePhysics::CNode, 36 bytes
 {
+	CRopeNode();	// 0x100c0960, empty, out of line
 	Vector m_vPos;	// 0x00
 	Vector m_vPrevPos;	// 0x0c
 	Vector m_vPredicted;	// 0x18
@@ -70,6 +71,6 @@ class CRopePhysics : public CBaseRopePhysics
 {
 public:
 	CRopePhysics() : CBaseRopePhysics(m_nodes, N, m_springs) {}
-	char m_nodes[N * sizeof(CRopeNode)];	// 0x38
-	char m_springs[(N - 1) * sizeof(CRopeLink)];
+	CRopeNode m_nodes[N];	// 0x38
+	CRopeLink m_springs[N - 1];
 };

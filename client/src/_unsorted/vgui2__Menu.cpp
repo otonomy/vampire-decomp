@@ -53,6 +53,20 @@ Menu::~Menu()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bf520 size=0x3a
+#include "vgui2__Menu.h"
+// TARGET: vgui2::Menu::vfunc125
+void vgui2::Menu::vfunc125()
+{
+	for (int i = 0; i < m_i64; i++)
+	{
+		vgui2::Panel *p = (i >= 0 && i < *(volatile int *)&m_i64) ? ((vgui2::Panel **)m_i6c)[i] : 0;
+		p->vfunc71();
+	}
+	m_i64 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bf660 size=0x5f
 #include "vgui2__Menu.h"
 #include "vgui2__MenuItem.h"
@@ -733,6 +747,47 @@ void vgui2::Menu::sub_101c0120(int code)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c0310 size=0xc9
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+#include "vgui2__KeyValues.h"
+
+struct CUnknown101c7470
+{
+	int sub_101c7470();
+};
+
+struct MenuItemDar
+{
+	int m_count;
+	int m_capacity;
+	vgui2::MenuItem **m_data;
+	vgui2::MenuItem *Get(int i) { if (i < 0 || i >= m_count) return 0; return m_data[i]; }
+};
+
+void vgui2::Menu::vfunc93(int code)
+{
+	if ( (short)code == 0 )
+		return;
+	for ( int i = 0; i < m_i64; i++ )
+	{
+		vgui2::MenuItem *item = ((MenuItemDar *)&m_i64)->Get(i);
+		if ( (char)item->vfunc22() )
+		{
+			vgui2::MenuItem *hot = (vgui2::MenuItem *)item->vfunc72( code );
+			if ( hot )
+			{
+				vfunc23( hot, new vgui2::KeyValues( "Hotkey" ), 0 );
+				return;
+			}
+			vgui2::Menu *sub = (vgui2::Menu *)((CUnknown101c7470 *)item)->sub_101c7470();
+			if ( sub && (char)sub->vfunc22() )
+				sub->vfunc93( code );
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c03e0 size=0x3e
 #include "vgui2__Menu.h"
 struct SbV {
@@ -886,6 +941,32 @@ void vgui2::Menu::vfunc132()
 		msg2 = 0;
 	vgui2::Panel *parent = (vgui2::Panel *)vfunc31();
 	sub_101ac8f0()->PostMessage(parent->vfunc0(), msg2, vfunc0(), 0.0f);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101c06f0 size=0x57
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+
+namespace vgui2
+{
+struct MenuItemList101c06f0
+{
+	int m_Size;
+	int m_unk;
+	MenuItem **m_pItems;
+	bool IsValidIndex(const int &i) const { return (i >= 0) && (i < m_Size); }
+	MenuItem *Get(const int &i) const { return IsValidIndex(i) ? m_pItems[i] : 0; }
+};
+
+void Menu::vfunc128(int index)
+{
+	if (index >= m_i64)
+		return;
+	MenuItem *pItem = dynamic_cast<MenuItem *>(((MenuItemList101c06f0 *)&m_i64)->Get(index));
+	if (pItem && pItem->vfunc47())
+		pItem->vfunc150();
+}
 }
 // END FUNCTION
 
