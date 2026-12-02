@@ -47249,6 +47249,45 @@ int CUnknown10080b60::sub_10080b60(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10080bc0 size=0xa9
+#include "C_BaseEntity.h"
+#include "ehandle.h"
+#include "Tier1.h"
+struct C_BeamView10080bc0
+{
+	int m_unk0000[0x41c / 4];
+	int m_nNumBeamEnts;	// 0x41c
+	int m_unk0420;
+	int m_nBeamType;	// 0x424
+	CBaseHandle m_hAttachEntity[10];	// 0x428
+	int m_nAttachIndex[10];	// 0x450
+	void SetType(int type) { m_nBeamType = (m_nBeamType & 0xff0) | (type & 0xf); }
+	void sub_10080c70();
+	void sub_10080bc0(int nNumEnts, C_BaseEntity **pEntList, int *attachment);
+};
+// TARGET: C_BeamView10080bc0::sub_10080bc0
+void C_BeamView10080bc0::sub_10080bc0(int nNumEnts, C_BaseEntity **pEntList, int *attachment)
+{
+	if (nNumEnts < 2)
+	{
+		g_101e3108("ERROR: Min of 2 ents required for spline beam.\n");
+	}
+	else if (nNumEnts > 10)
+	{
+		g_101e3108("ERROR: Max of %i ents allowed for spline beam.\n", 10);
+	}
+	SetType(4);
+
+	for (int i = 0; i < nNumEnts; i++)
+	{
+		m_hAttachEntity[i].Set(pEntList[i]);
+		m_nAttachIndex[i] = attachment[i];
+	}
+	m_nNumBeamEnts = nNumEnts;
+	sub_10080c70();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10080c70 size=0x183
 #include "C_Beam.h"
 #include "Vector.h"
