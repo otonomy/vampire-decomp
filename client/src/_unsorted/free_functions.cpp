@@ -171178,6 +171178,414 @@ void CViewRender::sub_1019e360(CViewSetup *pView, float *pOut)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1019e530 size=0x943
+#include "CViewSetup.h"
+#include "ConVar.h"
+#include <math.h>
+#include "CViewRender.h"
+#include "ScopeTrace.h"
+#include "engineclient.h"
+
+class IMaterialVarV
+{
+public:
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual int GetIntValue();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8();
+	virtual void vfunc9();
+	virtual void vfunc10();
+	virtual void vfunc11();
+	virtual void vfunc12();
+	virtual void vfunc13();
+	virtual void vfunc14();
+	virtual void vfunc15();
+	virtual void vfunc16();
+	virtual void vfunc17();
+	virtual void vfunc18();
+	virtual void vfunc19();
+	virtual void vfunc20();
+	virtual void vfunc21();
+	virtual void vfunc22();
+	virtual void vfunc23();
+	virtual bool IsTexture();
+};
+
+class IMaterialV
+{
+public:
+	virtual void vfunc0();
+	virtual void vfunc1();
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4();
+	virtual void vfunc5();
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8();
+	virtual void vfunc9();
+	virtual void vfunc10();
+	virtual IMaterialVarV *FindVar(const char *name, bool *found, bool complain);
+};
+
+class IMeshV
+{
+public:
+	virtual void vfunc0(int maxVerts, int maxIndices, void *desc);
+	virtual void vfunc1(int numVerts, int numIndices, void *desc);
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc5(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc6(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc7(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc8(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc9();
+	virtual void vfunc10(int type);
+	virtual void vfunc11();
+	virtual void Draw(int first, int count);
+	virtual void vfunc13();
+	virtual void vfunc14();
+	virtual void vfunc15();
+	virtual void vfunc16();
+	virtual void vfunc17(void *desc);
+};
+
+struct CMeshBuilderV
+{
+	int m_VertexSize_Position;	// 0x00
+	int m_unk04;
+	int m_unk08;
+	int m_VertexSize_Normal;	// 0x0c
+	int m_VertexSize_Color;	// 0x10
+	int m_unk14;
+	int m_VertexSize_TexCoord[4];	// 0x18
+	int m_unk28[(0x3c - 0x28) / 4];
+	int m_nFirstVertex;	// 0x3c
+	int m_unk40[(0x7c - 0x40) / 4];
+	unsigned short *m_pIndices;	// 0x7c
+	IMeshV *m_pMesh;	// 0x80
+	bool m_b84;
+	char m_c85[3];
+	int m_nMaxVertexCount;	// 0x88
+	int m_nMaxIndexCount;	// 0x8c
+	int m_nVertexCount;	// 0x90
+	int m_nIndexCount;	// 0x94
+	int m_nCurrentVertex;	// 0x98
+	int m_nCurrentIndex;	// 0x9c
+	int m_Type;	// 0xa0
+	bool m_bGenerateIndices;	// 0xa4
+	char m_ca5[3];
+	unsigned char *m_pCurrPosition;	// 0xa8
+	unsigned char *m_pCurrNormal;	// 0xac
+	unsigned char *m_pCurrTexCoord[4];	// 0xb0
+	unsigned char *m_pCurrColor;	// 0xc0
+
+	void sub_100421f0(int type, int numPrimitives);
+	void sub_100422e0();
+
+	CMeshBuilderV()
+	{
+		m_nMaxVertexCount = 0;
+		m_nMaxIndexCount = 0;
+		m_nVertexCount = 0;
+		m_nIndexCount = 0;
+		m_nCurrentVertex = 0;
+		m_nCurrentIndex = 0;
+		m_bGenerateIndices = false;
+	}
+	void Begin(IMeshV *pMesh, int type, int numPrimitives)
+	{
+		m_pMesh = pMesh;
+		m_b84 = false;
+		sub_100421f0(type, numPrimitives);
+		m_nIndexCount = 0;
+		m_nVertexCount = 0;
+		m_bGenerateIndices = true;
+		m_Type = type;
+		if (type == 7)
+			m_pMesh->vfunc10(2);
+		else
+			m_pMesh->vfunc10(type);
+		m_pMesh->vfunc0(m_nMaxVertexCount, m_nMaxIndexCount, this);
+		sub_100422e0();
+	}
+	void Position3f(float x, float y, float z)
+	{
+		float *pDst = (float *)m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+	void TexCoord2f(int stage, float s, float t)
+	{
+		float *pDst = (float *)m_pCurrTexCoord[stage];
+		*pDst++ = s;
+		*pDst = t;
+	}
+	void Color4Packed(int color)
+	{
+		*(int *)m_pCurrColor = color;
+	}
+	void AdvanceVertex()
+	{
+		if (++m_nCurrentVertex > m_nVertexCount)
+			m_nVertexCount = m_nCurrentVertex;
+		m_pCurrPosition += m_VertexSize_Position;
+		m_pCurrNormal += m_VertexSize_Normal;
+		m_pCurrTexCoord[0] += m_VertexSize_TexCoord[0];
+		m_pCurrTexCoord[1] += m_VertexSize_TexCoord[1];
+		m_pCurrTexCoord[2] += m_VertexSize_TexCoord[2];
+		m_pCurrTexCoord[3] += m_VertexSize_TexCoord[3];
+		m_pCurrColor += m_VertexSize_Color;
+	}
+	static int IndexCount(int type, int numVerts)
+	{
+		if (type == 7)
+			return (numVerts * 6) / 4;
+		if (type == 6)
+			return (numVerts - 2) * 3;
+		if (type == 4)
+			return (numVerts - 1) * 2;
+		if (type == 5)
+			return numVerts * 2;
+		return numVerts;
+	}
+	void End()
+	{
+		if (m_bGenerateIndices)
+		{
+			m_nIndexCount = IndexCount(m_Type, m_nVertexCount);
+			if (m_Type == 7)
+				m_pMesh->vfunc5(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type == 6)
+				m_pMesh->vfunc6(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type == 4)
+				m_pMesh->vfunc7(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type == 5)
+				m_pMesh->vfunc8(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type != 0)
+				m_pMesh->vfunc4(m_pIndices, m_nIndexCount, m_nFirstVertex);
+		}
+		if (m_nVertexCount > 0)
+			m_pMesh->vfunc17(this);
+		m_pMesh->vfunc1(m_nVertexCount, m_nIndexCount, this);
+		m_pMesh = 0;
+		m_nMaxIndexCount = 0;
+		m_nMaxVertexCount = 0;
+	}
+};
+
+struct Vector2DV
+{
+	float x, y;
+	Vector2DV &operator+=(const Vector2DV &v)
+	{
+		x += v.x;
+		y += v.y;
+		return *this;
+	}
+	Vector2DV &operator*=(float s)
+	{
+		x *= s;
+		y *= s;
+		return *this;
+	}
+};
+
+extern "C" __declspec(dllimport) float RandomFloat(float flMinVal, float flMaxVal);
+
+static inline void SinCos(float radians, float *sine, float *cosine)
+{
+	__asm
+	{
+		fld radians
+		fsincos
+		mov edx, cosine
+		mov eax, sine
+		fstp dword ptr [edx]
+		fstp dword ptr [eax]
+	}
+}
+
+namespace block_1019e360 {
+#pragma auto_inline(off)
+extern ConVar *g_10618834;
+extern ConVar *g_1061918c;
+extern float (__cdecl *g_101e31a0)(float, float);
+
+static inline void SinCosX(float radians, float *sine, float *cosine)
+{
+	__asm {
+		fld dword ptr [radians]
+		fsincos
+		mov edx, dword ptr [cosine]
+		mov eax, dword ptr [sine]
+		fstp dword ptr [edx]
+		fstp dword ptr [eax]
+	}
+}
+
+struct V : CViewRender { void sub_1019e360(CViewSetup *pView, float *pOut); };
+void V::sub_1019e360(CViewSetup *pView, float *pOut)
+{
+	float *pf = (float *)this;
+	float f1 = g_10618834->vfunc1() ? 0.0f : g_10618834->m_fValue;
+	if (engine->Time(1) > 1.0f / f1 + pf[0x414 / 4])
+	{
+		pf[0x414 / 4] = engine->Time(1);
+		pf[0x418 / 4] = g_101e31a0(0.0f, 6.2831855f);
+		pf[0x41c / 4] = g_101e31a0(0.0f, 1.0f);
+		pf[0x420 / 4] = g_101e31a0(0.0f, 1.0f);
+	}
+	float a = pf[0x418 / 4];
+	float x = pf[0x41c / 4];
+	float y = pf[0x420 / 4];
+	float f2 = g_1061918c->vfunc1() ? 0.0f : g_1061918c->m_fValue;
+	float s, c;
+	float scale = (float)sqrt((float)(pView->width * pView->height) * 3.2552084e-6f) * (f2 * 128.0f);
+	SinCosX(a, &s, &c);
+	pOut[0] = x;
+	pOut[1] = y;
+	float inv = 1.0f / scale;
+	pOut[2] = pView->width * inv * c + x;
+	pOut[3] = pView->width * inv * s + y;
+	pOut[4] = pView->width * inv * c + x - pView->height * inv * s;
+	pOut[5] = (pView->width * s + pView->height * c) * inv + y;
+	pOut[6] = x - pView->height * inv * s;
+	pOut[7] = pView->height * inv * c + y;
+}
+#pragma auto_inline(on)
+}
+void CViewRender::sub_1019e530(int viewArg, int materialArg, float alpha, float blurScale, float texInset, int r, int g, int b)
+{
+	ScopeTrace st("CViewRender::ScreenFeedbackOverlay", g_102de300);
+
+	CViewSetup *pView = (CViewSetup *)viewArg;
+	IMaterialV *pMaterial = (IMaterialV *)materialArg;
+
+	if (!g_pMaterialSystemHardwareConfig->vfunc10())
+		return;
+	if (!pMaterial)
+		return;
+	if (!(alpha > 0))
+		return;
+	if (alpha > 1.0f)
+		alpha = 1.0f;
+
+	bool found;
+	bool bBlur = false;
+	bool bMask = false;
+	bool bAnti = false;
+	
+
+	IMaterialVarV *pVar = pMaterial->FindVar("$blur", &found, false);
+	if (pVar && found && pVar->GetIntValue())
+		bBlur = true;
+
+	pVar = pMaterial->FindVar("$masktexture", &found, false);
+	if (pVar && found && pVar->IsTexture())
+		bMask = true;
+
+	pVar = pMaterial->FindVar("$antitexture", &found, false);
+	if (pVar && found && pVar->IsTexture())
+	{
+		bAnti = true;
+		r = r * alpha;
+		g = g * alpha;
+		b = b * alpha;
+	}
+
+	int nLayers = 1;
+	int nBlurLayers = 0;
+	if (bBlur)
+	{
+		nLayers = 4;
+		nBlurLayers = 4;
+		if (bMask)
+			nBlurLayers--;
+		if (bAnti)
+			nBlurLayers--;
+	}
+	else
+	{
+		blurScale = 0;
+		if (bMask)
+			nLayers++;
+		if (bAnti)
+			nLayers++;
+	}
+
+	Vector2DV tex[4][4];
+	int i;
+	for (i = 0; i < 4; i++)
+	{
+		tex[i][0].x = texInset;
+		tex[i][0].y = texInset;
+		tex[i][1].x = 1.0f - texInset;
+		tex[i][1].y = texInset;
+		tex[i][2].x = 1.0f - texInset;
+		tex[i][2].y = 1.0f - texInset;
+		tex[i][3].x = texInset;
+		tex[i][3].y = 1.0f - texInset;
+	}
+
+	float angle = RandomFloat(0, 6.2831855f);
+	for (i = 0; i < nBlurLayers; i++)
+	{
+		Vector2DV ofs;
+		SinCos(angle, &ofs.y, &ofs.x);
+		ofs *= blurScale;
+		for (int v = 0; v < 4; v++)
+			tex[i][v] += ofs;
+		angle += 6.283185307179586 / nBlurLayers;
+	}
+
+	if (bAnti)
+		((block_1019e360::V *)this)->sub_1019e360(pView, &tex[nLayers - 1][0].x);
+
+	int color = (((((int)(alpha * 255.0f) << 8) + r) << 8) + g << 8) + b;
+
+	materials->Bind(pMaterial, 0);
+	IMeshV *pMesh = (IMeshV *)materials->GetDynamicMesh(true, 0, 0, 0);
+
+	CMeshBuilderV meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.Position3f(0, 0, 0);
+	for (i = 0; i < nLayers; i++)
+		meshBuilder.TexCoord2f(i, tex[i][0].x, tex[i][0].y);
+	meshBuilder.Color4Packed(color);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(pView->width, 0, 0);
+	for (i = 0; i < nLayers; i++)
+		meshBuilder.TexCoord2f(i, tex[i][1].x, tex[i][1].y);
+	meshBuilder.Color4Packed(color);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(pView->width, pView->height, 0);
+	for (i = 0; i < nLayers; i++)
+		meshBuilder.TexCoord2f(i, tex[i][2].x, tex[i][2].y);
+	meshBuilder.Color4Packed(color);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.Position3f(0, pView->height, 0);
+	for (i = 0; i < nLayers; i++)
+		meshBuilder.TexCoord2f(i, tex[i][3].x, tex[i][3].y);
+	meshBuilder.Color4Packed(color);
+	meshBuilder.AdvanceVertex();
+
+	meshBuilder.End();
+	pMesh->Draw(-1, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1019ef20 size=0x179
 #include "CViewRender.h"
 #include "ScopeTrace.h"
