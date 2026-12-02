@@ -30,7 +30,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc159(int);
 	virtual int vfunc160(int);
 	void sub_1007efb0();
-	char m_pad0fc8[0x10e0 - 0xfc8];
 	CBaseHandle m_hThrower;	// +0x10e0
 	bool m_unk10e4;
 	bool m_bIsLive;	// +0x10e5

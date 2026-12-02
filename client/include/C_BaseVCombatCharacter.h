@@ -35,11 +35,6 @@ class C_BaseVCombatCharacter : public C_BaseCombatCharacter
 public:
 	C_BaseVCombatCharacter();
 	virtual ~C_BaseVCombatCharacter();
-	char m_pad0fc8[0xfd0 - 0xfc8];
-	int m_unkfd0;
-	char m_pad0fd4[0x10b8 - 0xfd4];
-	unsigned int m_unk10b8;
-	char m_pad10bc[0x10e0 - 0x10bc];
 	CBaseVCombatUnk10e0 m_unk10e0;
 	CVStatListManager_t m_StatListManager;
 	int m_base0[35];

@@ -22,4 +22,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc146(int a, int b, int c, int d);
 	virtual bool vfunc147(class C_BaseCombatWeapon *pWeapon, int);
 	virtual void *vfunc148();
+	char m_pad0fc8[0xfd0 - 0xfc8];
+	int m_unkfd0;
+	char m_pad0fd4[0x10b8 - 0xfd4];
+	unsigned int m_unk10b8;
+	char m_pad10bc[0x10e0 - 0x10bc];	// the game's sizeof is 0x10e0 (factory 0x10098250)
 };
