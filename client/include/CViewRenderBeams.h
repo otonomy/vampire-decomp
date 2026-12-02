@@ -33,14 +33,14 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_10195770(Beam_t *pbeam, int frame, int rendermode, float *color, const char *sprite);	// DrawTesla
 	virtual void vfunc5();
 	virtual void vfunc6(IHandleEntity *);
-	virtual void vfunc7();
+	virtual void vfunc7(int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b, int type);	// CreateBeamEnts
 	virtual Beam_t *vfunc8(BeamInfoV *);
-	virtual void vfunc9();
+	virtual void vfunc9(int nStartEntity, const Vector *pStart, int nEndEntity, const Vector *pEnd, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b);	// CreateBeamEntPoint
 	virtual Beam_t *vfunc10(BeamInfoV *);
 	virtual void vfunc11(Vector &start, Vector &end, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b);
 	virtual Beam_t *vfunc12(BeamInfoV *);
 	int sub_101937e0(Vector *, Vector *, int);
-	virtual void vfunc13();
+	virtual void vfunc13(int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b);	// CreateBeamEnts (VtMB: no type)
 	virtual Beam_t *vfunc14(BeamInfoV *);
 	virtual void vfunc15();
 	virtual Beam_t *vfunc16(BeamInfoV *);

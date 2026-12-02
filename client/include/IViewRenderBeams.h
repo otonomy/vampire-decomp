@@ -16,13 +16,13 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc4(class Beam_t *pbeam);	// DrawBeam
     virtual void vfunc5();
     virtual void vfunc6();
-    virtual void vfunc7();
+    virtual void vfunc7(int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b, int type);	// CreateBeamEnts
     virtual void vfunc8();
-    virtual void vfunc9();
+    virtual void vfunc9(int nStartEntity, const Vector *pStart, int nEndEntity, const Vector *pEnd, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b);	// CreateBeamEntPoint
     virtual void vfunc10();
     virtual void vfunc11(Vector &start, Vector &end, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b);
     virtual struct Beam_t *vfunc12(struct BeamInfoV *);
-    virtual void vfunc13();
+    virtual void vfunc13(int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b);	// CreateBeamEnts (VtMB: no type)
     virtual void vfunc14();
     virtual void vfunc15();
     virtual struct Beam_t *vfunc16(struct BeamInfoV *);
