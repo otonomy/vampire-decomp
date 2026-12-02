@@ -156,6 +156,29 @@ void CClientLeafSystem::vfunc7(int idx, unsigned int *a, unsigned int *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d1f10 size=0x50
+#include "CClientLeafSystem.h"
+#include "CUtlLinkedList12S.h"
+
+// stand-in for the proposed header member: CUtlLinkedList12S m_Shadows at +0x3c (header_patch.md)
+struct LeafSystemView100d1f10
+{
+	char m_pad[0x3c];
+	CUtlLinkedList12S m_Shadows;
+};
+
+// TARGET: CClientLeafSystem::vfunc17
+unsigned short CClientLeafSystem::vfunc17(unsigned short userId)
+{
+	unsigned short idx = ((LeafSystemView100d1f10 *)this)->m_Shadows.sub_100d3970(false);
+	((LeafSystemView100d1f10 *)this)->m_Shadows.sub_100d3830(0xffff, idx);
+	((LeafSystemView100d1f10 *)this)->m_Shadows.InternalElement(idx).m_a2 = userId;
+	((LeafSystemView100d1f10 *)this)->m_Shadows.InternalElement(idx).m_a0 = 0xffff;
+	((LeafSystemView100d1f10 *)this)->m_Shadows.InternalElement(idx).m_a4 = 0;
+	return idx;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d1f60 size=0xaa
 #include "CClientLeafSystem.h"
 #include "CUtlLinkedList12S.h"
