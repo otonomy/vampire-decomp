@@ -55892,6 +55892,36 @@ float C_BaseAnimating::sub_10095640(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10095680 size=0x93
+#include "C_BaseAnimating.h"
+#include "Vector.h"
+struct SeqEntX { int a, b, f8, f12; char pad[116 - 16]; };
+struct StudioHdrX { char pad0[0x110]; int m_n110; char pad114[0x194 - 0x114]; int m_n194; int m_o198; SeqEntX *pSeq(int i) const { return (SeqEntX *)((char *)this + m_o198) + i; } };
+void sub_10079e00(StudioHdrX *, int, void *, Vector *);
+void C_BaseAnimating::sub_10095680(int nSeq, Vector *pOut)
+{
+	for (int i = -1; i < 2; i++) {
+		StudioHdrX *h = (StudioHdrX *)sub_1008f900(i);
+		if (h) {
+			int nNum;
+			if (h->m_n194) {
+				nNum = h->pSeq(h->m_n194 - 1)->f8 + h->pSeq(h->m_n194 - 1)->f12;
+			} else {
+				nNum = h->m_n110;
+			}
+			if (nSeq >= 0 && nSeq < nNum) {
+				sub_10079e00(h, nSeq, (char *)this + 0x5d4, pOut);
+				return;
+			}
+			nSeq -= nNum;
+		}
+	}
+	pOut->x = 0;
+	pOut->y = 0;
+	pOut->z = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10095880 size=0x66
 #include "Vector.h"
 #include "C_BaseAnimating.h"
