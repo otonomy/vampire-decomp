@@ -722,6 +722,9 @@ public:
 	virtual bool vfunc3(void *);	// slot 3
 	virtual void vfunc4();
 	virtual void vfunc5(const Vector &start, const Vector &pos, int hitbox, int decal, bool, CGameTrace &tr, int);	// slot 5: AddDecalToStaticProp (TE_Decal 0x10035d30)
+	virtual void vfunc6();
+	virtual void vfunc7();
+	virtual void vfunc8(CGameTrace *, int, Vector &, Vector &);	// slot 8: GetStaticPropMaterialColorAndLighting (GetColorForSurface)
 };
 extern IStaticPropMgrClient *g_104a5814;
 
