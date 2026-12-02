@@ -156,6 +156,21 @@ bool CTargeted::vfunc107()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10063d40 size=0x23
+#include "CTargeted.h"
+extern char g_103eee68;
+extern char g_103eef9d;
+extern float g_103eefec;
+// TARGET: CTargeted::vfunc112
+void CTargeted::vfunc112()
+{
+	g_103eee68 = 0;
+	g_103eef9d = 0;
+	vfunc5_hud(false);
+	g_103eefec = 0.0f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10064ab0 size=0x1
 #include "CTargeted.h"
 void CTargeted::vfunc97()
