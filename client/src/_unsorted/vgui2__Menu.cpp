@@ -912,6 +912,29 @@ void vgui2::Menu::vfunc81()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c0500 size=0x8a
+#include "vgui2__Menu.h"
+#include "vgui2__KeyValues.h"
+// TARGET: vgui2::Menu::vfunc21
+int vgui2::Menu::vfunc21(int state)
+{
+	if ((char)vfunc22() && (char)state == 0)
+	{
+		vfunc43(new vgui2::KeyValues("MenuClose"));
+		sub_101c0080(0);
+		sub_101c0990(-1);
+	}
+	else if ((char)state == 1)
+	{
+		vfunc49();
+		vfunc15(0);
+	}
+	int r = Panel::vfunc21(state);
+	*(char *)&m_i74 = 0;
+	return r;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c0590 size=0x4f
 #include "vgui2__Menu.h"
 
