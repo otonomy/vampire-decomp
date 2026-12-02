@@ -58937,6 +58937,21 @@ int sub_1009e230()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009e240 size=0x3e
+#include "C_BaseEntity.h"
+#include "IClientShadowMgr.h"
+#include "utlvector.h"
+extern IClientShadowMgr *g_102b9470;	// the SDK's g_pClientShadowMgr
+// the shadow handles (CUtlVector<ClientShadowHandle_t>) at +0x168, VecB in the header
+#define m_Shadows (*(CUtlVector<unsigned short> *)((char *)this + 0x168))
+void C_BaseEntity::sub_1009e240()
+{
+	for (int i = 0; i < m_Shadows.Count(); i++)
+		g_102b9470->vfunc10(m_Shadows[i]);
+	m_Shadows.RemoveAll();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009f020 size=0x17
 struct CUnknown1009f020 { int sub_1009f020(int, int, int); };
 int CUnknown1009f020::sub_1009f020(int a0, int a1, int a2)
