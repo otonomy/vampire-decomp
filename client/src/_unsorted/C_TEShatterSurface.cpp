@@ -6,7 +6,7 @@
 
 // VC6 writes C_TEShatterSurface's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-C_TEShatterSurface *pcd_emit_10037d20() { return new C_TEShatterSurface; }
+C_TEShatterSurface *pcd_emit_10037d20(const C_TEShatterSurface &other) { return new C_TEShatterSurface(other); }
 
 // TARGET: ??_GC_TEShatterSurface@@UAEPAXI@Z
 // END FUNCTION
