@@ -3771,6 +3771,7 @@
 0x1007e030 func   ?vfunc115@C_BaseEntity@@UAE_NXZ C_BaseEntity::vfunc115
 0x1007e040 func   ?sub_1007e040@C_BaseEntity@@QAEXXZ C_BaseEntity::sub_1007e040
 0x1007e100 func   ?sub_1007e100@C_BaseEntity@@QAEXXZ C_BaseEntity::sub_1007e100
+0x1007e180 func   ?sub_1007e180@C_BaseEntity@@QAEXHH@Z C_BaseEntity::sub_1007e180
 0x1007e210 func   ?vfunc16@C_BaseGrenade@@UAEHXZ C_BaseGrenade::vfunc16
 0x1007e220 func   ?vfunc15@C_BaseGrenade@@UAEHXZ C_BaseGrenade::vfunc15
 0x1007e230 func   ?sub_1007e230@@YAHXZ sub_1007e230

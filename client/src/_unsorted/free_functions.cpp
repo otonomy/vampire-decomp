@@ -46113,6 +46113,39 @@ void C_BaseEntity::sub_1007e100()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007e180 size=0x8d
+#include "C_BaseEntity.h"
+#include "ehandle.h"
+static inline C_BaseEntity *Lookup_1007e180(const CBaseHandle &h)
+{
+	C_BaseEntity *r;
+	if (h.m_Index != 0xffffffff)
+	{
+		CBaseEntityListEntry &e = g_pEntityList->m_EntPtrArray[h.m_Index & 0x1fff];
+		if (e.m_SerialNumber == (int)(h.m_Index >> 13))
+			r = (C_BaseEntity *)e.m_pEntity;
+		else
+			r = 0;
+	}
+	else
+		r = 0;
+	return r;
+}
+
+// TARGET: C_BaseEntity::sub_1007e180
+void C_BaseEntity::sub_1007e180(int a, int b)
+{
+	*(int *)((char *)this + 0x184) |= a;
+	a |= b;
+	C_BaseEntity *c = Lookup_1007e180(*(CBaseHandle *)((char *)this + 0x210));
+	while (c)
+	{
+		c->sub_1007e180(a, 0);
+		c = Lookup_1007e180(*(CBaseHandle *)((char *)c + 0x214));
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007e230 size=0x6
 namespace lifted {
 extern char g_104865a0;
