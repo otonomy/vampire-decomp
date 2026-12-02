@@ -10229,6 +10229,7 @@
 0x10189d80 func   ?sub_10189d80@CModelInst@@UAEHHH@Z CModelInst::sub_10189d80
 0x10189f80 func   ?sub_10189f80@@YAXXZ sub_10189f80
 0x1018a020 func   ?sub_1018a020@CUnknown1018a020@@QAE_NPAUCMat3x4@@HHMPAX@Z CUnknown1018a020::sub_1018a020
+0x1018a130 func   ?vfunc9@CGUIClientRenderable@@UAE_NXZ CGUIClientRenderable::vfunc9
 0x1018a1f0 func   ?vfunc10@CGUIClientRenderable@@UAEXPAVVector@@PAVQuaternion@@@Z CGUIClientRenderable::vfunc10
 0x1018a350 func   ?sub_1018a350@CGUIClientRenderable@@QAEXMPAMPAVVector@@PAVQuaternion@@@Z CGUIClientRenderable::sub_1018a350
 0x1018a6d0 func   ?sub_1018a6d0@@YI_NPAUS_1018a6d0@@HH@Z sub_1018a6d0

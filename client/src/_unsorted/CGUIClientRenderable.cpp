@@ -68,6 +68,42 @@ CGUIClientRenderable::~CGUIClientRenderable()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018a130 size=0xb6
+#include "CGUIClientRenderable.h"
+#include "StudioHdr.h"
+#include "QAngle.h"
+#include "engineclient.h"
+
+void sub_101094b0(const QAngle &angles, const Vector &position, matrix3x4_t &matrix);	// AngleMatrix(angles, position, matrix)
+
+// TARGET: CGUIClientRenderable::vfunc9
+bool CGUIClientRenderable::vfunc9()
+{
+	m_pStudioHdr = 0;
+	if (m_unk70 == 0)
+		return false;
+
+	StudioHdr *pStudio = modelrender->GetStudiomodel((void *)m_unk70);
+	if (pStudio == 0)
+		return false;
+
+	m_pStudioHdr = pStudio;
+
+	if (m_Bones.Count() != pStudio->m_nBones)
+		m_Bones.SetSize(pStudio->m_nBones);
+
+	if (m_Attachments.Count() != *(int *)((char *)m_pStudioHdr + 0x148))
+	{
+		m_Attachments.SetSize(*(int *)((char *)m_pStudioHdr + 0x148));
+		for (int i = 0; i < m_Attachments.Count(); i++)
+			sub_101094b0(*(QAngle *)vfunc13(), *(Vector *)vfunc12(), m_Attachments[i].m_matrix);
+	}
+
+	m_BoneAccessor.Init(m_pStudioHdr, m_Bones.Base());
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018a1f0 size=0x15b
 #include "engineclient.h"
 #include "CGUIClientRenderable.h"
