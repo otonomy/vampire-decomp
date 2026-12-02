@@ -180713,6 +180713,14 @@ void Owner_101be5c0::sub_101be5c0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101be630 size=0x3
+struct CUnknown101be630 { int sub_101be630(); };
+int CUnknown101be630::sub_101be630()
+{
+    return *(int *)this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101be640 size=0xdf
 #include "CUtlVectorChar.h"
 #include <string.h>
