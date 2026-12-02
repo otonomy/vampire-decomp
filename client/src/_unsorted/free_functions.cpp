@@ -20130,6 +20130,66 @@ void sub_1002d8f0(CGameTrace *trace, Vector *color)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002dab0 size=0x222
+#include "CGameTrace.h"
+#include "Vector.h"
+#include "QAngle.h"
+#include "engineclient.h"
+extern "C" double pow(double, double);
+
+struct ICollideable1002dab0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual int GetCollisionModelIndex();
+	virtual void v7();
+	virtual const Vector &GetCollisionOrigin();
+	virtual const QAngle &GetCollisionAngles();
+};
+struct IClientUnknown1002dab0
+{
+	virtual void v0(); virtual void v1();
+	virtual ICollideable1002dab0 *GetCollideable();
+};
+
+void sub_1002dab0(CGameTrace *trace, Vector *color)
+{
+	Vector baseColor, diffuseColor;
+	Vector end = *(Vector *)trace->m_startpos + ((Vector)*(Vector *)trace->m_endpos - (Vector)*(Vector *)trace->m_startpos) * 1.1f;
+
+	if (trace->sub_100ee8e0() && trace->m_hitbox == 0)
+	{
+		if (engine->vfunc69(*(Vector *)trace->m_startpos, end, diffuseColor, baseColor))
+		{
+			color->x = pow(diffuseColor.x, 1.0f / 2.2f) * baseColor.x;
+			color->y = pow(diffuseColor.y, 1.0f / 2.2f) * baseColor.y;
+			color->z = pow(diffuseColor.z, 1.0f / 2.2f) * baseColor.z;
+			return;
+		}
+	}
+	else if (trace->sub_100ee8e0())
+	{
+		staticpropmgr->vfunc8(trace, trace->m_hitbox - 1, diffuseColor, baseColor);
+		*color = baseColor;
+		return;
+	}
+	else if (trace->m_pEnt)
+	{
+		ICollideable1002dab0 *pCollide = ((IClientUnknown1002dab0 *)trace->m_pEnt)->GetCollideable();
+		int modelIndex = pCollide->GetCollisionModelIndex();
+		void *pModel = modelinfo->GetModel(modelIndex);
+		modelinfo->vfunc15(pModel, pCollide->GetCollisionOrigin(), pCollide->GetCollisionAngles(), 0, trace, diffuseColor, baseColor);
+		color->x = pow(baseColor.x * diffuseColor.x, 1.0 / 2.2);
+		color->y = pow(baseColor.y * diffuseColor.y, 1.0 / 2.2);
+		color->z = pow(baseColor.z * diffuseColor.z, 1.0 / 2.2);
+		return;
+	}
+
+	color->x = 0.5f;
+	color->y = 0.5f;
+	color->z = 0.5f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002dce0 size=0x9f2
 #include "engineclient.h"
 #include "Vector.h"

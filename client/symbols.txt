@@ -2136,6 +2136,7 @@
 0x1002d7b0 func   ?sub_1002d7b0@@YAXAAVVector@@0@Z sub_1002d7b0
 0x1002d8f0 func   ?GetColorForSurface@@YAXPAUCGameTrace@@PAVVector@@@Z GetColorForSurface
 0x1002d8f0 func   ?sub_1002d8f0@@YAXPAUCGameTrace@@PAVVector@@@Z sub_1002d8f0
+0x1002dab0 func   ?sub_1002dab0@@YAXPAUCGameTrace@@PAVVector@@@Z sub_1002dab0
 0x1002dce0 func   ?sub_1002dce0@@YAXABVVector@@PAUTrace_1002dce0@@DH@Z sub_1002dce0
 0x1002e6e0 func   ?sub_1002e6e0@CUnknown1002e6e0@@QAEPAXH@Z CUnknown1002e6e0::sub_1002e6e0
 0x1002e710 func   ??_GCFleckParticles@@UAEPAXI@Z ??_GCFleckParticles@@UAEPAXI@Z
