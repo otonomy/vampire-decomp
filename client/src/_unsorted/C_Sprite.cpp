@@ -88,6 +88,55 @@ void C_Sprite::vfunc19()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10136220 size=0xe8
+// needs header_patch.md (C_Sprite declares virtual void vfunc21();)
+// TARGET: C_Sprite::vfunc21
+#include "C_Sprite.h"
+#include "CHandle.h"
+#include "ehandle.h"
+
+struct SetModelView { int sub_100a2900(const char *pModelName); };	// C_BaseEntity::SetModel (0x100a2900)
+
+// the SDK's inline helpers (C_BaseEntity::GetMoveParent / GetFollowedEntity / FollowEntity, CSprite::SetAttachment)
+static inline C_BaseEntity *GetMoveParent(C_BaseEntity *pThis) { return (C_BaseEntity *)((CHandle<C_BaseEntity> *)((char *)pThis + 0x188))->Get(); }
+static inline C_BaseEntity *GetFollowedEntity(C_BaseEntity *pThis) { return GetMoveParent(pThis); }
+static inline void FollowEntity(C_BaseEntity *pThis, C_BaseEntity *pBaseEntity)
+{
+	pThis->sub_100a2970(pBaseEntity);	// SetParent
+	pThis->sub_1009fc60(0xb, 0);	// SetMoveType(MOVETYPE_FOLLOW, MOVECOLLIDE_DEFAULT)
+}
+static inline void SetAttachment(C_Sprite *pThis, C_BaseEntity *pEntity, int attachment)
+{
+	if (pEntity)
+	{
+		pThis->m_hAttachedToEntity.Set((IHandleEntity *)pEntity);
+		pThis->m_unk1c = attachment;	// m_nAttachment
+		FollowEntity(pThis, pEntity);
+	}
+}
+
+
+// OnRestore
+void C_Sprite::vfunc21()
+{
+	int tmp;
+	if (*(const char **)vfunc50((int)&tmp) != 0)
+	{
+		const char *psz = *(const char **)vfunc50((int)&tmp);
+		((SetModelView *)this)->sub_100a2900(psz ? psz : "");
+	}
+	if (GetFollowedEntity(this))
+	{
+		SetAttachment(this, GetFollowedEntity(this), m_unk1c);
+	}
+	else
+	{
+		m_hAttachedToEntity.m_Index = 0xffffffff;
+		m_unk1c = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10136660 size=0x86
 #include "engineclient.h"
 #include "C_Sprite.h"
