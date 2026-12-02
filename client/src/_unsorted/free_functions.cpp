@@ -129492,6 +129492,51 @@ int List::sub_10140e00(const char *name)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10140eb0 size=0xb0
+#include "Tier1.h"
+extern "C" char *__cdecl strcpy(char *, const char *);
+extern "C" char *__cdecl _strlwr(char *);
+extern "C" char *__cdecl strstr(const char *, const char *);
+#pragma intrinsic(strcpy)
+struct NamedEntry_10140eb0
+{
+	char m_pad[0x14];
+	const char *m_pszName14;
+};
+extern char g_102de300[];
+inline const char *NameOrDefault(const char *const *pp)
+{
+	if (*pp)
+		return *pp;
+	return g_102de300;
+}
+struct CNamedListY_10140eb0
+{
+	int m_unk0;
+	int m_nCount;
+	NamedEntry_10140eb0 **m_ppEntries;
+	int sub_10140eb0(const char *name, int start);
+};
+// TARGET: CNamedListY_10140eb0::sub_10140eb0
+int CNamedListY_10140eb0::sub_10140eb0(const char *name, int start)
+{
+	char szName[0x80];
+	strcpy(szName, name);
+	_strlwr(szName);
+	int i = start + 1;
+	for (; i < m_nCount; i++)
+	{
+		const char *p = NameOrDefault(&m_ppEntries[i]->m_pszName14);
+		char szEntry[0x80];
+		strcpy(szEntry, p);
+		_strlwr(szEntry);
+		if (strstr(szEntry, szName) == szEntry)
+			return i;
+	}
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10141210 size=0x27
 namespace lifted {
 struct C10142340 { int sub_10142340(int); };
