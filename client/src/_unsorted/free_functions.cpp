@@ -63376,6 +63376,54 @@ CUnknown1007f870 *sub_100ab1e0(int v)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ab2b0 size=0x1b9
+#include "Vector.h"
+#include <math.h>
+
+#define M_PI 3.14159265358979323846
+
+struct CViewSetupX { char m_pad[0x28]; float fov; float fovViewmodel; char m_pad30[8]; Vector origin; };
+struct IViewX
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+	virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual const CViewSetupX *vfunc14();	// GetViewSetup
+};
+extern IViewX *g_102d43d8;
+const Vector &sub_1018f360();	// MainViewForward
+const Vector &sub_1018f370();	// MainViewRight
+const Vector &sub_1018f380();	// MainViewUp
+
+// TARGET: sub_100ab2b0
+void sub_100ab2b0(Vector &vOrigin, bool bInverse)
+{
+	// Presumably, SetUpView has been called so we know our FOV and render origin.
+	const CViewSetupX *pViewSetup = g_102d43d8->vfunc14();
+
+	float worldx = tan( pViewSetup->fov * M_PI/360.0 );
+	float viewx = tan( pViewSetup->fovViewmodel * M_PI/360.0 );
+
+	float factor = worldx / viewx;
+
+	Vector tmp = vOrigin - pViewSetup->origin;
+	Vector vTransformed( sub_1018f370().Dot( tmp ), sub_1018f380().Dot( tmp ), sub_1018f360().Dot( tmp ) );
+
+	if ( bInverse )
+	{
+		vTransformed.x *= 1.0f / factor;
+		vTransformed.y *= 1.0f / factor;
+	}
+	else
+	{
+		vTransformed.x *= factor;
+		vTransformed.y *= factor;
+	}
+
+	Vector vOut = (sub_1018f370() * vTransformed.x) + (sub_1018f380() * vTransformed.y) + (sub_1018f360() * vTransformed.z);
+	vOrigin = pViewSetup->origin + vOut;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ab7e0 size=0x64
 struct CUnknown100ab7e0 { int sub_100ab7e0(int, int, int, int, char); };
 int CUnknown100ab7e0::sub_100ab7e0(int a0, int a1, int a2, int a3, char a4)
