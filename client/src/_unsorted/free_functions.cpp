@@ -136992,6 +136992,23 @@ int CUnknown1014d9b0::sub_1014d9b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014d9c0 size=0x20
+struct ArgView { char pad[0x3f8]; int m_n3f8; };
+struct SelfView
+{
+	char pad[0x368];
+	int m_a368[2];
+	int m_a370[2];
+	int sub_1014d9c0(ArgView *p);
+};
+int SelfView::sub_1014d9c0(ArgView *p)
+{
+	if (p->m_n3f8)
+		return m_a368[0];
+	return m_a368[1];
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014da00 size=0x86
 #include "CVStatList_t.h"
 

@@ -8600,6 +8600,7 @@
 0x1014d990 func   ?sub_1014d990@CUnknown1014d990@@QAEHXZ CUnknown1014d990::sub_1014d990
 0x1014d9a0 func   ?sub_1014d9a0@CUnknown1014d9a0@@QAEHXZ CUnknown1014d9a0::sub_1014d9a0
 0x1014d9b0 func   ?sub_1014d9b0@CUnknown1014d9b0@@QAEHXZ CUnknown1014d9b0::sub_1014d9b0
+0x1014d9c0 func   ?sub_1014d9c0@SelfView@@QAEHPAUArgView@@@Z SelfView::sub_1014d9c0
 0x1014da00 func   ?sub_1014da00@CUnknown1014da00@@QAEHPAUCStatOwner_1014da00@@@Z CUnknown1014da00::sub_1014da00
 0x1014da90 func   ?sub_1014da90@CUnknown1014da90@@QAEMXZ CUnknown1014da90::sub_1014da90
 0x1014daa0 func   ?sub_1014daa0@CUnknown1014daa0@@QAEHXZ CUnknown1014daa0::sub_1014daa0
