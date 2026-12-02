@@ -72648,7 +72648,6 @@ void C_BaseTerminal::sub_100c6d50(int key)
 #include "engineclient.h"
 #include "CTextConsoleProxy.h"
 #include "C_BaseTerminal.h"
-#include "utlvector.h"
 
 struct TerminalTexView
 {
@@ -72657,14 +72656,10 @@ struct TerminalTexView
 	virtual void v10(int);
 };
 
-
-
 void C_BaseTerminal::sub_100c7550()
 {
-	CUtlVector<CTextConsoleProxy *> *consoles = (CUtlVector<CTextConsoleProxy *> *)&m_pMem;
-
-	while (consoles->Count() != 0)
-		consoles->Element(0)->sub_100c8670(this);
+	while (m_Consoles.Count() != 0)
+		m_Consoles[0]->sub_100c8670(this);
 
 	if (m_pTexture)
 	{
@@ -73294,9 +73289,6 @@ void * CUnknown100c8500::sub_100c8500()
 // FUNCTION: 0x100c8580 size=0xf0
 #include "CTextConsoleProxy.h"
 #include "C_BaseTerminal.h"
-extern "C" __declspec(dllimport) void *Plat_Alloc(unsigned int);
-extern "C" __declspec(dllimport) void *Plat_Realloc(void *, unsigned int);
-extern "C" void *__cdecl memmove(void *, const void *, unsigned int);
 // TARGET: CTextConsoleProxy::sub_100c8580
 void CTextConsoleProxy::sub_100c8580(C_BaseTerminal *p)
 {
@@ -73304,33 +73296,8 @@ void CTextConsoleProxy::sub_100c8580(C_BaseTerminal *p)
 		return;
 	if (m_pTerminal)
 		sub_100c8670(m_pTerminal);
-	if (p) {
-		int elem = p->m_size;
-		if (p->m_size + 1 > p->m_alloc && p->m_grow != -1) {
-			while (p->m_alloc < p->m_size + 1) {
-				if (p->m_alloc) {
-					if (p->m_grow)
-						p->m_alloc += p->m_grow;
-					else
-						p->m_alloc += p->m_alloc;
-				} else {
-					p->m_alloc = 8;
-				}
-			}
-			if (p->m_pMem)
-				p->m_pMem = Plat_Realloc(p->m_pMem, p->m_alloc * 4);
-			else
-				p->m_pMem = Plat_Alloc(p->m_alloc * 4);
-		}
-		p->m_pElements = p->m_pMem;
-		p->m_size++;
-		int cnt = p->m_size - elem - 1;
-		if (cnt > 0)
-			memmove((int *)p->m_pMem + elem + 1, (int *)p->m_pMem + elem, cnt * 4);
-		int *slot = (int *)p->m_pMem + elem;
-		if (slot)
-			*slot = (int)this;
-	}
+	if (p)
+		p->m_Consoles.AddToTail(this);
 	m_pTerminal = p;
 }
 // END FUNCTION
@@ -73339,7 +73306,6 @@ void CTextConsoleProxy::sub_100c8580(C_BaseTerminal *p)
 #include <string.h>
 #include "CTextConsoleProxy.h"
 #include "C_BaseTerminal.h"
-#include "utlvector.h"
 
 struct ConsoleV_100c8670
 {
@@ -73355,12 +73321,12 @@ void CTextConsoleProxy::sub_100c8670(C_BaseTerminal *pTerminal)
 	if (pTerminal)
 	{
 		int idx;
-		while ((idx = ((CUtlVector<CTextConsoleProxy *> *)&pTerminal->m_pMem)->Find(this)) != -1)
+		while ((idx = pTerminal->m_Consoles.Find(this)) != -1)
 		{
-			if (pTerminal->m_size > 0)
+			if (pTerminal->m_Consoles.Count() > 0)
 			{
-				memmove((CTextConsoleProxy **)pTerminal->m_pMem + idx, (CTextConsoleProxy **)pTerminal->m_pMem + pTerminal->m_size - 1, 4);
-				pTerminal->m_size--;
+				memmove(pTerminal->m_Consoles.Base() + idx, pTerminal->m_Consoles.Base() + pTerminal->m_Consoles.Count() - 1, sizeof(CTextConsoleProxy *));
+				pTerminal->m_Consoles.m_Size--;
 			}
 		}
 	}

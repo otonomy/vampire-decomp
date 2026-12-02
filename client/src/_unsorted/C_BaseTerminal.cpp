@@ -33,28 +33,11 @@ C_BaseTerminal *pcd_emit_100c6bf0(const C_BaseTerminal &other) { return new C_Ba
 // FUNCTION: 0x100c6c10 size=0xa6
 #include "engineclient.h"
 #include "C_BaseTerminal.h"
-extern "C" __declspec(dllimport) void __cdecl Plat_Free(void *);
 // TARGET: ??1C_BaseTerminal@@UAE@XZ
 C_BaseTerminal::~C_BaseTerminal()
 {
 	engine->vfunc12(this);
 	sub_100c7550();
-	m_size = 0;
-	if (m_grow != -1) {
-		if (m_pMem) {
-			Plat_Free(m_pMem);
-			m_pMem = 0;
-		}
-		m_alloc = 0;
-	}
-	m_pElements = m_pMem;
-	if (m_grow != -1) {
-		if (m_pMem) {
-			Plat_Free(m_pMem);
-			m_pMem = 0;
-		}
-		m_alloc = 0;
-	}
 }
 // END FUNCTION
 
