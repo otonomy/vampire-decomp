@@ -151388,6 +151388,64 @@ char *CUnknownEq::sub_101618f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10161970 size=0xac
+#include "CVDmg_t.h"
+#include "CVStatValue_t.h"
+#include "Tier1.h"
+struct CTraitDependency
+{
+	int m_unk0;
+	CVDmgBlock16_t m_block;
+	int m_nOp;
+	CVStatValue_t m_value;
+	bool sub_10161970(void *pChar);
+};
+struct CTwoInts10161a20
+{
+	int m_unk0;
+	int m_a;
+	int m_b;
+	CTwoInts10161a20 *sub_10161a20(const int *p);
+};
+// TARGET: CTraitDependency::sub_10161970
+bool CTraitDependency::sub_10161970(void *pChar)
+{
+	if (!m_block.sub_10160660())
+	{
+		int a = m_block.sub_10160b40(pChar);
+		switch (m_nOp)
+		{
+		case 0:
+			if (a == m_value.sub_10161440((int)pChar))
+				return true;
+			break;
+		case 1:
+			if (a != m_value.sub_10161440((int)pChar))
+				return true;
+			break;
+		case 2:
+			if (a > m_value.sub_10161440((int)pChar))
+				return true;
+			break;
+		case 3:
+			if (a < m_value.sub_10161440((int)pChar))
+				return true;
+			break;
+		default:
+			g_101e3108("Bad TraitDependencyValue Type\n");
+		}
+		return false;
+	}
+	return true;
+}
+CTwoInts10161a20 *CTwoInts10161a20::sub_10161a20(const int *p)
+{
+	m_a = p[0];
+	m_b = p[1];
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10161a40 size=0x169
 #include "CUnknown10205f70.h"
 
