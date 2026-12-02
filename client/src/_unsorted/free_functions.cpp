@@ -69131,6 +69131,54 @@ void * CUnknown100ba8f0::sub_100ba8f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bab00 size=0x9d
+#include "engineclient.h"
+#define min(a,b)  (((a) < (b)) ? (a) : (b))
+class TimedEvent
+{
+public:
+	inline bool NextEvent(float &curDelta)
+	{
+		if(curDelta >= m_fNextEvent)
+		{
+			curDelta -= m_fNextEvent;
+			m_fNextEvent = m_TimeBetweenEvents;
+			return true;
+		}
+		else
+		{
+			m_fNextEvent -= curDelta;
+			return false;
+		}
+	}
+	float		m_TimeBetweenEvents;
+	float		m_fNextEvent;
+};
+struct DT { void sub_100babb0(); };
+struct DX
+{
+	char pad[0x424];
+	int m_DustFlags;
+	char pad2[0x4a0 - 0x428];
+	TimedEvent m_Spawner;
+	void sub_100bab00();
+};
+// TARGET: DX::sub_100bab00
+void DX::sub_100bab00()
+{
+	if( m_DustFlags & 4 )
+		return;
+	if( m_DustFlags & 1 )
+	{
+		float flDelta = min( engine->vfunc41(0), 0.1f );
+		while( m_Spawner.NextEvent( flDelta ) )
+		{
+			((DT *)((char *)this - 0x10))->sub_100babb0();
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100baba0 size=0x3
 char sub_100baba0()
 {
