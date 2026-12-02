@@ -8596,6 +8596,7 @@
 0x1014df20 func   ?sub_1014df20@CUnknown101e98c0Item@@QAE_NPAUCDataNode@@@Z CUnknown101e98c0Item::sub_1014df20
 0x1014dfc0 func   ?sub_1014dfc0@@YAXHH@Z sub_1014dfc0
 0x1014e000 func   ?sub_1014e000@VFlt@@QAE_NHH@Z VFlt::sub_1014e000
+0x1014e030 func   ?sub_1014e030@VFltView@@QAE_NPAVC_BaseEntity@@HH@Z VFltView::sub_1014e030
 0x1014e070 func   ?sub_1014e070@CUnknown1014e070@@QAEPAXXZ CUnknown1014e070::sub_1014e070
 0x1014e080 func   ?sub_1014e080@@YAHXZ sub_1014e080
 0x1014e090 func   ?sub_1014e090@CUnknown101e98c0@@QAEXXZ CUnknown101e98c0::sub_1014e090

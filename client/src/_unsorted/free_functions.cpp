@@ -136015,6 +136015,27 @@ struct VFlt { char pad[0x24]; int m_flags; bool sub_1014e000(int a, int b); };
 bool VFlt::sub_1014e000(int a, int b) { if (m_flags) { if (b == 0) { if (m_flags & 1) return false; } else { if (m_flags & 2) return false; } } return true; }
 // END FUNCTION
 
+// FUNCTION: 0x1014e030 size=0x3b
+#include "C_BaseEntity.h"
+#include "CUnknown101d7ec0.h"
+struct VFlt { char pad[0x24]; int m_flags; bool sub_1014e000(int a, int b); };
+struct VFltView
+{
+	char pad[0x1c];
+	CUnknown101d7ec0_CheckList m_Checks;
+	int m_flags;
+	bool sub_1014e030(C_BaseEntity *pEntity, int a, int b);
+};
+bool VFlt::sub_1014e000(int a, int b) { if (m_flags) { if (b == 0) { if (m_flags & 1) return false; } else { if (m_flags & 2) return false; } } return true; }
+// TARGET: VFltView::sub_1014e030
+bool VFltView::sub_1014e030(C_BaseEntity *pEntity, int a, int b)
+{
+	if (pEntity && ((VFlt *)this)->sub_1014e000((int)pEntity, b))
+		return m_Checks.sub_10145370(pEntity->entindex(), a);
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014e070 size=0xd
 struct CUnknown1014e070 { void * sub_1014e070(); };
 void * CUnknown1014e070::sub_1014e070()
