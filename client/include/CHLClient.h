@@ -2,6 +2,9 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "IBaseClientDLL.h"
+#include "utlvector.h"
+
+class IMaterial;
 
 class bf_write;
 struct kbutton_s;
@@ -55,4 +58,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc42(int);
     virtual void vfunc43(int, int, int);
     virtual bool vfunc44();	// forwards input->vfunc18()
+
+	void sub_100cbf60(const char *pMaterialName);	// PrecacheMaterial
+	CUtlVector<IMaterial *> m_CachedMaterials;	// +4
 };
