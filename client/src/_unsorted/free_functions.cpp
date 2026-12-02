@@ -97777,6 +97777,97 @@ void CInput::sub_101003b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101009f0 size=0x14e
+#include "CInput.h"
+#include "Tier1.h"
+#include "engineclient.h"
+#include <string.h>
+
+struct JoyInfoEx { unsigned long dwSize; unsigned long dwFlags; unsigned long rest[11]; };	// JOYINFOEX, 0x34
+struct JoyCapsT	// JOYCAPSA, 0x194
+{
+	unsigned short wMid, wPid; char szPname[32];
+	unsigned int wXmin, wXmax, wYmin, wYmax, wZmin, wZmax;
+	unsigned int wNumButtons, wPeriodMin, wPeriodMax;
+	unsigned int wRmin, wRmax, wUmin, wUmax, wVmin, wVmax;
+	unsigned int wCaps;
+	char rest[0x194 - 0x64];
+};
+extern JoyInfoEx g_104d2cdc;	// ji
+extern "C" __declspec(dllimport) unsigned int __stdcall joyGetNumDevs();
+extern "C" __declspec(dllimport) unsigned int __stdcall joyGetPosEx(unsigned int, JoyInfoEx *);
+extern "C" __declspec(dllimport) unsigned int __stdcall joyGetDevCapsA(unsigned int, JoyCapsT *, unsigned int);
+extern void (*g_101e3120)(int, const char *, ...);	// DevWarning(level, fmt, ...)
+
+// TARGET: CInput::sub_101009f0
+void CInput::sub_101009f0()	// Init_Joystick
+{
+	int numdevs;
+	JoyCapsT jc;
+	unsigned int mmr;
+
+	m_rgAxes[0].m_unk00 = 1;	// JOY_RETURNX
+	m_rgAxes[1].m_unk00 = 2;	// JOY_RETURNY
+	m_rgAxes[2].m_unk00 = 4;	// JOY_RETURNZ
+	m_rgAxes[3].m_unk00 = 8;	// JOY_RETURNR
+	m_rgAxes[4].m_unk00 = 0x10;	// JOY_RETURNU
+	m_rgAxes[5].m_unk00 = 0x20;	// JOY_RETURNV
+
+	// assume no joystick
+	m_joy_avail = 0;
+
+	// abort startup if user requests no joystick
+	if (engine->vfunc52("-nojoy", 0))
+		return;
+
+	// verify joystick driver is present
+	if ((numdevs = joyGetNumDevs()) == 0)
+	{
+		return;
+	}
+
+	// cycle through the joystick ids for the first valid one
+	mmr = 0 + 1;	// JOYERR_NOERROR+1
+	for (m_unk3c = 0; m_unk3c < numdevs; m_unk3c++)
+	{
+		memset(&g_104d2cdc, 0, sizeof(g_104d2cdc));
+		g_104d2cdc.dwSize = sizeof(g_104d2cdc);
+		g_104d2cdc.dwFlags = 0x400;	// JOY_RETURNCENTERED
+
+		if ((mmr = joyGetPosEx(m_unk3c, &g_104d2cdc)) == 0)
+			break;
+	}
+
+	// abort startup if we didn't find a valid joystick
+	if (mmr != 0)
+	{
+		return;
+	}
+
+	// get the capabilities of the selected joystick
+	// abort startup if command fails
+	memset(&jc, 0, sizeof(jc));
+	if ((mmr = joyGetDevCapsA(m_unk3c, &jc, sizeof(jc))) != 0)
+	{
+		g_101e3120(1, "joystick not found -- invalid joystick capabilities (%x)\n\n", mmr);
+		return;
+	}
+
+	// save the joystick's number of buttons and POV status
+	m_joy_numbuttons = (int)jc.wNumButtons;
+	m_joy_haspov = jc.wCaps & 0x10;	// JOYCAPS_HASPOV
+
+	// old button and POV states default to no buttons pressed
+	m_joy_oldbuttonstate = 0;
+	m_joy_oldpovstate = 0;
+
+	// mark the joystick as available and advanced initialization not completed
+	g_101e3108("joystick found\n\n", mmr);
+	m_joy_avail = 1;
+	m_unk30 = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10100b40 size=0x58
 extern char g_104d2ce4;
 extern char g_104d2ce8;
