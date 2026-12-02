@@ -90284,6 +90284,21 @@ int Q1::sub_100f1190(int i)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f11b0 size=0x17
+// the sibling of 0x100f1190 on the same 152-byte element array at +0x54: the address of an element's +0x88 block
+struct Q1Elem100f1190 { int m_unk[0x80 / 4]; int m_n80; int m_unk84; int m_a88[(152 - 0x88) / 4]; };
+struct Q1 {
+  int m_unk[0x54 / 4]; Q1Elem100f1190 *m_p54;
+  int *sub_100f11b0(int i);
+};
+
+// TARGET: Q1::sub_100f11b0
+int *Q1::sub_100f11b0(int i)
+{
+  return m_p54[i].m_a88;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f11d0 size=0x27
 #include "CHud.h"
 
