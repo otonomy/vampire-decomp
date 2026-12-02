@@ -106,6 +106,7 @@ public:
 	int sub_100a31e0(void *pDataMap);
 	void sub_100a0450();
 	void sub_1009e2d0(int bForce);	// UpdateShadows
+	void sub_1009e240();	// DestroyShadow: destroys every handle in the vector at +0x168 (VecB), then RemoveAll
 	void sub_100a02e0(bool force);
 	char *sub_1009f760();
 	char *sub_1009f770();
