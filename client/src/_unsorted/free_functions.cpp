@@ -76203,6 +76203,32 @@ int sub_100cbee0(int a0, int a1, int a2, int a3)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cbf60 size=0xdb
+#include "CHLClient.h"
+#include "engineclient.h"
+
+struct IMaterial_100cbf60
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void IncrementReferenceCount(int);
+};
+
+// TARGET: CHLClient::sub_100cbf60
+// the SDK's CHLClient::PrecacheMaterial
+void CHLClient::sub_100cbf60(const char *pMaterialName)
+{
+	bool bFound;
+	IMaterial *pMaterial = (IMaterial *)materials->FindMaterial(pMaterialName, &bFound, true);
+	if (bFound && pMaterial)
+	{
+		((IMaterial_100cbf60 *)pMaterial)->IncrementReferenceCount(0);
+		m_CachedMaterials.AddToTail(pMaterial);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cc040 size=0x24
 struct E100cc040 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();

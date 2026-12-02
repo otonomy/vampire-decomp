@@ -5472,6 +5472,7 @@
 0x100cbed0 func   ?vfunc30@CHLClient@@UAEXHH@Z CHLClient::vfunc30
 0x100cbee0 func   ?sub_100cbee0@@YAHHHHH@Z sub_100cbee0
 0x100cbef0 func   ?vfunc31@CHLClient@@UAEXPBD@Z CHLClient::vfunc31
+0x100cbf60 func   ?sub_100cbf60@CHLClient@@QAEXPBD@Z CHLClient::sub_100cbf60
 0x100cc040 func   ?sub_100cc040@S100cc040@@QAEXXZ S100cc040::sub_100cc040
 0x100cc070 func   ?sub_100cc070@@YAHH@Z sub_100cc070
 0x100cc0b0 func   ?sub_100cc0b0@@YAXXZ sub_100cc0b0
