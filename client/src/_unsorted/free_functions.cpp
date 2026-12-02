@@ -126198,6 +126198,12 @@ void WizX::sub_10141d60(const char **pName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10141ea0 size=0x1
+void sub_10141ea0()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x10141eb0 size=0x1b
 struct CUnknown10141eb0 { void * sub_10141eb0(int); };
 void * CUnknown10141eb0::sub_10141eb0(int a0)
