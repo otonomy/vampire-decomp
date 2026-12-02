@@ -99545,6 +99545,26 @@ __declspec(naked) void sub_101085a0(const float *start, float scale, const float
 }
 // END FUNCTION
 
+// FUNCTION: 0x101085e0 size=0x26
+// merged row: 0x101085e0 is mathlib's naked _SSE_VectorMA (sse.cpp), 0x10108610 the x87 CrossProduct after 10 nops
+void __declspec(naked) sub_101085e0(const float *start, float scale, const float *direction, float *dest)
+{
+	__asm
+	{
+		mov	eax, DWORD PTR [esp+0x04]
+		mov	ecx, DWORD PTR [esp+0x0c]
+		mov	edx, DWORD PTR [esp+0x10]
+		movss	xmm2, [esp+0x08]
+		movups	xmm3, [ecx]
+		pshufd	xmm2, xmm2, 0
+		movups	xmm1, [eax]
+		mulps	xmm3, xmm2
+		addps	xmm3, xmm1
+		movups	[edx], xmm3
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10108650 size=0x10
 // TARGET: sub_10108650
 int sub_10108650(int x) { int n = 0; while (x >>= 1) n++; return n; }
