@@ -863,14 +863,14 @@ void vgui2::PropertySheet::vfunc127(int index)
 #include "vgui2__PropertySheet.h"
 
 // TARGET: vgui2::PropertySheet::vfunc72
-int vgui2::PropertySheet::vfunc72(int direction)
+int vgui2::PropertySheet::vfunc72(unsigned short key)
 {
 	if ( !*(vgui2::Panel **)((char *)this + 0x70) )
 		return 0;
 
 	for ( int i = 0; i < (*(vgui2::Panel **)((char *)this + 0x70))->vfunc36(); i++ )
 	{
-		int nRet = (*(vgui2::Panel **)((char *)this + 0x70))->vfunc37(i)->vfunc72(direction);
+		int nRet = (*(vgui2::Panel **)((char *)this + 0x70))->vfunc37(i)->vfunc72(key);
 		if ( nRet )
 			return nRet;
 	}

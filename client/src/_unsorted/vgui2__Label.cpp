@@ -155,7 +155,7 @@ unsigned short __stdcall sub_101b2320(const char *text) {
 // FUNCTION: 0x101b2370 size=0x17
 #include "vgui2__Label.h"
 // TARGET: vgui2::Label::vfunc72
-int vgui2::Label::vfunc72(int a)
+int vgui2::Label::vfunc72(unsigned short a)
 {
 	return (*(short *)((char *)this + 0xac) == (short)a) ? (int)this : 0;
 }

@@ -91,7 +91,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc89(int);
 	virtual void vfunc90(int);
 	virtual void vfunc92();
-	virtual void vfunc93(int);
+	virtual void vfunc93(unsigned short);	// slot 93: OnKeyTyped(wchar_t unichar)
 	virtual void vfunc95();
 	virtual void vfunc96();
 	virtual void vfunc97();

@@ -1683,7 +1683,7 @@ void vgui2::TextEntry::sub_101af3d0(int code)
 // FUNCTION: 0x101af940 size=0x89
 #include "vgui2__TextEntry.h"
 extern int (__cdecl *g_101e31cc)(int);
-void vgui2::TextEntry::vfunc93(int code)
+void vgui2::TextEntry::vfunc93(unsigned short code)
 {
 	char *p = (char *)this;
 	p[0x74] = p[0x75];

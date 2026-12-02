@@ -349,8 +349,8 @@ int vgui2::EditablePanel::vfunc17()
 
 // FUNCTION: 0x101b4ff0 size=0x48
 #include "vgui2__EditablePanel.h"
-// TARGET: ?vfunc72@EditablePanel@vgui2@@UAEHH@Z
-int vgui2::EditablePanel::vfunc72(int a)
+// TARGET: ?vfunc72@EditablePanel@vgui2@@UAEHG@Z
+int vgui2::EditablePanel::vfunc72(unsigned short a)
 {
 	for (int i = 0; i < vfunc36(); i++) {
 		int r = vfunc37(i)->vfunc72(a);

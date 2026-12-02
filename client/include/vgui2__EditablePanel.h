@@ -55,7 +55,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc17();
 	virtual void vfunc58(int);
 	virtual void vfunc59(int);
-	virtual int vfunc72(int);
+	virtual int vfunc72(unsigned short);	// slot 72: HasHotkey(wchar_t key)
 	virtual void vfunc75(int);
 	virtual void vfunc80();
 	virtual void vfunc97();

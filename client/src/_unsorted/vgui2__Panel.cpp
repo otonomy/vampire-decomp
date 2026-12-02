@@ -758,7 +758,7 @@ bool vgui2::Panel::vfunc40()
 
 // FUNCTION: 0x101aa250 size=0x5
 #include "vgui2__Panel.h"
-int vgui2::Panel::vfunc72(int a0)
+int vgui2::Panel::vfunc72(unsigned short a0)
 {
     return 0;
 }

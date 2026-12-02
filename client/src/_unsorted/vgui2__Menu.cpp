@@ -765,7 +765,7 @@ struct MenuItemDar
 	vgui2::MenuItem *Get(int i) { if (i < 0 || i >= m_count) return 0; return m_data[i]; }
 };
 
-void vgui2::Menu::vfunc93(int code)
+void vgui2::Menu::vfunc93(unsigned short code)
 {
 	if ( (short)code == 0 )
 		return;

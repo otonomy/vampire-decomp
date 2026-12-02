@@ -47,7 +47,7 @@ public:
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with PropertySheet's own function
 	virtual int vfunc15(int);
-	virtual int vfunc72(int);
+	virtual int vfunc72(unsigned short);	// slot 72: HasHotkey(wchar_t key)
 	virtual void vfunc101();
 	virtual int vfunc102();
 	// the slots PropertySheet adds to its base's vtable: 107-129, vfuncK at slot K

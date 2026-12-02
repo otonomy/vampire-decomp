@@ -1193,7 +1193,7 @@ void vgui2::Frame::vfunc92(int code)
 
 // FUNCTION: 0x101b9970 size=0x3
 #include "vgui2__Frame.h"
-void vgui2::Frame::vfunc93(int a0)
+void vgui2::Frame::vfunc93(unsigned short a0)
 {
 }
 // END FUNCTION
