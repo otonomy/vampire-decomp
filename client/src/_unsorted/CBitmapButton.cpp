@@ -20,14 +20,9 @@ CBitmapButton *pcd_emit_10164280(const CBitmapButton &other) { return new CBitma
 
 // FUNCTION: 0x101642a0 size=0x2d
 #include "CBitmapButton.h"
-struct CUnknown101b6900 { char m_pad[0x4c]; void sub_101b6900(); };
+// the SDK's empty destructor: VC6 destroys m_pImage[4] (BitmapImage) in reverse, then vgui2::Button
 CBitmapButton::~CBitmapButton()
 {
-	CUnknown101b6900 *img = (CUnknown101b6900 *)((char *)this + 0x220);
-	for (int i = 4; i != 0; i--) {
-		img--;
-		img->sub_101b6900();
-	}
 }
 // END FUNCTION
 
