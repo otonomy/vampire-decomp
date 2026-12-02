@@ -118217,6 +118217,55 @@ int CKeyValuesX10128620::sub_10128620(const char *pszKey, const char **ppszChoic
 }
 // END FUNCTION
 
+// FUNCTION: 0x101286e0 size=0xf6
+#include "CKeyValuesX.h"
+#include <stdio.h>
+
+extern char g_102de300[];	// ""
+
+class CKeyValuesX10128620 : public CKeyValuesX
+{
+public:
+	int sub_10128620(const char *pszKey, const char **ppszChoices, int nChoices, int nDefault);
+	bool sub_101286e0(const char *pszKey, int nMax, const char *pszFormat, const char **ppszName, const char ***pppszList, int *pnCount);
+};
+
+// TARGET: CKeyValuesX10128620::sub_101286e0
+bool CKeyValuesX10128620::sub_101286e0(const char *pszKey, int nMax, const char *pszFormat, const char **ppszName, const char ***pppszList, int *pnCount)
+{
+	if (pnCount)
+	{
+		*pnCount = 0;
+		CKeyValuesX *kv = sub_10128350(pszKey, 0);
+		if (kv)
+		{
+			*ppszName = kv->sub_10128590("Name", g_102de300);
+			char buf[32];
+			int n = 0;
+			for (int i = 0; i < nMax; i++)
+			{
+				sprintf(buf, pszFormat, i);
+				if (!*kv->sub_10128590(buf, g_102de300))
+					break;
+				n++;
+			}
+			if (n > 0)
+			{
+				*pnCount = n;
+				*pppszList = new const char *[n];
+				for (i = 0; i < n; i++)
+				{
+					sprintf(buf, pszFormat, i);
+					(*pppszList)[i] = kv->sub_10128590(buf, g_102de300);
+				}
+				return true;
+			}
+		}
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101287e0 size=0xdc
 extern char g_102de300[];
 
