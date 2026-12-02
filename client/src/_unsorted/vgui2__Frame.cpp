@@ -331,6 +331,106 @@ void vgui2::Frame::vfunc125()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b88c0 size=0x4ef
+#include "vgui2__Frame.h"
+
+struct FrameSurfaceView_101b88c0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+	virtual void vfunc39(int &wide, int &tall);
+};
+int sub_101ac8d0();
+struct PanelVis_101b88c0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual bool IsVisible();
+};
+#define FR_V(off) (*(PanelVis_101b88c0 **)((char *)this + (off)))
+
+#define FR_P(off) (*(vgui2::Panel **)((char *)this + (off)))
+#define FR_I(off) (*(int *)((char *)this + (off)))
+#define FR_B(off) (*(bool *)((char *)this + (off)))
+
+namespace vgui2
+{
+void Frame::vfunc101()
+{
+	int sw, sh;
+	((FrameSurfaceView_101b88c0 *)sub_101ac8d0())->vfunc39(sw, sh);
+	if (!FR_I(0xdc))
+	{
+		FR_I(0xd4) = (int)(5 * (sw / 1024.0));
+		FR_I(0xd8) = (int)(29 * (sh / 768.0));
+		int w, t;
+		sub_101a9920(&w, &t);
+		FR_I(0xdc) = (int)(w - 5 * (sw / 1024.0) - FR_I(0xd4));
+		FR_I(0xe0) = (int)(t - 5 * (sh / 768.0) - FR_I(0xd8));
+	}
+	Panel::vfunc101();
+	int wide, tall;
+	sub_101a9920(&wide, &tall);
+	{
+		int ins = (int)(5 * (sw / 1024.0));
+		int corner = (int)(11 * (sw / 1024.0));
+		int corner2 = corner * 2;
+		if (FR_B(0xd0))
+		{
+			FR_P(0x90)->sub_101a9950(corner, 0, wide - corner2, ins);
+			FR_P(0x94)->sub_101a9950(corner, tall - ins, wide - corner2, ins);
+			FR_P(0x98)->sub_101a9950(0, corner, ins, tall - corner2);
+			FR_P(0x9c)->sub_101a9950(wide - ins, corner, ins, tall - corner2);
+			FR_P(0xa0)->sub_101a9950(0, 0, corner, corner);
+			FR_P(0xa4)->sub_101a9950(wide - corner, 0, corner, corner);
+			FR_P(0xa8)->sub_101a9950(0, tall - corner, corner, corner);
+			FR_P(0xac)->sub_101a9950(wide - corner, tall - corner, corner, corner);
+			FR_P(0xb0)->sub_101a98f0((int)(wide - 10 * (sw / 1024.0)), (int)(23 * (sh / 768.0)));
+			FR_P(0x90)->vfunc49();
+			FR_P(0x94)->vfunc49();
+			FR_P(0x98)->vfunc49();
+			FR_P(0x9c)->vfunc49();
+			FR_P(0xa0)->vfunc49();
+			FR_P(0xa4)->vfunc49();
+			FR_P(0xa8)->vfunc49();
+			FR_P(0xac)->vfunc49();
+		}
+	}
+	FR_P(0xb8)->vfunc49();
+	FR_P(0xc0)->vfunc49();
+	FR_P(0xb4)->vfunc49();
+	FR_P(0xb4)->sub_101a9890((int)((wide - (5 * (sw / 1024.0))) - (60 * (sw / 1024.0))), (int)((8 * (sh / 768.0))));
+	FR_P(0xb8)->sub_101a9890((int)((wide - (5 * (sw / 1024.0))) - (40 * (sw / 1024.0))), (int)((8 * (sh / 768.0))));
+	FR_P(0xc0)->sub_101a9950((int)((7 * (sw / 1024.0))), (int)((8 * (sh / 768.0))), (int)((18 * (sw / 1024.0))), (int)((18 * (sh / 768.0))));
+	{
+		int offset = (int)((20 * (sw / 1024.0)));
+		if (FR_V(0xbc)->IsVisible())
+		{
+			FR_P(0xbc)->sub_101a9890((int)(wide - 5 * (sw / 1024.0) - offset), (int)(8 * (sh / 768.0)));
+			offset += 20 * (sw / 1024.0);
+		}
+		if (FR_V(0xb8)->IsVisible())
+		{
+			FR_P(0xb8)->sub_101a9890((int)(wide - 5 * (sw / 1024.0) - offset), (int)(8 * (sh / 768.0)));
+			offset += 20 * (sw / 1024.0);
+		}
+		if (FR_V(0xb4)->IsVisible())
+		{
+			FR_P(0xb4)->sub_101a9890((int)(wide - 5 * (sw / 1024.0) - offset), (int)(8 * (sh / 768.0)));
+		}
+	}
+}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b8db0 size=0x7a
 #include "vgui2__Frame.h"
 #include "vgui2__TextImage.h"

@@ -11059,6 +11059,7 @@
 0x101b8800 func   ?vfunc167@MenuButton@vgui2@@UAEXH@Z vgui2::MenuButton::vfunc167
 0x101b8810 func   ?vfunc124@Frame@vgui2@@UAEHXZ vgui2::Frame::vfunc124
 0x101b8860 func   ?vfunc125@Frame@vgui2@@UAEXXZ vgui2::Frame::vfunc125
+0x101b88c0 func   ?vfunc101@Frame@vgui2@@UAEXXZ vgui2::Frame::vfunc101
 0x101b8db0 func   ?vfunc118@Frame@vgui2@@UAEHHD@Z vgui2::Frame::vfunc118
 0x101b8e30 func   ?vfunc142@Frame@vgui2@@UAEHH@Z vgui2::Frame::vfunc142
 0x101b8e50 func   ?vfunc119@Frame@vgui2@@UAE_ND@Z vgui2::Frame::vfunc119
