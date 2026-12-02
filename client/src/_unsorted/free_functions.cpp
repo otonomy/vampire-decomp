@@ -78258,6 +78258,21 @@ void CClientEntityList::sub_100d0cc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d0cf0 size=0x20
+#include "CClientEntityList.h"
+#include "IClientUnknown.h"
+
+C_BaseEntity *CClientEntityList::sub_100d0cf0(int entnum)
+{
+	if (entnum >= 0)
+	{
+		if (IClientUnknown *pEnt = (IClientUnknown *)m_EntPtrArray[entnum].m_pEntity)
+			return pEnt->GetBaseEntity();
+	}
+	return 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d0d30 size=0x21
 #include "CBaseHandle.h"
 struct Ent_100d0d30
