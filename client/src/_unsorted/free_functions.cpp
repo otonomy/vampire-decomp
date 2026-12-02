@@ -45730,6 +45730,33 @@ void GrenadeView6a0::sub_1007e6a0(int a, int b, int c, int d)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007e6e0 size=0x3b
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+#include "C_BaseGrenade.h"
+#include "CGlobalVarsBase.h"
+struct __multiple_inheritance CThink1007e6e0;
+struct CThink1007e6e0 : public C_BaseGrenade
+{
+};
+typedef void (C_BaseEntity::*BASEPTR)();
+typedef void (CThink1007e6e0::*ThinkMI1007e6e0)();
+struct GrenadeView1007e6e0
+{
+	char m_pad00[0x20];
+	BASEPTR m_pfnThink;	// 0x20
+	char m_pad30[0x78 - 0x30];
+	float m_flNextThink;	// 0x78
+	void sub_1007e6e0();
+};
+
+// TARGET: GrenadeView1007e6e0::sub_1007e6e0
+void GrenadeView1007e6e0::sub_1007e6e0()
+{
+	m_pfnThink = static_cast<BASEPTR>(static_cast<ThinkMI1007e6e0>(&C_BaseGrenade::vfunc150));
+	m_flNextThink = gpGlobals->curtime + 1.0f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007e960 size=0x1fd
 #include "C_BaseEntity.h"
 #include "CTraceFilterSimple.h"
