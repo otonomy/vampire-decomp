@@ -88320,6 +88320,153 @@ int CGameMovement::sub_100ec3a0(const Vector &point)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ec450 size=0x20f
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "engineclient.h"
+
+void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);	// VectorMA
+
+struct CPlayerWaterView
+{
+	char pad0[0x90];
+	int m_nWaterLevel;
+	int m_nWaterType;
+	char pad98[0x148 - 0x98];
+	Vector m_vecViewOffset;
+	const Vector &GetViewOffset() const { return m_vecViewOffset; }
+	Vector m_vecBaseVelocity;
+};
+
+#define mv ((CMovePlayerView *)m_pPlayer)
+#define player ((CPlayerWaterView *)m_pMove)
+
+// same-unit copies of the matched callees 0x100e6ef0 / 0x100e6f20 (GetPlayerMins / GetPlayerMaxs), compiled before CheckWater
+#pragma auto_inline(off)
+namespace block_100e6ef0 {
+struct MV {
+	virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5(); virtual void g6(); virtual void g7(); virtual void g8(); virtual void g9();
+	virtual void g10(); virtual void g11(); virtual void g12(); virtual void g13(); virtual void g14(); virtual void g15(); virtual void g16(); virtual void g17(); virtual void g18(); virtual void g19();
+	virtual void g20(); virtual void g21(); virtual void g22(); virtual void g23(); virtual void g24(); virtual void g25(); virtual void g26(); virtual void g27(); virtual void g28(); virtual void g29();
+	virtual void g30(); virtual void g31(); virtual void g32(); virtual void g33(); virtual void g34(); virtual void g35(); virtual void g36(); virtual void g37(); virtual void g38(); virtual void g39();
+	virtual void g40(); virtual void g41(); virtual void g42(); virtual void g43(); virtual void g44(); virtual void g45(); virtual void g46(); virtual void g47(); virtual void g48(); virtual void g49();
+	virtual void h0(); virtual void h1(); virtual void h2(); virtual void h3(); virtual void h4(); virtual void h5(); virtual void h6(); virtual void h7(); virtual void h8(); virtual void h9();
+	virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3(); virtual void i4(); virtual void i5(); virtual void i6(); virtual void i7(); virtual void i8(); virtual void i9();
+	virtual void j0(); virtual void j1(); virtual void j2(); virtual void j3(); virtual void j4(); virtual void j5(); virtual void j6(); virtual void j7(); virtual void j8(); virtual void j9();
+	virtual void k0(); virtual void k1(); virtual void k2(); virtual void k3(); virtual void k4(); virtual void k5(); virtual void k6(); virtual void k7(); virtual void k8(); virtual void k9();
+	virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3(); virtual void l4(); virtual void l5(); virtual void l6(); virtual void l7(); virtual void l8(); virtual void l9();
+	virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9();
+	virtual void n0(); virtual void n1(); virtual void n2(); virtual void n3(); virtual void n4(); virtual void n5(); virtual void n6(); virtual void n7(); virtual void n8(); virtual void n9();
+	virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9();
+	virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9();
+	virtual void q0(); virtual void q1(); virtual void q2(); virtual void q3(); virtual void q4(); virtual void q5(); virtual void q6(); virtual void q7(); virtual void q8(); virtual void q9();
+	virtual void r0(); virtual void r1(); virtual void r2();
+	virtual char v153();
+	char pad[0x16f9 - 4]; char m_b;
+};
+struct GM : public CGameMovement
+{
+	float *sub_100e6ef0();
+	Vector *sub_100e6f20();
+};
+float *GM::sub_100e6ef0()
+{
+	if (((MV *)m_pMove)->v153())
+		return (float *)&m_vecObsHullMin;
+	return ((MV *)m_pMove)->m_b ? (float *)&m_vecDuckHullMin : (float *)&m_vecHullMin;
+}
+
+#define V(n) virtual void h##n();
+#define V10(p) V(p##0) V(p##1) V(p##2) V(p##3) V(p##4) V(p##5) V(p##6) V(p##7) V(p##8) V(p##9)
+struct XMove153 { V10(0) V10(1) V10(2) V10(3) V10(4) V10(5) V10(6) V10(7) V10(8) V10(9) V10(10) V10(11) V10(12) V10(13) V10(14)
+	V(150) V(151) V(152) virtual char h153(); };
+Vector *GM::sub_100e6f20()
+{
+	XMove153 *m = (XMove153 *)m_pMove;
+	if (m->h153())
+		return &m_vecObsHullMax;
+	if (((char *)m_pMove)[0x16f9])
+		return &m_vecDuckHullMax;
+	return &m_vecHullMax;
+}
+
+}
+#pragma auto_inline(on)
+
+#define GetPlayerMins() (*(const Vector *)((block_100e6ef0::GM *)this)->sub_100e6ef0())
+#define GetPlayerMaxs() (*(const Vector *)((block_100e6ef0::GM *)this)->sub_100e6f20())
+
+// TARGET: CGameMovement::sub_100ec450
+bool CGameMovement::sub_100ec450()
+{
+	Vector point;
+	int cont;
+
+	// Pick a spot just above the players feet.
+	point[0] = mv->m_vecOrigin[0] + (GetPlayerMins()[0] + GetPlayerMaxs()[0]) * 0.5;
+	point[1] = mv->m_vecOrigin[1] + (GetPlayerMins()[1] + GetPlayerMaxs()[1]) * 0.5;
+	point[2] = mv->m_vecOrigin[2] + GetPlayerMins()[2] + 1;
+
+	// Assume that we are not in water at all.
+	player->m_nWaterLevel = 0;
+	player->m_nWaterType = 0;
+
+	// Grab point contents.
+	cont = sub_100ec3a0(point);
+
+	// Are we under water? (not solid and not empty?)
+	if (cont & 0x4030)
+	{
+		// Set water type
+		player->m_nWaterType = cont;
+
+		// We are at least at level one
+		player->m_nWaterLevel = 1;
+
+		// Now check a point that is at the player hull midpoint.
+		point[2] = mv->m_vecOrigin[2] + (GetPlayerMins()[2] + GetPlayerMaxs()[2]) * 0.5;
+		cont = enginetrace->GetPointContents(point, 0);
+		// If that point is also under water...
+		if (cont & 0x4030)
+		{
+			// Set a higher water level.
+			player->m_nWaterLevel = 2;
+
+			// Now check the eye position.  (view_ofs is relative to the origin)
+			point[2] = mv->m_vecOrigin[2] + player->GetViewOffset()[2];
+			cont = enginetrace->GetPointContents(point, 0);
+			if (cont & 0x4030)
+				player->m_nWaterLevel = 3;  // In over our eyes
+		}
+
+		// Adjust velocity based on water current, if any.
+		if (cont & 0x7c0000)
+		{
+			Vector v;
+			VectorClear(v);
+			if (cont & 0x40000)
+				v[0] += 1;
+			if (cont & 0x80000)
+				v[1] += 1;
+			if (cont & 0x100000)
+				v[0] -= 1;
+			if (cont & 0x200000)
+				v[1] -= 1;
+			if (cont & 0x400000)
+				v[2] += 1;
+
+			// BUGBUG -- this depends on the value of an unspecified enumerated type
+			// The deeper we are, the stronger the current.
+			Vector temp;
+			sub_10108fd0(player->m_vecBaseVelocity, 50.0 * player->m_nWaterLevel, v, temp);
+			player->m_vecBaseVelocity = temp;
+		}
+	}
+
+	return (player->m_nWaterLevel > 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ec660 size=0x92
 #include "CGameMovement.h"
 #include "C_BaseEntity.h"
