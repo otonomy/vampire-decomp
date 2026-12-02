@@ -165,6 +165,32 @@ struct CColView { virtual void v0(); virtual void v1(); virtual void v2(); virtu
 void CCollisionProperty::vfunc5() { ((CColView *)m_unk3c)->v27(); }
 // END FUNCTION
 
+// FUNCTION: 0x10044340 size=0xb7
+#include "CCollisionProperty.h"
+#include "C_BaseEntity.h"
+
+#define EFL_DIRTY_SURROUNDING_COLLISION_BOUNDS (1<<14)
+
+// TARGET: CCollisionProperty::vfunc15
+// WorldSpaceSurroundingBounds: the surrounding bounds, recomputed when the outer entity marked them dirty
+void CCollisionProperty::vfunc15(Vector &vecMins, Vector &vecMaxs)
+{
+	const Vector &vecAbsOrigin = vfunc8();	// GetCollisionOrigin()
+	if (GetOuter()->IsEFlagSet(EFL_DIRTY_SURROUNDING_COLLISION_BOUNDS))
+	{
+		GetOuter()->RemoveEFlags(EFL_DIRTY_SURROUNDING_COLLISION_BOUNDS);
+		sub_100440a0(&vecMins, &vecMaxs);	// ComputeSurroundingBox
+		VectorSubtract(vecMins, vecAbsOrigin, m_vecMinsOff);
+		VectorSubtract(vecMaxs, vecAbsOrigin, m_vecMaxsOff);
+	}
+	else
+	{
+		VectorAdd(m_vecMinsOff, vecAbsOrigin, vecMins);
+		VectorAdd(m_vecMaxsOff, vecAbsOrigin, vecMaxs);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10044630 size=0x1
 #include "CCollisionProperty.h"
 
