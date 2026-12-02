@@ -77399,6 +77399,127 @@ void CClientLeafSystem::sub_100d2800(unsigned short h, float *mins, float *maxs)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d28a0 size=0x164
+#include "CClientLeafSystem.h"
+
+struct BucketListElem8
+{
+	int m_Element;
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+struct ElementListElem12
+{
+	int m_Bucket;
+	unsigned short m_ElementListIndex;
+	unsigned short m_Pad;
+	unsigned short m_Previous;
+	unsigned short m_Next;
+};
+
+struct CLinkedList8
+{
+	BucketListElem8 *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+	unsigned short m_Pad;
+	BucketListElem8 *m_pElements;
+
+	void sub_100d3a80(unsigned short elem);
+	unsigned short Next(unsigned short i) const { return m_pMemory[i].m_Next; }
+	void Free(unsigned short elem)
+	{
+		sub_100d3a80(elem);
+		BucketListElem8 &internalElem = m_pMemory[elem];
+		internalElem.m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
+};
+
+struct CLinkedList12
+{
+	ElementListElem12 *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	unsigned short m_Head;
+	unsigned short m_Tail;
+	unsigned short m_FirstFree;
+	unsigned short m_ElementCount;
+	unsigned short m_TotalElements;
+	unsigned short m_Pad;
+	ElementListElem12 *m_pElements;
+
+	bool sub_100d3ea0(unsigned short elem) const;
+	unsigned short Next(unsigned short i) const { return m_pMemory[i].m_Next; }
+	static unsigned short InvalidIndex() { return 0xffff; }
+
+	void Unlink(unsigned short elem)
+	{
+		if (sub_100d3ea0(elem))
+		{
+			ElementListElem12 *pBase = m_pMemory;
+			ElementListElem12 *pOldElem = &pBase[elem];
+
+			if (pOldElem->m_Previous != 0xffff)
+				pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+			else
+				m_Head = pOldElem->m_Next;
+
+			if (pOldElem->m_Next != 0xffff)
+				pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+			else
+				m_Tail = pOldElem->m_Previous;
+
+			pOldElem->m_Previous = pOldElem->m_Next = elem;
+			--m_ElementCount;
+		}
+	}
+	void Free(unsigned short elem)
+	{
+		Unlink(elem);
+		ElementListElem12 &internalElem = m_pMemory[elem];
+		internalElem.m_Next = m_FirstFree;
+		m_FirstFree = elem;
+	}
+};
+
+struct CBidirectionalSet_100d28a0
+{
+	CLinkedList8 m_ElementsInBucket;	// +0x00
+	CLinkedList12 m_BucketsUsedByElement;	// +0x1c
+	unsigned short *(*m_FirstBucket)(int element);	// +0x38
+	unsigned short *(*m_FirstElement)(int bucket);	// +0x3c
+
+	void RemoveElement(int element)
+	{
+		unsigned short i = *m_FirstBucket(element);
+		while (i != m_BucketsUsedByElement.InvalidIndex())
+		{
+			int bucket = m_BucketsUsedByElement.m_pMemory[i].m_Bucket;
+			unsigned short elemInBucket = m_BucketsUsedByElement.m_pMemory[i].m_ElementListIndex;
+			if (elemInBucket == *m_FirstElement(bucket))
+				*m_FirstElement(bucket) = m_ElementsInBucket.Next(elemInBucket);
+			m_ElementsInBucket.Free(elemInBucket);
+			unsigned short prevNode = i;
+			i = m_BucketsUsedByElement.Next(i);
+			m_BucketsUsedByElement.Free(prevNode);
+		}
+		*m_FirstBucket(element) = m_BucketsUsedByElement.InvalidIndex();
+	}
+};
+
+void CClientLeafSystem::sub_100d28a0(int handle)
+{
+	((CBidirectionalSet_100d28a0 *)((char *)this + 0x58))->RemoveElement(handle);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d3330 size=0x38
 struct LLNode2 { char pad[0x30]; unsigned short a; unsigned short b; };
 struct LLView2 {
