@@ -119633,6 +119633,98 @@ void CSplinePatch::sub_10135720(float s, float t)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10135910 size=0x344
+#include "Vector.h"
+#include "VMatrix.h"
+
+// cl_dll/splinepatch.cpp (2003 tree): CSplinePatch::GetPointAndNormal
+struct Vector4D_10135910
+{
+	float x, y, z, w;
+	Vector4D_10135910() {}
+	Vector4D_10135910(float X, float Y, float Z, float W) { x = X; y = Y; z = Z; w = W; }
+};
+
+inline float DotProduct4D(const Vector4D_10135910 &a, const Vector4D_10135910 &b)
+{
+	return (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w);
+}
+
+extern VMatrix g_105e5af0;	// s_CatmullRom
+void sub_101a2870(const VMatrix &src1, const Vector4D_10135910 &src2, Vector4D_10135910 &dst);	// Vector4DMultiply
+void sub_101a29b0(const VMatrix &src1, const Vector4D_10135910 &src2, Vector4D_10135910 &dst);	// Vector4DMultiplyTranspose
+
+class CSplinePatch_10135910
+{
+public:
+	int m_is;	// 0x00
+	int m_it;	// 0x04
+	float m_fs;	// 0x08
+	float m_ft;	// 0x0c
+	int m_Width;	// 0x10
+	int m_Height;	// 0x14
+	int m_unk18;	// 0x18
+	Vector **m_ppPositions;	// 0x1c
+	int m_unk20[4];	// 0x20
+	int m_SampleIndices[4][4];	// 0x30
+	Vector4D_10135910 m_SVec;	// 0x70
+	Vector4D_10135910 m_TVec;	// 0x80
+
+	void sub_10135910(Vector &position, Vector &normal) const;
+};
+
+void CSplinePatch_10135910::sub_10135910(Vector &position, Vector &normal) const
+{
+	VMatrix controlPointsX, controlPointsY, controlPointsZ;
+	for (int i = 0; i < 4; ++i)
+	{
+		for (int j = 0; j < 4; ++j)
+		{
+			int idx = m_SampleIndices[i][j];
+			controlPointsX[i][j] = m_ppPositions[idx]->x;
+			controlPointsY[i][j] = m_ppPositions[idx]->y;
+			controlPointsZ[i][j] = m_ppPositions[idx]->z;
+		}
+	}
+
+	Vector4D_10135910 tmp;
+
+	sub_101a2870(controlPointsX, m_TVec, tmp);
+	position[0] = DotProduct4D(tmp, m_SVec);
+	sub_101a2870(controlPointsY, m_TVec, tmp);
+	position[1] = DotProduct4D(tmp, m_SVec);
+	sub_101a2870(controlPointsZ, m_TVec, tmp);
+	position[2] = DotProduct4D(tmp, m_SVec);
+
+	float fs2 = m_fs * m_fs;
+	float ft2 = m_ft * m_ft;
+	Vector4D_10135910 dsvec(3.0f * fs2, 2.0f * m_fs, 1.0f, 0.0f);
+	Vector4D_10135910 dtvec(3.0f * ft2, 2.0f * m_ft, 1.0f, 0.0f);
+
+	sub_101a29b0(g_105e5af0, dsvec, dsvec);
+	sub_101a29b0(g_105e5af0, dtvec, dtvec);
+
+	Vector ds, dt;
+
+	sub_101a2870(controlPointsX, m_TVec, tmp);
+	ds[0] = DotProduct4D(tmp, dsvec);
+	sub_101a2870(controlPointsY, m_TVec, tmp);
+	ds[1] = DotProduct4D(tmp, dsvec);
+	sub_101a2870(controlPointsZ, m_TVec, tmp);
+	ds[2] = DotProduct4D(tmp, dsvec);
+
+	sub_101a2870(controlPointsX, dtvec, tmp);
+	dt[0] = DotProduct4D(tmp, m_SVec);
+	sub_101a2870(controlPointsY, dtvec, tmp);
+	dt[1] = DotProduct4D(tmp, m_SVec);
+	sub_101a2870(controlPointsZ, dtvec, tmp);
+	dt[2] = DotProduct4D(tmp, m_SVec);
+
+	CrossProduct(ds, dt, normal);
+	VectorNormalize(normal);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10135c60 size=0x7b
 #include "CUnknown10135c60.h"
 void sub_101a2870(float *mat, float *vec, float *out);
