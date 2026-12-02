@@ -188,6 +188,39 @@ int vgui2::PanelListPanel::vfunc109()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cab20 size=0x2a
+#include "vgui2__PanelListPanel.h"
+template<class ELEMTYPE> class Dar_101cab20
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+struct DATAITEM_101cab20 { int panel; };
+struct PLPView_101cab20 { char pad[0x58]; Dar_101cab20<DATAITEM_101cab20 *> _dataItems; };
+// TARGET: vgui2::PanelListPanel::vfunc110
+int vgui2::PanelListPanel::vfunc110(int itemIndex)
+{
+		if ( itemIndex < 0 || itemIndex >= ((PLPView_101cab20 *)this)->_dataItems.GetCount() )
+		return 0;
+
+	return ((PLPView_101cab20 *)this)->_dataItems[itemIndex]->panel;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cab80 size=0x6e
 #include "vgui2__PanelListPanel.h"
 
