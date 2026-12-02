@@ -27,6 +27,7 @@ public:
 	bool sub_1007d810();
 	bool sub_1007d790(void *arg0, void *arg1, int arg2);
 	int sub_1009cd10();
+	bool sub_1009b900();
 	virtual void OnDataChanged(int updateType);
 	bool sub_1009b8f0();
 	void sub_1009c250();
@@ -112,7 +113,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc204();
 	virtual float vfunc205();
 	virtual void vfunc206(int sound_type, int channel, float flVolume, int iPitch, float flAttenuation, int iFlagsOverride);
-	virtual void vfunc207();
+	virtual void vfunc207(int soundType, int channel);	// plays every sound entry of soundType (0x1007c7e0)
 	virtual bool vfunc208();
 	virtual bool vfunc209();
 	virtual float vfunc210(int, int);
