@@ -26,9 +26,22 @@ public:
 	int m_unk90;
 	int m_i94;
 	int m_i98;
-	char m_pad009c[0xa4 - 0x9c];
+	// the SDK's Dar<Panel *> _pages and Dar<PageTab *> _pageTabs sit at 0x58 / 0x64 under the names vgui2::Panel's
+	// header gave them; the stand-in m_memberInit (in the unused byte at 0x9c) constructs them through its own
+	// offset until they are declared with their types (vgui2__TextEntry.h's form).
+	struct CMemberInit
+	{
+		static __forceinline void Dar(char *p) { *(int *)p = 0; *(int *)(p + 4) = 0; *(int *)(p + 8) = 0; }
+		__forceinline CMemberInit()
+		{
+			char *p = (char *)this - (int)&((vgui2::PropertySheet *)0)->m_memberInit;
+			Dar(p + 0x58); Dar(p + 0x64);	// Dar<Panel *> _pages, Dar<PageTab *> _pageTabs
+		}
+	} m_memberInit;	// 0x9c: unused by the game's code
+	char m_pad009d[0xa4 - 0x9d];
 	Panel *m_pA4;
-	struct ISubA8 *m_pA8;
+	bool m_bA8;	// set true by the ctor (SDK _showTabs?)
+	char m_padA9[3];
 	struct ISubAC *m_pAC;
 	int m_unkb0[(0xb8 - 0xb0) / 4];
 	int m_n0b8;
@@ -43,6 +56,7 @@ public:
 	char m_c0ee;
 	char m_c0ef;
 	int m_unk0f0[(0x170 - 0xf0) / 4];
+	PropertySheet(Panel *parent, const char *panelName);	// 0x101c8410
 	virtual ~PropertySheet();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with PropertySheet's own function
