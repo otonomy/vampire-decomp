@@ -120584,6 +120584,109 @@ int sub_10133780()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101337a0 size=0x1bf
+#include "CFloatUnit.h"
+#include "CBaseHandle.h"
+#include "CSoundParameters.h"
+#include "utlvector.h"
+
+__declspec(dllimport) const char *Q_stristr(const char *pStr, const char *pSearch);
+bool sub_1012d7f0(const char *pSound, CSoundParameters &params);	// GetParametersForSound
+
+struct Filter_101337a0
+{
+	virtual void v0();
+	virtual bool IsReliable();
+	virtual int GetRecipientCount();
+	virtual int GetRecipientIndex(int slot);
+	virtual void v4(); virtual void v5(); virtual void v6();
+	virtual bool IsInitMessage();
+};
+
+// the CUtlMemory<int> copy whose Grow is 0x100be200
+struct Mem_101337a0 : public CUtlMemory<int>
+{
+	void Grow(int num = 1) { sub_100be200(num); }
+};
+
+struct CCopyRecipientFilter_101337a0
+{
+	enum { FLAG_ACTIVE = 0x1, FLAG_RELIABLE = 0x2, FLAG_INIT_MESSAGE = 0x4 };
+	void *m_vptr;
+	int m_Flags;
+	CUtlVector<int, Mem_101337a0> m_Recipients;
+
+	void Init(Filter_101337a0 *src)
+	{
+		m_Flags = FLAG_ACTIVE;
+		if ( src->IsReliable() )
+		{
+			m_Flags |= FLAG_RELIABLE;
+		}
+
+		if ( src->IsInitMessage() )
+		{
+			m_Flags |= FLAG_INIT_MESSAGE;
+		}
+
+		for ( int i = 0; i < src->GetRecipientCount(); i++ )
+		{
+			int index = src->GetRecipientIndex( i );
+			if ( index < 0 )
+				continue;
+
+			m_Recipients.AddToTail( index );
+		}
+	}
+};
+
+struct CSoundPatch_101337a0
+{
+	CFloatUnit m_pitch;			// 0x00
+	CFloatUnit m_volume;		// 0x10
+	int m_soundlevel;			// 0x20
+	float m_shutdownTime;		// 0x24
+	float m_flLastTime;			// 0x28
+	int m_unk2c;
+	CBaseHandle m_hEnt;			// 0x30
+	int m_entityChannel;		// 0x34
+	int m_unk38;
+	int m_isPlaying;			// 0x3c
+	float m_flScriptVolume;		// 0x40
+	CCopyRecipientFilter_101337a0 m_Filter;	// 0x44
+	void sub_101337a0(Filter_101337a0 *pFilter, IHandleEntity *pEnt, int channel, const char *pSoundName, int soundlevel);
+};
+
+// TARGET: CSoundPatch_101337a0::sub_101337a0
+void CSoundPatch_101337a0::sub_101337a0(Filter_101337a0 *pFilter, IHandleEntity *pEnt, int channel, const char *pSoundName, int soundlevel)
+{
+	if ( pEnt )
+		m_hEnt.m_Index = *pEnt->vfunc1();
+	else
+		m_hEnt.m_Index = 0xffffffff;
+	m_entityChannel = channel;
+	m_volume.sub_101335e0( 0 );
+	m_soundlevel = soundlevel;
+	m_pitch.sub_101335e0( 0 );
+	m_isPlaying = false;
+	m_shutdownTime = 0;
+	m_flLastTime = 0;
+	m_Filter.Init( pFilter );
+
+	// Get the volume from the script
+	CSoundParameters params;
+	if ( !Q_stristr( pSoundName, ".wav" ) && !Q_stristr( pSoundName, ".mp3" ) &&
+		sub_1012d7f0( pSoundName, params ) )
+	{
+		m_flScriptVolume = params.volume;
+	}
+	else
+	{
+		m_flScriptVolume = 1.0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10133960 size=0x1d
 #include "CFloatUnit.h"
 
