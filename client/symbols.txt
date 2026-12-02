@@ -2219,6 +2219,7 @@
 0x10032720 func   ?sub_10032720@@YAHXZ sub_10032720
 0x10032780 func   ?_C_TEBaseBeam_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_TEBaseBeam_CreateObject
 0x10032820 func   ?ClientClassInit@@YAHPAUignored@DT_BaseBeam@@@Z ClientClassInit
+0x100329f0 func   ??0C_TEBeamEntPoint@@QAE@XZ C_TEBeamEntPoint::C_TEBeamEntPoint
 0x10032a20 func   ??_GC_TEBeamEntPoint@@UAEPAXI@Z ??_GC_TEBeamEntPoint@@UAEPAXI@Z
 0x10032a40 func   ??1C_TEBeamEntPoint@@UAE@XZ C_TEBeamEntPoint::~C_TEBeamEntPoint
 0x10032a40 func   ?sub_10032a40@CUnknown10032a40@@QAEHXZ CUnknown10032a40::sub_10032a40
