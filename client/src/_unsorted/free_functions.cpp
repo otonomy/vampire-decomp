@@ -80548,6 +80548,19 @@ void sub_100d7fc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d8220 size=0x10
+namespace lifted {
+extern char g_10234814;
+}
+struct CUnknown100d8220 { void * sub_100d8220(); };
+void * CUnknown100d8220::sub_100d8220()
+{
+    *(int *)this = (int)&lifted::g_10234814;
+    *(int *)((char *)this + 4) = 0;
+    return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d8260 size=0x7
 namespace lifted {
 extern char g_10227c5c;
