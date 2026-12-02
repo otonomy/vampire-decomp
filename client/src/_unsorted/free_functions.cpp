@@ -100882,6 +100882,49 @@ void CUnk1013db80::sub_1010e340()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010e360 size=0x70
+#include "Pool.h"
+#include <stdlib.h>
+
+struct PoolBlock
+{
+	PoolBlock *m_pNext;
+	PoolBlock *m_pPrev;
+	unsigned int m_nSize;
+};
+
+void __fastcall sub_1010e360(Pool *pPool)
+{
+	if (pPool->m_nMode != 2)
+	{
+		if (pPool->m_nMode == 0 && pPool->m_nBlocks)
+			return;
+	}
+
+	unsigned int nItems = (pPool->m_nBlocks + 1) * pPool->m_nItemsPerBlock;
+	unsigned int total = pPool->m_cbItem * nItems;
+
+	PoolBlock *pBlock = (PoolBlock *)malloc(total + 15);
+	PoolBlock *pHead = (PoolBlock *)&pPool->m_pBlockNext;
+	pBlock->m_nSize = total;
+	pBlock->m_pPrev = pHead;
+	pBlock->m_pNext = pHead->m_pNext;
+	pBlock->m_pNext->m_pPrev = pBlock;
+	pBlock->m_pPrev->m_pNext = pBlock;
+
+	unsigned int *pItem = (unsigned int *)(pBlock + 1);
+	pPool->m_pFree = pItem;
+	for (int idx = nItems - 1; idx > 0; idx--)
+	{
+		unsigned int *pNext = (unsigned int *)((char *)pItem + pPool->m_cbItem);
+		*pItem = (unsigned int)pNext;
+		pItem = pNext;
+	}
+	*pItem = 0;
+	pPool->m_nBlocks++;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010e3e0 size=0x53
 struct Pool {
     unsigned int m_size;
