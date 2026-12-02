@@ -55565,6 +55565,79 @@ void C_BaseAnimating::sub_100968a0(Vector *pos, Quaternion *q, int sequence, flo
 }
 // END FUNCTION
 
+// FUNCTION: 0x10096b30 size=0xf5
+#include "C_BaseAnimating.h"
+#include "utlvector.h"
+
+struct mstudiomodelgroup_10096b30
+{
+	char m_pad00[8];
+	int seqindex;	// 0x08
+	int numseq;	// 0x0c
+	char m_pad10[0x74 - 0x10];
+};
+
+struct studiohdr_10096b30
+{
+	char m_pad000[0x110];
+	int numlocalseq;	// 0x110
+	char m_pad114[0x194 - 0x114];
+	int numincludemodels;	// 0x194
+	int includemodelindex;	// 0x198
+	mstudiomodelgroup_10096b30 *pModelGroup(int i) { return (mstudiomodelgroup_10096b30 *)((char *)this + includemodelindex) + i; }
+	int GetNumSeq()
+	{
+		if (numincludemodels)
+			return pModelGroup(numincludemodels - 1)->seqindex + pModelGroup(numincludemodels - 1)->numseq;
+		return numlocalseq;
+	}
+};
+
+struct BoneMap_10096b30
+{
+	int m_nSrc;	// 0x00
+	int m_nDst;	// 0x04
+	bool m_bTransform;	// 0x08
+	float m_matrix[3][4];	// 0x0c
+};
+
+struct BoneMapView_10096b30
+{
+	char m_pad000[0x4d0];
+	CUtlVector<BoneMap_10096b30> m_BoneMaps[2];	// 0x4d0
+};
+
+void sub_10088e10(studiohdr_10096b30 *pStudioHdr, Quaternion *q1, Vector *pos1, int sequence, const Quaternion *q2, const Vector *pos2, float s, const CBitVecWords *boneMask, int nBoneMaps, const BoneMap_10096b30 *pBoneMaps);
+
+// TARGET: C_BaseAnimating::sub_10096b30
+void C_BaseAnimating::sub_10096b30(Quaternion *q1, Vector *pos1, int sequence, const Quaternion *q2, const Vector *pos2, float s, const CBitVecWords *boneMask)
+{
+	if (sequence < 0)
+		return;
+	studiohdr_10096b30 *pStudioHdr = (studiohdr_10096b30 *)sub_1008f900(-1);
+	int numseq = pStudioHdr ? pStudioHdr->GetNumSeq() : 0;
+	if (sequence < numseq)
+	{
+		sub_10088e10(pStudioHdr, q1, pos1, sequence, q2, pos2, s, boneMask, 0, 0);
+		return;
+	}
+	for (int i = 0; i < 2; i++)
+	{
+		studiohdr_10096b30 *pHdr = (studiohdr_10096b30 *)sub_1008f900(i);
+		if (!pHdr)
+			continue;
+		sequence -= numseq;
+		numseq = pHdr->GetNumSeq();
+		if (sequence < numseq)
+		{
+			BoneMapView_10096b30 *pView = (BoneMapView_10096b30 *)this;
+			sub_10088e10(pHdr, q1, pos1, sequence, q2, pos2, s, boneMask, pView->m_BoneMaps[i].Count(), pView->m_BoneMaps[i].Base());
+			return;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10096c30 size=0x4c
 #include "engineclient.h"
 #include "C_BaseAnimating.h"
