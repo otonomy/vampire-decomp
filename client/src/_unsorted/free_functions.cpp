@@ -124429,6 +124429,97 @@ void sub_1013b160(void *a, void *b, void *c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013b1d0 size=0x17f
+#include "CUtlBuffer.h"
+#include "CUnknown1006bea0.h"
+
+void sub_1013ce00(CUtlBuffer *buf, const char *fmt, ...);	// CUtlBuffer::Scanf
+extern int g_105e74b8;	// g_PixelsLeftInPacket
+extern bool g_105e70b0;	// g_IsRunLengthPacket
+
+struct TGAHeader_t	// VtMB's layout: width at +0xc, pixel_size at +0x10
+{
+	char m_pad0[0xc];
+	unsigned short width;
+	unsigned short height;
+	unsigned char pixel_size;
+	unsigned char attributes;
+};
+
+inline unsigned char GetUnsignedChar( CUtlBuffer &buf )
+{
+	unsigned char c;
+	if (!(buf.m_nFlags & 1))
+	{
+		if (buf.sub_1013cbb0(sizeof(unsigned char)))
+		{
+			c = *(unsigned char *)&buf.m_pBuffer[buf.m_nGet];
+			buf.m_nGet += sizeof(unsigned char);
+		}
+		else
+			c = 0;
+	}
+	else
+		sub_1013ce00(&buf, "%u", &c);
+	return c;
+}
+
+// TARGET: sub_1013b1d0
+void sub_1013b1d0( CUtlBuffer& buf, TGAHeader_t const& header, unsigned char* pDst )
+{
+	int bytesPerPixel = header.pixel_size >> 3;
+	int pixelsLeftInRow = header.width;
+	int numPixelsToProcess;
+
+	unsigned char repeat[4];
+	do
+	{
+		if( !g_105e74b8 )
+		{
+			// start a new packet.
+			unsigned char packetHeader = GetUnsignedChar(buf);
+			g_105e74b8 = 1 + ( packetHeader & 0x7f );
+			if( packetHeader & 0x80 )
+			{
+				g_105e70b0 = true;
+
+				// Read what I'm supposed to repeat
+				for (int i = 0; i < bytesPerPixel; ++i)
+				{
+					repeat[i] = GetUnsignedChar(buf);
+				}
+			}
+			else
+			{
+				g_105e70b0 = false;
+			}
+		}
+
+		// already in the middle of a packet of data.
+		numPixelsToProcess = ( g_105e74b8 <= pixelsLeftInRow ) ? g_105e74b8 : pixelsLeftInRow;
+		if( g_105e70b0 )
+		{
+			for( int i = numPixelsToProcess; --i >= 0; pDst += bytesPerPixel )
+			{
+				for (int j = 0; j < bytesPerPixel; ++j )
+				{
+					pDst[j] = repeat[j];
+				}
+			}
+		}
+		else
+		{
+			((CUnknown1006bea0 *)&buf)->sub_1013c970( pDst, numPixelsToProcess * bytesPerPixel );
+			pDst += numPixelsToProcess * bytesPerPixel;
+		}
+
+		g_105e74b8 -= numPixelsToProcess;
+		pixelsLeftInRow -= numPixelsToProcess;
+
+	} while( pixelsLeftInRow );
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013b350 size=0x6f
 extern "C" __declspec(dllimport) void Plat_Free(void *pMem);
 
