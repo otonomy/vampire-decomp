@@ -150633,6 +150633,84 @@ bool CVDmgBlock16_t::sub_10160710(const CVDmgBlock16_t *pOther)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160740 size=0x148
+#include "CVDmg_t.h"
+#include "CVStatInfoList_t.h"
+#include "CUnknown1014ada0.h"
+#include "CUnknown101f0e50.h"
+#include "StatOwner2.h"
+
+extern CVStatInfoList_t g_105f9220;
+extern CVStatInfoList_t g_105f90b8;
+extern CVStatInfoList_t g_105f8c60;
+extern CVStatInfoList_t g_105f91c8;
+extern int g_105e8138;
+extern CUnknown1014ada0 **g_105e813c;
+extern CUnknown101f0e50 g_105e8a58;
+
+struct NameRec_10160740 {
+	int m_unk00;
+	const char *m_pszName;
+};
+
+// TARGET: ?sub_10160740@CVDmgBlock16_t@@QAEPBDXZ
+const char *CVDmgBlock16_t::sub_10160740()
+{
+	if (m_b == -1)
+		return "<None>";
+	switch (m_a) {
+	case 0: {
+		const char *const &name = g_105f9220.sub_1015cfe0(m_b)->m_pszTitle;
+		return name ? name : "";
+	}
+	case 1: {
+		const char *const &name = g_105f90b8.sub_1015cfe0(m_b)->m_pszTitle;
+		return name ? name : "";
+	}
+	case 2: {
+		const char *const &name = g_105f8c60.sub_1015cfe0(m_b)->m_pszTitle;
+		return name ? name : "";
+	}
+	case 3: {
+		const char *const &name = g_105f91c8.sub_1015cfe0(m_b)->m_pszName;
+		return name ? name : "";
+	}
+	case 4: {
+		CUnknown1014ada0 *rec;
+		int i;
+		for (i = 0; i < g_105e8138; i++) {
+			if (g_105e813c[i]->m_unk00 == m_b) {
+				rec = g_105e813c[i];
+				goto found;
+			}
+		}
+		{
+			static CUnknown1014ada0 s_default(-1);
+			rec = &s_default;
+		}
+	found:
+		const char *name = (const char *)rec->m_unk14;
+		return name ? name : "";
+	}
+	case 5: {
+		const char *const &name = ((NameRec_10160740 *)g_105e8a58.sub_10153770(m_b))->m_pszName;
+		return name ? name : "";
+	}
+	case 6:
+	case 7: {
+		const char *const &p = (const char *const &)m_b;
+		return p ? p : "";
+	}
+	case 8:
+		return (const char *)g_105f93c0.sub_1015f2f0("TraitFxStrs")->sub_1015ecd0(m_b);
+	case 9:
+		return "ObfuscateCanInc";
+	default:
+		return "<None>";
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101608a0 size=0x1af
 #include "CVStatInfoList_t.h"
 #include "StatOwner2.h"
