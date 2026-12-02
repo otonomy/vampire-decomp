@@ -208,6 +208,68 @@ void vgui2::TextEntry::vfunc81()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ad050 size=0xd0
+#include "vgui2__TextEntry.h"
+#include <stdlib.h>
+#include <string.h>
+
+namespace
+{
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	void EnsureCapacity(int wantedCapacity)
+	{
+		if(wantedCapacity<=_capacity){return;}
+
+		int newCapacity=_capacity;
+		if(newCapacity==0){newCapacity=1;}
+		while(newCapacity<wantedCapacity){newCapacity*=2;}
+
+		ELEMTYPE* newData=new ELEMTYPE[newCapacity];
+		if(newData==0){exit(0);return;}
+		memset(newData,0,sizeof(ELEMTYPE)*newCapacity);
+		_capacity=newCapacity;
+
+		for(int i=0;i<_count;i++){newData[i]=_data[i];}
+
+		delete[] _data;
+		_data=newData;
+	}
+	int AddElement(ELEMTYPE elem)
+	{
+		EnsureCapacity(_count+1);
+		_data[_count]=elem;
+		_count++;
+		return _count - 1;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+}
+
+#define BUFFER_SIZE 999999
+
+// TARGET: vgui2::TextEntry::vfunc11
+void vgui2::TextEntry::vfunc11(int newWide, int newTall)
+{
+	Panel::vfunc11(newWide, newTall);
+
+	*(int *)((char *)this + 0x114) = 0;	// _recalculateBreaksIndex
+	((Dar<int> *)((char *)this + 0x64))->RemoveAll();	// m_LineBreaks
+	((Dar<int> *)((char *)this + 0x64))->AddElement(BUFFER_SIZE);
+
+	*(int *)((char *)this + 0xf8) = newWide;	// _drawWidth
+	vfunc57(0, 0);	// InvalidateLayout
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ad120 size=0x23f
 #include "vgui2__TextEntry.h"
 

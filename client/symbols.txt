@@ -10840,6 +10840,7 @@
 0x101ace00 func   ?sub_101ace00@TEV@@QAEXPAUIScheme@@@Z TEV::sub_101ace00
 0x101acf00 func   ?vfunc137@TextEntry@vgui2@@UAEHH@Z vgui2::TextEntry::vfunc137
 0x101acf10 func   ?vfunc81@TextEntry@vgui2@@UAEXXZ vgui2::TextEntry::vfunc81
+0x101ad050 func   ?vfunc11@TextEntry@vgui2@@UAEXHH@Z vgui2::TextEntry::vfunc11
 0x101ad120 func   ?vfunc107@TextEntry@vgui2@@UAEXPBD@Z vgui2::TextEntry::vfunc107
 0x101ad360 func   ?vfunc156@TextEntry@vgui2@@UAEXDH@Z vgui2::TextEntry::vfunc156
 0x101ad500 func   ?sub_101ad500@VTE@@QAEXXZ VTE::sub_101ad500
