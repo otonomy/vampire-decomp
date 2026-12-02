@@ -1287,6 +1287,38 @@ void C_BaseCombatWeapon::vfunc206(int sound_type, int channel, float flVolume, i
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007c7e0 size=0xe7
+#include "C_BaseCombatWeapon.h"
+#include "engineclient.h"
+
+// source for after header_patch.md (vfunc207(int, int) in C_BaseCombatWeapon.h)
+struct WeaponSoundEntry_t { char m_szName[0x90]; bool m_b90; };
+
+// TARGET: C_BaseCombatWeapon::vfunc207
+void C_BaseCombatWeapon::vfunc207(int soundType, int channel)
+{
+	if (vfunc222(soundType) <= 0)
+		return;
+	for (int i = 0; i < vfunc222(soundType); i++)
+	{
+		WeaponSoundEntry_t *pEntry = (WeaponSoundEntry_t *)sub_1007ba10(soundType, i);
+		if (pEntry->m_b90)
+		{
+			if (sub_1007bab0())
+				enginesound->vfunc7(((C_BaseEntity *)sub_1007bab0())->entindex(), 6, pEntry->m_szName);
+		}
+		else if (sub_1007bab0())
+		{
+			enginesound->vfunc7(((C_BaseEntity *)sub_1007bab0())->entindex(), channel, pEntry->m_szName);
+		}
+		else
+		{
+			enginesound->vfunc7(entindex(), channel, pEntry->m_szName);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007c8f0 size=0xb
 #include "C_BaseCombatWeapon.h"
 namespace lifted {
