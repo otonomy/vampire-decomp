@@ -96136,6 +96136,36 @@ int CInput::sub_10102940()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10102d00 size=0xef
+#include "CInput.h"
+#include "CUserCmd.h"
+#include "ConVar.h"
+
+extern ConVar g_104df8a8;
+extern ConVar g_104d3cb8;
+extern kbutton_t g_104d2f70;
+extern kbutton_t g_104d316c;
+
+// TARGET: CInput::sub_10102d00
+void CInput::sub_10102d00(CUserCmd *cmd)
+{
+	if (vfunc26())
+	{
+		float f1 = g_104df8a8.GetFloat();
+		cmd->upmove += KeyState(&g_104d2f70) * f1;
+		float f2 = g_104df8a8.GetFloat();
+		cmd->upmove -= KeyState(&g_104d316c) * f2;
+	}
+	else
+	{
+		float f3 = g_104d3cb8.GetFloat();
+		cmd->upmove += KeyState(&g_104d2f70) * f3;
+		float f4 = g_104d3cb8.GetFloat();
+		cmd->upmove -= KeyState(&g_104d316c) * f4;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10102df0 size=0x1d1
 #include "CInput.h"
 #include "ConVar.h"
