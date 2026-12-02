@@ -20,6 +20,33 @@ int C_ParticleStorm::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100042d0 size=0x12e
+#include "C_ParticleStorm.h"
+// TARGET: ??0C_ParticleStorm@@QAE@XZ
+C_ParticleStorm::C_ParticleStorm()
+{
+	m_pMgr = 0;
+	m_Mat = 0;
+
+	m_SpawnRate = 10;
+	m_ParticleSpawn.Init(10);
+	m_StartColor.Init(0.5, 0.5, 0.5);
+	m_EndColor.Init(0, 0, 0);
+	m_ParticleLifetime = 5;
+	m_MinSpeed = 2;
+	m_MaxSpeed = 4;
+	m_StartSize = 35;
+	m_EndSize = 55;
+	m_SpawnRadius = 2;
+	m_VelocityOffset.Init();
+
+	m_Pos.Init();
+	m_LastPos.Init();
+
+	m_bEmit = true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10004400 size=0x1e
 #include "C_ParticleStorm.h"
 
