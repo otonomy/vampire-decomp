@@ -67,6 +67,7 @@ public:
 	int sub_100a96a0(int iStat);
 	int sub_100a94d0(int n, bool *pOut);
 	void sub_100aa720();
+	void sub_100aa8d0();	// previous discipline (twin of sub_100aa720)
 	void *sub_100a9190(int type, int a2);
 	void *sub_100a9330(int type, int a2);
 	char sub_100a9910(int);
@@ -74,6 +75,7 @@ public:
 	void sub_100a9c90();
 	bool sub_100a54c0(int, int);
 	void sub_100aa040();
+	Vector sub_100a9b50(float flDelta);	// GetAutoaimVector
 	int sub_100a6850(int b, int h);
 	int sub_100a6780(int b, int h);
 	bool sub_100a6b10();
