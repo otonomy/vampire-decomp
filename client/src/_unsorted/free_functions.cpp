@@ -86911,6 +86911,36 @@ int CUnknown100e2340::sub_100e2340(int a0, int a1, int a2, int a3)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e2360 size=0x112
+#include "CBaseEntityList.h"
+#include "CUtlLinkedList6.h"
+#include "CBaseHandle.h"
+
+extern void (__cdecl *g_101e310c)(const char *, ...);	// tier0 Error
+
+struct IHandleEnt_100e24a0;
+
+struct CEntityListNonNet_100e2360 : CBaseEntityList
+{
+	CBaseHandle sub_100e24a0(IHandleEnt_100e24a0 *pEnt, int iSlot, int iForcedSerialNum);	// AddEntityAtSlot
+	CBaseHandle sub_100e2360(IHandleEnt_100e24a0 *pEnt);	// AddNonNetworkableEntity
+};
+
+// TARGET: CEntityListNonNet_100e2360::sub_100e2360
+CBaseHandle CEntityListNonNet_100e2360::sub_100e2360(IHandleEnt_100e24a0 *pEnt)
+{
+	// Find a slot for it.
+	if (((CUtlLinkedList6 *)&m_Second)->Count() == 0)
+		g_101e310c("CBaseEntityList::AddNonNetworkableEntity: no free slots!");
+
+	// Move from the free list into the allocated list.
+	unsigned short iSlot = ((CUtlLinkedList6 *)&m_Second)->Element(((CUtlLinkedList6 *)&m_Second)->Head());
+	((CUtlLinkedList6 *)&m_Second)->Remove(((CUtlLinkedList6 *)&m_Second)->Head());
+
+	return sub_100e24a0(pEnt, iSlot, -1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e2480 size=0x12
 #include "CBaseEntityList.h"
 void __fastcall sub_100e2480(CBaseEntityList *self, int edx, int i)
