@@ -34749,6 +34749,46 @@ template <> int ClientClassInit<DT_HudTimer::ignored>(DT_HudTimer::ignored *)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005db50 size=0x10e
+#include "engineclient.h"
+#include "CHudTimerUI.h"
+#include <string.h>
+
+struct IScheme_1005db50
+{
+	virtual int v0();
+	virtual int v1();
+	virtual int v2();
+	virtual int v3();
+	virtual int GetFont(const char *);
+};
+struct PanelHelper_1005db50
+{
+	IScheme_1005db50 *sub_101ac830();
+};
+extern const char *sub_1018c870(const char *);
+extern int sub_100cd0f0();
+extern int sub_100cd100();
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+
+void CHudTimerUI::sub_1005db50()
+{
+	IScheme_1005db50 *pScheme = ((PanelHelper_1005db50 *)this)->sub_101ac830();
+	m_unk19c = pScheme->GetFont(sub_1018c870("LCD"));
+	float flWide = sub_100cd100();
+	float flScale = (sub_100cd0f0() / 768.0f);
+	char szText[32];
+	memset(szText, 0, sizeof(szText));
+	Q_snprintf(szText, sizeof(szText), "000:000:0000");
+	m_unk180 = g_pMatSystemSurface->vfunc15(m_unk19c, szText);
+	g_pMatSystemSurface->vfunc14(m_unk19c, m_unk180, &m_unk184, szText);
+	m_unk178 = (int)(flWide * 0.5f - m_unk180 * 0.5f);
+	m_unk17c = (int)(flScale * 40.0f + m_unk184);
+	sub_101a9890(m_unk178, m_unk17c);
+	sub_101a98f0(m_unk180, m_unk184);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1005df10 size=0xa
 struct CUnknown1005df10 { char sub_1005df10(char); };
 char CUnknown1005df10::sub_1005df10(char a0)
