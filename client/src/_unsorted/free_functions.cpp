@@ -180702,6 +180702,30 @@ int sub_101a5bf0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a5c00 size=0x30
+extern const char *g_102d6908[];
+#pragma auto_inline(off)
+namespace block_101a5bf0 {
+int sub_101a5bf0()
+{
+    return 9;
+}
+}
+#pragma auto_inline(on)
+using namespace block_101a5bf0;
+// TARGET: sub_101a5c00
+const char *sub_101a5c00(int flags)
+{
+	int i = 0;
+	int n = sub_101a5bf0();
+	for (; i < n; i++) {
+		if (flags & (1 << i))
+			return g_102d6908[i];
+	}
+	return "ERROR";
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a5cd0 size=0xa8f
 #include "CValRecord.h"
 

@@ -10547,6 +10547,7 @@
 0x101a5a90 func   ?sub_101a5a90@@YAXPBDPAI0@Z sub_101a5a90
 0x101a5b60 func   ?sub_101a5b60@@YAXPBDPAI@Z sub_101a5b60
 0x101a5bf0 func   ?sub_101a5bf0@@YAHXZ sub_101a5bf0
+0x101a5c00 func   ?sub_101a5c00@@YAPBDH@Z sub_101a5c00
 0x101a5cd0 func   ??4CValRecord@@QAEAAU0@ABU0@@Z ??4CValRecord@@QAEAAU0@ABU0@@Z
 0x101a6760 func   ?sub_101a6760@@YA_NPBG0@Z sub_101a6760
 0x101a6780 func   ?sub_101a6780@CUtlRBTreeBig@@QAEGPBX@Z CUtlRBTreeBig::sub_101a6780
