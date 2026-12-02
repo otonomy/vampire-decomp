@@ -85917,6 +85917,97 @@ void CGameMovement::sub_100e85b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e8f10 size=0x2c4
+#include "CBaseEntityList.h"
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CVProfile.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "CUnknown100290c0.h"
+#include "ConVar.h"
+#include "CGlobalVarsBase.h"
+
+extern CVProfile *g_101e3138;
+void sub_100e7380(int, int, int, int, int);
+extern char g_102bb1a8;
+extern ConVar g_104df9c8;	// sv_friction
+extern ConVar g_104dfb78;	// sv_stopspeed
+
+class CUnknown100421e0 { public: void *sub_100421e0(); };	// CGameTrace's out-of-line empty constructor
+class CUnknown10042370 { public: void *sub_10042370(); };	// Ray_t's out-of-line empty constructor
+
+struct CFrictionMoveSub { virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5(); virtual void g6(); virtual unsigned int g7(); };
+
+struct CFrictionMove
+{
+	char m_pad0000[0xc];
+	CFrictionMoveSub m_sub;
+	char m_pad0010[0x199c - 0x10];
+	float m_flWaterJumpTime;	// 0x199c
+};
+
+#define PLAYER ((CMovePlayerView *)m_pPlayer)
+#define MOVE ((CFrictionMove *)m_pMove)
+
+inline void TracePlayerBBox(CGameMovement *gm, const Vector &start, const Vector &end, unsigned int fMask, int collisionGroup, CGameTrace &pm)
+{
+	g_101e3138->EnterScope("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
+	Ray_t ray;
+	((CUnknown10042370 *)&ray)->sub_10042370();
+	ray.sub_100e91e0(start, end, gm->sub_100e6ef0(), (float *)gm->sub_100e6f20(), (char)((((CFrictionMove *)gm->m_pMove)->m_sub.g7() >> 6) & 1), 0);
+	sub_100e7380((int)&ray, fMask, ((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&((CMovePlayerView *)gm->m_pPlayer)->m_hRef), collisionGroup, (int)&pm);
+	g_101e3138->ExitScope();
+}
+
+void CGameMovement::sub_100e8f10()
+{
+	float speed, newspeed, control;
+	float friction;
+	float drop;
+
+	if (MOVE->m_flWaterJumpTime)
+		return;
+
+	speed = VectorLength(PLAYER->m_vecVelocity);
+	if (speed < 0.1f)
+		return;
+
+	drop = 0;
+
+	if (((CMoveDataView *)m_pMove)->g104() != 0)
+	{
+		Vector start, stop;
+		CGameTrace trace;
+		((CUnknown100421e0 *)&trace)->sub_100421e0();
+
+		start[0] = stop[0] = PLAYER->m_vecOrigin[0] + 1.0f / speed * PLAYER->m_vecVelocity[0] * 16;
+		start[1] = stop[1] = PLAYER->m_vecOrigin[1] + 1.0f / speed * PLAYER->m_vecVelocity[1] * 16;
+		start[2] = PLAYER->m_vecOrigin[2] + ((*(const Vector *)sub_100e6ef0())[2] + 1.0f);
+		stop[2] = start[2] - 49.0f;
+
+		if (!g_102bb1a8)
+			TracePlayerBBox(this, start, stop, 0x201400b, 6, trace);
+
+		friction = g_104df9c8.GetFloat();
+		friction *= m_fieldA0;
+
+		control = (speed < g_104dfb78.GetFloat()) ? g_104dfb78.GetFloat() : speed;
+		drop = control;
+		drop *= gpGlobals->frametime;
+		drop *= friction;
+	}
+
+	newspeed = speed - drop;
+	if (newspeed < 0)
+		newspeed = 0;
+	newspeed /= speed;
+
+	PLAYER->m_vecVelocity = PLAYER->m_vecVelocity * newspeed;
+	PLAYER->m_vec80 -= (1.0f - newspeed) * PLAYER->m_vecVelocity;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e91e0 size=0x1a4
 #include "Ray_t.h"
 #include <math.h>
