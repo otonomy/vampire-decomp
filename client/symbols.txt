@@ -2748,6 +2748,7 @@
 0x10041100 func   ??1C_TEWorldDecal@@UAE@XZ C_TEWorldDecal::~C_TEWorldDecal
 0x10041100 func   ?sub_10041100@CUnknown10041100@@QAEHXZ CUnknown10041100::sub_10041100
 0x10041120 func   ?vfunc13@C_TEWorldDecal@@UAEXXZ C_TEWorldDecal::vfunc13
+0x10041140 func   ?PostDataUpdate@C_TEWorldDecal@@UAEXH@Z C_TEWorldDecal::PostDataUpdate
 0x100411c0 func   ?sub_100411c0@@YAXPAXMPBVVector@@H@Z sub_100411c0
 0x10041250 func   ?vfunc9@C_TEWorldDecal@@UAEHXZ C_TEWorldDecal::vfunc9
 0x10041260 func   ?vfunc8@C_TEWorldDecal@@UAEHXZ C_TEWorldDecal::vfunc8
