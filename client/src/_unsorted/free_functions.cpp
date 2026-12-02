@@ -124926,6 +124926,28 @@ bool CUtlBuffer::sub_1013cf00(int nSize)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013cfa0 size=0x37
+#include "CUtlBuffer.h"
+
+// the SDK's CUtlBuffer::SeekPut (utlbuffer.cpp): type 0 SEEK_HEAD, 1 SEEK_CURRENT, 2 SEEK_TAIL (from the memory's size)
+// TARGET: CUtlBuffer::sub_1013cfa0
+void CUtlBuffer::sub_1013cfa0(int type, int offset)
+{
+	switch (type)
+	{
+	case 0:
+		m_nPut = offset;
+		break;
+	case 1:
+		m_nPut += offset;
+		break;
+	case 2:
+		m_nPut = m_nSize - offset;
+		break;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013cfe0 size=0x43
 #include "CUnknown1024b2d0.h"
 extern CUnknown1024b2d0 *g_105e74d8;
