@@ -139821,6 +139821,83 @@ int CUnknown10151b20::sub_10151b20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10151b40 size=0xef
+#include "engineclient.h"
+
+#pragma auto_inline(off)
+namespace block_10151b40
+{
+struct Req { int a0; int a4; int a8; int ac; int a10; };
+struct Cand { int pad0; int pad4; int m8; int mc; int m10; int m14; int m18; bool sub_101517d0(Req *r); };
+bool Cand::sub_101517d0(Req *r)
+{
+	if ((r->a0 == 0 || m8 == r->a0)
+	 && (r->a4 == 0 || mc == r->a4)
+	 && m10 == r->a8
+	 && (m14 == -1 || m14 == r->ac)
+	 && (r->a10 == -1 || m18 < r->a10))
+		return true;
+	return false;
+}
+}
+#pragma auto_inline(on)
+
+using block_10151b40::Req;
+using block_10151b40::Cand;
+
+class CUnknown10151b40
+{
+public:
+	int m_unk00;
+	int m_unk04;
+	int m_count;	// 0x08
+	Cand **m_pCands;	// 0x0c
+	int sub_10151b40(Req *p);
+};
+
+extern const char *g_102c9efc[];
+extern const char *g_102c9f0c[];
+__declspec(dllimport) void DevMsg(int level, const char *pMsg, ...);
+
+// TARGET: CUnknown10151b40::sub_10151b40
+int CUnknown10151b40::sub_10151b40(Req *p)
+{
+	int count = 0;
+	int index = -1;
+	DevMsg(3,
+		"[LoadTips]: CVLoadTipsInfoMgr::Lookup: Type(%s), Size(%s), StoryState(%d), MaxCount(%d)\n\n",
+		g_102c9efc[p->a0],
+		g_102c9f0c[p->a4],
+		p->a8,
+		p->a10);
+	for ( int i = 0; i < m_count; i++ )
+	{
+		if ( m_pCands[i]->sub_101517d0(p) )
+		{
+			DevMsg(3, "   Tip: (%d)\n", i);
+			index = i;
+			count++;
+		}
+	}
+	if ( count <= 0 )
+		return -1;
+	if ( count == 1 )
+		return index;
+	index = enginerandom->RandomInt(0, count - 1);
+	int found = 0;
+	for ( i = 0; i < m_count; i++ )
+	{
+		if ( m_pCands[i]->sub_101517d0(p) )
+		{
+			if ( found == index )
+				return i;
+			found++;
+		}
+	}
+	return -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10151c30 size=0x22
 struct Req;
 

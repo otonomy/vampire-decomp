@@ -8718,6 +8718,7 @@
 0x101518e0 func   ?sub_101518e0@TipsMgr@@QAE_NPAUTipKV@@PBD@Z TipsMgr::sub_101518e0
 0x10151a60 func   ?sub_10151a60@TipsMgr@@QAEDXZ TipsMgr::sub_10151a60
 0x10151b20 func   ?sub_10151b20@CUnknown10151b20@@QAEHXZ CUnknown10151b20::sub_10151b20
+0x10151b40 func   ?sub_10151b40@CUnknown10151b40@@QAEHPAUReq@block_10151b40@@@Z CUnknown10151b40::sub_10151b40
 0x10151c30 func   ?sub_10151c30@CView@@QAEHPAUReq@@@Z CView::sub_10151c30
 0x10151c60 func   ?sub_10151c60@CView@@QAEXHHHHPBD@Z CView::sub_10151c60
 0x10151d00 func   ?vfunc16@C_VampireProjectile@@UAEHXZ C_VampireProjectile::vfunc16
