@@ -1273,6 +1273,80 @@ void PanelV42::sub_101aae60(P42Target *pTarget)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aaed0 size=0xd2
+#include "vgui2__Panel.h"
+#include "vgui2__KeyValues.h"
+
+struct IVGui101aaed0
+{
+	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+	virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+	virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+	virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+	virtual unsigned int HandleToPanel(int index);
+	virtual void s17(); virtual void s18(); virtual void s19();
+	virtual void PostMessage(unsigned int target, vgui2::KeyValues *params, unsigned int from, float delaySeconds = 0.0f);
+};
+IVGui101aaed0 *sub_101ac8f0();
+
+template <class ELEMTYPE> class Dar101aaed0
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if ((index < 0) || (index >= _count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+
+struct PanelDarView101aaed0
+{
+	char pad[0x38];
+	Dar101aaed0<int> _actionSignalTargetDar;
+};
+
+// TARGET: vgui2::Panel::vfunc43
+void vgui2::Panel::vfunc43(void *pv)
+{
+	vgui2::KeyValues *message = (vgui2::KeyValues *)pv;
+	// add who it was from the message
+	message->vfunc17((int)"panel", (int)this);
+
+	for (int i = ((PanelDarView101aaed0 *)this)->_actionSignalTargetDar.GetCount() - 1; i > 0; i--)
+	{
+		unsigned int panel = sub_101ac8f0()->HandleToPanel(((PanelDarView101aaed0 *)this)->_actionSignalTargetDar[i]);
+		if (panel)
+		{
+			sub_101ac8f0()->PostMessage(panel, message->vfunc18(), vfunc0());
+		}
+	}
+
+	// do this so we can save on one MakeCopy() call
+	if (i == 0)
+	{
+		unsigned int panel = sub_101ac8f0()->HandleToPanel(((PanelDarView101aaed0 *)this)->_actionSignalTargetDar[i]);
+		if (panel)
+		{
+			sub_101ac8f0()->PostMessage(panel, message, vfunc0());
+		}
+	}
+	else
+	{
+		message->vfunc21();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ab040 size=0x4
 #include "vgui2__Panel.h"
 int vgui2::Panel::vfunc61()
