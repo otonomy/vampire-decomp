@@ -181313,6 +181313,40 @@ const char *sub_101a5c00(int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a5c30 size=0x94
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+struct Entry101a5c30 { int m_a; int m_b; const char *m_pszName; int m_nIndex; };
+extern Entry101a5c30 g_102d6768[];
+struct Obj101a5c30 { int m_nId; const char *m_pszName; };
+struct List101a5c30 { int m_Size; Obj101a5c30 **m_pElements; };
+extern List101a5c30 g_105eb458;
+
+inline int FindByName101a5c30(const char *name)
+{
+	for (int i = 0; i < g_105eb458.m_Size; i++)
+	{
+		const char *const &s = g_105eb458.m_pElements[i]->m_pszName;
+		if (!_strcmpi(s ? s : "", name))
+			return g_105eb458.m_pElements[i]->m_nId;
+	}
+	return -1;
+}
+
+int sub_101a5c30(int idx)
+{
+	Entry101a5c30 &e = g_102d6768[idx];
+	if (e.m_nIndex == -1)
+	{
+		const char *name = e.m_pszName;
+		if (!name || !*name || (e.m_nIndex = FindByName101a5c30(name)) == -1)
+			e.m_nIndex = -2;
+	}
+	else if (e.m_nIndex == -2)
+		return -1;
+	return e.m_nIndex;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a5cd0 size=0xa8f
 #include "CValRecord.h"
 
