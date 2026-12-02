@@ -28201,6 +28201,66 @@ bool CUnknown10043ef0::sub_10043ef0(int a, int b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10043f10 size=0x158
+#include "CCollisionProperty.h"
+
+inline unsigned long const& FloatBits( float const& f )
+{
+	return *reinterpret_cast<unsigned long const*>(&f);
+}
+
+inline float BitsToFloat( unsigned long i )
+{
+	return *reinterpret_cast<float*>(&i);
+}
+
+inline float FloatMakePositive( float f )
+{
+	return BitsToFloat( FloatBits(f) & 0x7FFFFFFF );
+}
+
+#ifndef max
+#define max(a,b)  (((a) > (b)) ? (a) : (b))
+#endif
+
+class CCollisionProperty10043f10 : public CCollisionProperty
+{
+public:
+	bool IsBoundsDefinedInEntitySpace() const
+	{
+		return (( m_unk44 & 0x80 ) == 0 ) &&
+				( m_unk40 != 2 ) && ( m_unk40 != 0 );
+	}
+	const Vector &maxs() const { return *(const Vector *)&m_unk10; }
+	void sub_10043f10( Vector *pVecWorldMins, Vector *pVecWorldMaxs );
+};
+
+// TARGET: CCollisionProperty10043f10::sub_10043f10
+void CCollisionProperty10043f10::sub_10043f10( Vector *pVecWorldMins, Vector *pVecWorldMaxs )
+{
+	if ( !IsBoundsDefinedInEntitySpace() )
+	{
+		*pVecWorldMins = m_vecMins;
+		*pVecWorldMaxs = maxs();
+	}
+	else
+	{
+		float flMaxVal;
+		flMaxVal = max( FloatMakePositive(m_vecMins.x), FloatMakePositive(maxs().x) );
+		pVecWorldMins->x = -flMaxVal;
+		pVecWorldMaxs->x = flMaxVal;
+
+		flMaxVal = max( FloatMakePositive(m_vecMins.y), FloatMakePositive(maxs().y) );
+		pVecWorldMins->y = -flMaxVal;
+		pVecWorldMaxs->y = flMaxVal;
+
+		flMaxVal = max( FloatMakePositive(m_vecMins.z), FloatMakePositive(maxs().z) );
+		pVecWorldMins->z = -flMaxVal;
+		pVecWorldMaxs->z = flMaxVal;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10044070 size=0x2c
 namespace lifted {
 struct C10043da0 { int sub_10043da0(int, int); };
