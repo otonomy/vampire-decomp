@@ -54612,6 +54612,41 @@ int CUnknown10094ee0::sub_10094ee0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100950c0 size=0x96
+struct ArgA { char pad[0x30]; bool m30; };
+struct ArgB { int x; };
+struct ArgC { char pad[0x2c]; float m2c; char pad2[6]; bool m36; bool m37; };
+struct PrimObj {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26();
+    virtual bool v27(ArgA *, ArgB *, ArgC *);
+};
+struct SecObj {
+    char pad[0x1c8];
+    unsigned short m_flags;
+    bool IsBitSet(int bit) const { return (m_flags >> bit) & 1; }
+    // TARGET: SecObj::sub_100950c0
+    bool sub_100950c0(ArgA *a, ArgB *b, ArgC *c);
+};
+#define PRIM ((PrimObj *)((char *)this - 0xc))
+bool SecObj::sub_100950c0(ArgA *a, ArgB *b, ArgC *c)
+{
+    if (a->m30 && IsBitSet(0)) {
+        if (!PRIM->v27(a, b, c))
+            return true;
+        return c->m2c < 1.0f || c->m36 || c->m37;
+    } else if (!a->m30 && IsBitSet(1)) {
+        PRIM->v27(a, b, c);
+        return true;
+    }
+    return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100955f0 size=0x44
 #include "Vector.h"
 #include "C_BaseAnimating.h"
