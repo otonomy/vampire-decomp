@@ -101032,6 +101032,17 @@ void __fastcall sub_1010e360(Pool *pPool)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1010e3d0 size=0x9
+namespace lifted {
+int __stdcall sub_1010e3e0(int);
+}
+struct CUnknown1010e3d0 { int sub_1010e3d0(); };
+int CUnknown1010e3d0::sub_1010e3d0()
+{
+    return lifted::sub_1010e3e0(*(int *)this);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1010e3e0 size=0x53
 struct Pool {
     unsigned int m_size;

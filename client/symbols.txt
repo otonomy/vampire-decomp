@@ -6935,6 +6935,7 @@
 0x1010e310 func   ?sub_1010e310@@YIXPAH@Z sub_1010e310
 0x1010e340 func   ?sub_1010e340@CUnk1013db80@@QAEXXZ CUnk1013db80::sub_1010e340
 0x1010e360 func   ?sub_1010e360@@YIXPAUPool@@@Z sub_1010e360
+0x1010e3d0 func   ?sub_1010e3d0@CUnknown1010e3d0@@QAEHXZ CUnknown1010e3d0::sub_1010e3d0
 0x1010e3e0 func   ?sub_1010e3e0@Pool@@QAEPAII@Z Pool::sub_1010e3e0
 0x1010e440 func   ?sub_1010e440@CUnk1013dce0@@QAEXPAH@Z CUnk1013dce0::sub_1010e440
 0x1010e460 func   ?sub_1010e460@@YGDH@Z sub_1010e460
