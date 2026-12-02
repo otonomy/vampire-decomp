@@ -147686,6 +147686,56 @@ int CTraitIdListY::sub_10158250(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101582c0 size=0x114
+#include "CVModInfo_t.h"
+#include "CVStatInfoList_t.h"
+#include "ScopeTrace.h"
+extern CVStatInfoList_t g_105f9220;
+extern CVStatInfoList_t g_105f90b8;
+extern CVStatInfoList_t g_105f8c60;
+struct TraitGroupView { void sub_10157130(CVModInfo_t *, void *); };
+struct TraitMgrView { TraitGroupView *sub_10157c20(int); };
+extern TraitMgrView g_105f8b98;
+class CVTraitEffectList_t
+{
+public:
+	int m_nCount;
+	int m_ids[1];
+	void *sub_101582c0(int type, int stat);
+};
+// TARGET: CVTraitEffectList_t::sub_101582c0
+void *CVTraitEffectList_t::sub_101582c0(int type, int stat)
+{
+	ScopeTrace st("CVTraitEffectList_t::Effect_ModCostInfo", g_102de300);
+	CVModInfo_t mod(type, stat, 0);
+	{
+	void *pCost = 0;
+	if (stat != -1)
+	{
+		switch (type)
+		{
+		case 0:
+			pCost = (char *)g_105f9220.sub_1015cfe0(stat) + 0xb0;
+			break;
+		case 1:
+			pCost = (char *)g_105f90b8.sub_1015cfe0(stat) + 0xb0;
+			break;
+		case 2:
+			pCost = (char *)g_105f8c60.sub_1015cfe0(stat) + 0xb0;
+			break;
+		case 3:
+			return 0;
+		default:
+			return 0;
+		}
+	}
+	for (int i = 0; i < m_nCount; i++)
+		g_105f8b98.sub_10157c20(m_ids[i])->sub_10157130(&mod, &pCost);
+	return pCost;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101584a0 size=0x80
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" __declspec(dllimport) void DevMsg(int, const char *, ...);
