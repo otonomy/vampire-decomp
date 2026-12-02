@@ -131386,6 +131386,12 @@ void CUnknown101dd910::sub_10147f40()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10148020 size=0x10
+struct S10148020 { void *a; void *b; S10148020 *sub_10148020(); };
+// TARGET: S10148020::sub_10148020
+S10148020 *S10148020::sub_10148020() { b = a = 0; return this; }
+// END FUNCTION
+
 // FUNCTION: 0x10148040 size=0x52
 #include <stdlib.h>
 #include <string.h>
