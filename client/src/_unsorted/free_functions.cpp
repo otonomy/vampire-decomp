@@ -63310,6 +63310,20 @@ int __stdcall sub_100a9af0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a9b50 size=0x80
+#include "Vector.h"
+#include "QAngle.h"
+#include "C_BasePlayer.h"
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
+// TARGET: C_BasePlayer::sub_100a9b50
+Vector C_BasePlayer::sub_100a9b50(float flDelta)
+{
+	Vector forward;
+	sub_101090a0(GetAbsAngles() + *(QAngle *)((char *)this + 0x1718), &forward, 0, 0);
+	return forward;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a9be0 size=0x3
 void __stdcall sub_100a9be0(int a0, int a1, int a2)
 {

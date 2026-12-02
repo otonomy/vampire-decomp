@@ -4683,6 +4683,7 @@
 0x100a9ac0 func   ?vfunc62@C_BasePlayer@@UAEHXZ C_BasePlayer::vfunc62
 0x100a9af0 func   ?sub_100a9af0@@YGHH@Z sub_100a9af0
 0x100a9b00 func   ?vfunc150@C_BasePlayer@@UAE?AVVector@@ABV2@@Z C_BasePlayer::vfunc150
+0x100a9b50 func   ?sub_100a9b50@C_BasePlayer@@QAE?AVVector@@M@Z C_BasePlayer::sub_100a9b50
 0x100a9bd0 func   ?vfunc151@C_BasePlayer@@UAEXHHHHHHHHHHH@Z C_BasePlayer::vfunc151
 0x100a9be0 func   ?sub_100a9be0@@YGXHHH@Z sub_100a9be0
 0x100a9bf0 func   ?sub_100a9bf0@Player_100a9bf0@@QAEXPBD@Z Player_100a9bf0::sub_100a9bf0
