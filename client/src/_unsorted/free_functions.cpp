@@ -137083,6 +137083,17 @@ int SelfView::sub_1014d9c0(ArgView *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014d9e0 size=0x20
+struct CUnknown1014d9e0 { int sub_1014d9e0(int); };
+int CUnknown1014d9e0::sub_1014d9e0(int a0)
+{
+    if ((*(int *)((char *)a0 + 0x3f8)) != 0) {
+        return *(int *)((char *)this + 0x370);
+    }
+    return *(int *)((char *)this + 0x374);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1014da00 size=0x86
 #include "CVStatList_t.h"
 
