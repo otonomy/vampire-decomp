@@ -65,7 +65,7 @@ public:
 	virtual float vfunc38();	// slot 38; seen as Time 1
 	virtual double Time(int);	// slot 39
 	virtual double vfunc40();	// slot 40: compared with Time(0) by C_BaseAnimating::DoAnimationEvents
-	virtual float vfunc41(int);	// slot 41; seen as GetFrameTime 1, Time 1
+	virtual double vfunc41(int);	// slot 41; seen as GetFrameTime 1, Time 1; returns double (0x100bab00: min(vfunc41(0), 0.1f) compares against the qword (double)0.1f)
 	virtual float vfunc42();	// slot 42
 	virtual void vfunc43(float);	// slot 43: C_BasePlayer::OnDataChanged hands it 1 / +0x1078 (0.2f when dead)
 	virtual int vfunc44();	// slot 44; seen as FrameCount 1
