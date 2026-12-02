@@ -119453,6 +119453,19 @@ int sub_10135da0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10135e00 size=0x6f
+#include "C_Sprite.h"
+#include "IClientNetworkable.h"
+IClientNetworkable *_C_Sprite_CreateObject(int entnum, int serialNum)
+{
+	C_Sprite *pRet = new C_Sprite;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10135ed0 size=0x15a
 #include "RecvTable.h"
 extern RecvTable g_105e5d5c;
