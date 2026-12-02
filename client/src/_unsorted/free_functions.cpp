@@ -93104,6 +93104,49 @@ void sub_100f6400( unsigned char* pSrc, unsigned char* pDst, int width,
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f64e0 size=0x1b7
+#include "Vector.h"
+
+// ImageLoader::ConvertIA88ImageToNormalMapRGBA8888 (public/imageloader.cpp)
+void sub_100f64e0(unsigned char *src, int width, int height, unsigned char *dst, float bumpScale)
+{
+	float heightScale = ( 1.0f / 255.0f ) * bumpScale;
+	float c, cx, cy;
+	float maxDim = ( width > height ) ? width : height;
+	float ooMaxDim = 1.0f / maxDim;
+
+	int s, t;
+	for( t = 0; t < height; t++ )
+	{
+		unsigned char *dstPixel = &dst[t * width * 4];
+		for( s = 0; s < width; s++ )
+		{
+			c = src[( t * width + s ) * 2];
+			cx = src[( t * width + ((s+1)%width) ) * 2];
+			cy = src[( ((t+1)%height) * width + s ) * 2];
+
+			Vector xVect, yVect, normal;
+			xVect[0] = ooMaxDim;
+			xVect[1] = 0.0f;
+			xVect[2] = (cx - c) * heightScale;
+
+			yVect[0] = 0.0f;
+			yVect[1] = ooMaxDim;
+			yVect[2] = (cy - c) * heightScale;
+
+			CrossProduct( xVect, yVect, normal );
+			VectorNormalize( normal );
+
+			dstPixel[0] = ( unsigned char )( 128 + 127*normal[0] );
+			dstPixel[1] = ( unsigned char )( 128 + 127*normal[1] );
+			dstPixel[2] = ( unsigned char )( 128 + 127*normal[2] );
+			dstPixel[3] = src[( ( t * width + s ) * 2 ) + 1];
+			dstPixel += 4;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f66a0 size=0x4a
 void sub_100f66a0(unsigned char *src, int w, int h, unsigned char *dst) {
  unsigned char *end = src + w * h * 4;
