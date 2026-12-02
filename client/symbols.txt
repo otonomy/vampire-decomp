@@ -4711,6 +4711,7 @@
 0x100ac070 func   ?GetLocalPlayer@C_BasePlayer@@SAPAV1@XZ C_BasePlayer::GetLocalPlayer
 0x100ac070 func   ?sub_100ac070@@YAHXZ sub_100ac070
 0x100ac080 func   ?sub_100ac080@UtlMem@@QAEXH@Z UtlMem::sub_100ac080
+0x100ac0f0 func   ?sub_100ac0f0@CUnknown100ac760@@QAEPAU1@PAUStudioHdr@@HHHMMHH_N@Z CUnknown100ac760::sub_100ac0f0
 0x100ac740 func   ?sub_100ac740@CUnknown100ac740@@QAEHXZ CUnknown100ac740::sub_100ac740
 0x100ac760 func   ?sub_100ac760@CUnknown100ac760@@QAEXXZ CUnknown100ac760::sub_100ac760
 0x100ac780 func   ?sub_100ac780@CUnknown100ac780@@QAEXXZ CUnknown100ac780::sub_100ac780

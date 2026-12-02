@@ -63027,6 +63027,241 @@ void UtlMem::sub_100ac080(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ac0f0 size=0x64a
+#include "StudioHdr.h"
+#include "Tier1.h"
+#include <math.h>
+#include <string.h>
+
+void sub_10108450(const float (*in)[4], float (*out)[4]);
+void sub_10108a50(const float (*in1)[4], const float (*in2)[4], float (*out)[4]);
+void sub_101082f0(const Vector &in, const float (*matrix)[4], Vector &out);
+
+struct IKLink_100ac0f0
+{
+	int bone;			// 0x00
+	int parent;			// 0x04
+	float extent;		// 0x08
+	float boneToParent[3][4];	// 0x0c
+	Vector dir;			// 0x3c
+	float length;		// 0x48
+	int m_unk4c;
+	int m_unk50;
+	int m_unk54;
+	int m_unk58;
+	int m_unk5c;
+	int m_unk60;
+};
+
+inline StudioHitbox *pHitbox_100ac0f0(StudioHdr *pHdr, int i, int set)
+{
+	StudioHitboxSet *s = pHdr->HitboxSet(set);
+	if (!s)
+		return 0;
+	return s->Hitbox(i);
+}
+
+#define MAX_100ac0f0(a, b) (((a) > (b)) ? (a) : (b))
+
+struct CUnknown100ac760
+{
+	int m_unk0;
+	int m_n4;
+	float m_flAngle;
+	float m_flTolerance;
+	int m_n10;
+	int m_n14;
+	float m_f18;
+	int m_unk1c;
+	int m_n20;
+	int m_nLinks;
+	IKLink_100ac0f0 *m_pLinks;
+	int m_iRootParent;
+	int m_unk30;
+	int m_unk34;
+	int m_unk38;
+	int m_unk3c;
+	int m_unk40;
+	int m_unk44;
+	int m_unk48;
+	bool m_b4c;
+	bool m_b4d;
+
+	void sub_100ac760();
+	CUnknown100ac760 *sub_100ac0f0(StudioHdr *pHdr, int n4, int iBone, int iEndBone, float angle, float tolExp, int n10, int n14, bool b4d);
+};
+
+CUnknown100ac760 *CUnknown100ac760::sub_100ac0f0(StudioHdr *pHdr, int n4, int iBone, int iEndBone, float angle, float tolExp, int n10, int n14, bool b4d)
+{
+	m_b4d = b4d;
+	if (iBone < 0)
+		iBone = -1 - iBone;
+
+	m_iRootParent = pHdr->Bone(iBone)->m_iParent;
+	if (m_iRootParent < 0)
+	{
+		g_101e3140("first moving bone %s cannot be rootless", pHdr->Bone(iBone)->Name());
+		m_nLinks = 0;
+		m_pLinks = 0;
+		return this;
+	}
+	m_flAngle = angle * 0.017453292f;
+	float flTol = -tolExp;
+	m_flTolerance = pow(10.0, flTol);
+	m_n10 = n10;
+	m_n14 = n14;
+	m_n4 = n4;
+
+	int chain[350];
+	int count = 1;
+	int i;
+	if (iEndBone != -1)
+	{
+		chain[349] = iEndBone;
+		for (i = pHdr->m_nBones - 1; i >= iBone; i--)
+		{
+			if (i == pHdr->Bone(chain[350 - count])->m_iParent)
+			{
+				count++;
+				chain[350 - count] = i;
+			}
+		}
+		memmove(chain, &chain[350 - count], count * sizeof(int));
+	}
+	else
+	{
+		chain[0] = iBone;
+		for (i = 0; i < pHdr->m_nBones; i++)
+		{
+			if (pHdr->Bone(i)->m_iParent == chain[count - 1])
+			{
+				chain[count] = i;
+				count++;
+			}
+		}
+	}
+
+	m_pLinks = new IKLink_100ac0f0[count];
+	m_nLinks = count;
+
+	for (i = 0; i < count; i++)
+	{
+		StudioBone *pBone = pHdr->Bone(chain[i]);
+		m_pLinks[i].bone = chain[i];
+		m_pLinks[i].parent = pBone->m_iParent;
+
+		float tmp[3][4];
+		sub_10108450(pBone->m_poseToBone, tmp);
+		sub_10108a50(pHdr->Bone(pBone->m_iParent)->m_poseToBone, tmp, m_pLinks[i].boneToParent);
+
+		m_pLinks[i].length = 0;
+		if (pHdr->m_nHitboxSets > 0)
+		{
+			Vector dir;
+			dir.Init(0, 0, 0);
+			float best; best = 0.0f;
+			for (int set = 0; set < pHdr->m_nHitboxSets; set++)
+			{
+				for (int j = 0; j < pHdr->HitboxSet(set)->m_nHitboxes; j++)
+				{
+					StudioHitbox *pbox = pHitbox_100ac0f0(pHdr, j, set);
+					if (pbox->m_iBone == chain[i])
+					{
+						for (int k = 0; k < 3; k++)
+						{
+							if (pbox->m_vecMaxs[k] > best)
+							{
+								best = pbox->m_vecMaxs[k];
+								dir.Init(0, 0, 0);
+								dir[k] = 1.0f;
+							}
+							if (-pbox->m_vecMins[k] > best)
+							{
+								best = -pbox->m_vecMins[k];
+								dir.Init(0, 0, 0);
+								dir[k] = -1.0f;
+							}
+						}
+					}
+				}
+			}
+			m_pLinks[i].dir = dir;
+			m_pLinks[i].length = best;
+		}
+
+		if (i > 0)
+		{
+			Vector delta;
+			delta.x = m_pLinks[i].boneToParent[0][3];
+			delta.y = m_pLinks[i].boneToParent[1][3];
+			delta.z = m_pLinks[i].boneToParent[2][3];
+			m_pLinks[i - 1].length = VectorNormalize(delta);
+			m_pLinks[i - 1].dir = delta;
+		}
+	}
+
+	if (m_nLinks > 0 && m_pLinks[m_nLinks - 1].length == 0.0f)
+	{
+		if (m_nLinks > 1)
+		{
+			m_pLinks[m_nLinks - 1].dir = m_pLinks[m_nLinks - 2].dir;
+			m_pLinks[m_nLinks - 1].length = m_pLinks[m_nLinks - 2].length;
+		}
+		else
+		{
+			m_pLinks[m_nLinks - 1].dir.Init(4, 0, 0);
+			m_pLinks[m_nLinks - 1].length = VectorNormalize(m_pLinks[m_nLinks - 1].dir);
+		}
+	}
+
+	for (i = 0; count > i; i++)
+	{
+		IKLink_100ac0f0 *link = &m_pLinks[i];
+		link->extent = -32000.0f;
+
+		int axis = 0;
+		if (fabs(link->dir[1]) > fabs(link->dir[0]))
+			axis = 1;
+		if (fabs(link->dir[2]) > fabs(link->dir[axis]))
+			axis = 1;
+
+		int secondary = (axis + 1) % 3;
+		float flBest = 0;
+		for (int k = 0; k < 3; k++)
+		{
+			if (k == axis)
+				continue;
+			Vector unit;
+			unit.Init(0, 0, 0);
+			unit[k] = 1.0;
+			Vector out;
+			sub_101082f0(unit, pHdr->Bone(link->bone)->m_poseToBone, out);
+			if (fabs(out.z) > fabs(flBest))
+			{
+				secondary = k;
+				flBest = out.z;
+			}
+		}
+
+		for (int set = 0; set < pHdr->m_nHitboxSets; set++)
+		{
+			for (int j = 0; j < pHdr->HitboxSet(set)->m_nHitboxes; j++)
+			{
+				StudioHitbox *pbox = pHitbox_100ac0f0(pHdr, j, set);
+				if (pbox->m_iBone == chain[i])
+				{
+					float v; v = (flBest >= 0) ? pbox->m_vecMaxs[secondary] : -pbox->m_vecMaxs[secondary];
+					link->extent = MAX_100ac0f0(v, link->extent);
+				}
+			}
+		}
+	}
+
+	sub_100ac760();
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ac740 size=0x18
 namespace lifted {
 int sub_101d1296(int);
