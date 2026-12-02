@@ -35,6 +35,27 @@ void C_TEWorldDecal::vfunc13()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10041140 size=0x79
+#include "C_TEWorldDecal.h"
+#include "ConVar.h"
+#include "engineclient.h"
+#include "CClientEntityList.h"
+#include "C_BaseEntity.h"
+
+// TARGET: C_TEWorldDecal::PostDataUpdate
+void C_TEWorldDecal::PostDataUpdate(int updateType)
+{
+	if (m_pDecals && m_pDecals->GetInt())
+	{
+		C_BaseEntity *ent = cl_entitylist->GetEnt(0);
+		if (ent)
+		{
+			effects->DecalShoot(effects->Draw_DecalIndex(m_nIndex), 0, *(int *)((char *)ent + 0x40), ent->GetAbsOrigin(), ent->GetAbsAngles(), m_vecOrigin, 0, 0);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10041250 size=0x6
 #include "C_TEWorldDecal.h"
 namespace lifted {
