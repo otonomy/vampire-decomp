@@ -43,6 +43,7 @@ public:
 	int m_unk0f0[(0x170 - 0xf0) / 4];
 	virtual ~CTextMessagePanel();
 	void *sub_1016a6c0(void *parent);
+	void sub_1016a830();	// the SDK's Reset(): m_pActive = 0, free list over m_Messages[2048], SetVisible(false)
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CTextMessagePanel's own function
 	virtual void vfunc2();
