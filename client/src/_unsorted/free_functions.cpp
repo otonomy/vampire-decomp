@@ -31472,6 +31472,30 @@ int sub_10052ef0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100530f0 size=0x10e
+#include "CHudDialog.h"
+#include "ScopeTrace.h"
+extern int sub_100cd0f0();
+extern int sub_100cd100();
+#define XRES(x) ((x) * (float)sub_100cd100() / 1024.0)
+#define YRES(y) ((y) * (float)sub_100cd0f0() / 768.0)
+void CHudDialog::sub_100530f0()
+{
+	ScopeTrace st("CHudDialog::ComputeSizes", g_102de300);
+	int a = sub_10053b50(false);
+	int total = sub_10053770(false) + a;
+	m_n194 = (int)(XRES(1) * 832.0);
+	m_n198 = total;
+	m_n19c = (int)(YRES(1) * 22.0);
+	int x = (sub_100cd100() - m_n194) / 2;
+	m_n1a0 = x;
+	int y = sub_100cd0f0() - m_n19c - m_n198;
+	sub_101a9890(x, y);
+	int w = m_n194;
+	sub_101a98f0(w, m_n198);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10053200 size=0x2ca
 #include "CHudDialog.h"
 #include "ScopeTrace.h"
