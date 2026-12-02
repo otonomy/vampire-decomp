@@ -77158,6 +77158,20 @@ unsigned long sub_100cd830(int nA, const char *psz, int nB)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cd890 size=0x30
+#include "Tier1.h"
+extern void (*g_101e31c8)(int);
+int sub_1007ddc0(const char *, int);
+int sub_100cd830(int);
+
+// TARGET: sub_100cd890
+int sub_100cd890(const char *name, int extra, int nMin, int nMax)
+{
+	g_101e31c8(sub_100cd830(sub_1007ddc0(name, extra)));
+	return (*g_101e31a4)(nMin, nMax);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cd9a0 size=0x39
 #include "C_BaseEntity.h"
 #include "IClientNetworkable.h"
