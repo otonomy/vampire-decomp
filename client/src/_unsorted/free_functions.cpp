@@ -123049,6 +123049,42 @@ int sub_1013a3d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013a3f0 size=0xb2
+#include "CUnknown1006bea0.h"
+
+void sub_1013a4b0(void *bf, void *dest);
+
+// TARGET: sub_1013a3f0
+bool sub_1013a3f0(void *bf, unsigned int *pWide, unsigned int *pTall, int *pFormat, float *pGamma)
+{
+	unsigned char header[0x14];
+	sub_1013a4b0(bf, header);
+	switch (*(unsigned int *)(header + 2) & 0xff)
+	{
+	case 1:
+	case 3:
+	case 9:
+		*pFormat = 5;
+		break;
+	case 2:
+	case 10:
+		if (header[0x10] == 0x20)
+			*pFormat = 1;
+		else if (header[0x10] == 0x18)
+			*pFormat = 3;
+		else
+			return false;
+		break;
+	default:
+		return false;
+	}
+	*pWide = *(unsigned int *)(header + 0xc) & 0xffff;
+	*pTall = *(unsigned int *)(header + 0xe) & 0xffff;
+	*pGamma = 2.2f;
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013a4d0 size=0x19
 typedef void *(*CreateInterfaceFn)(const char *, int *);
 extern void *g_105e74bc;
