@@ -139,6 +139,14 @@ C_BreakableSurface *pcd_emit_100b7760(const C_BreakableSurface &other) { return 
 // TARGET: ??_GC_BreakableSurface@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x100b7780 size=0x117
+#include "C_BreakableSurface.h"
+
+C_BreakableSurface::~C_BreakableSurface()
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b7b00 size=0x12
 #include "C_BreakableSurface.h"
 namespace lifted {
