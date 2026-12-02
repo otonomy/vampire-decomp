@@ -907,6 +907,16 @@ void vgui2::Panel::sub_101aa6f0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa720 size=0x2a
+#include "vgui2__Panel.h"
+// vgui Panel::OnKeyTyped(wchar_t unichar): VtMB forwards the key to the parent
+void vgui2::Panel::vfunc93(unsigned short unichar)
+{
+	if (vfunc31())
+		((Panel *)vfunc31())->vfunc93(unichar);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa750 size=0x22
 #include "vgui2__Panel.h"
 namespace lifted {
