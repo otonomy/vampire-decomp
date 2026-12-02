@@ -70816,6 +70816,50 @@ int __stdcall sub_100c1ad0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c1b00 size=0xb8
+#define PCD_LPF_CTOR
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+
+struct loopingsound_t
+{
+	Vector position;
+	const char *pWaveName;
+	float volumeTarget;
+	float volumeCurrent;
+	int soundlevel;
+	int pitch;
+	int id;
+	bool isAmbient;
+};
+
+struct CSndEmit_100c1b00
+{
+	static void EmitSound(IRecipientFilter &filter, int iEntIndex, int iChannel, const char *pSample, float flVolume, int iSoundlevel, int iFlags, int iPitch, const Vector *pOrigin)
+	{
+		enginesound->EmitSound(filter, iEntIndex, iChannel, pSample, flVolume, iSoundlevel, iFlags, iPitch, (int)pOrigin, 0, 1, 0);
+	}
+};
+
+struct CSoundscape_100c1b00
+{
+	void sub_100c1b00(loopingsound_t &loopSound);
+};
+
+void CSoundscape_100c1b00::sub_100c1b00(loopingsound_t &loopSound)
+{
+	if (loopSound.isAmbient)
+	{
+		enginesound->vfunc10((int)loopSound.pWaveName, *(int *)&loopSound.volumeCurrent, loopSound.pitch, 1, 0);
+	}
+	else
+	{
+		CLocalPlayerFilter filter;
+		enginesound->EmitSound(filter, 0, 6, loopSound.pWaveName, loopSound.volumeCurrent, loopSound.soundlevel, 1, loopSound.pitch, (int)&loopSound.position, 0, 1, 0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c1bc0 size=0xb1
 #include "engineclient.h"
 #include <string.h>

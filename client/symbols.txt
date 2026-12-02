@@ -5166,6 +5166,7 @@
 0x100c1740 func   ?sub_100c1740@SndscapeY@@QAEXPAVCKeyValuesX@@PAUSubParamsX@@@Z SndscapeY::sub_100c1740
 0x100c18e0 func   ?sub_100c18e0@CUnknown100c18e0@@QAEHHHH@Z CUnknown100c18e0::sub_100c18e0
 0x100c1ad0 func   ?sub_100c1ad0@@YGHH@Z sub_100c1ad0
+0x100c1b00 func   ?sub_100c1b00@CSoundscape_100c1b00@@QAEXAAUloopingsound_t@@@Z CSoundscape_100c1b00::sub_100c1b00
 0x100c1bc0 func   ?sub_100c1bc0@CSoundList@@QAEHABUT64@@@Z CSoundList::sub_100c1bc0
 0x100c1c80 func   ?sub_100c1c80@C_SoundscapeSystem_100c1c80@@QAEXABUrandomsound_t@@@Z C_SoundscapeSystem_100c1c80::sub_100c1c80
 0x100c1dd0 func   ?sub_100c1dd0@C_SoundscapeSystem@@QAEXM@Z C_SoundscapeSystem::sub_100c1dd0
