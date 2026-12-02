@@ -114841,6 +114841,65 @@ void * CUnknown10127a80::sub_10127a80(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10127a90 size=0x1b0
+#include "CUnknown10248a50.h"
+#include <string.h>
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+
+
+// TARGET: CUnknown10248a50::sub_10127a90
+void CUnknown10248a50::sub_10127a90(const CUnknown10248a50 *pSrc)
+{
+	char buf[256];
+	CUnknown10248a50 *pDst = this;
+	do
+	{
+		pDst->m_pszName = new char[strlen(pSrc->m_pszName) + 1];
+		strcpy(pDst->m_pszName, pSrc->m_pszName);
+		if (!pSrc->m_pSub)
+		{
+			pDst->m_iDataType = pSrc->m_iDataType;
+			switch (pSrc->m_iDataType)
+			{
+			case 0:
+				if (pSrc->m_pszString)
+				{
+					pDst->m_pszString = new char[strlen(pSrc->m_pszString) + 1];
+					strcpy(pDst->m_pszString, pSrc->m_pszString);
+				}
+				break;
+			case 1:
+				pDst->m_iValue = pSrc->m_iValue;
+				Q_snprintf(buf, 256, "%d", pDst->m_iValue);
+				pDst->m_pszString = new char[strlen(buf) + 1];
+				strcpy(pDst->m_pszString, buf);
+				break;
+			case 2:
+				pDst->m_flValue = pSrc->m_flValue;
+				Q_snprintf(buf, 256, "%f", pDst->m_flValue);
+				pDst->m_pszString = new char[strlen(buf) + 1];
+				strcpy(pDst->m_pszString, buf);
+				break;
+			case 3:
+				pDst->m_pValue = pSrc->m_pValue;
+				break;
+			}
+		}
+		if (pSrc->m_pSub)
+		{
+			pDst->m_pSub = new CUnknown10248a50(0);
+			pDst->m_pSub->sub_10127a90(pSrc->m_pSub);
+		}
+		if (!pSrc->m_pPeer)
+			break;
+		pDst->m_pPeer = new CUnknown10248a50(0);
+		pSrc = pSrc->m_pPeer;
+		pDst = pDst->m_pPeer;
+	} while (1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10127c40 size=0x1a
 namespace lifted {
 struct C10127a20 { int sub_10127a20(); };
