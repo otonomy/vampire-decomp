@@ -7,9 +7,6 @@
 class C_WeaponRanged_Targeted : public C_BaseCombatWeapon
 {
 public:
-	char m_pad0014[0x8fc - sizeof(C_BaseCombatWeapon)];
-	CBaseHandle m_h8fc;
-	char m_pad0900[0x978 - 0x900];
 	int m_i978;
 	int m_i97c;
 	int m_i980;

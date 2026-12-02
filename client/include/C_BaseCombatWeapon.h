@@ -3,6 +3,7 @@
 // the destructor is slot 8 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "C_BaseAnimating.h"
+#include "CBaseHandle.h"
 
 class C_BaseCombatWeapon : public C_BaseAnimating
 {
@@ -31,6 +32,9 @@ public:
 	void sub_1009c250();
 	void sub_100a06f0(int modelIndex);
 	virtual ~C_BaseCombatWeapon();
+	char m_pad0014[0x8fc - 0x14];
+	CBaseHandle m_h8fc;	// 0x8fc
+	char m_pad0900[0x978 - 0x900];	// the game's sizeof(C_BaseCombatWeapon) is 0x978 (its factory 0x1007ce70)
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_BaseCombatWeapon's own function
 	virtual int vfunc15();

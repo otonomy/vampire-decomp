@@ -13,7 +13,6 @@ public:
 public:
     virtual int vfunc15();
     virtual int vfunc17();
-	char m_pad0014[0x978 - 0x14];
 	CUtlVector<int> m_data978;
 	int m_unk98c;
 };
