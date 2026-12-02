@@ -18505,6 +18505,22 @@ float sub_10029bd0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10029bf0 size=0x20
+namespace lifted {
+extern float g_101e34f0;
+extern int g_102ea504;
+struct V { virtual void u0(); virtual bool f1(); };
+}
+float sub_10029bf0()
+{
+    bool t0 = ((lifted::V *)lifted::g_102ea504)->f1();
+    if (t0 != 0) {
+        return lifted::g_101e34f0;
+    }
+    return *(float *)((char *)lifted::g_102ea504 + 0x28);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10029c10 size=0x1c
 namespace lifted {
 extern int g_102ea594;

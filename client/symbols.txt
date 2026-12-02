@@ -2029,6 +2029,7 @@
 0x10029b90 func   ?sub_10029b90@@YAMXZ sub_10029b90
 0x10029bb0 func   ?sub_10029bb0@@YAMXZ sub_10029bb0
 0x10029bd0 func   ?sub_10029bd0@@YAMXZ sub_10029bd0
+0x10029bf0 func   ?sub_10029bf0@@YAMXZ sub_10029bf0
 0x10029c10 func   ?sub_10029c10@@YAHXZ sub_10029c10
 0x10029c30 func   ?sub_10029c30@@YA_NXZ sub_10029c30
 0x10029c60 func   ?sub_10029c60@@YAHVVector@@0PAV1@PAPAX1PAH@Z sub_10029c60
