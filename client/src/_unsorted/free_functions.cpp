@@ -111190,6 +111190,38 @@ void S10123a60::sub_10123a60(int a, int *dst, int *src, int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10123a90 size=0x81
+#include "CPredictionCopy.h"
+char CPredictionCopy::sub_10123470()
+{
+	unsigned short t = m_pCurrentField->m_Flags;
+	t >>= 10;
+	char c = ~t;
+	c &= 1;
+	return c;
+}
+// TARGET: ?sub_10123a90@CPredictionCopy@@QAEHPAHPBHH@Z
+int CPredictionCopy::sub_10123a90(int *outvalue, const int *invalue, int count)
+{
+	if (!m_bErrorCheck)
+		return 0;
+
+	if (sub_10123470())
+	{
+		for (int i = 0; i < count; i++)
+		{
+			if (outvalue[i] == invalue[i])
+				continue;
+
+			ReportFieldsDiffer("int differs (net %i pred %i) diff(%i)\n", invalue[i], outvalue[i], outvalue[i] - invalue[i]);
+			return 0;
+		}
+	}
+
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10123b20 size=0x2f
 extern "C" void *memcpy(void *, const void *, unsigned int);
 struct PC {
