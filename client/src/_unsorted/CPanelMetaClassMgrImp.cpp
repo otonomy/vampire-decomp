@@ -1,6 +1,22 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10110500 size=0xd3
+#include "CPanelMetaClassMgrImp.h"
+
+bool sub_10110f70(const unsigned short *, const unsigned short *);
+bool sub_10110f90(const unsigned short *, const unsigned short *);
+bool sub_101111f0(const unsigned short *, const unsigned short *);
+
+// TARGET: CPanelMetaClassMgrImp::CPanelMetaClassMgrImp
+CPanelMetaClassMgrImp::CPanelMetaClassMgrImp()
+	: m_PanelTypeDict((CPanelDict<void *>::Tree_t::LessFunc_t)sub_10110f70, true, 0, 32),
+	  m_MetaClassDict((CPanelDict<MetaClassDict_t>::Tree_t::LessFunc_t)sub_10110f90),
+	  m_MetaClassKeyValues((CPanelDict<class CKeyValuesX *>::Tree_t::LessFunc_t)sub_101111f0)
+{
+}
+// END FUNCTION
+
 // FUNCTION: 0x101105e0 size=0x1e
 #include "CPanelMetaClassMgrImp.h"
 
