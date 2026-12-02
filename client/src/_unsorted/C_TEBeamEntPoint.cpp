@@ -1,6 +1,16 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100329f0 size=0x27
+#include "C_TEBeamEntPoint.h"
+// TARGET: ??0C_TEBeamEntPoint@@QAE@XZ
+C_TEBeamEntPoint::C_TEBeamEntPoint()
+{
+	m_nStartEntity = 0;
+	m_vecEndPoint.Init();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10032a20 size=0x1e
 #include "C_TEBeamEntPoint.h"
 
