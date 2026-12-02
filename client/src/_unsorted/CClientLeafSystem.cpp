@@ -1,6 +1,18 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100d13e0 size=0xec
+#include "CClientLeafSystem.h"
+
+// TARGET: ??0CClientLeafSystem@@QAE@XZ
+CClientLeafSystem::CClientLeafSystem()
+	: m_unkc(0), m_unk10(0), m_unk14(0), m_unk18(0), m_unk1c(0), m_bd8(true), m_bd9(true)
+{
+	m_c.SetFns(sub_100d1550, sub_100d1530);
+	m_d.SetFns(sub_100d1590, sub_100d1570);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d1510 size=0x1
 #include "CClientLeafSystem.h"
 void CClientLeafSystem::vfunc22()
