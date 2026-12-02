@@ -53316,6 +53316,38 @@ bool sub_1008c8e0(const void *pHdr, int iSequence, float flCycle, const float *p
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008c9e0 size=0x160
+#include "Vector.h"
+#include "QAngle.h"
+struct StudioHdr;
+struct StudioAnimDesc;
+void sub_1008c060(StudioHdr *, int, const float *, StudioAnimDesc **, float *);
+bool sub_1008c360(StudioAnimDesc *, float, Vector &, QAngle &);
+// TARGET: sub_1008c9e0
+bool sub_1008c9e0(StudioHdr *pStudioHdr, int iSequence, float flCycle, const float *poseParameter, Vector *pDelta, QAngle *pAngle)
+{
+    StudioAnimDesc *panim[4];
+    float weight[4];
+    sub_1008c060(pStudioHdr, iSequence, poseParameter, panim, weight);
+    *pDelta = Vector(0, 0, 0);
+    *pAngle = QAngle(0, 0, 0);
+    bool found = false;
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (weight[i] != 0) {
+            Vector localPos(0, 0, 0);
+            QAngle localAngles(0, 0, 0);
+            if (sub_1008c360(panim[i], flCycle, localPos, localAngles)) {
+                found = true;
+                *pDelta = *pDelta + localPos * weight[i];
+                *pAngle = *pAngle + localAngles * weight[i];
+            }
+        }
+    }
+    return found;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008cbc0 size=0xa0
 #include <string.h>
 struct SModelLoader {
