@@ -78477,6 +78477,35 @@ struct CUnknown100d10d0 {
 void CUnknown100d10d0::sub_100d10e0() { m_h = (unsigned short)g_102b8e9c->m_u28058; }
 // END FUNCTION
 
+// FUNCTION: 0x100d10f0 size=0x2a
+#include "CClientEntityList.h"
+
+// the entity list's iterator over its +0x2804c table (8-byte entries: the pointer, then the next index at +6)
+struct EntListEntry100d10f0
+{
+	void *m_p;
+	unsigned short m_u4;
+	unsigned short m_next;
+};
+
+struct CUnknown100d10d0
+{
+	unsigned short m_h;
+	void *sub_100d10f0();
+};
+
+// TARGET: CUnknown100d10d0::sub_100d10f0
+void *CUnknown100d10d0::sub_100d10f0()
+{
+	if (m_h == 0xffff)
+		return 0;
+	EntListEntry100d10f0 *e = &((EntListEntry100d10f0 *)cl_entitylist->m_tail.a)[m_h];
+	void *p = e->m_p;
+	m_h = e->m_next;
+	return p;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d1120 size=0xc
 namespace lifted {
 int sub_100d1130();
