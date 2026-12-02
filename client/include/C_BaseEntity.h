@@ -241,7 +241,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual char * vfunc41();
 	virtual void vfunc42(char *);
 	virtual char * vfunc43();
-	virtual int vfunc44(int);
+	virtual void SetLocalOrigin(const Vector &origin);	// slot 44 (0x100a2360)
 	virtual char * vfunc45();
 	virtual int vfunc46(int);
 	virtual int vfunc47(int);

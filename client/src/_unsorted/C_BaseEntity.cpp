@@ -1268,7 +1268,7 @@ struct NetPair { float a; float b; };
 // TARGET: ?PostDataUpdate@C_BaseEntity@@UAEXH@Z
 void C_BaseEntity::PostDataUpdate(int updateType)
 {
-	vfunc44((int)&F(Vector, 0x2b4));
+	SetLocalOrigin(F(Vector, 0x2b4));
 	vfunc46((int)&F(Vector, 0x2c0));
 	if (F(int, 0x44) == 0) {
 		F(int, 0x80) = 1;
@@ -1645,7 +1645,7 @@ void C_BaseEntity::vfunc77()
 		}
 		{
 			Vector b = vOffset + pEnt->GetAbsOrigin();
-			vfunc44((int)&b);
+			SetLocalOrigin(b);
 		}
 		angles = pEnt->GetAbsAngles();
 		angles.x += 90.0f;
@@ -1773,15 +1773,10 @@ char * C_BaseEntity::vfunc43()
 
 // FUNCTION: 0x100a2360 size=0x21
 #include "C_BaseEntity.h"
-int C_BaseEntity::vfunc44(int a0)
+#include "Vector.h"
+void C_BaseEntity::SetLocalOrigin(const Vector &origin)
 {
-    int t0 = *(int *)((char *)a0);
-    *(int *)((char *)this + 0x254) = t0;
-    int t1 = *(int *)((char *)a0 + 4);
-    *(int *)((char *)this + 0x258) = t1;
-    int t2 = *(int *)((char *)a0 + 8);
-    *(int *)((char *)this + 0x25c) = t2;
-    return t2;
+	*(Vector *)((char *)this + 0x254) = origin;
 }
 // END FUNCTION
 

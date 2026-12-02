@@ -124730,10 +124730,10 @@ static inline const char *NullIfEmpty(const char *s)
     return 0;
 }
 // TARGET: C_Sprite::sub_10136310
-void C_Sprite::sub_10136310(const char *name, int a)
+void C_Sprite::sub_10136310(const char *name, const Vector &origin)
 {
     vfunc49((int)NullIfEmpty(name));
-    vfunc44(a);
+    SetLocalOrigin(origin);
     vfunc19();
 }
 // END FUNCTION

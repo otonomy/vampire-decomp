@@ -190,7 +190,7 @@ void C_DynamicLight::vfunc77()
 			Vector origin;
 			QAngle angles;
 			pOwner->vfunc57(v->m_n428, (int)&origin, (int)&angles);
-			vfunc44((int)&origin);
+			SetLocalOrigin(origin);
 			vfunc46((int)&angles);
 			sub_100a2030(&origin);
 			sub_100a2100(angles);
