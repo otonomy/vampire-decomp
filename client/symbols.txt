@@ -10194,6 +10194,7 @@
 0x10191940 func   ?CopyViewModelInfoToEntities@CViewRender@@QAEXXZ CViewRender::CopyViewModelInfoToEntities
 0x101919e0 func   ?sub_101919e0@CViewRender@@QAEXUCViewSetup@@@Z CViewRender::sub_101919e0
 0x10191d00 func   ?sub_10191d00@CViewRender@@QAEXUCViewSetup@@PAH@Z CViewRender::sub_10191d00
+0x10191f10 func   ?vfunc4@CViewRender@@UAEXPAUvrect_t@@@Z CViewRender::vfunc4
 0x10192550 func   ?SetupCrossfadeView@CViewRender@@QAEXABUCViewSetup@@_N@Z CViewRender::SetupCrossfadeView
 0x10192550 func   ?sub_10192550@CViewRender_10192550@@QAEXPBUXViewSetup@@H@Z CViewRender_10192550::sub_10192550
 0x10192780 func   ?vfunc40@CViewRender@@UAE_NPAVVector@@0PAM@Z CViewRender::vfunc40
