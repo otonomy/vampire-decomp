@@ -136852,6 +136852,56 @@ void CUnknown101dc5a0::sub_10147300()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10147350 size=0x150
+#include "CUnknown101dc5a0.h"
+
+// TARGET: CUnknown101dc5a0::sub_10147350
+CUnknown101dc5a0 *CUnknown101dc5a0::sub_10147350(const CUnknown101dc5a0 &src)
+{
+	m_growBy = 1;
+	m_allocationCount = 0;
+	m_count = 0;
+	m_pItems = 0;
+	for (int i = 0; i < src.m_count; i++)
+	{
+		if (m_allocationCount == m_count)
+		{
+			m_allocationCount += m_growBy;
+			if (m_pItems)
+			{
+				CUnknown101dbe30 **pNew = new CUnknown101dbe30 *[m_allocationCount];
+				int j;
+				for (j = 0; j < m_count; j++)
+					pNew[j] = m_pItems[j];
+				for (; j < m_allocationCount; j++)
+					pNew[j] = 0;
+				delete m_pItems;
+				m_pItems = pNew;
+				m_count++;
+			}
+			else
+			{
+				m_pItems = new CUnknown101dbe30 *[m_allocationCount];
+				for (int j = 0; j < m_allocationCount; j++)
+					m_pItems[j] = 0;
+				m_count++;
+			}
+		}
+		else
+		{
+			m_count++;
+		}
+		if (!m_pItems[m_count - 1])
+		{
+			void *p = ::operator new(0xc);
+			m_pItems[m_count - 1] = p ? ((CUnknown101dbe30 *)p)->sub_101471e0(m_count - 1) : 0;
+		}
+		*m_pItems[m_count - 1] = *src.m_pItems[i];
+	}
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101474a0 size=0x131
 void *operator new(unsigned int);
 void operator delete(void *);
