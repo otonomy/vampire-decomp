@@ -19,8 +19,11 @@ int C_BatSwarm::vfunc15()
 
 // FUNCTION: 0x1002a6a0 size=0xb9
 #include "C_BatSwarm.h"
+
+// VC6 writes C_BatSwarm's scalar deleting destructor where it emits the class's vtable; its constructor is out of line
+// (0x1002a640), so the implicit copy constructor in a function nothing calls makes it emit both here
 // TARGET: ??_GC_BatSwarm@@UAEPAXI@Z
-C_BatSwarm *pcd_emit_1002a6a0() { return new C_BatSwarm; }
+C_BatSwarm *pcd_emit_1002a6a0(const C_BatSwarm &other) { return new C_BatSwarm(other); }
 // END FUNCTION
 
 // FUNCTION: 0x1002b390 size=0x48
