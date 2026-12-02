@@ -114584,6 +114584,98 @@ int CUnknown10124870::sub_10124870(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10124890 size=0x1dc
+#include "datamap.h"
+
+extern "C" __declspec(dllimport) void Warning(const char *pMsg, ...);
+void sub_101245d0(void *pThis, const char *fmt, ...);
+
+class CPredictionDescribeData
+{
+public:
+	const void *m_pSrc;				// 0x00
+	int m_nSrcOffsetIndex;			// 0x04
+	typedescription_t *m_pCurrentField;	// 0x08
+	const char *m_pCurrentClassName;	// 0x0c
+	datamap_t *m_pCurrentMap;		// 0x10
+	bool m_bShouldReport;			// 0x14
+
+	void sub_10124890(int chain_count, datamap_t *pRootMap, typedescription_t *pFields, int fieldCount);
+	void sub_101247d0(const float *data, int size);
+	void sub_101247f0(const char *data);
+	void sub_10124840(const void *data, int size);
+	void sub_10124740(int size, const char *data);
+	void sub_101247a0(const bool *data, int size);
+	void sub_10124780(const int *data, int size);
+	void sub_10124760(const short *data, int size);
+	void sub_10124870(const void *data, int size);
+};
+
+void CPredictionDescribeData::sub_10124890(int chain_count, datamap_t *pRootMap, typedescription_t *pFields, int fieldCount)
+{
+	m_pCurrentMap = pRootMap;
+	if (m_pCurrentClassName == 0)
+		m_pCurrentClassName = pRootMap->dataClassName;
+
+	for (int i = 0; i < fieldCount; i++)
+	{
+		m_pCurrentField = &pFields[i];
+		int flags = m_pCurrentField->flags;
+
+		if (m_pCurrentField->override_field)
+			m_pCurrentField->override_field->override_count = chain_count;
+
+		if (m_pCurrentField->override_count != chain_count)
+		{
+			int fieldSize = (short)m_pCurrentField->fieldSize;
+			const void *pInputData = (const char *)m_pSrc + m_pCurrentField->fieldOffset[m_nSrcOffsetIndex];
+
+			m_bShouldReport = true;
+
+			switch (m_pCurrentField->fieldType)
+			{
+			case 9:
+				{
+					typedescription_t *save = m_pCurrentField;
+					const void *saveSrc = m_pSrc;
+					const char *saveName = m_pCurrentClassName;
+
+					m_pCurrentClassName = m_pCurrentField->td->dataClassName;
+
+					m_pSrc = pInputData;
+					if ((flags & 0x40) && (m_nSrcOffsetIndex == 0))
+						m_pSrc = *((void **)m_pSrc);
+
+					sub_10124890(chain_count, pRootMap, m_pCurrentField->td->dataDesc, m_pCurrentField->td->dataNumFields);
+
+					m_pCurrentClassName = saveName;
+					m_pCurrentField = save;
+					m_pSrc = saveSrc;
+				}
+				break;
+			case 1:	sub_101247d0((const float *)pInputData, fieldSize); break;
+			case 2:	sub_101247f0((const char *)pInputData); break;
+			case 3:	sub_10124840(pInputData, fieldSize); break;
+			case 8:	sub_10124740(4 * fieldSize, (const char *)pInputData); break;
+			case 5:	sub_101247a0((const bool *)pInputData, fieldSize); break;
+			case 4:	sub_10124780((const int *)pInputData, fieldSize); break;
+			case 6:	sub_10124760((const short *)pInputData, fieldSize); break;
+			case 7:	sub_10124740(fieldSize, (const char *)pInputData); break;
+			case 12: sub_10124870(pInputData, fieldSize); break;
+			case 0:	sub_101245d0(this, "FIELD_VOID: empty field\n"); break;
+			case 10: case 11: case 13: case 14: case 15: case 16: case 17: case 19:
+				break;
+			default:
+				Warning("Bad field type\n");
+				break;
+			}
+		}
+	}
+
+	m_pCurrentClassName = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10124c00 size=0x26
 namespace lifted {
 extern char g_10235c4c;
