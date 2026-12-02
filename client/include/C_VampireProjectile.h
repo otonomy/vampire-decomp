@@ -30,6 +30,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc143();
 	virtual bool vfunc144();
 	virtual float vfunc145();
-	virtual void vfunc146();
+	virtual void vfunc146(int a1, const Vector *dir, int a3, int a4, float speed, int a6, int a7);
 	virtual void vfunc147(int);
 };
