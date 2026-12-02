@@ -53,6 +53,7 @@ public:
 	void Remove(unsigned short elem) { Free(elem); }
 
 	void sub_100d3500();
+	void sub_100d1240(int num);	// m_Memory.Grow(num)
 	void sub_10117d70(int);
 	void sub_10117c30(int n);
 	unsigned short sub_100d3b10(bool multilist);
