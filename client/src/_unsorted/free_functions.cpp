@@ -17429,6 +17429,138 @@ void CUnknown10027860::sub_10027860(int updateType)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10027a60 size=0x187
+#include "engineclient.h"
+
+int sub_1002a040(int *arr, int dt);
+
+struct GS_102ea594
+{
+	virtual void s0();
+	virtual bool vfunc1();
+	int m_pad[10];
+	unsigned int m_flags;	// 0x2c
+};
+extern GS_102ea594 *g_102ea594;
+
+struct PSys_10027a60
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+	virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void vfunc14(int h);
+};
+extern PSys_10027a60 *g_104a581c;
+
+struct Self_10027ec0 { void sub_10027ec0(); };
+struct CUnknown10028020 { void sub_10028020(); };
+struct Flame_100280a0 { void sub_100280a0(); };
+struct FlameEnt_10027a60 { void sub_10027990(int *p); };
+struct HV { void *sub_1007bab0(); };
+
+struct SubObj_10027a60
+{
+	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();
+	virtual void vfunc7(int);
+};
+
+#define GV(n) virtual void g##n();
+#define GV10(p) GV(p##0) GV(p##1) GV(p##2) GV(p##3) GV(p##4) GV(p##5) GV(p##6) GV(p##7) GV(p##8) GV(p##9)
+struct EntV_10027a60
+{
+	GV10(0) GV10(1) GV10(2) GV10(3) GV10(4) GV10(5) GV10(6) GV10(7)
+	GV(80) GV(81) GV(82)
+	virtual void vfunc83(float f);
+	GV(84) GV(85) GV(86) GV(87) GV(88) GV(89)
+	GV10(9) GV10(10) GV10(11) GV10(12) GV10(13)
+	GV(140) GV(141) GV(142) GV(143) GV(144) GV(145) GV(146) GV(147)
+	virtual void *vfunc148();
+};
+
+struct FlameThink_10027a60
+{
+	void sub_10027a60();
+};
+
+#define F(type, off) (*(type *)((char *)this + (off)))
+
+// TARGET: FlameThink_10027a60::sub_10027a60
+void FlameThink_10027a60::sub_10027a60()
+{
+	int n;
+	float now = engine->Time(0);
+	float dt = now;
+	dt -= F(float, 0x156c);
+	F(float, 0x156c) = now;
+	if ((n = sub_1002a040((int *)((char *)this + 0x968), *(int *)&dt)) != 0)
+	{
+		unsigned int fl = g_102ea594->vfunc1() ? 0 : g_102ea594->m_flags;
+		if (fl & 1)
+			((Self_10027ec0 *)((char *)this - 0x10))->sub_10027ec0();
+		int *st = (int *)((char *)this + 0x968);
+		char **q = (char **)((char *)this + 0x1590);
+		int i;
+		for (i = 0x32; i != 0; i--, q++, st = (int *)((char *)st + 0x3c))
+		{
+			int s = *st;
+			if (s == 2)
+			{
+				((FlameEnt_10027a60 *)((char *)this - 0x10))->sub_10027990(st);
+				*st = 0;
+				goto cleanup;
+			}
+			else if (s == 3)
+			{
+				*st = 0;
+				goto cleanup;
+			}
+			else if (s == 4)
+			{
+				char *e = *q;
+				if (e)
+				{
+					*(int *)(e + 0x418) = 0;
+					((SubObj_10027a60 *)(e + 8))->vfunc7(1);
+					*q = 0;
+				}
+				*st = 0;
+				continue;
+			}
+			else if (s == 1)
+				continue;
+cleanup:
+			{
+				char *e = *q;
+				if (e)
+				{
+					g_104a581c->vfunc14(*(int *)(e + 0x46c));
+					*(int *)(e + 0x46c) = 0;
+					*(int *)(e + 0x418) = 0;
+					*q = 0;
+					*st = 0;
+				}
+			}
+		}
+	}
+	char *ent = (char *)this - 0x10;
+	bool b = false;
+	void *owner = ((HV *)ent)->sub_1007bab0();
+	if (owner)
+	{
+		void *x = ((EntV_10027a60 *)owner)->vfunc148();
+		if (x == (void *)((char *)this - 0x10))
+			b = true;
+	}
+	if (n <= 0 && !b)
+	{
+		((CUnknown10028020 *)ent)->sub_10028020();
+		((EntV_10027a60 *)ent)->vfunc83(-1.0f);
+		return;
+	}
+	((Flame_100280a0 *)ent)->sub_100280a0();
+	((EntV_10027a60 *)ent)->vfunc83(-1293.0f);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10027bf0 size=0x39
 struct V5910 { bool sub_100a5910(); int sub_100a9af0(int); };
 struct Owner { char pad[0x3f8]; V5910 *m_p3f8; };
