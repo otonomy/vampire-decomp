@@ -9806,6 +9806,7 @@
 0x1017f1a0 func   ?sub_1017f1a0@ScoreV@@QAEXXZ ScoreV::sub_1017f1a0
 0x1017f1d0 func   ?sub_1017f1d0@ScoreV@@QAEXXZ ScoreV::sub_1017f1d0
 0x1017f290 func   ?sub_1017f290@CUnknown1017f290@@QAEHXZ CUnknown1017f290::sub_1017f290
+0x1017f340 func   ?sub_1017f340@Owner@@QAEXXZ Owner::sub_1017f340
 0x1017f470 func   ?sub_1017f470@Foo_1017f470@@QAEXHH@Z Foo_1017f470::sub_1017f470
 0x1017f5b0 func   ?sub_1017f5b0@StatThing@@QAEHXZ StatThing::sub_1017f5b0
 0x1017f610 func   ?sub_1017f610@ZPanel@@QAEXXZ ZPanel::sub_1017f610

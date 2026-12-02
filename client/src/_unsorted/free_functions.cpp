@@ -158980,6 +158980,65 @@ int CUnknown1017f290::sub_1017f290()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1017f340 size=0x126
+#include "engineclient.h"
+#include "StatOwner2.h"
+#include "vgui2__Panel.h"
+#define D10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct Owner;
+struct SkipPanel
+{
+    D10(a) D10(b) D10(c) D10(d)
+    virtual void s40(); virtual void SetParent(Owner *);
+    D10(e) D10(f) D10(g) D10(h) D10(i) D10(j)
+    virtual void t102(); virtual void t103(); virtual void t104(); virtual void t105(); virtual void t106(); virtual void t107();
+    virtual void SetText(const char *);
+    virtual void u109(); virtual void u110(); virtual void u111(); virtual void u112(); virtual void u113(); virtual void u114(); virtual void u115(); virtual void u116(); virtual void u117();
+    virtual void SetFont(int);
+    D10(k) D10(l) D10(m) D10(n)
+    virtual void w159(); virtual void w160(); virtual void w161();
+    virtual void SetCommand(const char *);
+    SkipPanel *sub_1017d140(Owner *, const char *, const char *);
+    void sub_101a9950(int, int, int, int);
+};
+struct SchemeV { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int GetFont(int); };
+struct GObj { virtual void v0(); virtual bool v1(); char pad[0x28]; int m2c; };
+extern GObj *g_105fb6a4;
+bool sub_101713e0();
+int sub_1018c870(const char *);
+struct Owner
+{
+    char pad[0x2e8];
+    SkipPanel *m2e8;
+    SchemeV *sub_101ac830();
+    void sub_1017f340();
+};
+// TARGET: Owner::sub_1017f340
+void Owner::sub_1017f340()
+{
+    m2e8 = 0;
+    if (sub_101713e0() && !g_105fb6a4->v1() && g_105fb6a4->m2c)
+    {
+        int h;
+        if (filesystem->FindFirst("SAVE\\*.sav", &h))
+        {
+            int font;
+            {
+                SchemeV *s = sub_101ac830();
+                font = s->GetFont(sub_1018c870("Copperplate"));
+            }
+            void *p = vgui2::Panel::operator new(0xfc);
+            m2e8 = p ? ((SkipPanel *)p)->sub_1017d140(this, "SkipIntro", "SkipIntro") : 0;
+            m2e8->sub_101a9950(0x320, 0x20f, 0xd0, 0x1b);
+            m2e8->SetFont(font);
+            m2e8->SetText(g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(0x1f));
+            m2e8->SetParent(this);
+            m2e8->SetCommand("SkipIntro");
+        }
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017f470 size=0x13f
 #include "StatOwner2.h"
 #include "vgui2__Label.h"
