@@ -172,9 +172,8 @@ struct EV {
 	virtual vgui2::Panel *f110(vgui2::Panel *, const char *);
 };
 
-bool vgui2::EditablePanel::vfunc14(void *pkv)
+bool vgui2::EditablePanel::vfunc14(vgui2::KeyValues *kv)
 {
-	vgui2::KeyValues *kv = (vgui2::KeyValues *)pkv;
 	if (!strcmp((const char *)kv->vfunc0(), "BuildDialog"))
 	{
 		void *pMem = sub_101ac650(0x234);

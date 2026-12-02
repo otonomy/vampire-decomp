@@ -10,6 +10,7 @@ struct ISubAC { virtual void v0(); virtual void v1(int, int); };
 struct CHUDSprite10059620 { void sub_10059620(int, int, int, int); };
 namespace vgui2
 {
+class KeyValues;
 class Panel : public vgui2::IClientPanel
 {
 public:
@@ -83,7 +84,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc11(int, int);
 	virtual int vfunc12();
 	virtual void vfunc13(int);
-	virtual void vfunc14();
+	virtual bool vfunc14(vgui2::KeyValues *data);	// RequestInfo (0x101ac540)
 	virtual int vfunc15(int);
 	virtual void vfunc16(void *params, int from);
 	virtual int vfunc17();
@@ -100,7 +101,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc28(bool);
 	virtual int vfunc29(int);
 	virtual int vfunc30();
-	virtual int vfunc31();
+	virtual Panel *vfunc31();	// GetParent
 	virtual int vfunc32(int);
 	virtual void vfunc33(int);
 	virtual bool vfunc34(int);

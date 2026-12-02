@@ -49,8 +49,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with EditablePanel's own function
 	virtual void vfunc10(int);
 	virtual void vfunc11(int, int);
-	virtual void vfunc14();
-	bool vfunc14(void *kv);
+	bool vfunc14(vgui2::KeyValues *kv);
 	virtual int vfunc15(int);
 	virtual int vfunc17();
 	virtual void vfunc58(int);

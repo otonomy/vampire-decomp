@@ -36591,7 +36591,7 @@ void CSignUI::sub_10061aa0(int index, const char *text, int n)
 	CUtlVector<CSignTextBlock *> &blocks = *(CUtlVector<CSignTextBlock *> *)&m_vecB;
 	void *pMem = vgui2::Panel::operator new(0x148);
 	CSignTextBlock *pBlock = pMem ? ((CSignTextBlock *)pMem)->sub_10060420(blocks[index]) : 0;
-	pBlock->vfunc33(blocks[index]->vfunc31());
+	pBlock->vfunc33((int)blocks[index]->vfunc31());
 	pBlock->sub_101a9810(blocks[index]->vfunc18());
 
 	CSignTextBlockData_10061aa0 *pInfo = (CSignTextBlockData_10061aa0 *)pBlock;

@@ -130,7 +130,7 @@ int vgui2::Panel::vfunc19()
 
 // FUNCTION: 0x101a99b0 size=0x3d
 #include "vgui2__Panel.h"
-struct Chain2 { virtual void c0(); virtual int Slot1(); };
+struct Chain2 { virtual void c0(); virtual vgui2::Panel *Slot1(); };	// IClientPanel: GetPanel
 struct Chain1 { virtual void c0(); virtual Chain2 *Slot1(int); };
 struct SurfView
 {
@@ -140,7 +140,7 @@ struct SurfView
 	virtual void v15(); virtual void v16(); virtual void v17(); virtual int Slot18(int);
 };
 SurfView *sub_101ac900();
-int vgui2::Panel::vfunc31()
+vgui2::Panel *vgui2::Panel::vfunc31()	// GetParent
 {
 	int h = sub_101ac900()->Slot18(vfunc0());
 	if (h)
