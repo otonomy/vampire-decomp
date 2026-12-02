@@ -91221,6 +91221,25 @@ int CUnknown100f2d00::sub_100f2d60(int x, int y, int unused, const char *text, i
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f2e10 size=0x62
+int sub_100ccdc0(int);
+
+struct CHudDigit_100f35a0 { int sub_100f35a0(int iNumber, char iFlags); };
+struct SelfV_100f2e10 {
+	char m_pad[0x30]; int m_30; int m_34;
+	void sub_100f2e10(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+	void sub_100f2e80(int, int, int, int, int, int, int, int, int);
+};
+
+// TARGET: SelfV_100f2e10::sub_100f2e10
+void SelfV_100f2e10::sub_100f2e10(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+	int x = sub_100ccdc0((a3 & 8) ? m_34 : m_30);
+	int y = ((CHudDigit_100f35a0 *)this)->sub_100f35a0(a4, a3);
+	sub_100f2e80(a1 - (y - 1) * x, a2, a3, a4, a5, a6, a7, -1, -1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3340 size=0x1a7
 #define V1(n) virtual void n();
 #define V10(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3) V1(p##4) V1(p##5) V1(p##6) V1(p##7) V1(p##8) V1(p##9)
