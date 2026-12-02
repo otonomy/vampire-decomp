@@ -94419,6 +94419,61 @@ void sub_100f79a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f79b0 size=0x157
+// TARGET: sub_100f79b0
+// GenMipMapLevelRGB888 (2003 tree public/imageloader.cpp)
+void sub_100f79b0( unsigned char *src, unsigned char *dst, int srcWidth, int srcHeight, int dstWidth, int dstHeight )
+{
+	int x, y, i;
+#define SRCINDEX(x,y,c) ( 3 * ( (x) + (y) * srcWidth ) + (c) )
+#define DSTINDEX(x,y,c) ( 3 * ( (x) + (y) * dstWidth ) + (c) )
+
+	if( ( srcWidth == 1 ) && ( dstWidth == 1 ) )
+	{
+		for( y = 0; y < dstHeight; y++ )
+		{
+			for( i = 0; i < 3; i++ )
+			{
+				dst[DSTINDEX(0,y,i)] = 
+					( src[SRCINDEX(0,(y<<1)+0,i)] +
+					  src[SRCINDEX(0,(y<<1)+1,i)] ) >> 2;
+			}
+		}
+	}
+	else if( ( srcHeight == 1 ) && ( dstHeight == 1 ) )
+	{
+		for( x = 0; x < dstWidth; x++ )
+		{
+			for( i = 0; i < 3; i++ )
+			{
+				dst[DSTINDEX(x,0,i)] = 
+					( src[SRCINDEX((x<<1)+0,0,i)] +
+					  src[SRCINDEX((x<<1)+1,0,i)] ) >> 2;
+			}
+		}
+	}
+	else
+	{
+		for( y = 0; y < dstHeight; y++ )
+		{
+			for( x = 0; x < dstWidth; x++ )
+			{
+				for( i = 0; i < 3; i++ )
+				{
+					dst[DSTINDEX(x,y,i)] = 
+						( src[SRCINDEX((x<<1)+0,(y<<1)+0,i)] + 
+						  src[SRCINDEX((x<<1)+1,(y<<1)+0,i)] + 
+						  src[SRCINDEX((x<<1)+1,(y<<1)+1,i)] + 
+						  src[SRCINDEX((x<<1)+0,(y<<1)+1,i)] ) >> 2;
+				}
+			}
+		}
+	}
+#undef SRCINDEX
+#undef DSTINDEX
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f7b10 size=0x1
 void sub_100f7b10()
 {
