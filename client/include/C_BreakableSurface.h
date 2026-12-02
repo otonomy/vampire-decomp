@@ -6,13 +6,16 @@
 #include "IBrushRenderer.h"
 #include "Vector.h"
 #include "CMaterialReference.h"
+#include "utlmemory.h"
 
 // the SDK's CTextureReference (materialsystem helper): one ITexture *; its constructor body is 0x100cd290
 class CTextureReference
 {
 public:
 	CTextureReference() { sub_100cd290(); }
+	~CTextureReference() { sub_100cd2a0(); }
 	void *sub_100cd290();	// stores 0, returns this
+	void sub_100cd2a0();	// Shutdown: releases the texture
 	void *m_pTexture;	// ITexture *
 };
 
@@ -28,13 +31,28 @@ struct C_BreakableSurfacePanel_t
 struct C_BreakableSurfaceRenderList
 {
 	struct ListElem_t { C_BreakableSurfacePanel_t m_Element; unsigned short m_Previous; unsigned short m_Next; };
-	C_BreakableSurfaceRenderList()
+	C_BreakableSurfaceRenderList() : m_Memory(0, 0)
 	{
-		m_pMemory = 0;
-		m_nAllocationCount = 0;
-		m_nGrowSize = 0;
 		ConstructList();
 		ResetDbgInfo();
+	}
+	~C_BreakableSurfaceRenderList() { RemoveAll(); }
+	void RemoveAll()
+	{
+		if (m_TotalElements == 0)
+			return;
+		// put everything into the free list
+		unsigned short prev = InvalidIndex();
+		for (int i = (int)m_TotalElements; --i >= 0; )
+		{
+			m_Memory[(unsigned short)i].m_Next = prev;	// next points to the next free list item
+			m_Memory[(unsigned short)i].m_Previous = (unsigned short)i;	// in the free list
+			prev = (unsigned short)i;
+		}
+		m_FirstFree = 0;
+		m_Head = InvalidIndex();
+		m_Tail = InvalidIndex();
+		m_ElementCount = 0;
 	}
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }
 	void ConstructList()
@@ -44,13 +62,11 @@ struct C_BreakableSurfaceRenderList
 		m_FirstFree = InvalidIndex();
 		m_ElementCount = m_TotalElements = 0;
 	}
-	void ResetDbgInfo() { m_pElements = m_pMemory; }
+	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
 	unsigned short Head() const { return m_Head; }
-	unsigned short Next(unsigned short i) const { return m_pMemory[i].m_Next; }
-	C_BreakableSurfacePanel_t &operator[](unsigned short i) { return m_pMemory[i].m_Element; }
-	ListElem_t *m_pMemory;	// 0x00 (CUtlMemory)
-	int m_nAllocationCount;
-	int m_nGrowSize;
+	unsigned short Next(unsigned short i) const { return m_Memory.m_pMemory[i].m_Next; }
+	C_BreakableSurfacePanel_t &operator[](unsigned short i) { return m_Memory.m_pMemory[i].m_Element; }
+	CUtlMemory<ListElem_t> m_Memory;	// 0x00
 	unsigned short m_Head;	// 0x0c
 	unsigned short m_Tail;
 	unsigned short m_FirstFree;

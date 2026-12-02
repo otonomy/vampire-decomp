@@ -69396,7 +69396,7 @@ int C_BreakableSurface::sub_100b83f0(int a0, int a1, int a2)
 	unsigned short i = m_RenderList.Head();
 	if ( i != 0xffff )
 	{
-		SurfEntry *table = (SurfEntry *)m_RenderList.m_pMemory;
+		SurfEntry *table = (SurfEntry *)m_RenderList.m_Memory.Base();
 		do
 		{
 			SurfEntry &e = table[i];
@@ -69426,7 +69426,7 @@ int C_BreakableSurface::sub_100b8460(int x, int y)
 	unsigned short i = m_RenderList.Head();
 	while (i != 0xffff)
 	{
-		BreakPanel *p = &((BreakPanel *)m_RenderList.m_pMemory)[i];
+		BreakPanel *p = &((BreakPanel *)m_RenderList.m_Memory.Base())[i];
 		if (p->m_b4 == y && p->m_b3 == x)
 			return i;
 		i = p->m_n8;
