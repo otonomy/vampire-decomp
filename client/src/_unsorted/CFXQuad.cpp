@@ -24,7 +24,7 @@ CFXQuad::~CFXQuad()
 #include "CFXQuad.h"
 bool CFXQuad::vfunc3()
 {
-	if (m_flB < m_flA)
+	if (m_FXData.m_flB < m_FXData.m_flA)
 		return true;
 	return false;
 }
