@@ -175450,6 +175450,34 @@ void __stdcall sub_1019d990(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1019e230 size=0x68
+#include "VMatrix.h"
+struct IEng1019e230 {
+#define V8(n) virtual void a##n##0(); virtual void a##n##1(); virtual void a##n##2(); virtual void a##n##3(); virtual void a##n##4(); virtual void a##n##5(); virtual void a##n##6(); virtual void a##n##7();
+	V8(0) V8(1) V8(2) V8(3) V8(4) V8(5) V8(6) V8(7) V8(8) V8(9)
+#undef V8
+	virtual void b0();
+	virtual const VMatrix &WorldToScreenMatrix();	// slot 81
+	virtual const VMatrix &WorldToViewMatrix();	// slot 82
+};
+extern IEng1019e230 *g_104a57d4;
+
+// the old mathlib's macro form of DotProduct (the inline function form scores 16)
+#define DotProduct3(x,y) ((x)[0]*(y)[0]+(x)[1]*(y)[1]+(x)[2]*(y)[2])
+
+// TARGET: sub_1019e230
+void sub_1019e230(const Vector &point, Vector &out)
+{
+	const VMatrix &worldToView = g_104a57d4->WorldToViewMatrix();
+	float x = DotProduct3(point, worldToView[0]) + worldToView[0][3];
+	float y = DotProduct3(point, worldToView[1]) + worldToView[1][3];
+	float z = DotProduct3(point, worldToView[2]) + worldToView[2][3];
+	out.x = x;
+	out.y = y;
+	out.z = z;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1019e2a0 size=0xbb
 #include "Vector.h"
 struct VMatrix1019e2a0 {
