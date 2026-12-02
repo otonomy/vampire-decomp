@@ -5,6 +5,7 @@
 #include "vector.h"
 #include "QAngle.h"
 
+class C_BaseEntity;
 class CCollisionProperty : public ICollideable
 {
 public:
@@ -32,6 +33,11 @@ public:
     int m_unk40;
     unsigned short m_unk44;
     unsigned short m_unk46;
+    int m_unk48;
+    Vector m_vecMinsOff;	// 0x4c (SDK m_vecSurroundingMins)
+    Vector m_vecMaxsOff;	// 0x58 (SDK m_vecSurroundingMaxs)
+    void sub_100440a0(Vector *a, Vector *b);	// ComputeSurroundingBox
+    C_BaseEntity *GetOuter() { return (C_BaseEntity *)m_unk3c; }
     void sub_100430f0(int arg);
     int *sub_100432f0(char a);
     void sub_10043a40(const Vector &vecWorldPt, Vector *pVecNearestWorldPt);

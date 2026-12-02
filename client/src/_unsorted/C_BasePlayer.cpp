@@ -219,8 +219,8 @@ struct CPlrView_100a56d0
 	char p8c[0x10];
 	float m_9c; // 0x9c
 	char pa0[0xf0];
-	CColView_100a56d0 m_Collision; // 0x190..0x1d8
-	char p1d8[0x63c - 0x1d8];
+	CColView_100a56d0 m_Collision; // 0x190 (CCollisionProperty, 0x64)
+	char p1d8[0x63c - 0x190 - sizeof(CColView_100a56d0)];
 	int m_63c; // 0x63c
 	char p640[0xfd8 - 0x640];
 	float m_fd8; // 0xfd8

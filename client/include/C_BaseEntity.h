@@ -43,6 +43,9 @@ class C_BaseEntity : public CBaseEntityHead
 {
 public:
 	C_BaseEntity();
+	// the entity flags (m_iEFlags, +0x184)
+	bool IsEFlagSet(int nEFlagMask) const { return (*(const int *)((const char *)this + 0x184) & nEFlagMask) != 0; }
+	void RemoveEFlags(int nEFlagMask) { *(int *)((char *)this + 0x184) &= ~nEFlagMask; }
 	void sub_1011d5b0();
 	void sub_100a2410(int f);
 	void sub_1011ac00();
