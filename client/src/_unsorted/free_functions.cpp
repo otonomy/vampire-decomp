@@ -91545,6 +91545,79 @@ Vector *CGameMovement::sub_100e6f20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e70b0 size=0x2c8
+#include "CBaseEntityList.h"
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CVProfile.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "CUnknown100290c0.h"
+#include <math.h>
+
+extern CVProfile *g_101e3138;
+void sub_100e7380(const Ray_t &ray, unsigned int mask, int pass, int group, CGameTrace *ptr);
+
+struct CSurfaceData_100e70b0
+{
+	char m_pad0000[0x70];
+	unsigned char m_gameMaterial;	// 0x70
+};
+
+struct IPhysicsSurfaceProps_100e70b0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void GetPhysicsProperties(int surfaceDataIndex, float *density, float *thickness, float *friction, float *elasticity);
+	virtual CSurfaceData_100e70b0 *GetSurfaceData(int surfaceDataIndex);
+};
+
+struct IMoveHelper_100e70b0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+	virtual IPhysicsSurfaceProps_100e70b0 *GetSurfaceProps();
+};
+extern IMoveHelper_100e70b0 *g_104df784;
+
+struct CUnduckSub_100e70b0 { virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5(); virtual void g6(); virtual unsigned int g7(); };
+struct CMoveSub_100e70b0
+{
+	char m_pad0000[0xc];
+	CUnduckSub_100e70b0 m_sub;
+};
+
+#define PLAYER ((CMovePlayerView *)m_pPlayer)
+
+// TARGET: CGameMovement::sub_100e70b0
+void CGameMovement::sub_100e70b0()
+{
+	Vector start, end;
+	VectorCopy(PLAYER->m_vecOrigin, start);
+	end.x = PLAYER->m_vecOrigin.x;
+	end.y = PLAYER->m_vecOrigin.y;
+	end.z = PLAYER->m_vecOrigin.z - 64;
+
+	CGameTrace pm;
+	{
+		g_101e3138->EnterScope("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
+		Ray_t ray;
+		ray.InitHull(start, end, *(Vector *)sub_100e6ef0(), *sub_100e6f20(), (char)((((CMoveSub_100e70b0 *)m_pMove)->m_sub.g7() >> 6) & 1), 0);
+		unsigned int *pHandle = &PLAYER->m_hRef;
+		sub_100e7380(ray, 0x1400b, ((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(pHandle), 6, &pm);
+		g_101e3138->ExitScope();
+	}
+
+	IPhysicsSurfaceProps_100e70b0 *physprops = g_104df784->GetSurfaceProps();
+	m_field98 = pm.m_surfaceProps;
+	m_pSurface9c = physprops->GetSurfaceData(m_field98);
+	physprops->GetPhysicsProperties(m_field98, 0, 0, &m_fieldA0, 0);
+	m_fieldA0 *= 1.25f;
+	if (m_fieldA0 > 1.0f)
+		m_fieldA0 = 1.0f;
+	m_bA4 = ((CSurfaceData_100e70b0 *)m_pSurface9c)->m_gameMaterial;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e7380 size=0x39
 #include "engineclient.h"
 struct T12 { int a, b, c; void sub_1004b5c0(int x, int y); };
