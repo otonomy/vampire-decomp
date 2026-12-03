@@ -71499,11 +71499,8 @@ void __cdecl sub_100b28d0(Vector *pOut, int a2, int a3, char *pDst, char bScale,
         *(int *)(pDst + 0x28) = *(int *)(pSrc + 0x428);
         *(int *)(pDst + 0x20) = *(int *)(pSrc + 0x43c);
     }
-    float f = *(float *)(g_102d43d8->GetSetup() + 0x64);
-    volatile float *p = (volatile float *)pOut;
-    p[0] = f + f;
-    p[1] = 0.0f;
-    p[2] = 0.0f;
+    char *g = g_102d43d8->GetSetup();
+    *pOut = Vector(*(float *)(g + 0x64) * 2.0f, 0.0f, 0.0f);
 }
 // END FUNCTION
 
