@@ -532,22 +532,39 @@ void vgui2::PropertySheet::vfunc101()
 
 // FUNCTION: 0x101c8d00 size=0x3e
 #include "vgui2__PropertySheet.h"
-struct VecView
+namespace
 {
-	char pad[0x64];
-	int m_Size;
-	int pad2;
-	int *m_pData;
-	int Count() const { return m_Size; }
-	int Get(int i) const { return (i >= 0 && i < *(volatile int *)&m_Size) ? m_pData[i] : 0; }
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
 };
+}
+// TARGET: vgui2::PropertySheet::vfunc126
 void vgui2::PropertySheet::vfunc126(int panel)
 {
-	VecView *v = (VecView *)this;
-	int n = v->Count();
-	for (int i = 0; i < n; i++)
+	for (int i = 0; i < ((Dar<vgui2::Panel *> *)((char *)this + 0x64))->GetCount(); i++)
 	{
-		if (v->Get(i) == panel)
+		if ((*(Dar<vgui2::Panel *> *)((char *)this + 0x64))[i] == (vgui2::Panel *)panel)
 		{
 			vfunc127(i);
 			return;
