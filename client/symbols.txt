@@ -6262,6 +6262,7 @@
 0x100e5c70 func   ??0CFXQuad@@QAE@ABUFXQuadData_t@@@Z CFXQuad::CFXQuad
 0x100e5d20 func   ??_GCFXQuad@@UAEPAXI@Z ??_GCFXQuad@@UAEPAXI@Z
 0x100e5d40 func   ??1CFXQuad@@UAE@XZ CFXQuad::~CFXQuad
+0x100e5d60 func   ?vfunc1@CFXQuad@@UAEXN@Z CFXQuad::vfunc1
 0x100e6530 func   ?vfunc3@CFXQuad@@UAE_NXZ CFXQuad::vfunc3
 0x100e6550 func   ?vfunc4@CFXQuad@@UAEXXZ CFXQuad::vfunc4
 0x100e6570 func   ?sub_100e6570@@YIXPAUV_100e6570@@HN@Z sub_100e6570
