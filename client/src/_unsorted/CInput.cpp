@@ -518,6 +518,42 @@ int CInput::vfunc32(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ffb90 size=0x177
+#include "CInput.h"
+#include "Vector.h"
+#include "QAngle.h"
+float sub_100fdb30(float);
+void sub_10109010(const QAngle &angles, Vector *forward);	// AngleVectors
+void sub_10109340(const Vector &forward, QAngle &angles);	// VectorAngles
+inline void VectorLerp03(const Vector& src1, const Vector& src2, vec_t t, Vector& dest )
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+// TARGET: CInput::vfunc33
+void CInput::vfunc33(void *pOrigin, void *pAngles, void *pFov)
+{
+	Vector &origin = *(Vector *)pOrigin;
+	QAngle &angles = *(QAngle *)pAngles;
+	float &fov = *(float *)pFov;
+	if (m_f100 > 0.0f)
+	{
+		float f = sub_100fdb30(m_f100);
+		Vector fwd;
+		sub_10109010(angles, &fwd);
+		Vector target = fwd * 240.0f + origin;
+		VectorLerp03(origin, *(Vector *)((char *)this + 0x17c), f, origin);
+		VectorLerp03(target, *(Vector *)((char *)this + 0x188), f, target);
+		fwd = target - origin;
+		(*g_102be4e8)(fwd);
+		sub_10109340(fwd, angles);
+		angles.z = f * *(float *)((char *)this + 0x194);
+		fov = fov + (*(float *)((char *)this + 0x198) - fov) * f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ffd10 size=0x7
 #include "CInput.h"
 int CInput::vfunc45()

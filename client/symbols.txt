@@ -6719,6 +6719,7 @@
 0x100ffaf0 func   ?vfunc53@CInput@@UAEMXZ CInput::vfunc53
 0x100ffb00 func   ?vfunc31@CInput@@UAEXPAX@Z CInput::vfunc31
 0x100ffb60 func   ?vfunc32@CInput@@UAEHH@Z CInput::vfunc32
+0x100ffb90 func   ?vfunc33@CInput@@UAEXPAX00@Z CInput::vfunc33
 0x100ffd10 func   ?vfunc45@CInput@@UAEHXZ CInput::vfunc45
 0x101003b0 func   ?sub_101003b0@CInput@@QAEXXZ CInput::sub_101003b0
 0x101009f0 func   ?sub_101009f0@CInput@@QAEXXZ CInput::sub_101009f0
