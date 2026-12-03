@@ -22,4 +22,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc17(struct CGameTrace *pTrace, Vector *pDir, bool bStaticProp);
 	virtual void vfunc18(struct CGameTrace *pTrace);	// "C_TEGunshotDecal::PlayImpact"
 	bool sub_10038f20();
+	virtual void PostDataUpdate(int updateType);	// IClientNetworkable slot 7
 };
