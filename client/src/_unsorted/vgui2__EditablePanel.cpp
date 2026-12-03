@@ -1,6 +1,20 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101b4660 size=0x59
+#include "vgui2__EditablePanel.h"
+
+struct BuildGroupView { void *sub_101c0ef0(void *, void *); };
+
+// TARGET: vgui2::EditablePanel::EditablePanel
+vgui2::EditablePanel::EditablePanel(vgui2::Panel *parent, const char *name) : Panel(parent, name), m_NavGroup(this)
+{
+	BuildGroupView *p = (BuildGroupView *)::operator new(0xb4);
+	m_p58 = p ? p->sub_101c0ef0(this, this) : 0;
+	sub_101a9920(&m_i70, &m_i74);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b46c0 size=0x1e
 #include "vgui2__EditablePanel.h"
 
