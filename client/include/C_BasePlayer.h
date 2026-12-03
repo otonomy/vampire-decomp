@@ -67,7 +67,9 @@ public:
 	char m_pad16a0[0x16b0 - 0x16a0];
 	int m_unk16b0;
 	int m_n16b4;
-	char m_pad16b8[0x16ec - 0x16b8];
+	char m_pad16b8[0x16c8 - 0x16b8];
+	int m_n16c8;	// 0x16c8: the player's +0x16c8: vehicle entity index (CInput::sub_100fdfa0)
+	char m_pad16cc[0x16ec - 0x16cc];
 	int m_h16ec;	// entity index of the area icon's target (CClientEntityList::sub_100d0cf0)
 	char m_pad16f0[0x17f8 - 0x16f0];
 	audioparams_t m_audio;	// 0x1a0
