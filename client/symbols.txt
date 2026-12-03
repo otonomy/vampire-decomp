@@ -4508,6 +4508,7 @@
 0x100a13f0 func   ?sub_100a13f0@CUnknown100a13f0@@QAEHH@Z CUnknown100a13f0::sub_100a13f0
 0x100a1400 func   ?ComputeFxBlend@C_BaseEntity@@UAEHXZ C_BaseEntity::ComputeFxBlend
 0x100a1400 func   ?ComputeFxBlend@C_BaseEntity@@UAEXXZ C_BaseEntity::ComputeFxBlend
+0x100a1a20 func   ?GetColorModulation@C_BaseEntity@@UAEXPAM@Z C_BaseEntity::GetColorModulation
 0x100a1a70 func   ?sub_100a1a70@C_BaseEntity@@QAEXH@Z C_BaseEntity::sub_100a1a70
 0x100a1aa0 func   ?vfunc66@C_BaseEntity@@UAEHXZ C_BaseEntity::vfunc66
 0x100a1b20 func   ?sub_100a1b20@CUnknown100a1b20@@QAE_NXZ CUnknown100a1b20::sub_100a1b20
