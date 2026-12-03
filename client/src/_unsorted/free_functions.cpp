@@ -33919,6 +33919,83 @@ void CHudDialog::sub_10054f70(int type, const char *text)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10055130 size=0x127
+#include "CHudDialog.h"
+#include "ScopeTrace.h"
+
+extern "C" void *memmove(void *, const void *, unsigned int);
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
+__declspec(dllimport) void Q_trimspace(const char *, char *, int);
+void *__cdecl operator new(unsigned int);
+void __cdecl operator delete(void *);
+
+struct Node8 { int type; char *text; };
+
+struct CMem8b_t
+{
+	Node8 *m_pMemory;
+	int m_allocationCount;
+	int m_growSize;
+	void sub_10055900(int);
+};
+
+struct NodeVec : CMem8b_t
+{
+	int m_size;
+	Node8 *m_pElements;
+	void GrowVector(int num = 1)
+	{
+		if (m_size + num > m_allocationCount)
+			sub_10055900(m_size + num - m_allocationCount);
+		m_size += num;
+		m_pElements = m_pMemory;
+	}
+	void ShiftElementsRight(int elem, int num = 1)
+	{
+		int numToMove = m_size - elem - num;
+		if (numToMove > 0 && num > 0)
+			memmove(&m_pMemory[elem + num], &m_pMemory[elem], numToMove * sizeof(Node8));
+	}
+	int InsertBefore(int elem, const Node8 &src)
+	{
+		GrowVector();
+		ShiftElementsRight(elem);
+		Node8 *p = &m_pMemory[elem];
+		if (p)
+			*p = src;
+		return elem;
+	}
+	int AddToTail(const Node8 &src) { return InsertBefore(m_size, src); }
+};
+
+struct CHudDialogPush : CHudDialog
+{
+	void PushNodeText(int type, const char *text)
+	{
+		Node8 node;
+		node.type = type;
+		int len = strlen(text);
+		node.text = new char[len + 1];
+		Q_trimspace(text, node.text, len + 1);
+		if (!strlen(node.text)) {
+			delete node.text;
+			return;
+		}
+		(*(NodeVec *)&m_n178).AddToTail(node);
+	}
+};
+
+// TARGET: CHudDialog::sub_10055130
+void CHudDialog::sub_10055130(int type, const char *text)
+{
+	ScopeTrace st("CHudDialog::PushNode", g_102de300);
+	if (!text || !*text)
+		return;
+	((CHudDialogPush *)this)->PushNodeText(type, text);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10055360 size=0x8b
 #include "CHudDialog.h"
 #include "ScopeTrace.h"
