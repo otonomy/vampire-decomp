@@ -75,6 +75,7 @@ public:
 	float *sub_100e6ef0();
 	void sub_100ee140(CMoveTrace_t &pm, Vector &move);	// "PerformFlyCollisionResolution"
 	CMoveTrace_t sub_100eb9d0(Vector &push);	// "PushEntity": returns the trace
+	bool sub_100e7850();
 	void sub_100e73c0();	// "UpdateStepSound": step sound timer (player +0x1994), surface from m_pSurface9c or the ladder / wade / water props, volume from the texture type (m_bA4) and the convar 0x104cf7cc, then slot 16
 	void sub_100ec660(C_BaseEntity *pNew);
 	void sub_100e85b0();

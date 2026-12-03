@@ -34,7 +34,11 @@ struct CMovePlayerView	// CGameMovement::m_pPlayer: the "mv" (CMoveData-like) re
 	float m_flRadius;	// 0x98
 	float m_flWidth;	// 0x9c
 	float m_flSpeedFactor;	// 0xa0
-	char m_pad00a4[0xb8 - 0xa4];
+	int m_n00a4;
+	float m_flA8;	// 0xa8
+	int m_n00ac;
+	int m_n00b0;
+	float m_flB4;	// 0xb4
 	float m_flB8;
 
 	float m_fl00BC;		// 0xbc: frame time stamped by sub_10125db0
