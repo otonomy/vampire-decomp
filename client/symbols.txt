@@ -7364,6 +7364,7 @@
 0x1011bc30 func   ?sub_1011bc30@@YAXPAVC_BaseEntity@@@Z sub_1011bc30
 0x1011bd60 func   ?sub_1011bd60@C_BaseEntity@@QAEXPAV1@@Z C_BaseEntity::sub_1011bd60
 0x1011bdf0 func   ?sub_1011bdf0@C_BaseEntity@@QAEXPAV1@@Z C_BaseEntity::sub_1011bdf0
+0x1011be90 func   ?sub_1011be90@C_BaseEntity@@QAEPAHPAV1@@Z C_BaseEntity::sub_1011be90
 0x1011c140 func   ?sub_1011c140@@YAPAUtrace21@@PAU1@@Z sub_1011c140
 0x1011c1b0 func   ?sub_1011c1b0@C_BaseEntity@@QAEXPAV1@AAUCGameTrace@@@Z C_BaseEntity::sub_1011c1b0
 0x1011c310 func   ?sub_1011c310@C_BaseEntity@@QAEXPAV1@AAUCGameTrace@@@Z C_BaseEntity::sub_1011c310

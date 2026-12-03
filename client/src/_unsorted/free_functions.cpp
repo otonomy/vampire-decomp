@@ -111110,6 +111110,100 @@ void C_BaseEntity::sub_1011bdf0(C_BaseEntity *other)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1011be90 size=0x28d
+#include "C_BaseEntity.h"
+#include "ScopeTrace.h"
+#include "Pool.h"
+#define F(T,o) (*(T*)((char*)this + o))
+#define G(p,T,o) (*(T*)((char*)(p) + o))
+struct touchlink_t { C_BaseEntity *entityTouched; int touchStamp; touchlink_t *nextLink; touchlink_t *prevLink; int flags; };
+struct CollProp {
+	int m_nSolidType;
+	union { unsigned short m_f; struct { unsigned short b0 : 1; unsigned short b1 : 1; unsigned short b2 : 1; unsigned short b3 : 1; unsigned short b4 : 1; unsigned short b5 : 1; }; };
+	bool IsSolid() const { return m_nSolidType != 0 && !(((unsigned char *)this)[4] & 4); }
+	bool Trig() const { return b3; }
+	bool Vol() const { return b5; }
+};
+#include "CBaseEntityList.h"
+extern Pool g_104e0b74;
+extern int g_104e0c28;
+extern "C" __declspec(dllimport) void Error(const char *, ...);
+
+// TARGET: C_BaseEntity::sub_1011be90
+int *C_BaseEntity::sub_1011be90(C_BaseEntity *other)
+{
+	ScopeTrace st("CBaseEntity::PhysicsMarkEntityAsTouched", this ? "clientside entity" : "NULL CLIENT ENTITY");
+	CollProp *mine = &F(CollProp, 0x1d0);
+	CollProp *theirs = &G(other, CollProp, 0x1d0);
+	if (this == other)
+		return 0;
+	if (g_pEntityList->sub_1007aca0(&F(int, 0x208)) == other || this == g_pEntityList->sub_1007aca0(&G(other, int, 0x208)))
+		return 0;
+	if ((other->sub_100a2450() | sub_100a2450()) & 0x400000)
+		return 0;
+	if (mine->Trig() && theirs->Trig())
+	{
+		if (!mine->IsSolid() && !theirs->IsSolid())
+			return 0;
+	}
+	touchlink_t *link;
+	touchlink_t *root = (touchlink_t *)sub_1011b440(1);
+	if (root)
+	{
+		for (link = root->nextLink; link != root; link = link->nextLink)
+		{
+			if (link->entityTouched == other)
+			{
+				link->touchStamp = F(int, 0xd4);
+				sub_1011bd60(other);
+				return (int *)link;
+			}
+		}
+	}
+	else
+	{
+		root = (touchlink_t *)sub_1011b5c0(1);
+		root->prevLink = root;
+		root->nextLink = root;
+	}
+	{
+		ScopeTrace st2("AllocTouchLink", g_102de300);
+		link = (touchlink_t *)g_104e0b74.sub_1010e3e0(sizeof(touchlink_t));
+		if (link)
+			++g_104e0c28;
+		else if (g_104e0c28 == 0x200)
+			Error("AllocTouchLink:  MAX_TOUCHLINKS limit reached!! Too many touching/colliding entities!!!!\n");
+		else
+			Error("AllocTouchLink:  Progamming error, failed to allocate touchlink_t.  Touchlinks not being freed correctly!!!\n");
+	}
+	if (!link)
+		return 0;
+	link->touchStamp = F(int, 0xd4);
+	link->entityTouched = other;
+	link->flags = 0;
+	link->nextLink = root->nextLink;
+	link->prevLink = root;
+	root->nextLink = link;
+	link->nextLink->prevLink = link;
+	if (((mine->IsSolid() && !mine->Vol()) || mine->Trig()) && !theirs->Trig())
+	{
+		link->flags |= 1;
+		sub_1011bdf0(other);
+	}
+	return (int *)link;
+}
+
+/* judged with these header patches (not saved):
+[
+ {
+  "path": "C_BaseEntity.h",
+  "old": "\tint *sub_1011be90(C_BaseEntity *other);",
+  "new": "\tstruct touchlink_t *sub_1011be90(C_BaseEntity *other);\n\tvoid *sub_1011b5c0(int);"
+ }
+]
+*/
+// END FUNCTION
+
 // FUNCTION: 0x1011c140 size=0x6d
 #include "ScopeTrace.h"
 struct trace21 { int d[21]; };
