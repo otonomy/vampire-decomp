@@ -87870,6 +87870,231 @@ void sub_100dd790(const Vector *a1, const Vector *a2, const Vector *a3, const Ve
 }
 // END FUNCTION
 
+// FUNCTION: 0x100dd830 size=0x8f8
+#include "matrix3x4_t.h"
+
+
+struct cplane_tV
+{
+	Vector normal;
+	float dist;
+	unsigned char type;
+	unsigned char signbits;
+	unsigned char pad[2];
+};
+
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);	// ConcatTransforms
+void sub_10108510(const matrix3x4_t &in, int column, Vector &out);	// MatrixGetColumn
+void sub_10108610(const float *v1, const float *v2, float *cross);	// CrossProduct
+
+inline unsigned long &FloatBits(float &f) { return *reinterpret_cast<unsigned long *>(&f); }
+inline unsigned long const &FloatBits(float const &f) { return *reinterpret_cast<unsigned long const *>(&f); }
+inline unsigned long FloatAbsBits(float f) { return FloatBits(f) & 0x7FFFFFFF; }
+inline float BitsToFloat(unsigned long i) { return *reinterpret_cast<float *>(&i); }
+inline float FloatMakePositive(float f) { return BitsToFloat(FloatBits(f) & 0x7FFFFFFF); }
+__forceinline float DotProductF(const float *v1, const float *v2) { return v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2]; }
+__forceinline void VectorCopyF(const float *a, float *b) { b[0]=a[0]; b[1]=a[1]; b[2]=a[2]; }
+inline float MatrixRowDotProduct(const matrix3x4_t &in1, int row, const Vector &in2) { return DotProductF(in1[row], &in2.x); }
+inline float MatrixColumnDotProduct(const matrix3x4_t &in1, int col, const Vector &in2) { return in1[0][col] * in2[0] + in1[1][col] * in2[1] + in1[2][col] * in2[2]; }
+
+static inline void ComputeAbsMatrix(const matrix3x4_t &in, matrix3x4_t &out)
+{
+	FloatBits(out[0][0]) = FloatAbsBits(in[0][0]);
+	FloatBits(out[0][1]) = FloatAbsBits(in[0][1]);
+	FloatBits(out[0][2]) = FloatAbsBits(in[0][2]);
+	FloatBits(out[1][0]) = FloatAbsBits(in[1][0]);
+	FloatBits(out[1][1]) = FloatAbsBits(in[1][1]);
+	FloatBits(out[1][2]) = FloatAbsBits(in[1][2]);
+	FloatBits(out[2][0]) = FloatAbsBits(in[2][0]);
+	FloatBits(out[2][1]) = FloatAbsBits(in[2][1]);
+	FloatBits(out[2][2]) = FloatAbsBits(in[2][2]);
+}
+
+#define CSP_TEST(sum, proj, body) \
+	boxProjectionSum = sum; \
+	originProjection = FloatMakePositive(proj) + tolerance; \
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum)) \
+	{ \
+		body; \
+		return true; \
+	}
+
+bool sub_100dd830(const matrix3x4_t &worldToBox1, const matrix3x4_t &box2ToWorld,
+	const Vector &box1Size, const Vector &box2Size, float tolerance, cplane_tV *pPlane)
+{
+	matrix3x4_t box2ToBox1;
+	sub_10108a50(worldToBox1, box2ToWorld, box2ToBox1);
+
+	Vector box2Origin;
+	sub_10108510(box2ToBox1, 3, box2Origin);
+
+	matrix3x4_t absBox2ToBox1;
+	ComputeAbsMatrix(box2ToBox1, absBox2ToBox1);
+
+	Vector tmp;
+	float boxProjectionSum;
+	float originProjection;
+
+	boxProjectionSum = box1Size.x + MatrixRowDotProduct(absBox2ToBox1, 0, box2Size);
+	originProjection = FloatMakePositive(box2Origin.x) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		VectorCopyF(worldToBox1[0], &pPlane->normal.x);
+		return true;
+	}
+
+	boxProjectionSum = box1Size.y + MatrixRowDotProduct(absBox2ToBox1, 1, box2Size);
+	originProjection = FloatMakePositive(box2Origin.y) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		VectorCopyF(worldToBox1[1], &pPlane->normal.x);
+		return true;
+	}
+
+	boxProjectionSum = box1Size.z + MatrixRowDotProduct(absBox2ToBox1, 2, box2Size);
+	originProjection = FloatMakePositive(box2Origin.z) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		VectorCopyF(worldToBox1[2], &pPlane->normal.x);
+		return true;
+	}
+
+	boxProjectionSum = box2Size.x + MatrixColumnDotProduct(absBox2ToBox1, 0, box1Size);
+	originProjection = FloatMakePositive(MatrixColumnDotProduct(box2ToBox1, 0, box2Origin)) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, pPlane->normal);
+		return true;
+	}
+
+	boxProjectionSum = box2Size.y + MatrixColumnDotProduct(absBox2ToBox1, 1, box1Size);
+	originProjection = FloatMakePositive(MatrixColumnDotProduct(box2ToBox1, 1, box2Origin)) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, pPlane->normal);
+		return true;
+	}
+
+	boxProjectionSum = box2Size.z + MatrixColumnDotProduct(absBox2ToBox1, 2, box1Size);
+	originProjection = FloatMakePositive(MatrixColumnDotProduct(box2ToBox1, 2, box2Origin)) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, pPlane->normal);
+		return true;
+	}
+
+	// b1e1 x b2e1
+	boxProjectionSum =
+		box1Size.y * absBox2ToBox1[2][0] + box1Size.z * absBox2ToBox1[1][0] +
+		box2Size.y * absBox2ToBox1[0][2] + box2Size.z * absBox2ToBox1[0][1];
+	originProjection = FloatMakePositive(-box2Origin.y * box2ToBox1[2][0] + box2Origin.z * box2ToBox1[1][0]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, tmp);
+		sub_10108610(worldToBox1[0], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e1 x b2e2
+	boxProjectionSum =
+		box1Size.y * absBox2ToBox1[2][1] + box1Size.z * absBox2ToBox1[1][1] +
+		box2Size.x * absBox2ToBox1[0][2] + box2Size.z * absBox2ToBox1[0][0];
+	originProjection = FloatMakePositive(-box2Origin.y * box2ToBox1[2][1] + box2Origin.z * box2ToBox1[1][1]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, tmp);
+		sub_10108610(worldToBox1[0], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e1 x b2e3
+	boxProjectionSum =
+		box1Size.y * absBox2ToBox1[2][2] + box1Size.z * absBox2ToBox1[1][2] +
+		box2Size.x * absBox2ToBox1[0][1] + box2Size.y * absBox2ToBox1[0][0];
+	originProjection = FloatMakePositive(-box2Origin.y * box2ToBox1[2][2] + box2Origin.z * box2ToBox1[1][2]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, tmp);
+		sub_10108610(worldToBox1[0], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e2 x b2e1
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[2][0] + box1Size.z * absBox2ToBox1[0][0] +
+		box2Size.y * absBox2ToBox1[1][2] + box2Size.z * absBox2ToBox1[1][1];
+	originProjection = FloatMakePositive(box2Origin.x * box2ToBox1[2][0] - box2Origin.z * box2ToBox1[0][0]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, tmp);
+		sub_10108610(worldToBox1[1], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e2 x b2e2
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[2][1] + box1Size.z * absBox2ToBox1[0][1] +
+		box2Size.x * absBox2ToBox1[1][2] + box2Size.z * absBox2ToBox1[1][0];
+	originProjection = FloatMakePositive(box2Origin.x * box2ToBox1[2][1] - box2Origin.z * box2ToBox1[0][1]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, tmp);
+		sub_10108610(worldToBox1[1], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e2 x b2e3
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[2][2] + box1Size.z * absBox2ToBox1[0][2] +
+		box2Size.x * absBox2ToBox1[1][1] + box2Size.y * absBox2ToBox1[1][0];
+	originProjection = FloatMakePositive(box2Origin.x * box2ToBox1[2][2] - box2Origin.z * box2ToBox1[0][2]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, tmp);
+		sub_10108610(worldToBox1[1], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e3 x b2e1
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[1][0] + box1Size.y * absBox2ToBox1[0][0] +
+		box2Size.y * absBox2ToBox1[2][2] + box2Size.z * absBox2ToBox1[2][1];
+	originProjection = FloatMakePositive(-box2Origin.x * box2ToBox1[1][0] + box2Origin.y * box2ToBox1[0][0]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, tmp);
+		sub_10108610(worldToBox1[2], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e3 x b2e2
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[1][1] + box1Size.y * absBox2ToBox1[0][1] +
+		box2Size.x * absBox2ToBox1[2][2] + box2Size.z * absBox2ToBox1[2][0];
+	originProjection = FloatMakePositive(-box2Origin.x * box2ToBox1[1][1] + box2Origin.y * box2ToBox1[0][1]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, tmp);
+		sub_10108610(worldToBox1[2], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e3 x b2e3
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[1][2] + box1Size.y * absBox2ToBox1[0][2] +
+		box2Size.x * absBox2ToBox1[2][1] + box2Size.y * absBox2ToBox1[2][0];
+	originProjection = FloatMakePositive(-box2Origin.x * box2ToBox1[1][2] + box2Origin.y * box2ToBox1[0][2]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, tmp);
+		sub_10108610(worldToBox1[2], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100df0f0 size=0x9b
 #include "Vector.h"
 
