@@ -57,6 +57,69 @@ CSoundEmitterSystemBase *CSoundEmitterSystemBase::sub_1012d870(unsigned char fla
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012e1d0 size=0x128
+#include "CSoundEmitterSystemBase.h"
+#include "CUnknown10248a50.h"
+#include "CKeyValuesX.h"
+#include "engineclient.h"
+extern void (*g_101e310c)(const char *, ...);	// tier0 Error
+__declspec(dllimport) void DevWarning(const char *, ...);
+inline int Q_stricmp(const char *a, const char *b) { return _strcmpi(a, b); }
+
+#define MANIFEST_FILE "scripts/game_sounds_manifest.txt"
+
+struct KVLoad : public CUnknown10248a50
+{
+	KVLoad(const char *pszName) : CUnknown10248a50(pszName) {}
+	bool LoadFromFile(IFileSys *filesystem_, const char *resourceName, const char *pathID = 0)
+	{
+		return sub_10127c90(resourceName, filesystem_, pathID, true);
+	}
+};
+
+// TARGET: CSoundEmitterSystemBase::sub_1012e1d0
+bool CSoundEmitterSystemBase::sub_1012e1d0()	// BaseInit
+{
+	if (m_ia8 > 0)
+	{
+		(*(void (__fastcall **)(CSoundEmitterSystemBase *))((char *)m_vtbl + 8))(this);	// BaseShutdown
+	}
+	sub_1012ec80();
+
+	CKeyValuesX *manifest = (CKeyValuesX *)new CUnknown10248a50(MANIFEST_FILE);
+	if (((KVLoad *)manifest)->LoadFromFile((IFileSys *)filesystem, MANIFEST_FILE))
+	{
+		for (CKeyValuesX *sub = manifest->sub_101283a0(); sub != 0; sub = sub->sub_101283b0())
+		{
+			if (!Q_stricmp(sub->sub_10127c70(), "precache_file"))
+			{
+				sub_1012f1d0(sub->sub_10128590(0, ""), true);
+				continue;
+			}
+			else if (!Q_stricmp(sub->sub_10127c70(), "declare_file"))
+			{
+				sub_1012f1d0(sub->sub_10128590(0, ""), false);
+				continue;
+			}
+
+			DevWarning("CSoundEmitterSystemBase::BaseInit:  Manifest '%s' with bogus file type '%s', expecting 'declare_file' or 'precache_file'\n",
+				MANIFEST_FILE, sub->sub_10127c70());
+		}
+	}
+	else
+	{
+		g_101e310c("Unable to load manifest file '%s'\n", MANIFEST_FILE);
+	}
+
+	if (manifest)
+	{
+		((CUnknown10248a50 *)manifest)->sub_10127c60();
+		::operator delete(manifest);
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012e300 size=0xe8
 #include "CSoundEmitterSystemBase.h"
 #include "CUnknown1024b370.h"
