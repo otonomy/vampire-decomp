@@ -81390,6 +81390,158 @@ void CCamoMaterialProxy::sub_100cabe0(Vector &diffuseColor, Vector &baseColor, i
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cadf0 size=0x2a6
+#include "C_BaseEntity.h"
+#include "Vector.h"
+#include "QAngle.h"
+
+
+#include "CCamoMaterialProxy.h"
+#include "engineclient.h"
+#include <math.h>
+
+extern Vector g_105fbee4;	// the current view origin
+namespace block_100cabe0 {
+static inline const Vector &CurrentViewOrigin() { return g_105fbee4; }
+
+#define COORD_EXTENT (2 * 16384)
+
+struct CamoGetColors : public CCamoMaterialProxy
+{
+void sub_100cabe0(Vector &diffuseColor, Vector &baseColor, int index,
+	const Vector &boxMin, const Vector &boxExtents,
+	const Vector &forward, const Vector &right, const Vector &up,
+	const Vector &entityPosition);
+};
+void CamoGetColors::sub_100cabe0(Vector &diffuseColor, Vector &baseColor, int index,
+	const Vector &boxMin, const Vector &boxExtents,
+	const Vector &forward, const Vector &right, const Vector &up,
+	const Vector &entityPosition)
+{
+	Vector position, transformedPosition;
+
+	position[0] = ((Vector *)m_pointsInNormalizedBox)[index][0] * boxExtents[0] + boxMin[0];
+	position[1] = ((Vector *)m_pointsInNormalizedBox)[index][1] * boxExtents[1] + boxMin[1];
+	position[2] = ((Vector *)m_pointsInNormalizedBox)[index][2] * boxExtents[2] + boxMin[2];
+	transformedPosition[0] = right[0] * position[0] + forward[0] * position[1] + up[0] * position[2];
+	transformedPosition[1] = right[1] * position[0] + forward[1] * position[1] + up[1] * position[2];
+	transformedPosition[2] = right[2] * position[0] + forward[2] * position[1] + up[2] * position[2];
+	transformedPosition = transformedPosition + entityPosition;
+	Vector direction = transformedPosition - CurrentViewOrigin();
+	VectorNormalize(direction);
+	direction = direction * (COORD_EXTENT * 1.74f);
+	Vector endPoint = position + direction;
+
+	engine->vfunc69(transformedPosition, endPoint, diffuseColor, baseColor);
+
+	diffuseColor[0] = pow(diffuseColor[0], 1.0f / 2.2f);
+	diffuseColor[1] = pow(diffuseColor[1], 1.0f / 2.2f);
+	diffuseColor[2] = pow(diffuseColor[2], 1.0f / 2.2f);
+
+	if (diffuseColor[0] > 1.0f)
+	{
+		diffuseColor[0] = 1.0f;
+	}
+	if (diffuseColor[1] > 1.0f)
+	{
+		diffuseColor[1] = 1.0f;
+	}
+	if (diffuseColor[2] > 1.0f)
+	{
+		diffuseColor[2] = 1.0f;
+	}
+}
+}
+
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
+
+struct IVTFTextureView
+{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+    virtual int Width();	// 11
+    virtual int Height();	// 12
+    virtual void v13(); virtual void v14();
+    virtual int Format();	// 15
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual unsigned char *ImageData(int iFrame, int iFace, int iMip);	// 32
+};
+
+struct CCamoProxyView
+{
+    void *m_vtbl;
+    unsigned char *m_pCamoPatternImage;	// 0x04
+    int m_n8; int m_nC; int m_n10; int m_n14;
+    int m_CamoPatternNumColors;	// 0x18
+    int m_CamoPatternWidth;	// 0x1c
+    int m_CamoPatternHeight;	// 0x20
+
+    C_BaseEntity *GetEnt() { return *(C_BaseEntity **)((char *)this + 0x348); }
+    void sub_100cabe0(Vector &diffuseColor, Vector &baseColor, int index, const Vector &boxMin, const Vector &boxExtents,
+        const Vector &forward, const Vector &right, const Vector &up, const Vector &entityPosition);
+    void sub_100cadf0(void *pTexture, IVTFTextureView *pVTFTexture);
+};
+
+// TARGET: CCamoProxyView::sub_100cadf0
+void CCamoProxyView::sub_100cadf0(void *pTexture, IVTFTextureView *pVTFTexture)
+{
+    if (!GetEnt())
+        return;
+
+    Vector entityPosition;
+    entityPosition = GetEnt()->GetAbsOrigin();
+
+    QAngle entityAngles;
+    entityAngles = GetEnt()->GetAbsAngles();
+
+    Vector mins, maxs;
+    mins = GetEnt()->vfunc52();
+    maxs = GetEnt()->vfunc53();
+
+    Vector forward, right, up;
+    sub_101090a0(entityAngles, &forward, &right, &up);
+
+    Vector maxsMinusMins = maxs - mins;
+
+    Vector diffuseColor[256];
+    Vector baseColor;
+    unsigned char camoPalette[256][3];
+
+    int i;
+    for (i = 0; i < m_CamoPatternNumColors; i++)
+    {
+        ((block_100cabe0::CamoGetColors *)(void *)this)->sub_100cabe0(diffuseColor[i], baseColor, i, mins, maxsMinusMins, forward, right, up, entityPosition);
+        camoPalette[i][0] = baseColor.x * diffuseColor[i].x * 255.0f;
+        camoPalette[i][1] = baseColor.y * diffuseColor[i].y * 255.0f;
+        camoPalette[i][2] = baseColor.z * diffuseColor[i].z * 255.0f;
+    }
+
+    int width = pVTFTexture->Width();
+    int height = pVTFTexture->Height();
+    if (width != m_CamoPatternWidth || height != m_CamoPatternHeight)
+        return;
+
+    unsigned char *imageData = pVTFTexture->ImageData(0, 0, 0);
+    if (pVTFTexture->Format() != 2)
+        return;
+
+    int x, y;
+    for (y = 0; y < height; y++)
+    {
+        for (x = 0; x < width; x++)
+        {
+            int offset = 3 * (x + y * width);
+            int paletteID = m_pCamoPatternImage[x + y * width];
+            imageData[offset + 0] = camoPalette[paletteID][0];
+            imageData[offset + 1] = camoPalette[paletteID][1];
+            imageData[offset + 2] = camoPalette[paletteID][2];
+        }
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cb0e0 size=0x13e
 struct IImgSrc {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
