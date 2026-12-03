@@ -979,6 +979,277 @@ void C_BaseAnimating::DoAnimationEvents()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100935a0 size=0x746
+#define PCD_LPF_CTOR
+#include "C_RecipientFilter.h"
+#include "C_BaseViewModel.h"
+#include "C_EnvParticle.h"
+#include "engineclient.h"
+#include <string.h>
+#include <stdlib.h>
+
+typedef void (*FnDevWarning)(int level, const char *pMsg, ...);
+extern FnDevWarning g_101e3120;
+extern void (*g_101e3114)(const char *pMsg, ...);
+extern "C" __declspec(dllimport) void Msg(const char *pMsg, ...);
+
+struct AnimData_100935a0
+{
+	char m_pad0[0x74];
+	int m_iEFlags;	// 0x74
+	char m_pad78[0x164 - 0x78];
+	unsigned short m_hModelInstance;	// 0x164
+	char m_pad166[0x6ac - 0x166];
+	char *m_pStudioHdr;	// 0x6ac
+	char m_pad6b0[0x77c - 0x6b0];
+	int m_nAttachments;	// 0x77c
+
+	int NumAttachments() { return m_nAttachments; }
+};
+
+struct NamedRecord_100935a0
+{
+	int sznameindex;
+	const char *pszName() { return (const char *)this + sznameindex; }
+};
+
+C_EnvParticle *sub_100b47b0(const char *pszName, const Vector *pOrigin, const QAngle *pAngles, C_BaseAnimating *pOwner, int attachType, int iAttach, float r, float g, float b, float a);
+const char *sub_1004ba40(const char *fmt, ...);
+int sub_1008cdc0(int hdr, const char *pszName);
+
+struct StudioAttachment_100935a0	// mstudioattachment_t (0x3c)
+{
+	int sznameindex;
+	const char *pszName() { return ((char *)this) + sznameindex; }
+	int flags;
+	int localbone;
+	char m_pad[0x3c - 0xc];
+};
+struct StudioBone_100935a0	// mstudiobone_t (0xa0)
+{
+	int sznameindex;
+	const char *pszName() { return ((char *)this) + sznameindex; }
+	char m_pad[0xa0 - 4];
+};
+struct StudioHdr_100935a0	// studiohdr_t
+{
+	char m_pad0[0xf4];
+	int boneindex;	// 0xf4
+	StudioBone_100935a0 *pBone(int i) { return (StudioBone_100935a0 *)(((char *)this) + boneindex) + i; }
+	char m_padf8[0x14c - 0xf8];
+	int attachmentindex;	// 0x14c
+	StudioAttachment_100935a0 *pAttachment(int i) { return (StudioAttachment_100935a0 *)(((char *)this) + attachmentindex) + i; }
+};
+
+struct ReturnedName_100935a0
+{
+	const char *m_psz;
+};
+
+
+
+struct IEngineSoundV_100935a0	// enginesound slot 3 as this caller sees it: float attenuation, origin pointer
+{
+	virtual void s0(); virtual void s1(); virtual void s2();
+	virtual void EmitSound(IRecipientFilter &, int, int, const char *, float, float, int, int, const Vector *, int, int, int);
+};
+
+inline void EmitSound_100935a0(IRecipientFilter &filter, int iEntIndex, int iChannel, const char *pSample, float flVolume, float flAttenuation, int iFlags, int iPitch, const Vector *pOrigin)
+{
+	((IEngineSoundV_100935a0 *)enginesound)->EmitSound(filter, iEntIndex, iChannel, pSample, flVolume, flAttenuation, iFlags, iPitch, pOrigin, 0, 1, 0);
+}
+
+inline void PlayEventSound_100935a0(int t, const char *pszSound, const Vector *pOrigin)
+{
+	enginesound->vfunc0(pszSound, 0);
+	CLocalPlayerFilter filter;
+	EmitSound_100935a0(filter, t, 6, pszSound, 1.0f, 0.8f, 0, 100, pOrigin);
+}
+
+inline void PlayEventSound2_100935a0(int t, const char *pszSound, const Vector *pOrigin)
+{
+	PlayEventSound_100935a0(t, pszSound, pOrigin);
+}
+
+#define SELF ((AnimData_100935a0 *)this)
+
+// TARGET: C_BaseAnimating::vfunc127
+void C_BaseAnimating::vfunc127(const Vector &origin, const QAngle &angles, int event, const char *options)
+{
+	int t = render->vfunc39();
+	bool bFirstPerson = true;
+	int iAttachment;
+	Vector attachOrigin;
+	QAngle attachAngles;
+
+	switch (event)
+	{
+	case 5001: iAttachment = 0; goto muzzle;
+	case 5011: iAttachment = 1; goto muzzle;
+	case 5021: iAttachment = 2; goto muzzle;
+	case 5003: iAttachment = 0; bFirstPerson = false; goto muzzle;
+	case 5013: iAttachment = 1; bFirstPerson = false; goto muzzle;
+	case 5023: iAttachment = 2; bFirstPerson = false; goto muzzle;
+	case 5033: iAttachment = 3; bFirstPerson = false; goto muzzle;
+	case 5031: iAttachment = 3;
+	muzzle:
+		if (SELF->NumAttachments() > iAttachment)
+		{
+			vfunc57(iAttachment + 1, (int)&attachOrigin, (int)&attachAngles);
+			if (bFirstPerson)
+			{
+				C_BaseViewModel *pViewModel = dynamic_cast<C_BaseViewModel *>(this);
+				if (pViewModel)
+					pViewModel->sub_100ab7e0(attachOrigin, attachAngles, t, iAttachment + 1, bFirstPerson);
+			}
+		}
+		break;
+	}
+
+	switch (event)
+	{
+	case 5002:
+		g_101e3120(1, "Renable model spark effects in client .dll!!!\n");
+		break;
+
+	case 5004:
+	{
+		if (vfunc140() && SELF->NumAttachments() > 0)
+			vfunc57(1, (int)&attachOrigin, (int)&attachAngles);
+		else
+		{
+			attachOrigin = origin;
+			attachAngles = angles;
+		}
+		enginesound->vfunc0(options, 0);
+		CLocalPlayerFilter filter;
+		EmitSound_100935a0(filter, t, 6, options, 1.0f, 0.8f, 0, 100, &attachOrigin);
+		break;
+	}
+
+	case 5005:
+	{
+		if (vfunc140() && SELF->NumAttachments() > 0)
+			vfunc57(1, (int)&attachOrigin, (int)&attachAngles);
+		else
+		{
+			attachOrigin = origin;
+			attachAngles = angles;
+		}
+		PlayEventSound_100935a0(t, sub_1004ba40("Disciplines/%s", options), &attachOrigin);
+		break;
+	}
+
+	case 5101:
+		vfunc128(atoi(options), 1);
+		return;
+
+	case 5102:
+		vfunc128(atoi(options), 0);
+		break;
+
+	case 5103:
+		modelrender->vfunc25(SELF->m_hModelInstance);
+		break;
+
+	case 5105:
+		sub_10093e20(options);
+		sub_10095880();
+		break;
+
+	case 5111:
+	case 5112:
+	case 5113:
+	case 5114:
+	case 5115:
+	case 5116:
+	case 5119:
+	{
+		if (!options || !strlen(options))
+		{
+			ReturnedName_100935a0 name;
+			const char *pszModel = ((ReturnedName_100935a0 *)vfunc50((int)&name))->m_psz;
+			g_101e3114("Invalid options for animation event on %s!!\n", pszModel ? pszModel : "");
+			break;
+		}
+
+		int iAttach = 0;
+		if (event >= 5111 && event <= 5114)
+			iAttach = event - 5110;
+		else if (event == 5115)
+		{
+			iAttach = sub_10094ec0("eyes");
+			if (!iAttach)
+				iAttach = sub_10094ec0("3");
+		}
+		else if (event == 5116)
+		{
+			iAttach = sub_10094ec0("mouth");
+			if (!iAttach)
+				iAttach = sub_10094ec0("2");
+		}
+		else if (event == 5119)
+			iAttach = sub_10094ec0("crotch");
+
+		Vector vecOrigin;
+		QAngle vecAngles;
+		if (vfunc57(iAttach, (int)&vecOrigin, (int)&vecAngles))
+		{
+			C_EnvParticle *pParticle = sub_100b47b0(options, &vecOrigin, &vecAngles, this, 6, iAttach, 1.0f, 1.0f, 1.0f, 1.0f);
+			if (pParticle)
+				pParticle->sub_100af150();
+		}
+		else
+		{
+			StudioHdr_100935a0 *pStudioHdr = (StudioHdr_100935a0 *)SELF->m_pStudioHdr;
+			StudioAttachment_100935a0 *pAttach = pStudioHdr->pAttachment(iAttach);
+			StudioBone_100935a0 *pBone = pStudioHdr->pBone(pAttach->localbone);
+			Msg("Event (%d): Could not attach particle %s to point %d on %s\n", event, options, iAttach, modelinfo->GetModelName(GetModel()));
+			Msg("Attachment %d: %s (%s)\n", iAttach, pAttach->pszName(), pBone->pszName());
+		}
+		break;
+	}
+
+	case 5118:
+	{
+		if (SELF->m_iEFlags & 0x300)
+			break;
+		Vector vecOrigin = *(Vector *)vfunc43();
+		QAngle vecAngles = *(QAngle *)vfunc45();
+		char buf[1000];
+		strcpy(buf, options);
+		char *p = strstr(buf, ";");
+		if (!p)
+			break;
+		if (strlen(p))
+		{
+			*p = 0;
+			p++;
+		}
+		if (!p)
+			break;
+		int iAttach = sub_1008cdc0(sub_1008f900(-1), buf);
+		if (iAttach < 0)
+			break;
+		C_EnvParticle *pParticle = sub_100b47b0(p, &vecOrigin, &vecAngles, this, 2, iAttach, 1.0f, 1.0f, 1.0f, 1.0f);
+		if (pParticle)
+			pParticle->sub_100af150();
+		break;
+	}
+
+	case 5117:
+	{
+		Vector vecOrigin = *(Vector *)vfunc43();
+		QAngle vecAngles = *(QAngle *)vfunc45();
+		C_EnvParticle *pParticle = sub_100b47b0(options, &vecOrigin, &vecAngles, this, 1, -1, 1.0f, 1.0f, 1.0f, 1.0f);
+		if (pParticle)
+			pParticle->sub_100af150();
+		break;
+	}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10093f00 size=0x34
 #include "C_BaseAnimating.h"
 #include "IClientCollideable.h"
