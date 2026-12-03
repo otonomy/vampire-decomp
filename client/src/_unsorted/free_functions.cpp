@@ -119472,12 +119472,7 @@ void sub_1011ba80(C_BaseEntity *other, C_BaseEntity *ent)
 // END FUNCTION
 
 // FUNCTION: 0x1011bb30 size=0xf7
-struct VProfNode
-{
-	const char *name;
-	void *a;
-	void *b;
-};
+#include "ScopeTrace.h"
 
 class ObjItf
 {
@@ -119515,44 +119510,37 @@ struct TouchLink
 	unsigned char m_flags;		// 0x10
 };
 
-extern VProfNode * volatile g_101e3124;
-extern int * volatile g_101e3128;
-extern char g_102de300;
-extern int g_104e0c28;
-extern char g_104e0b74[];
+extern int g_104e0c28;	// linksallocated
+extern char g_104e0b74[];	// g_EdictTouchLinks
 
 class FreeListV
 {
 public:
-	void sub_1010e440(TouchLink *p);
+	void sub_1010e440(TouchLink *p);	// Free
 };
 
-// TARGET: sub_1011bb30
-void sub_1011bb30(void *pOther, TouchLink *pTouch)
+inline void FreeTouchLink(TouchLink *link)
 {
-	char *pProf = &g_102de300;
-	g_101e3124[*g_101e3128].name = "CBaseEntity::PhysicsRemoveToucher";
-	g_101e3124[*g_101e3128].a = pProf;
-	g_101e3124[*g_101e3128].b = pProf;
-	(*g_101e3128)++;
-
-	if ( pTouch->m_flags & 1 )
-	{
-		if ( pTouch->m_pEntity && pOther )
-			((ObjItf *)pOther)->o101(pTouch->m_pEntity);
-	}
-	pTouch->m_pNext->m_pPrev = pTouch->m_pPrev;
-	pTouch->m_pPrev->m_pNext = pTouch->m_pNext;
-
-	g_101e3124[*g_101e3128].name = "FreeTouchLink";
-	g_101e3124[*g_101e3128].a = pProf;
-	g_101e3124[*g_101e3128].b = pProf;
-	(*g_101e3128)++;
-
+	ScopeTrace st("FreeTouchLink", g_102de300, g_102de300);
 	g_104e0c28--;
-	((FreeListV *)g_104e0b74)->sub_1010e440(pTouch);
-	--*g_101e3128;
-	--*g_101e3128;
+	((FreeListV *)g_104e0b74)->sub_1010e440(link);
+}
+
+// TARGET: sub_1011bb30
+void sub_1011bb30(void *otherEntity, TouchLink *link)
+{
+	ScopeTrace st("CBaseEntity::PhysicsRemoveToucher", g_102de300, g_102de300);
+
+	// Every start Touch gets a corresponding end touch
+	if ( (link->m_flags & 1) && link->m_pEntity != 0 && otherEntity != 0 )
+	{
+		((ObjItf *)otherEntity)->o101(link->m_pEntity);
+	}
+
+	link->m_pNext->m_pPrev = link->m_pPrev;
+	link->m_pPrev->m_pNext = link->m_pNext;
+
+	FreeTouchLink( link );
 }
 // END FUNCTION
 
