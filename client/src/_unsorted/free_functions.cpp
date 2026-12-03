@@ -37223,6 +37223,16 @@ int CUnknown1005f160::sub_1005f160()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005f170 size=0xb
+#include "CManagedHudElement.h"
+
+// The vtable of CManagedHudElement's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CManagedHudElement *pcd_emit_1005f170(const CManagedHudElement &other) { return new CManagedHudElement(other); }
+
+// TARGET: ??_ECManagedHudElement@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1005f280 size=0x6
 int sub_1005f280()
 {
