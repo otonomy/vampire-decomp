@@ -179454,7 +179454,6 @@ void CharEditStatsPanel::sub_10181cc0()
 // END FUNCTION
 
 // FUNCTION: 0x10181f80 size=0x161
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CharEditStatsPanel.h"
 #include "StatOwner2.h"
 #include "CVStatInfoList_t.h"
@@ -179474,7 +179473,8 @@ void CharEditStatsPanel::sub_10181f80()
 		char buf[0x50];
 		if (sub_101713e0())
 		{
-			sprintf(buf, "%s: %d", g_105f93c0.sub_1015f2f0("CostStrings")->sub_1015ecd0(5), *(int *)((char *)this + 0x80 + pcd_stage(*(int *)((char *)this + 0xb4)) * 8));
+			int i = *(int *)((char *)this + 0xb4);
+			sprintf(buf, "%s: %d", g_105f93c0.sub_1015f2f0("CostStrings")->sub_1015ecd0(5), *(int *)((char *)this + 0x80 + i * 8));
 		}
 		else
 		{
