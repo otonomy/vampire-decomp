@@ -200053,63 +200053,65 @@ void CUtlLinkedList12::sub_101be340(int before, int elem)
 #include "utlmemory.h"
 #include "CSaveRestoreBlockSet.h"
 
-extern void (__cdecl *g_101e310c)(const char *, ...);
+extern "C" __declspec(dllimport) void Error(const char *pMsg, ...);
+
+// CUtlLinkedList<T *, int> as the SDK declares it (utllinkedlist.h): the stand-in view of CUtlLinkedList12
+struct CUtlLinkedListView_101be410
+{
+	typedef CUtlLinkedList12Node ListElem_t;
+	static int InvalidIndex() { return -1; }
+	ListElem_t &InternalElement(int i) { return m_Memory[i]; }
+	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
+	int AllocInternal(bool multilist);
+
+	CUtlMemory<ListElem_t> m_Memory;
+	int m_Head;
+	int m_Tail;
+	int m_FirstFree;
+	int m_ElementCount;
+	int m_TotalElements;
+	ListElem_t *m_pElements;
+};
+
+inline int CUtlLinkedListView_101be410::AllocInternal(bool multilist)
+{
+	int elem;
+	if (m_FirstFree == InvalidIndex())
+	{
+		// Nothing in the free list; add.
+		// Since nothing is in the free list, m_TotalElements == total # of elements
+		// the list knows about.
+		if (m_TotalElements == m_Memory.NumAllocated())
+			m_Memory.Grow();
+
+		elem = (int)m_TotalElements;
+		++m_TotalElements;
+
+		if ( elem == InvalidIndex() )
+		{
+			Error("CUtlLinkedList overflow!\n");
+		}
+	}
+	else
+	{
+		elem = m_FirstFree;
+		m_FirstFree = InternalElement(m_FirstFree).m_Next;
+	}
+
+	if (!multilist)
+		InternalElement(elem).m_Next = InternalElement(elem).m_Previous = elem;
+	else
+		InternalElement(elem).m_Next = InternalElement(elem).m_Previous = InvalidIndex();
+
+	ResetDbgInfo();
+
+	return elem;
+}
 
 // TARGET: CUtlLinkedList12::sub_101be410
 int CUtlLinkedList12::sub_101be410(bool bInList)
 {
-    int element = m_FirstFree;
-    if (element == -1)
-    {
-        if (m_NumAlloced == m_allocationCount)
-        {
-            if (m_growSize != -1)
-            {
-                int nAllocationRequested = m_allocationCount + 1;
-                while (m_allocationCount < nAllocationRequested)
-                {
-                    if (m_allocationCount != 0)
-                    {
-                        if (m_growSize)
-                            m_allocationCount += m_growSize;
-                        else
-                            m_allocationCount += m_allocationCount;
-                    }
-                    else
-                    {
-                        m_allocationCount = (31 + sizeof(CUtlLinkedList12Node)) / sizeof(CUtlLinkedList12Node);
-                    }
-                }
-                if (m_pMemory)
-                    m_pMemory = (CUtlLinkedList12Node *)g_101e3104(m_pMemory, m_allocationCount * sizeof(CUtlLinkedList12Node));
-                else
-                    m_pMemory = (CUtlLinkedList12Node *)g_101e3100(m_allocationCount * sizeof(CUtlLinkedList12Node));
-            }
-        }
-        element = m_NumAlloced;
-        m_NumAlloced = element + 1;
-        if (element == -1)
-            g_101e310c("CUtlLinkedList overflow!\n");
-    }
-    else
-    {
-        m_FirstFree = m_pMemory[element].m_Next;
-    }
-
-    if (!bInList)
-    {
-        m_pMemory[element].m_Previous = element;
-        m_pMemory[element].m_Next = element;
-    }
-    else
-    {
-        volatile int *pPrev = (volatile int *)&m_pMemory[element].m_Previous;
-        *pPrev = -1;
-        CUtlLinkedList12Node *base = m_pMemory;
-        base[element].m_Next = *pPrev;
-    }
-    m_pElements = m_pMemory;
-    return element;
+	return ((CUtlLinkedListView_101be410 *)this)->AllocInternal(bInList);
 }
 // END FUNCTION
 
