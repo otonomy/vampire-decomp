@@ -3340,6 +3340,7 @@
 0x1005bad0 func   ?sub_1005bad0@CHUDSprite@@QAEXHHHH@Z CHUDSprite::sub_1005bad0
 0x1005bf30 func   ?sub_1005bf30@CHUDSprite@@QAEXHHHHH@Z CHUDSprite::sub_1005bf30
 0x1005c3b0 func   ?sub_1005c3b0@CHUDSprite@@QAEXHHHHH@Z CHUDSprite::sub_1005c3b0
+0x1005cda0 func   ?sub_1005cda0@CHUDSprite@@QAEXHHHHPAXHHHH@Z CHUDSprite::sub_1005cda0
 0x1005d280 func   ?sub_1005d280@CHUDSprite@@QAEXHHHH@Z CHUDSprite::sub_1005d280
 0x1005d6e0 func   ?sub_1005d6e0@CVStatInfo_t@@QAE_NXZ CVStatInfo_t::sub_1005d6e0
 0x1005d750 func   ?sub_1005d750@CVStatInfo_t@@QAEPBDXZ CVStatInfo_t::sub_1005d750
