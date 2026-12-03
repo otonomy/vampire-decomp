@@ -73678,23 +73678,22 @@ void C_EnvParticle::sub_100af150()
 // FUNCTION: 0x100b02c0 size=0x19a
 #include "C_EnvParticle.h"
 #include "engineclient.h"
+#include "utlvector.h"
+#include "Vector.h"
+#include "matrix3x4_t.h"
+extern "C" void (*g_101e3120)(int, const char *, ...);
 
-struct Elem100_100b02c0
+// 100 bytes: one followed bone / hitbox box of C_EnvParticle
+struct FollowedElem_t
 {
-	int m_unk[25];
+	int m_n00;
+	Vector m_v04;	// 0x04
+	Vector mins;	// 0x10
+	Vector maxs;	// 0x1c
+	Vector m_v28;	// 0x28
+	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
 };
-void sub_100b4d10(Elem100_100b02c0 *dst, const Elem100_100b02c0 *src);
-struct Vec100_100b02c0
-{
-	Elem100_100b02c0 *m_pMemory;
-	int m_alloc;
-	int m_grow;
-	int m_size;
-	Elem100_100b02c0 *m_pElements;
-	void sub_100b4c20(int);
-	void sub_100b4cc0(int, int);
-	void sub_100b4e30(int);
-};
+
 struct ViewInfo_100b02c0 { char m_pad[0x38]; Vector m_origin; };
 struct ViewObj_100b02c0
 {
@@ -73703,40 +73702,26 @@ struct ViewObj_100b02c0
 	virtual ViewInfo_100b02c0 *vfunc14();
 };
 extern ViewObj_100b02c0 *g_102d43d8;
-extern "C" void (*g_101e3120)(int, const char *, ...);
 
 // TARGET: C_EnvParticle::sub_100b02c0
 void C_EnvParticle::sub_100b02c0()
 {
 	ViewInfo_100b02c0 *view = g_102d43d8->vfunc14();
-	Vec100_100b02c0 *vec = (Vec100_100b02c0 *)((char *)this + 0x470);
-	vec->m_size = 0;
-	if (!(view && (*(int *)((char *)this + 0x420) == 10 || *(int *)((char *)this + 0x420) == 11))) {
-		g_101e3120(1, "C_EnvParticle::UpdateFollowedPlayerBox ERROR\n");
+	CUtlVector<FollowedElem_t> *pVec = (CUtlVector<FollowedElem_t> *)&m_unk0470[0];
+	pVec->RemoveAll();
+	CUtlVector<FollowedElem_t> &followed = *(CUtlVector<FollowedElem_t> *)m_unk0470;
+	if (view && (m_nState418 == 10 || m_nState418 == 11)) {
+		Vector t(*(float *)&m_n444, *(float *)&m_n444, *(float *)&m_n444);
+		FollowedElem_t e;
+		e.mins = view->m_origin - t;
+		e.maxs = view->m_origin + t;
+		followed.AddToTail(e);
+		e.mins = view->m_origin - t;
+		followed.AddToTail(e);
+		if (m_nState418 == 11)
+			followed[0].mins.z = view->m_origin.z;
 	} else {
-		float *pf = (float *)((char *)this + 0x44c);
-		Vector t(*pf, *pf, *pf);
-		Elem100_100b02c0 e;
-		Vector *mins = (Vector *)&e.m_unk[4];
-		Vector *maxs = (Vector *)&e.m_unk[7];
-		*mins = view->m_origin - t;
-		int n = *(volatile int *)&vec->m_size;
-		*maxs = view->m_origin + t;
-		vec->sub_100b4c20(1);
-		vec->sub_100b4cc0(n, 1);
-		Elem100_100b02c0 *p = &vec->m_pMemory[n];
-		if (p)
-			*p = e;
-		*mins = view->m_origin - t;
-		n = vec->m_size;
-		if ((1 + n) > vec->m_alloc)
-			vec->sub_100b4e30((int)n + 1 - vec->m_alloc);
-		vec->m_size++;
-		vec->m_pElements = vec->m_pMemory;
-		vec->sub_100b4cc0(n, 1);
-		sub_100b4d10(&*(vec->m_pMemory + n), &e);
-		if (*(int *)((char *)this + 0x420) == 11)
-			*(float *)((char *)vec->m_pMemory + 0x18) = view->m_origin.z;
+		g_101e3120(1, "C_EnvParticle::UpdateFollowedPlayerBox ERROR\n");
 	}
 }
 // END FUNCTION

@@ -211,17 +211,19 @@ void C_EnvParticle::PostDataUpdate(int updateType)
 #include "IClientRenderable.h"
 #include "utlvector.h"
 #include "Vector.h"
+#include "matrix3x4_t.h"
 extern "C" void (*g_101e3120)(int, const char *, ...);
 void sub_101094b0(int, int, int);
 
 // 100 bytes: one followed bone / hitbox box of C_EnvParticle
 struct FollowedElem_t
 {
-	int m_n00; int m_n04; int m_n08; float m_f0c;
+	int m_n00;
+	Vector m_v04;	// 0x04
 	Vector mins;	// 0x10
 	Vector maxs;	// 0x1c
 	Vector m_v28;	// 0x28
-	float matrix[3][4];	// 0x34
+	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
 };
 
 void C_EnvParticle::vfunc121()

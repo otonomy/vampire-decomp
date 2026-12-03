@@ -34,15 +34,17 @@ C_FuncParticle *pcd_emit_100b3110() { return new C_FuncParticle; }
 #include "C_FuncParticle.h"
 #include "utlvector.h"
 #include "Vector.h"
+#include "matrix3x4_t.h"
 
 // 100 bytes: one followed bone / hitbox box of C_EnvParticle
 struct FollowedElem_t
 {
-	int m_n00; int m_n04; int m_n08; float m_f0c;
+	int m_n00;
+	Vector m_v04;	// 0x04
 	Vector mins;	// 0x10
 	Vector maxs;	// 0x1c
 	Vector m_v28;	// 0x28
-	float matrix[3][4];	// 0x34
+	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
 };
 
 // TARGET: C_FuncParticle::vfunc121
