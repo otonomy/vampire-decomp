@@ -7967,6 +7967,7 @@
 0x1012fe60 func   ?sub_1012fe60@CUnknown1012fe60@@QAEHXZ CUnknown1012fe60::sub_1012fe60
 0x1012fe70 func   ?sub_1012fe70@CUnit101b5290@@QAEPADH@Z CUnit101b5290::sub_1012fe70
 0x1012fea0 func   ?sub_1012fea0@CUnknown101b52d0@@QAEEH@Z CUnknown101b52d0::sub_1012fea0
+0x1012fed0 func   ?sub_1012fed0@CSoundEmitterSystemBase@@QAEXH@Z CSoundEmitterSystemBase::sub_1012fed0
 0x101302f0 func   ?sub_101302f0@CUnknown101302f0@@QAEHHH@Z CUnknown101302f0::sub_101302f0
 0x10130570 func   ?sub_10130570@CSoundEmitterSystemBase@@QAEXPBDABUCSoundParamsFull@@@Z CSoundEmitterSystemBase::sub_10130570
 0x101307e0 func   ?sub_101307e0@@YAHXZ sub_101307e0

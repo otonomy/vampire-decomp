@@ -124077,6 +124077,134 @@ unsigned char CUnknown101b52d0::sub_1012fea0(int i)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012fed0 size=0x420
+#include "CSoundEmitterSystemBase.h"
+#include "engineclient.h"
+#include "CUtlBuffer.h"
+#include "Tier1.h"
+#include "utlvector.h"
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(memset)
+#pragma intrinsic(strlen)
+__declspec(dllimport) void DevMsg(const char *, ...);
+extern "C" void __cdecl sub_1013cee0(CUtlBuffer *, const char *, ...);
+
+struct SndWaveFile	// the 8 byte wave entry: name symbol, then a flag
+{
+	unsigned short symbol;
+	char pad02[2];
+	int m_bFlag;
+};
+
+struct SndParamsView	// CSoundParametersInternal with its two wave vectors
+{
+	char pad00[0x1c];
+	bool play_to_owner_only;	// 0x1c
+	char precache;	// 0x1d
+	char pad1e[2];
+	CUtlVector<SndWaveFile> soundnames;	// 0x20
+	CUtlVector<SndWaveFile> soundnames2;	// 0x34
+};
+
+void CSoundEmitterSystemBase::sub_1012fed0(int scriptindex)
+{
+	const char *outfile = sub_1012fe70(scriptindex);
+	if (!outfile)
+	{
+		DevMsg("CSoundEmitterSystemBase::SaveChangesToSoundScript:  No script file for index %i\n", scriptindex);
+		return;
+	}
+	if (filesystem->FileExists(outfile, 0))
+	{
+		g_101e3140("%s is not writable, can't save data to file\n", outfile);
+		return;
+	}
+	CUtlBuffer buf(0, 0, 1);
+	if (filesystem->FileExists("scripts/game_sounds_header.txt", 0))
+	{
+		int header = filesystem->Open("scripts/game_sounds_header.txt", "rt", 0);
+		if (header)
+		{
+			int len = filesystem->vfunc6(header);
+			unsigned char *data = new unsigned char[len + 1];
+			memset(data, 0, len + 1);
+			filesystem->vfunc2(data, len, header);
+			filesystem->Close(header);
+			data[len] = 0;
+			buf.sub_1013ce20(data, strlen((char *)data));
+			delete[] data;
+		}
+		sub_1013cee0(&buf, "\n");
+	}
+	int c = sub_1012e570();
+	for (int i = 0; i < c; i++)
+	{
+		if (_strcmpi(outfile, sub_1012f970(i)))
+			continue;
+		if (((char *)m_i54)[i * 0xe8 + 0x14])
+			continue;
+		SndParamsView *p = (SndParamsView *)sub_1012e940(i);
+		if (!p)
+			continue;
+		sub_1013cee0(&buf, "\"%s\"\n{\n", sub_1012e530(i));
+		sub_1013cee0(&buf, "\t\"channel\"\t\t\"%s\"\n", (char *)p + 0x69);
+		sub_1013cee0(&buf, "\t\"volume\"\t\t\"%s\"\n", (char *)p + 0x49);
+		sub_1013cee0(&buf, "\t\"pitch\"\t\t\t\"%s\"\n", (char *)p + 0xa9);
+		sub_1013cee0(&buf, "\n");
+		sub_1013cee0(&buf, "\t\"soundlevel\"\t\"%s\"\n", (char *)p + 0x89);
+		if (p->play_to_owner_only)
+			sub_1013cee0(&buf, "\t\"play_to_owner_only\"\t\"1\"\n");
+		if (!p->precache)
+			sub_1013cee0(&buf, "\t\"precache\"\t\"0\"\n");
+		int waveCount = p->soundnames.Count();
+		int waveCount2 = p->soundnames2.Count();
+		if (waveCount - waveCount2 > 0)
+		{
+			sub_1013cee0(&buf, "\n");
+			if (waveCount == 1)
+			{
+				sub_1013cee0(&buf, "\t\"wave\"\t\t\t\"%s\"\n", sub_1012f9c0((const CSoundWaveEntry *)&p->soundnames[0]));
+			}
+			else if (waveCount2 == 1)
+			{
+				sub_1013cee0(&buf, "\t\"wave\"\t\t\t\"%s\"\n", sub_1012f9c0((const CSoundWaveEntry *)&p->soundnames2[0]));
+			}
+			else
+			{
+				sub_1013cee0(&buf, "\t\"rndwave\"\n");
+				sub_1013cee0(&buf, "\t{\n");
+				int wave;
+				for (wave = 0; wave < waveCount; wave++)
+				{
+					if (!p->soundnames[wave].m_bFlag)
+						sub_1013cee0(&buf, "\t\t\"wave\"\t\"%s\"\n", sub_1012f9c0((const CSoundWaveEntry *)&p->soundnames[wave]));
+				}
+				for (wave = 0; wave < waveCount2; wave++)
+				{
+					sub_1013cee0(&buf, "\t\t\"wave\"\t\"%s\"\n", sub_1012f9c0((const CSoundWaveEntry *)&p->soundnames2[wave]));
+				}
+				sub_1013cee0(&buf, "\t}\n");
+			}
+		}
+		sub_1013cee0(&buf, "}\n");
+		if (i != c - 1)
+			sub_1013cee0(&buf, "\n");
+	}
+	int fh = filesystem->Open(outfile, "wt", 0);
+	if (fh)
+	{
+		filesystem->vfunc3((const char *)buf.m_pBuffer, buf.m_nPut, fh);
+		filesystem->Close(fh);
+		((char *)m_i9c)[scriptindex * 0x82] = 0;
+	}
+	else
+	{
+		g_101e3140("SceneManager_SaveSoundsToScriptFile:  Unable to write file %s!!!\n", outfile);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101302f0 size=0x1c
 namespace lifted {
 struct C1013d520 { int sub_1013d520(int, int); };
