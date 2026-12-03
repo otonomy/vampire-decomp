@@ -10665,6 +10665,7 @@
 0x101957f0 func   ?vfunc4@CViewRenderBeams@@UAEXPAVBeam_t@@@Z CViewRenderBeams::vfunc4
 0x10195c90 func   ?vfunc22@CViewRenderBeams@@UAEXPAUBeamV@@PAUBeamInfoV@@@Z CViewRenderBeams::vfunc22
 0x10195d00 func   ?sub_10195d00@CViewRenderBeams@@QAE_NPAVBeam_t@@@Z CViewRenderBeams::sub_10195d00
+0x10195e10 func   ?vfunc5@CViewRenderBeams@@UAEXPAVC_Beam@@@Z CViewRenderBeams::vfunc5
 0x10196300 func   ?Init@CViewEffects@@UAEXXZ CViewEffects::Init
 0x10196300 func   ?vfunc0@CViewEffects@@UAEXXZ CViewEffects::vfunc0
 0x10196380 func   ?sub_10196380@@YAHHHH@Z sub_10196380

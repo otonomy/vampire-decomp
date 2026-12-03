@@ -1304,3 +1304,271 @@ void CViewRenderBeams::vfunc22(BeamV *pBeam, BeamInfoV *pInfo)
 	sub_10193790(pBeam, pInfo);
 }
 // END FUNCTION
+
+// FUNCTION: 0x10195e10 size=0x3e8
+#include "CViewRenderBeams.h"
+#include "C_Beam.h"
+#include "ehandle.h"
+#include "CGlobalVarsBase.h"
+
+struct BeamVec_10195e10
+{
+	float x, y, z;
+};
+
+struct BeamInfo_t
+{
+	int m_nType;
+	C_BaseEntity *m_pStartEnt;
+	int m_nStartAttachment;
+	C_BaseEntity *m_pEndEnt;
+	int m_nEndAttachment;
+	BeamVec_10195e10 m_vecStart;
+	BeamVec_10195e10 m_vecEnd;
+	int m_nModelIndex;
+	const char *m_pszModelName;
+	int m_nHaloIndex;
+	const char *m_pszHaloName;
+	float m_flHaloScale;
+	float m_flLife;
+	float m_flWidth;
+	float m_flEndWidth;
+	float m_flFadeLength;
+	float m_flAmplitude;
+	float m_flBrightness;
+	float m_flSpeed;
+	int m_nStartFrame;
+	float m_flFrameRate;
+	float m_flRed;
+	float m_flGreen;
+	float m_flBlue;
+	bool m_bRenderable;
+	int m_nSegments;
+	int m_nFlags;
+	BeamVec_10195e10 m_vecCenter;
+	float m_flStartRadius;
+	float m_flEndRadius;
+
+	BeamInfo_t()
+	{
+		m_nType = 0;
+		m_nSegments = -1;
+		m_pszModelName = 0;
+		m_pszHaloName = 0;
+		m_bRenderable = true;
+		m_nFlags = 0;
+	}
+};
+
+struct BeamData_10195e10
+{
+	char m_pad0[0x50];
+	unsigned char m_clrRender[4];	// 0x50
+	char m_pad54[0x410 - 0x54];
+	float m_flFrameRate;	// 0x410
+	char m_pad414[0x41c - 0x414];
+	int m_nNumBeamEnts;	// 0x41c
+	int m_nHaloIndex;	// 0x420
+	int m_nBeamType;	// 0x424
+	int m_hAttachEntity[10];	// 0x428
+	int m_nAttachIndex[10];	// 0x450
+	float m_fWidth;	// 0x478
+	float m_fEndWidth;	// 0x47c
+	float m_fFadeLength;	// 0x480
+	float m_fHaloScale;	// 0x484
+	float m_fAmplitude;	// 0x488
+	float m_fStartFrame;	// 0x48c
+	float m_fSpeed;	// 0x490
+	char m_pad494[0x4a8 - 0x494];
+	Vector m_vec4a8;	// 0x4a8
+
+	int GetType() { return m_nBeamType & 0x0f; }
+	int GetFlags() { return m_nBeamType & 0xf0; }
+	float GetWidth() { return m_fWidth; }
+	float GetEndWidth() { return m_fEndWidth; }
+	float GetFadeLength() { return m_fFadeLength; }
+	float GetNoise() { return m_fAmplitude; }
+	float GetScrollRate() { return m_fSpeed; }
+	Vector Get4a8() { return m_vec4a8; }
+};
+
+struct BeamLocal_10195e10
+{
+	char m_pad0[0x28];
+	int type;	// 0x28
+	int flags;	// 0x2c
+	int numAttachments;	// 0x30
+	char m_pad34[0xb8 - 0x34];
+	Vector m_vecB8;	// 0xb8
+	char m_padc4[0x104 - 0xc4];
+	int entity[10];	// 0x104
+	int attachmentIndex[10];	// 0x12c
+	char m_pad154[0x378 - 0x154];
+
+	void sub_10192d70();	// Beam_t::Beam_t
+};
+
+#include "engineclient.h"
+struct BeamInfoV { char pad[0x5c]; int m5c; float m60; float m64, m68, m6c; char pad2[0x78 - 0x70]; int m78; };
+struct BeamV { char pad[0x2c]; int m2c; char pad2[0xe4 - 0x30]; float me4, me8, mec; char pad3[0xf8 - 0xf0]; float mf8; float mfc; };
+struct model_t;
+namespace block_10195e10 {
+#pragma auto_inline(off)
+struct BeamInfoS
+{
+	int m_nType; char m_pad04[0x10]; Vector m_vecStart; Vector m_vecEnd; int m_nModelIndex; int m_unk30;
+	int m_nHaloIndex; int m_unk38; float m_flHaloScale; float m_flLife; float m_flWidth; float m_flEndWidth;
+	float m_flFadeLength; float m_flAmplitude; float m_flBrightness; float m_flSpeed; char m_pad5c[0x18]; int m_nSegments;
+};
+struct BeamS
+{
+	char m_pad0[0x28]; int type; int flags; int m_unk30; Vector attachment[2]; char m_pad4c[0x60]; Vector delta;
+	char m_padb8[0x10]; float t; float die; float width; float endWidth; float fadeLength; float amplitude; float freq;
+	char m_pade4[0xc]; float brightness; float speed; float frame; float frameRate; int segments; char m_pad104[0x50];
+	int modelIndex; int haloIndex; float haloScale; int frameCount;
+};
+struct CVRBX : CViewRenderBeams
+{
+	void sub_101935e0(Beam_t *pB, BeamInfo_t *pI);
+	void sub_10193790(BeamV *b, BeamInfoV *i);
+};
+void CVRBX::sub_101935e0(Beam_t *pB, BeamInfo_t *pI)
+{
+	BeamS *pBeam = (BeamS *)pB;
+	const BeamInfoS &beamInfo = *(BeamInfoS *)pI;
+	const model_t *pSprite = ((const model_t *)modelinfo->GetModel(beamInfo.m_nModelIndex));
+	if (!pSprite)
+		return;
+	pBeam->type = (beamInfo.m_nType < 0) ? 0 : beamInfo.m_nType;
+	pBeam->modelIndex = beamInfo.m_nModelIndex;
+	pBeam->haloIndex = beamInfo.m_nHaloIndex;
+	pBeam->haloScale = beamInfo.m_flHaloScale;
+	pBeam->frameRate = 0.0f;
+	pBeam->frame = 0.0f;
+	pBeam->frameCount = modelinfo->GetModelFrameCount((const void *)(pSprite));
+	pBeam->t = gpGlobals->curtime * beamInfo.m_flSpeed;
+	pBeam->die = gpGlobals->curtime + beamInfo.m_flLife;
+	pBeam->width = beamInfo.m_flWidth;
+	pBeam->endWidth = beamInfo.m_flEndWidth;
+	pBeam->fadeLength = beamInfo.m_flFadeLength;
+	pBeam->amplitude = beamInfo.m_flAmplitude;
+	pBeam->brightness = beamInfo.m_flBrightness;
+	pBeam->speed = beamInfo.m_flSpeed;
+	pBeam->freq = beamInfo.m_flLife;
+	pBeam->flags = 0;
+	pBeam->attachment[0] = beamInfo.m_vecStart;
+	pBeam->attachment[1] = beamInfo.m_vecEnd;
+	VectorSubtract(beamInfo.m_vecEnd, beamInfo.m_vecStart, pBeam->delta);
+	if (beamInfo.m_nSegments == -1)
+	{
+		if (pBeam->amplitude >= 0.5)
+			pBeam->segments = (int)(VectorLength(pBeam->delta) * 0.25 + 3.0);
+		else
+			pBeam->segments = (int)(VectorLength(pBeam->delta) * 0.075 + 3.0);
+	}
+	else
+	{
+		pBeam->segments = beamInfo.m_nSegments;
+	}
+}
+void CVRBX::sub_10193790(BeamV *b, BeamInfoV *i)
+{
+	b->mfc = (float)i->m5c;
+	b->mf8 = i->m60;
+	b->m2c |= i->m78;
+	b->me4 = i->m64;
+	b->me8 = i->m68;
+	b->mec = i->m6c;
+}
+#pragma auto_inline(on)
+}
+// TARGET: CViewRenderBeams::vfunc5
+void CViewRenderBeams::vfunc5(C_Beam *pbeam)
+{
+	BeamData_10195e10 *b = (BeamData_10195e10 *)pbeam;
+	BeamLocal_10195e10 beam;
+	beam.sub_10192d70();
+
+	int beamType = b->GetType();
+	beam.m_vecB8 = b->Get4a8();
+
+	BeamInfo_t beamInfo;
+	beamInfo.m_vecStart = BeamVec_10195e10(*(BeamVec_10195e10 *)&pbeam->sub_10080650());
+	beamInfo.m_vecEnd = BeamVec_10195e10(*(BeamVec_10195e10 *)pbeam->sub_100806f0());
+	beamInfo.m_pEndEnt = 0;
+	beamInfo.m_pStartEnt = 0;
+	int nModel = pbeam->vfunc51();
+	beamInfo.m_nModelIndex = nModel;
+	beamInfo.m_nHaloIndex = b->m_nHaloIndex;
+	beamInfo.m_flHaloScale = b->m_fHaloScale;
+	beamInfo.m_flLife = 0;
+	beamInfo.m_flWidth = b->GetWidth();
+	beamInfo.m_flEndWidth = b->GetEndWidth();
+	beamInfo.m_flFadeLength = b->GetFadeLength();
+	beamInfo.m_flAmplitude = b->GetNoise();
+	beamInfo.m_flBrightness = pbeam->GetFxBlend();
+	beamInfo.m_flSpeed = b->GetScrollRate();
+	((block_10195e10::CVRBX *)this)->sub_101935e0((Beam_t *)&beam, &beamInfo);
+
+	beamInfo.m_nStartFrame = (int)b->m_fStartFrame;
+	beamInfo.m_flFrameRate = b->m_flFrameRate;
+	beamInfo.m_flRed = b->m_clrRender[0];
+	beamInfo.m_flGreen = b->m_clrRender[1];
+	beamInfo.m_flBlue = b->m_clrRender[2];
+	((block_10195e10::CVRBX *)this)->sub_10193790((BeamV *)&beam, (BeamInfoV *)&beamInfo);
+
+	switch (beamType)
+	{
+	case 2:
+		beam.type = 0;
+		beam.flags = 3;
+		beam.entity[0] = b->m_hAttachEntity[0];
+		beam.attachmentIndex[0] = b->m_nAttachIndex[0];
+		beam.entity[1] = b->m_hAttachEntity[1];
+		beam.attachmentIndex[1] = b->m_nAttachIndex[1];
+		beam.numAttachments = b->m_nNumBeamEnts;
+		break;
+	case 5:
+		beam.type = 0x1b;
+		beam.flags = 3;
+		beam.entity[0] = b->m_hAttachEntity[0];
+		beam.attachmentIndex[0] = b->m_nAttachIndex[0];
+		beam.entity[1] = b->m_hAttachEntity[1];
+		beam.attachmentIndex[1] = b->m_nAttachIndex[1];
+		beam.numAttachments = b->m_nNumBeamEnts;
+		break;
+	case 4:
+		{
+			beam.type = 0x19;
+			beam.flags = 3;
+			beam.numAttachments = b->m_nNumBeamEnts;
+			for (int i = 0; i < beam.numAttachments; i++)
+			{
+				beam.entity[i] = b->m_hAttachEntity[i];
+				beam.attachmentIndex[i] = b->m_nAttachIndex[i];
+			}
+		}
+		break;
+	case 1:
+		beam.type = 0;
+		beam.flags = 0;
+		beam.entity[0] = b->m_hAttachEntity[0];
+		beam.attachmentIndex[0] = b->m_nAttachIndex[0];
+		beam.entity[1] = b->m_hAttachEntity[1];
+		beam.attachmentIndex[1] = b->m_nAttachIndex[1];
+		if (((CBaseHandle *)&beam.entity[0])->Get())
+			beam.flags = 1;
+		if (((CBaseHandle *)&beam.entity[1])->Get())
+			beam.flags |= 2;
+		beam.numAttachments = b->m_nNumBeamEnts;
+		break;
+	case 3:
+		break;
+	}
+
+	beam.flags |= b->GetFlags();
+
+	sub_10194830((Beam_t *)&beam, gpGlobals->frametime);
+	vfunc4((Beam_t *)&beam);
+}
+// END FUNCTION
