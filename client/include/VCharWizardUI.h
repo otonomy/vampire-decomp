@@ -24,7 +24,7 @@ public:
 	{
 		vgui2::Panel *m_p0;
 		vgui2::Panel *m_p4;
-		vgui2::Panel *m_p8;
+		bool m_b8;
 		vgui2::Panel *m_pC;
 		vgui2::Panel *m_p10;
 	};
@@ -32,6 +32,8 @@ public:
 	VIILabel m_bkg;
 	VIIEdit m_txt;
 	PanelGroup m_groups[4];
+	int m_n3b0;
+	void sub_101750a0(void *pInfo);	// DisplayPopUp
 	void sub_10175b30();
 	void sub_10175b90(int idx);
 };
