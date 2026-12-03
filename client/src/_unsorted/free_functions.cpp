@@ -122305,6 +122305,87 @@ int SndEmitter_1012e580::sub_1012e580(CUtlVector<SndE_1012e580> *pVec, int filte
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012e6d0 size=0x25f
+#include "CSoundEmitterSystemBase.h"
+#include "CUnknown1024b370.h"
+#include "engineclient.h"
+// the warned-sounds table: CUnknown1024b370 with the destructor its static needs (like CSESTable1b0200 in this unit)
+struct CSoundWarnTable : public CUnknown1024b370
+{
+	CSoundWarnTable(int arg, int count, char flag) : CUnknown1024b370(arg, count, flag) {}
+	~CSoundWarnTable() { sub_1013d330(); }
+};
+__declspec(dllimport) void DevMsg(const char *pMsg, ...);
+__declspec(dllimport) char *Q_strncpy(char *pDest, const char *pSrc, int nSize);
+__declspec(dllimport) int Q_snprintf(char *pDest, int nSize, const char *pFmt, ...);
+
+float __cdecl sub_101070a0(CUnknown1012f700 *pInterval);
+
+// TARGET: CSoundEmitterSystemBase::sub_1012e6d0
+char CSoundEmitterSystemBase::sub_1012e6d0(const char *pszName, CSoundParameters &params)
+{
+	int index = sub_1012e3f0(pszName);
+	if (index == -1)
+	{
+		DevMsg("CSoundEmitterSystemBase::GetParametersForSound:  No such sound %s\n", pszName);
+		return 0;
+	}
+
+	CSoundParametersInternal *internal = sub_1012e940(index);
+	if (!internal)
+	{
+		DevMsg("CSoundEmitterSystemBase::GetParametersForSound:  No such sound %s\n", pszName);
+		return 0;
+	}
+	params.channel = internal->m_channel;
+	params.volume = sub_101070a0(&internal->m_volume);
+	params.pitch = (int)sub_101070a0(&internal->m_pitch);
+	params.pitchlow = (int)internal->m_pitch.start;
+	params.pitchhigh = (int)((float)params.pitchlow + internal->m_pitch.range);
+	params.count = internal->m_nWaves;
+	params.soundname[0] = 0;
+	int w = sub_1012e580(&internal->m_pWaves, 0);
+	if (w >= 0) {
+		CUnknown1024b2d0Id id;
+		id.m_id = internal->Wave(w).m_symbol;
+		Q_strncpy(params.soundname, m_listb0.sub_1013d6f0(id), 0x80);
+	}
+	params.soundlevel = (int)sub_101070a0(&internal->m_soundlevel);
+	params.play_to_owner_only = internal->m_bPlayToOwnerOnly;
+	if (!params.soundname[0]) {
+		DevMsg("CSoundEmitterSystemBase::GetParametersForSound:  sound %s has no wave or rndwave key!\n", pszName);
+		return 0;
+	}
+	if (internal->m_bMissingWave48 && params.soundname[0] != '!') {
+		char testfile[256];
+		const char *pch = params.soundname;
+		int i = 0;
+		do {
+			char c = *pch;
+			if (c == '*' || c == '?' || c == '!' || c == '#' || c == '@' || c == '>' || c == '<' || c == '^' || c == ')') {
+				pch++;
+				i++;
+			} else {
+				break;
+			}
+		} while (i < 2);
+		Q_snprintf(testfile, sizeof(testfile), "sound/%s", pch);
+		if (!filesystem->FileExists(testfile, 0)) {
+			static CSoundWarnTable s_warned(0, 0x20, 0);
+			char key[256];
+			Q_snprintf(key, sizeof(key), "%s:%s", pszName, params.soundname);
+			if (s_warned.sub_1013d3a0(key).m_Id == 0xffff) {
+				s_warned.sub_1013d520(key);
+				DevMsg("CSoundEmitterSystemBase::GetParametersForSound:  sound '%s' references wave '%s' which doesn't exist on disk!\n", pszName, params.soundname);
+				return 0;
+			}
+			return 0;
+		}
+	}
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012e940 size=0x28
 #include "CUnknown101b3730.h"
 // TARGET: CUnknown101b3730::sub_1012e940

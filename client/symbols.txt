@@ -7910,6 +7910,7 @@
 0x1012e530 func   ?sub_1012e530@CSoundEmitterSystemBase@@QAEPBDH@Z CSoundEmitterSystemBase::sub_1012e530
 0x1012e570 func   ?sub_1012e570@CUnknown1012e570@@QAEHXZ CUnknown1012e570::sub_1012e570
 0x1012e580 func   ?sub_1012e580@SndEmitter_1012e580@@QAEHPAV?$CUtlVector@USndE_1012e580@@V?$CUtlMemory@USndE_1012e580@@@@@@H@Z SndEmitter_1012e580::sub_1012e580
+0x1012e6d0 func   ?sub_1012e6d0@CSoundEmitterSystemBase@@QAEDPBDAAUCSoundParameters@@@Z CSoundEmitterSystemBase::sub_1012e6d0
 0x1012e940 func   ?sub_1012e940@CUnknown101b3730@@QAEPAXH@Z CUnknown101b3730::sub_1012e940
 0x1012e970 func   ?sub_1012e970@CSoundEmitterSystemBase@@QAEXPAXPBDH@Z CSoundEmitterSystemBase::sub_1012e970
 0x1012ea00 func   ?sub_1012ea00@CUnknown101b3830@@QAEXHPBD@Z CUnknown101b3830::sub_1012ea00
