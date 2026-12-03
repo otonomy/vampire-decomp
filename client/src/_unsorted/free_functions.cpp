@@ -133555,6 +133555,158 @@ int CUnknown101302f0::sub_101302f0(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10130310 size=0x258
+#include "CSoundEmitterSystemBase.h"
+#include "CUnknown101b6320.h"
+#include "CUnknown101b45b0.h"
+#include "CUtlRBTree232.h"
+#include "CUtlRBTreeFind232.h"
+#include "CUnknown101b7370.h"
+#include "UtlMem.h"
+#include "utlrbtree.h"
+
+__declspec(dllimport) void DevMsg(const char *pMsg, ...);
+__declspec(dllimport) void Plat_Free(void *);
+
+namespace block_10130310a {
+#pragma auto_inline(off)
+struct SesV : CSoundEmitterSystemBase { char sub_1012e510(int index); };
+char SesV::sub_1012e510(int index)
+{
+	if (index >= 0 && index < m_i64)
+	{
+		return 1;
+	}
+	return 0;
+}
+#pragma auto_inline(on)
+}
+
+struct SndVec8
+{
+	void *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	int m_Size;
+	void *m_pElements;
+
+	void sub_10130800();
+	__forceinline ~SndVec8()
+	{
+		sub_10130ef0((int *)this);
+		((UtlMem *)this)->sub_10130fd0();
+		m_pElements = m_pMemory;
+		if (m_nGrowSize != -1)
+		{
+			if (m_pMemory)
+			{
+				Plat_Free(m_pMemory);
+				m_pMemory = 0;
+			}
+			m_nAllocationCount = 0;
+		}
+	}
+};
+
+struct SndEntry
+{
+	char m_b0;
+	char m_b1;
+	char m_pad02[2];
+	int m_nScript;
+	int m_params[8];
+	SndVec8 m_vecA;
+	SndVec8 m_vecB;
+	char m_rest[0xd4 - 0x50];
+
+	SndEntry(const SndEntry &o) : m_b0(o.m_b0), m_b1(o.m_b1), m_nScript(o.m_nScript)
+	{
+		((CUnknown101b6320Params *)m_params)->sub_10133340(*(const CUnknown101b6320Params *)o.m_params);
+	}
+};
+
+struct SndRecTail { void sub_1012f530(); };
+struct SndRec
+{
+	unsigned short m_w0;
+	char m_pad02[2];
+	char m_b4;
+	char m_b5;
+	char m_pad06[2];
+	int m_i8;
+	char m_tail[0xcc];
+	void sub_101308d0();
+};
+
+struct SndDict
+{
+	CUtlRBTree232 m_tree;
+	CUnknown1024b2d0 m_strings;
+
+	unsigned short Symbol(const char *pszName)
+	{
+		CUnknown1024b2d0Id id;
+		return m_strings.sub_1013d520(&id, pszName)->m_id;
+	}
+};
+
+void sub_10131240(void *pDst, const void *pSrc);
+struct SndNode { char m_links[0x10]; SndRec m_data; };
+inline void CopyConstruct(SndRec *pMemory, const SndRec &src) { sub_10131240(pMemory, &src); }
+inline SndRec &SndElement(CUtlRBTree232 &t, int i) { return ((SndNode *)t.m_pElements)[i].m_data; }
+
+typedef CUtlRBTree<CSoundEmitterRecord, int> SndTree;
+
+void CSoundEmitterSystemBase::sub_10130310(const char *pszOld, const char *pszNew)
+{
+	if (!_strcmpi(pszOld, pszNew))
+		return;
+
+	int idx = sub_1012e3f0(pszOld);
+	if (!((block_10130310a::SesV *)this)->sub_1012e510(idx))
+	{
+		DevMsg("Can't rename %s, no such sound\n", pszOld);
+		return;
+	}
+	if (((block_10130310a::SesV *)this)->sub_1012e510(sub_1012e3f0(pszNew)))
+	{
+		DevMsg("Can't rename %s to %s, new name already in list\n", pszOld, pszNew);
+		return;
+	}
+
+	SndEntry entry(*(SndEntry *)((char *)m_i54 + 0x14 + idx * 0xe8));
+	SndDict *pDict = (SndDict *)&m_pfn50;
+	SndRec node;
+	node.sub_101308d0();
+	node.m_w0 = pDict->Symbol(pszOld);
+	int i = ((CUtlRBTreeFind232 *)pDict)->sub_10130df0(&node);
+	((SndRecTail *)&node.m_tail)->sub_1012f530();
+	if (i != -1)
+	{
+		((SndTree *)pDict)->sub_10131ad0(i);
+		((CUnknown101b7370 *)pDict)->sub_10131620(i);
+		pDict->m_tree.m_NumElements--;
+	}
+
+	node.m_w0 = 0xffff;
+	((CUnknown101b45b0 *)&node.m_b4)->sub_1012f490();
+	SndDict *pDict2 = (SndDict *)&m_pfn50;
+	node.m_w0 = pDict2->Symbol(pszNew);
+	int n;
+	{
+		struct { bool leftchild; int parent; } ins;
+		pDict2->m_tree.sub_10131140(&node, &ins.parent, &ins.leftchild);
+		n = pDict2->m_tree.sub_10131000(ins.parent, ins.leftchild);
+	}
+	CopyConstruct(&SndElement(pDict2->m_tree, n), node);
+	((CUnknown101b6320 *)&SndElement(pDict2->m_tree, n).m_b4)->sub_10130970(*(CUnknown101b6320 *)&entry);
+	((SndVec8 *)((char *)&node + 0x40))->sub_10130800();
+	((SndVec8 *)((char *)&node + 0x2c))->sub_10130800();
+
+	((char *)m_i9c)[entry.m_nScript * 0x82] = 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10130570 size=0x261
 #include "CSoundEmitterSystemBase.h"
 __declspec(dllimport) void DevMsg(const char *, ...);
