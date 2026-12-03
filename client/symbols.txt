@@ -7937,6 +7937,7 @@
 0x1012d820 func   ?sub_1012d820@@YAXXZ sub_1012d820
 0x1012d830 func   ?Purge@?$CUtlMemory@UCSoundScriptFile@CSoundEmitterSystemBase@@@@QAEXXZ CUtlMemory<CSoundEmitterSystemBase::CSoundScriptFile>::Purge
 0x1012d830 func   ?sub_1012d830@UtlMem@@QAEXXZ UtlMem::sub_1012d830
+0x1012d860 func   ??_ECSoundEmitterSystem@@WNM@AEPAXI@Z ??_ECSoundEmitterSystem@@WNM@AEPAXI@Z
 0x1012d870 func   ?sub_1012d870@CSoundEmitterSystemBase@@QAEPAV1@E@Z CSoundEmitterSystemBase::sub_1012d870
 0x1012d920 func   ?sub_1012d920@@YIPBDPAUSRange101b2100@@@Z sub_1012d920
 0x1012d970 func   ?sub_1012d970@@YAPBDM@Z sub_1012d970
