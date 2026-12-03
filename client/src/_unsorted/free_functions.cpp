@@ -21435,6 +21435,16 @@ void C_SteamJet::sub_10031d80()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10032170 size=0xb
+#include "C_SteamJet.h"
+
+// The vtable of C_SteamJet's base at +0x410 holds the this-adjusting thunk (this -= 0x410) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+C_SteamJet *pcd_emit_10032170(const C_SteamJet &other) { return new C_SteamJet(other); }
+
+// TARGET: ??_EC_SteamJet@@WEBA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x100321e0 size=0x12
 namespace lifted {
 extern char g_10225c30;
