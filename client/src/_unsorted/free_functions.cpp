@@ -123145,20 +123145,21 @@ struct P101223c0
     float m_f78;
     char m_unk7c[0x19f0 - 0x7c];
     float m_f19f0;
+    float GetTimeBase() const { return m_f19f0; }
+    float GetNextThink() const { return m_f78; }
 };
 
 // TARGET: sub_101223c0
-void __stdcall sub_101223c0(P101223c0 *player, double flDelta)
+void __stdcall sub_101223c0(P101223c0 *player, double frametime)
 {
-    float flTime = player->m_f78;
-    if (!(flTime <= 0.0) && !(player->m_f19f0 + flDelta < flTime))
-    {
-        if (flTime < *(volatile float *)&player->m_f19f0)
-            flTime = *(volatile float *)&player->m_f19f0;
-        gpGlobals->curtime = flTime;
-        player->m_f78 = 0;
-        player->v95();
-    }
+    float thinktime = player->GetNextThink();
+    if (thinktime <= 0.0 || player->GetTimeBase() + frametime < thinktime)
+        return;
+    if (thinktime < player->GetTimeBase())
+        thinktime = player->GetTimeBase();
+    gpGlobals->curtime = thinktime;
+    player->m_f78 = 0;
+    player->v95();
 }
 // END FUNCTION
 
