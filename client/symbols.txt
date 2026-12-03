@@ -4093,6 +4093,7 @@
 0x1008e2c0 func   ?sub_1008e2c0@CBitListFill@@QAEXPAUSeqHdr_8e2c0@@II@Z CBitListFill::sub_1008e2c0
 0x1008e370 func   ?sub_1008e370@CUnknown100c80d0@@QAEXPBIPBFPBX@Z CUnknown100c80d0::sub_1008e370
 0x1008e420 func   ?sub_1008e420@CUnknown100c81b0@@QAEXPBUCBitVecWords@@HPBUCBoneRecord@@PBUCStudioBoneCount@@@Z CUnknown100c81b0::sub_1008e420
+0x1008e4b0 func   ?InsertBefore@?$CUtlVector@PBDV?$CUtlMemory@PBD@@@@QAEHHABQBD@Z CUtlVector<char const *,CUtlMemory<char const *> >::InsertBefore
 0x1008e4b0 func   ?sub_1008e4b0@CUtlVector4@@QAEHHPBH@Z CUtlVector4::sub_1008e4b0
 0x1008e560 func   ?sub_1008e560@UtlMem@@QAEPAV1@HH@Z UtlMem::sub_1008e560
 0x1008e5a0 func   ?GrowVector@?$CUtlVector@HV?$CUtlMemory@H@@@@QAEXH@Z CUtlVector<int,CUtlMemory<int> >::GrowVector
