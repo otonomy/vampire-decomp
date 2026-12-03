@@ -6016,6 +6016,7 @@
 0x100dd6f0 func   ?sub_100dd6f0@@YAXABVVector@@000AAUmatrix3x4_t@@@Z sub_100dd6f0
 0x100dd790 func   ?sub_100dd790@@YAXPBVVector@@000PAM@Z sub_100dd790
 0x100dd830 func   ?sub_100dd830@@YA_NABUmatrix3x4_t@@0ABVVector@@1MPAUcplane_tV@@@Z sub_100dd830
+0x100de810 func   ?sub_100de810@@YA_NABVVector@@0000ABUcplane_t@@M@Z sub_100de810
 0x100df0f0 func   ?sub_100df0f0@@YA_NMMMMABVVector@@00M@Z sub_100df0f0
 0x100df190 func   ?sub_100df190@@YAXH@Z sub_100df190
 0x100df1c0 func   ??0ConCommandBase@@QAE@XZ ConCommandBase::ConCommandBase
