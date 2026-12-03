@@ -6330,6 +6330,7 @@
 0x100ec3a0 func   ?sub_100ec3a0@CGameMovement@@QAEHABVVector@@@Z CGameMovement::sub_100ec3a0
 0x100ec450 func   ?sub_100ec450@CGameMovement@@QAE_NXZ CGameMovement::sub_100ec450
 0x100ec660 func   ?sub_100ec660@CGameMovement@@QAEXPAVC_BaseEntity@@@Z CGameMovement::sub_100ec660
+0x100ec700 func   ?vfunc22@CGameMovement@@UAEXXZ CGameMovement::vfunc22
 0x100ecfb0 func   ?sub_100ecfb0@@YGMMM@Z sub_100ecfb0
 0x100ecfe0 func   ?sub_100ecfe0@CGameMovement@@QAEX_N@Z CGameMovement::sub_100ecfe0
 0x100ed190 func   ?sub_100ed190@CGameMovement@@QAEDXZ CGameMovement::sub_100ed190
