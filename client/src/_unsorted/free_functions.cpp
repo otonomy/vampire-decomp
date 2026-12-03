@@ -31105,6 +31105,16 @@ void sub_1004c520()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004c540 size=0xb
+#include "CAmmoCounter.h"
+
+// The vtable of CAmmoCounter's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CAmmoCounter *pcd_emit_1004c540(const CAmmoCounter &other) { return new CAmmoCounter(other); }
+
+// TARGET: ??_ECAmmoCounter@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1004c780 size=0x240
 #include "CBloodBar.h"
 extern int sub_100cd100();
