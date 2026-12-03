@@ -3501,6 +3501,7 @@
 0x10063c80 func   ?vfunc107@CTargeted@@UAE_NXZ CTargeted::vfunc107
 0x10063d40 func   ?vfunc112@CTargeted@@UAEXXZ CTargeted::vfunc112
 0x10064700 func   ?sub_10064700@@YGXPAVCHUDSprite@@HM@Z sub_10064700
+0x10064700 func   ?sub_10064700@CTargeted@@QAEXPAVCHUDSprite@@HM@Z CTargeted::sub_10064700
 0x100648c0 func   ?sub_100648c0@@YGXPAVCHUDSprite@@@Z sub_100648c0
 0x10064960 func   ?sub_10064960@@YGXPAVCHUDSprite@@H@Z sub_10064960
 0x10064a00 func   ?sub_10064a00@@YGXPAVCHUDSprite@@HHHH@Z sub_10064a00
