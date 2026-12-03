@@ -105806,6 +105806,81 @@ int CInput::sub_10102940()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10102a50 size=0x2ae
+#include "CInput.h"
+#include "CUserCmd.h"
+#include "ConVar.h"
+#include "C_BasePlayer.h"
+
+struct kbutton_t
+{
+	int down[2];
+	int state;
+};
+
+struct CPlayerView_100a2450
+{
+	int sub_100a2450();
+};
+
+extern kbutton_t g_104d3970;
+extern kbutton_t g_104d3748;
+extern kbutton_t g_104d3714;
+extern kbutton_t g_104d39a4;
+extern kbutton_t g_104d38a0;
+extern kbutton_t g_104d2e4c;
+extern ConVar *g_104df8ac;
+extern ConVar *g_104d39b4;
+
+void CInput::sub_10102a50(CUserCmd *cmd)
+{
+	if (vfunc26())
+	{
+		if (g_104d3970.state & 1)
+		{
+			float f1 = g_104df8ac->vfunc1() ? 0.0f : g_104df8ac->m_fValue;
+			cmd->sidemove += KeyState(&g_104d3748) * f1;
+			float f2 = g_104df8ac->vfunc1() ? 0.0f : g_104df8ac->m_fValue;
+			cmd->sidemove -= KeyState(&g_104d3714) * f2;
+		}
+		float f3 = g_104df8ac->vfunc1() ? 0.0f : g_104df8ac->m_fValue;
+		cmd->sidemove += KeyState(&g_104d39a4) * f3;
+		float f4 = g_104df8ac->vfunc1() ? 0.0f : g_104df8ac->m_fValue;
+		cmd->sidemove -= KeyState(&g_104d38a0) * f4;
+	}
+	else
+	{
+		C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+		if (pPlayer)
+		{
+			int i = sub_10102940();
+			if (i < 0)
+				return;
+			if (((CPlayerView_100a2450 *)pPlayer)->sub_100a2450() & 2)
+				cmd->sidemove += *(float *)((char *)pPlayer + i * 4 + 0x1970);
+			else if (KeyState(&g_104d2e4c) != 0.0f)
+				cmd->sidemove += *(float *)((char *)pPlayer + i * 4 + 0x1930);
+			else
+				cmd->sidemove += *(float *)((char *)pPlayer + i * 4 + 0x18f0);
+		}
+		else
+		{
+			if (g_104d3970.state & 1)
+			{
+				float f5 = g_104d39b4->vfunc1() ? 0.0f : g_104d39b4->m_fValue;
+				cmd->sidemove += KeyState(&g_104d3748) * f5;
+				float f6 = g_104d39b4->vfunc1() ? 0.0f : g_104d39b4->m_fValue;
+				cmd->sidemove -= KeyState(&g_104d3714) * f6;
+			}
+			float f7 = g_104d39b4->vfunc1() ? 0.0f : g_104d39b4->m_fValue;
+			cmd->sidemove += KeyState(&g_104d39a4) * f7;
+			float f8 = g_104d39b4->vfunc1() ? 0.0f : g_104d39b4->m_fValue;
+			cmd->sidemove -= KeyState(&g_104d38a0) * f8;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10102d00 size=0xef
 #include "CInput.h"
 #include "CUserCmd.h"
