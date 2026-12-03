@@ -195,6 +195,7 @@
 0x10004cc0 func   ??_EC_ParticleStorm@@WEBA@AEPAXI@Z ??_EC_ParticleStorm@@WEBA@AEPAXI@Z
 0x10004ce0 func   ?sub_10004ce0@Vector@@QAEXMM@Z Vector::sub_10004ce0
 0x10004d50 func   ?sub_10004d50@@YAMPBVVector@@@Z sub_10004d50
+0x10004d80 func   ??DVector@@QBE?AV0@M@Z ??DVector@@QBE?AV0@M@Z
 0x10004d80 func   ?sub_10004d80@Vector@@QBE?AV1@M@Z Vector::sub_10004d80
 0x10004dd0 func   ?vfunc1@IParticleEffect@@UAEXH@Z IParticleEffect::vfunc1
 0x10004de0 func   ?vfunc2@IParticleEffect@@UAEXXZ IParticleEffect::vfunc2
