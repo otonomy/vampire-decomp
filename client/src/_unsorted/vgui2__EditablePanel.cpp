@@ -23,6 +23,18 @@ vgui2::EditablePanel *pcd_emit_101b46c0(const vgui2::EditablePanel &other) { ret
 // TARGET: ??_GEditablePanel@vgui2@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x101b46e0 size=0x5e
+#include "vgui2__EditablePanel.h"
+#include "vgui2__BuildGroup.h"
+
+// TARGET: ??0EditablePanel@vgui2@@QAE@PAVPanel@1@PBDH@Z
+vgui2::EditablePanel::EditablePanel(vgui2::Panel *parent, const char *panelName, int hScheme) : Panel(parent, panelName, hScheme), m_NavGroup(this)
+{
+	m_p58 = new BuildGroup(this, this);
+	sub_101a9920(&m_i70, &m_i74);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b4740 size=0x32
 #include "vgui2__EditablePanel.h"
 #include "vgui2__BuildGroup.h"
