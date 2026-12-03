@@ -103,3 +103,13 @@ bool VMapScreenUI::vfunc9()
 	return CHudElement::sub_100f05b0() && m_b278;
 }
 // END FUNCTION
+
+// FUNCTION: 0x10188000 size=0x8
+#include "VMapScreenUI.h"
+
+// The vtable of VMapScreenUI's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of VMapScreenUI::Think; VC6 writes it
+// with the class's vtables, which `new` in a function nothing calls emits here
+VMapScreenUI *pcd_emit_10188000(const VMapScreenUI &other) { return new VMapScreenUI(other); }
+
+// TARGET: ?Think@VMapScreenUI@@WBA@AEXXZ
+// END FUNCTION
