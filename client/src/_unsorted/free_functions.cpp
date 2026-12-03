@@ -154061,6 +154061,579 @@ void CFeatList::sub_1014b870()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014bab0 size=0x1429
+#include <stdio.h>
+#include "CStatDefaultList.h"
+#include <string.h>
+#include <math.h>
+#include "CFeatList.h"
+#include "CStatDefaultList.h"
+#include "CSaveRestoreBlockSet.h"
+#include "engineclient.h"
+#include "Tier1.h"
+
+#pragma intrinsic(strlen, strcpy)
+
+extern void *(__cdecl *g_101e3100)(unsigned int);
+extern "C" __declspec(dllimport) void Msg(const char *pMsg, ...);
+extern "C" __declspec(dllimport) void Error(const char *pMsg, ...);
+extern void (*g_105e8514)(int, int, int, int);
+
+struct RulesKV
+{
+    virtual const char *GetName();
+    virtual void v1();
+    virtual RulesKV *FindKey(const char *pszName);
+    virtual RulesKV *GetNextKey();
+    virtual RulesKV *GetFirstSubKey();
+    virtual RulesKV *GetNextSubKey();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual int GetInt(const char *pszKey, int nDefault);
+    virtual float GetFloat(const char *pszKey, float flDefault);
+    virtual bool GetBool(const char *pszKey, bool bDefault);
+};
+
+struct RulesFileBase
+{
+    virtual void v0();
+    virtual void Release();
+};
+
+struct RulesFile : virtual RulesFileBase
+{
+    virtual void f0();
+    virtual void f1();
+    virtual RulesKV *FindKey(const char *pszName);
+};
+
+RulesFile *sub_101545c0(const char *pszPath, void *pFileSystem);
+
+struct GravityCVar
+{
+    virtual void v0();
+    virtual bool IsCommand();
+    char pad[0x24];
+    float m_fValue;
+};
+extern GravityCVar *g_104dfce4;
+
+struct FeatView
+{
+    void sub_1014aec0(RulesKV *pKV, CVDmgBlock16_t *pBlock);
+};
+
+struct FollowerVec
+{
+    CFeatFollower *m_pMemory;
+    int m_nAlloc;
+    int m_nGrow;
+    int m_nSize;
+    CFeatFollower *m_pElements;
+
+    void Grow(int num)
+    {
+        if (m_nGrow == -1)
+            return;
+        int req = m_nAlloc + num;
+        while (m_nAlloc < req)
+        {
+            if (m_nAlloc)
+            {
+                if (m_nGrow)
+                    m_nAlloc += m_nGrow;
+                else
+                    m_nAlloc += m_nAlloc;
+            }
+            else
+                m_nAlloc = 1;
+        }
+        if (m_pMemory)
+            m_pMemory = (CFeatFollower *)g_101e3104(m_pMemory, m_nAlloc * sizeof(CFeatFollower));
+        else
+            m_pMemory = (CFeatFollower *)g_101e3100(m_nAlloc * sizeof(CFeatFollower));
+    }
+    int AddToTail(const CFeatFollower &src)
+    {
+        int elem = m_nSize;
+        if (m_nSize + 1 > m_nAlloc)
+            Grow(m_nSize + 1 - m_nAlloc);
+        m_nSize++;
+        m_pElements = m_pMemory;
+        int n = m_nSize - elem - 1;
+        if (n > 0)
+            memmove(&m_pMemory[elem + 1], &m_pMemory[elem], n * sizeof(CFeatFollower));
+        CFeatFollower *p = &m_pMemory[elem];
+        if (p)
+            *p = src;
+        return elem;
+    }
+};
+
+extern CStatDefaultList g_105f985c;
+
+#define JUMP_TABLE(name, arr) \
+            pSub = pJump->FindKey(name); \
+            if (pSub) \
+            { \
+                for (i = 0; i < 10; i++) \
+                { \
+                    sprintf(szKey, "%d", i + 1); \
+                    arr[i] = pSub->GetFloat(szKey, 1.0f); \
+                } \
+            } \
+            else \
+                Msg("Unable to load VFeat Rules data for Jumping: %s\n", szPath);
+
+namespace block_1014bab0 {
+#pragma auto_inline(off)
+
+struct CUnknown101461c0
+{
+	int sub_101461c0(const char *pszName);	// the weighting table's index of the name
+};
+
+extern CUnknown101461c0 g_105e792c;
+const char *sub_1015fb60(const char *pszText);
+
+// a feat record (VtMB's CVFeat_t): the blocks of its numbered "Base", "Automatic" and "Display2nd" keys
+struct CVFeat_t
+{
+	int m_unk00[6];
+	int m_nMaxValue;	// 0x18
+	int m_nBase;	// 0x1c
+	CVDmgBlock16_t *m_pBase;	// 0x20
+	int m_nAutomatic;	// 0x24
+	CVDmgBlock16_t *m_pAutomatic;	// 0x28
+	int m_nDisplay2nd;	// 0x2c
+	CVDmgBlock16_t *m_pDisplay2nd;	// 0x30
+	int m_nPCWeighting;	// 0x34
+	int m_nNPCWeighting;	// 0x38
+
+	void sub_1014aec0(CVTraitKV *pKV, CVDmgBlock16_t *pBlock);
+};
+
+void CVFeat_t::sub_1014aec0(CVTraitKV *pKV, CVDmgBlock16_t *pBlock)
+{
+	char szKey[128];
+	int i;
+
+	if (pKV)
+	{
+		m_nMaxValue = pKV->GetInt("MaxValue", 10);
+
+		sprintf(szKey, "Base%d", m_nBase);
+		while (pKV->v6(szKey))
+			sprintf(szKey, "Base%d", ++m_nBase);
+		if (m_nBase > 0)
+		{
+			m_pBase = new CVDmgBlock16_t[m_nBase];
+			for (i = 0; i < m_nBase; i++)
+			{
+				sprintf(szKey, "Base%d", i);
+				m_pBase[i].sub_101608a0(sub_1015fb60(pKV->GetString(szKey, "")));
+			}
+		}
+
+		sprintf(szKey, "Automatic%d", m_nAutomatic);
+		while (pKV->v6(szKey))
+			sprintf(szKey, "Automatic%d", ++m_nAutomatic);
+		if (m_nAutomatic > 0)
+		{
+			m_pAutomatic = new CVDmgBlock16_t[m_nAutomatic];
+			for (i = 0; i < m_nAutomatic; i++)
+			{
+				sprintf(szKey, "Automatic%d", i);
+				m_pAutomatic[i].sub_101608a0(sub_1015fb60(pKV->GetString(szKey, "")));
+			}
+		}
+
+		sprintf(szKey, "Display2nd%d", m_nDisplay2nd);
+		while (pKV->v6(szKey))
+			sprintf(szKey, "Display2nd%d", ++m_nDisplay2nd);
+		if (m_nDisplay2nd > 0)
+		{
+			m_pDisplay2nd = new CVDmgBlock16_t[m_nDisplay2nd];
+			for (i = 0; i < m_nDisplay2nd; i++)
+			{
+				sprintf(szKey, "Display2nd%d", i);
+				m_pDisplay2nd[i].sub_101608a0(sub_1015fb60(pKV->GetString(szKey, "")));
+			}
+		}
+
+		m_nPCWeighting = g_105e792c.sub_101461c0(pKV->GetString("PCWeighting", ""));
+		m_nNPCWeighting = g_105e792c.sub_101461c0(pKV->GetString("NPCWeighting", ""));
+		g_105f985c.sub_101604b0(pKV, 0);
+	}
+	else
+	{
+		Msg("Unable to load VFeat data\n");
+	}
+}
+#pragma auto_inline(on)
+}
+// TARGET: ?sub_1014bab0@CFeatList@@QAEXXZ
+void CFeatList::sub_1014bab0()
+{
+    char szPath[128];
+    char szKey[64];
+    int i;
+
+    sprintf(szPath, "%s%s.txt", "vdata\\system\\", "feats");
+    RulesFile *pFile = sub_101545c0(szPath, filesystem);
+    if (pFile)
+    {
+        RulesKV *pFeat = pFile->FindKey("Feats");
+        if (m_nCount > 0)
+        {
+            CVDmgBlock16_t block;
+            pFeat = pFeat->FindKey("Feat");
+            for (i = 0; i < m_nCount; i++)
+            {
+                block.sub_10160690(4, i);
+                ((block_1014bab0::CVFeat_t *)m_ppData[i])->sub_1014aec0((CVTraitKV *)pFeat, &block);
+                pFeat = pFeat->GetNextKey();
+            }
+        }
+        pFile->Release();
+    }
+    else
+    {
+        Msg("Unable to open [%s] data file for: Feats\n", szPath);
+    }
+
+    sprintf(szPath, "%s%s.txt", "vdata\\system\\", "rules");
+    RulesFile *pRules = sub_101545c0(szPath, filesystem);
+    if (pRules)
+    {
+        RulesKV *p1 = pRules->FindKey("Tables");
+        if (p1)
+            g_105f985c.sub_101604b0((CVTraitKV *)p1, 0);
+
+        m_nFrenzyDmg = 57;
+        m_nFrenzyAggrDmg = 29;
+        m_flFrenzySuccessCoolDown = 190.0f;
+        m_flFrenzyFailureCoolDown = 120.0f;
+        m_nFrenzyBloodPoolMinPenalty = 5;
+        m_nFrenzyDefaultDifficulty = 5;
+        m_nFrenzyBloodPoolMinForHunger = 3;
+        m_nFrenzyHungerDifficulty = 5;
+        RulesKV *p2 = pRules->FindKey("VampFrenzy_Info");
+        if (p2)
+        {
+            m_nFrenzyDmg = p2->GetInt("Dmg_Amount", m_nFrenzyDmg);
+            m_nFrenzyAggrDmg = p2->GetInt("AggrDmg_Amount", m_nFrenzyAggrDmg);
+            m_flFrenzySuccessCoolDown = p2->GetFloat("Success_CoolDown_Time", m_flFrenzySuccessCoolDown);
+            m_flFrenzyFailureCoolDown = p2->GetFloat("Failure_CoolDown_Time", m_flFrenzyFailureCoolDown);
+            m_nFrenzyBloodPoolMinPenalty = p2->GetInt("BloodPool_Min_Penalty", m_nFrenzyBloodPoolMinPenalty);
+            m_nFrenzyDefaultDifficulty = p2->GetInt("Default_Difficulty", m_nFrenzyDefaultDifficulty);
+            m_nFrenzyBloodPoolMinForHunger = p2->GetInt("BloodPool_Min_For_Hunger", m_nFrenzyBloodPoolMinForHunger);
+            m_nFrenzyHungerDifficulty = p2->GetInt("Hunger_Difficulty", m_nFrenzyHungerDifficulty);
+        }
+
+        m_nSoakDifficultyPC = 5;
+        m_nSoakDifficultyNPC = 6;
+        m_nDefenseDifficultyPC = 5;
+        m_nDefenseDifficultyNPC = 6;
+        RulesKV *p3 = pRules->FindKey("Damage_Info");
+        if (p3)
+        {
+            m_nSoakDifficultyPC = p3->GetInt("Soak_Difficulty_PC", m_nSoakDifficultyPC);
+            m_nSoakDifficultyNPC = p3->GetInt("Soak_Difficulty_NPC", m_nSoakDifficultyNPC);
+            m_nDefenseDifficultyPC = p3->GetInt("Defense_Difficulty_PC", m_nDefenseDifficultyPC);
+            m_nDefenseDifficultyNPC = p3->GetInt("Defense_Difficulty_NPC", m_nDefenseDifficultyNPC);
+        }
+
+        for (i = 0; i < 5; i++)
+            m_nObfStealthAtkBonus[i] = 200;
+        m_flObfBrokeResetDelay = 1.0f;
+        m_nStealthMeterFudgePercent = 14;
+        m_flMoveBreakStandStillDelay = 0.01f;
+        RulesKV *pObf = pRules->FindKey("Obfuscate_Info");
+        if (pObf)
+        {
+            int *pBonus = m_nObfStealthAtkBonus;
+            for (i = 0; i < 5; i++)
+            {
+                sprintf(szKey, "Obf_StealthAtk_Bonus_Percent%d", i + 1);
+                *pBonus = pObf->GetInt(szKey, *pBonus);
+                pBonus++;
+            }
+            m_flObfBrokeResetDelay = pObf->GetFloat("Obf_Broke_Reset_Delay", m_flObfBrokeResetDelay);
+            m_nStealthMeterFudgePercent = pObf->GetInt("StealthMeter_FudgePercent", m_nStealthMeterFudgePercent);
+            m_flMoveBreakStandStillDelay = pObf->GetFloat("Move_BreakStandStillEffects_Delay", m_flMoveBreakStandStillDelay);
+        }
+        m_nStealthMeterFudgePercent += 100;
+
+        m_nOccultRegenKillCount = 1;
+        m_nOccultRegenMaxBlood = 10;
+        RulesKV *p4 = pRules->FindKey("Occult_Info");
+        if (p4)
+        {
+            m_nOccultRegenKillCount = p4->GetInt("Occult_Regen_Kill_Count", m_nOccultRegenKillCount);
+            m_nOccultRegenMaxBlood = p4->GetInt("Occult_Regen_Max_Blood", m_nOccultRegenMaxBlood);
+        }
+
+        m_flPotenceShakeAmplitude = 25.0f;
+        m_flPotenceShakeFrequency = 150.0f;
+        m_flPotenceShakeDuration = 1.0f;
+        m_nPotenceShakeRadius = 750;
+        RulesKV *p5 = pRules->FindKey("Discipline_Info");
+        if (p5)
+        {
+            RulesKV *pShake = p5->FindKey("Potence_ScreenShake");
+            if (pShake)
+            {
+                m_flPotenceShakeAmplitude = pShake->GetFloat("Amplitude", m_flPotenceShakeAmplitude);
+                m_flPotenceShakeFrequency = pShake->GetFloat("Frequency", m_flPotenceShakeFrequency);
+                m_flPotenceShakeDuration = pShake->GetFloat("Duration", m_flPotenceShakeDuration);
+                m_nPotenceShakeRadius = pShake->GetInt("Radius", m_nPotenceShakeRadius);
+            }
+        }
+
+        m_nHealAggravatedDelayPercent = 200;
+        RulesKV *p6 = pRules->FindKey("VampHeal_Info");
+        if (p6)
+        {
+            m_flHealRate = p6->GetFloat("Rate", 1.5f);
+            m_nHealPercent = p6->GetInt("Percent", 5);
+            m_nHealPercentOf = 0;
+            p6->GetBool("Percent_Is_Of_Max_Health", false);
+            if (p6->GetBool("Percent_Is_Of_Max_Health", false))
+                m_nHealPercentOf = 0;
+            else if (p6->GetBool("Percent_Is_Of_Cur_Health", false))
+                m_nHealPercentOf = 1;
+            else if (p6->GetBool("Percent_Is_Of_Cur_Damage", false))
+                m_nHealPercentOf = 2;
+            m_nHealAggravatedDelayPercent = p6->GetInt("Aggravated_Heal_Delay_Percent", m_nHealAggravatedDelayPercent);
+            RulesKV *p7 = p6->FindKey("VampFeedingHeal_Info");
+            if (p7)
+            {
+                m_bFeedingHealUsesRatio = p7->GetBool("UsesRatio", false);
+                m_nFeedingHealBloodToHealthRatio = p7->GetInt("BloodToHealthRatio", 0);
+            }
+        }
+
+        RulesKV *p8 = pRules->FindKey("Ladder");
+        if (p8)
+        {
+            m_flLadderClimbSpeedVertical = p8->GetFloat("LadderClimbSpeedVertical", 150.0f);
+            m_flLadderClimbSpeedHorizontal = p8->GetFloat("LadderClimbSpeedHorizontal", 75.0f);
+        }
+
+        RulesKV *p9 = pRules->FindKey("Knockbacks");
+        if (p9)
+            m_flKnockbackPreventTime = p9->GetFloat("KnockbackPreventTime", 5.0f);
+
+        RulesKV *pJump = pRules->FindKey("Jumping");
+        if (pJump)
+        {
+            m_flBaseJumpVelocity = pJump->GetFloat("BaseJumpVelocity", 270.0f);
+            m_flJumpGravityMultiplier = pJump->GetFloat("JumpGravityMultiplier", 1.0f);
+            m_flJumpHoldTime = pJump->GetFloat("JumpHoldTime", 3.4f);
+            m_flSafeFallDist = pJump->GetFloat("SafeFallDist", 240.0f);
+            m_flFallDistPerDmg = pJump->GetFloat("FallDistPerDmg", 120.0f);
+            m_flSupernaturalFallDist = pJump->GetFloat("SupernaturalFallDist", 1200.0f);
+            m_flSafeFallSpeed = sqrt((g_104dfce4->IsCommand() ? 0.0f : g_104dfce4->m_fValue) * m_flSafeFallDist * 2);
+            m_flSupernaturalFallSpeed = sqrt((g_104dfce4->IsCommand() ? 0.0f : g_104dfce4->m_fValue) * m_flSupernaturalFallDist * 2);
+
+            RulesKV *pSub;
+            JUMP_TABLE("Vertical", m_flJumpVertical)
+            JUMP_TABLE("Horizontal", m_flJumpHorizontal)
+            JUMP_TABLE("HorizontalUndo", m_flJumpHorizontalUndo)
+            JUMP_TABLE("Gravity", m_flJumpGravity)
+            JUMP_TABLE("JumpDuration", m_flJumpDuration)
+        }
+
+        RulesKV *pAnimal = pRules->FindKey("Animal_Friendship");
+        for (int iLevel = 0; iLevel < 10; iLevel++)
+        {
+            sprintf(szKey, "%d", iLevel);
+            RulesKV *pLevel = pAnimal->FindKey(szKey);
+            if (pLevel)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    sprintf(szKey, "%d", j);
+                    m_nAnimalFriendship[iLevel][j] = pLevel->GetInt(szKey, 0);
+                }
+            }
+            else
+                Msg("Unable to load VFeat Rules data for Animal_Friendship: %s\n", szPath);
+        }
+
+        RulesKV *pHand = pRules->FindKey("Physics_Hand");
+        int nMin = pHand->GetInt("Hand_Min_Distance", 24);
+        int nInitial = pHand->GetInt("Hand_Initial_Distance", 80);
+        int nHold = pHand->GetInt("Hand_Hold_Distance", 80);
+        int nDamping = pHand->GetInt("Hand_Damping", 500);
+        if (g_105e8514)
+            g_105e8514(nMin, nInitial, nHold, nDamping);
+        for (i = 1; i <= 10; i++)
+        {
+            sprintf(szKey, "Strength_%d", i);
+            RulesKV *pS = pHand->FindKey(szKey);
+            if (pS)
+            {
+                CFeatHandStrength *pStr = &m_HandStrength[i - 1];
+                pStr->m_nMass = pS->GetInt("mass", 200);
+                pStr->m_nVel = pS->GetInt("vel", 400);
+                pStr->m_flForce = pS->GetFloat("force", 500000.0f);
+                pStr->m_nTorque = pS->GetInt("torque", 100);
+                pStr->m_nGlueRadius = pS->GetInt("glueradius", 128);
+                pStr->m_flEncumbranceMod = (float)pS->GetInt("encumbranceMod", 50);
+            }
+            else
+                Msg("Unable to load VFeat Rules data for Physics_Hand: %s\n", szPath);
+        }
+
+        RulesKV *p10 = pRules->FindKey("Zombie_Grapple_Info");
+        if (p10)
+        {
+            m_flLungeDistanceMin = p10->GetFloat("LungeDistanceMin", 98.0f);
+            m_flLungeDistanceMax = p10->GetFloat("LungeDistanceMax", 160.0f);
+            m_flLungeTimeMin = p10->GetFloat("LungeTimeMin", 3.6f);
+            m_flLungeTimeMax = p10->GetFloat("LungeTimeMax", 3.6f);
+            m_flGrappleDistanceMax = p10->GetFloat("GrappleDistanceMax", 64.0f);
+            m_nGrapplePercent = p10->GetInt("Percent", 2);
+            m_flGrappleDamageTimeInitial = p10->GetFloat("DamageTimeInitial", 1.3f);
+            m_flGrappleDamageTimeStep = p10->GetFloat("DamageTimeStep", 0.2f);
+            m_nGrappleDamagePerTick = p10->GetInt("DamagePerTick", 1);
+            m_flGrappleBreakTime = p10->GetFloat("BreakTime", 9.0f);
+            m_flGrappleBreakTimeSub = p10->GetFloat("BreakTimeSub", 0.3f);
+            m_flGrappleDelayInitial = p10->GetFloat("DelayInitial", 20.0f);
+            m_flGrappleDelayBetween = p10->GetFloat("DelayBetween", 20.0f);
+        }
+
+        RulesKV *p11 = pRules->FindKey("Npc_Combat_Info");
+        if (p11)
+        {
+            m_flFreeKnowledgeDuration = p11->GetFloat("FreeKnowledgeDuration", 0.25f);
+            m_flOccludedDelayNormal = p11->GetFloat("OccludedDelayNormal", 0.5f);
+            m_flOccludedDelayCover = p11->GetFloat("OccludedDelayCover", 5.0f);
+        }
+
+        FollowerVec *pFollowers = (FollowerVec *)&m_Followers;
+        pFollowers->m_nGrow = 16;
+        int nFollowers = 0;
+        CFeatFollower info;
+        RulesKV *p12 = pRules->FindKey("Npc_Follower_Info");
+        if (p12)
+        {
+            for (RulesKV *pFol = p12->GetFirstSubKey(); pFol; pFol = pFol->GetNextSubKey())
+            {
+                const char *pszName = pFol->GetName();
+                if (strlen(pszName) >= 32)
+                {
+                    Error("Rules.txt - Npc_Follower_Info - Name (%s) is too long (longer than %d characters).\n", pszName, 31);
+                    continue;
+                }
+                { char *d = info.m_szName; const char *s = pszName; while ((*d++ = *s++) != 0) ; }
+                info.m_flDistanceBackaway = pFol->GetFloat("DistanceBackaway", 64.0f);
+                info.m_flDistanceWalkTo = pFol->GetFloat("DistanceWalkTo", 160.0f);
+                info.m_flDistanceRunTo = pFol->GetFloat("DistanceRunTo", 320.0f);
+                pFollowers->AddToTail(info);
+                nFollowers++;
+            }
+        }
+        if (!nFollowers)
+        {
+            strcpy(info.m_szName, "Default");
+            info.m_flDistanceBackaway = 64.0f;
+            info.m_flDistanceWalkTo = 160.0f;
+            info.m_flDistanceRunTo = 320.0f;
+            pFollowers->AddToTail(info);
+        }
+
+        RulesKV *pMing = pRules->FindKey("Ming_Xiao_Info");
+        if (pMing)
+        {
+            RulesKV *p13 = pMing->FindKey("General");
+            if (p13)
+            {
+                m_flMing[0] = p13->GetFloat("TentacleHPInitial", 200.0f);
+                m_flMing[1] = p13->GetFloat("TentacleHPRegrown", 160.0f);
+                *(int *)&m_flMing[2] = p13->GetInt("ThrowChance", 60);
+                m_flMing[3] = p13->GetFloat("ChargeResetTimeNormal", 10.0f);
+                m_flMing[4] = p13->GetFloat("ChargeResetTimeDesperate", 10.0f);
+                m_flMing[5] = p13->GetFloat("ProxySpeedXGeneral", 1.4f);
+                m_flMing[6] = p13->GetFloat("ProxySpeedXAttack", 2.0f);
+                m_flMing[7] = p13->GetFloat("ProxySpeedXMovement", 2.0f);
+                m_flMing[8] = p13->GetFloat("ProxySpitAttackTime", 16.0f);
+                m_flMing[9] = p13->GetFloat("NohitDamageDivide", 4.0f);
+                m_flMing[10] = p13->GetFloat("MeleeDamageScalar", 2.0f);
+                *(int *)&m_flMing[11] = p13->GetInt("MeleeTentacleHitPercent", 20);
+                m_flMing[12] = p13->GetFloat("FrontAttackTimeLongRange", 8.0f);
+                m_flMing[13] = p13->GetFloat("FrontAttackTimeMediumRange", 5.0f);
+                m_flMing[14] = p13->GetFloat("FrontAttackTimeShortRange", 8.0f);
+                m_flMing[15] = p13->GetFloat("MiddleAttackTimeMediumRange", 4.0f);
+                m_flMing[16] = p13->GetFloat("MiddleAttackTimeShortRange", 1.5f);
+                m_flMing[17] = p13->GetFloat("TurnSpeedNormal", 6.0f);
+                m_flMing[18] = p13->GetFloat("TurnSpeedAttack", 2.0f);
+            }
+            else
+                Error("Rules.txt - Ming_Xiao_Info - Is missing TentacleCountDependent section\n");
+
+            RulesKV *p14 = pMing->FindKey("TentacleCountDependent");
+            if (p14)
+            {
+                m_flMing[19] = p14->GetFloat("MingXiaoSpeedXGeneralBase", 1.0f);
+                m_flMing[20] = p14->GetFloat("MingXiaoSpeedXGeneralDelta", 0.0f);
+                m_flMing[21] = p14->GetFloat("MingXiaoSpeedXAttackBase", 1.4f);
+                m_flMing[22] = p14->GetFloat("MingXiaoSpeedXAttackDelta", 0.05f);
+                m_flMing[23] = p14->GetFloat("MingXiaoSpeedXMovementBase", 1.6f);
+                m_flMing[24] = p14->GetFloat("MingXiaoSpeedXMovementDelta", 0.05f);
+                m_flMing[25] = p14->GetFloat("ProxyRespawnTimeBase", 6.0f);
+                m_flMing[26] = p14->GetFloat("ProxyRespawnTimeDelta", -1.0f);
+                m_flMing[27] = p14->GetFloat("SpitAttackTimeBase", 15.0f);
+                m_flMing[28] = p14->GetFloat("SpitAttackTimeDelta", -1.0f);
+                m_flMing[29] = p14->GetFloat("AttackTimeScalarBase", 1.0f);
+                m_flMing[30] = p14->GetFloat("AttackTimeScalarDelta", -0.2f);
+                m_flMing[31] = p14->GetFloat("ThrowAttackTimeFarBase", 16.0f);
+                m_flMing[32] = p14->GetFloat("ThrowAttackTimeFarDelta", -3.0f);
+                m_flMing[33] = p14->GetFloat("ThrowAttackTimeNearBase", 30.0f);
+                m_flMing[34] = p14->GetFloat("ThrowAttackTimeNearDelta", -7.0f);
+            }
+            else
+                Error("Rules.txt - Ming_Xiao_Info - Is missing TentacleCountDependent section\n");
+        }
+        else
+            Error("Rules.txt - Ming_Xiao_Info - Is missing\n");
+
+        RulesKV *p15 = pRules->FindKey("Melee_Reactions");
+        if (p15)
+        {
+            m_flMeleeReactions[0] = p15->GetFloat("SuccessesForAttackerBlockedMajor", -3.0f);
+            m_flMeleeReactions[1] = p15->GetFloat("SuccessesForAttackerBlocked", 0.0f);
+            m_flMeleeReactions[2] = p15->GetFloat("SuccessesForDefenderDodgeAttack", -4.0f);
+            m_flMeleeReactions[3] = p15->GetFloat("SuccessesForDefenderDodge", -2.0f);
+            m_flMeleeReactions[4] = p15->GetFloat("SuccessesForDefenderBlock", 0.0f);
+            m_flMeleeReactions[5] = p15->GetFloat("SuccessesForDefenderBlockStagger", 2.0f);
+        }
+
+        pRules->Release();
+    }
+    else
+    {
+        Msg("Unable to open [%s] data file for: Feats\n", szPath);
+    }
+}
+
+/* judged with these header patches (not saved):
+[
+ {
+  "path": "CFeatList.h",
+  "old": "#pragma once\n\nclass CFeatList\n{",
+  "new": "#pragma once\n\n// one record of the rules' Npc_Follower_Info section (44 bytes)\nstruct CFeatFollower\n{\n\tchar m_szName[32];\n\tfloat m_flDistanceBackaway;\n\tfloat m_flDistanceWalkTo;\n\tfloat m_flDistanceRunTo;\n};\n\n// the CUtlVector of CFeatFollower records at +0x2a8 (memory, allocation count, grow size, size, element pointer)\nstruct CFeatFollowerList\n{\n\tCFeatFollower *m_pMemory;\n\tint m_nAllocationCount;\n\tint m_nGrowSize;\n\tint m_nSize;\n\tCFeatFollower *m_pElements;\n};\n\n// one Physics_Hand Strength_<n> record (24 bytes)\nstruct CFeatHandStrength\n{\n\tint m_nMass;\n\tint m_nVel;\n\tfloat m_flForce;\n\tint m_nTorque;\n\tint m_nGlueRadius;\n\tfloat m_flEncumbranceMod;\n};\n\nclass CFeatList\n{"
+ },
+ {
+  "path": "CFeatList.h",
+  "old": "\tvoid sub_1014b870();",
+  "new": "\tfloat m_flJumpVertical[10];\t// 0x20\n\tfloat m_flJumpHorizontal[10];\t// 0x48\n\tfloat m_flJumpGravity[10];\t// 0x70\n\tfloat m_flJumpDuration[10];\t// 0x98\n\tfloat m_flJumpHorizontalUndo[10];\t// 0xc0\n\tint m_nAnimalFriendship[10][3];\t// 0xe8\n\tCFeatHandStrength m_HandStrength[10];\t// 0x160\n\tfloat m_flLungeDistanceMin;\t// 0x250\n\tfloat m_flLungeDistanceMax;\n\tfloat m_flLungeTimeMin;\n\tfloat m_flLungeTimeMax;\n\tfloat m_flGrappleDistanceMax;\n\tint m_nGrapplePercent;\n\tfloat m_flGrappleDamageTimeInitial;\n\tfloat m_flGrappleDamageTimeStep;\n\tint m_nGrappleDamagePerTick;\n\tfloat m_flGrappleBreakTime;\n\tfloat m_flGrappleBreakTimeSub;\n\tfloat m_flGrappleDelayInitial;\n\tfloat m_flGrappleDelayBetween;\n\tfloat m_flFreeKnowledgeDuration;\t// 0x284\n\tfloat m_flOccludedDelayNormal;\n\tfloat m_flOccludedDelayCover;\n\tfloat m_flMeleeReactions[6];\t// 0x290\n\tCFeatFollowerList m_Followers;\t// 0x2a8\n\tfloat m_flMing[35];\t// 0x2bc ([2] and [11] hold ints)\n\tint m_nFrenzyDmg;\t// 0x348\n\tint m_nFrenzyAggrDmg;\n\tfloat m_flFrenzySuccessCoolDown;\n\tfloat m_flFrenzyFailureCoolDown;\n\tint m_nFrenzyBloodPoolMinPenalty;\n\tint m_nFrenzyDefaultDifficulty;\n\tint m_nFrenzyBloodPoolMinForHunger;\n\tint m_nFrenzyHungerDifficulty;\n\tint m_nSoakDifficultyPC;\t// 0x368\n\tint m_nSoakDifficultyNPC;\n\tint m_nDefenseDifficultyPC;\n\tint m_nDefenseDifficultyNPC;\n\tint m_nObfStealthAtkBonus[5];\t// 0x378\n\tfloat m_flObfBrokeResetDelay;\t// 0x38c\n\tint m_nStealthMeterFudgePercent;\t// 0x390\n\tfloat m_flMoveBreakStandStillDelay;\t// 0x394\n\tint m_nOccultRegenKillCount;\t// 0x398\n\tint m_nOccultRegenMaxBlood;\n\tfloat m_flPotenceShakeAmplitude;\t// 0x3a0\n\tfloat m_flPotenceShakeFrequency;\n\tfloat m_flPotenceShakeDuration;\n\tint m_nPotenceShakeRadius;\n\tfloat m_flHealRate;\t// 0x3b0\n\tint m_nHealPercent;\n\tint m_nHealPercentOf;\n\tint m_nHealAggravatedDelayPercent;\n\tbool m_bFeedingHealUsesRatio;\t// 0x3c0\n\tint m_nFeedingHealBloodToHealthRatio;\n\tfloat m_flBaseJumpVelocity;\t// 0x3c8\n\tfloat m_flJumpGravityMultiplier;\n\tfloat m_flJumpHoldTime;\n\tfloat m_flLadderClimbSpeedVertical;\t// 0x3d4\n\tfloat m_flLadderClimbSpeedHorizontal;\n\tfloat m_flKnockbackPreventTime;\t// 0x3dc\n\tfloat m_flSafeFallDist;\t// 0x3e0\n\tfloat m_flFallDistPerDmg;\n\tfloat m_flSupernaturalFallDist;\n\tfloat m_flSafeFallSpeed;\t// 0x3ec\n\tfloat m_flSupernaturalFallSpeed;\t// 0x3f0\n\n\tvoid sub_1014b870();\n\tvoid sub_1014bab0();"
+ }
+]
+*/
+// END FUNCTION
+
 // FUNCTION: 0x1014cee0 size=0x8e
 #include "CUnknown101e7c50.h"
 
