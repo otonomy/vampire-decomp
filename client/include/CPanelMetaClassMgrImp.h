@@ -34,6 +34,15 @@ struct CPanelDict
 		search.m_Key = m_SymbolTable.sub_1013d520(pName);
 		return m_Elements.Find(search);
 	}
+	// CUtlDict<T, I>::Insert of the 2003 tree
+	unsigned short Insert(const char *pName, const T &element)
+	{
+		Elem_t elem;
+		elem.m_Key = m_SymbolTable.sub_1013d520(pName);
+		unsigned short idx = m_Elements.Insert(elem);
+		m_Elements[idx].m_Data = element;
+		return idx;
+	}
 };
 
 struct MetaClassDict_t
