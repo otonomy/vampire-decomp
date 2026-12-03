@@ -4,6 +4,8 @@
 #include "CDefaultClientRenderable.h"
 #include "BoneVec48.h"
 #include "CUtlVector72.h"
+#include "Vector.h"
+#include "QAngle.h"
 
 // the bone accessor at +0x44 (studio header, bone matrices): one Init stores both (the bones argument is read first)
 struct CGUIBoneAccessor
@@ -36,8 +38,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     int m_unk08;
     int m_nSequence;
     unsigned short m_hModelInstance; short m_unk12;	// 0x10
-    int m_unk14; int m_unk18; int m_unk1c;
-    int m_unk20; int m_unk24; int m_unk28;
+    Vector m_vec14;	// 0x14 (render origin)
+    QAngle m_ang20;	// 0x20 (render angles)
     void *m_pModel;
     float m_flCycle;
     int m_unk34; int m_unk38;
