@@ -19334,3 +19334,4 @@
 0x104a0d50 data   ?g_pLocalPlayer@@3PAVC_BasePlayer@@A g_pLocalPlayer
 0x104cfe38 data   ?gHUD@@3VCHud@@A gHUD
 0x105e5d8c data   ?s_Sentinel@?1??Links@?$CUtlRBTree@UCUnknown10249fc0_Entry@@G@@QBEABULinks_t@2@G@Z@4U32@A ?s_Sentinel@?1??Links@?$CUtlRBTree@UCUnknown10249fc0_Entry@@G@@QBEABULinks_t@2@G@Z@4U32@A
+0x10680e8d data   ??_B?1??Links@?$CUtlRBTree@UCUnknown10249fc0_Entry@@G@@QBEABULinks_t@1@G@Z@51 ??_B?1??Links@?$CUtlRBTree@UCUnknown10249fc0_Entry@@G@@QBEABULinks_t@1@G@Z@51
