@@ -836,7 +836,7 @@ public:
 	virtual void vfunc14();
 	virtual void vfunc15();
 	virtual void vfunc16();
-	virtual void vfunc17();
+	virtual Vector vfunc17(const void *pCollide, const Vector &collideOrigin, const QAngle &collideAngles, const Vector &direction);	// slot 17: CollideGetExtent (101197d0)
 	virtual void vfunc18(Vector &, Vector &, const void *, const Vector &, const QAngle &);	// slot 18; seen as CollideGetAABB 1
 	virtual void vfunc19();
 	virtual void vfunc20();
