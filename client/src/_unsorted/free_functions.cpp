@@ -124245,6 +124245,185 @@ char CSoundEmitterSystemBase::sub_1012f1a0(int index)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012f1d0 size=0x2b5
+#include "CUnknown101b2570.h"
+#include "utlvector.h"
+#include "CSoundEmitterSystemBase.h"
+#include "CUnknown10248a50.h"
+#include "CUtlVector130.h"
+#include "CUnknown101b30d0.h"
+#include "CUnknown101b45b0.h"
+#include "CUnknown101b6320.h"
+#include <string.h>
+
+extern IFileSys *g_104a580c;
+extern "C" __declspec(dllimport) char *Q_strncpy(char *dest, const char *src, int maxLen);
+__declspec(dllimport) void DevMsg(const char *fmt, ...);
+
+struct CSoundScriptFileX
+{
+	char dirty;
+	char precachealways;
+	char filename[0x80];
+};
+void sub_10131590(CSoundScriptFileX *dst, const CSoundScriptFileX *src);
+
+struct CKVView : CUnknown10248a50
+{
+	const char *sub_10127c70();
+	CKVView *sub_101283b0();
+	void deleteThis()
+	{
+		if (this)
+		{
+			sub_10127c60();
+			operator delete(this);
+		}
+	}
+};
+
+struct CVecDtorView
+{
+	int m_a[5];
+	void sub_10130800();
+};
+struct CTempVecView
+{
+	void sub_10130ba0();
+};
+struct CTempMemView
+{
+	void sub_10130fd0();
+};
+
+struct CSoundSymX
+{
+	unsigned short m_id;
+	CSoundSymX() { m_id = 0xffff; }
+	CSoundSymX(const CSoundSymX &o) { m_id = o.m_id; }
+};
+struct CStrTableView
+{
+	CSoundSymX sub_1013d520(const char *name);
+};
+
+struct CSoundKeyX
+{
+	CSoundSymX sym;
+	CUnknown101b45b0 data;
+	CSoundKeyX() { data.sub_1012f490(); }
+	~CSoundKeyX()
+	{
+		((CVecDtorView *)&data.m_nField3c)->sub_10130800();
+		((CVecDtorView *)&data.m_nField28)->sub_10130800();
+	}
+};
+
+struct CSoundEntryX : CUnknown101b6320
+{
+	CSoundEntryX() { ((CUnknown101b30d0 *)&m_params)->sub_101332a0(); }
+	~CSoundEntryX()
+	{
+		((CTempVecView *)&m_params.m_vecB)->sub_10130ba0();
+		((CTempMemView *)&m_params.m_vecB)->sub_10130fd0();
+		((CVecDtorView *)&m_params.m_vecA)->sub_10130800();
+	}
+};
+
+struct CSoundTreeX : CUtlRBTree<CSoundEmitterRecord, int>
+{
+	int sub_10130df0(const CSoundKeyX &key);
+	int sub_10130c50(const CSoundKeyX &key);
+};
+
+struct CSoundDictX
+{
+	CSoundTreeX m_tree;
+	CStrTableView m_strings;
+
+	int Find(const char *name)
+	{
+		CSoundKeyX key;
+		key.sym = m_strings.sub_1013d520(name);
+		return m_tree.sub_10130df0(key);
+	}
+	int Insert(const char *name, const CUnknown101b6320 &entry)
+	{
+		CSoundKeyX key;
+		key.sym = m_strings.sub_1013d520(name);
+		int idx = m_tree.sub_10130c50(key);
+		((CUnknown101b6320 &)m_tree[idx].m_b4).sub_10130970(entry);
+		return idx;
+	}
+};
+
+struct CScriptFileVec : CUtlVector130
+{
+	CSoundScriptFileX &Element(int i) { return ((CSoundScriptFileX *)m_pMemory)[i]; }
+	int AddToTail(const CSoundScriptFileX &src)
+	{
+		int elem = m_size;
+		sub_101314a0(1);
+		sub_10131540(elem, 1);
+		sub_10131590(&Element(elem), &src);
+		return elem;
+	}
+	void Remove(int elem)
+	{
+		int numToMove = m_size - elem - 1;
+		if (numToMove > 0)
+			memmove(&Element(elem), &Element(elem + 1), numToMove * sizeof(CSoundScriptFileX));
+		m_size--;
+	}
+};
+
+// TARGET: CSoundEmitterSystemBase::sub_1012f1d0
+void CSoundEmitterSystemBase::sub_1012f1d0(const char *filename, bool precachealways)
+{
+	CSoundScriptFileX sf;
+	Q_strncpy(sf.filename, filename, sizeof(sf.filename));
+	sf.dirty = false;
+	sf.precachealways = precachealways;
+
+	int scriptindex = ((CScriptFileVec *)&m_i9c)->AddToTail(sf);
+
+	CKVView *kv = (CKVView *)new CUnknown10248a50(filename);
+
+	IFileSys * __arg0 = g_104a580c;
+	if (kv->sub_10127c90(filename, __arg0, 0, true))
+	{
+		for (CKVView *pKeys = kv; pKeys; pKeys = pKeys->sub_101283b0())
+		{
+			if (!pKeys->sub_101283a0())
+				continue;
+
+			CSoundEntryX entry;
+			entry.m_bField00 = false;
+			entry.m_bField01 = precachealways;
+			entry.m_nField04 = scriptindex;
+
+			if (((CSoundDictX *)&m_pfn50)->Find(pKeys->sub_10127c70()) != -1)
+			{
+				DevMsg("CSoundEmitterSystem::AddSoundsFromFile(%s):  Entry %s duplicated, skipping\n", filename, pKeys->sub_10127c70());
+			}
+			else
+			{
+				sub_1012eca0(pKeys->sub_10127c70(), pKeys, (CUnknown101b2570 *)&entry.m_params);
+				((CSoundDictX *)&m_pfn50)->Insert(pKeys->sub_10127c70(), entry);
+			}
+		}
+	}
+	else
+	{
+		DevMsg("CSoundEmitterSystem::AddSoundsFromFile:  No such file %s\n", filename);
+		((CScriptFileVec *)&m_i9c)->Remove(scriptindex);
+		kv->deleteThis();
+		return;
+	}
+	kv->deleteThis();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012f490 size=0x99
 #include "CUnknown101b45b0.h"
 extern "C" __declspec(dllimport) char *Q_strncpy(char *dest, const char *src, int maxLen);
