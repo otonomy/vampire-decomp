@@ -3845,6 +3845,7 @@
 0x1007ebe0 func   ?sub_1007ebe0@C_BasePlayer@@QAEXPAVC_BaseEntity@@@Z C_BasePlayer::sub_1007ebe0
 0x1007ede0 func   ?sub_1007ede0@C_BasePlayer@@QAEXPAVC_BaseEntity@@@Z C_BasePlayer::sub_1007ede0
 0x1007eec0 func   ?vfunc151@C_BaseGrenade@@UAEXXZ C_BaseGrenade::vfunc151
+0x1007efb0 func   ?sub_1007efb0@C_BaseGrenade@@QAEXXZ C_BaseGrenade::sub_1007efb0
 0x1007f080 func   ?vfunc21@C_BaseGrenade@@UAEXXZ C_BaseGrenade::vfunc21
 0x1007f0f0 func   ?sub_1007f0f0@HV@@QAEHXZ HV::sub_1007f0f0
 0x1007f130 func   ??1C_BaseGrenade@@UAE@XZ C_BaseGrenade::~C_BaseGrenade

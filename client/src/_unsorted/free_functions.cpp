@@ -49156,6 +49156,54 @@ void C_BasePlayer::sub_1007ede0(C_BaseEntity *pEntity)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007efb0 size=0xc8
+#include "C_BaseGrenade.h"
+#include "Vector.h"
+#include "CGlobalVarsBase.h"
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+struct __multiple_inheritance CThink1007efb0;
+struct CThink1007efb0 : public C_BaseGrenade
+{
+};
+typedef void (C_BaseEntity::*BASEPTR)();
+typedef void (CThink1007efb0::*ThinkMI1007efb0)();
+struct GrenadeView
+{
+	char m_pad00[0x20];
+	BASEPTR m_pfnThink;	// 0x20
+	char m_pad30[0x78 - 0x30];
+	float m_flNextThink;	// 0x78
+	char m_pad7c[0x90 - 0x7c];
+	int m_n90;
+	char m_pad94[0xb4 - 0x94];
+	float m_fB4;
+	float m_fB8;
+	float m_fBC;
+	void ThinkSet(const BASEPTR &func, const int &thinkTime)
+	{
+		m_pfnThink = func;
+	}
+};
+struct CUnknown100a2220
+{
+	void sub_100a2220(Vector v);
+};
+void C_BaseGrenade::sub_1007efb0()
+{
+	GrenadeView *v = (GrenadeView *)this;
+	vfunc136(0);
+	v->m_flNextThink = gpGlobals->curtime + 0.1;
+	if (*(float *)((char *)this + 0x10ec) <= gpGlobals->curtime) {
+		v->ThinkSet(static_cast<BASEPTR>(static_cast<ThinkMI1007efb0>(&C_BaseGrenade::vfunc150)), 0);
+	}
+	if (v->m_n90) {
+		sub_1009fa70();
+		((CUnknown100a2220 *)this)->sub_100a2220(Vector(v->m_fB4 * 0.5f, v->m_fB8 * 0.5f, v->m_fBC * 0.5f));
+		*(float *)((char *)this + 0x640) = 0.2f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007f0f0 size=0x38
 #include "CBaseEntityList.h"
 struct EntView { char pad[0x3f0]; int m3f0; };
