@@ -32625,6 +32625,16 @@ void CUnknown100527a0::sub_100527a0(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10052970 size=0xb
+#include "CHudAreaIcon.h"
+
+// The vtable of CHudAreaIcon's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CHudAreaIcon *pcd_emit_10052970(const CHudAreaIcon &other) { return new CHudAreaIcon(other); }
+
+// TARGET: ??_ECHudAreaIcon@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10052e90 size=0x6
 int sub_10052e90()
 {
