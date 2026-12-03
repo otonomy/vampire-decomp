@@ -92205,6 +92205,300 @@ void CGameMovement::sub_100e85b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e8660 size=0x8a7
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CGameTrace.h"
+#include "CTraceFilterSimple.h"
+#include "CVProfile.h"
+#include "Ray_t.h"
+#include "ehandle.h"
+#include "ConVar.h"
+#include "engineclient.h"
+#include "CGlobalVarsBase.h"
+#include "Vector.h"
+#include "QAngle.h"
+#include <math.h>
+
+extern CVProfile *g_101e3138;	// g_VProfCurrentProfile
+extern void (*g_101e312c)(bool);	// vtune
+extern Vector g_104d4970;	// vec3_origin
+extern ConVar g_104df9c8;	// sv_friction
+extern ConVar g_104dfc98;	// sv_accelerate
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
+void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);	// VectorMA
+
+struct WMCollide
+{
+	virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3();
+	virtual void g4(); virtual void g5(); virtual void g6(); virtual unsigned int g7();
+};
+
+struct WMMove
+{
+	char m_pad0000[0xc];
+	WMCollide m_collide;	// 0x0c
+	char m_pad0010[0x148 - 0x10];
+	Vector m_vecViewOffset;	// 0x148
+	Vector m_vecBaseVelocity;	// 0x154
+	char m_pad0160[0x16f8 - 0x160];
+	char m_b16f8;
+	char m_b16f9;
+	char m_pad16fa[0x1740 - 0x16fa];
+	float m_flStepSize;	// 0x1740
+	bool m_bAllowAutoMovement;	// 0x1744
+};
+
+struct WMRay
+{
+	float m_Start[3];	// 0x00
+	float m_Delta[3];	// 0x0c
+	float m_StartOffset[3];	// 0x18
+	float m_Extents[3];	// 0x24
+	char m_IsRay;	// 0x30
+	char m_IsSwept;	// 0x31
+	char m_b32;
+	char m_b33;
+	float m_fl34;
+};
+
+struct CCycleCountWM
+{
+	unsigned __int64 m_Int64;
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov		ecx, pSample
+			rdtsc
+			mov		[ecx],		eax
+			mov		[ecx+4],	edx
+		}
+	}
+};
+
+#define PLAYER ((CMovePlayerView *)m_pPlayer)
+#define MOVE ((WMMove *)m_pMove)
+
+static __forceinline void VProfEnterWM(const char *pszName)
+{
+	CVProfile *p = g_101e3138;
+	if (p->m_nPause != 0 || !p->m_fAtRoot)
+	{
+		if (pszName != *(const char **)p->m_pCurNode)
+			p->m_pCurNode = p->m_pCurNode->GetSubNode(pszName, 0, "Unaccounted");
+		CVProfNode *node = p->m_pCurNode;
+		node->m_nCurFrameCalls++;
+		if (node->m_nRecursions++ == 0)
+		{
+			((CCycleCountWM *)&node->m_CurFrameTime)->Sample();
+			g_101e3138->PushGroup(node->m_BudgetGroupID);
+		}
+		p->m_fAtRoot = false;
+	}
+}
+
+static __forceinline void VProfExitWM()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		CVProfNode *node = p->m_pCurNode;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0)
+		{
+			CCycleCountWM cnt;
+			cnt.m_Int64 = 0;
+			cnt.Sample();
+			node->m_CurFrameTime.v = cnt.m_Int64 - node->m_CurFrameTime.v;
+			node->m_TotalTime += node->m_CurFrameTime;
+			CVProfile *g = g_101e3138;
+			g->m_nDepth--;
+			if (g->m_Stack[g->m_nDepth] != g->m_Stack[g->m_nDepth + 1])
+			{
+				if (g->m_bEnabled && g->m_Stack[g->m_nDepth + 1] == g->m_nCurBudget)
+					g_101e312c(false);
+			}
+		}
+		if (node->m_nRecursions == 0)
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+static __forceinline void RayInitWM(WMRay &ray, const Vector &start, const Vector &end, const Vector &mins, const Vector &maxs, char bCylinder)
+{
+	ray.m_Delta[0] = end.x - start.x;
+	ray.m_Delta[1] = end.y - start.y;
+	ray.m_Delta[2] = end.z - start.z;
+	int swept = (ray.m_Delta[0] * ray.m_Delta[0] + ray.m_Delta[1] * ray.m_Delta[1] + ray.m_Delta[2] * ray.m_Delta[2]) != g_101e34f0;
+	ray.m_IsSwept = swept;
+	Vector &extents = *(Vector *)ray.m_Extents;
+	Vector &offset = *(Vector *)ray.m_StartOffset;
+	VectorSubtract(maxs, mins, extents);
+	extents *= 0.5f;
+	float xx = 0.0f;
+	float yy = 0.0f;
+	xx = extents.x;
+	int isray = ((extents.z * extents.z + (yy = extents.y * extents.y)) + (xx = extents.x * extents.x)) < 1e-6;
+	ray.m_IsRay = isray;
+	offset.x = maxs[0] + mins.x;
+	offset.y = maxs[1] + mins.y;
+	offset.z = maxs.z + mins.z;
+	offset *= 0.5f;
+	VectorAdd(start, offset, *(Vector *)ray.m_Start);
+	offset *= -1.0f;
+	ray.m_b32 = 0;
+	ray.m_b33 = 0;
+	ray.m_fl34 = 0;
+	if (bCylinder && !ray.m_IsRay)
+	{
+		ray.m_fl34 = sqrt(yy + xx);
+		if (ray.m_fl34 > 1e-6)
+			ray.m_b33 = 1;
+	}
+}
+
+static __forceinline void UTIL_TraceRayWM(const WMRay &ray, unsigned int mask, const void *ignore, int collisionGroup, CGameTrace *ptr)
+{
+	CTraceFilterSimple traceFilter;
+	traceFilter.sub_1004b5c0(ignore, collisionGroup);
+	enginetrace->vfunc4((int)&ray, mask, &traceFilter, (int)ptr);
+}
+
+static __forceinline void TracePlayerBBoxWM(CGameMovement *gm, const Vector &start, const Vector &end, unsigned int fMask, int collisionGroup, CGameTrace &pm)
+{
+	VProfEnterWM("CGameMovement::TracePlayerBBox");
+	WMRay ray;
+	char bCylinder = (char)((((WMMove *)gm->m_pMove)->m_collide.g7() >> 6) & 1);
+	const float *maxs = (const float *)gm->sub_100e6f20();
+	const float *mins = gm->sub_100e6ef0();
+	RayInitWM(ray, start, end, *(const Vector *)mins, *(const Vector *)maxs, bCylinder);
+	UTIL_TraceRayWM(ray, fMask, ((CBaseHandle *)&((CMovePlayerView *)gm->m_pPlayer)->m_hRef)->Get(), collisionGroup, &pm);
+	VProfExitWM();
+}
+
+void CGameMovement::sub_100e8660()
+{
+	Vector wishvel = g_104d4970;
+	Vector forward, right, up;
+	int i;
+
+	sub_101090a0(PLAYER->m_vecViewAngles0c, &forward, &right, &up);
+
+	for (i = 0; i < 3; i++)
+		wishvel[i] = forward[i] * PLAYER->m_flForwardMove + ((const Vector &)right)[i] * PLAYER->m_flSideMove;
+
+	bool bInWater = false;
+	bool bSurface = false;
+
+	Vector point;
+	point[0] = ((*(const Vector *)vfunc2(MOVE->m_b16f9, MOVE->m_b16f8))[0] + (*(const Vector *)slot3(MOVE->m_b16f9, MOVE->m_b16f8))[0]) * 0.5 + PLAYER->m_vecOrigin[0];
+	point[1] = ((*(const Vector *)vfunc2(MOVE->m_b16f9, MOVE->m_b16f8))[1] + (*(const Vector *)slot3(MOVE->m_b16f9, MOVE->m_b16f8))[1]) * 0.5 + PLAYER->m_vecOrigin[1];
+	point[2] = (*(const Vector *)&MOVE->m_vecViewOffset)[2] + PLAYER->m_vecOrigin[2];
+	point[2] -= (point[2] - (((*(const Vector *)vfunc2(MOVE->m_b16f9, MOVE->m_b16f8))[2] + (*(const Vector *)slot3(MOVE->m_b16f9, MOVE->m_b16f8))[2]) * 0.75 + PLAYER->m_vecOrigin[2])) * 0.5;
+
+	if (enginetrace->GetPointContents(point, 0) & 0x4030)
+	{
+		point[2] += 3.0f;
+		bInWater = true;
+		if (!(enginetrace->GetPointContents(point, 0) & 0x4030))
+			bSurface = true;
+	}
+	else if (wishvel[2] > 0 && !(PLAYER->m_fFlags24 & 2))
+	{
+		wishvel[2] = 0;
+	}
+
+	if (PLAYER->m_fFlags24 & 2)
+	{
+		wishvel[2] += PLAYER->m_flClientMaxSpeed;
+	}
+	else if (PLAYER->m_flForwardMove == 0 && PLAYER->m_flSideMove == 0 && PLAYER->m_flUpMove == 0)
+	{
+		if (!bSurface)
+		{
+			if (bInWater)
+				wishvel[2] += 40.0f;
+			else
+				wishvel[2] = -40.0f;
+		}
+	}
+	else
+	{
+		wishvel[2] += PLAYER->m_flUpMove;
+	}
+
+	Vector wishdir;
+	VectorCopy(wishvel, wishdir);
+	float wishspeed = VectorNormalize(wishdir);
+
+	if (wishspeed > PLAYER->m_flMaxSpeed)
+	{
+		VectorScale(wishvel, PLAYER->m_flMaxSpeed / wishspeed, wishvel);
+		wishspeed = PLAYER->m_flMaxSpeed;
+	}
+
+	wishspeed *= 0.8;
+
+	Vector temp;
+	VectorCopy(PLAYER->m_vecVelocity, temp);
+	float speed = VectorNormalize(temp);
+	float newspeed;
+	if (speed)
+	{
+		newspeed = speed - gpGlobals->frametime * m_fieldA0 * g_104df9c8.GetFloat() * speed;
+		if (newspeed < 0.1f)
+			newspeed = 0;
+		VectorScale(PLAYER->m_vecVelocity, newspeed / speed, PLAYER->m_vecVelocity);
+	}
+	else
+	{
+		newspeed = 0;
+	}
+
+	if (wishspeed >= 0.1f)
+	{
+		float addspeed = wishspeed - newspeed;
+		if (addspeed > 0)
+		{
+			VectorNormalize(wishvel);
+			float accelspeed = gpGlobals->frametime * m_fieldA0 * g_104dfc98.GetFloat() * wishspeed;
+			if (accelspeed > addspeed)
+				accelspeed = addspeed;
+
+			for (i = 0; i < 3; i++)
+			{
+				float deltaSpeed = accelspeed * wishvel[i];
+				PLAYER->m_vecVelocity[i] += deltaSpeed;
+				PLAYER->m_vec80[i] += deltaSpeed;
+			}
+		}
+	}
+
+	VectorAdd(PLAYER->m_vecVelocity, MOVE->m_vecBaseVelocity, PLAYER->m_vecVelocity);
+
+	Vector start, dest;
+	sub_10108fd0(PLAYER->m_vecOrigin, gpGlobals->frametime, PLAYER->m_vecVelocity, dest);
+
+	VectorCopy(dest, start);
+	if (MOVE->m_bAllowAutoMovement)
+		start[2] = start[2] + MOVE->m_flStepSize + 1.0f;
+
+	CGameTrace pm;
+	TracePlayerBBoxWM(this, start, dest, 0x201400b, 6, pm);
+
+	if (!pm.m_startsolid && !pm.m_allsolid)
+	{
+		PLAYER->m_fl007C += pm.m_endpos[2] - PLAYER->m_vecOrigin[2];
+		PLAYER->m_vecOrigin = *(Vector *)pm.m_endpos;
+		return;
+	}
+
+	slot19(0, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e8f10 size=0x2c4
 #include "CBaseEntityList.h"
 #include "CGameMovement.h"
