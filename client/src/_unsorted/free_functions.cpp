@@ -39268,6 +39268,50 @@ int CHudDialog::sub_10061450(int a1, int a2, int a3)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10061520 size=0x113
+#include "engineclient.h"
+#include "CSignUI.h"
+#include "CKeyValuesX.h"
+#include "CUnknown10248a50.h"
+extern "C" __declspec(dllimport) void Warning(const char *pMsg, ...);
+static inline bool LoadSignData(CUnknown10248a50 *pKV, const char *pszFile)
+{
+    IFileSys *pFileSys = (IFileSys *)filesystem;
+    return pKV->sub_10127c90(pszFile, pFileSys, 0, true);
+}
+
+// TARGET: CSignUI::sub_10061520
+void CSignUI::sub_10061520(const char *pszFile)
+{
+    sub_10060c30();
+    CUnknown10248a50 *pKV = new CUnknown10248a50("SignData");
+    if (!pKV || !LoadSignData(pKV, pszFile)) {
+        Warning("Could not load data for sign: %s\n", pszFile);
+    } else {
+        m_bHideHUD = pKV->sub_101284c0("HideHUD", 1) != 0;
+        CUnknown10248a50 *pBackground = pKV->sub_10128430("BackgroundImage");
+        sub_10061830((CKeyValuesX *)pBackground);
+        CUnknown10248a50 *pRules = pKV->sub_10128430("Rules");
+        sub_100617b0((CKeyValuesX *)pRules);
+        CUnknown10248a50 *p = pKV->sub_10128430("TextBlock");
+        while (p) {
+            sub_10061cc0((CKeyValuesX *)p);
+            p = p->sub_10128360();
+        }
+        p = pKV->sub_10128430("Label");
+        while (p) {
+            sub_10061f60((CKeyValuesX *)p);
+            p = p->sub_10128360();
+        }
+        m_b180 = 0;
+    }
+    if (pKV) {
+        pKV->sub_10127c60();
+        delete (char *)pKV;
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x10061640 size=0x46
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
