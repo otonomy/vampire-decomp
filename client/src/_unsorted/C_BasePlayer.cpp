@@ -981,7 +981,6 @@ bool C_BasePlayer::vfunc163() { if (sub_10050f60()) return false; return true; }
 // END FUNCTION
 
 // FUNCTION: 0x100a7c40 size=0x288
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #define PCD_LPF_CTOR
 #include "C_BasePlayer.h"
 #include "C_BaseCombatWeapon.h"
@@ -997,7 +996,7 @@ void sub_10170c30(int slot);
 void sub_1004f810();
 void sub_10186e20(C_BasePlayer *pPlayer, int n);
 
-struct CView { int slot; int pos; char sub_100a8db0(); };
+struct CView { int slot; int pos; char sub_100a8db0(); int GetPos() { return pos; } };
 struct CUnk100aa4a0 { void sub_100aa4a0(CView *p); };
 struct CUnknown101a79f0 { void sub_101a79f0(); };
 struct HudSelView
@@ -1029,7 +1028,9 @@ void C_BasePlayer::vfunc159(int slot, int a2, int a3)
 		return;
 	if (8 < slot)
 		return;
-	if (!(!vfunc163())) { if (sub_10170bf0())
+	if (!vfunc163())
+		return;
+	if (sub_10170bf0())
 	{
 		if (slot == 0 || slot == 7)
 			return;
@@ -1047,7 +1048,7 @@ void C_BasePlayer::vfunc159(int slot, int a2, int a3)
 		if (SELF->GetSel())
 		{
 			if (bWasActive)
-				((CUnk100aa4a0 *)this)->sub_100aa4a0(SELF->sub_100a9190(slot, pcd_stage(SELF->GetSel()->pos) + 1));
+				((CUnk100aa4a0 *)this)->sub_100aa4a0(SELF->sub_100a9190(slot, SELF->GetSel()->GetPos() + 1));
 			else
 			{
 				C_BaseCombatWeapon *pWeapon = (C_BaseCombatWeapon *)vfunc148();
@@ -1064,7 +1065,7 @@ void C_BasePlayer::vfunc159(int slot, int a2, int a3)
 		((CUnk100aa4a0 *)this)->sub_100aa4a0(SELF->sub_100a9000(slot));
 		if (SELF->GetSel() && g_1049e880.GetBool())
 		{
-			CView next = *SELF->sub_100a9190(slot, (1 + pcd_stage(SELF->GetSel()->pos)));
+			CView next = *SELF->sub_100a9190(slot, SELF->GetSel()->GetPos() + 1);
 			if (!next.sub_100a8db0())
 				((CUnk100aa4a0 *)this)->sub_100aa4a0(&next);
 		}
@@ -1072,7 +1073,7 @@ void C_BasePlayer::vfunc159(int slot, int a2, int a3)
 	if (!SELF->GetSel()->sub_100a8db0())
 		sub_10186e20(this, 0);
 	else
-		sub_10170bf0(); }
+		sub_10170bf0();
 }
 
 /* judged with these header patches (not saved):
