@@ -181021,7 +181021,6 @@ void sub_10186e00(int a)
 // END FUNCTION
 
 // FUNCTION: 0x10186e20 size=0x57
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "C_BasePlayer.h"
 void __cdecl sub_10186e00(int);
 void __cdecl sub_10186dd0(C_BaseCombatWeapon *, bool);
@@ -181034,8 +181033,9 @@ void __cdecl sub_10186e20(C_BasePlayer *pPlayer, bool a2)
 	int type = *(int *)((char *)pPlayer + i * 8 + 0x1614);
 	if (type == 0)
 	{
+		int val = *(int *)((char *)pPlayer + i * 8 + 0x1618);
 		bool bOut;
-		sub_10186e00(pPlayer->sub_100a94d0(pcd_stage(*(int *)((char *)pPlayer + i * 8 + 0x1618)), &bOut));
+		sub_10186e00(pPlayer->sub_100a94d0(val, &bOut));
 		return;
 	}
 	if (type == 7)
