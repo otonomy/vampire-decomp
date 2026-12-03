@@ -21,6 +21,7 @@ public:
 	void sub_100f08d0();
 	bool sub_100f10d0(int mask);
 	int sub_100f2e80(int x, int y, int iFlags, int iNumber, int r, int g, int b, int w, int h);	// DrawHudNumber: returns the x after the last digit
+	void sub_100f31e0(int x, int y, int width, int height, float percentage, int r, int g, int b, int a, unsigned char type);	// DrawProgressBar (unreferenced)
 	void sub_100f2c40(int x, int y, int font, const char *pText, int r, int g, int b, int a);
 	void sub_100f07f0();
 	void sub_100f06d0();
