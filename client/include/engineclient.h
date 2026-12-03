@@ -98,7 +98,7 @@ public:
 	virtual void vfunc71();
 	virtual bool vfunc72(const Vector &, const Vector &);	// slot 72; seen as IsBoxVisible 1
 	virtual bool vfunc73();
-	virtual void vfunc74();
+	virtual void *vfunc74(int slot);	// slot 74: the command-ack record of a command slot (CPrediction::Update)
 	virtual void vfunc75();
 	virtual void vfunc76();
 	virtual void vfunc77();

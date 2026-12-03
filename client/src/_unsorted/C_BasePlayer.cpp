@@ -1647,12 +1647,12 @@ char * C_BasePlayer::vfunc195()
 
 // FUNCTION: 0x100aa250 size=0x21
 #include "C_BasePlayer.h"
-int C_BasePlayer::vfunc196(int a0, int a1, int a2)
+#include "QAngle.h"
+// slot 196: the local view angles (SDK SetLocalViewAngles; here the QAngle comes by value), the QAngle at +0x1888
+// that slot 195 returns
+void C_BasePlayer::vfunc196(QAngle angles)
 {
-    *(int *)((char *)this + 0x1888) = a0;
-    *(int *)((char *)this + 0x188c) = a1;
-    *(int *)((char *)this + 0x1890) = a2;
-    return a2;
+    *(QAngle *)((char *)this + 0x1888) = angles;
 }
 // END FUNCTION
 

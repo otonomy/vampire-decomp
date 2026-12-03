@@ -194,7 +194,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual C_BaseCombatWeapon *vfunc193();
 	virtual C_BaseEntity *vfunc194(const char *pName);
 	virtual char * vfunc195();
-	virtual int vfunc196(int, int, int);
+	virtual void vfunc196(QAngle angles);	// slot 196: local view angles (+0x1888)
 	float m_fl1438[17];	// 0x1438: per stat id, the time the discipline cooldown started
 	float m_fl147c[17];	// 0x147c: per stat id, the cooldown duration
 	char m_pad14c0[0x14d0 - 0x14c0];
