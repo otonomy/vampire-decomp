@@ -74,7 +74,6 @@ CharEditInfoPanel::CharEditInfoPanel()
 // END FUNCTION
 
 // FUNCTION: 0x1017c260 size=0x131
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CharEditInfoPanel.h"
 #include "CharEditPanel.h"
 #include "CHud.h"
@@ -118,6 +117,7 @@ struct View_1017c260
 // TARGET: CharEditInfoPanel::vfunc78
 void CharEditInfoPanel::vfunc78(int command)
 {
+	typedef vgui2::PropertyPage BaseClass;
 	const char *pszCommand = (const char *)command;
 	View_1017c260 *v = (View_1017c260 *)this;
 	if (!_strcmpi(pszCommand, "refresh"))
@@ -127,7 +127,8 @@ void CharEditInfoPanel::vfunc78(int command)
 	}
 	if (!_strcmpi(pszCommand, "accept"))
 	{
-		(pcd_stage((CharEditPanel *)gHUD.FindElement("CharEditPanel")))->sub_101733d0(false);
+		CharEditPanel *pCharEdit = (CharEditPanel *)gHUD.FindElement("CharEditPanel");
+		pCharEdit->sub_101733d0(false);
 		return;
 	}
 	if (!_strcmpi(pszCommand, "color0"))
@@ -135,7 +136,8 @@ void CharEditInfoPanel::vfunc78(int command)
 		v->m_nColor = 0;
 		v->m_pTarget->v107(0xff);
 		return;
-	} else { if (!_strcmpi(pszCommand, "color1"))
+	}
+	if (!_strcmpi(pszCommand, "color1"))
 	{
 		v->m_nColor = 1;
 		v->m_pTarget->v107(0xbf);
@@ -146,13 +148,14 @@ void CharEditInfoPanel::vfunc78(int command)
 		v->m_nColor = 2;
 		v->m_pTarget->v107(0x3f);
 		return;
-	} else { if (!_strcmpi(pszCommand, "color3"))
+	}
+	if (!_strcmpi(pszCommand, "color3"))
 	{
 		v->m_nColor = 3;
 		v->m_pTarget->v107(0x7f);
 		return;
-	} typedef vgui2::Panel BaseClass;
-	BaseClass::vfunc78(command); } }
+	}
+	BaseClass::vfunc78(command);
 }
 // END FUNCTION
 
