@@ -1706,6 +1706,244 @@ void C_BaseEntity::OnDataChanged(int updateType)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a1400 size=0x61f
+#include "C_BaseEntity.h"
+#include "C_BasePlayer.h"
+#include "CInput.h"
+#include "engineclient.h"
+#include <math.h>
+
+#pragma intrinsic(sin, fabs)
+
+struct CViewRender_100a1400 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void vfunc42(C_BaseEntity *pEnt); };
+extern CViewRender_100a1400 *g_102d43d8;
+
+const Vector &sub_10198d30();	// CurrentViewOrigin
+const Vector &sub_10198d50();	// CurrentViewForward
+
+struct HV { C_BaseEntity *sub_1007bab0(); };
+struct COwner_100ac070 { C_BaseEntity *sub_100ac070(); };
+struct CAnim_100a1400 { bool sub_10093e40(); float sub_10093e90(int); };
+struct CObf_100a1400 { float sub_10099880(); };
+struct CTimer3f0 { char pad[0x10a4]; float m_flStart; };
+struct CTimer404 { char pad[0x64c]; float m_flStart; };
+
+struct CFxView_100a1400
+{
+	char m_pad0000[0x44];
+	int index;	// 0x44
+	int m_nRenderMode;	// 0x48
+	int m_nRenderFX;	// 0x4c
+	unsigned char m_r, m_g, m_b, m_a;	// 0x50 m_clrRender
+	char m_pad0054[0x3ec - 0x54];
+	HV *m_p3ec;	// 0x3ec
+	CTimer3f0 *m_p3f0;	// 0x3f0
+	char m_pad03f4[0x400 - 0x3f4];
+	COwner_100ac070 *m_p400;	// 0x400
+	CTimer404 *m_p404;	// 0x404
+};
+
+#define FXV ((CFxView_100a1400 *)this)
+
+int C_BaseEntity::ComputeFxBlend()
+{
+	int iBlend = 0;
+	float offset = FXV->index * 363.0;
+
+	switch (FXV->m_nRenderFX)
+	{
+	case 3:
+		iBlend = FXV->m_a + 0x40 * sin(engine->Time(0) * 2 + offset);
+		break;
+	case 4:
+		iBlend = FXV->m_a + 0x40 * sin(engine->Time(0) * 8 + offset);
+		break;
+	case 28:
+		iBlend = 0xff * fabs(sin(engine->Time(0) * 12 + offset));
+		break;
+	case 1:
+		iBlend = FXV->m_a + 0x10 * sin(engine->Time(0) * 2 + offset);
+		break;
+	case 2:
+		iBlend = FXV->m_a + 0x10 * sin(engine->Time(0) * 8 + offset);
+		break;
+	case 5:
+		if (FXV->m_a > 0)
+			FXV->m_a = FXV->m_a - 1;
+		else
+			FXV->m_a = 0;
+		iBlend = FXV->m_a;
+		break;
+	case 6:
+		if (FXV->m_a > 3)
+			FXV->m_a = FXV->m_a - 4;
+		else
+			FXV->m_a = 0;
+		iBlend = FXV->m_a;
+		break;
+	case 7:
+		if (FXV->m_a < 255)
+			FXV->m_a = FXV->m_a + 1;
+		else
+			FXV->m_a = 255;
+		iBlend = FXV->m_a;
+		break;
+	case 8:
+		if (FXV->m_a < 252)
+			FXV->m_a = FXV->m_a + 4;
+		else
+			FXV->m_a = 255;
+		iBlend = FXV->m_a;
+		break;
+	case 9:
+		iBlend = 20 * sin(engine->Time(0) * 4 + offset);
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 10:
+		iBlend = 20 * sin(engine->Time(0) * 16 + offset);
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 11:
+		iBlend = 20 * sin(engine->Time(0) * 36 + offset);
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 12:
+		iBlend = 20 * (sin(engine->Time(0) * 2) + sin(engine->Time(0) * 17 + offset));
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 13:
+		iBlend = 20 * (sin(engine->Time(0) * 16) + sin(engine->Time(0) * 23 + offset));
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 15:
+	case 16:
+		{
+			Vector tmp;
+			float dist;
+
+			VectorCopy(GetAbsOrigin(), tmp);
+			VectorSubtract(tmp, sub_10198d30(), tmp);
+			dist = DotProduct(tmp, sub_10198d50());
+
+			if (FXV->m_nRenderFX == 15)
+				dist = 1;
+			if (dist <= 0)
+			{
+				iBlend = 0;
+			}
+			else
+			{
+				FXV->m_a = 180;
+				if (dist <= 100)
+					iBlend = FXV->m_a;
+				else
+					iBlend = (int)((1.0 - (dist - 100) * (1.0 / 400.0)) * FXV->m_a);
+				iBlend += enginerandom->RandomInt(-32, 31);
+			}
+		}
+		break;
+	case 30:
+		{
+			CTimer3f0 *p = FXV->m_p3f0;
+			iBlend = 255;
+			if (p)
+				iBlend = 255.0 - (engine->Time(0) - p->m_flStart) * 127.5;
+		}
+		break;
+	case 31:
+		{
+			CTimer3f0 *p = FXV->m_p3f0;
+			iBlend = 255;
+			if (p)
+				iBlend = (engine->Time(0) - p->m_flStart) * 127.5;
+		}
+		break;
+	case 35:
+		{
+			CTimer404 *p = FXV->m_p404;
+			iBlend = 128;
+			if (p)
+				iBlend = (engine->Time(0) - p->m_flStart) * 255.0;
+		}
+		break;
+	case 34:
+		{
+			CTimer404 *p = FXV->m_p404;
+			iBlend = 128;
+			if (p)
+				iBlend = 255 - (int)((engine->Time(0) - p->m_flStart) * 255.0);
+		}
+		break;
+	default:
+		{
+			C_BasePlayer *pLocal = C_BasePlayer::GetLocalPlayer();
+			COwner_100ac070 *p400 = FXV->m_p400;
+			CAnim_100a1400 *pAnim = (CAnim_100a1400 *)FXV->m_p404;
+			C_BaseEntity *pOwner;
+			if (FXV->m_p3ec)
+				pOwner = FXV->m_p3ec->sub_1007bab0();
+			else if (p400)
+				pOwner = p400->sub_100ac070();
+			else
+				pOwner = (C_BaseEntity *)FXV->m_p3f0;
+
+			if (pAnim && pAnim->sub_10093e40())
+			{
+				iBlend = pAnim->sub_10093e90(0) * 255.0;
+			}
+			else if (pOwner)
+			{
+				iBlend = ((CObf_100a1400 *)pOwner)->sub_10099880();
+				if (iBlend < 254 && iBlend > 0)
+				{
+					g_102d43d8->vfunc42(this);
+				}
+				else if (input->vfunc29() && pOwner == pLocal)
+				{
+					float f = input->vfunc53();
+					if (f <= 0.15)
+						f = 0;
+					iBlend = f * 255.0;
+				}
+			}
+			else
+			{
+				if (FXV->m_nRenderMode == 0)
+					iBlend = 255;
+				else
+					iBlend = FXV->m_a;
+			}
+		}
+		break;
+	}
+
+	if (iBlend > 255)
+		iBlend = 255;
+	else if (iBlend < 0)
+		iBlend = 0;
+	return iBlend;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a1aa0 size=0x73
 #include "engineclient.h"
 #include "C_BaseEntity.h"
