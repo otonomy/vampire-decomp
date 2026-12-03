@@ -20734,6 +20734,167 @@ void sub_1002ebc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002ebd0 size=0x6e2
+#include "engineclient.h"
+#include "Vector.h"
+#include "CSimpleEmitter.h"
+#include "CDustParticle.h"
+#include "CSmartPtr.h"
+
+#include <stdlib.h>
+inline void Vector::sub_10004ce0(float minVal, float maxVal)
+{
+	float scale = (maxVal - minVal) * 3.051851e-5f;
+	x = rand() * scale + minVal;
+	y = rand() * scale + minVal;
+	z = rand() * scale + minVal;
+}
+
+struct DustTrace_1002ebd0
+{
+	char pad[0x18];
+	Vector normal;
+};
+
+struct SP_1002ebd0
+{
+	char pad[0x18];
+	Vector m_vecVelocity;
+	float m_flRoll;
+	float m_flDieTime;
+	float m_flLifetime;
+	unsigned char m_uchColor[3];
+	unsigned char m_uchStartAlpha;
+	unsigned char m_uchEndAlpha;
+	unsigned char m_uchStartSize;
+	unsigned char m_uchEndSize;
+	char pad37;
+	float m_flRollDelta;
+};
+
+struct Emit_1002ebd0
+{
+	void sub_10118080(const Vector &origin);
+};
+
+void sub_1002d8f0(DustTrace_1002ebd0 *tr, Vector *color);
+
+static inline Vector GetColor_1002ebd0(DustTrace_1002ebd0 *tr)
+{
+	Vector c;
+	sub_1002d8f0(tr, &c);
+	return c;
+}
+
+static inline void RandomVector_1002ebd0(Vector &r, float scale, float bias)
+{
+	r.x = rand() * scale - bias;
+	r.y = rand() * scale - bias;
+	r.z = rand() * scale - bias;
+}
+
+#define DUST_MIN(a, b) (((a) < (b)) ? (a) : (b))
+
+// TARGET: sub_1002ebd0
+void sub_1002ebd0(const Vector &origin, DustTrace_1002ebd0 *tr, int scale)
+{
+	Vector offset;
+	float spread = 0.2f;
+	CSmartPtr<CDustParticle> pSimple = new CDustParticle("dust");
+	((Emit_1002ebd0 *)(CDustParticle *)pSimple)->sub_10118080(origin);
+
+	Vector color = GetColor_1002ebd0(tr);
+
+	int i;
+	for (i = 0; i < 4; i++)
+	{
+		SP_1002ebd0 *pParticle = (SP_1002ebd0 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("particle/particle_smokegrenade"), origin);
+		if (pParticle != 0)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(0.5f, 1.0f);
+
+			pParticle->m_vecVelocity.sub_10004ce0(-spread, spread);
+			pParticle->m_vecVelocity += tr->normal * enginerandom->RandomFloat(1.0f, 6.0f);
+			VectorNormalize(pParticle->m_vecVelocity);
+			pParticle->m_vecVelocity *= enginerandom->RandomFloat(250.0f, 500.0f) * i * scale;
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.25f);
+			pParticle->m_uchColor[0] = DUST_MIN(1.0f, color.x * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = DUST_MIN(1.0f, color.y * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = DUST_MIN(1.0f, color.z * colorRamp) * 255.0f;
+
+			pParticle->m_uchStartSize = enginerandom->RandomInt(3, 4) * (i + 1) * scale;
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * scale * 4;
+			pParticle->m_uchStartAlpha = enginerandom->RandomInt(32, 255);
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-8.0f, 8.0f);
+		}
+	}
+
+	for (i = 0; i < 4; i++)
+	{
+		SP_1002ebd0 *pParticle = (SP_1002ebd0 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("particle/particle_steamjet"), origin);
+		if (pParticle != 0)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(0.25f, 0.75f);
+
+			pParticle->m_vecVelocity.sub_10004ce0(-spread, spread);
+			pParticle->m_vecVelocity += tr->normal * enginerandom->RandomFloat(1.0f, 6.0f);
+			VectorNormalize(pParticle->m_vecVelocity);
+			pParticle->m_vecVelocity *= enginerandom->RandomFloat(250.0f, 500.0f) * i;
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.25f);
+			pParticle->m_uchColor[0] = DUST_MIN(1.0f, color.x * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = DUST_MIN(1.0f, color.y * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = DUST_MIN(1.0f, color.z * colorRamp) * 255.0f;
+
+			pParticle->m_uchStartSize = enginerandom->RandomInt(2, 4) * (i + 1);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 2;
+			pParticle->m_uchStartAlpha = 255;
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+		}
+	}
+
+	for (i = 0; i < 4; i++)
+	{
+		SP_1002ebd0 *pParticle = (SP_1002ebd0 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("particle/particle_smokegrenade"), origin);
+		if (pParticle != 0)
+		{
+			offset = origin;
+			offset[0] += enginerandom->RandomFloat(-8.0f, 8.0f);
+			offset[1] += enginerandom->RandomFloat(-8.0f, 8.0f);
+
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(0.5f, 1.0f);
+
+			spread = 1.0f;
+
+			pParticle->m_vecVelocity.sub_10004ce0(-spread, spread);
+			pParticle->m_vecVelocity += tr->normal;
+			VectorNormalize(pParticle->m_vecVelocity);
+			pParticle->m_vecVelocity *= enginerandom->RandomFloat(0.0f, 50.0f);
+
+			float colorRamp = enginerandom->RandomFloat(0.75f, 1.25f);
+			pParticle->m_uchColor[0] = DUST_MIN(1.0f, color.x * colorRamp) * 255.0f;
+			pParticle->m_uchColor[1] = DUST_MIN(1.0f, color.y * colorRamp) * 255.0f;
+			pParticle->m_uchColor[2] = DUST_MIN(1.0f, color.z * colorRamp) * 255.0f;
+
+			pParticle->m_uchStartSize = enginerandom->RandomInt(1, 4);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 4;
+			pParticle->m_uchStartAlpha = enginerandom->RandomInt(32, 64);
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-16.0f, 16.0f);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002f480 size=0x1ac
 #include "engineclient.h"
 #include "Vector.h"
