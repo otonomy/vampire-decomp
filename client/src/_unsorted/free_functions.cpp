@@ -32271,6 +32271,19 @@ void CUnknown10050140::sub_10050140()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10050150 size=0xb
+#include "CDiscipline.h"
+
+// The vtable of CDiscipline's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CDiscipline *pcd_emit_10050150(const CDiscipline &other)
+{
+    return new CDiscipline(other);
+}
+
+// TARGET: ??_ECDiscipline@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10050270 size=0x159
 #include "CFeedBar.h"
 int sub_100cd100();
