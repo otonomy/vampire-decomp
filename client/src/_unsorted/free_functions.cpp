@@ -17438,7 +17438,6 @@ int CUnknown10027080::sub_10027080(int a0, int a1)
 // END FUNCTION
 
 // FUNCTION: 0x100272a0 size=0x290
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "C_BaseEntity.h"
 #include "ConVar.h"
 #include "engineclient.h"
@@ -17486,7 +17485,10 @@ inline float SinWave(double x)
 
 void CUnknown100272a0::sub_100272a0()
 {
-	if (!(m_nLastFrame == engine->vfunc44())) { if (m_bLightOn && g_102e26c8.GetInt() && g_105fb298.GetInt())
+	if (m_nLastFrame == engine->vfunc44())
+		return;
+
+	if (m_bLightOn && g_102e26c8.GetInt() && g_105fb298.GetInt())
 	{
 		if (!m_pDLight || m_pDLight->key != m_index44)
 			m_pDLight = (dlight_t *)effects->CL_AllocDlight(m_index44);
@@ -17495,11 +17497,11 @@ void CUnknown100272a0::sub_100272a0()
 		float flRadiusMax = g_102e0ed0.GetFloat();
 		float flSpeed2 = g_102e71d8.GetFloat();
 		float flSpeed1 = g_102e7220.GetFloat();
-		unsigned int nExponent; nExponent = g_102e0048.GetInt();
+		int nExponent = g_102e0048.GetInt();
 
-		float t = pcd_stage(engine->Time(0));
-		float f; float t0 = flSpeed1 * t; f = SinWave((t0)) * 0.5f;
-		float t1 = SinWave((flSpeed2 * t)) * 0.5f; f = (t1) + f;
+		float t = (engine->Time(0));
+		float f = SinWave((flSpeed1 * t)) * 0.5f;
+		f += (SinWave((flSpeed2 * t)) * 0.5f);
 
 		Vector origin;
 		QAngle angles;
@@ -17515,7 +17517,7 @@ void CUnknown100272a0::sub_100272a0()
 		m_pDLight->decay = 100.0;
 	}
 
-	m_nLastFrame = engine->vfunc44(); } else return;
+	m_nLastFrame = engine->vfunc44();
 }
 // END FUNCTION
 
