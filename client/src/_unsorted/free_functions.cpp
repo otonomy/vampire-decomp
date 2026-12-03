@@ -171197,7 +171197,6 @@ void BarterView::sub_1016f540(int bUp)
 // END FUNCTION
 
 // FUNCTION: 0x1016f5f0 size=0xa3a
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "VBarterUI.h"
 #include "C_BaseCombatWeapon.h"
 #include "C_BasePlayer.h"
@@ -171282,6 +171281,11 @@ static inline CVStatList_t *FindList_1016f5f0(C_BasePlayer *pPlayer, int type)
     return &g_10680fa0;
 }
 
+static inline void SetBarterState_1016f5f0(VBarterUI *pUI, int state)
+{
+    F(int, pUI, 0x4d4) = state;
+}
+
 void VBarterUI::sub_1016f5f0(C_BaseCombatWeapon *pItem, bool bSell)
 {
     char *info;
@@ -171292,7 +171296,7 @@ void VBarterUI::sub_1016f5f0(C_BaseCombatWeapon *pItem, bool bSell)
 
     if (!pItem)
     {
-        F(int, this, 0x4d4) = 0;
+        SetBarterState_1016f5f0(this, 0);
     }
     else if (F(bool, this, 0x181))
     {
@@ -171308,46 +171312,42 @@ void VBarterUI::sub_1016f5f0(C_BaseCombatWeapon *pItem, bool bSell)
                     if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) >= 2)
                         break;
                 nine:
-                    F(int, pcd_stage(this), 0x4d4) = 9;
+                    SetBarterState_1016f5f0(this, 9);
                     goto done;
                 case 2:
                     if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) == 2)
                         goto nine;
-                    if (FindList_1016f5f0(pcd_stage(pPlayer), 1)->sub_1015dbd0(F(int, info, 0x4febc)) != 3)
+                    if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) != 3)
                         break;
-                    F(int, this, 0x4d4) = 9;
+                    SetBarterState_1016f5f0(this, 9);
                     goto done;
                 case 3:
-                    if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) != 4)
-                    {
-                        F(int, this, 0x4d4) = 10;
-                        bOk = false;
-                        goto done;
-                    }
-                    goto nine;
+                    if (FindList_1016f5f0(pPlayer, 1)->sub_1015dbd0(F(int, info, 0x4febc)) == 4)
+                        goto nine;
+                    break;
                 }
             }
-            F(int, this, 0x4d4) = 10;
+            SetBarterState_1016f5f0(this, 10);
             bOk = false;
         }
         else if (F(int, info, 0x4fed0) == 4)
         {
             if (F(int, info, 0x4fec0) > -5)
-                F(int, this, 0x4d4) = 11;
+                SetBarterState_1016f5f0(this, 11);
             else
             {
-                F(int, this, 0x4d4) = 12;
+                SetBarterState_1016f5f0(this, 12);
                 bOk = false;
             }
         }
         else if (pItem->vfunc177() && F(int, pItem->sub_1007b160(), 0x2444) && F(int, pItem->sub_1007b160(), 0x4fee4)
                  && ((PlayerView_1016f5f0 *)pPlayer)->sub_10099bd0() != (C_BaseEntity *)pItem)
         {
-            F(int, this, 0x4d4) = 7;
+            SetBarterState_1016f5f0(this, 7);
         }
         else
         {
-            F(int, this, 0x4d4) = 8;
+            SetBarterState_1016f5f0(this, 8);
             bOk = false;
         }
     }
@@ -171383,10 +171383,10 @@ void VBarterUI::sub_1016f5f0(C_BaseCombatWeapon *pItem, bool bSell)
                     {
                         bOk = pItem->sub_1007d790(pPlayer, pEnt, 0);
                         if (bOk && !F(bool, this, 0x4da))
-                            F(int, this, 0x4d4) = 4;
+                            SetBarterState_1016f5f0(this, 4);
                         else
                         {
-                            F(int, this, 0x4d4) = 6;
+                            SetBarterState_1016f5f0(this, 6);
                             bOk = false;
                         }
                     }
@@ -171394,10 +171394,10 @@ void VBarterUI::sub_1016f5f0(C_BaseCombatWeapon *pItem, bool bSell)
                     {
                         bOk = ((ItemView_1016f5f0 *)pItem)->sub_1007d760(pPlayer, pEnt, bAmmo);
                         if (bOk && !F(bool, this, 0x4d9))
-                            F(int, this, 0x4d4) = 3;
+                            SetBarterState_1016f5f0(this, 3);
                         else
                         {
-                            F(int, this, 0x4d4) = 5;
+                            SetBarterState_1016f5f0(this, 5);
                             bOk = false;
                         }
                     }
@@ -171406,13 +171406,13 @@ void VBarterUI::sub_1016f5f0(C_BaseCombatWeapon *pItem, bool bSell)
         }
         else if (bSell)
         {
-            F(int, this, 0x4d4) = 2;
+            SetBarterState_1016f5f0(this, 2);
             if (F(bool, this, 0x4da))
                 bOk = false;
         }
         else
         {
-            F(int, this, 0x4d4) = 1;
+            SetBarterState_1016f5f0(this, 1);
             if (F(bool, this, 0x4d9) && !bAmmo)
                 bOk = false;
         }
