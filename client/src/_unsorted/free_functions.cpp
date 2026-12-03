@@ -20742,6 +20742,149 @@ void * CUnknown1002e6e0::sub_1002e6e0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002e730 size=0x48c
+#include "engineclient.h"
+#include "Vector.h"
+
+extern "C" int rand(void);
+
+struct SP_1002e730
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char pad37;
+	float m_flRollDelta;	// 0x38
+};
+struct Emit_1002e730
+{
+	void sub_10118080(const Vector &origin);
+	unsigned char sub_101180b0(const char *name);
+	SP_1002e730 *sub_101180c0(int size, unsigned char mat, const Vector &offset);
+	void sub_10117fe0();
+};
+struct Ptr_1002e730
+{
+	Emit_1002e730 *m_p;
+	Emit_1002e730 *operator->() const { return m_p; }
+	~Ptr_1002e730() { if (m_p) m_p->sub_10117fe0(); }
+};
+extern void sub_10118160(Ptr_1002e730 *out, const char *name);
+
+inline void Vector::sub_10004ce0(float minVal, float maxVal)
+{
+	float scale = (maxVal - minVal) * 3.051851e-5f;
+	x = rand() * scale + minVal;
+	y = rand() * scale + minVal;
+	z = rand() * scale + minVal;
+}
+
+
+// TARGET: sub_1002e730
+void sub_1002e730(const Vector &origin, const Vector &normal)
+{
+	Ptr_1002e730 pSimple;
+	sub_10118160(&pSimple, "FX_Blood");
+	pSimple->sub_10118080(origin);
+
+	unsigned char hMaterial = pSimple->sub_101180b0("effects/blood");
+
+	Vector dir;
+	dir[0] = enginerandom->RandomFloat(-2.0f, 2.0f) + normal.x;
+	dir[1] = enginerandom->RandomFloat(-2.0f, 2.0f) + normal.y;
+	dir[2] = enginerandom->RandomFloat(-2.0f, 2.0f) + normal.z;
+	VectorNormalize(dir);
+
+
+	int i;
+	for (i = 0; i < 32; i++)
+	{
+		SP_1002e730 *pParticle = pSimple->sub_101180c0(0x3c, hMaterial, origin);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = 0.25f;
+		float speed = enginerandom->RandomFloat(32.0f, 150.0f);
+		pParticle->m_vecVelocity = dir * -speed;
+		pParticle->m_vecVelocity[2] -= 32.0f;
+		pParticle->m_uchColor[0] = 255;
+		pParticle->m_uchColor[1] = 200;
+		pParticle->m_uchColor[2] = 32;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = enginerandom->RandomInt(1, 2);
+		pParticle->m_uchEndSize = enginerandom->RandomInt(1, 4) * pParticle->m_uchStartSize;
+		pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+	}
+
+	hMaterial = pSimple->sub_101180b0("effects/blood2");
+
+	for (i = 0; i < 16; i++)
+	{
+		SP_1002e730 *pParticle = pSimple->sub_101180c0(0x3c, hMaterial, origin);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(0.25f, 0.5f);
+		float speed = enginerandom->RandomFloat(8.0f, 255.0f);
+		pParticle->m_vecVelocity = dir * -speed;
+		pParticle->m_vecVelocity[2] -= 16.0f;
+		pParticle->m_uchColor[0] = 255;
+		pParticle->m_uchColor[1] = 200;
+		pParticle->m_uchColor[2] = 32;
+		pParticle->m_uchStartAlpha = enginerandom->RandomInt(16, 32);
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = enginerandom->RandomInt(1, 3);
+		pParticle->m_uchEndSize = enginerandom->RandomInt(1, 4) * pParticle->m_uchStartSize;
+		pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+	}
+
+	Vector offset;
+	int numSplats = 16;
+
+	for (i = 0; i < numSplats; i++)
+	{
+		offset.sub_10004ce0(-2, 2);
+		offset += origin;
+
+		SP_1002e730 *pParticle = pSimple->sub_101180c0(0x3c, hMaterial, offset);
+		if (pParticle == 0)
+			return;
+
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(0.25f, 0.5f);
+
+		float speed = 75.0f * ((i / (float)numSplats) + 1);
+
+		pParticle->m_vecVelocity.sub_10004ce0(-16.0f, 16.0f);
+
+		pParticle->m_vecVelocity += dir * -speed;
+		pParticle->m_vecVelocity[2] -= (64.0f * ((i / (float)numSplats) + 1));
+
+		pParticle->m_uchColor[0] = 255;
+		pParticle->m_uchColor[1] = 200;
+		pParticle->m_uchColor[2] = 32;
+		pParticle->m_uchStartAlpha = 255;
+		pParticle->m_uchEndAlpha = 0;
+		pParticle->m_uchStartSize = enginerandom->RandomInt(1, 2);
+		pParticle->m_uchEndSize = pParticle->m_uchStartSize * 4;
+		pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002ebc0 size=0x1
 void sub_1002ebc0()
 {

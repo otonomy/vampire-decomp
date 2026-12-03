@@ -2150,6 +2150,7 @@
 0x1002dce0 func   ?sub_1002dce0@@YAXABVVector@@PAUTrace_1002dce0@@DH@Z sub_1002dce0
 0x1002e6e0 func   ?sub_1002e6e0@CUnknown1002e6e0@@QAEPAXH@Z CUnknown1002e6e0::sub_1002e6e0
 0x1002e710 func   ??_GCFleckParticles@@UAEPAXI@Z ??_GCFleckParticles@@UAEPAXI@Z
+0x1002e730 func   ?sub_1002e730@@YAXABVVector@@0@Z sub_1002e730
 0x1002ebc0 func   ?sub_1002ebc0@@YAXXZ sub_1002ebc0
 0x1002ebd0 func   ?sub_1002ebd0@@YAXABVVector@@PAUDustTrace_1002ebd0@@H@Z sub_1002ebd0
 0x1002f2c0 func   ?vfunc10@CDustParticle@@UAEMPAUSimpleParticleAux_t@@M@Z CDustParticle::vfunc10
