@@ -3096,6 +3096,7 @@
 0x10050f10 func   ?vfunc97@CFrenzyBar@@UAEXXZ CFrenzyBar::vfunc97
 0x10050f20 func   ?sub_10050f20@CUnkFade@@QAEX_N@Z CUnkFade::sub_10050f20
 0x10050f60 func   ?sub_10050f60@@YA_NXZ sub_10050f60
+0x10050f70 func   ??_ECFrenzyBar@@WBHA@AEPAXI@Z ??_ECFrenzyBar@@WBHA@AEPAXI@Z
 0x10050f80 func   ??0CHealthAnkh@@QAE@H@Z CHealthAnkh::CHealthAnkh
 0x10051050 func   ??_GCHealthAnkh@@UAEPAXI@Z ??_GCHealthAnkh@@UAEPAXI@Z
 0x10051070 func   ??1CHealthAnkh@@UAE@XZ CHealthAnkh::~CHealthAnkh
