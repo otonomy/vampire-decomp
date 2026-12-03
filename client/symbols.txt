@@ -6563,6 +6563,7 @@
 0x100f4500 func   ?sub_100f4500@@YAHHHHH@Z sub_100f4500
 0x100f4560 func   ?sub_100f4560@@YAXPAH0H@Z sub_100f4560
 0x100f45b0 func   ?sub_100f45b0@@YAHHH@Z sub_100f45b0
+0x100f45f0 func   ?sub_100f45f0@@YA_NPAEH0HHHHH@Z sub_100f45f0
 0x100f55b0 func   ?sub_100f55b0@@YAHH@Z sub_100f55b0
 0x100f56b0 func   ?sub_100f56b0@@YAP6AXXZH@Z sub_100f56b0
 0x100f57b0 func   ?sub_100f57b0@@YAHH@Z sub_100f57b0

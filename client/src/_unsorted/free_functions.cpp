@@ -99625,6 +99625,466 @@ int sub_100f45b0(int w, int h)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f45f0 size=0xfbd
+#include <string.h>
+#include <malloc.h>
+
+struct DXTColorBGRA8888 { unsigned char b, g, r, a; };
+struct DXTColorRGBA8888 { unsigned char r, g, b, a; };
+struct DXTColorRGB888 { unsigned char r, g, b; };
+struct DXTColorBGR888 { unsigned char b, g, r; };
+struct DXTColorBGR565 { unsigned short v; };
+struct DXTColorBGRA5551 { unsigned short v; };
+struct DXTColorBGRA4444 { unsigned short v; };
+struct DXTColBlock { unsigned short col0; unsigned short col1; unsigned char row[4]; };
+
+struct CUnknown102bc9e0
+{
+	const char *m_pName;
+	int m_NumBytes;
+	int m_NumRedBits;
+	int m_NumGreenBits;
+	int m_NumBlueBits;
+	int m_NumAlphaBits;
+	int m_IsCompressed;
+};
+extern CUnknown102bc9e0 g_102bc9e0[];
+
+struct DDPIXELFORMAT_t
+{
+	unsigned long dwSize, dwFlags, dwFourCC, dwRGBBitCount, dwRBitMask, dwGBitMask, dwBBitMask, dwRGBAlphaBitMask;
+};
+struct DDSURFACEDESC_t
+{
+	unsigned long dwSize, dwFlags, dwHeight, dwWidth;
+	long lPitch;
+	unsigned long dwBackBufferCount, dwMipMapCount, dwAlphaBitDepth, dwReserved;
+	void *lpSurface;
+	unsigned long ckDestOverlay[2], ckDestBlt[2], ckSrcOverlay[2], ckSrcBlt[2];
+	DDPIXELFORMAT_t ddpfPixelFormat;
+	unsigned long ddsCaps;
+};
+
+typedef void (*RowFunc_t)(unsigned char *src, unsigned char *dst, int width);
+
+const CUnknown102bc9e0 &sub_100f4420(int fmt)
+{
+	return g_102bc9e0[fmt];
+}
+
+inline int SizeInBytes(int fmt)
+{
+	return sub_100f4420(fmt).m_NumBytes;
+}
+
+int sub_100f4440(int width, int height, int imageFormat, bool mipmap)
+{
+	if (!mipmap) {
+		if (imageFormat == 13 || imageFormat == 14 || imageFormat == 15) {
+			if (width < 4 && width > 0)
+				width = 4;
+			if (height < 4 && height > 0)
+				height = 4;
+			int numBlocks = (width * height) >> 4;
+			switch (imageFormat) {
+			case 13:
+				numBlocks *= 8;
+				break;
+			case 14:
+			case 15:
+				numBlocks *= 16;
+				break;
+			default:
+				numBlocks = 0;
+				break;
+			}
+			return numBlocks;
+		}
+		return width * height * SizeInBytes(imageFormat);
+	}
+	int memSize = 0;
+	for (;;) {
+		memSize += sub_100f4440(width, height, imageFormat, false);
+		if (width == 1 && height == 1)
+			break;
+		width >>= 1;
+		height >>= 1;
+		if (width < 1)
+			width = 1;
+		if (height < 1)
+			height = 1;
+	}
+	return memSize;
+}
+RowFunc_t sub_100f55b0(int fmt);
+RowFunc_t sub_100f56b0(int fmt);
+unsigned long sub_100f57b0(int fmt);
+void sub_100f5800(DXTColBlock *pBlock, DXTColorBGRA8888 *c0, DXTColorBGRA8888 *c1, DXTColorBGRA8888 *c2, DXTColorBGRA8888 *c3, unsigned short &wrd);
+void sub_100f97e0(DXTColorRGBA8888 *, DXTColBlock *, int, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *);
+void sub_100f9920(DXTColorBGRA8888 *, DXTColBlock *, int, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *);
+void sub_100f9a00(DXTColorRGB888 *, DXTColBlock *, int, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *);
+void sub_100f9b20(DXTColorBGR888 *, DXTColBlock *, int, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *);
+void sub_100f9c40(DXTColorBGR565 *, DXTColBlock *, int, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *);
+void sub_100f9e40(DXTColorBGRA5551 *, DXTColBlock *, int, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *);
+void sub_100fa090(DXTColorBGRA4444 *, DXTColBlock *, int, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *, DXTColorBGRA8888 *);
+void sub_100fa2e0(DXTColorRGBA8888 *, DXTColBlock *, int);
+void sub_100f7f40(unsigned char *, DXTColorBGRA8888 *, int, int);
+void sub_100f82c0(unsigned char *, DXTColorRGB888 *, int, int);
+void sub_100f86c0(unsigned char *, DXTColorBGR888 *, int, int);
+void sub_100f8ac0(unsigned char *, DXTColorBGR565 *, int, int);
+void sub_100f8f20(unsigned char *, DXTColorBGRA5551 *, int, int);
+void sub_100f9380(unsigned char *, DXTColorBGRA4444 *, int, int);
+void sub_101cb120(DDSURFACEDESC_t *, void *, DDSURFACEDESC_t *, void *, unsigned long, float *, int, int, int);
+
+
+template <class CDestPixel>
+void DecodeColorBlock(CDestPixel *pOutputImage, DXTColBlock *pColorBlock, int width, DXTColorBGRA8888 *col_0, DXTColorBGRA8888 *col_1, DXTColorBGRA8888 *col_2, DXTColorBGRA8888 *col_3);
+
+template <class CDestPixel>
+static void ConvertFromDXT1(unsigned char *src, CDestPixel *dst, int width, int height)
+{
+	int realWidth = 0;
+	int realHeight = 0;
+	CDestPixel *realDst = 0;
+	if (width < 4 || height < 4)
+	{
+		realWidth = width;
+		realHeight = height;
+		width = (width + 3) & ~3;
+		height = (height + 3) & ~3;
+		realDst = dst;
+		dst = (CDestPixel *)_alloca(width * height * sizeof(CDestPixel));
+	}
+
+	int xblocks, yblocks;
+	xblocks = width >> 2;
+	yblocks = height >> 2;
+	CDestPixel *pDstScan = dst;
+	unsigned long *pSrcScan = (unsigned long *)src;
+
+	DXTColBlock *pBlock;
+	DXTColorBGRA8888 col_0, col_1, col_2, col_3;
+	unsigned short wrdDummy;
+
+	int i, j;
+	for (j = 0; j < yblocks; j++)
+	{
+		pBlock = (DXTColBlock *)((unsigned char *)pSrcScan + j * xblocks * 8);
+		for (i = 0; i < xblocks; i++, pBlock++)
+		{
+			sub_100f5800(pBlock, &col_0, &col_1, &col_2, &col_3, wrdDummy);
+			pDstScan = dst + i * 4 + j * 4 * width;
+			DecodeColorBlock(pDstScan, pBlock, width, &col_0, &col_1, &col_2, &col_3);
+		}
+	}
+	if (realDst)
+	{
+		int x, y;
+		for (y = 0; y < realHeight; y++)
+		{
+			for (x = 0; x < realWidth; x++)
+			{
+				realDst[x + (y * realWidth)] = dst[x + (y * width)];
+			}
+		}
+	}
+}
+
+template <class CDestPixel>
+static void ConvertFromDXT5(unsigned char *src, CDestPixel *dst, int width, int height)
+{
+	int realWidth = 0;
+	int realHeight = 0;
+	CDestPixel *realDst = 0;
+	if (width < 4 || height < 4)
+	{
+		realWidth = width;
+		realHeight = height;
+		width = (width + 3) & ~3;
+		height = (height + 3) & ~3;
+		realDst = dst;
+		dst = (CDestPixel *)_alloca(width * height * sizeof(CDestPixel));
+	}
+
+	int xblocks, yblocks;
+	xblocks = width >> 2;
+	yblocks = height >> 2;
+
+	CDestPixel *pDstScan = dst;
+	unsigned long *pSrcScan = (unsigned long *)src;
+
+	DXTColBlock *pBlock;
+	DXTColBlock *pAlphaBlock;
+
+	DXTColorBGRA8888 col_0, col_1, col_2, col_3;
+	unsigned short wrd;
+
+	int i, j;
+	for (j = 0; j < yblocks; j++)
+	{
+		pBlock = (DXTColBlock *)((unsigned char *)pSrcScan + j * xblocks * 16);
+
+		for (i = 0; i < xblocks; i++, pBlock++)
+		{
+			pAlphaBlock = pBlock;
+			pBlock++;
+			sub_100f5800(pBlock, &col_0, &col_1, &col_2, &col_3, wrd);
+			pDstScan = dst + i * 4 + j * 4 * width;
+			DecodeColorBlock(pDstScan, pBlock, width, &col_0, &col_1, &col_2, &col_3);
+			sub_100fa2e0(pDstScan, pAlphaBlock, width);
+		}
+	}
+	if (realDst)
+	{
+		int x, y;
+		for (y = 0; y < realHeight; y++)
+		{
+			for (x = 0; x < realWidth; x++)
+			{
+				realDst[x + (y * realWidth)] = dst[x + (y * width)];
+			}
+		}
+	}
+}
+
+// TARGET: sub_100f45f0
+bool sub_100f45f0(unsigned char *src, int srcImageFormat, unsigned char *dst, int dstImageFormat,
+	int width, int height, int srcStride, int dstStride)
+{
+	if ((dstImageFormat == 13 ||
+		 dstImageFormat == 14 ||
+		 dstImageFormat == 15) &&
+		 srcImageFormat == dstImageFormat)
+	{
+		int memRequired;
+		memRequired = sub_100f4440(width, height, srcImageFormat, false);
+		memcpy(dst, src, memRequired);
+		return true;
+	}
+	else if ((srcImageFormat == 0 ||
+			  srcImageFormat == 2 ||
+			  srcImageFormat == 12 ||
+			  srcImageFormat == 16) &&
+			 (dstImageFormat == 13 ||
+			  dstImageFormat == 14 ||
+			  dstImageFormat == 15))
+	{
+		if (srcStride != 0 || dstStride != 0)
+		{
+			return false;
+		}
+		DDSURFACEDESC_t descIn;
+		DDSURFACEDESC_t descOut;
+		memset(&descIn, 0, sizeof(descIn));
+		memset(&descOut, 0, sizeof(descOut));
+		float weight[3] = {0.3086f, 0.6094f, 0.0820f};
+		unsigned long dwEncodeType = sub_100f57b0(dstImageFormat);
+
+		descIn.dwSize = sizeof(descIn);
+		descIn.dwFlags = 0x1806;
+		descIn.dwWidth = width;
+		descIn.dwHeight = height;
+		descIn.lPitch = width * SizeInBytes(srcImageFormat);
+		descIn.lpSurface = src;
+		descIn.ddpfPixelFormat.dwSize = sizeof(DDPIXELFORMAT_t);
+		switch (srcImageFormat)
+		{
+		case 0:
+			descIn.ddpfPixelFormat.dwFlags = 0x41;
+			descIn.ddpfPixelFormat.dwRGBBitCount = 32;
+			descIn.ddpfPixelFormat.dwRBitMask = 0x0000ff;
+			descIn.ddpfPixelFormat.dwGBitMask = 0x00ff00;
+			descIn.ddpfPixelFormat.dwBBitMask = 0xff0000;
+			descIn.ddpfPixelFormat.dwRGBAlphaBitMask = 0xff000000;
+			break;
+		case 12:
+			descIn.ddpfPixelFormat.dwFlags = 0x41;
+			descIn.ddpfPixelFormat.dwRGBBitCount = 32;
+			descIn.ddpfPixelFormat.dwRBitMask = 0xFF0000;
+			descIn.ddpfPixelFormat.dwGBitMask = 0x00ff00;
+			descIn.ddpfPixelFormat.dwBBitMask = 0x0000FF;
+			descIn.ddpfPixelFormat.dwRGBAlphaBitMask = 0xff000000;
+			break;
+		case 16:
+			descIn.ddpfPixelFormat.dwFlags = 0x40;
+			descIn.ddpfPixelFormat.dwRGBBitCount = 32;
+			descIn.ddpfPixelFormat.dwRBitMask = 0xFF0000;
+			descIn.ddpfPixelFormat.dwGBitMask = 0x00ff00;
+			descIn.ddpfPixelFormat.dwBBitMask = 0x0000FF;
+			descIn.ddpfPixelFormat.dwRGBAlphaBitMask = 0xff000000;
+			break;
+		case 2:
+			descIn.ddpfPixelFormat.dwFlags = 0x40;
+			descIn.ddpfPixelFormat.dwRGBBitCount = 24;
+			descIn.ddpfPixelFormat.dwRBitMask = 0x0000ff;
+			descIn.ddpfPixelFormat.dwGBitMask = 0x00ff00;
+			descIn.ddpfPixelFormat.dwBBitMask = 0xff0000;
+			descIn.ddpfPixelFormat.dwRGBAlphaBitMask = 0xff000000;
+			break;
+		default:
+			return false;
+		}
+
+		descOut.dwSize = sizeof(descOut);
+
+		sub_101cb120(&descIn, 0, &descOut, dst, dwEncodeType, weight, 0, 0, 0);
+		return true;
+	}
+	else if ((dstImageFormat == 0 ||
+			  dstImageFormat == 16 ||
+			  dstImageFormat == 12 ||
+			  dstImageFormat == 19 ||
+			  dstImageFormat == 21 ||
+			  dstImageFormat == 18 ||
+			  dstImageFormat == 17 ||
+			  dstImageFormat == 3 ||
+			  dstImageFormat == 2) &&
+			 (srcImageFormat == 13 ||
+			  srcImageFormat == 14 ||
+			  srcImageFormat == 15))
+	{
+		if (srcStride != 0 || dstStride != 0)
+		{
+			return false;
+		}
+		if (srcImageFormat == 13)
+		{
+			if (dstImageFormat == 0)
+			{
+				ConvertFromDXT1(src, (DXTColorRGBA8888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 12 ||
+				dstImageFormat == 16)
+			{
+				ConvertFromDXT1(src, (DXTColorBGRA8888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 2)
+			{
+				ConvertFromDXT1(src, (DXTColorRGB888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 3)
+			{
+				ConvertFromDXT1(src, (DXTColorBGR888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 17)
+			{
+				ConvertFromDXT1(src, (DXTColorBGR565 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 21 ||
+				dstImageFormat == 18)
+			{
+				ConvertFromDXT1(src, (DXTColorBGRA5551 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 19)
+			{
+				ConvertFromDXT1(src, (DXTColorBGRA4444 *)dst, width, height);
+				return true;
+			}
+		}
+		if (srcImageFormat == 15)
+		{
+			if (dstImageFormat == 0)
+			{
+				ConvertFromDXT5(src, (DXTColorRGBA8888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 12 ||
+				dstImageFormat == 16)
+			{
+				sub_100f7f40(src, (DXTColorBGRA8888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 2)
+			{
+				sub_100f82c0(src, (DXTColorRGB888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 3)
+			{
+				sub_100f86c0(src, (DXTColorBGR888 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 17)
+			{
+				sub_100f8ac0(src, (DXTColorBGR565 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 21 ||
+				dstImageFormat == 18)
+			{
+				sub_100f8f20(src, (DXTColorBGRA5551 *)dst, width, height);
+				return true;
+			}
+			if (dstImageFormat == 19)
+			{
+				sub_100f9380(src, (DXTColorBGRA4444 *)dst, width, height);
+				return true;
+			}
+		}
+		return false;
+	}
+	else if (dstImageFormat == 13 ||
+			 dstImageFormat == 14 ||
+			 dstImageFormat == 15 ||
+			 srcImageFormat == 13 ||
+			 srcImageFormat == 14 ||
+			 srcImageFormat == 15)
+	{
+		return false;
+	}
+	else
+	{
+		int line;
+		int srcPixelSize = SizeInBytes(srcImageFormat);
+		int dstPixelSize = SizeInBytes(dstImageFormat);
+
+		if (srcStride == 0)
+		{
+			srcStride = srcPixelSize * width;
+		}
+		if (dstStride == 0)
+		{
+			dstStride = dstPixelSize * width;
+		}
+
+		if (srcImageFormat == dstImageFormat)
+		{
+			for (line = 0; line < height; line++)
+			{
+				memcpy(dst + line * dstStride, src + line * srcStride, width * srcPixelSize);
+			}
+			return true;
+		}
+
+		unsigned char lineBufRGBA8888[2048 * 4];
+
+		RowFunc_t userFormatToRGBA8888Func;
+		RowFunc_t RGBA8888ToUserFormatFunc;
+
+		userFormatToRGBA8888Func = sub_100f55b0(srcImageFormat);
+		RGBA8888ToUserFormatFunc = sub_100f56b0(dstImageFormat);
+
+		if (!lineBufRGBA8888 || !userFormatToRGBA8888Func || !RGBA8888ToUserFormatFunc)
+		{
+			return false;
+		}
+
+		for (line = 0; line < height; line++)
+		{
+			userFormatToRGBA8888Func(src + line * srcStride, lineBufRGBA8888, width);
+			RGBA8888ToUserFormatFunc(lineBufRGBA8888, dst + line * dstStride, width);
+		}
+		return true;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f55b0 size=0xf4
 void sub_100f6ce0();
 void sub_100f71f0();
