@@ -34861,6 +34861,62 @@ format3:
 }
 // END FUNCTION
 
+// FUNCTION: 0x10057310 size=0x15d
+#include "CHudInfoBar.h"
+#include "CHud.h"
+#include "utlvector.h"
+struct InfoRec_10057310 {
+	int m00;
+	char m04;
+	char m05;
+	char m06;
+	char m07;
+	char m08;
+	char m09[3];
+	int m0c;
+	int m10;
+	int m14;
+	int m18;
+};
+extern InfoRec_10057310 g_103ee160[];
+struct Entry_10057310 {
+	int m_id;
+	int m_param;
+	char m_text[0x80];
+};
+struct TextMsg_10057310 {
+	void sub_1013a170(char *text);
+};
+#define m_Vec1ac (*(CUtlVector<Entry_10057310> *)&m_unk1ac)
+#define m_Vec1c0 (*(CUtlVector<Entry_10057310> *)&m_unk1c0)
+void CHudInfoBar::sub_10057310(int id)
+{
+	InfoRec_10057310 *rec = &g_103ee160[id];
+	if (rec->m08)
+		return;
+	Entry_10057310 entry;
+	sub_10056fd0(&entry, id, 0, 0, 0);
+	if (rec->m05) {
+		TextMsg_10057310 *tm = (TextMsg_10057310 *)gHUD.FindElement("CHudTextMessage");
+		if (tm)
+			tm->sub_1013a170(entry.m_text);
+		if (m_Vec1c0.Count() > 0) {
+			for (int i = 0; i < m_Vec1c0.Count(); i++) {
+				if (m_Vec1c0[i].m_id == id)
+					m_Vec1c0.Remove(i);
+			}
+		}
+	} else {
+		if (m_Vec1c0.Count() > 0) {
+			for (int i = 0; i < m_Vec1ac.Count(); i++) {
+				if (m_Vec1ac[i].m_id == id)
+					m_Vec1ac.Remove(i);
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10057470 size=0x72
 struct Elem { char data[0x88]; };
 struct Mem {
