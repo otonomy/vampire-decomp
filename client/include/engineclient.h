@@ -155,7 +155,7 @@ public:
 	virtual void vfunc3(void *pMaterial);	// slot 3: ForcedMaterialOverride (DrawInsightModel)
 	virtual void vfunc4(void *);
 	virtual int vfunc5(int);	// slot 5; seen as GetModelFrameCount 1
-	virtual void vfunc6();
+	virtual void vfunc6(int, void *, const Vector *);
 	virtual void vfunc7();
 	virtual void vfunc8(const Vector &);	// slot 8; seen as SetViewTarget 1
 	virtual void vfunc9(const float *, int);
@@ -274,7 +274,7 @@ public:
 	virtual int vfunc5();	// slot 5
 	virtual void vfunc6(float);	// slot 6: SetBlend (DrawSpriteModel's render->SetBlend(1.0))
 	virtual float vfunc7();	// slot 7: GetBlend (0x10096060 saves it and hands it back to SetBlend)
-	virtual int vfunc8();	// slot 8
+	virtual void vfunc8(const float *);
 	virtual int vfunc9();	// slot 9
 	virtual void vfunc10(int);	// slot 10: CViewRender::RenderView hands it the player's 1.5^n * 5 (or 0)
 	virtual int vfunc11();	// slot 11
@@ -432,7 +432,7 @@ public:
 	virtual void vfunc81();	// slot 81: LoadIdentity
 	virtual void vfunc82(double, double, double, double, double, double);
 	virtual void vfunc83(double, double, double, double);	// slot 83: PerspectiveX(fov, aspect, zNear, zFar)
-	virtual void vfunc84();
+	virtual void vfunc84(double, double, double, double, double, double);
 	virtual void vfunc85();
 	virtual void vfunc86(float, float, float, float);	// slot 86: Rotate(angle, x, y, z)
 	virtual void vfunc87(float, float, float);	// slot 87: Translate(x, y, z)
@@ -786,7 +786,7 @@ public:
 	virtual void vfunc0();
 	virtual void vfunc1();
 	virtual void vfunc2();
-	virtual void vfunc3();
+	virtual void vfunc3(int, int, int, int);
 	virtual void vfunc4();
 	virtual void vfunc5();
 	virtual void vfunc6();
