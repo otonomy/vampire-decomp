@@ -232,6 +232,43 @@ int C_BaseCombatWeapon::vfunc246(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007a9f0 size=0x127
+#include "C_BaseCombatWeapon.h"
+short sub_101a47a0();
+#define F(T, o) (*(T *)((char *)this + (o)))
+// TARGET: ??0C_BaseCombatWeapon@@QAE@XZ
+C_BaseCombatWeapon::C_BaseCombatWeapon() : m_f93c(65.0f), m_f940(65.0f)
+{
+	F(float, 0x944) = 1024.0f;
+	F(float, 0x948) = 1024.0f;
+	F(char, 0x8d0) = 0;
+	F(int, 0x8a8) = 0;
+	F(int, 0x8ac) = 0;
+	F(int, 0x8b0) = 2;
+	F(char, 0x94c) = 0;
+	F(char, 0x91e) = 0;
+	F(char, 0x91d) = 0;
+	F(char, 0x91c) = 0;
+	F(int, 0x914) = 0;
+	F(int, 0x960) = 0;
+	F(int, 0x964) = 0;
+	F(int, 0x934) = 0;
+	F(int, 0x96c) = -1;
+	F(int, 0x968) = -1;
+	F(int, 0x970) = 0;
+	F(void *, 0x3ec) = this;
+	F(char, 0x8d3) = 0;
+	m_h910 = CBaseHandle();
+	F(int, 0x950) = 0;
+	F(int, 0x8b8) = 0;
+	F(char, 0x8d2) = 0;
+	F(short, 0x95e) = sub_101a47a0();
+	F(int, 0x958) = -1;
+	F(int, 0x954) = 1;
+	F(char, 0x95c) = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007ab20 size=0x1e
 #include "C_BaseCombatWeapon.h"
 
