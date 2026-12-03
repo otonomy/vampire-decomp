@@ -532,7 +532,6 @@ void CPrediction::vfunc18(void *pHelper, PredPlayer_10122440 *player, PredCmd_10
 // END FUNCTION
 
 // FUNCTION: 0x101225f0 size=0x250
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CPrediction.h"
 #include "CGameTrace.h"
 #include "Ray_t.h"
@@ -577,7 +576,7 @@ void CPrediction::vfunc19(const Vector &origin, const QAngle &angles, const Vect
 	{
 		Vector start;
 		sub_10108fd0(origin, (float)dist, forward, start);
-		start.z = pcd_stage(viewofs.z) + start.z;
+		start[2] = viewofs[2] + start[2];
 		Vector end;
 		end.x = start.x;
 		end.y = start.y;
@@ -594,7 +593,7 @@ void CPrediction::vfunc19(const Vector &origin, const QAngle &angles, const Vect
 	int nSteps = 0;
 	for (int i = 1; i < count; i++)
 	{
-		int t0 = heights[i] - heights[i - 1]; int step = (int)(t0);
+		int step = heights[i] - heights[i - 1];
 		if (step > -0.1 && step < 0.1)
 			continue;
 		if (lastStep)
