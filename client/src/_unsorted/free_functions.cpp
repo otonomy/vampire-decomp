@@ -92430,6 +92430,95 @@ bool sub_100d7910(IClientRenderable *p1, IClientRenderable *p2, const Vector &ou
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d7990 size=0x2c6
+#include "CClientShadowMgr.h"
+#include "IClientLeafShadowEnum.h"
+#include "CClientEntityList.h"
+#include "IClientEntity.h"
+#include "engineclient.h"
+#include "TexAlloc_100d5050.h"
+
+class IMaterialVar
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual void SetVecValue(const float *val, int numcomps);
+};
+
+class IMaterial
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10();
+	virtual IMaterialVar *FindVar(const char *varName, bool *found, bool complain);
+};
+
+CClientEntityList &sub_1009e230();
+
+bool IClientLeafShadowEnum::sub_100d7990(unsigned short clientShadowHandle)
+{
+	CClientShadowMgr *pMgr = (CClientShadowMgr *)((char *)this - 4);
+	ClientShadow_t &shadow = *(ClientShadow_t *)&pMgr->m_Shadows.InternalElement(clientShadowHandle);
+	if (!(shadow.m_Flags & 1))
+		return true;
+
+	bool bDirty = pMgr->m_ShadowAllocator.sub_100d5050(shadow.m_ShadowTexture);
+	if (!pMgr->m_bRenderTargetNeedsClear && !bDirty && !(shadow.m_Flags & 4))
+		return true;
+
+	IClientEntity *pEnt = sub_1009e230().vfunc4(*(CBaseHandle *)&shadow.m_unk00);
+
+	int x, y, w, h;
+	pMgr->m_ShadowAllocator.sub_100d5170(shadow.m_ShadowTexture, &x, &y, &w, &h);
+	materials->vfunc89(x, y, w, h);
+	materials->vfunc56(true, true, false);
+	materials->vfunc70(0);
+	materials->vfunc74(*(const VMatrix *)shadowmgr->vfunc3(shadow.m_ShadowHandle));
+
+	bool found;
+	{
+		Vector mins, maxs;
+		pEnt->GetRenderBounds(mins, maxs);
+		Vector bottom = pEnt->GetRenderOrigin();
+		bottom.z += mins.z;
+		Vector top = bottom;
+		top.z = shadow.m_MaxDist + top.z;
+
+		IMaterialVar *pVar = pMgr->m_pRenderShadow->FindVar("$bottomcolor", &found, true);
+		pVar->SetVecValue(shadow.m_BottomColor.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$topcolor", &found, true);
+		pVar->SetVecValue(shadow.m_TopColor.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$bottompoint", &found, true);
+		pVar->SetVecValue(bottom.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$toppoint", &found, true);
+		pVar->SetVecValue(top.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$shadowdir", &found, true);
+		pVar->SetVecValue(shadow.m_ShadowDir.Base(), 3);
+	}
+
+	if (shadow.m_Flags & 8)
+		render->vfunc46(*pEnt);
+	else
+		modelrender->vfunc17(*pEnt, 0, 0, shadow.m_ShadowHandle);
+
+	if (!(shadow.m_Flags & 2))
+		shadow.m_Flags &= ~4;
+
+	{
+		int tw, th;
+		pMgr->m_ShadowAllocator.sub_100d5150(tw, th);
+		shadowmgr->vfunc6(shadow.m_ShadowHandle,
+			(x + 1.5f) / tw, (y + 1.5f) / th,
+			(w - 3.0f) / tw, (h - 3.0f) / th);
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d7fc0 size=0x260
 #include "ConVar.h"
 #include "engineclient.h"
