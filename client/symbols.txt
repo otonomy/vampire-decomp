@@ -5251,6 +5251,7 @@
 0x100bf710 func   ?sub_100bf710@@YIDPAUTrailView@@@Z sub_100bf710
 0x100bf790 func   ?sub_100bf790@C_RopeKeyframe@@QAE_NAA_N@Z C_RopeKeyframe::sub_100bf790
 0x100bf9f0 func   ?sub_100bf9f0@@YA_NABVVector@@0M@Z sub_100bf9f0
+0x100bfa80 func   ?sub_100bfa80@C_RopeKeyframe@@QAEXXZ C_RopeKeyframe::sub_100bfa80
 0x100c02e0 func   ?sub_100c02e0@CTimeAdder100c02e0@@QAEXXZ CTimeAdder100c02e0::sub_100c02e0
 0x100c0350 func   ?sub_100c0350@@YGHHH@Z sub_100c0350
 0x100c03b0 func   ?sub_100c03b0@C_RopeKeyframe@@QAEXXZ C_RopeKeyframe::sub_100c03b0

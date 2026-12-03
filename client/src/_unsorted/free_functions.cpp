@@ -75270,6 +75270,328 @@ bool sub_100bf9f0(const Vector &src1, const Vector &src2, float tolerance)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bfa80 size=0x853
+#include "C_RopeKeyframe.h"
+#include "ConVar.h"
+#include "engineclient.h"
+
+struct CCycleCountV
+{
+	CCycleCountV() { m_lo = 0; m_hi = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = &m_lo;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx + 4], edx
+		}
+	}
+	unsigned long m_lo;
+	unsigned long m_hi;
+};
+
+struct CTimeAdderV
+{
+	CCycleCountV *m_pTotal;
+	int m_unk04;
+	CCycleCountV m_Start;
+	void sub_100c02e0();
+};
+
+struct CBeamSegV
+{
+	Vector m_vPos;
+	Vector m_vColor;
+	float m_flTexCoord;
+	float m_flWidth;
+	float m_flAlpha;
+};
+
+struct CBeamSegDrawV
+{
+	void sub_10084560();
+	void sub_100813c0(int nSegs, void *pMaterial);
+	void sub_100814e0(CBeamSegV *pSeg);
+	void sub_10081b90();
+	int m_data[0xfc / 4];
+};
+
+class IMeshV
+{
+public:
+	virtual void vfunc0(int maxVerts, int maxIndices, void *desc);
+	virtual void vfunc1(int numVerts, int numIndices, void *desc);
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void vfunc4(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc5(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc6(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc7(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc8(unsigned short *pIndices, int nIndices, int first);
+	virtual void vfunc9();
+	virtual void vfunc10(int type);
+	virtual void vfunc11();
+	virtual void vfunc12(int first, int count);
+	virtual void vfunc13();
+	virtual void vfunc14();
+	virtual void vfunc15();
+	virtual void vfunc16();
+	virtual void vfunc17(void *desc);
+};
+
+static inline unsigned char FastFToC(float c)
+{
+	volatile float dc;
+	dc = c * 255.0f + (float)(1 << 23);
+	return *(int *)&dc;
+}
+
+static __forceinline void VecMulV(const Vector &a, const Vector &b, Vector &c)
+{
+	c.x = a.x * b.x;
+	c.y = a.y * b.y;
+	c.z = a.z * b.z;
+}
+
+static __forceinline Vector MulV(const Vector &a, const Vector &b)
+{
+	Vector res;
+	VecMulV(a, b, res);
+	return res;
+}
+
+struct CMeshBuilderV
+{
+	int m_VertexSize_Position;	// 0x00
+	int m_unk04;
+	int m_unk08;
+	int m_VertexSize_Normal;	// 0x0c
+	int m_VertexSize_Color;	// 0x10
+	int m_unk14;
+	int m_VertexSize_Specular;	// 0x18
+	int m_VertexSize_TexCoord0;	// 0x1c
+	int m_VertexSize_TexCoord1;	// 0x20
+	int m_VertexSize_TexCoord2;	// 0x24
+	int m_unk28[(0x3c - 0x28) / 4];
+	int m_nFirstVertex;	// 0x3c
+	int m_unk40[(0x7c - 0x40) / 4];
+	unsigned short *m_pIndices;	// 0x7c
+	IMeshV *m_pMesh;	// 0x80
+	bool m_b84;
+	char m_c85[3];
+	int m_nMaxVertexCount;	// 0x88
+	int m_nMaxIndexCount;	// 0x8c
+	int m_nVertexCount;	// 0x90
+	int m_nIndexCount;	// 0x94
+	int m_nCurrentVertex;	// 0x98
+	int m_nCurrentIndex;	// 0x9c
+	int m_Type;	// 0xa0
+	bool m_bGenerateIndices;	// 0xa4
+	char m_ca5[3];
+	unsigned char *m_pCurrPosition;	// 0xa8
+	unsigned char *m_pCurrNormal;	// 0xac
+	unsigned char *m_pCurrSpecular;	// 0xb0
+	unsigned char *m_pCurrTexCoord0;	// 0xb4
+	unsigned char *m_pCurrTexCoord1;	// 0xb8
+	unsigned char *m_pCurrTexCoord2;	// 0xbc
+	unsigned char *m_pCurrColor;	// 0xc0
+
+	void sub_100421f0(int type, int numPrimitives);
+	void sub_100422e0();
+	int sub_100c0350(int type, int numVerts);
+
+	CMeshBuilderV()
+	{
+		m_nMaxVertexCount = 0;
+		m_nMaxIndexCount = 0;
+		m_nVertexCount = 0;
+		m_nIndexCount = 0;
+		m_nCurrentVertex = 0;
+		m_nCurrentIndex = 0;
+		m_bGenerateIndices = false;
+		m_b84 = false;
+	}
+	void Begin(IMeshV *pMesh, int type, int numPrimitives)
+	{
+		m_pMesh = pMesh;
+		sub_100421f0(type, numPrimitives);
+		m_nIndexCount = 0;
+		m_nVertexCount = 0;
+		m_bGenerateIndices = true;
+		m_Type = type;
+		m_pMesh->vfunc10(type);
+		m_pMesh->vfunc0(m_nMaxVertexCount, m_nMaxIndexCount, this);
+		sub_100422e0();
+	}
+	void Color3f(float r, float g, float b)
+	{
+		int col = (FastFToC(b)) | (FastFToC(g) << 8) | (FastFToC(r) << 16) | 0xFF000000;
+		*(int *)m_pCurrColor = col;
+	}
+	void Position3f(float x, float y, float z)
+	{
+		float *pDst = (float *)m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+	void AdvanceVertex()
+	{
+		if (++m_nCurrentVertex > m_nVertexCount)
+			m_nVertexCount = m_nCurrentVertex;
+		m_pCurrPosition += m_VertexSize_Position;
+		m_pCurrNormal += m_VertexSize_Normal;
+		m_pCurrSpecular += m_VertexSize_Specular;
+		m_pCurrTexCoord0 += m_VertexSize_TexCoord0;
+		m_pCurrTexCoord1 += m_VertexSize_TexCoord1;
+		m_pCurrTexCoord2 += m_VertexSize_TexCoord2;
+		m_pCurrColor += m_VertexSize_Color;
+	}
+	void End(bool bSpewData, bool bDraw)
+	{
+		if (m_bGenerateIndices)
+		{
+			m_nIndexCount = sub_100c0350(m_Type, m_nVertexCount);
+			if (m_Type == 7)
+				m_pMesh->vfunc5(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type == 6)
+				m_pMesh->vfunc6(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type == 4)
+				m_pMesh->vfunc7(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type == 5)
+				m_pMesh->vfunc8(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			else if (m_Type != 0)
+				m_pMesh->vfunc4(m_pIndices, m_nIndexCount, m_nFirstVertex);
+		}
+		if (bSpewData || m_nVertexCount > 0)
+			m_pMesh->vfunc17(this);
+		m_pMesh->vfunc1(m_nVertexCount, m_nIndexCount, this);
+		if (bDraw)
+			m_pMesh->vfunc12(-1, 0);
+	}
+};
+
+struct CFoo1005f190 { int sub_10005de0(); };	// ConVar::GetInt, out of line
+
+extern ConVar g_104a3ce0;	// r_drawropes
+extern ConVar g_104a3af0;	// mat_fullbright
+extern ConVar g_104a3c98;	// rope_drawlines
+extern CCycleCountV g_104a3c90;	// g_RopeDrawTicks
+extern Vector g_104a3d60[];	// g_FullBright_LightValues
+
+void sub_1010a980(const Vector &p1, const Vector &p2, const Vector &p3, const Vector &p4, float t, Vector &output);
+
+void C_RopeKeyframe::sub_100bfa80()
+{
+	if (!((CFoo1005f190 *)&g_104a3ce0)->sub_10005de0())
+		return;
+
+	CTimeAdderV adder;
+	adder.m_pTotal = &g_104a3c90;
+	adder.m_Start.Sample();
+
+	if (!m_pMaterial)
+	{
+		adder.sub_100c02e0();
+		return;
+	}
+
+	CBeamSegDrawV beamDraw;
+	beamDraw.sub_10084560();
+
+	Vector *pLightValues = g_104a3af0.GetInt() ? g_104a3d60 : m_LightValues;
+
+	float *pSubdivs;
+	int nSubdivs;
+	sub_100c0850(&pSubdivs, &nSubdivs);
+
+	beamDraw.sub_100813c0((m_RopePhysics.NumNodes() - 1) * (nSubdivs + 1) + 1, m_pMaterial);
+
+	CBeamSegV seg;
+	seg.m_flAlpha = 1.0f;
+	seg.m_flWidth = m_Width;
+	seg.m_flTexCoord = m_flCurScroll;
+	m_flCurScroll += m_flScrollSpeed * engine->vfunc41(0);
+
+	float flPixelsPerInch = 4.0f / m_TextureScale;
+	float flTotalTexCoord = flPixelsPerInch * (m_RopeLength + m_Slack - 100);
+	int nTotalPoints = (m_RopePhysics.NumNodes() - 1) * nSubdivs + 1;
+	float flActualInc = (flTotalTexCoord / nTotalPoints) / m_TextureHeight;
+
+	int iPrev = 0;
+	for (int i = 0; i < m_RopePhysics.NumNodes(); i++)
+	{
+		seg.m_vPos = m_RopePhysics.m_pNodes[(unsigned)i].m_vPredicted;
+		seg.m_vColor = MulV(pLightValues[i], m_vColorMod);
+		beamDraw.sub_100814e0(&seg);
+		seg.m_flTexCoord += flActualInc;
+
+		if ((i + 1) < m_RopePhysics.NumNodes())
+		{
+			int iNext = i + 1;
+			int iNextNext = i + 2;
+			if (iNext >= m_RopePhysics.NumNodes())
+			{
+				iNext = iNextNext = m_RopePhysics.NumNodes() - 1;
+			}
+			else if (iNextNext >= m_RopePhysics.NumNodes())
+			{
+				iNextNext = m_RopePhysics.NumNodes() - 1;
+			}
+
+			Vector vColorInc = MulV(pLightValues[i + 1] - pLightValues[i], m_vColorMod) / (nSubdivs + 1);
+			for (int iSubdiv = 0; iSubdiv < nSubdivs; iSubdiv++)
+			{
+				seg.m_vColor += vColorInc;
+				sub_1010a980(
+					m_RopePhysics.m_pNodes[(unsigned)iPrev].m_vPredicted,
+					m_RopePhysics.m_pNodes[(unsigned)i].m_vPredicted,
+					m_RopePhysics.m_pNodes[(unsigned)iNext].m_vPredicted,
+					m_RopePhysics.m_pNodes[(unsigned)iNextNext].m_vPredicted,
+					pSubdivs[iSubdiv],
+					seg.m_vPos);
+				beamDraw.sub_100814e0(&seg);
+				seg.m_flTexCoord += flActualInc;
+			}
+			iPrev = i;
+		}
+	}
+
+	beamDraw.sub_10081b90();
+
+	if (g_104a3c98.GetInt())
+	{
+		void *pMat = materials->FindMaterial("vgui/white", 0, 0);
+		IMeshV *pMesh = (IMeshV *)materials->GetDynamicMesh(true, 0, 0, pMat);
+		CMeshBuilderV builder;
+		builder.Begin(pMesh, 1, m_RopePhysics.NumNodes() - 1);
+		for (int j = 0; j < m_RopePhysics.NumNodes() - 1; j++)
+		{
+			builder.Color3f(1, 0, 0);
+			builder.Position3f(m_RopePhysics.GetNode(j)->m_vPredicted.x, m_RopePhysics.GetNode(j)->m_vPredicted.y, m_RopePhysics.GetNode(j)->m_vPredicted.z);
+			builder.AdvanceVertex();
+
+			builder.Color3f(0, 0, 1);
+			builder.Position3f(m_RopePhysics.GetNode(j + 1)->m_vPredicted.x, m_RopePhysics.GetNode(j + 1)->m_vPredicted.y, m_RopePhysics.GetNode(j + 1)->m_vPredicted.z);
+			builder.AdvanceVertex();
+		}
+		builder.End(false, true);
+	}
+
+	if (adder.m_pTotal)
+	{
+		CCycleCountV end;
+		end.Sample();
+		__int64 &s = *(__int64 *)&adder.m_Start;
+		s = *(__int64 *)&end - s;
+		*(__int64 *)adder.m_pTotal += s;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c02e0 size=0x64
 class CCycleCount100c02e0
 {
