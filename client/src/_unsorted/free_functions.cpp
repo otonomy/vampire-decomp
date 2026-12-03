@@ -29188,7 +29188,6 @@ void sub_10044730(const Vector *pPos)
 // END FUNCTION
 
 // FUNCTION: 0x10044870 size=0x2f8
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "engineclient.h"
 #include "Vector.h"
 #include "QAngle.h"
@@ -29254,46 +29253,69 @@ void sub_10044870(const Vector &origin, const QAngle &angles, float scale, int e
 	sub_10118160(&pSimple, "MuzzleFlash");
 	pSimple->sub_10118080(origin);
 
-	Vector forward;
+	SP_10044870 *pParticle;
+	Vector forward, offset;
+	int alpha, color;
+
 	sub_101090a0(angles, &forward, 0, 0);
+	float flScale = enginerandom->RandomFloat(scale - 0.25f, scale + 0.25f);
 
-	scale = enginerandom->RandomFloat(scale - 0.25f, scale + 0.25f);
-	if (scale < 0.5f)
-		scale = 0.5f;
-	else if (scale > 8.0f)
-		scale = 8.0f;
+	if (flScale < 0.5f)
+	{
+		flScale = 0.5f;
+	}
+	else if (flScale > 8.0f)
+	{
+		flScale = 8.0f;
+	}
 
-	{ int i = 0; while (i < 1) { SP_10044870 *pParticle = pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("particle/particle_smokegrenade"), origin);
-		if (!(pParticle == 0)) { int alpha = enginerandom->RandomInt(32, 84);
-		int color = enginerandom->RandomInt(64, 164);
+	int i;
+	for (i = 0; i < 1; i++)
+	{
+		pParticle = pSimple->sub_101180c0(sizeof(SP_10044870), pSimple->sub_101180b0("particle/particle_smokegrenade"), origin);
+
+		if (pParticle == 0)
+			return;
+
+		alpha = enginerandom->RandomInt(32, 84);
+		color = enginerandom->RandomInt(64, 164);
+
 		pParticle->m_flLifetime = 0.0f;
 		pParticle->m_flDieTime = enginerandom->RandomFloat(0.5f, 1.0f);
 
 		RandomVector_10044870(pParticle->m_vecVelocity);
 		pParticle->m_vecVelocity += forward;
 		VectorNormalize(pParticle->m_vecVelocity);
-		pParticle->m_vecVelocity *= enginerandom->RandomFloat(16.0f, 32.0f);
-		pcd_stage(pParticle)->m_vecVelocity.z += enginerandom->RandomFloat(4.0f, 16.0f);
 
-		*(pParticle->m_uchColor + 0) = color;
+		pParticle->m_vecVelocity *= enginerandom->RandomFloat(16.0f, 32.0f);
+		pParticle->m_vecVelocity[2] += enginerandom->RandomFloat(4.0f, 16.0f);
+
+		pParticle->m_uchColor[0] = color;
 		pParticle->m_uchColor[1] = color;
 		pParticle->m_uchColor[2] = color;
 		pParticle->m_uchStartAlpha = alpha;
 		pParticle->m_uchEndAlpha = 0;
-		pParticle->m_uchStartSize = enginerandom->RandomInt(4, 8) * scale;
-		pParticle->m_uchEndSize = 2 * pParticle->m_uchStartSize;
+		pParticle->m_uchStartSize = enginerandom->RandomInt(4, 8) * flScale;
+		pParticle->m_uchEndSize = pParticle->m_uchStartSize * 2;
 		pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
-		pParticle->m_flRollDelta = enginerandom->RandomFloat(-4.0f, 4.0f); } else return; ++i; } }
+		pParticle->m_flRollDelta = enginerandom->RandomFloat(-4.0f, 4.0f);
+	}
 
-	if (!(g_103ecd10.GetInt() && g_105fb298.GetInt())) return; else { DLight_10044870 *el = (DLight_10044870 *)effects->CL_AllocDlight(0x40000000 + entityIndex);
-		el->origin = origin;
-		el->r = 255;
-		el->g = 192;
-		el->b = 64;
-		el->exponent = 10;
-		el->radius = 100.0f;
-		el->decay = 2000.0f;
-		el->die = 0.05f + engine->Time(0); }
+	if (g_103ecd10.GetInt() && g_105fb298.GetInt())
+	{
+		DLight_10044870 *dl = (DLight_10044870 *)effects->CL_AllocDlight(0x40000000 + entityIndex);
+
+		dl->origin = origin;
+
+		dl->r = 255;
+		dl->g = 192;
+		dl->b = 64;
+		dl->exponent = 10;
+
+		dl->radius = 100;
+		dl->decay = dl->radius / 0.05f;
+		dl->die = engine->Time(0) + 0.05f;
+	}
 }
 // END FUNCTION
 
