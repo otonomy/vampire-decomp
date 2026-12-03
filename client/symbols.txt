@@ -3646,6 +3646,7 @@
 0x1007a470 func   ?sub_1007a470@@YAHPAUCStudioHdrView@@PBD@Z sub_1007a470
 0x1007a4d0 func   ?sub_1007a4d0@@YAPADPADH@Z sub_1007a4d0
 0x1007a500 func   ?sub_1007a500@@YAHH@Z sub_1007a500
+0x1007a560 func   ?sub_1007a560@@YAXPAUStudioHdr@@H@Z sub_1007a560
 0x1007a690 func   ?sub_1007a690@@YAHPBD@Z sub_1007a690
 0x1007a6c0 func   ?sub_1007a6c0@@YAHH@Z sub_1007a6c0
 0x1007a6d0 func   ?sub_1007a6d0@CUnknown1007a6d0@@QAEPAXXZ CUnknown1007a6d0::sub_1007a6d0

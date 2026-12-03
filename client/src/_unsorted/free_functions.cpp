@@ -46416,6 +46416,67 @@ int sub_1007a500(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007a560 size=0x12e
+#include "StudioHdr.h"
+
+struct S1007a560Seq
+{
+	int m_nLabelIndex;
+	int m_pad04[2];
+	int m_nActivity;
+	int m_nActWeight;
+	char m_pad14[0x260 - 0x14];
+	int m_n260;
+	char m_pad264[0x2fc - 0x264];
+
+	const char *Label() { return (char *)this + m_nLabelIndex; }
+};
+
+struct S1007a560Hdr
+{
+	char m_pad00[0xc];
+	char m_szName[0x104];
+	int m_nLocalSeq;
+	int m_nLocalSeqIndex;
+
+	S1007a560Seq *Seqs() { return (S1007a560Seq *)((char *)this + m_nLocalSeqIndex); }
+	S1007a560Seq &Seq(int i)
+	{
+		if (i < 0)
+			i = 0;
+		return Seqs()[i];
+	}
+};
+
+#include "ConVar.h"
+extern ConVar g_10477190;
+void sub_100797c0(StudioHdr *pHdr);
+const char *sub_10068200(int nActivity);
+__declspec(dllimport) void DevMsg(const char *fmt, ...);
+
+void sub_1007a560(StudioHdr *pHdr, int nBase)
+{
+	if (g_10477190.GetInt() && pHdr) {
+		
+		sub_100797c0(pHdr);
+		DevMsg("\nAnim sequence dump for '%s'\n", ((S1007a560Hdr *)pHdr)->m_szName);
+		DevMsg("ID   | %-60s | %-50s | seq | wgt\n", "Act Name", "Seq Name");
+		DevMsg("-----+--------------------------------------------------------------+----------------------------------------------------+-----+----\n");
+		if (((S1007a560Hdr *)pHdr)->m_nLocalSeq > 0) {
+			int i = 0;
+			S1007a560Seq *pSeq = ((S1007a560Hdr *)pHdr)->Seqs();
+			while (i < ((S1007a560Hdr *)pHdr)->m_nLocalSeq) { DevMsg("%-4d | %-60s | %-50s | %3d | %3d\n", i + nBase, sub_10068200(pSeq->m_nActivity), ((S1007a560Hdr *)pHdr)->Seq(i).Label(), pSeq->m_n260, pSeq->m_nActWeight); i++, pSeq++; }
+		}
+		for (int j = 0; j < pHdr->m_nIncludeModels; j++) {
+			int idx = pHdr->m_nIncludeIndex;
+			StudioIncludeModel *pInc = (StudioIncludeModel *)((sizeof(StudioIncludeModel) * j) + (char *)pHdr + idx);
+			if (pInc->m_pVirtual)
+				sub_1007a560(pInc->m_pVirtual->vfunc1(pHdr, j), pInc->m_nBase + nBase);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007a690 size=0x2e
 #include <string.h>
 // TARGET: sub_1007a690
