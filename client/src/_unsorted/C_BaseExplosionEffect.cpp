@@ -9,7 +9,7 @@ void C_BaseExplosionEffect::vfunc0(const Vector &origin, float t, float scale, i
 {
 	m_vecOrigin = origin;
 	m_fFlags = flags;
-	((CExpl_e5720 *)this)->sub_100e5720(&m_vecOrigin, t, &m_vecDirection, (float *)&m_unk1c);
+	((CExpl_e5720 *)this)->sub_100e5720(&m_vecOrigin, t, &m_vecDirection, &m_flForce);
 	vfunc1();
 	if (scale != 0.0f)
 		vfunc2();

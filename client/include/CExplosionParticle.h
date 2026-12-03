@@ -9,6 +9,10 @@ struct Vec3x;
 class CExplosionParticle : public CSimpleEmitter
 {
 public:
+	CExplosionParticle(const char *pDebugName) : CSimpleEmitter(pDebugName) {}
+	static CExplosionParticle *Create(const char *pDebugName) { return new CExplosionParticle(pDebugName); }
+	int m_unk70;
+	int m_unk74;
 	Vec3x *vfunc12(Vec3x *out, ExpPartColor *p, float dt);
 	float vfunc8(PartT *p, float dt);
 	void vfunc11(PartT *p, float dt);
