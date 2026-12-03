@@ -14,6 +14,7 @@ public:
 	int m_size;
 	matrix3x4_t *m_pElements;
 
+	BoneVec48() { m_pMemory = 0; m_allocationCount = 0; m_growSize = 0; m_size = 0; m_pElements = 0; }
 	void sub_10096fc0(int elem, int num, const matrix3x4_t *pSrc);	// "CUtlVector::InsertMultipleBefore": grows, shifts the tail up by num, copies pSrc
 
 	int Count() const { return m_size; }

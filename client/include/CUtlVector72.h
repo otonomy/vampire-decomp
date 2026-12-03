@@ -22,6 +22,7 @@ public:
 	int m_size;
 	Elem72 *m_pElements;
 
+	CUtlVector72() { m_pMemory = 0; m_allocationCount = 0; m_growSize = 0; m_size = 0; m_pElements = 0; }
 	void sub_10097160(int num);	// "CUtlMemory::Grow": grows the allocation to hold num more elements
 	int sub_1018be70(int elem, int num, const Elem72 *pToCopy);	// "CUtlVector::InsertMultipleBefore": grows by num, shifts the tail, copies pToCopy
 	int Count() const { return m_size; }

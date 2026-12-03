@@ -174123,7 +174123,7 @@ extern float sub_1008de30(void *pSeqFrom, void *pSeqTo, float flCycle);
 extern void sub_10089c40(void *hdr, Vector *pos, Quaternion *q, int seq, float cycle, float *poseParameter, SBoneMask_1018a350 *boneMask);
 extern void sub_10088e10(void *hdr, Quaternion *q1, Vector *pos1, int seq, const Quaternion *q2, const Vector *pos2, float s, const SBoneMask_1018a350 *boneMask, int nRemap, const void *remap);
 
-#define m_animationQueue (*(AnimQueue_1018a350 *)&m_unk154[1])
+#define m_animationQueue (*(AnimQueue_1018a350 *)&m_v158)
 
 
 void CGUIClientRenderable::sub_1018a350(float cycle, float *poseParameter, Vector *pos, Quaternion *q)
