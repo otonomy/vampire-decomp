@@ -35,6 +35,161 @@ int CInput::vfunc46(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ff130 size=0x5c9
+#include "CInput.h"
+#include "C_BasePlayer.h"
+#include "ConVar.h"
+#include "QAngle.h"
+#include "Vector.h"
+#include "engineclient.h"
+
+struct PlayerMoveV
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual int vfunc8();
+};
+
+struct V2850
+{
+	bool sub_10192850();
+};
+
+extern ConVar g_104d2700;
+extern ConVar g_104d2590;
+extern ConVar g_104d2058;
+extern ConVar g_104d1ee8;
+extern ConVar g_104d22c0;
+extern Vector g_104d4970;
+extern QAngle g_104d5190;
+extern V2850 g_105fbf38;
+void sub_100fcec0(Vector *origin, QAngle *angles, Vector *out1, Vector *out2);
+void sub_100b4a60();
+float sub_100fdb30(float t);
+
+#define CAM_OFS(type, ofs) (*(type *)((char *)this + (ofs)))
+
+// TARGET: CInput::vfunc28
+void CInput::vfunc28()
+{
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (pPlayer) {
+		switch (g_104d2700.GetInt()) {
+		case 1:
+			if (((PlayerMoveV *)((char *)pPlayer + 0xc))->vfunc8() != 10)
+				vfunc34();
+			break;
+		case 2:
+			vfunc35();
+			break;
+		default:
+			if (((PlayerMoveV *)((char *)pPlayer + 0xc))->vfunc8() == 10 && m_f0fc > 0.0f)
+				vfunc35();
+			break;
+		}
+	}
+
+	if (!engine->IsInGame())
+		return;
+
+	sub_100fc170();
+	sub_100fc900();
+
+	Vector origin = g_104d4970;
+	QAngle angles = g_104d5190;
+	Vector vec38;
+	if (pPlayer) {
+		Vector vecAbs;
+		VectorCopy(pPlayer->GetAbsOrigin(), vecAbs);
+		origin = vecAbs + *(Vector *)((char *)pPlayer + 0x148);
+		angles = *(QAngle *)pPlayer->vfunc195();
+	}
+
+	float flYawOffset = g_104d2590.GetFloat();
+	angles.y = angles.y + flYawOffset;
+
+	{
+		Vector vec2c;
+		sub_100fcec0(&origin, &angles, &vec2c, &vec38);
+
+		if (sub_100ff0a0((CUnkPlayer *)pPlayer))
+			sub_100fcca0(&vec38, 0);
+		else
+			sub_100b4a60();
+
+		CAM_OFS(Vector, 0x164) = g_104d4970;
+		CAM_OFS(QAngle, 0x170) = angles;
+
+		if (m_f0fc > 0.0f)
+			sub_100fd350(&origin, &angles, &vec2c);
+		else
+			*(bool *)&m_unk04 = true;
+	}
+
+	if (CAM_OFS(float, 0x108) > 0.0f)
+		sub_100fdfa0(&origin);
+	if (m_f138 > 0.0f)
+		sub_100fe7f0();
+
+	if (pPlayer && m_f100 > 0.0f) {
+		CAM_OFS(int, 0x17c) = *(int *)((char *)pPlayer + 0x1748);
+		CAM_OFS(int, 0x180) = *(int *)((char *)pPlayer + 0x174c);
+		CAM_OFS(int, 0x184) = *(int *)((char *)pPlayer + 0x1750);
+		CAM_OFS(int, 0x188) = *(int *)((char *)pPlayer + 0x1754);
+		CAM_OFS(int, 0x18c) = *(int *)((char *)pPlayer + 0x1758);
+		CAM_OFS(int, 0x190) = *(int *)((char *)pPlayer + 0x175c);
+		CAM_OFS(int, 0x198) = *(int *)((char *)pPlayer + 0x1760);
+		CAM_OFS(int, 0x194) = *(int *)((char *)pPlayer + 0x1764);
+	}
+
+	int iSide = CAM_OFS(int, 0x1b0);
+	float dz = CAM_OFS(float, 0x16c) - CAM_OFS(float, 0x1b4);
+	float *pz = &CAM_OFS(float, 0x16c);
+	float *pb = &CAM_OFS(float, 0x1b4);
+	if (iSide < 0) {
+		if (dz > -2.0f && dz < 7.0f)
+			dz = -2.0f;
+		else if (dz < 16.0f && dz >= 7.0f)
+			dz = 16.0f;
+		*pz = dz + *pb;
+	} else if (iSide > 0) {
+		if (dz < 6.0f && dz > -7.0f)
+			dz = 6.0f;
+		else if (dz > -16.0f && dz <= -7.0f)
+			dz = -16.0f;
+		*pz = dz + *pb;
+	}
+
+	float flMax, flMin;
+	float flCur = CAM_OFS(Vector, 0x164).Length();
+	float flDist = ((CAM_OFS(Vector, 0x17c) - (origin + CAM_OFS(Vector, 0x164))).Length() - flCur) * m_f100 + flCur;
+
+	flMax = g_104d2058.GetFloat();
+	flMin = g_104d1ee8.GetFloat();
+	if (flMin > flMax)
+		flMin = flMax;
+	float flStart = g_104d22c0.GetFloat();
+	if (flStart > flMin)
+		flStart = flMin;
+	else if (flStart < 0.0f)
+		flStart = 0.0f;
+
+	if (flDist <= flStart)
+		CAM_OFS(float, 0x104) = 0.0f;
+	else if (flDist >= flMin)
+		CAM_OFS(float, 0x104) = 1.0f;
+	else
+		CAM_OFS(float, 0x104) = sub_100fdb30((flDist - flStart) / (flMin - flStart));
+
+	if (*(int *)((char *)pPlayer + 0x16f0) > 0 || g_105fbf38.sub_10192850()) {
+		if (CAM_OFS(float, 0x104) > 0.1f)
+			CAM_OFS(float, 0x104) = 1.0f;
+		else
+			CAM_OFS(float, 0x104) = 0.0f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ff7c0 size=0x14
 #include "CInput.h"
 namespace lifted {
