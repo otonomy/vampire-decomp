@@ -74434,6 +74434,62 @@ void sub_100b1f80(V3 *a, V3 *b, int c, int d, int e, int f, EPView *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b1fd0 size=0x236
+#include "Vector.h"
+extern "C" __declspec(dllimport) int RandomInt(int, int);
+__declspec(dllimport) void DevMsg(const char *, ...);
+struct VBox { virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5(); virtual void g6(); virtual void g7(); virtual void g8(); virtual void g9(); virtual void g10(); virtual void g11(); virtual void g12(); virtual void g13(); virtual void g14(); virtual void g15(Vector *, Vector *); };
+struct VEnt { char p[0x190]; VBox box; };
+struct VMgr { VEnt *sub_1007aca0(void *); };
+extern VMgr *g_102b8e98;
+struct VPart { float f0; float f4; float f8; int fc; float f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c; };
+struct VRec { int a0, a1, a2, a3; Vector mn; Vector mx; int f28, f2c, f30; Vector v34; int rest[9]; };
+struct VEmit { char p0[0x188]; int m188; char p1[0x428 - 0x18c]; int m428; float m42c; float m430; float m434; float m438; int m43c; char p2[0x470 - 0x440]; VRec *m470; char p3[0x47c - 0x474]; int m47c; };
+void sub_10107f80(Vector *, Vector *, Vector *);
+struct Col4 { signed char r, g, b, a; };
+
+// TARGET: sub_100b1fd0
+void sub_100b1fd0(Vector *out, int a1, int a2, VPart *p, bool bRand, int a5, VEmit *e)
+{
+	Col4 col;
+	col.a = 0;
+	if (bRand) {
+		
+		col.r = RandomInt(0, 99);
+		col.g = RandomInt(0, 99);
+		col.b = RandomInt(0, 99);
+		p->f2c = *(int *)&col;
+		p->f0 *= e->m42c;
+		p->f4 *= e->m430;
+		p->f8 *= e->m434;
+		p->f10 *= e->m438;
+		p->f20 = e->m43c;
+	}
+	int packed = p->f2c;
+	p->f28 = e->m428;
+	*(int *)&col = packed;
+	Vector f;
+	f[0] = col.r * 0.01f;
+	f[1] = col.g * 0.01f;
+	f[2] = col.b * 0.01f;
+	if (e->m47c != 1) {
+		DevMsg("C_EnvParticle::EntityBoxCallback() particle has no bones\n");
+		VEnt *ent = g_102b8e98->sub_1007aca0(&e->m188);
+		if (ent) {
+			Vector b, a;
+			ent->box.g15(&a, &b);
+			Vector d;
+			d = b - a;
+			*out = d * f + a;
+		}
+	} else {
+		VRec s = *e->m470;
+		f = f * (s.mx - s.mn) + s.mn;
+		sub_10107f80(&f, &s.v34, out);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b2210 size=0x24e
 #include "Vector.h"
 #include "Tier1.h"
