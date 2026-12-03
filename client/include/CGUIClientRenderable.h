@@ -31,7 +31,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CGUIClientRenderable adds to its base's vtable: 9-13, vfuncK at slot K
     virtual bool vfunc9();
     virtual void vfunc10(class Vector *pos, class Quaternion *q);
-    virtual void vfunc11();
+    virtual void vfunc11(const class Vector *pos, const class Quaternion *q, const matrix3x4_t &cameraTransform);	// BuildTransformations
     virtual char * vfunc12();
     virtual char * vfunc13();
 
