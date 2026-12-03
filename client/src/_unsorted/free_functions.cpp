@@ -33662,6 +33662,16 @@ void CMem8b_t::sub_10055900(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10055970 size=0xb
+#include "CHudDialog.h"
+
+// The vtable of CHudDialog's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CHudDialog *pcd_emit_10055970(const CHudDialog &other) { return new CHudDialog(other); }
+
+// TARGET: ??_ECHudDialog@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10055d30 size=0x1d4
 #include "CHudInfo.h"
 #include "StatOwner2.h"
