@@ -5292,6 +5292,7 @@
 0x100c0a90 func   ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z C_SoundscapeSystem::sub_100c0a90
 0x100c0c80 func   ?sub_100c0c80@@YAHXZ sub_100c0c80
 0x100c0c90 func   ?sub_100c0c90@@YAHH@Z sub_100c0c90
+0x100c0ca0 func   ?vfunc0@C_SoundscapeSystem@@UAE_NXZ C_SoundscapeSystem::vfunc0
 0x100c0dd0 func   ?sub_100c0dd0@SoundscapeSys@@QAEPAUCUnknown10127c70@@PBD@Z SoundscapeSys::sub_100c0dd0
 0x100c0e10 func   ?vfunc1@C_SoundscapeSystem@@UAEXXZ C_SoundscapeSystem::vfunc1
 0x100c0ec0 func   ?sub_100c0ec0@@YAXXZ sub_100c0ec0
