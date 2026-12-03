@@ -193,7 +193,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	char m_pad16a0[0x16b0 - 0x16a0];
 	int m_unk16b0;
 	int m_n16b4;
-	char m_pad16b8[0x19c4 - 0x16b8];
+	char m_pad16b8[0x16ec - 0x16b8];
+	int m_h16ec;	// entity index of the area icon's target (CClientEntityList::sub_100d0cf0)
+	char m_pad16f0[0x19c4 - 0x16f0];
 	CBaseHandle m_h19c4;
 	char m_pad19c8[0x19f4 - 0x19c8];
 	CBaseHandle m_h19f4;

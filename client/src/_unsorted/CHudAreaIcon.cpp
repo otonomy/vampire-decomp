@@ -9,7 +9,7 @@ CHudAreaIcon::CHudAreaIcon(int a)
 {
     m_p178 = 0;
     m_unk194 = 0;
-    m_unk198 = 0;
+    m_fl198 = 0;
     m_unk17c = -1;
     vfunc63(0);
     vfunc62(0);
