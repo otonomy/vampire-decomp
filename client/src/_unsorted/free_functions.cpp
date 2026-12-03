@@ -70689,6 +70689,102 @@ void C_BreakableSurface::sub_100b84c0(int nWidth, int nHeight, int nSide, int nE
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b85f0 size=0x402
+#include "C_BreakableSurface.h"
+#include "CMeshBuilder.h"
+#include "QAngle.h"
+#include "engineclient.h"
+
+// mathlib (out of line in the game)
+void sub_10109340(const Vector &forward, QAngle &angles);	// VectorAngles
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
+
+// the SDK's CMeshBuilder layout (MeshDesc_t base + builder state); only its inline constructor runs here
+struct MeshDesc_100b85f0
+{
+	int m_VertexSize[17];
+	void *m_pPointers[15];
+};
+class MeshBuilder_100b85f0 : private MeshDesc_100b85f0
+{
+public:
+	MeshBuilder_100b85f0()
+		: m_pMesh(0), m_NumIndices(0), m_NumVertices(0),
+		  m_CurrentVertex(0), m_CurrentIndex(0), m_MaxVertices(0),
+		  m_MaxIndices(0), m_GenerateIndices(false)
+	{
+	}
+	void *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertices;
+	int m_MaxIndices;
+	int m_NumVertices;
+	int m_NumIndices;
+	int m_CurrentVertex;
+	int m_CurrentIndex;
+	int m_Type;
+	bool m_GenerateIndices;
+	float *m_pCurrPosition;
+	float *m_pCurrNormal;
+	float *m_pCurrTexCoord[4];
+	unsigned char *m_pCurrColor;
+};
+
+// TARGET: C_BreakableSurface::sub_100b85f0
+void C_BreakableSurface::sub_100b85f0(IBrushSurface *pBrushSurface)
+{
+	m_pCurrentDetailTexture = m_pMaterialBoxTexture.m_pTexture;
+
+	// Gotta flush (in a non-stalling way) because we effectively
+	// have a new material due to the new base texture
+	materials->vfunc65(false);
+	materials->Bind((const void *)m_pCrackedMaterial.m_unk0, (IClientRenderable *)this);
+	IMesh *pMesh = (IMesh *)materials->GetDynamicMesh(true, 0, 0, 0);
+	MeshBuilder_100b85f0 pMeshBuilder;
+
+	// ---------------
+	// Create panels
+	// ---------------
+	QAngle vAngles;
+	{
+		Vector vNormal = m_vNormal.sub_10004d80(-1.0f);
+		sub_10109340(vNormal, vAngles);
+	}
+	Vector vWidthStep, vHeightStep;
+	sub_101090a0(vAngles, 0, &vWidthStep, &vHeightStep);
+	vWidthStep *= m_flPanelWidth;
+	vHeightStep *= m_flPanelHeight;
+
+	Vector vCurPos = m_vCorner;
+	for (int width = 0; width < m_nWidth; width++)
+	{
+		int height;
+		int nHCount = 0;
+		for (height = 0; height < m_nHeight; height++)
+		{
+			// Keep count of how many panes there are in a row
+			if (m_nPanelFlags[width * 16 + height] & 1)
+			{
+				nHCount++;
+			}
+
+			// Drow the strip and start counting again
+			else if (nHCount > 0)
+			{
+				vCurPos = m_vCorner + vWidthStep * width + vHeightStep * (height - nHCount);
+				sub_100b8a00(pBrushSurface, pMesh, (CMeshBuilder *)&pMeshBuilder, vCurPos, vWidthStep, vHeightStep * nHCount);
+				nHCount = 0;
+			}
+		}
+		if (nHCount)
+		{
+			vCurPos = m_vCorner + vWidthStep * width + vHeightStep * (height - nHCount);
+			sub_100b8a00(pBrushSurface, pMesh, (CMeshBuilder *)&pMeshBuilder, vCurPos, vWidthStep, vHeightStep * nHCount);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b8a00 size=0x521
 #include "C_BreakableSurface.h"
 #include "Vector.h"
