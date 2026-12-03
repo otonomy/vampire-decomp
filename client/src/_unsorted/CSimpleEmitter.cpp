@@ -45,82 +45,46 @@ float CSimpleEmitter::vfunc9(XSP *p, int unused)
 // FUNCTION: 0x101182b0 size=0xa4
 #include "Vector.h"
 
-struct IEngineView39
-{
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12();
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
-	virtual void v16();
-	virtual void v17();
-	virtual void v18();
-	virtual void v19();
-	virtual void v20();
-	virtual void v21();
-	virtual void v22();
-	virtual void v23();
-	virtual void v24();
-	virtual void v25();
-	virtual void v26();
-	virtual void v27();
-	virtual void v28();
-	virtual void v29();
-	virtual void v30();
-	virtual void v31();
-	virtual void v32();
-	virtual void v33();
-	virtual void v34();
-	virtual void v35();
-	virtual void v36();
-	virtual void v37();
-	virtual void v38();
-	virtual float v39(int);
-};
-
-extern void *g_104a57d4;
+#include "engineclient.h"
 
 struct ParticleV
 {
 	char pad[0x18];
-	volatile float m_vel[3];
+	Vector m_vel;
 	char pad2[0x37 - 0x24];
 	unsigned char m_flags37;
 };
 
-void sub_100e2fc0(float f, Vector *v);
+void sub_100e2fc0(float flTime, Vector &vecVelocity);	// GetWindspeedAtTime
+
+#define WIND_ACCEL 50
 
 // TARGET: sub_101182b0
-void __stdcall sub_101182b0(ParticleV *p, float dt)
+void __stdcall sub_101182b0(ParticleV *pParticle, float timeDelta)
 {
-	if (!(p->m_flags37 & 1))
-		return;
-	Vector normal;
-	sub_100e2fc0(((IEngineView39 *)g_104a57d4)->v39(0), &normal);
-	for (int i = 0; i < 2; i++)
+	if (pParticle->m_flags37 & 1)
 	{
-		if (p->m_vel[i] < normal[i])
+		Vector vecWind;
+		sub_100e2fc0(engine->Time(0), vecWind);
+
+		for ( int i = 0 ; i < 2 ; i++ )
 		{
-			p->m_vel[i] = p->m_vel[i] + dt * 50.0f;
-			if (p->m_vel[i] > normal[i])
-				p->m_vel[i] = normal[i];
-		}
-		else if (p->m_vel[i] > normal[i])
-		{
-			*(float *)&p->m_vel[i] = *(float *)&p->m_vel[i] - dt * 50.0f;
-			if (p->m_vel[i] < normal[i])
-				p->m_vel[i] = normal[i];
+			if ( pParticle->m_vel[i] < vecWind[i] )
+			{
+				pParticle->m_vel[i] += ( timeDelta * WIND_ACCEL );
+
+				// clamp
+				if ( pParticle->m_vel[i] > vecWind[i] )
+					pParticle->m_vel[i] = vecWind[i];
+			}
+			else if (pParticle->m_vel[i] > vecWind[i] )
+			{
+				pParticle->m_vel[i] -= ( timeDelta * WIND_ACCEL );
+
+				// clamp.
+				if ( pParticle->m_vel[i] < vecWind[i] )
+					pParticle->m_vel[i] = vecWind[i];
+			}
 		}
 	}
 }
