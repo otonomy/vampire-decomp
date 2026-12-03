@@ -73,6 +73,10 @@ public:
     void sub_100fc170();	// CAM_Think-like: mouse / key camera angles and distance into cam_idealpitch/yaw/dist
     char sub_100ff0a0(struct CUnkPlayer *);
     void sub_100fc900();
+    void sub_100fcca0(class Vector *pOut, int);
+    void sub_100fd350(class Vector *pOrigin, class QAngle *pAngles, class Vector *pOut);
+    void sub_100fdfa0(class Vector *pOrigin);
+    void sub_100fe7f0();
     // vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CInput adds to its base's vtable: 0-56, vfuncK at slot K
     virtual void Init_All();	// slot 0
