@@ -1,6 +1,17 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100b9b70 size=0x10
+#include "CBreakableSurfaceProxy.h"
+
+// needs header_patch.md (the ctor declaration)
+// TARGET: ??0CBreakableSurfaceProxy@@QAE@XZ
+CBreakableSurfaceProxy::CBreakableSurfaceProxy()
+{
+	m_BaseTextureVar = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b9bd0 size=0x1e
 #include "CBreakableSurfaceProxy.h"
 
