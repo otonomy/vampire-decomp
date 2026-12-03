@@ -79049,7 +79049,6 @@ void CMem8b_t::sub_100c1f50(int num)
 // END FUNCTION
 
 // FUNCTION: 0x100c2270 size=0x1da
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "engineclient.h"
 #include "CGameTrace.h"
 #include "Ray_t.h"
@@ -79058,8 +79057,8 @@ template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "C_BasePlayer.h"
 #include "ConVar.h"
 
-extern ConVar *g_103edd9c;
-extern ConVar *g_104a4334;
+extern ConVar g_103edd98;
+extern ConVar g_104a4330;
 const Vector &sub_10198d30();
 void sub_101659b0(const Vector &start, const Vector &end, int r, int g, int b, bool noDepthTest, float duration);
 
@@ -79070,20 +79069,30 @@ static inline void UTIL_TraceLine(const Vector &vecAbsStart, const Vector &vecAb
 	CTraceFilterSimple traceFilter;
 	traceFilter.sub_1004b5c0(ignore, collisionGroup);
 	g_104a582c->vfunc4(&ray, mask, (CTraceFilterNoCharacterCollide *)&traceFilter, ptr);
-	if ((g_103edd9c->vfunc1() ? 0 : g_103edd9c->m_nValue) != 0)
+	if (g_103edd98.GetBool())
 		sub_101659b0(*(const Vector *)ptr->m_startpos, *(const Vector *)ptr->m_endpos, 255, 0, 0, true, -1.0f);
 }
 
 // TARGET: sub_100c2270
-float sub_100c2270(const Vector &vPos)
+float sub_100c2270(const Vector &glowOrigin)
 {
-	float flDist = (vPos - sub_10198d30()).Length();
-	if (C_BasePlayer::GetLocalPlayer())
-		flDist = flDist * pcd_stage(C_BasePlayer::GetLocalPlayer()->sub_100aa6d0());
-	unsigned int mask = 0x4091 + ((g_104a4334->vfunc1() ? 0 : g_104a4334->m_nValue) ? 0x42000000 : 0);
-	CGameTrace trace;
-	UTIL_TraceLine(sub_10198d30(), vPos, mask, 0, 0, &trace);
-	if (((1.0 - trace.m_fraction) * flDist) > 8.0) return -1.0f; return flDist;
+	Vector delta;
+	VectorSubtract(glowOrigin, sub_10198d30(), delta);
+	float dist = delta.Length();
+	C_BasePlayer *local = C_BasePlayer::GetLocalPlayer();
+	if (local)
+	{
+		dist *= local->sub_100aa6d0();
+	}
+
+	int traceFlags = g_104a4330.GetBool() ? (0x4091 | 0x42000000) : 0x4091;
+
+	CGameTrace tr;
+	UTIL_TraceLine(sub_10198d30(), glowOrigin, traceFlags, 0, 0, &tr);
+	if ((1.0 - tr.m_fraction) * dist > 8)
+		return -1;
+
+	return dist;
 }
 // END FUNCTION
 
