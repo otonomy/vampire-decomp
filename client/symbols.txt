@@ -4080,6 +4080,7 @@
 0x1008ce20 func   ?sub_1008ce20@@YAMXZ sub_1008ce20
 0x1008ce30 func   ?sub_1008ce30@@YAHXZ sub_1008ce30
 0x1008ce40 func   ?sub_1008ce40@@YAXPAUCRecordHolder@@H@Z sub_1008ce40
+0x1008cfa0 func   ?sub_1008cfa0@@YAHPAUStudioHdr@@P6APAUStudioVirtualModel@@0H@ZPAV?$CUtlVector@PBDV?$CUtlMemory@PBD@@@@@Z sub_1008cfa0
 0x1008d930 func   ?sub_1008d930@@YAPAUSPoseHdr@@PAU1@H@Z sub_1008d930
 0x1008d9d0 func   ?sub_1008d9d0@@YAPAUSeqDesc@@PAUStudioHdr@@H@Z sub_1008d9d0
 0x1008da80 func   ?sub_1008da80@@YAPADPAUCStudioHdr@@HPAPAU1@@Z sub_1008da80
