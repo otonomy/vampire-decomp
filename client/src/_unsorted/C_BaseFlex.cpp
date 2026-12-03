@@ -20,6 +20,18 @@ int C_BaseFlex::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c3880 size=0x69
+#include "C_BaseFlex.h"
+// TARGET: ??0C_BaseFlex@@QAE@XZ
+C_BaseFlex::C_BaseFlex()
+{
+	m_iBlink = -1;
+	m_iEyeUpdown = -1;
+	m_iEyeRightleft = -1;
+	m_iEyeAttachment = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c38f0 size=0x1e
 #include "C_BaseFlex.h"
 
