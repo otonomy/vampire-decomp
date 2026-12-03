@@ -23025,7 +23025,6 @@ int CUnknown10034690::sub_10034690()
 // END FUNCTION
 
 // FUNCTION: 0x100346b0 size=0x423
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "Vector.h"
 #include "CUnknown1070b244.h"
 
@@ -23088,80 +23087,92 @@ extern CSmartPtr<TEParticleRenderer_t> sub_1003dfb0(const char *pDebugName, cons
 
 // TARGET: sub_100346b0
 void sub_100346b0(int filter, float delay,
-	const Vector *org, const Vector *dir, int r, int g, int b, int a, int amount)
+	const Vector *org, const Vector *direction, int r, int g, int b, int a, int amount)
 {
 	CSmartPtr<TEParticleRenderer_t> pRen = sub_1003dfb0("TEBloodStream", *org);
 	if (!pRen)
 		return;
 
-	int speed = amount;
-	float arc = 0.05f;
+	// Add our particles.
 	Vector dirCopy;
-	VectorCopy(*dir, dirCopy);
-	VectorNormalize(dirCopy);
+	float arc = 0.05;
+	int count, count2;
+	float num;
+	int speedCopy = amount;
 
-	for (int num = 0; num < 100; num += 1)
+	Vector dir;
+	VectorCopy(*direction, dir);
+	VectorNormalize(dir);
+
+	for (count = 0; count < 100; count++)
 	{
 		StandardParticle_t *p = pRen->sub_1003e020();
 		if (p)
 		{
-			p->SetColor((int)r * g_104a5738->vfunc1(0.7f, 1.0f), g, b);
+			p->SetColor(r * g_104a5738->vfunc1(0.7, 1.0), g, b);
 			p->SetAlpha(a);
 			p->m_Pos = *org;
-			p->m_Lifetime = 2.0f;
-			Vector dir2;
-
+			p->m_Lifetime = 2;
 			p->m_EffectData = 9;
-			VectorCopy(dirCopy, dir2);
-			dir2[2] -= arc;
+
+			VectorCopy(dir, dirCopy);
+
+			dirCopy[2] -= arc;
 			arc -= 0.005;
 
-			VectorScale(dir2, speed, p->m_Velocity);
-			speed = speed - 0.00001;
+			VectorScale(dirCopy, speedCopy, p->m_Velocity);
+
+			speedCopy -= 0.00001;
 		}
 	}
 
-	arc = 0.075f;
-	for (int count = 0; count < (amount / 5); count = count + 1)
+	// now a few rogue voxels
+	arc = 0.075;
+	for (count = 0; count < (amount / 5); count++)
 	{
 		StandardParticle_t *p = pRen->sub_1003e020();
 		if (p)
 		{
-			p->m_Lifetime = 3.0f;
-			p->SetColor(r * g_104a5738->vfunc1(0.7f, 1.0f), g, b);
+			p->m_Lifetime = 3;
+			p->SetColor(r * g_104a5738->vfunc1(0.7, 1.0), g, b);
 			p->SetAlpha(a);
 			p->m_Pos = *org;
 			p->m_EffectData = 8;
 
-			Vector dir2;
-			VectorCopy(dirCopy, dir2);
-			dir2[2] -= arc;
+			VectorCopy(dir, dirCopy);
+
+			dirCopy[2] -= arc;
 			arc -= 0.005;
 
-			float num = pcd_stage(g_104a5738->vfunc1(0.0f, 1.0f));
-			speed = amount * num;
+			num = g_104a5738->vfunc1(0, 1);
+			speedCopy = amount * num;
+
 			num *= 1.7;
-			VectorScale(dir2, num, dir2);
-			p->m_Velocity = (int)speed * dir2;
 
-			for (char i = 0; 2 > i; i++)
+			VectorScale(dirCopy, num, dirCopy);
+			p->m_Velocity = dirCopy * speedCopy;
+
+			for (count2 = 0; count2 < 2; count2++)
 			{
-				StandardParticle_t *p2 = pRen->sub_1003e020();
-				if (p2)
+				StandardParticle_t *p = pRen->sub_1003e020();
+				if (p)
 				{
-					p2->m_Lifetime = 3.0f;
-					p2->SetColor(g_104a5738->vfunc1(0.7f, 1.0f), g, b);
-					p2->SetAlpha(a);
-					p2->m_Pos.Init(
-						(*org)[0] + g_104a5738->vfunc1(-1.0f, 1.0f),
-						(*org)[1] + g_104a5738->vfunc1(-1.0f, 1.0f),
-						(*org)[2] + g_104a5738->vfunc1(-1.0f, 1.0f));
-					p2->m_EffectData = 8;
+					p->m_Lifetime = 3;
+					p->SetColor(g_104a5738->vfunc1(0.7, 1.0), g, b);
+					p->SetAlpha(a);
+					p->m_Pos.Init(
+						(*org)[0] + g_104a5738->vfunc1(-1, 1),
+						(*org)[1] + g_104a5738->vfunc1(-1, 1),
+						(*org)[2] + g_104a5738->vfunc1(-1, 1));
+					p->m_EffectData = 8;
 
-					VectorCopy(dirCopy, dir2);
-					dir2[2] -= arc;
-					VectorScale(dir2, num, dir2);
-					p2->m_Velocity = speed * dir2;
+					VectorCopy(dir, dirCopy);
+
+					dirCopy[2] -= arc;
+
+					VectorScale(dirCopy, num, dirCopy);
+
+					p->m_Velocity = dirCopy * speedCopy;
 				}
 			}
 		}
