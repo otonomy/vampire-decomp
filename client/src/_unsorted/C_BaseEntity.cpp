@@ -1300,6 +1300,8 @@ void C_BaseEntity::NotifyShouldTransmit(int state)
 // END FUNCTION
 
 // FUNCTION: 0x100a0240 size=0x94
+#include "Vector.h"
+#include "QAngle.h"
 #include "C_BaseEntity.h"
 char sub_100cc190(void *, int, void *);
 struct Ent_100a0240 {
@@ -1310,16 +1312,20 @@ struct Ent_100a0240 {
 	virtual void v19();
 	bool sub_100a2ba0();
 };
+struct EntOld_100a0240 {
+	char pad[0x29c];
+	Vector m_vecOldOrigin;	// 0x29c
+	QAngle m_angOldRotation;	// 0x2a8
+	Vector m_vecNetworkOrigin;	// 0x2b4
+	QAngle m_angNetworkAngles;	// 0x2c0
+	char pad2[0x3dc - 0x2cc];
+	int m_DataChangeEventRef;	// 0x3dc
+};
 void C_BaseEntity::PreDataUpdate(int updateType)
 {
-	volatile int *p = (volatile int *)this + 2;
-	p[0x294/4] = p[0x2ac/4];
-	p[0x298/4] = p[0x2b0/4];
-	p[0x29c/4] = p[0x2b4/4];
-	p[0x2a0/4] = p[0x2b8/4];
-	p[0x2a4/4] = p[0x2bc/4];
-	p[0x2a8/4] = p[0x2c0/4];
-	if (sub_100cc190(this ? (char *)this + 8 : 0, updateType, (char *)p + 0x3d4)) {
+	((EntOld_100a0240 *)this)->m_vecOldOrigin = ((EntOld_100a0240 *)this)->m_vecNetworkOrigin;
+	((EntOld_100a0240 *)this)->m_angOldRotation = ((EntOld_100a0240 *)this)->m_angNetworkAngles;
+	if (sub_100cc190(this ? (char *)this + 8 : 0, updateType, &((EntOld_100a0240 *)this)->m_DataChangeEventRef)) {
 		OnPreDataChanged(updateType);
 	}
 	if (updateType == 0) {
