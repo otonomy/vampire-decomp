@@ -200785,29 +200785,45 @@ void *vgui2::Menu::sub_101c0050(int itemID)
 
 // FUNCTION: 0x101c0080 size=0x4f
 #include "vgui2__Menu.h"
-
-struct MenuItemView_101c6f00 { void sub_101c6f00(); };
-
-struct MenuView_101c0080 {
-	char pad00[0x64];
-	volatile int m_nCount;
-	char pad68[0x6c - 0x68];
-	void **m_pItems;
-	void *GetItem(int i)
-	{
-		if (i < 0 || i >= m_nCount)
-			return 0;
-		return m_pItems[i];
-	}
-};
-
-void vgui2::Menu::sub_101c0080(void *pExcept)
+namespace
 {
-	MenuView_101c0080 *v = (MenuView_101c0080 *)this;
-	for (int i = 0; i < v->m_nCount; i++)
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
 	{
-		if (v->GetItem(i) != pExcept)
-			((MenuItemView_101c6f00 *)v->GetItem(i))->sub_101c6f00();
+		return _count;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+}
+
+struct MenuItemView_101c6f00 : vgui2::Panel { void sub_101c6f00(); };	// MenuItem::CloseCascadeMenu
+
+// TARGET: vgui2::Menu::sub_101c0080
+void vgui2::Menu::sub_101c0080(void *item)	// CloseOtherMenus
+{
+	for (int i = 0; i < ((Dar<MenuItemView_101c6f00 *> *)&m_i64)->GetCount(); i++)	// m_MenuItems
+	{
+		if ((*(Dar<MenuItemView_101c6f00 *> *)&m_i64)[i] == item)
+			continue;
+
+		(*(Dar<MenuItemView_101c6f00 *> *)&m_i64)[i]->sub_101c6f00();
 	}
 }
 // END FUNCTION
