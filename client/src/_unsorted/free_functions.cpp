@@ -67927,6 +67927,150 @@ void __cdecl sub_100b15c0(Vector &out, int a1, int a2, Seg *s, bool b, int a5, O
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b16e0 size=0x2bf
+#include "Vector.h"
+
+extern float (__cdecl *g_101e31a0)(float flMin, float flMax);
+
+// mathlib.h: Fast float to int
+inline int Float2Int( float a )
+{
+	int RetVal;
+	__asm
+	{
+		fld a
+		fistp RetVal
+	}
+	return RetVal;
+}
+
+struct Tri_100b16e0
+{
+	unsigned short v[3];
+	unsigned short pad;
+	float area;
+};
+
+struct Vert_100b16e0
+{
+	int pad0;
+	Vector pos;
+	char pad1[0x0c];
+	Vector color;
+};
+
+struct IRenderable_100b16e0
+{
+	virtual void vfunc0();
+	virtual const Vector &GetOrigin();
+};
+
+struct Obj_100b16e0
+{
+	int pad0;
+	IRenderable_100b16e0 renderable;
+	char pad1[0x420];
+	float f428;
+	char pad2[0x0c];
+	float f438;
+	float f43c;
+	char pad3[0x4c];
+	Tri_100b16e0 *pTris;
+	char pad4[0x08];
+	int nTris;
+	int pad5;
+	Vert_100b16e0 *pVerts;
+};
+
+struct Particle_100b16e0
+{
+	float r, g, b;
+	float f0c;
+	float f10;
+	char pad1[0x0c];
+	float f20;
+	float f24;
+	float f28;
+};
+
+inline float Blend3(const Vector &c2, const Vector &c1, const Vector &c0, int i, float w2, float w1, float w0) { return c2[i] * w2 + c1[i] * w1 + c0[i] * w0; }
+
+// TARGET: sub_100b16e0
+void sub_100b16e0(Vector *outPos, int a1, int a2, Particle_100b16e0 *pPart, bool bActive, int a5, Obj_100b16e0 *pObj)
+{
+	if (!bActive)
+		return;
+
+	int nTris = pObj->nTris;
+	if (nTris < 1)
+	{
+		*outPos = pObj->renderable.GetOrigin();
+		return;
+	}
+
+	int lo = 0;
+	int hi = nTris - 1;
+	float loArea = 0.0f;
+	float hiArea = pObj->pTris[hi].area;
+	float target = g_101e31a0(0.0f, hiArea);
+
+	Tri_100b16e0 *pTri;
+	for (;;)
+	{
+		float fMid = (target - loArea) * (hi - lo) / (hiArea - loArea);
+		int mid = lo + Float2Int(fMid);
+		if (mid > hi)
+			mid = hi;
+		else if (mid < lo)
+			mid = lo;
+
+		pTri = &pObj->pTris[mid];
+		if (mid < hi && target > pTri->area)
+		{
+			loArea = pTri->area;
+			lo = mid + 1;
+		}
+		else if (mid > lo && target < pObj->pTris[mid - 1].area)
+		{
+			hi = mid - 1;
+			hiArea = pObj->pTris[mid - 1].area;
+		}
+		else
+		{
+			break;
+		}
+	}
+
+	float w0 = g_101e31a0(0.0f, 1.0f);
+	float w1 = g_101e31a0(0.0f, 1.0f);
+	float w2 = g_101e31a0(0.0f, 1.0f);
+	float sum = w0 + w1 + w2;
+	if (sum > 0.0f)
+	{
+		float inv = 1.0f / sum;
+		w0 *= inv;
+		w1 *= inv;
+		w2 *= inv;
+	}
+	else
+	{
+		w0 = w1 = w2 = 1.0f / 3.0f;
+	}
+
+	Vert_100b16e0 *v0 = &pObj->pVerts[pTri->v[0]];
+	Vert_100b16e0 *v1 = &pObj->pVerts[pTri->v[1]];
+	Vert_100b16e0 *v2 = &pObj->pVerts[pTri->v[2]];
+
+	*outPos = v0->pos * w0 + v1->pos * w1 + v2->pos * w2;
+	pPart->r *= Blend3(v2->color, v1->color, v0->color, 0, w2, w1, w0);
+	pPart->g *= Blend3(v2->color, v1->color, v0->color, 1, w2, w1, w0);
+	pPart->b *= Blend3(v2->color, v1->color, v0->color, 2, w2, w1, w0);
+	pPart->f10 *= pObj->f438;
+	pPart->f28 *= pObj->f428;
+	pPart->f20 *= pObj->f43c;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b19a0 size=0xf9
 #include "ehandle.h"
 #include "CBaseHandle.h"
