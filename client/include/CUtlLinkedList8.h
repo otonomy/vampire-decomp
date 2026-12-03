@@ -1,6 +1,8 @@
 // CUtlLinkedList8: a CUtlLinkedList<T, unsigned short> whose nodes are 8 bytes (4 bytes of data, previous, next).
 #pragma once
 
+extern "C" void *(__cdecl *_imp__Plat_Alloc)(unsigned int);
+
 struct CUtlLinkedList8Node
 {
 	int m_Data;
@@ -22,6 +24,17 @@ public:
 	short m_pad16;
 	void *m_pElements;	// 0x18
 
+	CUtlLinkedList8(int growSize = 0, int initSize = 0)	// the SDK's CUtlLinkedList(growSize, initSize)
+		: m_pMemory(0), m_allocationCount(initSize), m_growSize(growSize)
+	{
+		if (m_allocationCount)
+			m_pMemory = (CUtlLinkedList8Node *)_imp__Plat_Alloc(m_allocationCount * sizeof(CUtlLinkedList8Node));
+		m_Head = InvalidIndex();
+		m_Tail = InvalidIndex();
+		m_FirstFree = InvalidIndex();
+		m_ElementCount = m_NumAlloced = 0;
+		ResetDbgInfo();
+	}
 	bool IsInList(unsigned short i) const { return i < m_NumAlloced && m_pMemory[i].m_Previous != i; }
 	CUtlLinkedList8Node &InternalElement(unsigned short i) { return m_pMemory[i]; }
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }

@@ -22,7 +22,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 
 	void sub_10117a80();
 	void sub_10117980(float flTimeDelta);
-	CParticleMgr *sub_101172d0();
+	CParticleMgr();	// 0x101172d0
 	int sub_10117920(Vector *p, float t);
 
 	void sub_101177a0();
@@ -31,7 +31,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_101176b0(CParticleEffectBinding *p);
 	bool sub_101175b0(CParticleEffectBinding *p, void *pSim);
 
-	int m_unk04;
+	unsigned short m_FrameCode;	// 0x04
+	bool m_bUpdatingEffects;	// 0x06
 	CParticleMgrEntry m_entries[20];
 	int m_nCount;
 	CUtlLinkedList8 m_list;

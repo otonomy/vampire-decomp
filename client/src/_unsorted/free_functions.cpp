@@ -119718,32 +119718,21 @@ void *CParticleEffectBinding::sub_10117260(const char *name, unsigned short *pIn
 // END FUNCTION
 
 // FUNCTION: 0x101172d0 size=0x6c
+#include <stddef.h>
 #include "CParticleMgr.h"
 
-extern char vt_10235930;
-extern char g_104e09c0;
+extern char g_104e09c0;	// g_bParticleMgrConstructed
 
-CParticleMgr *CParticleMgr::sub_101172d0()
+// the 2003 SDK's CParticleMgr::CParticleMgr (cl_dll/particlemgr.cpp); m_list's constructor runs first
+CParticleMgr::CParticleMgr()
 {
-	int zero = 0;
-	unsigned short ffff = 0xffff;
-	volatile char *pT = (volatile char *)this;
-	*(volatile int *)(pT + 0x14c) = zero;
-	*(volatile int *)(pT + 0x150) = zero;
-	*(volatile int *)(pT + 0x154) = zero;
-	*(volatile unsigned short *)(pT + 0x158) = ffff;
-	*(volatile unsigned short *)(pT + 0x15a) = ffff;
-	*(volatile unsigned short *)(pT + 0x15c) = ffff;
-	*(volatile unsigned short *)(pT + 0x160) = 0;
-	*(volatile unsigned short *)(pT + 0x15e) = 0;
-	*(volatile int *)(pT + 0x164) = zero;
-	*(volatile void **)this = &vt_10235930;
-	*(int *)((char *)this + 0x1ac) = zero;
-	*(volatile char *)(pT + 6) = 0;
+	m_pPool = NULL;
+	m_bUpdatingEffects = false;
+
 	g_104e09c0 = 1;
-	sub_10117a80();
-	*(volatile unsigned short *)(pT + 4) = 1;
-	return this;
+	sub_10117a80();	// InitializePointSourceLights
+
+	m_FrameCode = 1;
 }
 // END FUNCTION
 
