@@ -18043,6 +18043,20 @@ int sub_100283d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10028430 size=0x65
+#include "C_WeaponGravityGun.h"
+
+// the factory IMPLEMENT_CLIENTCLASS writes for C_WeaponGravityGun; its ClientClass's initializer stores its address
+IClientNetworkable *_C_WeaponGravityGun_CreateObject(int entnum, int serialNum)
+{
+	C_WeaponGravityGun *pRet = new C_WeaponGravityGun;
+	if (!pRet)
+		return 0;
+	pRet->Init(entnum, serialNum);
+	return pRet;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10028500 size=0x8f
 #include "RecvTable.h"
 extern RecvTable g_102ea254;
