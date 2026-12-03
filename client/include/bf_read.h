@@ -49,6 +49,13 @@ public:
 
 	unsigned int sub_1013c7d0(int numbits);
 
+	int ReadOneBitNoCheck()	// 0x100885e0 where the inline budget declines it
+	{
+		int value = ((unsigned char *)m_pData)[m_iCurBit >> 3] & (1 << (m_iCurBit & 7));
+		++m_iCurBit;
+		return value != 0;
+	}
+
 	int ReadOneBit()
 	{
 		if ((m_iCurBit + 1) > m_nDataBits)
