@@ -214,6 +214,7 @@
 0x10005480 func   ?sub_10005480@@YA?AV?$CSmartPtr@VCPlasmaSpray@@@@PBD@Z sub_10005480
 0x100054f0 func   ??_GCPlasmaSpray@@UAEPAXI@Z ??_GCPlasmaSpray@@UAEPAXI@Z
 0x10005510 func   ?vfunc11@CPlasmaSpray@@QAEXPAXH@Z CPlasmaSpray::vfunc11
+0x10005560 func   ?vfunc3@CPlasmaSpray@@QAE_NPAUParticle@@PAUParticleDraw@@AAM@Z CPlasmaSpray::vfunc3
 0x10005710 func   ??0C_PlasmaBeamNode@@QAE@XZ C_PlasmaBeamNode::C_PlasmaBeamNode
 0x100057a0 func   ??_GC_PlasmaBeamNode@@UAEPAXI@Z ??_GC_PlasmaBeamNode@@UAEPAXI@Z
 0x100057c0 func   ??1C_PlasmaBeamNode@@UAE@XZ C_PlasmaBeamNode::~C_PlasmaBeamNode
