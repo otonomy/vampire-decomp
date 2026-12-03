@@ -104493,6 +104493,148 @@ void sub_100fe600(QAngle a, Vector b, QAngle c, Vector d, float t, int dir, QAng
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fe7f0 size=0x838
+#include "Vector.h"
+#include "QAngle.h"
+#include "CInput.h"
+#include "C_BasePlayer.h"
+#include "ConVar.h"
+#include "engineclient.h"
+
+extern "C" double __cdecl pow(double, double);
+#pragma intrinsic(pow)
+
+#ifndef max
+#define max(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+#ifndef min
+#define min(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+
+extern ConVar g_104d2350;
+extern ConVar g_104d1990;
+extern ConVar g_104d2428;
+extern ConVar g_104d23e0;
+extern ConVar g_104d1c28;
+extern ConVar g_104d1b48;
+extern ConVar g_104d1f30;
+extern ConVar g_104d2010;
+extern ConVar g_104d24a0;
+extern ConVar g_104d1720;
+extern ConVar g_104d2178;
+extern ConVar g_104d1c70;
+extern ConVar g_104d1ab8;
+extern ConVar g_104d1868;
+extern ConVar g_104d1900;
+extern ConVar g_104d1948;
+extern ConVar g_104d2250;
+extern ConVar g_104d2648;
+extern ConVar g_104d1a00;
+extern ConVar g_104d1a70;
+extern ConVar g_104d1768;
+extern ConVar g_104d1cb8;
+
+float sub_1010c4b0(float a);
+void sub_10109010(const QAngle &angles, Vector *forward);
+Vector sub_100ff030(const Vector &v, float yaw);
+float sub_100fdb30(float t);
+namespace block_100fe7f0b {
+#pragma auto_inline(off)
+void sub_10109340(const Vector &fwd, QAngle &ang);
+QAngle sub_100fe500(const QAngle &from, const QAngle &to, float frac, int nDir);
+void sub_100fe600(QAngle a, Vector b, QAngle c, Vector d, float t, int dir, QAngle *out1, Vector *out2)
+{
+	QAngle va = a;
+	float lenB = 0;
+	if (b.x != 0 || b.y != 0)
+	{
+		b = -b;
+		sub_10109340(b, va);
+		lenB = b.Length();
+	}
+	QAngle vc = c;
+	float lenD = 0;
+	if (d.x != 0 || d.x != 0 && d.y != 0)
+	{
+		d = -d;
+		sub_10109340(d, vc);
+		lenD = d.Length();
+	}
+	*out1 = sub_100fe500(a, c, t, dir);
+	QAngle ang = sub_100fe500(va, vc, t, dir);
+	Vector fwd;
+	sub_10109010(ang, &fwd);
+	*out2 = fwd * -((lenD - lenB) * t + lenB);
+}
+#pragma auto_inline(on)
+}
+using namespace block_100fe7f0b;
+
+
+// TARGET: CInput::sub_100fe7f0
+void CInput::sub_100fe7f0()
+{
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return;
+
+	float t = (engine->Time(0) - m_f13c) * *(float *)((char *)pPlayer + 0x1078);
+	if (!(t > 0.0f))
+		t = 0.0f;
+
+	QAngle angles;
+	Vector offset;
+	if (!(*(int *)((char *)pPlayer + 0x16f4) & 0x20)) {
+		angles[1] = g_104d2350.GetFloat() * t + m_f140;
+		angles[0] = g_104d1990.GetFloat() - g_104d1990.GetFloat() * pow(g_104d2428.GetFloat(), g_104d23e0.GetFloat() * t);
+		angles.x = (angles.x > g_104d1c28.GetFloat()) ? (g_104d1c28.GetFloat()) : angles.x;
+		angles[2] = g_104d1b48.GetFloat();
+		Vector fwd;
+		sub_10109010(angles, &fwd);
+		if (!(*(int *)((char *)pPlayer + 0x16f4) & 0x400))
+			offset = fwd * (g_104d1f30.GetFloat() * pow(t, g_104d2010.GetFloat()));
+		else
+			offset = fwd * (g_104d24a0.GetFloat() * pow(t, g_104d1720.GetFloat()));
+	} else {
+		angles[2] = g_104d2178.GetFloat();
+		t = g_104d1c70.GetFloat() * t;
+		angles[1] = g_104d1ab8.GetFloat() * pow(t, g_104d1868.GetFloat()) + m_f140;
+		float p = max(t - g_104d1900.GetFloat(), g_104d1948.GetFloat());
+		angles[0] = g_104d2250.GetFloat() * p;
+		angles.x = (angles.x > g_104d2648.GetFloat()) ? (g_104d2648.GetFloat()) : angles.x;
+		Vector fwd;
+		sub_10109010(angles, &fwd);
+		float f = max(g_104d1a00.GetFloat() + t, g_104d1a70.GetFloat());
+		offset = fwd * (g_104d1768.GetFloat() * pow(f, g_104d1cb8.GetFloat()));
+	}
+
+	float frac = sub_100fdb30(m_f138);
+	if (!m_b144) {
+		sub_100fe600(m_angCam, m_vecCamOffset, angles, offset, frac, 0, &m_angCam, &m_vecCamOffset);
+	} else {
+		if (m_n150 == 0) {
+			m_f14c = angles.y;
+			m_n150 = (sub_1010c4b0(m_f148 - angles.y) < 0.0) ? 1 : -1;
+		}
+		float r1 = sub_1010c4b0(m_angCam.y - m_f148);
+		float r2 = angles.y - m_f14c;
+		Vector camOffset = sub_100ff030(m_vecCamOffset, -r1);
+		QAngle camAngles = m_angCam;
+		camAngles.y = m_f148;
+		Vector ofs = sub_100ff030(offset, -r2);
+		QAngle ang = angles;
+		ang.y = m_f14c;
+		QAngle outAngles;
+		Vector outOffset;
+		sub_100fe600(camAngles, camOffset, ang, ofs, frac, m_n150, &outAngles, &outOffset);
+		float d = ((1.0f - m_f138) * r1) + (r2 * m_f138);
+		m_angCam = outAngles;
+		m_angCam.y += d;
+		m_vecCamOffset = sub_100ff030(outOffset, d);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ff030 size=0x68
 #include "Vector.h"
 
