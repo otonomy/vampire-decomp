@@ -61,6 +61,7 @@ public:
 	int sub_100940d0(int index, int *pOut);
 	int LookupBone(const char *pszName);
 	void sub_10096c30();
+	void sub_1009f160(int flag, int a);	// clears an animation flag (pairs with sub_1009f140 = test flag)
 	void sub_10096060(int count, float flDistScale, float flTimeScale);
 	int sub_100965d0(int, int);
 	void sub_100bdbd0(Vector &, Vector &);
