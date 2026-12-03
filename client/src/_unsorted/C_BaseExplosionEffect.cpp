@@ -18,6 +18,256 @@ void C_BaseExplosionEffect::vfunc0(const Vector &origin, float t, float scale, i
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e4210 size=0x9f2
+#include "C_BaseExplosionEffect.h"
+#include "CExplosionParticle.h"
+#include "CSmartPtr.h"
+#include "engineclient.h"
+#include "Vector.h"
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *pDest, int maxLen, const char *pFormat, ...);
+extern char g_104cf780[64];
+
+struct SimpleParticle_100e4210
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char m_pad37;
+	float m_flRollDelta;	// 0x38
+};
+
+#include <stdlib.h>
+inline void Vector::sub_10004ce0(float minVal, float maxVal)
+{
+	float scale = (maxVal - minVal) * 3.051851e-5f;
+	x = rand() * scale + minVal;
+	y = rand() * scale + minVal;
+	z = rand() * scale + minVal;
+}
+#include <math.h>
+extern Vector g_104d4970;
+namespace block_100e4210 {
+#pragma auto_inline(off)
+struct CBEEX : C_BaseExplosionEffect
+{
+	float sub_100e4100(Vector &a, Vector &b, float scale, float *pOut);
+};
+float CBEEX::sub_100e4100(Vector &a, Vector &b, float scale, float *pOut)
+{
+	if (a == g_104d4970 || b == g_104d4970)
+		return 1.0f;
+	float d = (float)fabs(a.z * b.z + a.y * b.y + a.x * b.x) * scale;
+	if (pOut)
+		*pOut *= d;
+	return d;
+}
+#pragma auto_inline(on)
+}
+// TARGET: ?vfunc2@C_BaseExplosionEffect@@UAEXXZ
+void C_BaseExplosionEffect::vfunc2()
+{
+	if (m_fFlags & 0x40)
+		return;
+
+	Vector offset;
+
+	float force = m_flForce;
+
+	if (force < 2.0f)
+		force = 2.0f;
+
+	if (force > 2.0f)
+		force = 2.0f;
+
+	float spread = 1.0f - (0.15f * force);
+
+	CSmartPtr<CExplosionParticle> pSimple = CExplosionParticle::Create("exp_smoke");
+	pSimple->sub_10118080(&m_vecOrigin);
+
+	SimpleParticle_100e4210 *pParticle;
+
+	int i;
+	for (i = 0; i < 4; i++)
+	{
+		offset.sub_10004ce0(-16.0f, 16.0f);
+		offset += m_vecOrigin;
+
+		pParticle = (SimpleParticle_100e4210 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("particle/particle_smokegrenade"), offset);
+
+		if (pParticle != 0)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(1.5f, 2.0f);
+
+			pParticle->m_vecVelocity.sub_10004ce0(-spread, spread);
+			pParticle->m_vecVelocity += (m_vecDirection * enginerandom->RandomFloat(1.0f, 6.0f));
+
+			VectorNormalize(pParticle->m_vecVelocity);
+
+			float fForce = enginerandom->RandomFloat(1500.0f, 3000.0f) * force;
+
+			((block_100e4210::CBEEX *)this)->sub_100e4100(pParticle->m_vecVelocity, m_vecDirection, spread, &fForce);
+
+			pParticle->m_vecVelocity *= fForce;
+
+			pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = enginerandom->RandomInt(16, 64);
+
+			pParticle->m_uchStartSize = enginerandom->RandomInt(32, 127);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 2;
+
+			pParticle->m_uchStartAlpha = 255;
+			pParticle->m_uchEndAlpha = 0;
+
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-8.0f, 8.0f);
+		}
+	}
+
+	for (i = 0; i < 4; i++)
+	{
+		offset.sub_10004ce0(-16.0f, 16.0f);
+		offset += m_vecOrigin;
+
+		pParticle = (SimpleParticle_100e4210 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("particle/particle_noisesphere"), offset);
+
+		if (pParticle != 0)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(1.5f, 2.0f);
+
+			pParticle->m_vecVelocity.sub_10004ce0(-spread, spread);
+			pParticle->m_vecVelocity += (m_vecDirection * enginerandom->RandomFloat(1.0f, 6.0f));
+
+			VectorNormalize(pParticle->m_vecVelocity);
+
+			float fForce = enginerandom->RandomFloat(1500.0f, 3000.0f) * force;
+
+			((block_100e4210::CBEEX *)this)->sub_100e4100(pParticle->m_vecVelocity, m_vecDirection, spread, &fForce);
+
+			pParticle->m_vecVelocity *= fForce;
+
+			pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = enginerandom->RandomInt(32, 164);
+
+			pParticle->m_uchStartSize = enginerandom->RandomInt(32, 63);
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize * 4;
+
+			pParticle->m_uchStartAlpha = enginerandom->RandomFloat(32.0f, 64.0f);
+			pParticle->m_uchEndAlpha = 0;
+
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-8.0f, 8.0f);
+		}
+	}
+
+	for (i = 0; i < 16; i++)
+	{
+		offset.sub_10004ce0(-16.0f, 16.0f);
+		offset += m_vecOrigin;
+
+		Q_snprintf(g_104cf780, sizeof(g_104cf780), "effects/fire_embers%d", enginerandom->RandomInt(1, 2));
+
+		pParticle = (SimpleParticle_100e4210 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0(g_104cf780), offset);
+
+		if (pParticle != 0)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(1.0f, 1.2f);
+
+			pParticle->m_vecVelocity.sub_10004ce0(-spread, spread);
+			pParticle->m_vecVelocity += m_vecDirection;
+
+			VectorNormalize(pParticle->m_vecVelocity);
+
+			float fForce = enginerandom->RandomFloat(800.0f, 1200.0f);
+
+			float vDev = ((block_100e4210::CBEEX *)this)->sub_100e4100(pParticle->m_vecVelocity, m_vecDirection, spread, 0);
+
+			pParticle->m_vecVelocity *= fForce * (16.0f * (vDev * vDev * 0.5f));
+
+			pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = enginerandom->RandomInt(192, 255);
+
+			pParticle->m_uchStartSize = enginerandom->RandomInt(16, 32) * vDev;
+			pParticle->m_uchEndSize = pParticle->m_uchStartSize;
+
+			pParticle->m_uchStartAlpha = 255;
+			pParticle->m_uchEndAlpha = 0;
+
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-32.0f, 32.0f);
+		}
+	}
+
+	for (i = 0; i < 16; i++)
+	{
+		offset.sub_10004ce0(-16.0f, 16.0f);
+		offset += m_vecOrigin;
+
+		pParticle = (SimpleParticle_100e4210 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/fire_cloud1"), offset);
+
+		if (pParticle != 0)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(0.6f, 1.0f);
+
+			pParticle->m_vecVelocity.sub_10004ce0(-spread, spread);
+			VectorAdd(m_vecDirection, pParticle->m_vecVelocity, pParticle->m_vecVelocity);
+
+			VectorNormalize(pParticle->m_vecVelocity);
+
+			float fForce = enginerandom->RandomFloat(800.0f, 1200.0f);
+
+			float vDev = ((block_100e4210::CBEEX *)this)->sub_100e4100(pParticle->m_vecVelocity, m_vecDirection, spread, 0);
+
+			pParticle->m_vecVelocity *= fForce * (16.0f * (vDev * vDev * 0.5f));
+
+			pParticle->m_uchColor[0] = pParticle->m_uchColor[1] = pParticle->m_uchColor[2] = enginerandom->RandomInt(128, 255);
+
+			pParticle->m_uchStartSize = enginerandom->RandomInt(32, 85) * vDev;
+			pParticle->m_uchEndSize = (int)((float)pParticle->m_uchStartSize * 1.5f);
+
+			pParticle->m_uchStartAlpha = 255;
+			pParticle->m_uchEndAlpha = 0;
+
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-16.0f, 16.0f);
+		}
+	}
+}
+
+/* judged with these header patches (not saved):
+[
+ {
+  "path": "C_BaseExplosionEffect.h",
+  "old": "    int m_unk1c;\n    int m_fFlags;\t// 0x20\n};",
+  "new": "    float m_flForce;\t// 0x1c\n    int m_fFlags;\t// 0x20\n    float sub_100e4100(Vector &vecIn, Vector &vecDev, float flSpread, float *pForce);\t// ScaleForceByDeviation\n};"
+ },
+ {
+  "path": "CExplosionParticle.h",
+  "old": "class CExplosionParticle : public CSimpleEmitter\n{\npublic:",
+  "new": "class CExplosionParticle : public CSimpleEmitter\n{\npublic:\n\tCExplosionParticle(const char *pDebugName) : CSimpleEmitter(pDebugName) {}\n\tstatic CExplosionParticle *Create(const char *pDebugName) { return new CExplosionParticle(pDebugName); }\n\tint m_unk70;\n\tint m_unk74;"
+ },
+ {
+  "path": "Vector.h",
+  "old": "\tvoid sub_10004ce0(float minVal, float maxVal);",
+  "new": "\tinline void Random(vec_t minVal, vec_t maxVal)\n\t{\n\t\tfloat flScale = (maxVal - minVal) * 3.051851e-5f;\n\t\tx = rand() * flScale + minVal;\n\t\ty = rand() * flScale + minVal;\n\t\tz = rand() * flScale + minVal;\n\t}\n\tvoid sub_10004ce0(float minVal, float maxVal);"
+ },
+ {
+  "path": "Vector.h",
+  "old": "typedef float vec_t;",
+  "new": "typedef float vec_t;\nextern \"C\" int __cdecl rand(void);"
+ }
+]
+*/
+// END FUNCTION
+
 // FUNCTION: 0x100e4e50 size=0x54e
 #include "C_BaseExplosionEffect.h"
 #include "Vector.h"
