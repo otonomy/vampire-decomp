@@ -84620,6 +84620,52 @@ void List100d::sub_100d1b20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d1b60 size=0xb0
+#include "CClientLeafSystem.h"
+#include "CUtlLinkedList52.h"
+#include "IClientRenderable.h"
+#include "engineclient.h"
+#include "Vector.h"
+
+struct RenderableInfo100d1b60
+{
+	IClientRenderable *m_pRenderable;
+	int m_RenderFrame;
+	int m_RenderFrame2;
+	int m_EnumCount;
+	unsigned short m_LeafList;
+	unsigned short m_RenderLeaf;
+	unsigned char m_Flags;
+	unsigned char m_RenderGroup;
+	Vector m_vecBloatedAbsMins;
+	Vector m_vecBloatedAbsMaxs;
+};
+
+// TARGET: CClientLeafSystem::sub_100d1b60
+unsigned short CClientLeafSystem::sub_100d1b60(IClientRenderable *pRenderable, int group, int flags)
+{
+	CUtlLinkedList52 &list = *(CUtlLinkedList52 *)((char *)this + 0x20);
+	unsigned short handle = list.sub_100d3710(false);
+	list.sub_100d3600(0xffff, handle);
+	RenderableInfo100d1b60 &info = *(RenderableInfo100d1b60 *)&list.m_pMemory[handle];
+
+	if (modelinfo->GetModelType(pRenderable->GetModel()) == 1)
+		flags |= 4;
+
+	info.m_pRenderable = pRenderable;
+	info.m_RenderFrame = -1;
+	info.m_RenderFrame2 = -1;
+	info.m_LeafList = 0xffff;
+	info.m_Flags = flags;
+	info.m_RenderGroup = (unsigned char)group;
+	info.m_EnumCount = 0;
+	info.m_RenderLeaf = 0xFFFF;
+	info.m_vecBloatedAbsMins.Init(1e24f, 1e24f, 1e24f);
+	info.m_vecBloatedAbsMaxs.Init(-1e24f, -1e24f, -1e24f);
+	return handle;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d1e10 size=0x9c
 #include "CClientLeafSystem.h"
 #define D8(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7();
