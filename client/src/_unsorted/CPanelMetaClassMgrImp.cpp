@@ -89,6 +89,180 @@ void CPanelMetaClassMgrImp::sub_101106a0(const char *pName, void *pElement)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10110b10 size=0x26e
+#include "CPanelMetaClassMgrImp.h"
+#include "CUnknown10248a50.h"
+#include "CUnknown1024b370.h"
+#include "CKeyValuesX.h"
+#include "CUtlRBTree16.h"
+#include "CUtlRBTree20.h"
+#include "FileSystemViews.h"
+#include "engineclient.h"
+#include "utlmemory.h"
+extern "C" __declspec(dllimport) void Warning(const char *, ...);
+void __cdecl operator delete(void *);
+
+struct E101b6b60 { unsigned short a; unsigned short pad; int b; };
+void sub_10112250(E101b6b60 *dst, const E101b6b60 *src);	// CopyConstruct of the key/value dict element
+struct Tree_10111750 { void sub_10111750(unsigned short elem); };	// Unlink of the metaclass dict's tree
+struct List_10111320 { void sub_10111320(unsigned short h); };	// FreeNode of the metaclass dict's tree
+
+// the key/value dict (CUtlDict<KeyValues *, unsigned short>) at +0x8c, SDK 2003 layers, its out-of-line tree calls by the game's placeholders
+
+struct KVTree_10110b10
+{
+	struct DictElement_t
+	{
+		CUnknown1024b370Symbol m_Name;
+		CKeyValuesX *m_Data;
+		DictElement_t() : m_Name(0xffff) {}
+	};
+	typedef CUtlRBTree16::Links_t Links_t;
+
+	void *m_LessFunc;
+	CUtlMemory<CUtlRBTree16::Node_t> m_Elements;
+	unsigned short m_Root;
+	unsigned short m_NumElements;
+	unsigned short m_FirstFree;
+	unsigned short m_TotalElements;
+
+	static unsigned short InvalidIndex() { return 0xffff; }
+	DictElement_t &Element(unsigned short i) { return *(DictElement_t *)m_Elements[i].m_Data; }
+	DictElement_t &operator[](unsigned short i) { return Element(i); }
+	Links_t &Links(unsigned short i) { return *(Links_t *)&m_Elements[i]; }
+	void SetLeftChild(unsigned short i, unsigned short child) { Links(i).m_Left = child; }
+	void SetRightChild(unsigned short i, unsigned short child) { Links(i).m_Right = child; }
+	void FreeNode(unsigned short i)
+	{
+		Destruct(&Element(i));
+		SetLeftChild(i, i);
+		SetRightChild(i, m_FirstFree);
+		m_FirstFree = i;
+	}
+	void RemoveAt(unsigned short elem)
+	{
+		if (elem != InvalidIndex())
+		{
+			((CUtlRBTree16 *)this)->sub_10111ee0(elem);
+			FreeNode(elem);
+			--m_NumElements;
+		}
+	}
+	unsigned short Find(const DictElement_t &search) { return ((CUtlRBTree16 *)this)->sub_10111210(&search); }
+	unsigned short Insert(const DictElement_t &insert)
+	{
+		unsigned short parent;
+		bool leftchild;
+		((CUtlRBTree16 *)this)->sub_10111dd0(&insert, parent, leftchild);
+		unsigned short newNode = ((CUtlRBTree16 *)this)->sub_10111ae0(parent, leftchild);
+		sub_10112250((E101b6b60 *)&Element(newNode), (const E101b6b60 *)&insert);
+		return newNode;
+	}
+};
+
+struct KVDict_10110b10
+{
+	typedef KVTree_10110b10::DictElement_t DictElement_t;
+	KVTree_10110b10 m_Elements;
+	CUnknown1024b370 m_SymbolTable;
+
+	static unsigned short InvalidIndex() { return KVTree_10110b10::InvalidIndex(); }
+	CKeyValuesX *&Element(unsigned short i) { return m_Elements[i].m_Data; }
+	CKeyValuesX *&operator[](unsigned short i) { return Element(i); }
+	unsigned short Find(const char *pName)
+	{
+		DictElement_t search;
+		search.m_Name = m_SymbolTable.sub_1013d520(pName);
+		return m_Elements.Find(search);
+	}
+	void RemoveAt(unsigned short elem) { m_Elements.RemoveAt(elem); }
+	unsigned short Insert(const char *pName, CKeyValuesX *const &element)
+	{
+		DictElement_t elem;
+		elem.m_Name = m_SymbolTable.sub_1013d520(pName);
+		unsigned short idx = m_Elements.Insert(elem);
+		m_Elements[idx].m_Data = element;
+		return idx;
+	}
+};
+
+// the metaclass dict (CUtlDict<MetaClassDict_t, unsigned short>) at +0x48
+struct MetaDict_10110b10
+{
+	CUtlRBTree20 m_Elements;
+	static unsigned short InvalidIndex() { return 0xffff; }
+	MetaClassDict_t &operator[](unsigned short i) { return *(MetaClassDict_t *)(m_Elements.m_pElements[i].m_Data + 4); }
+	unsigned short First()
+	{
+		unsigned short i = m_Elements.m_Root;
+		while (m_Elements.sub_10112840(i).m_Left != InvalidIndex())
+			i = m_Elements.sub_10112840(i).m_Left;
+		return i;
+	}
+	unsigned short Next(unsigned short i) { return m_Elements.sub_10110fb0(i); }
+	void RemoveAt(unsigned short elem)
+	{
+		if (elem != InvalidIndex())
+		{
+			((Tree_10111750 *)this)->sub_10111750(elem);
+			((List_10111320 *)this)->sub_10111320(elem);
+			--m_Elements.m_NumElements;
+		}
+	}
+};
+
+struct KeyValuesD : CUnknown10248a50
+{
+	KeyValuesD(const char *pszName) : CUnknown10248a50(pszName) {}
+};
+struct KeyValuesDel : CKeyValuesX	// KeyValues::deleteThis() { delete this; } with the destructor body out of line
+{
+	void sub_10127c60();
+	~KeyValuesDel() { sub_10127c60(); }
+	void deleteThis() { delete this; }
+};
+
+#define m_MetaClassDictX (*(MetaDict_10110b10 *)&m_MetaClassDict)
+#define m_MetaClassKeyValuesX (*(KVDict_10110b10 *)&m_MetaClassKeyValues)
+
+void CPanelMetaClassMgrImp::vfunc0(const char *pFileName)
+{
+	int i = m_MetaClassKeyValuesX.Find(pFileName);
+	if (i != m_MetaClassKeyValuesX.InvalidIndex())
+	{
+		unsigned short j = m_MetaClassDictX.First();
+		while (j != m_MetaClassDictX.InvalidIndex())
+		{
+			unsigned short next = m_MetaClassDictX.Next(j);
+			if (m_MetaClassDictX[j].m_KeyValueIndex == i)
+				m_MetaClassDictX.RemoveAt(j);
+			j = next;
+		}
+		((KeyValuesDel *)m_MetaClassKeyValuesX[i])->deleteThis();
+		m_MetaClassKeyValuesX.RemoveAt(i);
+	}
+
+	CKeyValuesX *pKeyValues = (CKeyValuesX *)new CUnknown10248a50(pFileName);
+	int idx = m_MetaClassKeyValuesX.Insert(pFileName, pKeyValues);
+
+	IFileSys *pFileSystem = (IFileSys *)filesystem;
+	if (!((CUnknown10248a50 *)pKeyValues)->sub_10127c90(pFileName, pFileSystem, 0, true))
+	{
+		Warning("Couldn't find metaclass definition file %s\n", pFileName);
+		((KeyValuesDel *)pKeyValues)->deleteThis();
+		m_MetaClassKeyValuesX.RemoveAt(idx);
+		return;
+	}
+	else
+	{
+		if (!sub_10110ab0(pFileName, pKeyValues, idx))
+		{
+			Warning("Detected one or more errors parsing %s\n", pFileName);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10110d80 size=0x166
 #include "CPanelMetaClassMgrImp.h"
 #include "CKeyValuesX.h"
