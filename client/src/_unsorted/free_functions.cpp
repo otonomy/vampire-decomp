@@ -123360,24 +123360,39 @@ CUtlHash_1011e890 *CUtlHash_1011e890::sub_1011e890(int bucketCount, int growCoun
 // END FUNCTION
 
 // FUNCTION: 0x1011e910 size=0x85
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CUtlHashView.h"
 // TARGET: CUtlHashView::sub_1011e910
 int CUtlHashView::sub_1011e910(const void *pKey)
 {
-	int i;
-	int h; h = m_pfnHash(pKey);
+	CUtlHashElem const &src = *(CUtlHashElem const *)pKey;
+
+	// generate the data "key"
+	unsigned int key = m_KeyFunc(src);
+
+	// hash the "key" - get the correct hash table "bucket"
+	int bucketCount = m_Buckets.Count();
+	unsigned int ndxBucket;
 	if (m_bPowerOfTwo)
-		i = h & m_nMask;
+	{
+		ndxBucket = (key & m_ModMask);
+	}
 	else
-		i = h % m_nBuckets;
-	int j; j = 0;
-	int n = m_pBuckets[i].m_Size;
-	while ((int)j < n) { if (m_pfnCompare(&*(pcd_stage(m_pBuckets[i].m_pElements) + j), pKey))
-			break; j = 1 + j; }
-	if (j == n)
-		return -1;
-	return j | (i << 16);
+	{
+		ndxBucket = key % bucketCount;
+	}
+
+	int ndxKeyData;
+	int keyDataCount = m_Buckets[ndxBucket].Count();
+	for (ndxKeyData = 0; ndxKeyData < keyDataCount; ndxKeyData++)
+	{
+		if (m_CompareFunc(m_Buckets[ndxBucket].Element(ndxKeyData), src))
+			break;
+	}
+
+	if (ndxKeyData == keyDataCount)
+		return (InvalidHandle());
+
+	return (BuildHandle(ndxBucket, ndxKeyData));
 }
 // END FUNCTION
 
@@ -123477,18 +123492,39 @@ CUtlHash_1011e9a0 *CUtlHash_1011e9a0::sub_1011e9a0(int bucketCount, int growCoun
 // END FUNCTION
 
 // FUNCTION: 0x1011ea20 size=0x85
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CUtlHashView.h"
+// TARGET: CUtlHashView::sub_1011ea20
 int CUtlHashView::sub_1011ea20(const void *pKey)
 {
-	unsigned int h = m_pfnHash(pKey);
-	unsigned int t0 = (int)h & m_nMask; unsigned int iBucket = m_bPowerOfTwo ? ((t0)) : ((h % m_nBuckets));
-	int i = 0;
-	int n = m_pBuckets[iBucket].m_Size; while ((int)i < n) { if (m_pfnCompare(&*(pcd_stage(m_pBuckets[iBucket].m_pElements) + i), pKey))
-			break; i = 1 + i; }
-	if (i == (int)n)
-		return -1;
-	return (iBucket << 16) | i;
+	CUtlHashElem const &src = *(CUtlHashElem const *)pKey;
+
+	// generate the data "key"
+	unsigned int key = m_KeyFunc(src);
+
+	// hash the "key" - get the correct hash table "bucket"
+	int bucketCount = m_Buckets.Count();
+	unsigned int ndxBucket;
+	if (m_bPowerOfTwo)
+	{
+		ndxBucket = (key & m_ModMask);
+	}
+	else
+	{
+		ndxBucket = key % bucketCount;
+	}
+
+	int ndxKeyData;
+	int keyDataCount = m_Buckets[ndxBucket].Count();
+	for (ndxKeyData = 0; ndxKeyData < keyDataCount; ndxKeyData++)
+	{
+		if (m_CompareFunc(m_Buckets[ndxBucket].Element(ndxKeyData), src))
+			break;
+	}
+
+	if (ndxKeyData == keyDataCount)
+		return (InvalidHandle());
+
+	return (BuildHandle(ndxBucket, ndxKeyData));
 }
 // END FUNCTION
 
@@ -123588,24 +123624,39 @@ CUtlHash_1011eab0 *CUtlHash_1011eab0::sub_1011eab0(int bucketCount, int growCoun
 // END FUNCTION
 
 // FUNCTION: 0x1011eb30 size=0x85
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CUtlHashView.h"
 // TARGET: CUtlHashView::sub_1011eb30
 int CUtlHashView::sub_1011eb30(const void *pKey)
 {
-	int i;
-	int h; h = m_pfnHash(pKey);
+	CUtlHashElem const &src = *(CUtlHashElem const *)pKey;
+
+	// generate the data "key"
+	unsigned int key = m_KeyFunc(src);
+
+	// hash the "key" - get the correct hash table "bucket"
+	int bucketCount = m_Buckets.Count();
+	unsigned int ndxBucket;
 	if (m_bPowerOfTwo)
-		i = h & m_nMask;
+	{
+		ndxBucket = (key & m_ModMask);
+	}
 	else
-		i = h % m_nBuckets;
-	int j; j = 0;
-	int n = m_pBuckets[i].m_Size;
-	while ((int)j < n) { if (m_pfnCompare(&*(pcd_stage(m_pBuckets[i].m_pElements) + j), pKey))
-			break; j = 1 + j; }
-	if (j == n)
-		return -1;
-	return j | (i << 16);
+	{
+		ndxBucket = key % bucketCount;
+	}
+
+	int ndxKeyData;
+	int keyDataCount = m_Buckets[ndxBucket].Count();
+	for (ndxKeyData = 0; ndxKeyData < keyDataCount; ndxKeyData++)
+	{
+		if (m_CompareFunc(m_Buckets[ndxBucket].Element(ndxKeyData), src))
+			break;
+	}
+
+	if (ndxKeyData == keyDataCount)
+		return (InvalidHandle());
+
+	return (BuildHandle(ndxBucket, ndxKeyData));
 }
 // END FUNCTION
 
@@ -123705,24 +123756,39 @@ CUtlHash_1011ebc0 *CUtlHash_1011ebc0::sub_1011ebc0(int bucketCount, int growCoun
 // END FUNCTION
 
 // FUNCTION: 0x1011ec40 size=0x85
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CUtlHashView.h"
 // TARGET: CUtlHashView::sub_1011ec40
 int CUtlHashView::sub_1011ec40(const void *pKey)
 {
-	int i;
-	int h; h = m_pfnHash(pKey);
+	CUtlHashElem const &src = *(CUtlHashElem const *)pKey;
+
+	// generate the data "key"
+	unsigned int key = m_KeyFunc(src);
+
+	// hash the "key" - get the correct hash table "bucket"
+	int bucketCount = m_Buckets.Count();
+	unsigned int ndxBucket;
 	if (m_bPowerOfTwo)
-		i = h & m_nMask;
+	{
+		ndxBucket = (key & m_ModMask);
+	}
 	else
-		i = h % m_nBuckets;
-	int j; j = 0;
-	int n = m_pBuckets[i].m_Size;
-	while ((int)j < n) { if (m_pfnCompare(&*(pcd_stage(m_pBuckets[i].m_pElements) + j), pKey))
-			break; j = 1 + j; }
-	if (j == n)
-		return -1;
-	return j | (i << 16);
+	{
+		ndxBucket = key % bucketCount;
+	}
+
+	int ndxKeyData;
+	int keyDataCount = m_Buckets[ndxBucket].Count();
+	for (ndxKeyData = 0; ndxKeyData < keyDataCount; ndxKeyData++)
+	{
+		if (m_CompareFunc(m_Buckets[ndxBucket].Element(ndxKeyData), src))
+			break;
+	}
+
+	if (ndxKeyData == keyDataCount)
+		return (InvalidHandle());
+
+	return (BuildHandle(ndxBucket, ndxKeyData));
 }
 // END FUNCTION
 
