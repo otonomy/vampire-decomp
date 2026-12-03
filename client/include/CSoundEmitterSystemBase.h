@@ -181,6 +181,7 @@ public:
 class CSoundEmitterSystemBase
 {
 public:
+	void sub_10130570(const char *soundname, const CSoundParamsFull &params);	// UpdateSoundParameters
 	bool sub_1012eca0(const char *pszSoundName, CUnknown10248a50 *pKeys, CUnknown101b2570 *pParams);	// 0x101b3bb0: applies one sound-script block (channel/volume/pitch/wave/rndwave/attenuation/soundlevel/play_to_owner_only/precache) to the parameter record
 	void *m_vtbl;	// 0x00
 	void *m_pfn04;
