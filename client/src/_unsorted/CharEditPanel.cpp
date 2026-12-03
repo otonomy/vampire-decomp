@@ -3,31 +3,12 @@
 
 // FUNCTION: 0x10170f90 size=0xa9
 #include "CharEditPanel.h"
-#include "vgui2__Label.h"
-#include "vgui2__CGrid.h"
-#include "CLabelHeader.h"
 extern int g_105fb14c;
-struct CUnknown10170d80 { void sub_10170d80(); };
-struct CUnknown1018cc70 { void sub_1018cc70(); };
-typedef vgui2::Label VLabel;
-typedef vgui2::CGrid VGrid;
+// the member objects (header tables, grid, labels) are destroyed after the body, in reverse order
 CharEditPanel::~CharEditPanel()
 {
-	char *p = (char *)this;
 	sub_101740e0(0);
 	g_105fb14c = 0;
-	char *e = p + 0xcf0;
-	int n = 9;
-	do {
-		e -= 0xd4;
-		((CLabelHeader *)e)->CLabelHeader::~CLabelHeader();
-	} while (--n);
-	((VGrid *)(p + 0x4fc))->VGrid::~VGrid();
-	((VLabel *)(p + 0x408))->VLabel::~VLabel();
-	((VLabel *)(p + 0x350))->VLabel::~VLabel();
-	((CUnknown10170d80 *)(p + 0x298))->sub_10170d80();
-	((VLabel *)(p + 0x1bc))->VLabel::~VLabel();
-	((CUnknown1018cc70 *)(p + 0x104))->sub_1018cc70();
 }
 // END FUNCTION
 

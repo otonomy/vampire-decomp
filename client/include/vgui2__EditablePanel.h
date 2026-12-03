@@ -43,7 +43,7 @@ public:
 	char m_b0ed;
 	char m_c0ee;
 	char m_c0ef;
-	int m_unk0f0[(0x170 - 0xf0) / 4];
+	int m_unk0f0;
 	EditablePanel(vgui2::Panel *parent, const char *name);
 	EditablePanel(vgui2::Panel *parent, const char *panelName, int hScheme);	// 0x101b46e0
 	virtual ~EditablePanel();
