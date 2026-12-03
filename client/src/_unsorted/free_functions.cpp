@@ -143970,7 +143970,6 @@ bool TraitMgr::sub_10143c10()
 // END FUNCTION
 
 // FUNCTION: 0x10143e30 size=0x12a
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include <stdlib.h>
 #include <string.h>
 
@@ -144010,13 +144009,15 @@ struct CUnknown10143e30
 	int *m_pOrderings;
 
 	void sub_10143e30();
+	int GetNumTraits() const { return m_nTraits; }
 };
 
 void CUnknown10143e30::sub_10143e30()
 {
 	delete[] m_pOrderings;
-	m_pOrderings = (int *)::operator new(pcd_stage(m_nTraits) * sizeof(int));
-	for (int i = 0; (int)i < (int)m_nTraits; i++)
+	m_pOrderings = new int[GetNumTraits()];
+	int i;
+	for (i = 0; i < m_nTraits; i++)
 	{
 		m_pOrderings[i] = i;
 	}
@@ -144027,25 +144028,31 @@ void CUnknown10143e30::sub_10143e30()
 	m_nNumWinners = 0;
 
 	CWinnerSet_10143e30 *pSet = g_105e77f8.sub_101439d0();
-	if (!(!pSet)) { for (i = 0; i < 4; i++)
+	if (!pSet)
+		return;
+
+	for (i = 0; i < 4; i++)
 	{
 		m_nWinners[i] = pSet->sub_10143740(i);
-		if (*(m_nWinners + i) != -1)
+		if (m_nWinners[i] != -1)
 			m_nNumWinners++;
 	}
 
 	DevMsg(3, "[CharGenWiz]: Orderings:\n\n");
-	i = 0; while (i < (int)m_nTraits) { CTrait_10143e30 *pTrait = m_ppTraits[m_pOrderings[i]];
-		long score = pTrait->m_nScore;
-		DevMsg(3, "   Trait: %s (%d)\n", pTrait->GetName(), score); i++; }
+	for (i = 0; i < m_nTraits; i++)
+	{
+		CTrait_10143e30 *pTrait = m_ppTraits[m_pOrderings[i]];
+		int nScore = pTrait->m_nScore;
+		DevMsg(3, "   Trait: %s (%d)\n", pTrait->GetName(), nScore);
+	}
 
 	DevMsg(3, "Final Winners:\n\n");
-	for (i = 0; 4 > i; i++)
+	for (i = 0; i < 4; i++)
 	{
 		CTrait_10143e30 *pTrait = m_ppTraits[m_nWinners[i]];
-		unsigned int score = pTrait->m_nScore;
-		DevMsg(3, "   Trait: %s (%d)\n", pTrait->GetName(), score);
-	} }
+		int nScore = pTrait->m_nScore;
+		DevMsg(3, "   Trait: %s (%d)\n", pTrait->GetName(), nScore);
+	}
 }
 // END FUNCTION
 
