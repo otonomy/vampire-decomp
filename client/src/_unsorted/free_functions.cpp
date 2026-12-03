@@ -31976,6 +31976,120 @@ void sub_1004f890(int type)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004fa40 size=0x3d9
+#include "CDiscipline.h"
+#include "C_BasePlayer.h"
+#include "CHUDSprite.h"
+#include "CVStatInfoList_t.h"
+#include "engineclient.h"
+
+struct DiscRect_local
+{
+	int a, b, c, d;
+};
+
+// the 4 discipline slots' HUD layout (0x70 bytes each); sub_1004fe20 creates the sprites
+struct DiscSlot_local
+{
+	int m_x, m_y, m_w, m_h, m_10, m_14, m_18;
+	int m_full;	// 0x1c
+	int m_20, m_24, m_28, m_2c, m_30, m_34;
+	const char *m_names[7];
+	CHUDSprite *m_spr[7];
+};
+extern DiscSlot_local g_10284ba0[4];
+extern CVStatInfoList_t g_105f8c60;
+extern char g_102de300[];
+void sub_1004fe20();
+int sub_100cd100();
+int sub_100cd0f0();
+int sub_1015fd80(C_BasePlayer *pPlayer, int id, int a);
+
+
+
+
+// TARGET: CDiscipline::sub_1004fa40
+void CDiscipline::sub_1004fa40()
+{
+	sub_1004fe20();
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return;
+	int count = m_nEntries;
+	if (count > 4)
+		count = 4;
+	for (int i = 0; i < count; i++)
+	{
+		CDisciplineEntry *e = &m_Entries[i];
+		if (e->m_nId == 2)
+			continue;
+		int level = sub_1015fd80(pPlayer, e->m_nId, 0);
+		if (level < 0)
+			continue;
+		if (pPlayer->m_fl147c[e->m_nId] <= 0.0)
+			continue;
+
+		int &rFull = g_10284ba0[i].m_full;
+		int xoff = g_10284ba0[i].m_x + 0x98;
+		int x = sub_100cd100() - xoff * (sub_100cd100() / 1024.0);
+		int yoff = g_10284ba0[i].m_y + 0x7f;
+		int y = sub_100cd0f0() - yoff * (sub_100cd0f0() / 768.0);
+		int w = g_10284ba0[i].m_w * (sub_100cd100() / 1024.0);
+		int h = g_10284ba0[i].m_h * (sub_100cd0f0() / 768.0);
+		g_10284ba0[i].m_spr[2]->sub_10059620(x, y, w, h);
+
+		float frac = 1.0 - (engine->Time(0) - pPlayer->m_fl1438[e->m_nId]) / pPlayer->m_fl147c[e->m_nId];
+		if (frac > 1.0)
+			frac = 1.0f;
+		else if (frac < 0.0f)
+			frac = 0.0f;
+
+		int full = rFull;
+		int fill = full * frac;
+		int fillH = fill * (sub_100cd0f0() / 768.0);
+		if (fillH > 0)
+		{
+			DiscRect_local rc;
+			rc.a = g_10284ba0[i].m_w;
+			rc.b = 0;
+			rc.d = g_10284ba0[i].m_14 + full;
+			rc.c = g_10284ba0[i].m_14 - fill + full;
+			int fy = rFull * (sub_100cd0f0() / 768.0) - fillH + g_10284ba0[i].m_14 * (sub_100cd0f0() / 768.0) + y;
+			int alpha = 0xff;
+			if (e->m_nId == 8 && !pPlayer->m_b15e0)
+				alpha = 0x7f;
+			switch (level)
+			{
+			case 0:
+				g_10284ba0[i].m_spr[3]->sub_1005c430(x, fy, w, fillH, (int)&rc, alpha);
+				break;
+			case 1:
+				g_10284ba0[i].m_spr[5]->sub_1005c430(x, fy, w, fillH, (int)&rc, alpha);
+				break;
+			case 2:
+				g_10284ba0[i].m_spr[6]->sub_1005c430(x, fy, w, fillH, (int)&rc, alpha);
+				break;
+			default:
+				g_10284ba0[i].m_spr[4]->sub_1005c430(x, fy, w, fillH, (int)&rc, alpha);
+				break;
+			}
+		}
+		g_10284ba0[i].m_spr[0]->sub_10059620(x, y, w, h);
+
+		if (i == count - 1)
+		{
+			int x2 = sub_100cd100() - (g_10284ba0[i].m_20 + xoff) * (sub_100cd100() / 1024.0);
+			int y2 = y - g_10284ba0[i].m_24 * (sub_100cd0f0() / 768.0);
+			int w2 = g_10284ba0[i].m_28 * (sub_100cd100() / 1024.0);
+			g_10284ba0[i].m_spr[1]->sub_10059620(x2, y2, w2, h);
+		}
+
+		const char *const &name = g_105f8c60.sub_1015cfe0(e->m_nId)->m_pszTitle;
+		sub_1004ff90(name ? name : g_102de300, i, level);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004fe20 size=0x167
 #include "CHUDSprite.h"
 
