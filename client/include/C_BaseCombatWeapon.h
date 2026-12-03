@@ -28,6 +28,7 @@ public:
 	bool sub_1007d810();
 	bool sub_1007d790(void *arg0, void *arg1, int arg2);
 	int sub_1009cd10();
+	bool sub_1007cd80();
 	bool sub_1009b900();
 	virtual void OnDataChanged(int updateType);
 	bool sub_1009b8f0();
