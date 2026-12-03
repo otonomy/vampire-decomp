@@ -94672,6 +94672,113 @@ void SelfV_100f2e10::sub_100f2e10(int a1, int a2, int a3, int a4, int a5, int a6
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f2e80 size=0x360
+#include "CHud.h"
+
+struct CHudDigit_100f2e80
+{
+	char m_pad[0x98];
+};
+
+extern int sub_100ccdc0(CHudDigit_100f2e80 *pSprite);
+extern void sub_100ccd10(int x, int y, CHudDigit_100f2e80 *pSprite, int r, int g, int b);
+extern void sub_100ccd60(int x, int y, int w, int h, CHudDigit_100f2e80 *pSprite, int r, int g, int b);
+
+// TARGET: CHud::sub_100f2e80
+int CHud::sub_100f2e80(int x, int y, int iFlags, int iNumber, int r, int g, int b, int w, int h)
+{
+	CHudDigit_100f2e80 *pDigits;
+	if (!(iFlags & 0x20))
+		pDigits = (CHudDigit_100f2e80 *)((iFlags & 8) ? m_unk34 : m_unk30);
+	else
+		pDigits = (CHudDigit_100f2e80 *)((iFlags & 8) ? m_unk3c : m_unk38);
+
+	int iWidth = sub_100ccdc0(pDigits);
+	if (w != -1)
+		iWidth = w;
+
+	if (!pDigits)
+		return x;
+
+	if (iNumber > 0)
+	{
+		if (iNumber >= 1000)
+		{
+			sub_100ccd10(x, y, &pDigits[iNumber / 1000], r, g, b);
+			x += iWidth;
+		}
+
+		if (iNumber >= 100)
+		{
+			int k = (iNumber % 1000) / 100;
+			if (w == -1)
+				sub_100ccd10(x, y, &pDigits[k], r, g, b);
+			else
+				sub_100ccd60(x, y, w, h, &pDigits[k], r, g, b);
+			x += iWidth;
+		}
+		else if (iFlags & 4)
+		{
+			if (iFlags & 0x10)
+				sub_100ccd10(x, y, &pDigits[0], r, g, b);
+			x += iWidth;
+		}
+
+		if (iNumber >= 10)
+		{
+			int k = (iNumber % 100) / 10;
+			if (w == -1)
+				sub_100ccd10(x, y, &pDigits[k], r, g, b);
+			else
+				sub_100ccd60(x, y, w, h, &pDigits[k], r, g, b);
+			x += iWidth;
+		}
+		else if (iFlags & 6)
+		{
+			if (iFlags & 0x10)
+				sub_100ccd10(x, y, &pDigits[0], r, g, b);
+			x += iWidth;
+		}
+
+		{
+			int k = iNumber % 10;
+			if (w == -1)
+				sub_100ccd10(x, y, &pDigits[k], r, g, b);
+			else
+				sub_100ccd60(x, y, w, h, &pDigits[k], r, g, b);
+			x += iWidth;
+		}
+	}
+	else if (iFlags & 1)
+	{
+		if (iFlags & 4)
+		{
+			if (iFlags & 0x10)
+			{
+				sub_100ccd10(x, y, &pDigits[0], r, g, b);
+				sub_100ccd10(x + iWidth, y, &pDigits[0], r, g, b);
+			}
+			x += iWidth;
+			x += iWidth;
+		}
+		else if (iFlags & 2)
+		{
+			if (iFlags & 0x10)
+				sub_100ccd10(x, y, &pDigits[0], r, g, b);
+			x += iWidth;
+		}
+
+		if (w == -1)
+			sub_100ccd10(x, y, &pDigits[0], r, g, b);
+		else
+			sub_100ccd60(x, y, w, h, &pDigits[0], r, g, b);
+		x += iWidth;
+	}
+
+	return x;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3340 size=0x1a7
 #define V1(n) virtual void n();
 #define V10(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3) V1(p##4) V1(p##5) V1(p##6) V1(p##7) V1(p##8) V1(p##9)
