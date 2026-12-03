@@ -70244,6 +70244,77 @@ void sub_100b25e0(Vector &out, void *a2, void *a3, FlareParticle *p, bool bInit,
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b2740 size=0x18f
+#include "Vector.h"
+
+extern float (__cdecl *g_101e31a0)(float, float);
+
+struct Obj7_100b2740
+{
+	char m_pad[0x428];
+	int i428;
+	float f42c, f430, f434, f438;
+	int i43c;
+};
+struct Ctx_100b2740
+{
+	char m_pad0[0xc];
+	int ic;
+	int i10;
+	char m_pad1[0x34 - 0x14];
+	float f34;
+	char m_pad2[0x64 - 0x38];
+	float f64;
+};
+struct G14_100b2740
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+	virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual Ctx_100b2740 *vfunc14();
+};
+extern G14_100b2740 *g_102d43d8;
+
+// TARGET: sub_100b2740
+void sub_100b2740(Vector *out, int a2, int a3, float *p, char bInit, int a6, Obj7_100b2740 *o)
+{
+	if (bInit)
+	{
+		p[11] = g_101e31a0(0, 1.0f);
+		p[0] *= o->f42c;
+		p[1] *= o->f430;
+		p[2] *= o->f434;
+		p[4] *= o->f438;
+		*(int *)&p[10] = o->i428;
+		*(int *)&p[8] = o->i43c;
+	}
+	Ctx_100b2740 *g = g_102d43d8->vfunc14();
+	int A = g->i10;
+	float B = g->f34;
+	float X = (A * B) / g->ic;
+	int D = g->ic + A * 2;
+	float R = p[11];
+	float T = (float)A / D;
+	if (1.0f - T <= R)
+	{
+		R = 1.0f - R;
+		B = -B;
+	}
+	float W0, W1;
+	if (R < T)
+	{
+		float t = 1.0f / T;
+		W0 = ((t + t) * R - 1.0f) * X;
+		W1 = (t * 0.2f) * R + 1.0f;
+	}
+	else
+	{
+		W0 = -X;
+		W1 = (R - T) * (2.0f / (1.0f - (T + T))) - 1.0f;
+	}
+	*out = Vector(1.0f, W1 * B, W0) * (g->f64 * 1.5);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b28d0 size=0x75
 #include "Vector.h"
 
