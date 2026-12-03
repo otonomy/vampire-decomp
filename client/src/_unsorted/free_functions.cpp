@@ -31243,6 +31243,16 @@ void CBloodBar::sub_1004d460()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004d480 size=0xb
+#include "CBloodBar.h"
+
+// The vtable of CBloodBar's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CBloodBar *pcd_emit_1004d480(const CBloodBar &other) { return new CBloodBar(other); }
+
+// TARGET: ??_ECBloodBar@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1004d490 size=0x4
 struct CUnknown1004d490 { char sub_1004d490(); };
 char CUnknown1004d490::sub_1004d490()
