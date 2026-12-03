@@ -67447,7 +67447,7 @@ struct PlayerV {
 	char m_pad0000[0x1640];
 	CBaseHandle m_hSomething;	// 0x1640
 	char m_pad1644[0x16e0 - 0x1644];
-	volatile int m_iSomething;	// 0x16e0
+	int m_iSomething;	// 0x16e0
 };
 
 // TARGET: C_BasePlayer::sub_100a7890
@@ -67459,16 +67459,13 @@ C_BaseEntity *C_BasePlayer::sub_100a7890()
 		return 0;
 	if (((PlayerV *)this)->m_hSomething.Get()) {
 		if (((ICNV *)((char *)((PlayerV *)this)->m_hSomething.Get() + 8))->entindex() == ((PlayerV *)this)->m_iSomething)
-			goto usehandle;
-		((PlayerV *)this)->m_hSomething.m_Index = -1;
+			return (C_BaseEntity *)((PlayerV *)this)->m_hSomething.Get();
+		((PlayerV *)this)->m_hSomething.Set(0);
 	}
-	{
-		void *e = ((EntListV *)cl_entitylist)->sub_100d0cf0(((PlayerV *)this)->m_iSomething);
-		if (!e)
-			return 0;
-		((PlayerV *)this)->m_hSomething.m_Index = *(int *)(((EntV *)e)->vfunc1());
-	}
-usehandle:
+	void *e = ((EntListV *)cl_entitylist)->sub_100d0cf0(((PlayerV *)this)->m_iSomething);
+	if (!e)
+		return 0;
+	((PlayerV *)this)->m_hSomething.Set((IHandleEntity *)e);
 	return (C_BaseEntity *)((PlayerV *)this)->m_hSomething.Get();
 }
 // END FUNCTION
