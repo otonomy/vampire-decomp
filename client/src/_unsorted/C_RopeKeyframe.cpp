@@ -38,7 +38,7 @@ C_RopeKeyframe::C_RopeKeyframe()
 	m_pMaterial = 0;
 	m_b411 = 0;
 	m_RopeFlags = 0;
-	m_unk6ec = 1;
+	m_TextureHeight = 1;
 	m_hEndPoint.Set(0);
 	m_hStartPoint.Set(0);
 	m_iEndAttachment = 0;
@@ -47,8 +47,8 @@ C_RopeKeyframe::C_RopeKeyframe()
 	m_nLinksTouchingSomething = 0;
 	m_fPrevLockedPoints = 0;
 	m_iForcePointMoveCounter = 0;
-	m_unk448 = 0;
-	m_unk444 = 0;
+	m_flScrollSpeed = 0;
+	m_flCurScroll = 0;
 	m_vForce.Init();
 }
 // END FUNCTION
