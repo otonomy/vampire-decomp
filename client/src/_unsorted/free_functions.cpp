@@ -48299,6 +48299,16 @@ char __stdcall sub_1007f5e0(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007f5f0 size=0xb
+#include "C_BaseParticleEntity.h"
+
+// The vtable of C_BaseParticleEntity's base at +0x410 holds the this-adjusting thunk (this -= 0x410) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+C_BaseParticleEntity *pcd_emit_1007f5f0(const C_BaseParticleEntity &other) { return new C_BaseParticleEntity(other); }
+
+// TARGET: ??_EC_BaseParticleEntity@@WEBA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1007f6e0 size=0x3
 char sub_1007f6e0()
 {
