@@ -93405,6 +93405,170 @@ void CGameMovement::sub_100ec660(C_BaseEntity *pNew)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ecb40 size=0x46e
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CGlobalVarsBase.h"
+#include "ConVar.h"
+#include <math.h>
+
+struct CFallTuning
+{
+	float sub_1014cfb0();
+	float sub_1014cfc0();
+	float sub_1014d020();
+};
+
+struct CFallGroundView
+{
+	bool sub_100a32c0();
+};
+
+struct CFallPlayerData
+{
+	char m_pad0000[0x90];
+	int m_nWaterLevel;	// 0x90
+	char m_pad0094[0x1704 - 0x94];
+	float m_flFallVelocity;	// 0x1704
+	char m_pad1708[0x1718 - 0x1708];
+	float m_fl1718;	// 0x1718
+	char m_pad171c[0x1720 - 0x171c];
+	float m_fl1720;	// 0x1720
+	char m_pad1724[0x1994 - 0x1724];
+	float m_flStepSoundTime;	// 0x1994
+};
+
+struct CFallSoundSys
+{
+	virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
+	virtual void m4(); virtual void m5(); virtual void m6();
+	virtual void vfunc7();
+	virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11();
+	virtual void vfunc12();
+};
+
+extern ConVar *g_104dfce4;
+extern ConVar *g_104dfa14;
+extern ConVar *g_104cfbbc;
+extern CFallTuning g_105e8120;
+extern CFallSoundSys *g_104df784;
+
+#define player ((CFallPlayerData *)m_pMove)
+#define mv ((CMovePlayerView *)m_pPlayer)
+#define GROUND() (((CMoveDataView *)m_pMove)->g104())
+#define clamp(val, minVal, maxVal) (((val) > (maxVal)) ? (maxVal) : (((val) < (minVal)) ? (minVal) : (val)))
+
+void CGameMovement::sub_100ecb40()
+{
+	float flA = g_104dfce4->vfunc1() ? 0.0f : g_104dfce4->m_fValue;
+	float flB = g_104dfa14->vfunc1() ? 0.0f : g_104dfa14->m_fValue;
+
+	double flT = g_105e8120.sub_1014cfb0() * mv->m_flB4 * mv->m_flA8 * 0.75;
+	float flSpeed = g_105e8120.sub_1014cfb0() * mv->m_flA8 + flT;
+	float flThreshold = flSpeed + sqrt(2.0f * flA * flB);
+
+	if (flThreshold < (g_104cfbbc->vfunc1() ? 0.0f : g_104cfbbc->m_fValue))
+		flThreshold = g_104cfbbc->vfunc1() ? 0.0f : g_104cfbbc->m_fValue;
+
+	float fDuck = 0.0f;
+
+	if (player->m_flFallVelocity == 0.0)
+	{
+		if (GROUND() && !(unsigned char)sub_100e9e70())
+			mv->m_n00c0 = 0;
+	}
+
+	if (GROUND() != 0 && !sub_100e7850())
+	{
+		if (player->m_flFallVelocity >= flThreshold)
+		{
+			if (player->m_nWaterLevel > 0)
+			{
+				mv->m_n00c0 = 9;
+				fDuck = (player->m_flFallVelocity / g_105e8120.sub_1014cfc0() > 1.0)
+					? 1.0
+					: ((player->m_flFallVelocity / g_105e8120.sub_1014cfc0() < 0.0f)
+						? 0.0f
+						: player->m_flFallVelocity / g_105e8120.sub_1014cfc0());
+			}
+			else
+			{
+				if (((CFallGroundView *)GROUND())->sub_100a32c0())
+					player->m_flFallVelocity = player->m_flFallVelocity - 173.0f;
+
+				if (player->m_flFallVelocity > g_105e8120.sub_1014cfc0())
+				{
+					if (player->m_flFallVelocity > g_105e8120.sub_1014d020())
+					{
+						mv->m_n00c0 = 8;
+						mv->m_fl00BC = gpGlobals->curtime + sub_100ee750();
+					}
+					else
+					{
+						mv->m_n00c0 = 8;
+						mv->m_fl00BC = gpGlobals->curtime + sub_100ee750();
+					}
+					g_104df784->vfunc7();
+					fDuck = 1.0f;
+				}
+				else
+				{
+					if (!(mv->m_fFlags24 & 0x79a))
+						mv->m_n00c0 = 8;
+					mv->m_fl00BC = gpGlobals->curtime + sub_100ee750();
+					if (player->m_flFallVelocity > 0.5f * g_105e8120.sub_1014cfc0())
+						fDuck = 0.85f;
+					else if (player->m_flFallVelocity < 200.0f)
+						fDuck = 0.65f;
+					else
+						fDuck = 0.5f;
+				}
+			}
+		}
+		else
+		{
+			if (player->m_flFallVelocity > 0.0f)
+			{
+				mv->m_n00c0 = (mv->m_n00c0 < 5) ? 0 : 8;
+				mv->m_fl00BC = 0;
+				fDuck = 0.25f;
+			}
+		}
+	}
+	else
+	{
+		if (GROUND() == 0 && !sub_100e7850())
+		{
+			if (mv->m_n00c0 == 3)
+			{
+				if (mv->m_vecVelocity.z < 0.0f)
+					mv->m_n00c0 = 4;
+			}
+		}
+	}
+
+	if (fDuck > 0.0)
+	{
+		player->m_flStepSoundTime = 0;
+		sub_100e73c0();
+		slot16(m_pSurface9c, fDuck, 1);
+		if (player->m_flFallVelocity >= flThreshold)
+		{
+			if (GROUND())
+			{
+				if (mv->m_n00c0 == 0xb)
+					g_104df784->vfunc12();
+				player->m_fl1720 = player->m_flFallVelocity * 0.013;
+				if (player->m_fl1718 > 8.0f)
+					player->m_fl1718 = 8.0f;
+			}
+		}
+	}
+	if (GROUND())
+		player->m_flFallVelocity = 0.0f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ecfb0 size=0x21
 // TARGET: sub_100ecfb0
 float __stdcall sub_100ecfb0(float a, float b)
