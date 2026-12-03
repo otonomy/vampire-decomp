@@ -37196,6 +37196,16 @@ char CUnknown1005f080::sub_1005f080()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005f090 size=0xb
+#include "CItemInfo.h"
+
+// The vtable of CItemInfo's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CItemInfo *pcd_emit_1005f090(const CItemInfo &other) { return new CItemInfo(other); }
+
+// TARGET: ??_ECItemInfo@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1005f150 size=0xa
 struct CUnknown1005f150 { int sub_1005f150(int); };
 int CUnknown1005f150::sub_1005f150(int a0)
