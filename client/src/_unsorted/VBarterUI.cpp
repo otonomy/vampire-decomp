@@ -132,6 +132,16 @@ void VBarterUI::sub_1016edf0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016eef0 size=0x5
+#include "VBarterUI.h"
+
+// CHudElement's slot 6 and vgui2::Panel's slot 3: VC6 turns the call into a jmp (same this, no arguments)
+void VBarterUI::Think()
+{
+	sub_1016d150();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016ef10 size=0x21
 #include "VBarterUI.h"
 // TARGET: VBarterUI::vfunc9
