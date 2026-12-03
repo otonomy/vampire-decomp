@@ -10243,6 +10243,7 @@
 0x10187980 func   ?sub_10187980@VMapScreenUI@@QAEXXZ VMapScreenUI::sub_10187980
 0x101879b0 func   ?vfunc2@VMapScreenUI@@UAEXXZ VMapScreenUI::vfunc2
 0x10187a90 func   ?sub_10187a90@CUnknown10187a90@@QAEHH@Z CUnknown10187a90::sub_10187a90
+0x10187ad0 func   ?Think@VMapScreenUI@@UAEXXZ VMapScreenUI::Think
 0x10187ad0 func   ?sub_10187ad0@@YAXXZ sub_10187ad0
 0x10187ae0 func   ?sub_10187ae0@CView@@QAEXXZ CView::sub_10187ae0
 0x10187af0 func   ?vfunc9@VMapScreenUI@@UAE_NXZ VMapScreenUI::vfunc9
