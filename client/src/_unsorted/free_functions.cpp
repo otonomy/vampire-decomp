@@ -31418,7 +31418,7 @@ bool CCredits::sub_1004e220(const char *filename)
 		{
 			if (buf[0] != '#')
 			{
-				CredLines *pLines = (CredLines *)&m_pMem;
+				CredLines *pLines = (CredLines *)&m_Lines;
 				int elem = pLines->AddToTail();
 				int *base = pLines->m_pMemory;
 				base[elem] = (int)sub_1004e3d0(buf);

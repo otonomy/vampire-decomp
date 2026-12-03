@@ -13,27 +13,11 @@ CCredits *pcd_emit_1004dd20(const CCredits &other) { return new CCredits(other);
 
 // FUNCTION: 0x1004dd40 size=0x87
 #include "CCredits.h"
-extern "C" __declspec(dllimport) void Plat_Free(void *);
 // TARGET: ??1CCredits@@UAE@XZ
+// the credits lines' ~CUtlVector (Purge, then ~CUtlMemory purges again) runs after the body
 CCredits::~CCredits()
 {
 	sub_101a9ff0(0);
-	m_size = 0;
-	if (m_growSize != -1) {
-		if (m_pMem) {
-			Plat_Free(m_pMem);
-			m_pMem = 0;
-		}
-		m_allocCount = 0;
-	}
-	m_pElements = m_pMem;
-	if (m_growSize != -1) {
-		if (m_pMem) {
-			Plat_Free(m_pMem);
-			m_pMem = 0;
-		}
-		m_allocCount = 0;
-	}
 }
 // END FUNCTION
 
@@ -126,15 +110,6 @@ struct ViewEffects_102d5238
 };
 extern ViewEffects_102d5238 *g_102d5238;
 
-struct SchemeView_Credits
-{
-    virtual void vfunc0();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual int vfunc4(const char *);
-};
-
 struct HudElemView_Credits
 {
     virtual void vfunc0();
@@ -158,17 +133,17 @@ void CCredits::vfunc98()
     int start = (int)(elapsed * speed - m_unk180);
     int end = start + m_unk180;
     int tall = 0;
-    if (m_size == 0)
+    if (m_Lines.Count() == 0)
         return;
     int i;
-    for (i = 0; i < m_size; i++)
+    for (i = 0; i < m_Lines.Count(); i++)
     {
-        const char *str = ((const char **)m_pMem)[i];
+        const char *str = m_Lines[i];
         if (!str)
             continue;
         if (str[0] == '@')
         {
-            m_unk184 = ((SchemeView_Credits *)m_unk178)->vfunc4(sub_1018c870(str + 1));
+            m_unk184 = m_p178->vfunc4(sub_1018c870(str + 1));
         }
         else if (str[0] == '$')
         {
@@ -195,7 +170,7 @@ void CCredits::vfunc98()
                 break;
         }
     }
-    if (y - start < -tall && i >= m_size)
+    if (y - start < -tall && i >= m_Lines.Count())
     {
         ((HudElemView_Credits *)((char *)this + 0x170))->vfunc5(0);
         ScreenFade_t fade;
@@ -222,23 +197,12 @@ void CCredits::vfunc97()
 
 // FUNCTION: 0x1004e340 size=0x82
 #include "CCredits.h"
-extern "C" __declspec(dllimport) void Plat_Free(void *);
 void sub_1004e410(void *);
 // TARGET: ?vfunc115@CCredits@@UAEXXZ
 void CCredits::vfunc115()
 {
-	for (int i = 0; i < m_size; i++)
-		sub_1004e410(((void **)m_pMem)[i]);
-	m_size = 0;
-	if (m_growSize != -1)
-	{
-		if (m_pMem)
-		{
-			Plat_Free(m_pMem);
-			m_pMem = 0;
-		}
-		m_allocCount = 0;
-	}
-	m_pElements = m_pMem;
+	for (int i = 0; i < m_Lines.Count(); i++)
+		sub_1004e410((void *)m_Lines[i]);
+	m_Lines.Purge();
 }
 // END FUNCTION

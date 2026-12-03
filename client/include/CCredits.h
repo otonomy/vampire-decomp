@@ -3,6 +3,10 @@
 // the destructor is slot 20 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "CManagedHudElement.h"
+#include "utlvector.h"
+
+// the scheme at +0x178 (vgui scheme): slot 4 answers a font by name
+struct IFontHolder { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int vfunc4(const char *); };
 
 class CCredits : public CManagedHudElement
 {
@@ -20,7 +24,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	bool sub_1004e220(const char *);
 	virtual void vfunc114(const char *);
 	virtual void vfunc115();
-	int m_unk174; int m_unk178; int m_unk17c; int m_unk180; int m_unk184; int m_unk188; float m_flStartTime;
-	void *m_pMem; int m_allocCount; int m_growSize; int m_size; void *m_pElements;
+	int m_unk174; IFontHolder *m_p178; int m_unk17c; int m_unk180; int m_unk184; char m_b188; char m_pad189[3]; float m_flStartTime;
+	CUtlVector<const char *> m_Lines;	// +0x190: the credits lines
 	int m_unk1a4; int m_unk1a8; int m_unk1ac; int m_unk1b0; int m_unk1b4; int m_unk1b8; int m_unk1bc; int m_unk1c0;
 };
