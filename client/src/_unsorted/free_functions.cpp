@@ -36033,7 +36033,7 @@ void CHUDSprite::sub_100594b0(float *pfLeft, float *pfRight, float *pfTop, float
 #include "ScopeTrace.h"
 #include "Vector.h"
 
-#define Assert(_exp) ((void)(_exp))
+#define Assert(_exp) ((void)0)
 
 struct MeshDesc_local
 {
@@ -36190,6 +36190,8 @@ public:
 
 	inline void sub_100319d0(float x, float y, float z)
 	{
+		Assert(m_pPosition && m_pCurrPosition);
+		Assert(IsFinite(x) && IsFinite(y) && IsFinite(z));
 		float *pDst = m_pCurrPosition;
 		*pDst++ = x;
 		*pDst++ = y;
@@ -36199,6 +36201,8 @@ public:
 	inline void sub_10031a20(int stage, float s, float t)
 	{
 		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+
 		float *pDst = m_pCurrTexCoord[stage];
 		*pDst++ = s;
 		*pDst = t;
@@ -36206,6 +36210,12 @@ public:
 
 	inline void sub_10059af0(const float *rgb)
 	{
+		Assert(rgb);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgb[0]) && IsFinite(rgb[1]) && IsFinite(rgb[2]));
+		Assert((rgb[0] >= 0.0) && (rgb[1] >= 0.0) && (rgb[2] >= 0.0));
+		Assert((rgb[0] <= 1.0) && (rgb[1] <= 1.0) && (rgb[2] <= 1.0));
+
 		int col = (FastFToC(rgb[2])) | (FastFToC(rgb[1]) << 8) | (FastFToC(rgb[0]) << 16) | 0xFF000000;
 		*(int *)m_pCurrColor = col;
 	}
