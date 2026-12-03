@@ -187916,6 +187916,38 @@ void CHost_101aa470::sub_101aa470(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa490 size=0x88
+#include "vgui2__Panel.h"
+struct CKeyInputView { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual bool IsKeyDown(int); };
+struct CBuildGroupView { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void KeyCodeTyped(int, vgui2::Panel *); };
+CKeyInputView *sub_101ac8b0();	// input()
+// TARGET: vgui2::Panel::sub_101aa490
+void vgui2::Panel::sub_101aa490(int code)
+{
+	if (!code)
+		return;
+	if (vfunc67())	// IsBuildGroupEnabled()
+	{
+		((CBuildGroupView *)m_unk1c[0])->KeyCodeTyped(code, this);
+		return;
+	}
+	// handle focus change
+	if (code == 0x43)	// KEY_TAB
+	{
+		// if shift is down goto previous tab position, otherwise goto next
+		if (sub_101ac8b0()->IsKeyDown(0x4f) || sub_101ac8b0()->IsKeyDown(0x50))	// KEY_LSHIFT, KEY_RSHIFT
+		{
+			vfunc58(0);	// RequestFocusPrev()
+		}
+		else
+		{
+			vfunc59(0);	// RequestFocusNext()
+		}
+	}
+	vfunc92(code);	// OnKeyCodeTyped(code)
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa520 size=0x22
 namespace lifted {
 struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23(); virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27(); virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35(); virtual void u36(); virtual void u37(); virtual void u38(); virtual void u39(); virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43(); virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47(); virtual void u48(); virtual void u49(); virtual void u50(); virtual void u51(); virtual void u52(); virtual void u53(); virtual void u54(); virtual void u55(); virtual void u56(); virtual void u57(); virtual void u58(); virtual void u59(); virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63(); virtual void u64(); virtual void u65(); virtual void u66(); virtual bool f67(); virtual void u68(); virtual void u69(); virtual void u70(); virtual void u71(); virtual void u72(); virtual void u73(); virtual void u74(); virtual void u75(); virtual void u76(); virtual void u77(); virtual void u78(); virtual void u79(); virtual void u80(); virtual void u81(); virtual void u82(); virtual void u83(); virtual void u84(); virtual void u85(); virtual void u86(); virtual void u87(); virtual void u88(); virtual void u89(); virtual void u90(); virtual void u91(); virtual void u92(); virtual int f93(int); };
