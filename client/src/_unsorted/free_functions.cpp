@@ -95090,6 +95090,187 @@ void sub_100ebf50(int a, int b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ebf70 size=0x3ee
+#include <math.h>
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+#include "Vector.h"
+#include "CBaseHandle.h"
+#include "CBaseEntityList.h"
+#include "ConVar.h"
+#include "engineclient.h"
+
+struct SMoveBase_100ebf70 { virtual void v0(); int m_pad; };
+struct SEntNet_100ebf70 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int entindex(); };
+struct SEntFlags_100ebf70 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual unsigned int GetFlags(); };
+struct SMove_100ebf70 : public SMoveBase_100ebf70, public SEntNet_100ebf70, public SEntFlags_100ebf70 { bool IsServer() { return false; } };
+struct CTraceFilterSimple_100ebf70 { int m_a[3]; void sub_1004b5c0(void *pEnt, int group); };
+struct SEntList_100ebf70 { void *sub_1007aca0(unsigned int *pHandle); };
+struct SMoveHelper_100ebf70 { virtual const char *GetName(CBaseHandle h); virtual void v1(); virtual void AddToTouched(CGameTrace &tr, Vector &vel); virtual void v3(); virtual void Con_NPrintf(int n, const char *fmt, ...); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual bool IsWorldEntity(const CBaseHandle &h); };
+struct SConObj_100ebf70 { int sub_10005de0(); };
+extern SMoveHelper_100ebf70 *g_104df784;
+extern SConObj_100ebf70 g_104cfc00;
+extern float g_104cfc48[32][2];	// rgStuckCheckTime
+void sub_100ebcb0();	// CreateStuckTable
+int sub_100ebee0(int idx, int server, Vector &offset);	// GetRandomStuckOffsets
+void sub_100ebf50(int idx, int server);	// ResetStuckOffsets
+SMoveHelper_100ebf70 *sub_100ec360();
+inline SMoveHelper_100ebf70 *MoveHelper() { return g_104df784; }
+
+namespace block_100ebf70 {
+#pragma auto_inline(off)
+struct Ray_tViewH { Vector m_Start; Vector m_Delta; Vector m_StartOffset; Vector m_Extents; bool m_IsRay; bool m_IsSwept; char m_b32; char m_b33; float m_f34; };
+struct RayHull : Ray_t { void sub_100e91e0(const Vector &start, const float *pEnd, const float *pMins, const float *pMaxs, char a, char b); };
+void RayHull::sub_100e91e0(const Vector &start, const float *pEnd, const float *pMins, const float *pMaxs, char a, char b)
+{
+	const Vector &end = *(const Vector *)pEnd;
+	Ray_tViewH *r = (Ray_tViewH *)this;
+	const Vector &mins = *(const Vector *)pMins;
+	const Vector &maxs = *(const Vector *)pMaxs;
+	VectorSubtract(end, start, r->m_Delta);
+	r->m_IsSwept = (r->m_Delta.LengthSqr() != 0.0f);
+	VectorSubtract(maxs, mins, r->m_Extents);
+	r->m_Extents *= 0.5f;
+	r->m_IsRay = (r->m_Extents.LengthSqr() < 1e-6);
+	VectorAdd(mins, maxs, r->m_StartOffset);
+	r->m_StartOffset *= 0.5f;
+	VectorAdd(start, r->m_StartOffset, r->m_Start);
+	r->m_StartOffset *= -1.0f;
+	r->m_b32 = b;
+	r->m_b33 = 0;
+	r->m_f34 = 0.0f;
+	if (a && !r->m_IsRay) {
+		r->m_f34 = (float)sqrt((r->m_Extents.x * r->m_Extents.x) + (r->m_Extents.y * r->m_Extents.y));
+		if (1e-6 < r->m_f34)
+			r->m_b33 = 1;
+	}
+}
+#pragma auto_inline(on)
+}
+using namespace block_100ebf70;
+
+#define mv ((CMovePlayerView *)m_pPlayer)
+#define player ((SMove_100ebf70 *)m_pMove)
+
+void sub_100e7380(const Ray_t &ray, unsigned int mask, void *ignore, int collisionGroup, CGameTrace *ptr);	// UTIL_TraceRay, out of line
+
+inline void UTIL_TraceRay_100ebf70(const Ray_t &ray, unsigned int mask, void *ignore, int collisionGroup, CGameTrace *ptr)
+{
+	CTraceFilterSimple_100ebf70 traceFilter;
+	traceFilter.sub_1004b5c0(ignore, collisionGroup);
+	enginetrace->vfunc4((int)&ray, mask, &traceFilter, (int)ptr);
+}
+
+class CGameMovementUnit : public CGameMovement
+{
+public:
+	CBaseHandle TestPlayerPosition(const Vector &pos, int collisionGroup, CGameTrace &pm)
+	{
+		Ray_t ray;
+		((RayHull *)&ray)->sub_100e91e0(pos, &pos.x, sub_100e6ef0(), (const float *)sub_100e6f20(), (char)((player->GetFlags() >> 6) & 1), 0);
+		sub_100e7380(ray, 0x201400b, ((SEntList_100ebf70 *)g_pEntityList)->sub_1007aca0(&mv->m_hRef), collisionGroup, &pm);
+		if ((pm.m_contents & 0x201400b) && pm.m_pEnt)
+			return *(CBaseHandle *)((IHandleEntity *)pm.m_pEnt)->vfunc1();
+		else
+			return CBaseHandle();
+	}
+	CBaseHandle TestPlayerPositionInline(const Vector &pos, int collisionGroup, CGameTrace &pm)
+	{
+		Ray_t ray;
+		((RayHull *)&ray)->sub_100e91e0(pos, &pos.x, sub_100e6ef0(), (const float *)sub_100e6f20(), (char)((player->GetFlags() >> 6) & 1), 0);
+		CTraceFilterSimple_100ebf70 traceFilter;
+		traceFilter.sub_1004b5c0(((SEntList_100ebf70 *)g_pEntityList)->sub_1007aca0(&mv->m_hRef), collisionGroup);
+		enginetrace->vfunc4((int)&ray, 0x201400b, &traceFilter, (int)&pm);
+		if ((pm.m_contents & 0x201400b) && pm.m_pEnt)
+			return *(CBaseHandle *)((IHandleEntity *)pm.m_pEnt)->vfunc1();
+		else
+			return CBaseHandle();
+	}
+};
+
+// TARGET: ?sub_100ebf70@CGameMovement@@QAEHXZ
+int CGameMovement::sub_100ebf70()
+{
+	CGameMovementUnit *pThis = (CGameMovementUnit *)this;
+	Vector base;
+	Vector test;
+	CBaseHandle hitent;
+	float fTime;
+	CGameTrace traceresult;
+
+	sub_100ebcb0();
+
+	hitent = pThis->TestPlayerPosition(mv->m_vecOrigin, 6, traceresult);
+	if (hitent == CBaseHandle())
+	{
+		sub_100ebf50(player->entindex(), player->IsServer());
+		return 0;
+	}
+
+	if (g_104cfc00.sub_10005de0())
+		return 0;
+
+	ConVar *developer = cvar->FindVar("developer");
+	if (developer && developer->GetInt())
+	{
+		MoveHelper()->Con_NPrintf(player->IsServer() ? 1 : 0, "%s stuck on object %i/%s",
+			player->IsServer() ? "server" : "client", hitent, sub_100ec360()->GetName(hitent));
+	}
+
+	VectorCopy(mv->m_vecOrigin, base);
+
+	if (!player->IsServer())
+	{
+	if (MoveHelper()->IsWorldEntity(hitent))
+	{
+		int nReps = 0;
+		sub_100ebf50(player->entindex(), player->IsServer());
+		do
+		{
+			Vector offset;
+			sub_100ebee0(player->entindex(), player->IsServer(), offset);
+
+			VectorAdd(base, offset, test);
+
+			if (pThis->TestPlayerPosition(test, 6, traceresult) == CBaseHandle())
+			{
+				sub_100ebf50(player->entindex(), player->IsServer());
+				VectorCopy(test, mv->m_vecOrigin);
+				return 0;
+			}
+			nReps++;
+		} while (nReps < 54);
+	}
+	}
+
+	int idx = player->IsServer() ? 0 : 1;
+
+	fTime = engine->vfunc38();
+	if (g_104cfc48[player->entindex()][idx] >= fTime - 0.05)
+		return 1;
+	g_104cfc48[player->entindex()][idx] = fTime;
+
+	MoveHelper()->AddToTouched(traceresult, mv->m_vecVelocity);
+
+	{
+		Vector offset;
+		sub_100ebee0(player->entindex(), player->IsServer(), offset);
+
+		VectorAdd(base, offset, test);
+	}
+
+	if (pThis->TestPlayerPositionInline(test, 6, traceresult) == CBaseHandle())
+	{
+		sub_100ebf50(player->entindex(), player->IsServer());
+		VectorCopy(test, mv->m_vecOrigin);
+		return 0;
+	}
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ec360 size=0x6
 namespace lifted {
 extern int g_104df784;

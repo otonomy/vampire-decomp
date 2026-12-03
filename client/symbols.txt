@@ -6350,6 +6350,7 @@
 0x100ebf30 func   ?sub_100ebf30@@YGXH@Z sub_100ebf30
 0x100ebf40 func   ?sub_100ebf40@@YAXXZ sub_100ebf40
 0x100ebf50 func   ?sub_100ebf50@@YAXHH@Z sub_100ebf50
+0x100ebf70 func   ?sub_100ebf70@CGameMovement@@QAEHXZ CGameMovement::sub_100ebf70
 0x100ec360 func   ?sub_100ec360@@YAHXZ sub_100ec360
 0x100ec370 func   ?sub_100ec370@@YI_NPAUS_a_100ec370@@@Z sub_100ec370
 0x100ec390 func   ?sub_100ec390@CUnknown100ec390@@QAEXXZ CUnknown100ec390::sub_100ec390
