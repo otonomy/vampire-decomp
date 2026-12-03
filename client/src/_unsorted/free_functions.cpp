@@ -32395,6 +32395,110 @@ char CUnknown10051d10::sub_10051d10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10051df0 size=0x51f
+#include "CHudAreaIcon.h"
+#include "CHUDSprite.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include "CClientEntityList.h"
+#include "ConVar.h"
+#include <math.h>
+
+
+extern ConVar g_103edf78;
+extern ConVar g_103ee098;
+extern ConVar g_103edfc0;
+void *sub_100ca9c0();
+float sub_100cd9e0(float cur, float target, float dt, float speed);
+void sub_10109340(const Vector &dir, QAngle &angles);
+float sub_1010c410(float a, float b);
+float sub_1010c320(float target, float value, float speed);
+
+#define clamp_10051df0(val, min, max) (((max) < (val)) ? (max) : (((min) > (val)) ? (min) : (val)))
+
+// TARGET: ?sub_10051df0@CHudAreaIcon@@QAEXXZ
+void CHudAreaIcon::sub_10051df0()
+{
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	void *pArea = ::sub_100ca9c0();
+	if (!pArea || !pPlayer)
+		return;
+
+	float flFrameTime = engine->vfunc41(1);
+	if (m_unk17c != *(int *)((char *)pArea + 0x430))
+	{
+		m_fl198 = 0;
+		if (m_unk194 == 0.0f)
+		{
+			delete m_p178;
+			m_p178 = 0;
+		}
+	}
+	if (!m_p178)
+	{
+		m_p178 = (CHudAreaIconObj *)new CHUDSprite(sub_10051da0(), 0, 0, 0x80, 0x80, 0x80, 0x80);
+		m_unk17c = *(int *)((char *)pArea + 0x430);
+		if (m_b190)
+			m_fl198 = 210.0f;
+	}
+	m_unk194 = sub_100cd9e0(m_unk194, m_fl198, flFrameTime, 105.0f);
+
+	if (pPlayer->m_h16ec)
+	{
+		C_BaseEntity *pTarget = cl_entitylist->sub_100d0cf0(pPlayer->m_h16ec);
+		if (pTarget)
+		{
+			float flDist = (pTarget->GetAbsOrigin() - pPlayer->GetAbsOrigin()).Length();
+			if (flDist < g_103edf78.GetFloat())
+			{
+				if (flDist < g_103ee098.GetFloat())
+				{
+					float t = (sin(engine->Time(1) * g_103edfc0.GetFloat()) + 1.0) * 0.5;
+					if (t > 1.0f)
+						t = 1.0f;
+					else if (t < 0.0f)
+						t = 0.0f;
+					float flPulse = t * 121.125f;
+					m_unk1ac = flPulse + 121.125f;
+					m_unk1a8 = sub_100cd9e0(m_unk1a8, 255.0f, flFrameTime, 510.0f);
+				}
+				else
+				{
+					flDist = clamp_10051df0(flDist, g_103ee098.GetFloat(), g_103edf78.GetFloat());
+					flDist -= g_103ee098.GetFloat();
+					float flAlpha = (float)(1.0 - flDist / (g_103edf78.GetFloat() - g_103ee098.GetFloat())) * 255.0f;
+					m_unk1ac = sub_100cd9e0(m_unk1ac, flAlpha, flFrameTime, 510.0f);
+					m_unk1a8 = sub_100cd9e0(m_unk1a8, flAlpha, flFrameTime, 510.0f);
+				}
+
+				Vector dir = pPlayer->GetAbsOrigin() - pTarget->GetAbsOrigin();
+				dir.z = 0;
+				VectorNormalize(dir);
+				QAngle angles;
+				sub_10109340(dir, angles);
+				const QAngle &playerAngles = pPlayer->GetAbsAngles();
+				float flYaw = playerAngles.y;
+				float flDiff = sub_1010c410(angles.y, flYaw);
+				m_unk1b0 = sub_1010c320(flDiff, m_unk1b0, flFrameTime * 360.0f);
+				return;
+			}
+			m_unk1ac = sub_100cd9e0(m_unk1ac, 0, flFrameTime, 510.0f);
+			m_unk1a8 = sub_100cd9e0(m_unk1a8, 0, flFrameTime, 510.0f);
+		}
+		else
+		{
+			m_unk1ac = sub_100cd9e0(m_unk1ac, 0, flFrameTime, 510.0f);
+			m_unk1a8 = sub_100cd9e0(m_unk1a8, 0, flFrameTime, 510.0f);
+		}
+	}
+	else
+	{
+		m_unk1ac = sub_100cd9e0(m_unk1ac, 0, flFrameTime, 510.0f);
+		m_unk1a8 = sub_100cd9e0(m_unk1a8, 0, flFrameTime, 510.0f);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100527a0 size=0x1f
 struct CUnknown100527a0 { void sub_100527a0(char); };
 void CUnknown100527a0::sub_100527a0(char a0)
