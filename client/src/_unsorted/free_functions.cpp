@@ -27824,15 +27824,14 @@ bool sub_10042380(const Vector *a, const Vector *b, float width, Vector *out)
 // END FUNCTION
 
 // FUNCTION: 0x100424c0 size=0x100
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "Vector.h"
 void sub_10108fd0(const Vector *, float, const Vector *, Vector *);
 
 // TARGET: sub_100424c0
 bool sub_100424c0(const Vector *a, const Vector *b, Vector *out1, Vector *out2)
 {
-	float t2 = a->z; float d1 = -t2;
-	float d2 = d1 - pcd_stage(b->z);
+	float d1 = -(*a)[2];
+	float d2 = d1 - (*b)[2];
 	if (d1 <= 0.0f && d2 <= 0.0f)
 		return true;
 	*out1 = *a;
