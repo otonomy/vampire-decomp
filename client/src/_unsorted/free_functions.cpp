@@ -31551,6 +31551,16 @@ void UtlMem::sub_1004e830(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004e8a0 size=0xb
+#include "CCredits.h"
+
+// The vtable of CCredits's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CCredits *pcd_emit_1004e8a0(const CCredits &other) { return new CCredits(other); }
+
+// TARGET: ??_ECCredits@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1004ea50 size=0x6
 int sub_1004ea50()
 {
