@@ -25,6 +25,7 @@ public:
 	void sub_1002b400();	// ClearIndices (0x1002b400)
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }
 	CUtlLinkedList776Node &InternalElement(unsigned short i) { return m_Memory[i]; }
+	int Head() const { return m_Head; }
 
 	~CUtlLinkedList776() { RemoveAll(); }
 	void sub_1002b420(unsigned short elem);
