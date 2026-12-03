@@ -78069,6 +78069,59 @@ void CUtlMemory12::sub_100caa80(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cabe0 size=0x20f
+#include "Vector.h"
+#include "CCamoMaterialProxy.h"
+#include "engineclient.h"
+#include <math.h>
+
+extern Vector g_105fbee4;	// the current view origin
+static inline const Vector &CurrentViewOrigin() { return g_105fbee4; }
+
+#define COORD_EXTENT (2 * 16384)
+
+// TARGET: CCamoMaterialProxy::sub_100cabe0
+// the SDK's CCamoMaterialProxy::GetColors (cl_dll/camomaterialproxy.cpp)
+void CCamoMaterialProxy::sub_100cabe0(Vector &diffuseColor, Vector &baseColor, int index,
+	const Vector &boxMin, const Vector &boxExtents,
+	const Vector &forward, const Vector &right, const Vector &up,
+	const Vector &entityPosition)
+{
+	Vector position, transformedPosition;
+
+	position[0] = ((Vector *)m_pointsInNormalizedBox)[index][0] * boxExtents[0] + boxMin[0];
+	position[1] = ((Vector *)m_pointsInNormalizedBox)[index][1] * boxExtents[1] + boxMin[1];
+	position[2] = ((Vector *)m_pointsInNormalizedBox)[index][2] * boxExtents[2] + boxMin[2];
+	transformedPosition[0] = right[0] * position[0] + forward[0] * position[1] + up[0] * position[2];
+	transformedPosition[1] = right[1] * position[0] + forward[1] * position[1] + up[1] * position[2];
+	transformedPosition[2] = right[2] * position[0] + forward[2] * position[1] + up[2] * position[2];
+	transformedPosition = transformedPosition + entityPosition;
+	Vector direction = transformedPosition - CurrentViewOrigin();
+	VectorNormalize(direction);
+	direction = direction * (COORD_EXTENT * 1.74f);
+	Vector endPoint = position + direction;
+
+	engine->vfunc69(transformedPosition, endPoint, diffuseColor, baseColor);
+
+	diffuseColor[0] = pow(diffuseColor[0], 1.0f / 2.2f);
+	diffuseColor[1] = pow(diffuseColor[1], 1.0f / 2.2f);
+	diffuseColor[2] = pow(diffuseColor[2], 1.0f / 2.2f);
+
+	if (diffuseColor[0] > 1.0f)
+	{
+		diffuseColor[0] = 1.0f;
+	}
+	if (diffuseColor[1] > 1.0f)
+	{
+		diffuseColor[1] = 1.0f;
+	}
+	if (diffuseColor[2] > 1.0f)
+	{
+		diffuseColor[2] = 1.0f;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cb0e0 size=0x13e
 struct IImgSrc {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
