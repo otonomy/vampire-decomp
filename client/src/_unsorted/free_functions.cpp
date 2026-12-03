@@ -166115,6 +166115,16 @@ void sub_10174700()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10174760 size=0x8
+#include "CharEditPanel.h"
+
+// The vtable of CharEditPanel's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CharEditPanel *pcd_emit_10174760(const CharEditPanel &other) { return new CharEditPanel(other); }
+
+// TARGET: ??_ECharEditPanel@@WBA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10174790 size=0x23
 namespace lifted {
 extern char g_1027b3dc;
