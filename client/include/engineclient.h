@@ -403,7 +403,7 @@ public:
 	virtual void Bind(const void *, void *);	// slot 53; shapes differ
 	virtual void vfunc54();
 	virtual void vfunc55(float, float);	// slot 55: DepthRange
-	virtual void vfunc56();
+	virtual void vfunc56(int, int, int);
 	virtual void vfunc57();
 	virtual void vfunc58();
 	virtual void vfunc59();
@@ -430,11 +430,11 @@ public:
 	virtual void vfunc80();
 	virtual void vfunc81();	// slot 81: LoadIdentity
 	virtual void vfunc82(double, double, double, double, double, double);
-	virtual void vfunc83();
+	virtual void vfunc83(double, double, double, double);	// slot 83: PerspectiveX(fov, aspect, zNear, zFar)
 	virtual void vfunc84();
 	virtual void vfunc85();
 	virtual void vfunc86(float, float, float, float);	// slot 86: Rotate(angle, x, y, z)
-	virtual void vfunc87();
+	virtual void vfunc87(float, float, float);	// slot 87: Translate(x, y, z)
 	virtual void vfunc88(float, float, float);
 	virtual void vfunc89(int x, int y, int w, int h);	// slot 89: Viewport
 	virtual void vfunc90(int *x, int *y, int *w, int *h);	// slot 90: GetViewport
