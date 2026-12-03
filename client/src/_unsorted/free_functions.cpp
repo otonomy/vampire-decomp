@@ -87822,6 +87822,237 @@ void CClientShadowMgr::sub_100d65a0(IClientEntity *pEnt, unsigned short handle, 
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d66d0 size=0x56e
+#include <math.h>
+#include "CClientShadowMgr.h"
+#include "IClientEntity.h"
+#include "Vector.h"
+#include "VMatrix.h"
+#include "engineclient.h"
+
+struct Vector2D
+{
+	float x, y;
+	Vector2D() {}
+	Vector2D(float X, float Y) : x(X), y(Y) {}
+};
+
+inline void Vector2DCopy(const Vector2D &src, Vector2D &dst)
+{
+	dst.x = src.x;
+	dst.y = src.y;
+}
+
+void sub_10108fd0(const Vector &start, float scale, const Vector &dir, Vector &dest);
+void sub_100d6c40(VMatrix &worldToShadow, Vector2D &size, VMatrix &worldToTexture);
+
+struct IClientLeafSystem_100d66d0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17(); virtual void v18();
+	virtual void ProjectShadow(unsigned short handle, const Vector &origin, const Vector &dir, const Vector2D &size, float maxHeight);
+};
+extern IClientLeafSystem_100d66d0 *g_102b9060;
+
+struct ClientShadowOrtho_t
+{
+	int m_Entity;
+	unsigned short m_ShadowHandle;	// 0x04
+	unsigned short m_ClientLeafShadowHandle;	// 0x06
+	unsigned short m_Flags;	// 0x08
+	unsigned short m_pad0a;
+	VMatrix m_WorldToShadow;	// 0x0c
+	Vector2D m_WorldSize;	// 0x4c
+	char m_pad54[0xa0 - 0x54];
+	float m_flA0;	// 0xa0
+	float m_flA4;	// 0xa4
+};
+
+struct ShadowMgrView_100d66d0 { char pad[8]; Vector m_SimpleShadowDir; };
+#define m_SimpleShadowDir (((ShadowMgrView_100d66d0 *)this)->m_SimpleShadowDir)
+
+#define SHADOW(h) (*(ClientShadowOrtho_t *)&m_Shadows.InternalElement(h))
+
+static inline float Dot_100d66d0(const Vector &a, const Vector &b)
+{
+	return a.y * b.y + a.z * b.z + a.x * b.x;
+}
+
+static inline void SortAbsVectorComponents(const Vector &src, int *pVecIdx)
+{
+	Vector absVec;
+	absVec.sub_10049f20((float)fabs(src[0]), (float)fabs(src[1]), (float)fabs(src[2]));
+
+	int maxIdx = (absVec[0] > absVec[1]) ? 0 : 1;
+	if (absVec[2] > absVec[maxIdx])
+	{
+		maxIdx = 2;
+	}
+
+	switch (maxIdx)
+	{
+	case 0:
+		pVecIdx[0] = 1;
+		pVecIdx[1] = 2;
+		pVecIdx[2] = 0;
+		break;
+	case 1:
+		pVecIdx[0] = 2;
+		pVecIdx[1] = 0;
+		pVecIdx[2] = 1;
+		break;
+	case 2:
+		pVecIdx[0] = 0;
+		pVecIdx[1] = 1;
+		pVecIdx[2] = 2;
+		break;
+	}
+}
+
+namespace block_100d66d0 {
+struct CClientShadowMgrU : CClientShadowMgr
+{
+	float sub_100d6430(IClientEntity *pEnt, const Vector &mins, const Vector &maxs, const Vector &localShadowDir, float backupFactor, Vector &origin);
+	void sub_100d65a0(IClientEntity *pEnt, unsigned short handle, const Vector *vec, const Vector &mins, const Vector &maxs, const Vector &localShadowDir);
+};
+struct Mgr_100d6510 { void sub_100d6510(unsigned short handle); };
+#pragma auto_inline(off)
+float CClientShadowMgrU::sub_100d6430(IClientEntity *pEnt, const Vector &mins, const Vector &maxs, const Vector &localShadowDir, float backupFactor, Vector &origin)
+{
+	Vector mid;
+	mid.x = mins.x + maxs.x;
+	mid.y = mins.y + maxs.y;
+	mid.z = mins.z + maxs.z;
+	mid.x *= 0.5f;
+	mid.y *= 0.5f;
+	mid.z *= 0.5f;
+
+	float fDist = -DotProduct(mid, localShadowDir);
+	float acc1 = fDist;
+	float acc0 = fDist;
+	for ( int i = 0; i < 3; i++ )
+	{
+		if ( localShadowDir[i] > 0.0f )
+		{
+			acc1 += mins[i] * localShadowDir[i];
+			acc0 += maxs[i] * localShadowDir[i];
+		}
+		else
+		{
+			acc1 += maxs[i] * localShadowDir[i];
+			acc0 += mins[i] * localShadowDir[i];
+		}
+	}
+
+	sub_10108fd0(mid, acc1 * backupFactor, localShadowDir, origin);
+
+	return acc0 - acc1 * backupFactor;
+}
+void CClientShadowMgrU::sub_100d65a0(IClientEntity *pEnt, unsigned short handle, const Vector *vec, const Vector &mins, const Vector &maxs, const Vector &localShadowDir)
+{
+	Vector corner = pEnt->GetRenderOrigin();
+	float signs[3];
+	int i;
+	for (i = 0; i < 3; i++)
+	{
+		if (localShadowDir[i] < 0.0f)
+		{
+			sub_10108fd0(corner, maxs[i], vec[i], corner);
+			signs[i] = 1.0f;
+		}
+		else
+		{
+			sub_10108fd0(corner, mins[i], vec[i], corner);
+			signs[i] = -1.0f;
+		}
+	}
+	((Mgr_100d6510 *)this)->sub_100d6510(handle);
+	for (i = 0; i < 3; i++)
+	{
+		Vector tmp;
+		float s = signs[i];
+		tmp.x = s * vec[i].x;
+		tmp.y = s * vec[i].y;
+		tmp.z = s * vec[i].z;
+		sub_100d6540(*(int *)&handle, &tmp, corner.z * tmp.z + corner.y * tmp.y + corner.x * tmp.x);
+	}
+}
+#pragma auto_inline(on)
+}
+
+// TARGET: CClientShadowMgr::sub_100d66d0
+void CClientShadowMgr::sub_100d66d0(int a0, unsigned short handle)
+{
+	IClientEntity *pEnt = (IClientEntity *)a0;
+	Vector mins(-18.0f, -18.0f, 0.0f);
+	Vector maxs(18.0f, 18.0f, SHADOW(handle).m_flA4);
+
+	Vector vec[3];
+	vec[0].Init(m_SimpleShadowDir.x, m_SimpleShadowDir.y, 0.0f);
+	VectorNormalize(vec[0]);
+	vec[1].Init(-vec[0].y, vec[0].x, 0.0f);
+	vec[2].Init(0.0f, 0.0f, 1.0f);
+
+	Vector localShadowDir;
+	localShadowDir[0] = DotProduct(vec[0], m_SimpleShadowDir);
+	localShadowDir[1] = DotProduct(vec[1], m_SimpleShadowDir);
+	localShadowDir[2] = DotProduct(vec[2], m_SimpleShadowDir);
+
+	int vecIdx[3];
+	SortAbsVectorComponents(localShadowDir, vecIdx);
+
+	Vector xvec = vec[vecIdx[0]];
+	Vector yvec = vec[vecIdx[1]];
+
+	xvec -= m_SimpleShadowDir * (Dot_100d66d0(xvec, m_SimpleShadowDir));
+	yvec -= m_SimpleShadowDir * (Dot_100d66d0(yvec, m_SimpleShadowDir));
+	VectorNormalize(xvec);
+	VectorNormalize(yvec);
+
+	Vector boxSize;
+	boxSize.x = 36.0f;
+	boxSize.y = 36.0f;
+	boxSize.z = maxs.z;
+
+	Vector2D size(boxSize[vecIdx[0]], boxSize[vecIdx[1]]);
+	size.x *= fabs(DotProduct(xvec, vec[vecIdx[0]]));
+	size.y *= fabs(DotProduct(yvec, vec[vecIdx[1]]));
+
+	size.x += boxSize[vecIdx[2]] * fabs(DotProduct(xvec, vec[vecIdx[2]]));
+	size.y += boxSize[vecIdx[2]] * fabs(DotProduct(yvec, vec[vecIdx[2]]));
+
+	size.x *= 2.0f;
+	size.y *= 2.0f;
+
+	if (!(size.x > 10.0f))
+		size.x = 10.0f;
+	if (!(size.y > 10.0f))
+		size.y = 10.0f;
+
+	Vector org;
+	float falloffStart = ((block_100d66d0::CClientShadowMgrU *)this)->sub_100d6430(pEnt, mins, maxs, localShadowDir, 2.0f, org);
+
+	Vector worldOrigin = pEnt->GetRenderOrigin();
+	sub_10108fd0(worldOrigin, org.x, vec[0], worldOrigin);
+	sub_10108fd0(worldOrigin, org.y, vec[1], worldOrigin);
+	sub_10108fd0(worldOrigin, org.z, vec[2], worldOrigin);
+
+	sub_100d6320(SHADOW(handle).m_WorldToShadow, worldOrigin, m_SimpleShadowDir, xvec, yvec);
+	VMatrix matWorldToTexture;
+	sub_100d6c40(SHADOW(handle).m_WorldToShadow, size, matWorldToTexture);
+	Vector2DCopy(size, SHADOW(handle).m_WorldSize);
+
+	float t0 = size.y * size.x;
+	float flMaxDist = sqrt(t0) * 3.0;
+	shadowmgr->vfunc2(SHADOW(handle).m_ShadowHandle, worldOrigin, m_SimpleShadowDir, matWorldToTexture, &size, SHADOW(handle).m_flA4, SHADOW(handle).m_flA0);
+	((block_100d66d0::CClientShadowMgrU *)this)->sub_100d65a0(pEnt, handle, vec, mins, maxs, localShadowDir);
+	g_102b9060->ProjectShadow(SHADOW(handle).m_ClientLeafShadowHandle, worldOrigin, m_SimpleShadowDir, size, falloffStart + flMaxDist);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d6c40 size=0x59
 #include "VMatrix.h"
 
