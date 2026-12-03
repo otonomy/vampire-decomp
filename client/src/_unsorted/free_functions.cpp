@@ -134668,6 +134668,93 @@ bool sub_1013b7d0(int arg0, const char *pPath, int a2, int a3, int a4, int a5, i
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013b8b0 size=0xb6
+#include "utlmemory.h"
+
+struct CInitView
+{
+	char *m_p;
+	int m_n;
+	int m_grow;
+	int m_get;
+	int m_put;
+	char m_err;
+	char m_flag;
+	CInitView *sub_1013c8a0(char *p, int n, unsigned char flags);
+};
+
+struct Mem_1013b8b0 { char *m_p; int m_n; int m_grow; };
+
+// same-unit copy of the matched callee 0x1013a5c0 (lever 48)
+struct IFS1013a5c0
+{
+	virtual void *v0(const char *name, const char *mode, int a);
+	virtual void v1(void *h);
+	virtual int v2(void *buf, int size, void *h);
+	virtual void v3();
+	virtual void v4(void *h, int a, int b);
+	virtual void v5();
+	virtual int v6(void *h);
+};
+extern IFS1013a5c0 *g_105e74bc;
+extern void *(__cdecl *g_101e3100)(unsigned int);
+extern void *(__cdecl *g_101e3104)(void *, unsigned int);
+
+#pragma auto_inline(off)
+bool sub_1013a5c0(const char *name, Mem_1013b8b0 *buf, int size)
+{
+	if (!g_105e74bc)
+		return false;
+	void *h = g_105e74bc->v0(name, "rb", 0);
+	if (!h)
+		return false;
+	if (size < 0)
+		size = g_105e74bc->v6(h);
+	if (buf->m_n < size && buf->m_grow != -1)
+	{
+		buf->m_n = size;
+		if (buf->m_p)
+			buf->m_p = (char *)g_101e3104(buf->m_p, size);
+		else
+			buf->m_p = (char *)g_101e3100(size);
+	}
+	g_105e74bc->v4(h, 0, 0);
+	int n = g_105e74bc->v2(buf->m_p, size, h);
+	g_105e74bc->v1(h);
+	return n == size;
+}
+#pragma auto_inline(on)
+bool sub_1013b970(int a, CInitView *buf);
+
+// TARGET: sub_1013b8b0
+bool sub_1013b8b0(int a, const char *name)
+{
+	CInitView buf;
+	Mem_1013b8b0 mem = { 0, 0, 0 };
+	if (!sub_1013a5c0(name, &mem, -1))
+	{
+		if (mem.m_grow != -1 && mem.m_p != 0)
+			Plat_Free(mem.m_p);
+		return false;
+	}
+	char *p = mem.m_p;
+	buf.sub_1013c8a0(p, mem.m_n, 0);
+	bool r = sub_1013b970(a, &buf);
+	if (buf.m_grow != -1)
+	{
+		if (buf.m_p != 0)
+		{
+			Plat_Free(buf.m_p);
+			buf.m_p = 0;
+		}
+		buf.m_n = 0;
+	}
+	if (mem.m_grow != -1 && p)
+		Plat_Free(p);
+	return r;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013b970 size=0xd5
 #include "CUnknown1006c1c0.h"
 
