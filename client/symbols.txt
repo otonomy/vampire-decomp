@@ -7357,6 +7357,7 @@
 0x10116f40 func   ?sub_10116f40@PBindingV_10116f40@@QAEX_NPAUPMeshV@@PAUPBuilderV@@AAH@Z PBindingV_10116f40::sub_10116f40
 0x10117100 func   ?sub_10117100@CParticleEffectBinding@@QAE_NXZ CParticleEffectBinding::sub_10117100
 0x10117260 func   ?sub_10117260@CParticleEffectBinding@@QAEPAXPBDPAG@Z CParticleEffectBinding::sub_10117260
+0x101172d0 func   ??0CParticleMgr@@QAE@XZ CParticleMgr::CParticleMgr
 0x101172d0 func   ?sub_101172d0@CParticleMgr@@QAEPAV1@XZ CParticleMgr::sub_101172d0
 0x10117340 func   ??_GCParticleMgr@@UAEPAXI@Z ??_GCParticleMgr@@UAEPAXI@Z
 0x10117360 func   ??1CParticleMgr@@UAE@XZ CParticleMgr::~CParticleMgr
