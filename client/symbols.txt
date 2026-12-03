@@ -3866,6 +3866,7 @@
 0x1007f580 func   ?sub_1007f580@@YIXPAUS_1007f580@@HM@Z sub_1007f580
 0x1007f5b0 func   ?sub_1007f5b0@@YIXPADHPAVVector@@@Z sub_1007f5b0
 0x1007f5e0 func   ?sub_1007f5e0@@YGDHHH@Z sub_1007f5e0
+0x1007f5f0 func   ??_EC_BaseParticleEntity@@WEBA@AEPAXI@Z ??_EC_BaseParticleEntity@@WEBA@AEPAXI@Z
 0x1007f600 func   ??0C_BaseViewModel@@QAE@XZ C_BaseViewModel::C_BaseViewModel
 0x1007f6a0 func   ?vfunc145@C_BaseViewModel@@UAEPAXXZ C_BaseViewModel::vfunc145
 0x1007f6d0 func   ?vfunc86@C_BaseViewModel@@UAEHXZ C_BaseViewModel::vfunc86
