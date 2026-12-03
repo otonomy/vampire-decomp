@@ -37287,6 +37287,16 @@ void __stdcall sub_1005f590(int a, int b, int *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005f5e0 size=0xb
+#include "CMoneyBar.h"
+
+// The vtable of CMoneyBar's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CMoneyBar *pcd_emit_1005f5e0(const CMoneyBar &other) { return new CMoneyBar(other); }
+
+// TARGET: ??_ECMoneyBar@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1005f6b0 size=0xa
 struct CUnknown1005f6b0 { char sub_1005f6b0(char); };
 char CUnknown1005f6b0::sub_1005f6b0(char a0)
