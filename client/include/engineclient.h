@@ -749,7 +749,7 @@ public:
 	virtual void vfunc7(int, int, const char *);	// slot 7; seen as EmitAmbient 1
 	virtual void vfunc8(IRecipientFilter &, int);	// slot 8: SetRoomType(filter, dsp) (C_SoundscapeSystem::ProcessDSP 0x100c1290)
 	virtual void vfunc9();
-	virtual void vfunc10(int, int, int, int, int);	// slot 10; seen as EmitAmbientSound 1; shapes differ
+	virtual void vfunc10(const char *pSample, float flVolume, int iPitch, int flags, int soundtime);	// slot 10: EmitAmbientSound
 	virtual void vfunc11();
 	virtual void vfunc12();
 	virtual void vfunc13();

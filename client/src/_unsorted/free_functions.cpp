@@ -40587,7 +40587,7 @@ int CUnknown100666a0::sub_100666a0(int a0, int a1)
 #include "engineclient.h"
 void __stdcall sub_100666d0(int a, int b, int c)
 {
-	enginesound->vfunc10(a, b, 100, c | 0x2800, 0);
+	enginesound->vfunc10((const char *)a, *(float *)&b, 100, c | 0x2800, 0);	// EmitAmbientSound(sample, volume, pitch, flags, soundtime)
 }
 // END FUNCTION
 
@@ -77658,7 +77658,7 @@ void CSoundscape_100c1b00::sub_100c1b00(loopingsound_t &loopSound)
 {
 	if (loopSound.isAmbient)
 	{
-		enginesound->vfunc10((int)loopSound.pWaveName, *(int *)&loopSound.volumeCurrent, loopSound.pitch, 1, 0);
+		enginesound->vfunc10(loopSound.pWaveName, loopSound.volumeCurrent, loopSound.pitch, 1, 0);
 	}
 	else
 	{
@@ -171511,7 +171511,7 @@ void CharEditPanel::sub_101740e0(bool bApply)
 		g_105fb120 = NULL;
 	}
 
-	enginesound->vfunc10((int)m_szCfa, 0, 100, 4, 0);
+	enginesound->vfunc10(m_szCfa, 0, 100, 4, 0);
 	sub_10174e30();
 	m_iee0 = 0;
 	m_iee4 = 0;

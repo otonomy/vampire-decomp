@@ -73,6 +73,7 @@ public:
 	CharEditPanel(int a);
 	virtual ~CharEditPanel();
 	void sub_10173110();
+	void sub_101737c0();	// 0x101737c0: opens the sheet (music from vdata/system/CharEditor.txt, the tab pages)
 	void sub_10172c50();	// 0x10172c50: refreshes the sheet (clan image, experience bubbles, masquerade strikes, "Name: %s")
 	void sub_10172380(void *, int, int, int, int, int, int);
 	void sub_10173210(void *dst, void *src, void *flag, void *defs);
@@ -102,11 +103,15 @@ public:
 	char m_padB2[0xcf8 - 0xcf0];
 	bool m_bCf8;
 	bool m_bCf9;
-	char m_szCfa[0xed0 - 0xcfa];
+	char m_szCfa[0x80];	// 0xcfa: the music file ("music/Vampire_Theme.mp3", vdata/system/CharEditor.txt's "music")
+	short m_sD7a;
+	int m_id7c;	// 0xd7c: the music volume (CharEditor.txt's "Music_Volume", clamped to 0..1), an int
+	char m_padD80[0xed0 - 0xd80];
 	int m_ied0;
 	int m_unked4;
 	bool m_bEd8;
-	char m_padD[0xee0 - 0xed9];
+	char m_padD[0xedc - 0xed9];
+	int m_iedc;
 	int m_iee0;
 	int m_iee4;
 	bool m_bEe8;
