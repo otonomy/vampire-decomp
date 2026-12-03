@@ -4,6 +4,7 @@
 #pragma once
 #include "C_BaseAnimating.h"
 #include "CBaseHandle.h"
+#include "CVDmg_t.h"
 
 class C_BaseCombatWeapon : public C_BaseAnimating
 {
@@ -33,9 +34,17 @@ public:
 	void sub_1009c250();
 	void sub_100a06f0(int modelIndex);
 	virtual ~C_BaseCombatWeapon();
-	char m_pad0014[0x8fc - 0x14];
+	char m_pad0014[0x7dc - 0x14];
+	CVDmg_t m_dmg[3];	// 0x7dc
+	char m_pad08a8[0x8f8 - 0x8a8];
+	CBaseHandle m_h8f8;	// 0x8f8
 	CBaseHandle m_h8fc;	// 0x8fc
-	char m_pad0900[0x978 - 0x900];	// the game's sizeof(C_BaseCombatWeapon) is 0x978 (its factory 0x1007ce70)
+	char m_pad0900[0x910 - 0x900];
+	CBaseHandle m_h910;	// 0x910
+	char m_pad0914[0x93c - 0x914];
+	float m_f93c;	// 0x93c
+	float m_f940;	// 0x940
+	char m_pad0944[0x978 - 0x944];	// the game's sizeof(C_BaseCombatWeapon) is 0x978 (its factory 0x1007ce70)
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_BaseCombatWeapon's own function
 	virtual int vfunc15();
