@@ -6001,6 +6001,7 @@
 0x100db420 func   ?sub_100db420@@YAMABVVector@@0HMM@Z sub_100db420
 0x100db470 func   ?sub_100db470@@YA_NABVVector@@000MPAUCGameTrace@@@Z sub_100db470
 0x100db6f0 func   ?sub_100db6f0@@YA_NABURay_t@@ABVVector@@1MPAUCGameTrace@@@Z sub_100db6f0
+0x100db7e0 func   ?sub_100db7e0@@YA_NABVVector@@0ABUmatrix3x4_t@@00MPAUCGameTrace@@@Z sub_100db7e0
 0x100dbb00 func   ?sub_100dbb00@@YAXHHPBVVector@@000HH@Z sub_100dbb00
 0x100dbbf0 func   ?sub_100dbbf0@@YA_NABURay_t@@ABUmatrix3x4_t@@ABVVector@@2MPAUCGameTrace@@@Z sub_100dbbf0
 0x100dc610 func   ?sub_100dc610@@YAXPAUCObjY@@PBVVector@@111HH@Z sub_100dc610
