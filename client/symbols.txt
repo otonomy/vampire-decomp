@@ -3110,6 +3110,7 @@
 0x10051ae0 func   ?sub_10051ae0@XKey1c@@QAEXD@Z XKey1c::sub_10051ae0
 0x10051b20 func   ?sub_10051b20@@YGXH@Z sub_10051b20
 0x10051b30 func   ?sub_10051b30@@YGXH@Z sub_10051b30
+0x10051b40 func   ??_ECHealthAnkh@@WBHA@AEPAXI@Z ??_ECHealthAnkh@@WBHA@AEPAXI@Z
 0x10051b50 func   ?sub_10051b50@CUnknown10051b50@@QAEDXZ CUnknown10051b50::sub_10051b50
 0x10051b60 func   ?sub_10051b60@@YAHXZ sub_10051b60
 0x10051c60 func   ??0CHudAreaIcon@@QAE@H@Z CHudAreaIcon::CHudAreaIcon
