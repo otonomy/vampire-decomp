@@ -20899,6 +20899,16 @@ void CUnknown1002fed0::sub_1002fed0(float fTimeDelta)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10030c10 size=0xb
+#include "C_SmokeStack.h"
+
+// The vtable of C_SmokeStack's base at +0x410 holds the this-adjusting thunk (this -= 0x410) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+C_SmokeStack *pcd_emit_10030c10(const C_SmokeStack &other) { return new C_SmokeStack(other); }
+
+// TARGET: ??_EC_SmokeStack@@WEBA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10030c50 size=0x6
 namespace lifted {
 extern char g_102eb568;
