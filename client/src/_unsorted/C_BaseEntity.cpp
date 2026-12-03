@@ -608,6 +608,140 @@ C_BaseEntity::~C_BaseEntity()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009deb0 size=0x18f
+#include "C_BaseEntity.h"
+#include "CGlobalVarsBase.h"
+#include "Vector.h"
+#include "QAngle.h"
+#include "CBaseHandle.h"
+#include <string.h>
+
+extern Vector g_104d4970;
+extern QAngle g_104d5190;
+
+struct Sub164_1009deb0
+{
+	unsigned short m_w164;
+	short m_pad166;
+	char pad168[0x174 - 0x168];
+	int m_n174;
+	void Clear() { m_w164 = 0xffff; m_n174 = 0; }
+};
+
+struct ColView190
+{
+	void sub_10043150(void *);
+	void sub_10043230(int);
+	void sub_100432a0(int);
+};
+
+struct EntView1009deb0
+{
+	void sub_100a2460();
+	void sub_1009fc90(int);
+};
+
+struct color32_t
+{
+	unsigned char r, g, b, a;
+};
+
+struct EntFields_1009deb0
+{
+	char pad0[0x40];
+	int m_n40;          // 0x40
+	int m_n44;          // 0x44
+	int m_n48;          // 0x48
+	int m_n4c;          // 0x4c
+	color32_t m_clr50;  // 0x50
+	int m_arr54[7];     // 0x54..0x6f
+	float m_fl70;       // 0x70
+	float m_fl74;       // 0x74
+	int m_n78;          // 0x78
+	float m_fl7c;       // 0x7c
+	float m_fl80;       // 0x80
+	char pad84[0x9c - 0x84];
+	int m_n9c;          // 0x9c
+	int m_na0;          // 0xa0
+	int m_na4;          // 0xa4
+	Vector m_vecA8;     // 0xa8..0xb3
+	char padb4[0xd0 - 0xb4];
+	char *m_pD0;        // 0xd0
+	char padd4[0xe4 - 0xd4];
+	CBaseHandle m_hE4;  // 0xe4
+	unsigned short m_wE8; // 0xe8
+	short m_padEA;
+	char padec[0xf8 - 0xec];
+	int m_nF8;          // 0xf8
+	int m_arrFC[12];    // 0xfc..0x12b
+	char m_c12c;        // 0x12c
+	bool m_b12d;        // 0x12d
+	short m_pad12e;
+	char pad130[0x148 - 0x130];
+	Vector m_vec148;    // 0x148..0x153
+	QAngle m_ang154;    // 0x154..0x15f
+	int m_n160;         // 0x160
+	Sub164_1009deb0 m_164;
+	char pad178[0x180 - 0x178];
+	int m_n180;         // 0x180
+	int m_n184;         // 0x184
+	char pad188[0x190 - 0x188];
+	ColView190 m_Collision; // 0x190
+	char pad191[0x23c - 0x191];
+	Vector m_vec23c;    // 0x23c..0x247
+	QAngle m_ang248;    // 0x248..0x253
+};
+
+// TARGET: C_BaseEntity::vfunc78
+void C_BaseEntity::vfunc78()
+{
+	EntFields_1009deb0 *f = (EntFields_1009deb0 *)this;
+	f->m_b12d = true;
+	f->m_hE4 = CBaseHandle();
+	f->m_164.Clear();
+	f->m_wE8 = 0xffff;
+	f->m_n180 = 0xffff;
+	ColView190 &col = f->m_Collision;
+	col.sub_10043150(this);
+	f->m_n44 = -1;
+	col.sub_10043150(this);
+	vfunc40((char *)&g_104d4970);
+	vfunc42((char *)&g_104d5190);
+	f->m_n40 = 0;
+	f->m_vec23c.Init();
+	f->m_ang248.Init();
+	f->m_vecA8.Init();
+	((EntView1009deb0 *)this)->sub_100a2460();
+	f->m_vec148.Init();
+	f->m_ang154.Init();
+	f->m_fl80 = 0.0f;
+	f->m_fl70 = 0.0f;
+	col.sub_10043230(0);
+	col.sub_100432a0(0);
+	((EntView1009deb0 *)this)->sub_1009fc90(0);
+	sub_1009fc60(0, 0);
+	color32_t c;
+	c.r = 255;
+	c.g = 255;
+	c.b = 255;
+	c.a = 255;
+	f->m_fl74 = 0.0f;
+	f->m_nF8 = 0;
+	f->m_n48 = 0;
+	f->m_clr50 = c;
+	f->m_n4c = 0;
+	f->m_n9c = 0;
+	f->m_n160 = 0;
+	vfunc97(0);
+	f->m_fl7c = gpGlobals->curtime;
+	memset(f->m_arr54, 0, sizeof(f->m_arr54));
+	memset(f->m_arrFC, 0, sizeof(f->m_arrFC));
+	delete f->m_pD0;
+	f->m_pD0 = 0;
+	f->m_n184 |= 0x40000;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009e040 size=0x1
 #include "C_BaseEntity.h"
 void C_BaseEntity::vfunc19()

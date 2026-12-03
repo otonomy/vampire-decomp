@@ -4368,6 +4368,7 @@
 0x1009dd70 func   ?vfunc0@CMouthInfo@@UAEPAXD@Z CMouthInfo::vfunc0
 0x1009dda0 func   ??_GC_BaseEntity@@UAEPAXI@Z ??_GC_BaseEntity@@UAEPAXI@Z
 0x1009ddc0 func   ??1C_BaseEntity@@UAE@XZ C_BaseEntity::~C_BaseEntity
+0x1009deb0 func   ?vfunc78@C_BaseEntity@@UAEXXZ C_BaseEntity::vfunc78
 0x1009e040 func   ?vfunc19@C_BaseEntity@@UAEXXZ C_BaseEntity::vfunc19
 0x1009e050 func   ?vfunc20@C_BaseEntity@@UAEXXZ C_BaseEntity::vfunc20
 0x1009e060 func   ?vfunc21@C_BaseEntity@@UAEXXZ C_BaseEntity::vfunc21
