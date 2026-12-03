@@ -144795,7 +144795,6 @@ void *CUnkDelete101d7c90::sub_10144d90(unsigned char flags)
 // END FUNCTION
 
 // FUNCTION: 0x10144dc0 size=0x160
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include <stdio.h>
 #include "CUnknown101d7ec0.h"
 #include "IKeyValues.h"
@@ -144834,8 +144833,11 @@ void CUnknown101d7ec0::sub_10144dc0()
 	char szBuf[0x80];
 	m_n0 = 3;
 	m_pEntries = new CUnknown101d7ec0_NewEntry[3];
-	{ int i = 0; while ((int)i < 3) { m_pEntries[i].m_n0 = i;
-		m_pEntries[i].m_nType = i; i++; } }
+	for (int i = 0; i < 3; i++)
+	{
+		m_pEntries[i].m_n0 = i;
+		m_pEntries[i].m_nType = i;
+	}
 	sprintf(szBuf, "%s%s.txt", "vdata\\system\\", "reaction");
 	IKeyValues *pFile = sub_101545c0(szBuf, g_104a580c);
 	if (pFile) {
@@ -144843,8 +144845,13 @@ void CUnknown101d7ec0::sub_10144dc0()
 		if (pGeneral) {
 			IKeyValues *pScopes = pGeneral->kv2("CritterScopes");
 			if (pScopes) {
-				{ int j = 0; while (3 > j) { sprintf(szBuf, "%d", j);
-					m_pEntries[j].m_n4 = (int)sub_1015fc40(pcd_stage(sub_1015fb60(pcd_stage(pScopes->kv13(szBuf, ""))))).pszValue; j++; } }
+				for (int j = 0; j < 3; j++)
+				{
+					sprintf(szBuf, "%d", j);
+					const char *pszScope = pScopes->kv13(szBuf, "");
+					const char *pszName = sub_1015fb60(pszScope);
+					m_pEntries[j].m_n4 = (int)sub_1015fc40(pszName).pszValue;
+				}
 			} else {
 				Msg("Unable to open CritterScopeList data file for: %s\n", szBuf);
 			}
