@@ -54,6 +54,7 @@ public:
 	C_BasePlayer();
 	static C_BasePlayer *GetLocalPlayer();
 	bool sub_100a5910();
+	Vector sub_100a5980();	// camera origin: third person -> CAM_GetCameraOffset + GetAbsOrigin, else slot 107 (EyePosition-like)
 	float sub_10099ac0(int);
 	void sub_100a1ef0(float t, void **ppNext, void **ppPrev);
 	float sub_100a7990();
