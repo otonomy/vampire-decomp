@@ -1695,6 +1695,16 @@ void CUnknown10004610::sub_10004610(float fTimeDelta)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10004cc0 size=0xb
+#include "C_ParticleStorm.h"
+
+// The vtable of C_ParticleStorm's base at +0x410 holds the this-adjusting thunk (this -= 0x410) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+C_ParticleStorm *pcd_emit_10004cc0(const C_ParticleStorm &other) { return new C_ParticleStorm(other); }
+
+// TARGET: ??_EC_ParticleStorm@@WEBA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10004ce0 size=0x62
 #include "Vector.h"
 #include <stdlib.h>
