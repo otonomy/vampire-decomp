@@ -95489,6 +95489,454 @@ bool sub_100dd830(const matrix3x4_t &worldToBox1, const matrix3x4_t &box2ToWorld
 }
 // END FUNCTION
 
+// FUNCTION: 0x100de130 size=0x6e0
+#include "Vector.h"
+#include "QAngle.h"
+#include "matrix3x4_t.h"
+#include "Ray_t.h"
+
+extern QAngle g_104d5190;	// vec3_angle
+extern Vector g_104d4970;	// vec3_origin
+
+struct cplane_t
+{
+	Vector normal;
+	float dist;
+	unsigned char type;
+	unsigned char signbits;
+	unsigned char pad[2];
+};
+
+inline unsigned long &FloatBits(vec_t &f) { return *reinterpret_cast<unsigned long *>(&f); }
+inline vec_t BitsToFloat(unsigned long i) { return *reinterpret_cast<vec_t *>(&i); }
+inline vec_t FloatMakePositive(vec_t f) { return BitsToFloat(FloatBits(f) & 0x7FFFFFFF); }
+
+inline vec_t DotProductAbs(const Vector &v0, const Vector &v1)
+{
+	return FloatMakePositive(v0.x * v1.x) + FloatMakePositive(v0.y * v1.y) + FloatMakePositive(v0.z * v1.z);
+}
+
+inline void VectorAbs(Vector const &src, Vector &dst)
+{
+	dst.x = FloatMakePositive(src.x);
+	dst.y = FloatMakePositive(src.y);
+	dst.z = FloatMakePositive(src.z);
+}
+
+void sub_101097a0(const QAngle &angles, const Vector &position, matrix3x4_t &mat);	// AngleIMatrix
+void sub_10107f80(const float *in1, const matrix3x4_t &in2, float *out);	// VectorTransform
+void sub_101080e0(const float *in1, const matrix3x4_t &in2, float *out);	// VectorRotate
+void sub_101082f0(const Vector &in1, const matrix3x4_t &in2, Vector &out);	// VectorIRotate
+void sub_10109420(matrix3x4_t &mat);	// SetIdentityMatrix
+void sub_10108540(const Vector &in, int column, matrix3x4_t &out);	// MatrixSetColumn
+void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);	// VectorMA
+void sub_100dd6f0(const Vector &org, const QAngle &angles, const Vector &mins, const Vector &maxs, matrix3x4_t &mat);	// ComputeCenterMatrix
+bool sub_100daf90(const Vector &boxMin, const Vector &boxMax, const Ray_t &ray, float flTolerance);	// IsBoxIntersectingRay
+bool sub_100dd5e0(const Vector &org1, const QAngle &angles1, const Vector &min1, const Vector &max1,
+	const Vector &org2, const QAngle &angles2, const Vector &min2, const Vector &max2,
+	float tolerance, cplane_t *pPlane);	// ComputeSeparatingPlane
+bool sub_100dd830(const matrix3x4_t &worldToBox1, const matrix3x4_t &box2ToWorld,
+	const Vector &box1Size, const Vector &box2Size, float tolerance, cplane_t *pPlane);	// ComputeSeparatingPlane
+
+
+// same-unit copies (collisionutils.cpp, compiled earlier in the unit): the matched bodies
+namespace block_100de130 {
+struct Vec3 { float x, y, z; };
+struct BoxObj {
+	Vec3 m_vMin;
+	Vec3 m_vMax;
+	char m_pad18[0xc];
+	Vec3 m_vExt;
+	char m_pad30;
+	bool m_bFlag;
+};
+bool sub_100dac00(const Vector &a, const Vector &b, const Vector &c, const Vector &d);
+bool sub_100dae30(const Vec3 &a, const Vec3 &b, const Vec3 &c, const Vec3 &d, float e);
+}
+extern float g_101e34f0;
+namespace block_100de130 {
+bool sub_100daf90(const Vector &a, const Vector &b, const Ray_t &ray, float margin)
+{
+	const BoxObj *obj = (const BoxObj *)&ray;
+	float v[6];
+	if (!obj->m_bFlag) {
+		v[3] = obj->m_vMin.x - obj->m_vExt.x;
+		v[4] = obj->m_vMin.y - obj->m_vExt.y;
+		v[5] = obj->m_vMin.z - obj->m_vExt.z;
+		v[0] = obj->m_vMin.x + obj->m_vExt.x;
+		v[1] = obj->m_vExt.y + obj->m_vMin.y;
+		v[2] = obj->m_vExt.z + obj->m_vMin.z;
+		if (margin != g_101e34f0) {
+			v[3] -= margin; v[4] -= margin; v[5] -= margin;
+			v[0] += margin; v[1] += margin; v[2] += margin;
+		}
+		return sub_100dac00(a, b, *(Vector *)&v[3], *(Vector *)&v[0]);
+	}
+	v[0] = a.x - obj->m_vExt.x;
+	v[1] = a.y - obj->m_vExt.y;
+	v[2] = a.z - obj->m_vExt.z;
+	v[3] = b.x + obj->m_vExt.x;
+	float ey = obj->m_vExt.y;
+	float ez = obj->m_vExt.z;
+	v[4] = ey + b.y;
+	v[5] = ez + b.z;
+	return sub_100dae30(*(Vec3 *)&v[0], *(Vec3 *)&v[3], obj->m_vMin, obj->m_vMax, margin);
+}
+}
+
+
+void sub_101094e0(const QAngle &angles, matrix3x4_t &matrix);	// AngleMatrix
+void sub_100dd790(const Vector &org, const QAngle &angles, const Vector &mins, const Vector &maxs, matrix3x4_t &mat);
+namespace block_100de130 {
+bool sub_100dd5e0(const Vector &org1, const QAngle &angles1, const Vector &min1, const Vector &max1,
+	const Vector &org2, const QAngle &angles2, const Vector &min2, const Vector &max2,
+	float tolerance, cplane_t *pPlane)
+{
+	matrix3x4_t m0;
+	matrix3x4_t m1;
+	sub_100dd790(org1, angles1, min1, max1, m0);
+	::sub_100dd6f0(org2, angles2, min2, max2, m1);
+	Vector v0, v1;
+	VectorSubtract(max1, min1, v0);
+	VectorSubtract(max2, min2, v1);
+	v0 *= 0.5f;
+	v1 *= 0.5f;
+	return sub_100dd830(m0, m1, v0, v1, tolerance, pPlane);
+}
+void sub_100dd6f0(const Vector &origin, const QAngle &angles, const Vector &mins, const Vector &maxs, matrix3x4_t &matrix)
+{
+	Vector vecWorld;
+	Vector vecCenter;
+	VectorAdd(mins, maxs, vecCenter);
+	VectorScale(vecCenter, 0.5f, vecCenter);
+	sub_101094e0(angles, matrix);
+	sub_101080e0(&vecCenter.x, matrix, &vecWorld.x);
+	vecWorld += origin;
+	sub_10108540(vecWorld, 3, matrix);
+}
+}
+
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);	// ConcatTransforms
+void sub_10108510(const matrix3x4_t &in, int column, Vector &out);	// MatrixGetColumn
+void sub_10108610(const float *v1, const float *v2, float *cross);	// CrossProduct
+namespace block_100de130 {
+
+
+
+
+
+inline unsigned long &FloatBits(float &f) { return *reinterpret_cast<unsigned long *>(&f); }
+inline unsigned long const &FloatBits(float const &f) { return *reinterpret_cast<unsigned long const *>(&f); }
+inline unsigned long FloatAbsBits(float f) { return FloatBits(f) & 0x7FFFFFFF; }
+inline float BitsToFloat(unsigned long i) { return *reinterpret_cast<float *>(&i); }
+inline float FloatMakePositive(float f) { return BitsToFloat(FloatBits(f) & 0x7FFFFFFF); }
+__forceinline float DotProductF(const float *v1, const float *v2) { return v1[0]*v2[0] + v1[1]*v2[1] + v1[2]*v2[2]; }
+__forceinline void VectorCopyF(const float *a, float *b) { b[0]=a[0]; b[1]=a[1]; b[2]=a[2]; }
+inline float MatrixRowDotProduct(const matrix3x4_t &in1, int row, const Vector &in2) { return DotProductF(in1[row], &in2.x); }
+inline float MatrixColumnDotProduct(const matrix3x4_t &in1, int col, const Vector &in2) { return in1[0][col] * in2[0] + in1[1][col] * in2[1] + in1[2][col] * in2[2]; }
+
+static inline void ComputeAbsMatrix(const matrix3x4_t &in, matrix3x4_t &out)
+{
+	FloatBits(out[0][0]) = FloatAbsBits(in[0][0]);
+	FloatBits(out[0][1]) = FloatAbsBits(in[0][1]);
+	FloatBits(out[0][2]) = FloatAbsBits(in[0][2]);
+	FloatBits(out[1][0]) = FloatAbsBits(in[1][0]);
+	FloatBits(out[1][1]) = FloatAbsBits(in[1][1]);
+	FloatBits(out[1][2]) = FloatAbsBits(in[1][2]);
+	FloatBits(out[2][0]) = FloatAbsBits(in[2][0]);
+	FloatBits(out[2][1]) = FloatAbsBits(in[2][1]);
+	FloatBits(out[2][2]) = FloatAbsBits(in[2][2]);
+}
+
+#define CSP_TEST(sum, proj, body) \
+	boxProjectionSum = sum; \
+	originProjection = FloatMakePositive(proj) + tolerance; \
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum)) \
+	{ \
+		body; \
+		return true; \
+	}
+
+bool sub_100dd830(const matrix3x4_t &worldToBox1, const matrix3x4_t &box2ToWorld,
+	const Vector &box1Size, const Vector &box2Size, float tolerance, ::cplane_t *pPlane)
+{
+	matrix3x4_t box2ToBox1;
+	sub_10108a50(worldToBox1, box2ToWorld, box2ToBox1);
+
+	Vector box2Origin;
+	sub_10108510(box2ToBox1, 3, box2Origin);
+
+	matrix3x4_t absBox2ToBox1;
+	ComputeAbsMatrix(box2ToBox1, absBox2ToBox1);
+
+	Vector tmp;
+	float boxProjectionSum;
+	float originProjection;
+
+	boxProjectionSum = box1Size.x + MatrixRowDotProduct(absBox2ToBox1, 0, box2Size);
+	originProjection = FloatMakePositive(box2Origin.x) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		VectorCopyF(worldToBox1[0], &pPlane->normal.x);
+		return true;
+	}
+
+	boxProjectionSum = box1Size.y + MatrixRowDotProduct(absBox2ToBox1, 1, box2Size);
+	originProjection = FloatMakePositive(box2Origin.y) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		VectorCopyF(worldToBox1[1], &pPlane->normal.x);
+		return true;
+	}
+
+	boxProjectionSum = box1Size.z + MatrixRowDotProduct(absBox2ToBox1, 2, box2Size);
+	originProjection = FloatMakePositive(box2Origin.z) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		VectorCopyF(worldToBox1[2], &pPlane->normal.x);
+		return true;
+	}
+
+	boxProjectionSum = box2Size.x + MatrixColumnDotProduct(absBox2ToBox1, 0, box1Size);
+	originProjection = FloatMakePositive(MatrixColumnDotProduct(box2ToBox1, 0, box2Origin)) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, pPlane->normal);
+		return true;
+	}
+
+	boxProjectionSum = box2Size.y + MatrixColumnDotProduct(absBox2ToBox1, 1, box1Size);
+	originProjection = FloatMakePositive(MatrixColumnDotProduct(box2ToBox1, 1, box2Origin)) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, pPlane->normal);
+		return true;
+	}
+
+	boxProjectionSum = box2Size.z + MatrixColumnDotProduct(absBox2ToBox1, 2, box1Size);
+	originProjection = FloatMakePositive(MatrixColumnDotProduct(box2ToBox1, 2, box2Origin)) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, pPlane->normal);
+		return true;
+	}
+
+	// b1e1 x b2e1
+	boxProjectionSum =
+		box1Size.y * absBox2ToBox1[2][0] + box1Size.z * absBox2ToBox1[1][0] +
+		box2Size.y * absBox2ToBox1[0][2] + box2Size.z * absBox2ToBox1[0][1];
+	originProjection = FloatMakePositive(-box2Origin.y * box2ToBox1[2][0] + box2Origin.z * box2ToBox1[1][0]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, tmp);
+		sub_10108610(worldToBox1[0], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e1 x b2e2
+	boxProjectionSum =
+		box1Size.y * absBox2ToBox1[2][1] + box1Size.z * absBox2ToBox1[1][1] +
+		box2Size.x * absBox2ToBox1[0][2] + box2Size.z * absBox2ToBox1[0][0];
+	originProjection = FloatMakePositive(-box2Origin.y * box2ToBox1[2][1] + box2Origin.z * box2ToBox1[1][1]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, tmp);
+		sub_10108610(worldToBox1[0], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e1 x b2e3
+	boxProjectionSum =
+		box1Size.y * absBox2ToBox1[2][2] + box1Size.z * absBox2ToBox1[1][2] +
+		box2Size.x * absBox2ToBox1[0][1] + box2Size.y * absBox2ToBox1[0][0];
+	originProjection = FloatMakePositive(-box2Origin.y * box2ToBox1[2][2] + box2Origin.z * box2ToBox1[1][2]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, tmp);
+		sub_10108610(worldToBox1[0], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e2 x b2e1
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[2][0] + box1Size.z * absBox2ToBox1[0][0] +
+		box2Size.y * absBox2ToBox1[1][2] + box2Size.z * absBox2ToBox1[1][1];
+	originProjection = FloatMakePositive(box2Origin.x * box2ToBox1[2][0] - box2Origin.z * box2ToBox1[0][0]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, tmp);
+		sub_10108610(worldToBox1[1], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e2 x b2e2
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[2][1] + box1Size.z * absBox2ToBox1[0][1] +
+		box2Size.x * absBox2ToBox1[1][2] + box2Size.z * absBox2ToBox1[1][0];
+	originProjection = FloatMakePositive(box2Origin.x * box2ToBox1[2][1] - box2Origin.z * box2ToBox1[0][1]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, tmp);
+		sub_10108610(worldToBox1[1], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e2 x b2e3
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[2][2] + box1Size.z * absBox2ToBox1[0][2] +
+		box2Size.x * absBox2ToBox1[1][1] + box2Size.y * absBox2ToBox1[1][0];
+	originProjection = FloatMakePositive(box2Origin.x * box2ToBox1[2][2] - box2Origin.z * box2ToBox1[0][2]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, tmp);
+		sub_10108610(worldToBox1[1], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e3 x b2e1
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[1][0] + box1Size.y * absBox2ToBox1[0][0] +
+		box2Size.y * absBox2ToBox1[2][2] + box2Size.z * absBox2ToBox1[2][1];
+	originProjection = FloatMakePositive(-box2Origin.x * box2ToBox1[1][0] + box2Origin.y * box2ToBox1[0][0]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 0, tmp);
+		sub_10108610(worldToBox1[2], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e3 x b2e2
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[1][1] + box1Size.y * absBox2ToBox1[0][1] +
+		box2Size.x * absBox2ToBox1[2][2] + box2Size.z * absBox2ToBox1[2][0];
+	originProjection = FloatMakePositive(-box2Origin.x * box2ToBox1[1][1] + box2Origin.y * box2ToBox1[0][1]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 1, tmp);
+		sub_10108610(worldToBox1[2], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	// b1e3 x b2e3
+	boxProjectionSum =
+		box1Size.x * absBox2ToBox1[1][2] + box1Size.y * absBox2ToBox1[0][2] +
+		box2Size.x * absBox2ToBox1[2][1] + box2Size.y * absBox2ToBox1[2][0];
+	originProjection = FloatMakePositive(-box2Origin.x * box2ToBox1[1][2] + box2Origin.y * box2ToBox1[0][2]) + tolerance;
+	if (FloatBits(originProjection) > FloatBits(boxProjectionSum))
+	{
+		sub_10108510(box2ToWorld, 2, tmp);
+		sub_10108610(worldToBox1[2], &tmp.x, &pPlane->normal.x);
+		return true;
+	}
+
+	return false;
+}
+}
+
+#define RAY_START(r) (*(const Vector *)(r).m_Start)
+#define RAY_DELTA(r) (*(const Vector *)(r).m_Delta)
+#define RAY_EXTENTS(r) (*(const Vector *)(r).m_StartOffset)
+#define RAY_STARTOFFSET_W(r) (*(Vector *)(r).m_Extents)	// the header names +0x18 m_Extents; the game stores the SDK's m_StartOffset there
+#define RAY_EXTENTS_W(r) (*(Vector *)(r).m_StartOffset)
+
+bool sub_100de130(const Ray_t &ray, const Vector &org, const QAngle &angles, const Vector &mins, const Vector &maxs)
+{
+	if (angles == g_104d5190)
+	{
+		Vector vecWorldMins, vecWorldMaxs;
+		VectorAdd(org, mins, vecWorldMins);
+		VectorAdd(org, maxs, vecWorldMaxs);
+		return block_100de130::sub_100daf90(vecWorldMins, vecWorldMaxs, ray, 0.0f);
+	}
+
+	if (ray.m_IsRay)
+	{
+		matrix3x4_t worldToBox;
+		sub_101097a0(angles, org, worldToBox);
+
+		Ray_t rotatedRay;
+		sub_10107f80(ray.m_Start, worldToBox, rotatedRay.m_Start);
+		sub_101080e0(ray.m_Delta, worldToBox, rotatedRay.m_Delta);
+		RAY_STARTOFFSET_W(rotatedRay) = g_104d4970;
+		RAY_EXTENTS_W(rotatedRay) = g_104d4970;
+		rotatedRay.m_IsRay = ray.m_IsRay;
+		rotatedRay.m_IsSwept = ray.m_IsSwept;
+
+		return block_100de130::sub_100daf90(mins, maxs, rotatedRay, 0.0f);
+	}
+
+	if (!ray.m_IsSwept)
+	{
+		cplane_t plane;
+		return block_100de130::sub_100dd5e0(RAY_START(ray), g_104d5190, -RAY_EXTENTS(ray), RAY_EXTENTS(ray),
+			org, angles, mins, maxs, 0.0f, &plane) == false;
+	}
+
+	matrix3x4_t worldToBox1, box2ToWorld;
+	block_100de130::sub_100dd6f0(org, angles, mins, maxs, box2ToWorld);
+
+	Vector vecRayCenter;
+	sub_10108fd0(RAY_START(ray), 0.5, RAY_DELTA(ray), vecRayCenter);
+	vecRayCenter *= -1.0f;
+	sub_10109420(worldToBox1);
+	sub_10108540(vecRayCenter, 3, worldToBox1);
+
+	Vector box1Size;
+	box1Size[0] = RAY_EXTENTS(ray).x + FloatMakePositive(RAY_DELTA(ray).x) * 0.5f;
+	box1Size[1] = RAY_EXTENTS(ray).y + FloatMakePositive(RAY_DELTA(ray).y) * 0.5f;
+	box1Size[2] = RAY_EXTENTS(ray).z + FloatMakePositive(RAY_DELTA(ray).z) * 0.5f;
+
+	Vector box2Size;
+	VectorSubtract(maxs, mins, box2Size);
+	box2Size *= 0.5f;
+
+	cplane_t plane;
+	if (block_100de130::sub_100dd830(worldToBox1, box2ToWorld, box1Size, box2Size, 0.0f, &plane))
+		return false;
+
+	Vector vecRayDirection = RAY_DELTA(ray);
+	VectorNormalize(vecRayDirection);
+
+	Vector vecCenterDelta;
+	vecCenterDelta.x = box2ToWorld[0][3] - RAY_START(ray).x;
+	vecCenterDelta.y = box2ToWorld[1][3] - RAY_START(ray).y;
+	vecCenterDelta.z = box2ToWorld[2][3] - RAY_START(ray).z;
+
+	Vector vecAbsRayDirBox2;
+	sub_101082f0(vecRayDirection, box2ToWorld, vecAbsRayDirBox2);
+
+	VectorAbs(vecAbsRayDirBox2, vecAbsRayDirBox2);
+
+	Vector vecPlaneNormal;
+
+	CrossProduct(vecRayDirection, Vector(box2ToWorld[0][0], box2ToWorld[1][0], box2ToWorld[2][0]), vecPlaneNormal);
+	float flCenterDeltaProjection = FloatMakePositive(DotProduct(vecPlaneNormal, vecCenterDelta));
+	float flBoxProjectionSum =
+		vecAbsRayDirBox2.z * box2Size.y + vecAbsRayDirBox2.y * box2Size.z +
+		DotProductAbs(vecPlaneNormal, RAY_EXTENTS(ray));
+	if (FloatBits(flCenterDeltaProjection) > FloatBits(flBoxProjectionSum))
+		return false;
+
+	CrossProduct(vecRayDirection, Vector(box2ToWorld[0][1], box2ToWorld[1][1], box2ToWorld[2][1]), vecPlaneNormal);
+	flCenterDeltaProjection = FloatMakePositive(DotProduct(vecPlaneNormal, vecCenterDelta));
+	flBoxProjectionSum =
+		vecAbsRayDirBox2.z * box2Size.x + vecAbsRayDirBox2.x * box2Size.z +
+		DotProductAbs(vecPlaneNormal, RAY_EXTENTS(ray));
+	if (FloatBits(flCenterDeltaProjection) > FloatBits(flBoxProjectionSum))
+		return false;
+
+	CrossProduct(vecRayDirection, Vector(box2ToWorld[0][2], box2ToWorld[1][2], box2ToWorld[2][2]), vecPlaneNormal);
+	flCenterDeltaProjection = FloatMakePositive(DotProduct(vecPlaneNormal, vecCenterDelta));
+	flBoxProjectionSum =
+		vecAbsRayDirBox2.y * box2Size.x + vecAbsRayDirBox2.x * box2Size.y +
+		DotProductAbs(vecPlaneNormal, RAY_EXTENTS(ray));
+	if (FloatBits(flCenterDeltaProjection) > FloatBits(flBoxProjectionSum))
+		return false;
+
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100de810 size=0x8d2
 #include <math.h>
 #include "Vector.h"
