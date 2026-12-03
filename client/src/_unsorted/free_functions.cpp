@@ -84158,6 +84158,29 @@ int CUnknown100d6320::sub_100d6320(int a0, int a1, int a2, int a3, int a4)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d6390 size=0x98
+#include "CClientShadowMgr.h"
+#include "VMatrix.h"
+void sub_101a2520(const VMatrix &, VMatrix &);	// MatrixTranspose
+void sub_101a2930(const VMatrix &, const Vector &, Vector &);	// Vector3DMultiply
+
+// CClientShadowMgr::BuildOrthoWorldToShadowMatrix
+void CClientShadowMgr::sub_100d6390(VMatrix &worldToShadow, const Vector &origin, const Vector &dir, const Vector &xvec, const Vector &yvec)
+{
+	worldToShadow.SetBasisVectors(xvec, yvec, dir);
+	sub_101a2520(worldToShadow, worldToShadow);
+
+	Vector translation;
+	sub_101a2930(worldToShadow, origin, translation);
+
+	translation *= -1.0f;
+	worldToShadow.SetTranslation(translation);
+
+	worldToShadow[3][0] = worldToShadow[3][1] = worldToShadow[3][2] = 0.0f;
+	worldToShadow[3][3] = 1.0f;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d6430 size=0xdc
 #include "Vector.h"
 

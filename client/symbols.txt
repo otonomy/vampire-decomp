@@ -5831,6 +5831,7 @@
 0x100d60f0 func   ?vfunc9@CClientShadowMgr@@QAEGVCBaseHandle@@H@Z CClientShadowMgr::vfunc9
 0x100d6210 func   ?vfunc10@CClientShadowMgr@@QAEXG@Z CClientShadowMgr::vfunc10
 0x100d6320 func   ?sub_100d6320@CUnknown100d6320@@QAEHHHHHH@Z CUnknown100d6320::sub_100d6320
+0x100d6390 func   ?sub_100d6390@CClientShadowMgr@@QAEXAAVVMatrix@@ABVVector@@111@Z CClientShadowMgr::sub_100d6390
 0x100d6430 func   ?sub_100d6430@@YGMHPBVVector@@00MPAV1@@Z sub_100d6430
 0x100d6510 func   ?sub_100d6510@Mgr_100d6510@@QAEXG@Z Mgr_100d6510::sub_100d6510
 0x100d6540 func   ?sub_100d6540@CClientShadowMgr@@QAEXHPBVVector@@M@Z CClientShadowMgr::sub_100d6540
