@@ -209,6 +209,9 @@ public:
 	CUnknown1024b2d0 m_listb0;	// 0xb0
 
 	CSoundEmitterSystemBase *sub_1012dd70();
+	bool sub_1012e1d0();	// slot 1, BaseInit (manifest scripts/game_sounds_manifest.txt)
+	void sub_1012ec80();	// the empty function slot 1 calls before the manifest load
+	void sub_1012f1d0(const char *pszFile, bool bPrecache);	// AddSoundsFromFile
 		// slot 1 (0x101b2c60, stub 0x10005597), "BaseInit"-like: when the count at +0xa8 is positive calls slot 2 (the class has no real virtuals yet: call (*(void (__fastcall **)(CSoundEmitterSystemBase *))((char *)m_vtbl + 8))(this)), sub_101b3b70(), loads "scripts/game_sounds_manifest.txt" into a new CUnknown10248a50 (g_1070b238, 0, true), for each sub key: name "precache_file" -> sub_101b4240(key->GetString(0, ""), true), "declare_file" -> sub_101b4240(key->GetString(0, ""), false), else DevWarning("CSoundEmitterSystemBase::BaseInit:  Manifest '%s' with bogus file type '%s', expecting 'declare_file' or 'precache_file'\n"); Error-like message when the file is missing; deletes the tree; DevMsg(1, "Registered %i sounds ( %i missing )") using sub_101b4740(false); returns true
 	float sub_1012f720(const char *pszAttenuation);	// stub 0x10001c85: TranslateAttenuation, the attenuation of an ATTN_ name
 		// empty (a plain ret), called by slot 1 before the manifest load
