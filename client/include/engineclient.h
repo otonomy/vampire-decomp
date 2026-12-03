@@ -170,7 +170,7 @@ public:
 	virtual void vfunc18();
 	virtual void vfunc19();
 	virtual void vfunc20(IClientRenderable *pRenderable, const void *model, void *ppLights, int *pNumLights, int maxLights, Vector &ambient);	// slot 20: the lights on a renderable (C_BaseEntity::UpdateShadows 0x1009e2d0)
-	virtual void vfunc21();
+	virtual void vfunc21(float, float, float);	// slot 21: a height clip (bottom z, top z, level) (C_BaseCombatCharacter::DrawModel)
 	virtual void vfunc22();
 	virtual void vfunc23(int);	// slot 23: C_BaseAnimating::vfunc125 sets 1 for the fade pass, 0 to restore
 	virtual void vfunc24(unsigned short);	// slot 24
