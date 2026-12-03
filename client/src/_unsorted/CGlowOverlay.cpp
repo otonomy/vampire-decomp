@@ -99,7 +99,7 @@ void CGlowOverlay::vfunc2(float flDot, CGlowSprite *pSprite, float *pflHorzSize,
 
 const Vector &sub_10198d30();
 void sub_10045630(const Vector &, const Vector &, Vector &);
-extern volatile float g_102bba94;
+extern float g_102bba94;
 
 void CGlowOverlay::vfunc3(const Vector &vToGlow, float flHorzSize, float flVertSize, Vector &vBasePt, Vector &vUp, Vector &vRight)
 {
