@@ -7353,6 +7353,7 @@
 0x10117c70 func   ?sub_10117c70@CUtlLinkedList8@@QAEXG@Z CUtlLinkedList8::sub_10117c70
 0x10117d00 func   ?sub_10117d00@CMem8b_t@@QAEXH@Z CMem8b_t::sub_10117d00
 0x10117d70 func   ?sub_10117d70@CMem8b_t@@QAEXH@Z CMem8b_t::sub_10117d70
+0x10117f10 func   ??0CParticleEffect@@QAE@PBD@Z CParticleEffect::CParticleEffect
 0x10117f60 func   ??_GCParticleEffect@@UAEPAXI@Z ??_GCParticleEffect@@UAEPAXI@Z
 0x10117f80 func   ??1CParticleEffect@@UAE@XZ CParticleEffect::~CParticleEffect
 0x10117fa0 func   ?sub_10117fa0@V7fa0@@QAEX_N@Z V7fa0::sub_10117fa0
