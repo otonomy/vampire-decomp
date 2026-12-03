@@ -110048,8 +110048,6 @@ void sub_10112250(E101b6b60 *dst, const E101b6b60 *src)
 // FUNCTION: 0x10112270 size=0x116
 #include "utlmemory.h"
 #include "utlrbtree.h"
-#include "CUtlRBTreeOf.h"
-struct CUnknown10249fc0_Entry { int m_n0; int m_nKey; };
 #include "CUtlRBTree16.h"
 extern void *(*g_101e3104)(void *, unsigned int);
 extern void *(*g_101e3100)(unsigned int);
@@ -110081,9 +110079,10 @@ struct Mem16 {
             m_pMemory = g_101e3100(m_nAllocationCount << 4);
     }
 };
+// the instance whose sentinel is 0x104dff1c (guard 0x10680e9e), like sub_10114120
 unsigned short CUtlRBTree16::sub_10112270()
 {
-    const CUtlRBTree16Of<CUnknown10249fc0_Entry> *tree = (const CUtlRBTree16Of<CUnknown10249fc0_Entry> *)this;
+    const CUtlRBTree16At<0x104dff1c> *tree = (const CUtlRBTree16At<0x104dff1c> *)this;
     unsigned short elem;
     if (m_FirstFree == InvalidIndex()) {
         if (m_unk8 == m_TotalElements)
