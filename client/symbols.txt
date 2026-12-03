@@ -3973,6 +3973,7 @@
 0x100882d0 func   ?sub_100882d0@bf_read@@QAEXAAVVector@@@Z bf_read::sub_100882d0
 0x10088410 func   ?sub_10088410@bf_read@@QAEMXZ bf_read::sub_10088410
 0x100884f0 func   ?sub_100884f0@bf_read@@QAEXAAVVector@@@Z bf_read::sub_100884f0
+0x100885e0 func   ?ReadOneBitNoCheck@bf_read@@QAEHXZ bf_read::ReadOneBitNoCheck
 0x100885e0 func   ?sub_100885e0@bf_read@@QAEHXZ bf_read::sub_100885e0
 0x10088620 func   ?sub_10088620@bf_read@@QAEXAAVVector@@@Z bf_read::sub_10088620
 0x10088650 func   ?sub_10088650@@YAHXZ sub_10088650
