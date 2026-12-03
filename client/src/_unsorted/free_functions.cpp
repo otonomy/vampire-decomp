@@ -38779,6 +38779,35 @@ void CVMainMenu::sub_10065950()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10065a00 size=0xee
+#include "CVMainMenu.h"
+#include "engineclient.h"
+float sub_100cd9e0(float, float, float, float);
+#ifndef clamp
+#define clamp(val, min, max) (((val) > (max)) ? (max) : (((val) < (min)) ? (min) : (val)))
+#endif
+
+// needs header_patch.md (float m_f2e4; sub_100666d0 / sub_10066700 / sub_100666a0 as members)
+void CVMainMenu::sub_10065a00()
+{
+	float vol = clamp(m_f2d8 * (1.0 / 255.0), 0.0, 1.0);
+	float target = 0.0f;
+	if (m_n440)
+		target = vol;
+	float cur = sub_100cd9e0(m_f2e4, target, engine->vfunc41(1), 1.3333334f);
+	m_f2e4 = cur;
+	if (target > 0.0f)
+		sub_100666d0("Interface/mm_cursor_loop.wav", cur, 0x101);
+	else
+		sub_10066700("Interface/mm_cursor_loop.wav");
+	if (!sub_10067850())
+	{
+		float v = vol;
+		sub_100666a0(v, 0x101);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10065c90 size=0x9d
 #include "engineclient.h"
 #include "CVMainMenu.h"
