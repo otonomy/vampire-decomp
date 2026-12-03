@@ -4811,6 +4811,7 @@
 0x100aaab0 func   ?sub_100aaab0@@YAXXZ sub_100aaab0
 0x100aabb0 func   ?sub_100aabb0@@YAXPAUCVDmgEntry@@HPAD@Z sub_100aabb0
 0x100aac90 func   ?sub_100aac90@@YAXXZ sub_100aac90
+0x100aacb0 func   ??1?$CUtlVector@HV?$CUtlMemory@H@@@@QAE@XZ CUtlVector<int,CUtlMemory<int> >::~CUtlVector
 0x100aacb0 func   ?sub_100aacb0@CUnknown101a5290@@QAEXXZ CUnknown101a5290::sub_100aacb0
 0x100aad10 func   ?sub_100aad10@IntVec@@QAEXHH@Z IntVec::sub_100aad10
 0x100aad50 func   ?sub_100aad50@UtlMem@@QAEXXZ UtlMem::sub_100aad50
