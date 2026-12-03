@@ -36496,7 +36496,7 @@ void CHUDSprite::sub_10059b70(int x, int y, int w, int h, int alpha)
 #include "ScopeTrace.h"
 #include "Vector.h"
 
-#define Assert(_exp) ((void)(_exp))
+#define Assert(_exp) ((void)0)
 
 struct MeshDesc_local
 {
@@ -36585,7 +36585,7 @@ extern IMaterialSystem *g_104a57ec;
 inline unsigned char FastFToC(float c)
 {
 	volatile float dc;
-	dc = c * 255.0f + (float)(1 << 23);
+	dc = (c * 255.0f) + (float)(1 << 23);
 	return *(unsigned char *)&dc;
 }
 
@@ -36653,6 +36653,8 @@ public:
 
 	inline void sub_100319d0(float x, float y, float z)
 	{
+		Assert(m_pPosition && m_pCurrPosition);
+		Assert(IsFinite(x) && IsFinite(y) && IsFinite(z));
 		float *pDst = m_pCurrPosition;
 		*pDst++ = x;
 		*pDst++ = y;
@@ -36661,15 +36663,31 @@ public:
 
 	inline void sub_10031a20(int stage, float s, float t)
 	{
+		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
 		float *pDst = m_pCurrTexCoord[stage];
 		*pDst++ = s;
 		*pDst = t;
+	}
+
+	inline void sub_10059af0(const float *rgb)
+	{
+		Assert(rgb);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgb[0]) && IsFinite(rgb[1]) && IsFinite(rgb[2]));
+		Assert((rgb[0] >= 0.0) && (rgb[1] >= 0.0) && (rgb[2] >= 0.0));
+		Assert((rgb[0] <= 1.0) && (rgb[1] <= 1.0) && (rgb[2] <= 1.0));
+		int col = (FastFToC(rgb[2])) | (FastFToC(rgb[1]) << 8) | (FastFToC(rgb[0]) << 16) | 0xFF000000;
+		*(int *)m_pCurrColor = col;
 	}
 
 	inline void sub_100428d0(const float *rgba)
 	{
 		Assert(rgba);
 		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgba[0]) && IsFinite(rgba[1]) && IsFinite(rgba[2]) && IsFinite(rgba[3]));
+		Assert((rgba[0] >= 0.0) && (rgba[1] >= 0.0) && (rgba[2] >= 0.0) && (rgba[3] >= 0.0));
+		Assert((rgba[0] <= 1.0) && (rgba[1] <= 1.0) && (rgba[2] <= 1.0) && (rgba[3] <= 1.0));
 		int col = (FastFToC(rgba[2])) | (FastFToC(rgba[1]) << 8) | (FastFToC(rgba[0]) << 16) | (FastFToC(rgba[3]) << 24);
 		*(int *)m_pCurrColor = col;
 	}
@@ -36757,8 +36775,103 @@ void CHUDSprite::sub_100594b0(float *pfLeft, float *pfRight, float *pfTop, float
 	*pfBottom = ((float)rc.bottom - 0.5) * f;
 }
 
-typedef void (MeshBuilderLocal::*Color4fvFn)(const float *);
-Color4fvFn pcd_force_emit_color4fv() { return &MeshBuilderLocal::sub_100428d0; }
+void CHUDSprite::sub_10059620(int x, int y, int w, int h)
+{
+	ScopeTrace trace("CHUDSprite::draw", g_102de300, g_102de300);
+	if (!m_unk04)
+		return;
+
+	float color[3];
+	int subh, subw;
+	subw = m_unk10;
+	subh = m_unk14;
+	float v1, u1, u0, v0;
+	u0 = 0.0f; u1 = 1.0f; v0 = 0.0f; v1 = 1.0f;
+	sub_100594b0(&u0, &u1, &v0, &v1, &subw, &subh, 0);
+
+	g_104a57ec->Bind((void *)m_unk04);
+	IMesh *pMesh = g_104a57ec->GetDynamicMesh(true);
+
+	color[0] = 1.0f;
+	color[1] = 1.0f;
+	color[2] = 1.0f;
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u0, v0);
+	meshBuilder.sub_100319d0((float)x, (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u1, v0);
+	meshBuilder.sub_100319d0((float)(x + w), (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u1, v1);
+	meshBuilder.sub_100319d0((float)(x + w), (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u0, v1);
+	meshBuilder.sub_100319d0((float)x, (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90();
+	pMesh->Draw();
+}
+
+void CHUDSprite::sub_10059b70(int x, int y, int w, int h, int alpha)
+{
+	ScopeTrace trace("CHUDSprite::drawAlpha", g_102de300, g_102de300);
+	if (!m_unk04)
+		return;
+
+	float s0 = 0.0f, s1 = 1.0f;
+	float t0 = 0.0f, t1 = 1.0f;
+	{
+		int subw = m_unk10;
+		int subh = m_unk14;
+		sub_100594b0(&s0, &s1, &t0, &t1, &subw, &subh, 0);
+	}
+
+	g_104a57ec->Bind((void *)m_unk04);
+	IMesh *pMesh = g_104a57ec->GetDynamicMesh(true);
+
+	float color[4];
+	color[0] = 1.0f;
+	color[1] = 1.0f;
+	color[2] = 1.0f;
+	color[3] = alpha / 255.0f;
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s0, t0);
+	meshBuilder.sub_100319d0((float)x, (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s1, t0);
+	meshBuilder.sub_100319d0((float)(x + w), (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s1, t1);
+	meshBuilder.sub_100319d0((float)(x + w), (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s0, t1);
+	meshBuilder.sub_100319d0((float)x, (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90();
+	pMesh->Draw();
+}
 
 // TARGET: CHUDSprite::sub_1005a9e0
 void CHUDSprite::sub_1005a9e0(int x, int y, int w, int h, int r, int g, int b, int a)
