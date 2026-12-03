@@ -7452,6 +7452,7 @@
 0x1011dcc0 func   ?vfunc2@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEPAXI@Z CEntityDataInstantiator<groundlink_t>::vfunc2
 0x1011de10 func   ?vfunc3@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEXI@Z CEntityDataInstantiator<groundlink_t>::vfunc3
 0x1011df10 func   ?vfunc1@?$CEntityDataInstantiator@UStepSimulationData@@@@UAEHI@Z CEntityDataInstantiator<StepSimulationData>::vfunc1
+0x1011dfd0 func   ?vfunc2@?$CEntityDataInstantiator@UStepSimulationData@@@@UAEPAXI@Z CEntityDataInstantiator<StepSimulationData>::vfunc2
 0x1011e110 func   ?vfunc3@?$CEntityDataInstantiator@UStepSimulationData@@@@UAEXI@Z CEntityDataInstantiator<StepSimulationData>::vfunc3
 0x1011e210 func   ?vfunc1@?$CEntityDataInstantiator@UModelWidthScale@@@@UAEHI@Z CEntityDataInstantiator<ModelWidthScale>::vfunc1
 0x1011e2d0 func   ?vfunc2@?$CEntityDataInstantiator@UModelWidthScale@@@@UAEPAXI@Z CEntityDataInstantiator<ModelWidthScale>::vfunc2

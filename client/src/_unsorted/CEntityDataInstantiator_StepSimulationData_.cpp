@@ -32,6 +32,78 @@ int CEntityDataInstantiator<StepSimulationData>::vfunc1(unsigned int key)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1011dfd0 size=0x137
+#include "UtlVec8.h"
+#include "CEntityDataInstantiator.h"
+
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+
+struct UtlHash8Bucket_1011dfd0
+{
+	char *m_pElements;
+	int m_allocationCount;
+	int m_growSize;
+	int m_Size;
+	char *m_pad;
+};
+
+class UtlHash8_1011dfd0
+{
+public:
+	UtlHash8Bucket_1011dfd0 *m_pBuckets;
+	int m_pad4;
+	int m_pad8;
+	unsigned int m_bucketCount;
+	int m_pad10;
+	bool (__cdecl *m_pCompare)(void *, void *);
+	unsigned int (__cdecl *m_pKey)(void *);
+	bool m_bPowerOfTwo;
+	unsigned int m_ModMask;
+
+	unsigned int sub_1011eb30(void *pData);	// Find
+};
+
+// TARGET: CEntityDataInstantiator<StepSimulationData>::vfunc2
+void *CEntityDataInstantiator<StepSimulationData>::vfunc2(unsigned int key)
+{
+	UtlHash8_1011dfd0 *pHash = (UtlHash8_1011dfd0 *)&m_pBuckets;
+	EntityDataKey_t k;
+	k.pad = 0;
+	k.key = key;
+	unsigned int hash = pHash->m_pKey(&k);
+	unsigned int bucket = pHash->m_bPowerOfTwo ? (pHash->m_ModMask & hash) : (hash % pHash->m_bucketCount);
+	int count = pHash->m_pBuckets[bucket].m_Size;
+	int i = 0;
+	if (i < count)
+	{
+		do
+		{
+			char *pBase = pHash->m_pBuckets[bucket].m_pElements;
+			if (pHash->m_pCompare(pBase + i * 8, &k))
+				break;
+			i++;
+		} while (i < count);
+	}
+	unsigned int handle;
+	if (i == count || (handle = (bucket << 16) | i) == 0xffffffff)
+	{
+		unsigned int found = pHash->sub_1011eb30(&k);
+		if (found != 0xffffffff)
+			handle = found;
+		else
+		{
+			hash = pHash->m_pKey(&k);
+			bucket = pHash->m_bPowerOfTwo ? (pHash->m_ModMask & hash) : (hash % pHash->m_bucketCount);
+			handle = ((UtlVec8 *)&pHash->m_pBuckets[bucket])->sub_1011ee30(pHash->m_pBuckets[bucket].m_Size, (UtlVec8Elem *)&k) | (bucket << 16);
+		}
+		void *pData = ::operator new(0x6c);
+		*(void **)(pHash->m_pBuckets[handle >> 16].m_pElements + (handle & 0xffff) * 8 + 4) = pData;
+		memset(*(void **)(pHash->m_pBuckets[handle >> 16].m_pElements + (handle & 0xffff) * 8 + 4), 0, 0x6c);
+	}
+	return *(void **)(pHash->m_pBuckets[handle >> 16].m_pElements + (handle & 0xffff) * 8 + 4);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1011e110 size=0xf5
 #include "utlrbtree.h"
 #include "utlsortvector.h"
