@@ -59,7 +59,7 @@ public:
 	virtual void vfunc32();
 	virtual bool vfunc33();
 	virtual int vfunc34();	// slot 34
-	virtual void vfunc35();
+	virtual void *vfunc35(int);	// slot 35: a {count, items} list for a model index (C_BaseAnimating::vfunc125)
 	virtual void *vfunc36(const char *);	// slot 36; seen as LoadModel 1
 	virtual void vfunc37();
 	virtual float vfunc38();	// slot 38; seen as Time 1
@@ -172,9 +172,10 @@ public:
 	virtual void vfunc20();
 	virtual void vfunc21();
 	virtual void vfunc22();
-	virtual void vfunc23();
+	virtual void vfunc23(int);	// slot 23: C_BaseAnimating::vfunc125 sets 1 for the fade pass, 0 to restore
 	virtual void vfunc24(unsigned short);	// slot 24
 	virtual void vfunc25(unsigned short);	// slot 25 (FireEvent 5103 passes the model instance handle +0x164)
+	virtual void vfunc26(const Vector &offset, int n, void *pInfo);	// slot 26: a model offset and the local player's {start, end, 18.0f, 1} record (or 0, 0) (C_BaseAnimating::vfunc125)
 };
 extern IVModelRender *g_104a57d8;
 
