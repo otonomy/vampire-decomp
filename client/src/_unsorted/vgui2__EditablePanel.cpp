@@ -147,11 +147,11 @@ int vgui2::EditablePanel::vfunc108()
 // FUNCTION: 0x101b4d70 size=0x8
 #include "vgui2__EditablePanel.h"
 namespace lifted {
-struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual int f3(); };
+struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual int f3(int); };
 }
-void vgui2::EditablePanel::vfunc107()
+void vgui2::EditablePanel::vfunc107(int a)
 {
-    ((lifted::V *)(*(int *)((char *)this + 0x58)))->f3();
+    ((lifted::V *)(*(int *)((char *)this + 0x58)))->f3(a);
 }
 // END FUNCTION
 

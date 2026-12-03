@@ -48,6 +48,7 @@ public:
 	int sub_101a99f0(int);
 	void sub_101aa6f0(int);
 	void sub_101aa720(unsigned short);
+	void sub_101aa490(int code);
 	void *sub_101ac830();	// GetScheme: the panel's IScheme
 	int m_unk4[(0x18 - 4) / 4];
 	bool m_b18;
@@ -162,7 +163,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc89(int);
 	virtual void vfunc90(int);
 	virtual void vfunc91(int);
-	virtual void vfunc92();
+	virtual void vfunc92(int);
 	virtual void vfunc93(unsigned short);	// slot 93: OnKeyTyped(wchar_t unichar)
 	virtual void vfunc94(int);
 	virtual void vfunc95();

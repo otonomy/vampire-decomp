@@ -49,7 +49,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc80();
     virtual void vfunc87(int);
     virtual void vfunc90(int);
-    virtual void vfunc92();
+    virtual void vfunc92(int);
     virtual void vfunc98();
     virtual void vfunc101();
 	void sub_101bddb0(int &nStart, int &nCount, int x, int &y);

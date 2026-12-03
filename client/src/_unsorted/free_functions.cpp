@@ -165601,7 +165601,7 @@ struct Res1 { virtual void vfunc0(); virtual void *vfunc1(const char *); };
 void __fastcall sub_101745d0(char *self)
 {
 	vgui2::PropertyDialog *pd = (vgui2::PropertyDialog *)(self + 0x10);
-	int id = pd->vfunc145();
+	int id = pd->vfunc147();
 	if ( id == *(int *)(self + 0xee0) )
 	{
 		goto big;
