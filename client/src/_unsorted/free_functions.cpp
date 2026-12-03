@@ -1695,6 +1695,206 @@ void CUnknown10004610::sub_10004610(float fTimeDelta)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100048c0 size=0x3f8
+#include "Vector.h"
+
+class VMatrix { public: float m[4][4]; };
+#include <math.h>
+
+struct ParticleDraw
+{
+	int m_unk0[2];
+	float m_flTimeDelta;	// 0x08
+	float GetTimeDelta() const { return m_flTimeDelta; }
+};
+
+struct StandardParticle_t
+{
+	int m_unk0[3];
+	Vector m_Pos;		// 0x0c
+	Vector m_Velocity;	// 0x18
+	float m_Lifetime;	// 0x24
+};
+
+void sub_10004e80(ParticleDraw *pDraw, const Vector &pos, const Vector &color, float alpha, float size, const unsigned char *spec, float f);
+float sub_10004d50(const Vector &v);
+
+inline float FLerp(float minVal, float maxVal, float t)
+{
+	return minVal + (maxVal - minVal) * t;
+}
+
+inline float GetAlphaDistanceFade(
+	const Vector &pos,
+	const float fadeNearDist,
+	const float fadeFarDist)
+{
+	if(-pos.z > fadeFarDist)
+	{
+		return 1;
+	}
+	else if(-pos.z > fadeNearDist)
+	{
+		return (-pos.z - fadeNearDist) / (fadeFarDist - fadeNearDist);
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+inline void TransformParticle(const VMatrix &vMat, const Vector &vIn, Vector &vOut)
+{
+	vOut.x = vMat.m[0][0]*vIn.x + vMat.m[0][1]*vIn.y + vMat.m[0][2]*vIn.z + vMat.m[0][3];
+	vOut.y = vMat.m[1][0]*vIn.x + vMat.m[1][1]*vIn.y + vMat.m[1][2]*vIn.z + vMat.m[1][3];
+	vOut.z = vMat.m[2][0]*vIn.x + vMat.m[2][1]*vIn.y + vMat.m[2][2]*vIn.z + vMat.m[2][3];
+}
+
+struct CParticleMgr_100048c0
+{
+	int m_unk0[0x16c / 4];
+	VMatrix m_mModelView;	// 0x16c
+	const VMatrix &GetModelView() { return m_mModelView; }
+};
+
+class CParticleSphereRenderer_100048c0
+{
+public:
+	class CLightInfo
+	{
+	public:
+		Vector	m_vPos;
+		Vector	m_vColor;
+		float	m_flIntensity;
+	};
+	enum { NUM_AMBIENT_LIGHTS = 2, NUM_TOTAL_LIGHTS = NUM_AMBIENT_LIGHTS + 1 };
+
+	inline void RenderParticle_AddColor(ParticleDraw *pDraw, const Vector &vOriginalPos, const Vector &vTransformedPos,
+		float flAlpha, float flParticleSize, const Vector &vInColor);
+
+	void sub_10005360(Vector const *pPos, Vector const *pLightPos, Vector const *pLightColor, float flLightIntensity, Vector *pOutColor);	// AddLightColor
+	void sub_10005410(Vector &vColor);	// ClampColor
+
+	CLightInfo		m_Lights[NUM_TOTAL_LIGHTS];
+	int				m_CommonDirLight;
+	unsigned char	m_cDirLightColor[4];
+	bool			m_bUsingPixelShaders;
+	float			m_flLightIndex;
+	int				m_unk64;
+};
+
+inline void CParticleSphereRenderer_100048c0::RenderParticle_AddColor(
+	ParticleDraw *pDraw,
+	const Vector &vOriginalPos,
+	const Vector &vTransformedPos,
+	float flAlpha,
+	float flParticleSize,
+	const Vector &vInColor )
+{
+	Vector vColor = vInColor;
+	for( int i=0; i < NUM_AMBIENT_LIGHTS; i++ )
+	{
+		sub_10005360( &vOriginalPos, &m_Lights[i].m_vPos, &m_Lights[i].m_vColor, m_Lights[i].m_flIntensity, &vColor );
+	}
+
+	if( !m_bUsingPixelShaders )
+	{
+		CLightInfo *pDirLight = &m_Lights[NUM_AMBIENT_LIGHTS];
+		sub_10005360( &vOriginalPos, &pDirLight->m_vPos, &pDirLight->m_vColor, pDirLight->m_flIntensity, &vColor );
+	}
+
+	sub_10005410( vColor );
+
+	sub_10004e80(
+		pDraw,
+		vTransformedPos,
+		vColor,
+		flAlpha,
+		flParticleSize,
+		m_cDirLightColor,
+		m_flLightIndex
+		);
+}
+
+inline Vector Scale_100048c0(float fl, const Vector &v)
+{
+	return v.sub_10004d80(fl);
+}
+
+struct C_ParticleStorm_100048c0
+{
+	int m_unk0[0x5c / 4];
+	CParticleSphereRenderer_100048c0 m_Renderer;	// 0x5c
+	Vector m_StartColor;	// 0xc4
+	Vector m_EndColor;	// 0xd0
+	float m_ParticleLifetime;	// 0xdc
+	int m_unke0;
+	int m_unke4;
+	float m_StartSize;	// 0xe8
+	float m_EndSize;	// 0xec
+	float m_SpawnRadius;	// 0xf0
+	int m_unkf4[(0x110 - 0xf4) / 4];
+	Vector m_vecAttachVel;	// 0x110
+	float m_flSuck;	// 0x11c
+	int m_unk120[(0x134 - 0x120) / 4];
+	Vector m_Pos;	// 0x134
+	int m_unk140[(0x14c - 0x140) / 4];
+	CParticleMgr_100048c0 *m_pParticleMgr;	// 0x14c
+
+	bool sub_100048c0(StandardParticle_t *pBaseParticle, ParticleDraw *pDraw, float &sortKey);
+};
+
+// TARGET: C_ParticleStorm_100048c0::sub_100048c0
+bool C_ParticleStorm_100048c0::sub_100048c0(StandardParticle_t *pBaseParticle, ParticleDraw *pDraw, float &sortKey)
+{
+	StandardParticle_t *pParticle = (StandardParticle_t*)pBaseParticle;
+
+	// Update its lifetime.
+	pParticle->m_Lifetime += pDraw->GetTimeDelta();
+	if(pParticle->m_Lifetime > m_ParticleLifetime)
+	{
+		return false;
+	}
+
+	// Draw.
+	float lifetimePercent = pParticle->m_Lifetime / m_ParticleLifetime;
+	Vector color = m_StartColor + (m_EndColor - m_StartColor) * lifetimePercent;
+	float sinLifetime = (float)sin(lifetimePercent * 3.14159);
+
+	Vector tPos;
+	TransformParticle(m_pParticleMgr->GetModelView(), pParticle->m_Pos, tPos);
+	sortKey = tPos.z;
+
+	m_Renderer.RenderParticle_AddColor(pDraw,pParticle->m_Pos,tPos,
+						255 * sinLifetime * GetAlphaDistanceFade(tPos, 10, 75),
+						FLerp(m_StartSize, m_EndSize, lifetimePercent),Scale_100048c0(255, color));
+
+	pParticle->m_Velocity = Scale_100048c0(m_flSuck, m_Pos - pParticle->m_Pos);
+
+	// If I'm sucking in compensate for movement of the entity being tracked
+	if (m_flSuck > 0)
+	{
+		float flDist = sub_10004d50(m_Pos - pParticle->m_Pos);
+
+		// If I'm in the center region, track the center perfectly
+		if (flDist < 120)
+		{
+			pParticle->m_Velocity += m_vecAttachVel;
+
+			// If I'm near (but not in the center) adjust my lifetime so that my color and size match
+			if (flDist < 50 && flDist > 30)
+			{
+				float flScale = 1 - flDist/(m_SpawnRadius);
+				pParticle->m_Lifetime = 0.05*( flScale * m_ParticleLifetime)+ 0.95*pParticle->m_Lifetime;
+			}
+		}
+	}
+
+	pParticle->m_Pos = pParticle->m_Pos + pParticle->m_Velocity * pDraw->GetTimeDelta();
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10004cc0 size=0xb
 #include "C_ParticleStorm.h"
 
