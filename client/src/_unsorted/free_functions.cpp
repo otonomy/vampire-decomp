@@ -149767,7 +149767,6 @@ int S1014b200::sub_1014b200(CharStatView_1014b200 *pChar)
 // END FUNCTION
 
 // FUNCTION: 0x1014b3b0 size=0x1c8
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CVStatList_t.h"
 #include "Tier1.h"
 
@@ -149790,6 +149789,7 @@ struct CharStatView {
     CVStatList_t **m_pLists;
     int m_unk1180;
     CTraitIdListZ *m_pTraits;
+    CTraitIdListZ *GetTraits() { return m_pTraits; }
 
     CVStatList_t *Find(int type) {
         for (int i = 0; i < m_nLists; i++) {
@@ -149814,31 +149814,35 @@ struct S1014b3b0 {
 // TARGET: S1014b3b0::sub_1014b3b0
 int S1014b3b0::sub_1014b3b0(CharStatView *pEnt)
 {
-    int nMax = m_nMax;
-    int sum; sum = 0;
+    int nLimit = m_nMax;
+    int nTotal = 0;
     if (pEnt) {
         for (int i = 0; i < m_nCount; i++) {
-            int nStat; nStat = pcd_stage(m_pEntries[i].m_stat);
-            switch (pcd_stage(m_pEntries[i].m_type)) {
-            case 0: {
-                int r = m_pEntries[i].sub_10160db0(pEnt->Find(0)->sub_1015dbd0(nStat));
-                if (r <= 0 && nStat < 10)
-                    r = 1;
-                sum = sum + r;
+            int nKind = m_pEntries[i].m_type;
+            int nIndex = m_pEntries[i].m_stat;
+            int nValue;
+            switch (nKind) {
+            case 0:
+                nValue = m_pEntries[i].sub_10160db0(pEnt->Find(0)->sub_1015dbd0(nIndex));
+                if (nValue <= 0 && nIndex < 10)
+                    nValue = 1;
+                nTotal += nValue;
                 break;
-            }
             case 1:
-                sum += m_pEntries[i].sub_10160db0(pEnt->Find(1)->sub_1015dbd0(nStat));
+                nValue = m_pEntries[i].sub_10160db0(pEnt->Find(1)->sub_1015dbd0(nIndex));
+                nTotal += nValue;
                 break;
             }
         }
     } else {
         g_101e311c("Invalid Character pointer for: Feats::FeatValue\n");
     }
-    int v; v = pcd_stage(pEnt->m_pTraits)->sub_101580c0(4, m_n10, sum);
-    if (v > nMax)
-        return nMax;
-    if (v < 0) return 0; return v;
+    nTotal = pEnt->GetTraits()->sub_101580c0(4, m_n10, nTotal);
+    if (nTotal > nLimit)
+        return nLimit;
+    if (nTotal < 0)
+        return 0;
+    return nTotal;
 }
 // END FUNCTION
 
