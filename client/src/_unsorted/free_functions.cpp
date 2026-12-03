@@ -74358,7 +74358,7 @@ void C_BreakableSurface::sub_100b85f0(IBrushSurface *pBrushSurface)
 #include "C_BreakableSurface.h"
 #include "Vector.h"
 
-#define Assert(_exp) ((void)(_exp))
+#define Assert(_exp) ((void)0)
 
 struct Vector2D_local
 {
@@ -74460,6 +74460,7 @@ public:
 	inline void sub_100319d0(float x, float y, float z)	// Position3f
 	{
 		Assert(m_pPosition && m_pCurrPosition);
+		Assert(IsFinite(x) && IsFinite(y) && IsFinite(z));
 		float *pDst = m_pCurrPosition;
 		*pDst++ = x;
 		*pDst++ = y;
@@ -74468,6 +74469,13 @@ public:
 
 	inline void sub_100319f0(const float *n)	// Normal3fv
 	{
+		Assert(n);
+		Assert(m_pNormal && m_pCurrNormal);
+		Assert(IsFinite(n[0]) && IsFinite(n[1]) && IsFinite(n[2]));
+		Assert(n[0] >= -1.05f && n[0] <= 1.05f);
+		Assert(n[1] >= -1.05f && n[1] <= 1.05f);
+		Assert(n[2] >= -1.05f && n[2] <= 1.05f);
+
 		float *pDst = m_pCurrNormal;
 		*pDst++ = *n++;
 		*pDst++ = *n++;
@@ -74477,6 +74485,8 @@ public:
 	inline void sub_10031a20(int stage, float s, float t)	// TexCoord2f
 	{
 		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+
 		float *pDst = m_pCurrTexCoord[stage];
 		*pDst++ = s;
 		*pDst = t;
@@ -74484,6 +74494,10 @@ public:
 
 	inline void sub_100ba0a0(int stage, const float *st)	// TexCoord2fv
 	{
+		Assert(st);
+		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(st[0]) && IsFinite(st[1]));
+
 		float *pDst = m_pCurrTexCoord[stage];
 		*pDst++ = *st++;
 		*pDst = *st;
@@ -74491,6 +74505,10 @@ public:
 
 	inline void sub_1004afc0(float r, float g, float b, float a)	// Color4f
 	{
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(r) && IsFinite(g) && IsFinite(b) && IsFinite(a));
+		Assert((r >= 0.0) && (g >= 0.0) && (b >= 0.0) && (a >= 0.0));
+		Assert((r <= 1.0) && (g <= 1.0) && (b <= 1.0) && (a <= 1.0));
 		int col = (FastFToC(b)) | (FastFToC(g) << 8) | (FastFToC(r) << 16) | (FastFToC(a) << 24);
 		*(int *)m_pCurrColor = col;
 	}
