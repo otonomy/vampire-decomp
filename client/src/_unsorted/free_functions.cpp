@@ -122865,6 +122865,17 @@ void UtlMem::sub_1012d830()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012d860 size=0xb
+#define PCD_INITIALIZERS	// the game systems as the initializer units see them: CAutoGameSystem with its real destructor
+#include "CSoundEmitterSystem.h"
+
+// The vtable of CSoundEmitterSystem's base at +0xdc holds the this-adjusting thunk (this -= 0xdc) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CSoundEmitterSystem *pcd_emit_1012d860(const CSoundEmitterSystem &other) { return new CSoundEmitterSystem(other); }
+
+// TARGET: ??_ECSoundEmitterSystem@@WNM@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1012d920 size=0x4b
 struct SRange101b2100 { int m0; float m4; float m8; };
 const char *sub_1012d970(float v);
