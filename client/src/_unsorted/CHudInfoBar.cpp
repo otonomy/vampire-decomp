@@ -137,6 +137,40 @@ bool CHudInfoBar::vfunc107()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10056910 size=0x210
+#include "CHudInfoBar.h"
+#include "CHUDSprite.h"
+#include "engineclient.h"
+
+int sub_100cd0f0();
+int sub_100cd100();
+float sub_100cd9e0(float, float, float, float);
+
+struct InfoBarRect { int a, b, c, d; };
+
+void CHudInfoBar::vfunc98()
+{
+	if (!vfunc107())
+		return;
+	m_unk19c = sub_100cd9e0(m_unk19c, m_unk1a0, engine->vfunc41(1), 420.0f);
+	sub_10056700();
+	if (!m_unk1a4)
+		return;
+	InfoBarRect rc;
+	int y = m_unk188 - ((m_unk198 * (sub_100cd0f0() / 768.0) - m_unk190) * 0.5f);
+	rc.a = m_unk194;
+	rc.c = 0;
+	rc.b = 0;
+	rc.d = m_unk198;
+	int w = m_unk194 * (sub_100cd100() / 1024.0);
+	int h = m_unk198 * (sub_100cd0f0() / 768.0);
+	int bw = m_unk194;
+	((CHUDSprite *)m_unk1a4)->sub_1005c430((int)(m_unk184 - ((sub_100cd100() / 1024.0) * ((bw / 2) + bw))), y, w, h, (int)&rc, (int)m_unk19c);
+	((CHUDSprite *)m_unk1a4)->sub_1005c430((int)(((sub_100cd100() / 1024.0) * (m_unk194 / 2)) + (m_unk184 + m_unk18c)), y, w, h, (int)&rc, (int)m_unk19c);
+	g_pMatSystemSurface->vfunc12(m_unk1a8, 0, 0, 255, 255, 255, (int)m_unk19c, (char *)m_unk1ac.v + 8);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10056b20 size=0x14
 #include "CHudInfoBar.h"
 namespace lifted {
