@@ -166,7 +166,7 @@ public:
 	virtual unsigned short vfunc14(void *, int, int);	// slot 14; seen as CreateHandle 1, GetModelMaterials 1; shapes differ
 	virtual void vfunc15(unsigned short);	// slot 15; seen as RemoveRenderable 1
 	virtual void vfunc16(unsigned short, const Ray_t &, const Vector &, int, int, bool, int);	// slot 16; seen as AddDecal 1
-	virtual void vfunc17();
+	virtual void vfunc17(class IClientRenderable &, int, int, unsigned short);
 	virtual void vfunc18();
 	virtual void vfunc19();
 	virtual void vfunc20();
@@ -312,7 +312,7 @@ public:
 	virtual void vfunc43(int, int);	// slot 43; shapes differ
 	virtual float vfunc44(int);	// slot 44
 	virtual void vfunc45(const void *);	// slot 45
-	virtual void vfunc46();
+	virtual void vfunc46(class IClientRenderable &);
 	virtual void vfunc47(const char *, float, float, float);	// slot 47
 	virtual bool vfunc48(const Vector &);	// slot 48: IsSkyboxVisibleFromPoint (CViewRender::RenderView)
 };
@@ -704,7 +704,7 @@ public:
 	virtual int vfunc3(unsigned short);	// slot 3
 	virtual void vfunc4();
 	virtual void vfunc5();
-	virtual void vfunc6();
+	virtual void vfunc6(unsigned short, float, float, float, float);
 	virtual void vfunc7();
 	virtual void vfunc8();
 	virtual void vfunc9();
