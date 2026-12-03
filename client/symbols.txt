@@ -10405,6 +10405,7 @@
 0x1018e2e0 func   ?sub_1018e2e0@CUnknown1018e2e0@@QAEXXZ CUnknown1018e2e0::sub_1018e2e0
 0x1018e300 func   ?sub_1018e300@@YAXPADPBDZZ sub_1018e300
 0x1018e330 func   ?sub_1018e330@@YAPADPADPBDZZ sub_1018e330
+0x1018e360 func   ??_ECVProfPanel@@WBA@AEPAXI@Z ??_ECVProfPanel@@WBA@AEPAXI@Z
 0x1018e860 func   ?sub_1018e860@CView@@QAEHH@Z CView::sub_1018e860
 0x1018e870 func   ?vfunc20@CViewRender@@UAEHXZ CViewRender::vfunc20
 0x1018e880 func   ?vfunc21@CViewRender@@UAEHXZ CViewRender::vfunc21
