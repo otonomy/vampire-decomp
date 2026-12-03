@@ -76,7 +76,7 @@ int CGameMovement::vfunc14(int type)
 
 // FUNCTION: 0x100e6eb0 size=0x11
 #include "CGameMovement.h"
-float * CGameMovement::vfunc2(char a0, int a1)
+float * CGameMovement::vfunc2(char a0, char a1)
 {
     if (a0 != 0) {
         return (float *)((char *)this + 0x2c);

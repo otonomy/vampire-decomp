@@ -45,5 +45,6 @@ public:
 	int m_nFrames;
 	__declspec(dllimport) void ExitScope();
 	__declspec(dllimport) void PopGroup();
+	__declspec(dllimport) void PushGroup(int nGroupID);
 	__declspec(dllimport) void EnterScope(const char *pszName, int detailLevel, const char *pBudgetGroupName, bool bAssertAccounted);
 };

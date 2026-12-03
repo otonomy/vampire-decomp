@@ -8,7 +8,7 @@ class IGameMovement
 public:
 	virtual ~IGameMovement() {}	// slot 0, scalar deleting destructor
 	virtual void vfunc1(void *pMove, void *pPlayer) = 0;	// ProcessMovement
-	virtual float *vfunc2(char flag, int unused) = 0;
+	virtual float *vfunc2(char flag, char unused) = 0;
 	virtual float *slot3(char bDucked, char b1edc) = 0;
 	virtual float *slot4(int which, char flag) = 0;
 	void * vfunc0(char);	// as in IParticleEffect (transplant)
