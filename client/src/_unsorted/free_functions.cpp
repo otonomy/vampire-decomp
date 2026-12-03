@@ -34413,6 +34413,16 @@ void __fastcall sub_10057470(Mem *self, int, int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100574f0 size=0xb
+#include "CHudInfoBar.h"
+
+// The vtable of CHudInfoBar's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CHudInfoBar *pcd_emit_100574f0(const CHudInfoBar &other) { return new CHudInfoBar(other); }
+
+// TARGET: ??_ECHudInfoBar@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10057500 size=0x3
 void __stdcall sub_10057500(int a0)
 {
