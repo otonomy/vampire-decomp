@@ -3120,6 +3120,7 @@
 0x100530f0 func   ?sub_100530f0@CHudDialog@@QAEXXZ CHudDialog::sub_100530f0
 0x10053200 func   ?sub_10053200@CHudDialog@@QAEXXZ CHudDialog::sub_10053200
 0x100534d0 func   ?vfunc98@CHudDialog@@UAEXXZ CHudDialog::vfunc98
+0x10053770 func   ?sub_10053770@CHudDialog@@QAEH_N@Z CHudDialog::sub_10053770
 0x10053b50 func   ?sub_10053b50@CHudDialog@@QAEH_N@Z CHudDialog::sub_10053b50
 0x10053c70 func   ?sub_10053c70@CHudDialog@@QAEX_NHPBDHHPAH@Z CHudDialog::sub_10053c70
 0x10053f10 func   ?sub_10053f10@CHudDialog@@QAEHHH@Z CHudDialog::sub_10053f10

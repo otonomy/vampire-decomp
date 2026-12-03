@@ -32403,6 +32403,77 @@ void CHudDialog::sub_10053200()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10053770 size=0x3d8
+#include "CHudDialog.h"
+#include "ScopeTrace.h"
+#include "engineclient.h"
+
+int sub_100cd0f0();
+int sub_100cd100();
+
+#define VS_SLOTS8(n) virtual void a##n##0(); virtual void a##n##1(); virtual void a##n##2(); virtual void a##n##3(); virtual void a##n##4(); virtual void a##n##5(); virtual void a##n##6(); virtual void a##n##7();
+struct VGuiSurfaceView
+{
+	VS_SLOTS8(0) VS_SLOTS8(1) VS_SLOTS8(2) VS_SLOTS8(3) VS_SLOTS8(4) VS_SLOTS8(5) VS_SLOTS8(6)
+	virtual void a70(); virtual void a71(); virtual void a72(); virtual void a73(); virtual void a74(); virtual void a75(); virtual void a76();
+	virtual int GetFontTall(unsigned long font);	// slot 63
+};
+VGuiSurfaceView *sub_101ac8d0();
+
+struct HistoryLine
+{
+	int m_nType;
+	const char *m_pszText;
+};
+
+#define PCD_MAX(a, b) (((a) > (b)) ? (a) : (b))
+
+// TARGET: CHudDialog::sub_10053770
+int CHudDialog::sub_10053770(bool bDraw)
+{
+	ScopeTrace st("CHudDialog::PaintHistory", g_102de300);
+
+	int nLines = sub_10055650();
+	int y = (int)(5 * (sub_100cd0f0() * (1.0 / 768.0)));
+	if (m_flAlpha1ac > 1.0f && m_n184)
+	{
+		int x = (int)(36 * (sub_100cd100() * (1.0 / 1024.0)));
+		int nStart = PCD_MAX(0, m_n184 - m_n18c - nLines);
+		for (int i = 0; nStart + i < m_n184; i++)
+		{
+			if (i >= nLines)
+				break;
+			HistoryLine *pLine = &((HistoryLine *)m_n178)[nStart + i];
+			switch (pLine->m_nType)
+			{
+			case 0:
+				y += sub_101ac8d0()->GetFontTall(m_nFonts[0]) * 1.33;
+				if (bDraw)
+					g_pMatSystemSurface->vfunc12(m_nFonts[0], x, y, m_col5a70.c[0], m_col5a70.c[1], m_col5a70.c[2], (int)m_flAlpha1ac, pLine->m_pszText);
+				break;
+			case 1:
+				y += sub_101ac8d0()->GetFontTall(m_nFonts[1]) * 1.33;
+				if (bDraw)
+					g_pMatSystemSurface->vfunc12(m_nFonts[1], x, y, m_col5a74.c[0], m_col5a74.c[1], m_col5a74.c[2], (int)m_flAlpha1ac, pLine->m_pszText);
+				break;
+			case 2:
+				y += sub_101ac8d0()->GetFontTall(m_nFonts[0]) * 1.33;
+				if (bDraw)
+					g_pMatSystemSurface->vfunc12(m_nFonts[0], x, y, m_col5a78.c[0], m_col5a78.c[1], m_col5a78.c[2], (int)m_flAlpha1ac, pLine->m_pszText);
+				break;
+			case 3:
+				y += sub_101ac8d0()->GetFontTall(m_nFonts[1]) * 1.33;
+				if (bDraw)
+					g_pMatSystemSurface->vfunc12(m_nFonts[1], x, y, m_col5a7c.c[0], m_col5a7c.c[1], m_col5a7c.c[2], (int)m_flAlpha1ac, pLine->m_pszText);
+				break;
+			}
+		}
+	}
+	y += 30 * (sub_100cd0f0() * (1.0 / 768.0));
+	return y;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10053b50 size=0x11e
 #include "CHudDialog.h"
 #include "ScopeTrace.h"
