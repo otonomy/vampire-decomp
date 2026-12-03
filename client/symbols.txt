@@ -11171,6 +11171,7 @@
 0x101b4650 func   ?sub_101b4650@CUnknown101b4650@@QAEHXZ CUnknown101b4650::sub_101b4650
 0x101b4660 func   ??0EditablePanel@vgui2@@QAE@PAVPanel@1@PBD@Z vgui2::EditablePanel::EditablePanel
 0x101b46c0 func   ??_GEditablePanel@vgui2@@UAEPAXI@Z ??_GEditablePanel@vgui2@@UAEPAXI@Z
+0x101b46e0 func   ??0EditablePanel@vgui2@@QAE@PAVPanel@1@PBDH@Z vgui2::EditablePanel::EditablePanel
 0x101b4740 func   ??1EditablePanel@vgui2@@UAE@XZ vgui2::EditablePanel::~EditablePanel
 0x101b4780 func   ?vfunc10@EditablePanel@vgui2@@UAEXH@Z vgui2::EditablePanel::vfunc10
 0x101b47d0 func   ?vfunc11@EditablePanel@vgui2@@UAEXHH@Z vgui2::EditablePanel::vfunc11
