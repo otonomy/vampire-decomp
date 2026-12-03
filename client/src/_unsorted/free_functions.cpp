@@ -39439,6 +39439,166 @@ void sub_10066780(Vector &pos, int b, int c, float *col, bool flag) {
 }
 // END FUNCTION
 
+// FUNCTION: 0x10066af0 size=0x537
+#include "engineclient.h"
+#include "ConVar.h"
+
+extern "C" __declspec(dllimport) void Msg(const char *fmt, ...);
+extern "C" void *memmove(void *, const void *, unsigned int);
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);
+extern QAngle g_104d5190;
+extern ConVar g_103eeff0;
+
+struct MMParticleSys_10066af0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual bool vfunc10();
+	virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void vfunc14(int hSystem);
+	virtual bool vfunc15(int hSystem, float frametime, void *pOwner, int a, int b);
+	virtual void v16();
+	virtual void vfunc17(int hSystem);
+	virtual void vfunc18(const Vector *origin, const Vector *forward);
+	virtual void vfunc19(int a);
+	virtual void vfunc20();
+};
+extern MMParticleSys_10066af0 *g_104a581c;
+
+struct MMEntry_10066af0
+{
+	int m_unk00[0x44 / 4];
+	int m_hSystem;
+	int m_unk48[(0x64 - 0x48) / 4];
+};
+
+struct MMViewData_10066af0
+{
+	double m_d0;
+	int m_unk08[(0x60 - 0x08) / 4];
+};
+
+struct MainMenu_100664e0 { void sub_100664e0(); };
+struct MMObject { void sub_100665d0(int a); };
+
+struct MainMenu_10066af0
+{
+	char m_pad0000[0x184];
+	int m_nWide;
+	int m_nTall;
+	float m_flSpinRate;
+	int m_unk190;
+	char m_szName[0x2d8 - 0x194];
+	float m_flAlpha;
+	int m_unk2dc[(0x2ec - 0x2dc) / 4];
+	MMEntry_10066af0 *m_pEntries;
+	int m_unk2f0;
+	int m_unk2f4;
+	int m_nEntries;
+	int m_unk2fc[(0x318 - 0x2fc) / 4];
+	int m_unk318[(0x340 - 0x318) / 4];
+	float m_flFov;
+	int m_unk344[(0x350 - 0x344) / 4];
+	Vector m_vecOrigin;
+	int m_unk35c[(0x368 - 0x35c) / 4];
+	QAngle m_angView;
+	float m_flZNear;
+	float m_flZFar;
+	int m_unk37c[(0x384 - 0x37c) / 4];
+	Vector m_vecForward;
+	Vector m_vecRight;
+	Vector m_vecUp;
+	void sub_10066af0();
+};
+
+static inline void MM_SetupAngles_10066af0(QAngle &ang, Vector *f, Vector *r, Vector *u)
+{
+	ang.x = 0;
+	ang.z = 0;
+	sub_101090a0(ang, f, r, u);
+}
+
+void MainMenu_10066af0::sub_10066af0()
+{
+	float frametime = (engine->vfunc41(1));
+	render->vfunc15();
+	m_angView.y = (float)(engine->Time(1) * m_flSpinRate);
+	MM_SetupAngles_10066af0(m_angView, &m_vecForward, &m_vecRight, &m_vecUp);
+	materials->vfunc70(1);
+	materials->vfunc71();
+	materials->vfunc81();
+	materials->vfunc83((m_flFov), ((double)m_nWide / m_nTall), m_flZNear, m_flZFar);
+	materials->vfunc70(0);
+	materials->vfunc71();
+	materials->vfunc81();
+	materials->vfunc86(-90.0f, 1.0f, 0.0f, 0.0f);
+	materials->vfunc86(90.0f, 0.0f, 0.0f, 1.0f);
+	materials->vfunc86(m_angView.y, 0, 0.0f, 1.0f);
+	materials->vfunc87(-m_vecOrigin.x, -m_vecOrigin.y, -m_vecOrigin.z);
+	materials->vfunc56(0, 1, 0);
+	MMViewData_10066af0 view;
+	render->vfunc29(m_unk318, &view);
+	float a = m_flAlpha * (1.0f / 255.0f);
+	render->vfunc47(m_szName, a, a, a);
+	materials->vfunc70(1);
+	materials->vfunc72();
+	materials->vfunc70(0);
+	materials->vfunc72();
+
+	m_angView = g_104d5190;
+	sub_101090a0(m_angView, &m_vecForward, &m_vecRight, &m_vecUp);
+	materials->vfunc70(1);
+	materials->vfunc71();
+	materials->vfunc81();
+	materials->vfunc83(m_flFov, (double)m_nWide / m_nTall, m_flZNear, m_flZFar);
+	materials->vfunc70(0);
+	materials->vfunc71();
+	materials->vfunc81();
+	materials->vfunc86(-90.0f, 1.0f, 0.0f, 0.0f);
+	materials->vfunc86(90.0f, 0.0f, 0.0f, 1.0f);
+	materials->vfunc86(m_angView.y, 0.0f, 0.0f, 1.0f);
+	materials->vfunc87(-m_vecOrigin.x, -m_vecOrigin.y, -m_vecOrigin.z);
+
+	if (g_104a581c->vfunc10())
+	{
+		if (!m_nEntries || !m_pEntries[0].m_hSystem)
+			((MainMenu_100664e0 *)this)->sub_100664e0();
+		for (int i = 0; i < m_nEntries; )
+		{
+			MMEntry_10066af0 *pEntries = m_pEntries;
+			if (g_104a581c->vfunc15(pEntries[i].m_hSystem, frametime, this, 0, 0))
+			{
+				g_104a581c->vfunc14(m_pEntries[i].m_hSystem);
+				int nToMove = m_nEntries - i - 1;
+				if (nToMove > 0)
+					memmove(&m_pEntries[i], &m_pEntries[i + 1], nToMove * sizeof(MMEntry_10066af0));
+				m_nEntries--;
+			}
+			else
+				i++;
+		}
+		int n = m_nEntries;
+		if (n)
+		{
+			if (g_103eeff0.GetBool())
+				Msg("main menu rendering particles on frame %d\n", engine->vfunc44());
+			for (int j = 0; j < n; j++)
+				g_104a581c->vfunc17(m_pEntries[j].m_hSystem);
+			g_104a581c->vfunc18(&m_vecOrigin, &m_vecForward);
+			g_104a581c->vfunc19(0);
+			g_104a581c->vfunc20();
+		}
+	}
+	else
+		((MMObject *)this)->sub_100665d0(0);
+	materials->vfunc70(1);
+	materials->vfunc72();
+	materials->vfunc70(0);
+	materials->vfunc72();
+	render->vfunc16();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10067450 size=0xcd
 #include "CHUDSprite.h"
 
