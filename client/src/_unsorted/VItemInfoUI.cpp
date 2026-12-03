@@ -102,3 +102,13 @@ bool VItemInfoUI::vfunc9()
 	return CHudElement::sub_100f05b0() && m_b420;
 }
 // END FUNCTION
+
+// FUNCTION: 0x10186e80 size=0x8
+#include "VItemInfoUI.h"
+
+// The vtable of VItemInfoUI's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of VItemInfoUI::Think; VC6 writes it
+// with the class's vtables, which `new` in a function nothing calls emits here
+VItemInfoUI *pcd_emit_10186e80(const VItemInfoUI &other) { return new VItemInfoUI(other); }
+
+// TARGET: ?Think@VItemInfoUI@@WBA@AEXXZ
+// END FUNCTION
