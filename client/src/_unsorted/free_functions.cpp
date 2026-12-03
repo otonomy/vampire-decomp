@@ -343,7 +343,7 @@ struct CamShot
 	float m_fd8;
 	float m_fdc;
 	float m_fe0;
-	volatile float m_af_e4[3];
+	float m_af_e4[3];
 };
 
 float sub_100010b0(float a, float b)
@@ -362,7 +362,7 @@ float C_BaseCineCamera::sub_10001c80(int idx, float f, float d)
 		return fabs(f / sub_100010f0(m_f4a4, p->m_fd8, p->m_fdc, m_f4c4));
 	if ((float)fabs(f) <= r)
 		return sub_10001070(m_af4a8[idx], 0, p->m_fe0, d);
-	return sub_10001070(m_af4a8[idx], p->m_af_e4[idx], p->m_fe0, d);
+	return sub_10001070(m_af4a8[idx], (p->m_af_e4[idx]), p->m_fe0, d);
 }
 // END FUNCTION
 
