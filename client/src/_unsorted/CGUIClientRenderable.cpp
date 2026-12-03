@@ -1,6 +1,36 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10189af0 size=0xeb
+#include "CGUIClientRenderable.h"
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+
+// TARGET: ??0CGUIClientRenderable@@QAE@XZ
+CGUIClientRenderable::CGUIClientRenderable()
+{
+	m_hModelInstance = 0xffff;
+	m_vec14.Init();
+	m_ang20.Init();
+	m_pModel = 0;
+	m_unk08 = 0;
+	m_nSequence = 0;
+	m_unk40 = 0;
+	m_flCycle = 0;
+	m_pStudioHdr = 0;
+	m_unk6c = 0;
+	m_unk70 = 0;
+	m_flPlaybackRate = 1.0f;
+	memset(m_flEncodedController, 0, sizeof(m_flEncodedController));
+	memset(m_flPrevController, 0, sizeof(m_flPrevController));
+	m_unk18c = 0;
+	m_f190 = 0;
+	m_b3c = false;
+	memset(m_unk194, 0, sizeof(m_unk194) + sizeof(m_f1ac));
+}
+// END FUNCTION
+
 // FUNCTION: 0x10189c30 size=0x4
 #include "CGUIClientRenderable.h"
 char * CGUIClientRenderable::vfunc12()
