@@ -176678,6 +176678,206 @@ int sub_10173750()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101737c0 size=0x91b
+#include "CharEditPanel.h"
+#include "CharEditCharPanel.h"
+#include "CharEditInfoPanel.h"
+#include "CharEditEquipPanel.h"
+#include "QuestLogPanel.h"
+#include "CUnknown10248a50.h"
+#include "StatOwner2.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include "vgui2__TextEntry.h"
+
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+int sub_100cd0f0();
+int sub_100cd100();
+void sub_10174d90(const char *pszName);
+
+#define YRES(y) ((y) * ((float)sub_100cd0f0() / 768.0))
+#define XRES(x) ((x) * ((float)sub_100cd100() / 1024.0))
+
+struct ColorV { unsigned char c[4]; ColorV() {} };
+struct SchemeV
+{
+	virtual void s0(); virtual void s1(); virtual void s2();
+	virtual void *GetBorder(const char *);
+	virtual void s4(); virtual void s5();
+	virtual ColorV GetColor(const char *);
+};
+#define SLOTS10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
+	virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct FgColorPanelV
+{
+	SLOTS10(a) SLOTS10(b) SLOTS10(c) SLOTS10(d) SLOTS10(e)
+	virtual void f0();
+	virtual void SetFgColor(ColorV);
+};
+struct PlayerSlot51V
+{
+	SLOTS10(a) SLOTS10(b) SLOTS10(c) SLOTS10(d) SLOTS10(e)
+	virtual void f0();
+	virtual int vfunc51();
+};
+struct Slot6V
+{
+	virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
+	virtual void vfunc6();
+};
+extern Slot6V *g_10286860;
+extern vgui2::TextEntry *g_105fb120;
+
+struct CharModelPanelV : public vgui2::Panel
+{
+	void sub_1018b350(int);
+	void sub_1018bc30(const char *);
+	void sub_1018bc90(float, const Vector &);
+};
+struct CharEditPage1017d750
+{
+	CharEditPage1017d750 *sub_1017d750();
+};
+
+#define PANEL_AT(off) ((vgui2::Panel *)((char *)this + (off)))
+
+void CharEditPanel::sub_101737c0()
+{
+	engine->ClientCmd("hideconsole");
+	engine->ClientCmd("v_setpause");
+	m_bEe8 = 0;
+	Q_strncpy(m_szCfa, "music/Vampire_Theme.mp3", 0x80);
+	m_id7c = 1;
+	CUnknown10248a50 *kv = new CUnknown10248a50("CharEditor");
+	if (kv)
+	{
+		IFileSys *pFileSystem = (IFileSys *)filesystem;
+		if (kv->sub_10127c90("vdata/system/CharEditor.txt", pFileSystem, 0, 1))
+		{
+			Q_strncpy(m_szCfa, kv->sub_10128590("music", "music/Vampire_Theme.mp3"), 0x80);
+			float flVolume = m_id7c;
+			m_id7c = kv->sub_10128540("Music_Volume", flVolume);
+			if (m_id7c < 0.0)
+				m_id7c = 0;
+			else if (m_id7c > 1.0f)
+				m_id7c = 1;
+			kv->sub_10127c60();
+			::operator delete(kv);
+		}
+	}
+	enginesound->vfunc10(m_szCfa, m_id7c, 100, 0x2800, 0);
+	m_bCf8 = 1;
+
+	if (m_unk274)
+	{
+		m_iee0 = (int)new (calloc(1, 0xc8)) CharEditCharPanel();
+		vfunc146(m_iee0, (int)g_105f93c0.sub_1015f2f0("UITabStrs")->sub_1015ecd0(0));
+		PANEL_AT(0x408)->vfunc21(0);
+		int i;
+		for (i = 0; i < 5; i++)
+			m_p4c0[i]->vfunc21(0);
+		int x, y, w, h;
+		PANEL_AT(0x350)->sub_101a9980(&x, &y, &w, &h);
+		PANEL_AT(0x350)->sub_101a9950((int)XRES(514), y, w, h);
+		for (i = 0; i < 10; i++)
+		{
+			vgui2::Panel *p = m_p4d4[i];
+			p->sub_101a9980(&x, &y, &w, &h);
+			x = 551;
+			p->sub_101a9950((int)XRES(x + i * 18), y, w, h);
+		}
+		SchemeV *scheme = (SchemeV *)sub_101ac830();
+		void *border = scheme->GetBorder("ToolTipBorder");
+		g_105fb120->vfunc60(border);
+		g_105fb120->vfunc62(1);
+		g_105fb120->sub_101a9950((int)XRES(174), (int)YRES(20), (int)XRES(352), (int)YRES(37));
+		g_105fb120->vfunc134(1);
+		PANEL_AT(0x298)->vfunc21(1);
+		((FgColorPanelV *)PANEL_AT(0x298))->SetFgColor(scheme->GetColor("VReferencedText"));
+	}
+	else
+	{
+		PANEL_AT(0x408)->vfunc21(1);
+		int i;
+		for (i = 0; i < 5; i++)
+			m_p4c0[i]->vfunc21(1);
+		int x, y, w, h;
+		PANEL_AT(0x350)->sub_101a9980(&x, &y, &w, &h);
+		PANEL_AT(0x350)->sub_101a9950((int)XRES(464), y, w, h);
+		for (i = 0; i < 10; i++)
+		{
+			vgui2::Panel *p = m_p4d4[i];
+			p->sub_101a9980(&x, &y, &w, &h);
+			x = 501;
+			p->sub_101a9950((int)XRES(x + i * 18), y, w, h);
+		}
+		g_105fb120->sub_101a9950((int)XRES(74), (int)YRES(20), (int)XRES(352), (int)YRES(37));
+		g_105fb120->vfunc134(0);
+		PANEL_AT(0x298)->vfunc21(0);
+	}
+
+	CharEditPage1017d750 *page = (CharEditPage1017d750 *)calloc(1, 0x43c);
+	m_iedc = (int)(page ? page->sub_1017d750() : 0);
+	vfunc146(m_iedc, (int)g_105f93c0.sub_1015f2f0("UITabStrs")->sub_1015ecd0(1));
+	m_unk27c = 0;
+	if (!m_unk274)
+	{
+		m_iee4 = (int)new (calloc(1, 0xd0)) CharEditInfoPanel();
+		vfunc146(m_iee4, (int)g_105f93c0.sub_1015f2f0("UITabStrs")->sub_1015ecd0(2));
+		m_unk27c = (int)new (calloc(1, 0xc0dc)) QuestLogPanel();
+		vfunc146(m_unk27c, (int)g_105f93c0.sub_1015f2f0("UITabStrs")->sub_1015ecd0(3));
+		PANEL_AT(0x408)->vfunc21(1);
+		int i;
+		for (i = 0; i < 5; i++)
+			m_p4c0[i]->vfunc21(1);
+		int x, y, w, h;
+		PANEL_AT(0x350)->sub_101a9980(&x, &y, &w, &h);
+		PANEL_AT(0x350)->sub_101a9950((int)XRES(464), y, w, h);
+		for (i = 0; i < 10; i++)
+		{
+			vgui2::Panel *p = m_p4d4[i];
+			p->sub_101a9980(&x, &y, &w, &h);
+			x = 501;
+			p->sub_101a9950((int)XRES(x + i * 18), y, w, h);
+		}
+	}
+
+	bool bEquip = sub_10172ac0();
+	if (bEquip)
+	{
+		CharEditEquipPanel *pEquip = new (vgui2::Panel::operator new(0xec)) CharEditEquipPanel();
+		vfunc146((int)pEquip, (int)g_105f93c0.sub_1015f2f0("UITabStrs")->sub_1015ecd0(4));
+	}
+	sub_10172c50();
+
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (pPlayer)
+	{
+		((CharModelPanelV *)m_unk280)->sub_101a9950((int)XRES(550), (int)YRES(133), (int)XRES(474), (int)YRES(635));
+		((CharModelPanelV *)m_unk280)->sub_1018b350(((PlayerSlot51V *)pPlayer)->vfunc51());
+		((CharModelPanelV *)m_unk280)->sub_1018bc30("ACT_CHARSHEET_FIDGET");
+		Vector vOffset(32.0f, -20.0f, -190.0f);
+		((CharModelPanelV *)m_unk280)->sub_1018bc90(8.0f, vOffset);
+		((CharModelPanelV *)m_unk280)->vfunc21(1);
+	}
+	if (bEquip)
+	{
+		PANEL_AT(0x104)->vfunc21(1);
+		PANEL_AT(0x1bc)->vfunc21(1);
+	}
+	else
+	{
+		PANEL_AT(0x104)->vfunc21(0);
+		PANEL_AT(0x1bc)->vfunc21(0);
+	}
+	vfunc101();
+	if (g_10286860)
+		g_10286860->vfunc6();
+	if (m_unk274)
+		sub_10174d90("Help_Popup0");
+}
+// END FUNCTION
+
 // FUNCTION: 0x101740e0 size=0x286
 #include "CharEditPanel.h"
 #include "vgui2__TextEntry.h"
