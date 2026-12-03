@@ -7,6 +7,7 @@ class C_BaseEntity;
 class CBreakableSurfaceProxy : public CEntityMaterialProxy
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
+    CBreakableSurfaceProxy();	// 0x100b9b70
     virtual bool vfunc0(void*, void*);
     struct IMaterialVarX *m_BaseTextureVar;
     struct IMaterialVarX *m_EnvMapMaskVar;
