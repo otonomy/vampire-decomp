@@ -135199,6 +135199,58 @@ void * CUnknown10139d00::sub_10139d00(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10139d80 size=0xc4
+struct LocEntry_10139d80 { int m_unk0, m_unk4, m_unk8, m_unkc, m_unk10, m_unk14, m_unk18, m_unk1c, m_unk20, m_unk24; const char *m_psz; };
+LocEntry_10139d80 *sub_100cd0b0(const char *);
+extern char g_105e69a0[];
+// TARGET: sub_10139d80
+// the 2003 tree's CHudTextMessage::LocaliseTextString (cl_dll/text_message.cpp)
+char * __stdcall sub_10139d80(const char *msg, char *dst_buffer, int buffer_size)
+{
+	char *dst = dst_buffer;
+	for (char *src = (char *)msg; *src != 0 && buffer_size > 0; buffer_size--)
+	{
+		if (*src == '#')
+		{
+			// cut msg name out of string
+			char *wdst = g_105e69a0, *word_start = src;
+			for (++src; *src >= 'A' && *src <= 'z'; wdst++, src++)
+			{
+				*wdst = *src;
+			}
+			*wdst = 0;
+
+			// lookup msg name in titles.txt
+			LocEntry_10139d80 *clmsg = sub_100cd0b0(g_105e69a0);
+			if (!clmsg || !(clmsg->m_psz))
+			{
+				src = word_start;
+				*dst = *src;
+				dst++, src++;
+				continue;
+			}
+
+			// copy string into message over the msg name
+			for (char *wsrc = (char *)clmsg->m_psz; *wsrc != 0; wsrc++, dst++)
+			{
+				*dst = *wsrc;
+			}
+			*dst = 0;
+		}
+		else
+		{
+			*dst = *src;
+			dst++, src++;
+			*dst = 0;
+		}
+	}
+
+	// ensure null termination
+	dst_buffer[buffer_size - 1] = 0;
+	return dst_buffer;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10139e50 size=0x17
 namespace lifted {
 extern char g_105e6aa0;
