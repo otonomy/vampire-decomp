@@ -40,7 +40,7 @@ public:
 	virtual void vfunc13();
 	virtual int vfunc14();	// slot 14: the map version (CFPSPanel's "map: %s [ver: %d]")
 	virtual void vfunc15();
-	virtual void vfunc16();
+	virtual float vfunc16();
 	virtual void vfunc17();
 	virtual int vfunc18(int);	// slot 18
 	virtual int vfunc19(int, const Vector &);	// slot 19; seen as GetPointContents 1
@@ -69,7 +69,7 @@ public:
 	virtual float vfunc42();	// slot 42
 	virtual void vfunc43(float);	// slot 43: C_BasePlayer::OnDataChanged hands it 1 / +0x1078 (0.2f when dead)
 	virtual int vfunc44();	// slot 44; seen as FrameCount 1
-	virtual void vfunc45();
+	virtual void *vfunc45(int);
 	virtual int vfunc46();	// slot 46; seen as GetX 1; shapes differ
 	virtual int vfunc47();	// slot 47; seen as GetY 1
 	virtual void vfunc48();
@@ -158,7 +158,7 @@ public:
 	virtual void vfunc6();
 	virtual void vfunc7();
 	virtual void vfunc8(const Vector &);	// slot 8; seen as SetViewTarget 1
-	virtual void vfunc9();
+	virtual void vfunc9(const float *, int);
 	virtual void vfunc10();
 	virtual void vfunc11();
 	virtual int vfunc12(const char *);	// slot 12; seen as GetModelIndex 1
