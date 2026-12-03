@@ -34,6 +34,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc31();
 	virtual int vfunc32(int, int);
 	virtual void vfunc33(int *, int *, int);
-	virtual void vfunc34();
+	virtual void vfunc34(int *wide, int *tall, const unsigned short *text);	// the size of text wrapped to the image's width (101ba420)
 };
 }
