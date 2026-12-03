@@ -7151,6 +7151,7 @@
 0x10112250 func   ?sub_10112250@@YAXPAUE101b6b60@@PBU1@@Z sub_10112250
 0x10112270 func   ?sub_10112270@CUtlRBTree16@@QAEGXZ CUtlRBTree16::sub_10112270
 0x10112390 func   ?sub_10112390@CUtlRBTree16@@QAEXGG_N@Z CUtlRBTree16::sub_10112390
+0x10112720 func   ?Links@?$CUtlRBTree@UElem_t@?$CPanelDict@PAX@@G@@QBEABULinks_t@1@G@Z CUtlRBTree<CPanelDict<void *>::Elem_t,unsigned short>::Links
 0x10112720 func   ?sub_10112720@CUtlRBTree16@@QBEABULinks_t@1@G@Z CUtlRBTree16::sub_10112720
 0x10112780 func   ?sub_10112780@CUtlRBTree20@@QBE_NG@Z CUtlRBTree20::sub_10112780
 0x10112840 func   ?Links@?$CUtlRBTree@UElem_t@?$CPanelDict@UMetaClassDict_t@@@@G@@QBEABULinks_t@1@G@Z CUtlRBTree<CPanelDict<MetaClassDict_t>::Elem_t,unsigned short>::Links
