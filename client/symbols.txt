@@ -3206,6 +3206,7 @@
 0x10056b60 func   ?vfunc114@CHudInfoBar@@UAEHHHH@Z CHudInfoBar::vfunc114
 0x10056bc0 func   ?sub_10056bc0@CHudInfoBar@@QAEHHHPBD@Z CHudInfoBar::sub_10056bc0
 0x10056f00 func   ?sub_10056f00@@YGHH@Z sub_10056f00
+0x10056f30 func   ?sub_10056f30@CHudInfoBar@@QAEXH@Z CHudInfoBar::sub_10056f30
 0x10056fd0 func   ?sub_10056fd0@CHudInfoBar@@QAEXPAUInfoBarEntry_t@@HHPBD_N@Z CHudInfoBar::sub_10056fd0
 0x10057310 func   ?sub_10057310@CHudInfoBar@@QAEXH@Z CHudInfoBar::sub_10057310
 0x10057470 func   ?sub_10057470@@YIXPAUMem@@HH@Z sub_10057470

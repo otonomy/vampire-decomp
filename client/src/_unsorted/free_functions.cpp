@@ -34724,6 +34724,24 @@ int __stdcall sub_10056f00(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10056f30 size=0x99
+#define PCD_LPF_CTOR
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+#include "CHudInfoBar.h"
+int __stdcall sub_10056f00(int);
+// TARGET: CHudInfoBar::sub_10056f30
+void CHudInfoBar::sub_10056f30(int a)
+{
+	const char *sample = (const char *)sub_10056f00(a);
+	if (sample)
+	{
+		CLocalPlayerFilter filter;
+		enginesound->EmitSound(filter, -1, 0, sample, 1.0f, 0, 0x2800, 100, 0, 0, 1, 0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10056fd0 size=0x33c
 #include "CHudInfoBar.h"
 #include "StatOwner2.h"
