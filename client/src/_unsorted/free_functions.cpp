@@ -95912,6 +95912,280 @@ void Pix565::sub_100f8ec0(unsigned char *c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f8f20 size=0x3e4
+#include <malloc.h>
+#include "imageformat.h"
+
+struct CColor16V
+{
+	unsigned short r : 5;
+	unsigned short g : 5;
+	unsigned short b : 5;
+	unsigned short a : 1;
+
+	// out of line at 0x100f9310 where the inline budget ran out
+	inline void sub_100f9310(const unsigned char *p)
+	{
+		b = p[2] >> 3;
+		g = p[1] >> 3;
+		r = p[0] >> 3;
+		a = p[3] >> 7;
+	}
+};
+
+struct DXTColBlock
+{
+	unsigned short col0;
+	unsigned short col1;
+	unsigned char row[4];
+};
+
+struct Color565
+{
+	unsigned short nBlue : 5;
+	unsigned short nGreen : 6;
+	unsigned short nRed : 5;
+};
+
+struct Pixel1555_100fa860
+{
+	unsigned short b : 5;
+	unsigned short g : 5;
+	unsigned short r : 5;
+	unsigned short a : 1;
+};
+
+struct Color32_100fa860
+{
+	unsigned char r, g, b, a;
+};
+
+extern unsigned short g_104d1068[8];	// the block's 8 alpha values
+extern unsigned char g_104d1058[4][4];	// the block's 3-bit alpha indices
+extern Color32_100fa860 g_104d1658[4][4];	// the decoded 4x4 block
+
+// DXT5-style alpha block: two alpha endpoints, 16 3-bit indices; the decoded alpha's top bit goes into the
+// 1-bit alpha of a 4x4 block of A1R5G5B5 pixels (pitch in pixels)
+inline void sub_100fa860(Pixel1555_100fa860 *pDst, const unsigned char *pSrc, int nPitch)
+{
+	g_104d1068[0] = pSrc[0];
+	g_104d1068[1] = pSrc[1];
+	if (g_104d1068[0] > g_104d1068[1])
+	{
+		g_104d1068[2] = (6 * g_104d1068[0] + 1 * g_104d1068[1]) / 7;
+		g_104d1068[3] = (5 * g_104d1068[0] + 2 * g_104d1068[1]) / 7;
+		g_104d1068[4] = (4 * g_104d1068[0] + 3 * g_104d1068[1]) / 7;
+		g_104d1068[5] = (3 * g_104d1068[0] + 4 * g_104d1068[1]) / 7;
+		g_104d1068[6] = (2 * g_104d1068[0] + 5 * g_104d1068[1]) / 7;
+		g_104d1068[7] = (1 * g_104d1068[0] + 6 * g_104d1068[1]) / 7;
+	}
+	else
+	{
+		g_104d1068[2] = (4 * g_104d1068[0] + 1 * g_104d1068[1]) / 5;
+		g_104d1068[3] = (3 * g_104d1068[0] + 2 * g_104d1068[1]) / 5;
+		g_104d1068[4] = (2 * g_104d1068[0] + 3 * g_104d1068[1]) / 5;
+		g_104d1068[5] = (1 * g_104d1068[0] + 4 * g_104d1068[1]) / 5;
+		g_104d1068[6] = 0;
+		g_104d1068[7] = 255;
+	}
+
+	unsigned int bits = *(const unsigned int *)&pSrc[2];
+	g_104d1058[0][0] = bits & 7; bits >>= 3;
+	g_104d1058[0][1] = bits & 7; bits >>= 3;
+	g_104d1058[0][2] = bits & 7; bits >>= 3;
+	g_104d1058[0][3] = bits & 7; bits >>= 3;
+	g_104d1058[1][0] = bits & 7; bits >>= 3;
+	g_104d1058[1][1] = bits & 7; bits >>= 3;
+	g_104d1058[1][2] = bits & 7; bits >>= 3;
+	g_104d1058[1][3] = bits & 7;
+	bits = *(const unsigned int *)&pSrc[5];
+	g_104d1058[2][0] = bits & 7; bits >>= 3;
+	g_104d1058[2][1] = bits & 7; bits >>= 3;
+	g_104d1058[2][2] = bits & 7; bits >>= 3;
+	g_104d1058[2][3] = bits & 7; bits >>= 3;
+	g_104d1058[3][0] = bits & 7; bits >>= 3;
+	g_104d1058[3][1] = bits & 7; bits >>= 3;
+	g_104d1058[3][2] = bits & 7; bits >>= 3;
+	g_104d1058[3][3] = bits & 7;
+
+	int x, y;
+	for (y = 0; y < 4; y++)
+		for (x = 0; x < 4; x++)
+			g_104d1658[y][x].a = (unsigned char)g_104d1068[g_104d1058[y][x]];
+
+	for (y = 0; y < 4; y++)
+	{
+		for (x = 0; x < 4; x++)
+		{
+			pDst->a = g_104d1658[y][x].a >> 7;
+			pDst++;
+		}
+		pDst += nPitch - 4;
+	}
+}
+
+static inline void GetColorBlockColors(const DXTColBlock *pBlock, BGRA8888_t *col_0, BGRA8888_t *col_1, BGRA8888_t *col_2, BGRA8888_t *col_3, unsigned short &wrd)
+{
+	const Color565 *pCol;
+
+	pCol = (const Color565 *)&(pBlock->col0);
+	col_0->a = 0xff;
+	col_0->r = pCol->nRed;
+	col_0->r <<= 3;
+	col_0->g = pCol->nGreen;
+	col_0->g <<= 2;
+	col_0->b = pCol->nBlue;
+	col_0->b <<= 3;
+
+	pCol = (const Color565 *)&(pBlock->col1);
+	col_1->a = 0xff;
+	col_1->r = pCol->nRed;
+	col_1->r <<= 3;
+	col_1->g = pCol->nGreen;
+	col_1->g <<= 2;
+	col_1->b = pCol->nBlue;
+	col_1->b <<= 3;
+
+	if (pBlock->col0 > pBlock->col1)
+	{
+		wrd = ((unsigned short)col_0->r * 2 + (unsigned short)col_1->r) / 3;
+		col_2->r = (unsigned char)wrd;
+		wrd = ((unsigned short)col_0->g * 2 + (unsigned short)col_1->g) / 3;
+		col_2->g = (unsigned char)wrd;
+		wrd = ((unsigned short)col_0->b * 2 + (unsigned short)col_1->b) / 3;
+		col_2->b = (unsigned char)wrd;
+		col_2->a = 0xff;
+
+		wrd = ((unsigned short)col_0->r + (unsigned short)col_1->r * 2) / 3;
+		col_3->r = (unsigned char)wrd;
+		wrd = ((unsigned short)col_0->g + (unsigned short)col_1->g * 2) / 3;
+		col_3->g = (unsigned char)wrd;
+		wrd = ((unsigned short)col_0->b + (unsigned short)col_1->b * 2) / 3;
+		col_3->b = (unsigned char)wrd;
+		col_3->a = 0xff;
+	}
+	else
+	{
+		wrd = ((unsigned short)col_0->r + (unsigned short)col_1->r) / 2;
+		col_2->r = (unsigned char)wrd;
+		wrd = ((unsigned short)col_0->g + (unsigned short)col_1->g) / 2;
+		col_2->g = (unsigned char)wrd;
+		wrd = ((unsigned short)col_0->b + (unsigned short)col_1->b) / 2;
+		col_2->b = (unsigned char)wrd;
+		col_2->a = 0xff;
+
+		col_3->r = 0x00;
+		col_3->g = 0xff;
+		col_3->b = 0xff;
+		col_3->a = 0x00;
+	}
+}
+
+template <class CDestPixel>
+static inline void DecodeColorBlock(CDestPixel *pOutBuffer, const DXTColBlock *pColorBlock, int width,
+	BGRA8888_t *col_0, BGRA8888_t *col_1, BGRA8888_t *col_2, BGRA8888_t *col_3)
+{
+	unsigned int bits;
+	int r, n;
+
+	const unsigned int masks[] = { 3, 12, 3 << 4, 3 << 6 };
+	const int shift[] = { 0, 2, 4, 6 };
+
+	for (r = 0; r < 4; r++, pOutBuffer += width - 4)
+	{
+		for (n = 0; n < 4; n++)
+		{
+			bits = pColorBlock->row[r] & masks[n];
+			bits >>= shift[n];
+
+			switch (bits)
+			{
+			case 0:
+				pOutBuffer->sub_100f9310((const unsigned char *)col_0);
+				pOutBuffer++;
+				break;
+			case 1:
+				pOutBuffer->sub_100f9310((const unsigned char *)col_1);
+				pOutBuffer++;
+				break;
+			case 2:
+				pOutBuffer->sub_100f9310((const unsigned char *)col_2);
+				pOutBuffer++;
+				break;
+			case 3:
+				pOutBuffer->sub_100f9310((const unsigned char *)col_3);
+				pOutBuffer++;
+				break;
+			default:
+				pOutBuffer++;
+				break;
+			}
+		}
+	}
+}
+
+// TARGET: sub_100f8f20
+void sub_100f8f20(const unsigned char *src, CColor16V *dst, int width, int height)
+{
+	int realWidth = 0;
+	int realHeight = 0;
+	CColor16V *realDst = 0;
+
+	if (width < 4 || height < 4)
+	{
+		realWidth = width;
+		realHeight = height;
+		realDst = dst;
+		width = (width + 3) & ~3;
+		height = (height + 3) & ~3;
+		dst = (CColor16V *)_alloca(width * height * sizeof(CColor16V));
+	}
+
+	int xblocks, yblocks;
+	xblocks = width >> 2;
+	yblocks = height >> 2;
+
+	CColor16V *pDstScan = dst;
+	unsigned long *pSrcScan = (unsigned long *)src;
+
+	const DXTColBlock *pBlock;
+	const DXTColBlock *pAlphaBlock;
+
+	BGRA8888_t col_0, col_1, col_2, col_3;
+	unsigned short wrd;
+
+	int i, j;
+
+	for (j = 0; j < yblocks; j++)
+	{
+		pBlock = (const DXTColBlock *)((unsigned int)pSrcScan + j * xblocks * 16);
+
+		for (i = 0; i < xblocks; i++, pBlock++)
+		{
+			pAlphaBlock = pBlock;
+			pBlock++;
+
+			GetColorBlockColors(pBlock, &col_0, &col_1, &col_2, &col_3, wrd);
+
+			CColor16V *pImPos = (CColor16V *)&pDstScan[i * 4 + j * 4 * width];
+
+			DecodeColorBlock(pImPos, pBlock, width, &col_0, &col_1, &col_2, &col_3);
+
+			sub_100fa860((Pixel1555_100fa860 *)pImPos, (const unsigned char *)pAlphaBlock, width);
+		}
+	}
+
+	if (realDst)
+	{
+		for (int y = 0; y < realHeight; y++)
+		{
+			for (int x = 0; x < realWidth; x++)
+				realDst[y * realWidth + x] = dst[y * width + x];
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f9310 size=0x68
 struct CColor16V
 {
