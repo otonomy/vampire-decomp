@@ -32,19 +32,13 @@ int C_BaseParticleEntity::vfunc17()
 // END FUNCTION
 
 // FUNCTION: 0x1007f4f0 size=0x3f
-#include "C_BaseEntity.h"
-#include "CParticleEffectBinding.h"
-extern int vt_101e5584[];
-C_BaseEntity *__fastcall sub_1007f4f0(C_BaseEntity *self, int edx, unsigned flags)
-{
-	((CParticleEffectBinding *)((char *)self + 0x414))->~CParticleEffectBinding();
-	int **ip = self ? (int **)((char *)self + 0x410) : 0;
-	*ip = vt_101e5584;
-	self->C_BaseEntity::~C_BaseEntity();
-	if (flags & 1)
-		C_BaseEntity::operator delete(self);
-	return self;
-}
+#include "C_BaseParticleEntity.h"
+
+// VC6 writes C_BaseParticleEntity's scalar deleting destructor where it emits the class's vtable; `new` in a function
+// nothing calls makes it emit both here
+C_BaseParticleEntity *pcd_emit_1007f4f0(const C_BaseParticleEntity &other) { return new C_BaseParticleEntity(other); }
+
+// TARGET: ??_GC_BaseParticleEntity@@UAEPAXI@Z
 // END FUNCTION
 
 // FUNCTION: 0x1007f530 size=0x1
