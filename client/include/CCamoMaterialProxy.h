@@ -2,6 +2,7 @@
 // declared: its bases, its destructor, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22)
 // the destructor is slot 3 of its vtable; the virtual functions before it are not declared yet
 #pragma once
+#include "Vector.h"
 #include "IMaterialProxy.h"
 #include "CCamoTextureRegen.h"
 struct cache_user_t { void *data; };	// datacache (the SDK's cache_user_t)
@@ -11,6 +12,11 @@ class CCamoMaterialProxy : public IMaterialProxy
 public:
 	CCamoMaterialProxy();
 	virtual ~CCamoMaterialProxy();
+	// the SDK's GetColors (0x100cabe0)
+	void sub_100cabe0(Vector &diffuseColor, Vector &baseColor, int index,
+		const Vector &boxMin, const Vector &boxExtents,
+		const Vector &forward, const Vector &right, const Vector &up,
+		const Vector &entityPosition);
 	unsigned char *m_pCamoPatternImage;	// 0x004
 	void *m_pMaterial;	// 0x008 IMaterial *
 	void *m_pCamoTextureVar;	// 0x00c IMaterialVar *
