@@ -595,6 +595,142 @@ usedown:
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e9ea0 size=0x3a1
+#include "CGameMovement.h"
+#include "C_BaseEntity.h"
+#include "CGlobalVarsBase.h"
+
+struct GMMoveData
+{
+    char m_pad0[0x24];
+    int m_nButtons;	// 0x24
+    int m_nOldButtons;	// 0x28
+    char m_pad2c[0x40 - 0x2c];
+    Vector m_vecVelocity;	// 0x40
+    char m_pad4c[0xbc - 0x4c];
+    float m_flBC;	// 0xbc
+    int m_nC0;	// 0xc0
+};
+
+struct GMPlayer
+{
+    char m_pad0[0x90];
+    int m_nWaterLevel;	// 0x90
+    char m_pad94[0x148 - 0x94];
+    Vector m_vecViewOffset;	// 0x148
+    Vector m_vecBaseVelocity;	// 0x154
+    char m_pad160[0x16f8 - 0x160];
+    bool m_b16f8;	// 0x16f8
+    bool m_b16f9;	// 0x16f9
+    char m_pad16fa[0x199c - 0x16fa];
+    float m_flWaterJumpTime;	// 0x199c
+};
+
+inline void VectorLerpI(const Vector& src1, const Vector& src2, vec_t t, Vector& dest )
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+#define MV ((GMMoveData *)m_pPlayer)
+#define PL ((GMPlayer *)m_pMove)
+#define PLENT ((C_BaseEntity *)m_pMove)
+
+void CGameMovement::vfunc12()
+{
+    if (!sub_100ec450())
+        sub_100e8170();
+
+    if (PL->m_flWaterJumpTime)
+    {
+        sub_100e85b0();
+        slot19(0, 0);
+        sub_100ec450();
+        return;
+    }
+
+    if (PL->m_nWaterLevel >= 2)
+    {
+        if (PL->m_nWaterLevel == 2)
+            sub_100e8210();
+        if (PL->m_nWaterLevel >= 3)
+            sub_100ec660(0);
+
+        if (MV->m_vecVelocity.z < 0 && PL->m_flWaterJumpTime)
+            PL->m_flWaterJumpTime = 0;
+
+        if (MV->m_nButtons & 2)
+            slot17();
+        else
+            MV->m_nOldButtons &= ~2;
+
+        sub_100e8660();
+        VectorSubtract(MV->m_vecVelocity, PL->m_vecBaseVelocity, MV->m_vecVelocity);
+        vfunc22();
+        if (PLENT->vfunc104())
+            MV->m_vecVelocity.z = 0;
+    }
+    else
+    {
+        if (MV->m_nButtons & 2)
+            slot17();
+        else
+            MV->m_nOldButtons &= ~2;
+
+        if (PLENT->vfunc104())
+        {
+            MV->m_vecVelocity.z = 0;
+            sub_100e8f10();
+        }
+
+        sub_100eb7a0();
+
+        if (PLENT->vfunc104())
+            vfunc11();
+        else
+            vfunc8();
+
+        vfunc22();
+        VectorSubtract(MV->m_vecVelocity, PL->m_vecBaseVelocity, MV->m_vecVelocity);
+        sub_100eb7a0();
+
+        if (!sub_100ec450())
+            sub_100e9390();
+
+        if (PLENT->vfunc104())
+            MV->m_vecVelocity.z = 0;
+
+        sub_100ecb40();
+    }
+
+    if (!PLENT->vfunc104() && !(PLENT->sub_100a2450() & 2))
+    {
+        if (MV->m_nC0 >= 8)
+        {
+            float flDuration = sub_100ee750();
+            float t = (MV->m_flBC - gpGlobals->curtime) / flDuration;
+            if (t > 0)
+            {
+                Vector a = *(Vector *)slot4(1, PL->m_b16f8);
+                Vector b = *(Vector *)slot4(0, PL->m_b16f8);
+                if (MV->m_nC0 == 8)
+                    a = 0.5f * (a + b);
+                Vector v;
+                VectorLerpI(b, a, t, v);
+                PL->m_vecViewOffset = v;
+            }
+        }
+        else if (!PL->m_b16f9)
+        {
+            PL->m_vecViewOffset = *(Vector *)slot4(0, PL->m_b16f8);
+        }
+    }
+
+    if ((m_field0c == 0 && PL->m_nWaterLevel != 0) || (m_field0c != 0 && PL->m_nWaterLevel == 0))
+        sub_100ea590();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100eaa70 size=0x77
 #include "CGameMovement.h"
 
