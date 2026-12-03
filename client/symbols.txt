@@ -9802,6 +9802,7 @@
 0x1016b560 func   ??0VBarterUI@@QAE@H@Z VBarterUI::VBarterUI
 0x1016b720 func   ??_GVBarterUI@@UAEPAXI@Z ??_GVBarterUI@@UAEPAXI@Z
 0x1016b740 func   ??1VBarterUI@@UAE@XZ VBarterUI::~VBarterUI
+0x1016b790 func   ?sub_1016b790@VBarterUI@@QAEXXZ VBarterUI::sub_1016b790
 0x1016cd90 func   ?vfunc164@VBarterButton@@UAEHHHHH@Z VBarterButton::vfunc164
 0x1016cda0 func   ??_GVBarterButton@@UAEPAXI@Z ??_GVBarterButton@@UAEPAXI@Z
 0x1016cdc0 func   ?sub_1016cdc0@VBarterUI@@QAEXXZ VBarterUI::sub_1016cdc0

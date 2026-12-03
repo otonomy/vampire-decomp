@@ -167558,6 +167558,336 @@ int CUnknown1016b1a0::sub_1016b1a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016b790 size=0x15f4
+#include "CGlobalVarsBase.h"
+#include "VBarterUI.h"
+#include "VBarterButton.h"
+#include "VBarterLabel.h"
+#include "CUnknown1016b120.h"
+#include "CHUDSprite.h"
+#include "CVStatInfo_t.h"
+#include "CHud.h"
+#include "StatOwner2.h"
+#include <stdio.h>
+
+// vgui2::Label slot 123 as this function calls it (two arguments; the header keeps 0x10061f60's three, see
+// the matched VBarterUI::sub_1016f3a0 which views it the same way)
+struct LabelSlot123
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual void v4();
+	virtual void v5();
+	virtual void v6();
+	virtual void v7();
+	virtual void v8();
+	virtual void v9();
+	virtual void v10();
+	virtual void v11();
+	virtual void v12();
+	virtual void v13();
+	virtual void v14();
+	virtual void v15();
+	virtual void v16();
+	virtual void v17();
+	virtual void v18();
+	virtual void v19();
+	virtual void v20();
+	virtual void v21();
+	virtual void v22();
+	virtual void v23();
+	virtual void v24();
+	virtual void v25();
+	virtual void v26();
+	virtual void v27();
+	virtual void v28();
+	virtual void v29();
+	virtual void v30();
+	virtual void v31();
+	virtual void v32();
+	virtual void v33();
+	virtual void v34();
+	virtual void v35();
+	virtual void v36();
+	virtual void v37();
+	virtual void v38();
+	virtual void v39();
+	virtual void v40();
+	virtual void v41();
+	virtual void v42();
+	virtual void v43();
+	virtual void v44();
+	virtual void v45();
+	virtual void v46();
+	virtual void v47();
+	virtual void v48();
+	virtual void v49();
+	virtual void v50();
+	virtual void v51();
+	virtual void v52();
+	virtual void v53();
+	virtual void v54();
+	virtual void v55();
+	virtual void v56();
+	virtual void v57();
+	virtual void v58();
+	virtual void v59();
+	virtual void v60();
+	virtual void v61();
+	virtual void v62();
+	virtual void v63();
+	virtual void v64();
+	virtual void v65();
+	virtual void v66();
+	virtual void v67();
+	virtual void v68();
+	virtual void v69();
+	virtual void v70();
+	virtual void v71();
+	virtual void v72();
+	virtual void v73();
+	virtual void v74();
+	virtual void v75();
+	virtual void v76();
+	virtual void v77();
+	virtual void v78();
+	virtual void v79();
+	virtual void v80();
+	virtual void v81();
+	virtual void v82();
+	virtual void v83();
+	virtual void v84();
+	virtual void v85();
+	virtual void v86();
+	virtual void v87();
+	virtual void v88();
+	virtual void v89();
+	virtual void v90();
+	virtual void v91();
+	virtual void v92();
+	virtual void v93();
+	virtual void v94();
+	virtual void v95();
+	virtual void v96();
+	virtual void v97();
+	virtual void v98();
+	virtual void v99();
+	virtual void v100();
+	virtual void v101();
+	virtual void v102();
+	virtual void v103();
+	virtual void v104();
+	virtual void v105();
+	virtual void v106();
+	virtual void v107();
+	virtual void v108();
+	virtual void v109();
+	virtual void v110();
+	virtual void v111();
+	virtual void v112();
+	virtual void v113();
+	virtual void v114();
+	virtual void v115();
+	virtual void v116();
+	virtual void v117();
+	virtual void v118();
+	virtual void v119();
+	virtual void v120();
+	virtual void v121();
+	virtual void v122();
+	virtual void vfunc123(int, void *);	// stand-in for vgui2::Label slot 123 (header: (int, int, int))
+};
+struct CUnknown1016b020 { void *sub_1016b020(int, int, int, int); };
+struct CUnknown1016ae10 { void *sub_1016ae10(int, int, int); };
+struct CatCycle1016ae10 { char pad[0xc0]; void *m_pUp; void *m_pDown; int m_nDir; };
+struct IScheme1016b790 { virtual void v0(); virtual void *GetImage(const char *, int); virtual void v2(); virtual void v3(); virtual int GetFont(int); };
+int sub_100cd0f0();
+int sub_100cd100();
+int sub_1018c870(const char *);
+extern char g_102de300[];
+
+#define YRES(v) ((double)(sub_100cd0f0() * (1.0 / 768.0)) * (v))
+#define XRES(v) ((double)(sub_100cd100() * (1.0 / 1024.0)) * (v))
+
+// TARGET: VBarterUI::sub_1016b790
+void VBarterUI::sub_1016b790()
+{
+	vgui2::Panel *parent = (vgui2::Panel *)((char *)this + 0x10);
+	char name[32];
+	int w, h;
+	parent->sub_101a9920(&w, &h);
+	IScheme1016b790 *scheme = (IScheme1016b790 *)parent->sub_101ac830();
+	*(CHUDSprite **)&m_p4dc = new CHUDSprite("interface/charactermaintenance/buttons", 0, 0, 0x200, 0x80, 0x200, 0x80);
+
+	sprintf(name, "ButtonFrame");
+	vgui2::Label *lbl = new vgui2::Label(parent, name, name);
+	m_p434 = lbl;
+	lbl->vfunc108(g_102de300);
+	lbl->vfunc63(0);
+	lbl->vfunc62(0);
+	lbl->sub_101a9950((int)XRES(254), (int)YRES(658), (int)XRES(512), (int)YRES(128));
+	lbl->vfunc46(0);
+	if (*(CHUDSprite **)&m_p4dc)
+	{
+		((LabelSlot123 *)lbl)->vfunc123(0, scheme->GetImage((const char *)((CVStatInfo_t *)*(CHUDSprite **)&m_p4dc)->sub_1005d750(), 0));
+		lbl->vfunc21(1);
+	}
+
+	VBarterButton *btn = new VBarterButton(parent, "ActionButton", "ActionButton");
+	m_p438 = btn;
+	btn->vfunc111(4);
+	btn->vfunc108("Action");
+	btn->sub_101a9950((int)XRES(301), (int)YRES(682), (int)XRES(136), (int)YRES(62));
+	btn->vfunc41((int)parent);
+	btn->vfunc118(scheme->GetFont(sub_1018c870("Copperplate")));
+	btn->vfunc162((int)"ActionClicked");
+	btn->vfunc152(0);
+	btn->vfunc49();
+
+	btn = new VBarterButton(parent, "DropButton", "DropButton");
+	m_p43c = btn;
+	btn->vfunc111(4);
+	btn->vfunc108("Drop");
+	btn->sub_101a9950((int)XRES(444), (int)YRES(682), (int)XRES(137), (int)YRES(62));
+	btn->vfunc41((int)parent);
+	btn->vfunc118(scheme->GetFont(sub_1018c870("Copperplate")));
+	btn->vfunc162((int)"DropClicked");
+	btn->vfunc152(0);
+	btn->vfunc49();
+
+	btn = new VBarterButton(parent, "ExitButton", "ExitButton");
+	m_p440 = btn;
+	btn->vfunc111(4);
+	btn->vfunc108(g_105f93c0.sub_1015f2f0("UIBarterStrs")->sub_1015ecd0(6));
+	btn->sub_101a9950((int)XRES(587), (int)YRES(682), (int)XRES(136), (int)YRES(62));
+	btn->vfunc41((int)parent);
+	btn->vfunc118(scheme->GetFont(sub_1018c870("Copperplate")));
+	btn->vfunc162((int)"ExitClicked");
+	btn->vfunc152(0);
+	btn->vfunc49();
+
+	int i;
+	for (i = 0; i < 0x18; i++)
+	{
+		VBarterSlot &slot = m_Slots1[i];
+		sprintf(name, "LeftBarterItm%d", i);
+		void *mem = vgui2::Panel::operator new(0xc8);
+		vgui2::Label *item = mem ? (vgui2::Label *)((CUnknown1016b120 *)mem)->sub_1016b120((int)parent, (int)name, (int)name, 0) : 0;
+		slot.a = item;
+		item->vfunc108(g_102de300);
+		item->vfunc63(0);
+		item->vfunc62(0);
+		item->sub_101a9950((int)((XRES(306) - XRES(100)) * 0.5), (int)(YRES(64) - YRES(64) + YRES(64) * i + YRES(100)), (int)XRES(128), (int)YRES(64));
+		((LabelSlot123 *)item)->vfunc123(0, scheme->GetImage("hud/inven_glock", 0));
+
+		sprintf(name, "LeftBarterItmFrm%d", i);
+		mem = vgui2::Panel::operator new(0xbc);
+		vgui2::Label *frame = mem ? (vgui2::Label *)((CUnknown1016b020 *)mem)->sub_1016b020((int)item, (int)name, (int)name, 0) : 0;
+		slot.b = frame;
+		frame->vfunc108(g_102de300);
+		frame->vfunc63(0);
+		frame->vfunc62(0);
+		frame->sub_101a9950((int)((XRES(306) - XRES(100)) * 0.5), (int)(YRES(64) * i + YRES(100)), (int)XRES(100), (int)YRES(64));
+		*(CHUDSprite **)((char *)frame + 0xb8) = new CHUDSprite("hud/itemframe", 0, 0, 0x64, 0x40, 0x80, 0x40);
+
+		sprintf(name, "LeftBarterTxt%d", i);
+		vgui2::Label *txt = new vgui2::Label(item, name, name);
+		slot.c = txt;
+		txt->vfunc108(g_102de300);
+		txt->vfunc111(8);
+		txt->vfunc118(scheme->GetFont(sub_1018c870("HudFont")));
+		txt->vfunc63(0);
+		txt->vfunc62(0);
+		txt->sub_101a9950((int)((XRES(306) - XRES(100)) * 0.5 + XRES(0)), (int)(YRES(64) - YRES(64) + YRES(64) * i + YRES(100) + YRES(0)), (int)XRES(95), (int)YRES(58));
+	}
+	for (i = 0; i < 0x20; i++)
+	{
+		VBarterSlot &slot = m_Slots2[i];
+		sprintf(name, "RightBarterItm%d", i);
+		void *mem = vgui2::Panel::operator new(0xc8);
+		vgui2::Label *item = mem ? (vgui2::Label *)((CUnknown1016b120 *)mem)->sub_1016b120((int)parent, (int)name, (int)name, 0) : 0;
+		slot.a = item;
+		item->vfunc108(g_102de300);
+		item->vfunc63(0);
+		item->vfunc62(0);
+		item->sub_101a9950((int)((XRES(1024) - XRES(306)) + (XRES(306) - XRES(100)) * 0.5), (int)(YRES(64) - YRES(64) + YRES(64) * i + YRES(100)), (int)XRES(128), (int)YRES(64));
+		((LabelSlot123 *)item)->vfunc123(0, scheme->GetImage("hud/inven_glock", 0));
+
+		sprintf(name, "RightBarterItmFrm%d", i);
+		mem = vgui2::Panel::operator new(0xbc);
+		vgui2::Label *frame = mem ? (vgui2::Label *)((CUnknown1016b020 *)mem)->sub_1016b020((int)item, (int)name, (int)name, 0) : 0;
+		slot.b = frame;
+		frame->vfunc108(g_102de300);
+		frame->vfunc63(0);
+		frame->vfunc62(0);
+		frame->sub_101a9950((int)((XRES(1024) - XRES(306)) + (XRES(306) - XRES(100)) * 0.5), (int)(YRES(64) * i + YRES(100)), (int)XRES(100), (int)YRES(64));
+		*(CHUDSprite **)((char *)frame + 0xb8) = new CHUDSprite("hud/itemframe", 0, 0, 0x64, 0x40, 0x80, 0x40);
+
+		sprintf(name, "RightBarterTxt%d", i);
+		vgui2::Label *txt = new vgui2::Label(item, name, name);
+		slot.c = txt;
+		txt->vfunc108(g_102de300);
+		txt->vfunc111(8);
+		txt->vfunc118(scheme->GetFont(sub_1018c870("HudFont")));
+		txt->vfunc117(1);
+		txt->vfunc63(0);
+		txt->vfunc62(0);
+		txt->sub_101a9950((int)((XRES(1024) - XRES(306)) + (XRES(306) - XRES(100)) * 0.5 + XRES(0)), (int)(YRES(64) - YRES(64) + YRES(64) * i + YRES(100) + YRES(0)), (int)XRES(95), (int)YRES(58));
+	}
+
+	sprintf(name, "NPCLabel");
+	lbl = new vgui2::Label(parent, name, name);
+	m_p430 = lbl;
+	lbl->vfunc108(g_102de300);
+	lbl->vfunc63(0);
+	lbl->vfunc62(0);
+	lbl->sub_101a9950((int)((XRES(1024) - XRES(306)) + (XRES(306) - XRES(100)) * 0.5), (int)YRES(0), (int)XRES(100), (int)YRES(100));
+	lbl->vfunc21(0);
+
+	sprintf(name, "CategoryLabel");
+	lbl = new vgui2::Label(parent, name, name);
+	m_p42c = lbl;
+	lbl->vfunc108(g_102de300);
+	lbl->vfunc63(0);
+	lbl->vfunc62(0);
+	lbl->sub_101a9950((int)((XRES(306) - XRES(100)) * 0.5), (int)YRES(0), (int)XRES(100), (int)YRES(100));
+	lbl->vfunc21(0);
+
+	sprintf(name, "CategoryLeft");
+	void *mem = vgui2::Panel::operator new(0xcc);
+	vgui2::Label *cat = mem ? (vgui2::Label *)((CUnknown1016ae10 *)mem)->sub_1016ae10((int)parent, (int)name, (int)name) : 0;
+	m_p444 = cat;
+	cat->vfunc108(g_102de300);
+	cat->vfunc63(0);
+	cat->vfunc62(0);
+	cat->sub_101a9950((int)(((XRES(306) - XRES(100)) * 0.5) - XRES(64)), (int)YRES(16), (int)XRES(64), (int)YRES(64));
+	void *down = gHUD.GetIcon("CatCycle_Left_Down");
+	((CatCycle1016ae10 *)cat)->m_pUp = gHUD.GetIcon("CatCycle_Left_Up");
+	((CatCycle1016ae10 *)cat)->m_pDown = down;
+	cat->vfunc21(1);
+	((CatCycle1016ae10 *)cat)->m_nDir = 0;
+
+	sprintf(name, "CategoryRight");
+	mem = vgui2::Panel::operator new(0xcc);
+	cat = mem ? (vgui2::Label *)((CUnknown1016ae10 *)mem)->sub_1016ae10((int)parent, (int)name, (int)name) : 0;
+	m_p448 = cat;
+	cat->vfunc108(g_102de300);
+	cat->vfunc63(0);
+	cat->vfunc62(0);
+	cat->sub_101a9950((int)(((XRES(306) - XRES(100)) * 0.5) + XRES(100)), (int)YRES(16), (int)XRES(64), (int)YRES(64));
+	down = gHUD.GetIcon("CatCycle_Right_Down");
+	((CatCycle1016ae10 *)cat)->m_pUp = gHUD.GetIcon("CatCycle_Right_Up");
+	((CatCycle1016ae10 *)cat)->m_pDown = down;
+	cat->vfunc21(1);
+	((CatCycle1016ae10 *)cat)->m_nDir = 1;
+
+	sub_1016f5f0(0, 0);
+	parent->vfunc57(1, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016cdc0 size=0x165
 #include "VBarterUI.h"
 // TARGET: VBarterUI::sub_1016cdc0
