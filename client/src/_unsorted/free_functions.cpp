@@ -71515,7 +71515,13 @@ struct IViewRender14 {
 	virtual ViewRet *v14();
 };
 extern IViewRender14 *g_102d43d8;
-extern int (*g_101e31a4)(int nMin, int nMax);
+extern "C" __declspec(dllimport) int RandomInt(int nMin, int nMax);
+
+struct Short2_100b2950
+{
+	short x, y;
+	Short2_100b2950 &operator=(const Short2_100b2950 &o) { *(int *)this = *(const int *)&o; return *this; }
+};
 
 struct Particle {
 	float m_fl0, m_fl4, m_fl8;
@@ -71525,35 +71531,28 @@ struct Particle {
 	int m_unk20;
 	int m_unk24;
 	int m_unk28;
-	union { int i; short s[2]; } m_ang;
+	Short2_100b2950 m_ang;
 };
 
 // TARGET: sub_100b2950
 void sub_100b2950(Vector *out, int a2, int a3, Particle *pDest, bool bFlag, int a6, char *pSrc)
 {
+	Short2_100b2950 c;
 	if (bFlag)
 	{
-		struct TwoShorts { short lo; short hi; };
-		TwoShorts r;
-		int (*rnd)(int, int) = g_101e31a4;
-		r.lo = (short)rnd(-99, 99);
-		r.hi = (short)rnd(-99, 99);
-		pDest->m_ang.i = *(int *)&r;
-		pDest->m_fl0 = *(float *)(pSrc + 0x42c) * pDest->m_fl0;
-		pDest->m_fl4 = *(float *)(pSrc + 0x430) * pDest->m_fl4;
-		pDest->m_fl8 = *(float *)(pSrc + 0x434) * pDest->m_fl8;
-		pDest->m_fl10 = *(float *)(pSrc + 0x438) * pDest->m_fl10;
+		c.x = RandomInt(-99, 99);
+		c.y = RandomInt(-99, 99);
+		pDest->m_ang = c;
+		pDest->m_fl0 *= *(float *)(pSrc + 0x42c);
+		pDest->m_fl4 *= *(float *)(pSrc + 0x430);
+		pDest->m_fl8 *= *(float *)(pSrc + 0x434);
+		pDest->m_fl10 *= *(float *)(pSrc + 0x438);
 		pDest->m_unk28 = *(int *)(pSrc + 0x428);
 		pDest->m_unk20 = *(int *)(pSrc + 0x43c);
 	}
-	short ang[2];
-	*(volatile int *)ang = *(int *)((char *)pDest + 0x2c);
+	c = pDest->m_ang;
 	ViewRet *v = g_102d43d8->v14();
-	Vector vec;
-	vec.x = v->f64 + v->f64;
-	vec.y = (float)ang[1] * 0.01f;
-	vec.z = ((float)ang[0] * 0.01f) * v->f34;
-	*out = vec;
+	*out = Vector(v->f64 * 2.0f, c.y * 0.01f, v->f34 * (c.x * 0.01f));
 }
 // END FUNCTION
 
