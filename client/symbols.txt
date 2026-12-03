@@ -5380,6 +5380,7 @@
 0x100c8060 func   ?sub_100c8060@C_BaseTerminal@@QAEXH@Z C_BaseTerminal::sub_100c8060
 0x100c8210 func   ?sub_100c8210@C_BaseTerminal@@QAEXH@Z C_BaseTerminal::sub_100c8210
 0x100c82e0 func   ?sub_100c82e0@C_BaseTerminal@@QAEXXZ C_BaseTerminal::sub_100c82e0
+0x100c83a0 func   ?ReceiveMessage@C_BaseTerminal@@UAEXHAAVbf_read@@@Z C_BaseTerminal::ReceiveMessage
 0x100c84c0 func   ??0CTextConsoleRegenerator@@QAE@PAVC_BaseTerminal@@@Z CTextConsoleRegenerator::CTextConsoleRegenerator
 0x100c84c0 func   ?sub_100c84c0@CUnknown100c84c0@@QAEPAXH@Z CUnknown100c84c0::sub_100c84c0
 0x100c84e0 func   ?sub_100c84e0@@YIXPAUV_100c84e0@@HHHH@Z sub_100c84e0
