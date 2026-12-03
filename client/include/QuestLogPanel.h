@@ -20,7 +20,7 @@ public:
 	void sub_101898c0(struct QuestRecY *q, char *buf, int *len);	// formats one quest record into a text buffer and advances its length (does not use this)
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with QuestLogPanel's own function
-	virtual void vfunc3();
+	virtual void Think();
 	virtual int vfunc21(int);
 	virtual void vfunc78(int);
 	virtual void vfunc98();

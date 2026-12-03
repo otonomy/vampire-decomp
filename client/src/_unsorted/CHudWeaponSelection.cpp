@@ -201,7 +201,7 @@ struct CHudWpnSelView_101a78c0
 };
 
 // TARGET: ?vfunc6@CHudWeaponSelection@@UAEXXZ
-void CHudWeaponSelection::vfunc6()
+void CHudWeaponSelection::Think()
 {
 	CPlayer_101a78c0 *pPlayer = ((CPlayer_101a78c0 *)C_BasePlayer::GetLocalPlayer());
 	if (!pPlayer)

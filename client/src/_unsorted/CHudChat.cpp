@@ -88,7 +88,7 @@ void CHudChat::sub_100f1bb0()
 
 // FUNCTION: 0x100f1c40 size=0x1
 #include "CHudChat.h"
-void CHudChat::sub_100f1c40() {}
+void CHudChat::Think() {}
 // END FUNCTION
 
 // FUNCTION: 0x100f25b0 size=0x24

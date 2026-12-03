@@ -22,6 +22,7 @@ public:
 	char m_b420;
 	int m_n424;
 	virtual ~VItemInfoUI();
+	virtual void Think();	// slot 6 of CHudElement and slot 3 of vgui2::Panel: one function
 	virtual bool vfunc9();
 	void sub_10184ba0();
 	void sub_10184bc0(int a, char b, int c);

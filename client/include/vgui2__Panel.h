@@ -74,7 +74,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc0();
 	virtual void * vfunc1();
 	virtual void vfunc2();
-	virtual void vfunc3();
+	virtual void Think();	// slot 3: OnThink (slot 83), then the layout when visible (slot 22) and it is due (+0x30)
 	virtual void vfunc4();
 	virtual void vfunc5();
 	virtual int vfunc6();

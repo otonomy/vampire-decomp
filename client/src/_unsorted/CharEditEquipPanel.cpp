@@ -221,7 +221,7 @@ int CharEditEquipPanel::vfunc21(int a0)
 #include "engineclient.h"
 #include "CharEditEquipPanel.h"
 extern int g_104a0d50;
-void CharEditEquipPanel::vfunc3()
+void CharEditEquipPanel::Think()
 {
 	if (engine->IsInGame() && g_104a0d50)
 		sub_10179850();

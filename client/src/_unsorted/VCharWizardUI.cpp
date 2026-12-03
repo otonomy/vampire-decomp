@@ -92,7 +92,7 @@ void VCharWizardUI::vfunc2()
 
 // FUNCTION: 0x10174c30 size=0x1
 #include "VCharWizardUI.h"
-void VCharWizardUI::sub_10174c30() {}
+void VCharWizardUI::Think() {}
 // END FUNCTION
 
 // FUNCTION: 0x10174c60 size=0x1b

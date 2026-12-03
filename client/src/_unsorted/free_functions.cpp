@@ -94748,7 +94748,7 @@ void CHud::sub_100f28d0()
 			PanelV *p = (PanelV *)dynamic_cast<vgui2::Panel *>(ce);
 			if (p && !p->vfunc22())
 				p->vfunc21(1);
-			m_HudListMem[i]->vfunc6();
+			m_HudListMem[i]->Think();
 		} else {
 			m_HudListMem[i]->vfunc11(0);
 			CHudElement *ce = m_HudListMem[i];

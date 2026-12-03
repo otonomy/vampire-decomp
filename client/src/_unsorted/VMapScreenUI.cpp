@@ -92,7 +92,8 @@ void VMapScreenUI::vfunc2()
 // END FUNCTION
 
 // FUNCTION: 0x10187ad0 size=0x1
-void sub_10187ad0() {}
+#include "VMapScreenUI.h"
+void VMapScreenUI::Think() {}
 // END FUNCTION
 
 // FUNCTION: 0x10187af0 size=0x21

@@ -61,7 +61,7 @@ public:
 	static void operator delete(void *pMem) { free(pMem); }
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CharEditStatsPanel's own function
-	virtual void vfunc3();
+	virtual void Think();
 	virtual int vfunc21(int);
 	virtual void vfunc78(int);
 	virtual void vfunc98();

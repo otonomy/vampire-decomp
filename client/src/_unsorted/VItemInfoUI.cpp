@@ -91,7 +91,8 @@ void VItemInfoUI::sub_10186890()
 // END FUNCTION
 
 // FUNCTION: 0x101869a0 size=0x1
-void sub_101869a0() {}
+#include "VItemInfoUI.h"
+void VItemInfoUI::Think() {}
 // END FUNCTION
 
 // FUNCTION: 0x101869d0 size=0x21
