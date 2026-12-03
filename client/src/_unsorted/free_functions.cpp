@@ -176174,6 +176174,191 @@ void *CharEditStatsPanel::sub_101808d0(const char *str, int *pOut)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10180950 size=0x2ad
+#include "CharEditStatsPanel.h"
+#include "engineclient.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+struct StatInfo_10180950
+{
+	int sub_1015c1d0(void *player);
+	char m_pad[0x18];
+	const char *m_name;	// 0x18
+	char m_pad1c[0x104 - 0x1c];
+	int m_104;
+};
+struct StatInfoList_10180950 { StatInfo_10180950 *sub_1015cfe0(int stat); };
+struct StatButton_10180950 { void sub_1017d340(int bSelected); };
+struct StatEntry_10180950 { StatButton_10180950 *m_pButton; int m_pad[8]; };
+struct StatPage_10180950
+{
+	int sub_1017f870(int stat);
+	int m_0;
+	int m_4;
+	StatInfoList_10180950 *m_pInfos;	// 0x08
+	int *m_pBase;		// 0x0c
+	int *m_p10;		// 0x10
+	int *m_pMin;		// 0x14
+	int m_pad18[(0x3c - 0x18) / 4];
+	StatEntry_10180950 *m_pEntries;	// 0x3c
+};
+struct PointPool_10180950 { int m_0; int m_nValue; void sub_1017c720(); };
+struct HudElem_10180950 { char m_pad[0x274]; int m_274; };
+struct CHud_10180950 { HudElem_10180950 *sub_100f0ed0(const char *name); };
+extern CHud_10180950 g_104cfe38;
+
+struct StatsFields_10180950
+{
+	char m_pad[0x7c];
+	PointPool_10180950 m_pools[7];	// 0x7c
+	int m_iPool;		// 0xb4
+	int m_nCost;		// 0xb8
+	char m_padbc[0x1f0 - 0xbc];
+	StatButton_10180950 *m_pSelButton;	// 0x1f0
+	int m_1f4;
+	int m_1f8;
+	StatPage_10180950 *m_pSelPage;	// 0x1fc
+	int m_iSelStat;		// 0x200
+	char m_pad204[0x2e4 - 0x204];
+	int m_nPoints;		// 0x2e4
+};
+
+extern void *g_104a0d50;
+bool sub_101713e0();
+bool sub_1017f0d0(int a, int b);
+
+// same-unit copy of the matched callee 0x101808d0 (lever 48)
+#pragma auto_inline(off)
+class CUnknown101613a0
+{
+public:
+	void *sub_101613a0(char *);
+};
+
+struct ParsedStat
+{
+	int m_type;
+	int m_value;
+	int m_a;
+	int m_b;
+};
+
+void *CharEditStatsPanel::sub_101808d0(const char *str, int *pOut)
+{
+	ParsedStat local;
+	((CUnknown101613a0 *)&local)->sub_101613a0((char *)str + 2);
+	if (pOut)
+		*pOut = local.m_value;
+	switch (local.m_type)
+	{
+	case 0:
+		return (char *)this + 0xc0;
+	case 1:
+		return (char *)this + 0x10c;
+	case 2:
+		if (local.m_value < *(int *)((char *)this + 0x188))
+			return (char *)this + 0x158;
+		return (char *)this + 0x1a4;
+	}
+	return 0;
+}
+#pragma auto_inline(on)
+
+// TARGET: CharEditStatsPanel::sub_10180950
+void CharEditStatsPanel::sub_10180950(const char *text)
+{
+	StatsFields_10180950 *f = (StatsFields_10180950 *)this;
+	int value = atoi(text);
+	if (sub_101713e0())
+		f->m_nCost = 1;
+
+	void *pPlayer = g_104a0d50;
+	if (pPlayer)
+	{
+		int stat;
+		StatPage_10180950 *page = (StatPage_10180950 *)sub_101808d0(text, &stat);
+		if (page)
+		{
+			StatInfo_10180950 *info = page->m_pInfos->sub_1015cfe0(stat);
+			int flags = info->m_104;
+			if (sub_1017f0d0(flags, 1))
+				return;
+			if (f->m_pSelButton)
+				f->m_pSelButton->sub_1017d340(0);
+
+			int base = page->m_pBase[stat];
+			int other = f->m_pSelPage->m_p10[f->m_iSelStat];
+			int cur = base;
+			if (other >= base)
+				cur = other;
+
+			int idx = page->sub_1017f870(stat);
+			if (idx != -1)
+			{
+				f->m_pSelButton = page->m_pEntries[idx].m_pButton;
+				f->m_pSelPage = page;
+				f->m_iSelStat = stat;
+				f->m_pSelButton->sub_1017d340(1);
+				sub_10181f80();
+				if (sub_101713e0())
+					f->m_nCost = 1;
+			}
+
+			char cmd[80];
+			if (value > cur)
+			{
+				int maxv = f->m_pSelPage->m_pInfos->sub_1015cfe0(f->m_iSelStat)->sub_1015c1d0(pPlayer);
+				if (value > maxv && maxv <= cur)
+					return;
+				flags = info->m_104;
+				if (sub_1017f0d0(flags, 1))
+					return;
+				if (sub_101713e0())
+				{
+					int pool = f->m_iPool;
+					if (pool < 0)
+						return;
+					if (f->m_nCost > f->m_pools[pool].m_nValue)
+						return;
+					PointPool_10180950 &p = f->m_pools[pool];
+					p.m_nValue -= f->m_nCost;
+					p.sub_1017c720();
+					f->m_nPoints += f->m_nCost;
+				}
+				const char *const &name = page->m_pInfos->sub_1015cfe0(stat)->m_name;
+				sprintf(cmd, "vstats buy %s %d", name ? name : "", 1);
+			}
+			else
+			{
+				if (!g_104cfe38.sub_100f0ed0("CharEditPanel")->m_274)
+				{
+					if (value <= page->m_pMin[stat])
+						return;
+				}
+				if (sub_101713e0())
+				{
+					int pool = f->m_iPool;
+					if (pool < 0)
+						return;
+					int lvl = f->m_pSelPage->m_pBase[f->m_iSelStat];
+					if (lvl > 0 && lvl <= f->m_pSelPage->m_pMin[f->m_iSelStat])
+						return;
+					PointPool_10180950 &p = f->m_pools[pool];
+					p.m_nValue++;
+					p.sub_1017c720();
+					f->m_nPoints -= f->m_nCost;
+				}
+				const char *const &name = page->m_pInfos->sub_1015cfe0(stat)->m_name;
+				sprintf(cmd, "vstats sell %s %d", name ? name : "", 1);
+			}
+			engine->vfunc27(cmd, 1);
+		}
+	}
+	sub_1017f290();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10180c00 size=0x31
 struct SPan { char pad[0xc0]; char m_a[0x4c]; char m_b[0x4c]; char m_c[0x4c]; };
 extern SPan *g_105fb6e4;
