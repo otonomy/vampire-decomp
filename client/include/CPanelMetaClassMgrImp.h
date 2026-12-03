@@ -55,7 +55,7 @@ struct MetaClassDict_t
 class CPanelMetaClassMgrImp : public IPanelMetaClassMgr
 {
 public:
-	virtual void vfunc0();
+	virtual void vfunc0(const char *pFileName);	// LoadMetaClassDefinitionFile
 	virtual void vfunc1();
 	virtual vgui2::Panel *vfunc2(const char *pMetaClassName, int sortorder, void *pInitData, vgui2::Panel *pParent, const char *pChainName);
 	virtual void vfunc3();
