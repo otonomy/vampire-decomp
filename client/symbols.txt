@@ -7856,6 +7856,7 @@
 0x1012a790 func   ?vfunc6@CRestore@@UAEXPAX@Z CRestore::vfunc6
 0x1012a7d0 func   ?vfunc5@CRestore@@UAEXXZ CRestore::vfunc5
 0x1012a7f0 func   ?vfunc8@CRestore@@UAEXXZ CRestore::vfunc8
+0x1012a840 func   ?vfunc3@CRestore@@UAEHHHHHH@Z CRestore::vfunc3
 0x1012aa70 func   ?vfunc9@CRestore@@UAEXPAG@Z CRestore::vfunc9
 0x1012aaa0 func   ?vfunc13@CRestore@@UAEFXZ CRestore::vfunc13
 0x1012aac0 func   ?vfunc14@CRestore@@UAEHXZ CRestore::vfunc14
