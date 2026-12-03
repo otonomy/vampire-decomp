@@ -41939,6 +41939,150 @@ void MainMenu_10066af0::sub_10066af0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10067030 size=0x413
+#include "CVMainMenu.h"
+#include "CUnknown10248a50.h"
+#include "CKeyValuesX.h"
+#include "ConVar.h"
+#include "engineclient.h"
+#include "Vector.h"
+#include <string.h>
+#include <math.h>
+
+extern "C" __declspec(dllimport) void Msg(const char *pMsg, ...);
+__declspec(dllimport) void Q_strncpy(char *pDest, const char *pSrc, int maxLen);
+
+extern ConVar g_103eeff0;
+extern Vector g_104d4970;
+
+Vector sub_10028920(const char *pszString);
+void sub_10066720();
+void sub_10066780();
+void sub_10066900();
+
+// stand-ins for the header patch (header_patch.md)
+struct MMParticleEmitter_t
+{
+	char szName[0x40];
+	int m_unk40;
+	int m_unk44;
+	Vector origin;
+	Vector angles;
+	void (*pfnCreate)();
+};
+
+struct MMViewSetup_t
+{
+	int context;
+	int x;
+	int y;
+	int width;
+	int height;
+	bool clearColor;
+	bool clearDepth;
+	bool m_bUnk16;
+	bool m_bUnk17;
+	int m_unk18;
+	int m_unk1c;
+	int m_unk20;
+	int m_unk24;
+	float fov;
+	int m_unk2c;
+	float m_flTanHalfFov;
+	int m_unk34;
+	Vector origin;
+	int m_unk44;
+	int m_unk48;
+	int m_unk4c;
+	int m_unk50;
+	int m_unk54;
+	int m_unk58;
+	float zNear;
+	float zFar;
+	int m_unk64[(0x90 - 0x64) / 4];
+};
+
+struct V665d0 { void sub_100665d0(bool bPurge); };
+
+#define m_View (*(MMViewSetup_t *)&m_sub318)
+#define m_flCameraRotation (*(float *)&m_unk18c)
+#define m_szSkybox (m_unk194)
+#define m_szMusic (m_unk194 + 0x40)
+#define m_Emitters (*(CUtlVector<MMParticleEmitter_t> *)&m_vec2ec)
+
+static inline void InitEmitter(MMParticleEmitter_t &e, const char *pszName, void (*pfn)())
+{
+	memset(&e, 0, sizeof(e));
+	Q_strncpy(e.szName, pszName, 0x40);
+	e.pfnCreate = pfn;
+}
+
+// TARGET: CVMainMenu::sub_10067030
+void CVMainMenu::sub_10067030()
+{
+	CUnknown10248a50 *pKV = new CUnknown10248a50("MainMenuParticles");
+	if (!pKV)
+		return;
+
+	IFileSys *pFileSystem = (IFileSys *)filesystem;
+	if (pKV->sub_10127c90("resource/MainMenuParticles.txt", pFileSystem, 0, true))
+	{
+		((V665d0 *)this)->sub_100665d0(true);
+
+		if (g_103eeff0.GetInt())
+			Msg("Main menu loading parameters. \n");
+
+		m_flCameraRotation = pKV->sub_10128540("camera_rotation", 0);
+		engine->vfunc26(&m_n184, &m_n188);
+
+		memset(&m_View, 0, 0x94);
+		m_View.width = m_n184;
+		m_View.height = m_n184;
+		m_View.fov = pKV->sub_10128540("camera_fov", 45.0f);
+		m_View.zNear = pKV->sub_10128540("camera_near", 2.0f);
+		m_View.zFar = pKV->sub_10128540("camera_far", 4096.0f);
+		m_View.origin = g_104d4970;
+		m_View.width = m_n184;
+		m_View.height = m_n188;
+		m_View.clearColor = true;
+		m_View.clearDepth = true;
+		float flFovRad = m_View.fov * 0.017453292f;
+		m_View.m_flTanHalfFov = tan(flFovRad * 0.5f);
+
+		Q_strncpy(m_szSkybox, ((CKeyValuesX *)pKV)->sub_10128590("default_skybox", "holylight"), 0x40);
+		Q_strncpy(m_szMusic, ((CKeyValuesX *)pKV)->sub_10128590("music", "music/Vampire_Theme_Mono.wav"), 0x104);
+
+		MMParticleEmitter_t emitter;
+		for (CUnknown10248a50 *pParticle = pKV->sub_10128350("Particle", false); pParticle; pParticle = pParticle->sub_10128360())
+		{
+			const char *pszEmitter = ((CKeyValuesX *)pParticle)->sub_10128590("emitter", "");
+			if (pszEmitter && *pszEmitter)
+			{
+				memset(&emitter, 0, sizeof(emitter));
+				Q_strncpy(emitter.szName, pszEmitter, 0x40);
+				emitter.origin = sub_10028920(((CKeyValuesX *)pParticle)->sub_10128590("origin", "[0,0,0]"));
+				Vector angles = sub_10028920(((CKeyValuesX *)pParticle)->sub_10128590("angle", "[0,0,0]"));
+				emitter.angles = angles;
+				emitter.pfnCreate = sub_10066720;
+			}
+		}
+
+		InitEmitter(emitter, "MM_cursor_emitter", sub_10066780);
+		m_Emitters.AddToTail(emitter);
+
+		InitEmitter(emitter, "MM_menu_emitter", sub_10066900);
+		m_Emitters.AddToTail(emitter);
+
+		pKV->sub_10127c60();
+		::operator delete(pKV);
+		return;
+	}
+
+	pKV->sub_10127c60();
+	::operator delete(pKV);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10067450 size=0xcd
 #include "CHUDSprite.h"
 
