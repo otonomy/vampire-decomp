@@ -404,97 +404,189 @@ bool CClientLeafSystem::vfunc9(int i, int v)
 // END FUNCTION
 
 // FUNCTION: 0x100d2b50 size=0x1f4
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CClientLeafSystem.h"
-struct CCycleCount_ {
-	unsigned long m_lo, m_hi;
-	void Sample() { __asm { mov ecx, this
-		rdtsc
-		mov [ecx], eax
-		mov [ecx+4], edx } }
+__declspec(dllimport) void vtune( bool resume );
+
+class CCycleCount
+{
+public:
+	__int64 m_Int64;
+	CCycleCount &operator+=(const CCycleCount &other) { m_Int64 += other.m_Int64; return *this; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
 };
-struct Cyc {
-	unsigned __int64 m;
-	void SubFrom(Cyc &o) { m = o.m - m; }
-	void Accum(Cyc &o) { m += o.m; }
+
+class CFastTimer
+{
+public:
+	CCycleCount m_Duration;
+	void Start()
+	{
+		m_Duration.Sample();
+	}
+	void End()
+	{
+		CCycleCount cnt;
+		cnt.m_Int64 = 0;
+		cnt.Sample();
+		m_Duration.m_Int64 = cnt.m_Int64 - m_Duration.m_Int64;
+	}
+	const CCycleCount &GetDuration() const
+	{
+		return m_Duration;
+	}
 };
-struct VNode {
-	const char *m_pszName;
-	int m_u4;
-	Cyc m_CurTime;
-	int m_nRecursions;
-	int m_nCurFrameCalls;
-	Cyc m_TotalTime;
-	char m_pad[0x28];
-	VNode *m_pParent;
-	VNode *GetSubNode(const char *, int, const char *);
-	void EnterScope();
+
+class CVProfNode;
+
+class CVProfile
+{
+public:
+	bool m_bVTuneGroupEnabled;	// 0x0
+	int m_nVTuneGroupID;	// 0x4
+	int m_BudgetGroupStack[1024];	// 0x8
+	int m_nBudgetGroupStackPtr;	// 0x1008
+	int m_enabled;	// 0x100c
+	bool m_fAtRoot;	// 0x1010
+	CVProfNode *m_pCurNode;	// 0x1014
+	CVProfNode *m_pRoot;	// 0x1018
+
+	inline void EnterScope( const char *pszName, int detailLevel, const char *pBudgetGroupName );
+	inline void ExitScope();
+	inline void PushBudgetGroup( int id )
+	{
+		m_BudgetGroupStack[m_nBudgetGroupStackPtr] = id;
+		m_nBudgetGroupStackPtr++;
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr - 2] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( true );
+	}
+	inline void PopBudgetGroup()
+	{
+		m_nBudgetGroupStackPtr--;
+		int id = m_BudgetGroupStack[m_nBudgetGroupStackPtr + 1];
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( false );
+	}
 };
-struct VProfG {
-	bool m_bVTune; int m_TargetGroup;
-	int m_Stack[1024];
-	int m_nStack; int m_enabled; bool m_fAtRoot; VNode *m_pCurNode; VNode *m_pRoot;
+
+extern "C" __declspec(dllimport) CVProfile g_VProfCurrentProfile;
+
+class CVProfNode
+{
+public:
+	const char *m_pszName;	// 0x00
+	int m_unk04;
+	CFastTimer m_Timer;	// 0x08
+	int m_nRecursions;	// 0x10
+	int m_nCalls;	// 0x14
+	CCycleCount m_CurFrameTime;	// 0x18
+	char m_pad[0x48 - 0x20];
+	CVProfNode *m_pParent;	// 0x48
+	char m_pad2[0x54 - 0x4c];
+	int m_BudgetGroupID;	// 0x54
+
+	__declspec(dllimport) CVProfNode *GetSubNode( const char *pszName, int detailLevel, const char *pBudgetGroupName );
+
+	__declspec(dllimport) void EnterScope();
+	inline bool ExitScope()
+	{
+		if ( --m_nRecursions == 0 && m_nCalls != 0 )
+		{
+			m_Timer.End();
+			m_CurFrameTime += m_Timer.GetDuration();
+			g_VProfCurrentProfile.PopBudgetGroup();
+		}
+		return m_nRecursions == 0;
+	}
 };
-extern "C" __declspec(dllimport) void vtune(bool);
-extern VProfG *g_101e3138;
-extern VNode *(VNode::*g_101e314c)(const char *, int, const char *);
-extern void (VNode::*g_101e3148)();
-struct Info { int a0; int m_RenderFrame; int a8; int ac; short a10; short m_RenderLeaf; unsigned char m_Flags; unsigned char m_RenderGroup; short a16; int a18; int a1c; int a20; int a24; int a28; int a2c; int a30; };
-struct Node8 { unsigned short elem; unsigned short a2; unsigned short a4; unsigned short next; };
+
+inline void CVProfile::EnterScope( const char *pszName, int detailLevel, const char *pBudgetGroupName )
+{
+	if ( m_enabled || !m_fAtRoot )
+	{
+		if ( m_pCurNode->m_pszName != pszName )
+			m_pCurNode = m_pCurNode->GetSubNode( pszName, detailLevel, pBudgetGroupName );
+		m_pCurNode->EnterScope();
+		m_fAtRoot = false;
+	}
+}
+
+inline void CVProfile::ExitScope()
+{
+	if ( !m_fAtRoot || m_enabled )
+	{
+		if ( m_pCurNode->ExitScope() )
+			m_pCurNode = m_pCurNode->m_pParent;
+		m_fAtRoot = ( m_pCurNode == m_pRoot );
+	}
+}
+
+
+struct RenderableInfo_t { int m_pRenderable; int m_RenderFrame; int m_RenderFrame2; int m_EnumCount; unsigned short m_LeafList; unsigned short m_RenderLeaf; unsigned char m_Flags; unsigned char m_RenderGroup; unsigned short m_FirstShadow; int a18; int a1c; int a20; int a24; int a28; int a2c; int a30; };
+template <class T> struct LMem {
+	T *m_pMemory; int m_nAllocationCount; int m_nGrowSize;
+	T &operator[](int i) { return m_pMemory[i]; }
+	const T &operator[](int i) const { return m_pMemory[i]; }
+};
+template <class T, class I> struct LList {
+	struct ListElem_t { T m_Element; I m_Previous; I m_Next; };
+	LMem<ListElem_t> m_Memory;
+	T &operator[](I i) { return m_Memory[i].m_Element; }
+	const T &operator[](I i) const { return m_Memory[i].m_Element; }
+	I Next(I i) const { return m_Memory[i].m_Next; }
+};
+struct ElementListInfo_t { unsigned short m_Element; unsigned short m_BucketListIndex; };
 struct LeafView {
-	char pad0[0x20]; Info *m_Renderables;
-	char pad1[0x34]; Node8 *m_InLeaf;
-	char pad2[0x38]; unsigned short *(*pfn94)(int);
+	char pad0[0x20]; LMem<RenderableInfo_t> m_Renderables;
+	char pad1[0x58 - 0x2c]; LList<ElementListInfo_t, unsigned short> m_ElementsInBucket;
+	char pad2[0x94 - 0x64]; unsigned short &(__cdecl *m_FirstElement)(int);
+	unsigned short FirstElement(int leaf) const { return m_FirstElement(leaf); }
+	unsigned short NextElement(unsigned short i) const { return m_ElementsInBucket.Next(i); }
+	unsigned short Element(unsigned short i) const { return m_ElementsInBucket[i].m_Element; }
 };
 void CClientLeafSystem::vfunc12(int count, int *pLeafList, int *pLeafFogVolumeList, int frameNumber)
 {
+	g_VProfCurrentProfile.EnterScope( "CDetailObjectSystem::BuildDetailObjectRenderLists", 0, "Unaccounted" );
 	LeafView *v = (LeafView *)this;
-	VProfG *g = g_101e3138;
-	if (g->m_enabled || !g->m_fAtRoot) {
-		if (g->m_pCurNode->m_pszName != "CDetailObjectSystem::BuildDetailObjectRenderLists")
-			g->m_pCurNode = (g->m_pCurNode->*g_101e314c)("CDetailObjectSystem::BuildDetailObjectRenderLists", 0, "Unaccounted");
-		(g->m_pCurNode->*g_101e3148)();
-		g->m_fAtRoot = false;
-	}
-	for (int i = 0; i < count; ++i) {
+	for (int i = 0; i < count; ++i )
+	{
 		int leaf = pLeafList[i];
-		unsigned short idx = *v->pfn94(leaf);
-		while (idx != 0xffff) {
-			Node8 &n8 = v->m_InLeaf[idx];
-			Info &info = v->m_Renderables[n8.elem];
-			if (info.m_RenderFrame != frameNumber) {
-				if (info.m_RenderGroup == 2)
-					info.m_RenderLeaf = (short)leaf;
+
+		unsigned short idx = v->FirstElement(leaf);
+		while (idx != 0xffff)
+		{
+			RenderableInfo_t& info = v->m_Renderables[v->Element(idx)];
+			if( info.m_RenderFrame != frameNumber )
+			{
+				if( info.m_RenderGroup == 2 )
+				{
+					info.m_RenderLeaf = leaf;
+				}
 				info.m_RenderFrame = frameNumber;
-				info.m_Flags &= ~0x18;
+				info.m_Flags &= ~( 0x10 | 0x08 );
 			}
-			if (pLeafFogVolumeList[i] == -1)
+			if( pLeafFogVolumeList[i] == -1 )
+			{
 				info.m_Flags |= 0x10;
+			}
 			else
-				info.m_Flags |= 8;
-			idx = v->m_InLeaf[idx].next;
+			{
+				info.m_Flags |= 0x08;
+			}
+
+			idx = v->NextElement(idx);
 		}
 	}
-	g = g_101e3138;
-	if (!g->m_fAtRoot || g->m_enabled) {
-		VNode *n = g->m_pCurNode;
-		if (--pcd_stage(n)->m_nRecursions == 0 && n->m_nCurFrameCalls != 0) {
-			CCycleCount_ t;
-			t.m_lo = 0; t.m_hi = 0;
-			t.Sample();
-			n->m_CurTime.SubFrom(*(Cyc *)&t);
-			n->m_TotalTime.Accum(n->m_CurTime);
-			VProfG *g2 = g_101e3138;
-			int cur = --g2->m_nStack;
-			int to = g2->m_Stack[cur + 1];
-			int from = g2->m_Stack[cur];
-			if (from != to && g2->m_bVTune && to == g2->m_TargetGroup)
-				vtune(false);
-		}
-		if (n->m_nRecursions == 0)
-			g->m_pCurNode = g->m_pCurNode->m_pParent;
-		g->m_fAtRoot = (g->m_pCurNode == g->m_pRoot);
-	}
+	g_VProfCurrentProfile.ExitScope();
 }
 // END FUNCTION
 
