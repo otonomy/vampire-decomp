@@ -46,6 +46,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc20(int, int);
     virtual void vfunc21();
     virtual int vfunc22(Panel *);
+	BuildGroup(Panel *parentPanel, Panel *contextPanel);	// 0x101c0ef0
 	~BuildGroup();
 	Panel *sub_101c2900(const char *name);
 	void *sub_101c20d0();

@@ -31,7 +31,7 @@ public:
 	void sub_101ab2d0();
 	void sub_101aa260(int a, int b);
 	void sub_101a9810(const char *pszName);
-	void *sub_101a95f0(void *parent, const char *name, int value);
+	Panel(Panel *parent, const char *name, int scheme);	// 0x101a95f0
 	void *sub_101a9480(void *parent);
 	void *sub_101a93d0();
 	void sub_101a96a0(int x, int y, int wide, int tall);

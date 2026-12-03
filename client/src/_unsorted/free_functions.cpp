@@ -187427,24 +187427,9 @@ struct PanelSelfView3
 };
 
 int sub_101ac8d0();
-extern void *vt_1024fd5c;
 
-void *vgui2::Panel::sub_101a95f0(void *parent, const char *name, int value)
+vgui2::Panel::Panel(Panel *parent, const char *name, int scheme)
 {
-	*(char *)((char *)this + 0x20) = 0;
-	*(char *)((char *)this + 0x21) = 0;
-	*(char *)((char *)this + 0x22) = 0;
-	*(char *)((char *)this + 0x23) = 0;
-	*(char *)((char *)this + 0x24) = 0;
-	*(char *)((char *)this + 0x25) = 0;
-	*(char *)((char *)this + 0x26) = 0;
-	*(char *)((char *)this + 0x27) = 0;
-	*(int *)((char *)this + 0x38) = 0;
-	*(int *)((char *)this + 0x3c) = 0;
-	*(int *)((char *)this + 0x40) = 0;
-
-	*(void **)this = &vt_1024fd5c;
-
 	SurfaceSizeView3 *pSurface = (SurfaceSizeView3 *)sub_101ac8d0();
 	int nWide, nTall;
 	pSurface->v39(&nTall, &nWide);
@@ -187458,9 +187443,7 @@ void *vgui2::Panel::sub_101a95f0(void *parent, const char *name, int value)
 
 	sub_101a9810(name);
 	((PanelSelfView3 *)this)->sub_101a9ff0((int)parent);
-	((PanelSelfView3 *)this)->sub_101aa230(value);
-
-	return this;
+	((PanelSelfView3 *)this)->sub_101aa230(scheme);
 }
 // END FUNCTION
 

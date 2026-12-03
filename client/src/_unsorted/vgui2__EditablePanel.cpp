@@ -3,14 +3,12 @@
 
 // FUNCTION: 0x101b4660 size=0x59
 #include "vgui2__EditablePanel.h"
-
-struct BuildGroupView { void *sub_101c0ef0(void *, void *); };
+#include "vgui2__BuildGroup.h"
 
 // TARGET: vgui2::EditablePanel::EditablePanel
 vgui2::EditablePanel::EditablePanel(vgui2::Panel *parent, const char *name) : Panel(parent, name), m_NavGroup(this)
 {
-	BuildGroupView *p = (BuildGroupView *)::operator new(0xb4);
-	m_p58 = p ? p->sub_101c0ef0(this, this) : 0;
+	m_p58 = new BuildGroup(this, this);
 	sub_101a9920(&m_i70, &m_i74);
 }
 // END FUNCTION

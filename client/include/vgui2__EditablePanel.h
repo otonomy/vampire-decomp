@@ -45,6 +45,7 @@ public:
 	char m_c0ef;
 	int m_unk0f0[(0x170 - 0xf0) / 4];
 	EditablePanel(vgui2::Panel *parent, const char *name);
+	EditablePanel(vgui2::Panel *parent, const char *panelName, int hScheme);	// 0x101b46e0
 	virtual ~EditablePanel();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with EditablePanel's own function
