@@ -36,6 +36,7 @@ public:
 	bool sub_10170aa0(void *pItem, bool bSell);
 	void sub_1016f4a0();
 	void sub_1016d150();
+	bool sub_1016d110(void *pItem);
 	void sub_1016ef40();
 	void sub_1016f1b0(int a);
 	void sub_1016f2c0();
