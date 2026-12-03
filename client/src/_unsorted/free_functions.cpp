@@ -134073,6 +134073,300 @@ int __cdecl sub_101377e0(int *a, int *b, int *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10137850 size=0x482
+#include "engineclient.h"
+#include "CMeshBuilder.h"
+
+struct wrect_10137850 { int left, right, top, bottom; };
+
+struct IMesh_10137850
+{
+	virtual void LockMesh(int numVerts, int numIndices, CMeshBuilder &desc) = 0;
+	virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0; virtual void v4() = 0;
+	virtual void v5() = 0; virtual void v6() = 0; virtual void v7() = 0; virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void SetPrimitiveType(int type) = 0;
+	virtual void v11() = 0;
+	virtual void Draw(int firstIndex = -1, int numIndices = 0) = 0;
+};
+
+struct Obj_100319d0 { void sub_100319d0(float x, float y, float z); };
+struct CUnknown10031a20 { void sub_10031a20(int stage, float s, float t); };
+
+bool sub_10137520(int *x, int *y, int *w, int *h, float *left, float *top, float *right, float *bottom);
+extern bool g_105e5d80;
+
+static __forceinline void MB_AdvanceVertex(CMeshBuilder &mb)
+{
+	if (++mb.m_i98 > mb.m_n90)
+		mb.m_n90 = mb.m_i98;
+	mb.m_a8 += mb.m_i0;
+	mb.m_ac += mb.m_ic;
+	mb.m_b0 += mb.m_i18;
+	mb.m_b4 += mb.m_i1c;
+	mb.m_b8 += mb.m_i20;
+	mb.m_bc += mb.m_i24;
+	mb.m_c0 += mb.m_i10;
+}
+
+static __forceinline void MB_TexCoord2f(CMeshBuilder &mb, int stage, float s, float t)
+{
+	float *pDst = (float *)(&mb.m_b0)[stage];
+	*pDst++ = s;
+	*pDst = t;
+}
+
+static __forceinline void MB_Position3f(CMeshBuilder &mb, float x, float y, float z)
+{
+	float *pDst = (float *)mb.m_a8;
+	*pDst++ = x;
+	*pDst++ = y;
+	*pDst = z;
+}
+
+namespace block_mb {
+#pragma auto_inline(off)
+struct MBX : CMeshBuilder
+{
+	void sub_10005230();
+	void sub_10059af0(const float *rgb);
+	void sub_100319d0(float x, float y, float z);
+	void sub_10031a20(int stage, float s, float t);
+};
+static inline void Adv(int &p, const int &s)
+{
+	p += s;
+}
+void MBX::sub_100319d0(float x, float y, float z)
+{
+	float *p = (float *)m_a8;
+	*p = x;
+	p++;
+	*p = y;
+	p[1] = z;
+}
+void MBX::sub_10031a20(int stage, float s, float t)
+{
+	float *t0 = (float *)(&m_b0)[stage];
+	t0[0] = s;
+	t0[1] = t;
+}
+static inline unsigned char FastFToC0(float c)
+{
+	float dc = c * 255.0f + (float)(1 << 23);
+	return (unsigned char)((*(unsigned int *)&dc) & 0xff);
+}
+static inline void WriteColor3ub(unsigned char *dst, unsigned char r, unsigned char g, unsigned char b)
+{
+	int col = b | (g << 8) | (r << 16) | 0xFF000000;
+	*(int *)dst = col;
+}
+void MBX::sub_10059af0(const float *rgb)
+{
+	WriteColor3ub(m_pCurrColor, FastFToC0(rgb[0]), FastFToC0(rgb[1]), FastFToC0(rgb[2]));
+}
+#pragma auto_inline(on)
+}
+static __forceinline unsigned char FastFToCV(float c)
+{
+	volatile float dc;
+	dc = c * 255.0f + (float)(1 << 23);
+	return *(unsigned char *)&dc;
+}
+static __forceinline void MB_Color3fv(CMeshBuilder &mb, const float *rgb)
+{
+	int col = (FastFToCV(rgb[2])) | (FastFToCV(rgb[1]) << 8) | (FastFToCV(rgb[0]) << 16) | 0xFF000000;
+	*(int *)mb.m_pCurrColor = col;
+}
+struct CUnknown10136f80
+{
+	int m_width;
+	int m_height;
+	int m_numFrames;
+	void *m_material;
+	int sub_10136f80(float frame);
+	void *GetMaterial() { return m_material; }
+	void sub_10137850(int frame, int x, int y, int w, int h, const wrect_10137850 *prcSubRect);
+};
+
+namespace block_10137520 {
+#pragma auto_inline(off)
+extern int g_105e5d70;
+extern int g_105e5d74;
+extern int g_105e5d78;
+extern int g_105e5d7c;
+
+bool sub_10137520(int *x, int *y, int *w, int *h, float *s0, float *t0, float *s1, float *t1)
+{
+	int wide = *w;
+	if (!wide)
+		return false;
+	int tall = *h;
+	if (!tall)
+		return false;
+	if (*x + wide <= g_105e5d70 || *x >= g_105e5d78 + g_105e5d70)
+		return false;
+	if (*y + tall <= g_105e5d74 || *y >= g_105e5d7c + g_105e5d74)
+		return false;
+	float dsdx = (*s1 - *s0) / wide;
+	float dtdy = (*t1 - *t0) / tall;
+	if (*x < g_105e5d70)
+	{
+		*s0 += (g_105e5d70 - *x) * dsdx;
+		*w += *x - g_105e5d70;
+		*x = g_105e5d70;
+	}
+	if (*x + *w > g_105e5d78 + g_105e5d70)
+	{
+		*s1 -= (*x + *w - g_105e5d78 - g_105e5d70) * dsdx;
+		*w = g_105e5d78 + g_105e5d70 - *x;
+	}
+	if (*y < g_105e5d74)
+	{
+		*t0 += (g_105e5d74 - *y) * dtdy;
+		*h += *y - g_105e5d74;
+		*y = g_105e5d74;
+	}
+	if (*y + *h > g_105e5d7c + g_105e5d74)
+	{
+		*t1 -= (*y + *h - g_105e5d7c - g_105e5d74) * dtdy;
+		*h = g_105e5d7c + g_105e5d74 - *y;
+	}
+	return true;
+}
+#pragma auto_inline(on)
+}
+namespace block_101376e0 {
+#pragma auto_inline(off)
+struct CUnknown10136f40 { void sub_10136f40(float *color); };
+void CUnknown10136f40::sub_10136f40(float *color)
+{
+	*(int *)((char *)color) = *(int *)((char *)this + 0x1c);
+	*(int *)((char *)color + 4) = *(int *)((char *)this + 0x20);
+	*(int *)((char *)color + 8) = *(int *)((char *)this + 0x24);
+}
+struct Rect_101376e0 { int a; int b; int c; int d; };
+int sub_101377b0(int h);
+int __cdecl sub_101377e0(int *a, int *b, int *out);
+void sub_101376e0(void *pSprite, int frame, float *f2, float *f3, float *f4, float *f5, int *p6, int *p7, const wrect_10137850 *prcSubRect)
+{
+	int *a0 = (int *)pSprite;
+	int h = (int)prcSubRect;
+	if (!sub_101377b0(h))
+		return;
+	Rect_101376e0 r;
+	r.a = 0;
+	r.c = 0;
+	r.b = *p6;
+	r.d = *p7;
+	if (!sub_101377e0((int *)h, (int *)&r, (int *)&r))
+		return;
+	*p6 = r.b - r.a;
+	*p7 = r.d - r.c;
+	float sx = 1.0 / a0[0];
+	*f2 = (r.a + 0.5) * sx;
+	*f3 = (r.b - 0.5) * sx;
+	float sy = 1.0 / a0[1];
+	*f4 = (r.c + 0.5) * sy;
+	*f5 = (r.d - 0.5) * sy;
+}
+int sub_101377b0(int a0)
+{
+	if (a0 != 0) {
+		if ((*(int *)((char *)a0)) < (*(int *)((char *)a0 + 4))) {
+			if ((*(int *)((char *)a0 + 8)) < (*(int *)((char *)a0 + 0xc))) {
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
+#define MAXI(a, b) ((a) > (b) ? (a) : (b))
+#define MINI(a, b) ((a) < (b) ? (a) : (b))
+int __cdecl sub_101377e0(int *a, int *b, int *out)
+{
+	int local[4];
+	if ( !out )
+		out = local;
+	out[0] = MAXI(a[0], b[0]);
+	out[1] = MINI(a[1], b[1]);
+	if ( out[0] < out[1] )
+	{
+		out[2] = MAXI(a[2], b[2]);
+		out[3] = MINI(a[3], b[3]);
+		if ( out[2] < out[3] )
+			return 1;
+	}
+	return 0;
+}
+#pragma auto_inline(on)
+}
+void CUnknown10136f80::sub_10137850(int frame, int x, int y, int w, int h, const wrect_10137850 *prcSubRect)
+{
+	float fLeft = 0;
+	float fRight = 1;
+	int iWidth = m_width;
+	float fTop = 0;
+	float fBottom = 1;
+	int iHeight = m_height;
+	if (prcSubRect)
+		block_101376e0::sub_101376e0(this, frame, &fLeft, &fRight, &fTop, &fBottom, &iWidth, &iHeight, prcSubRect);
+	if (g_105e5d80)
+	{
+		if (!block_10137520::sub_10137520(&x, &y, &iWidth, &iHeight, &fLeft, &fTop, &fRight, &fBottom))
+			return;
+	}
+
+	sub_10136f80((float)frame);
+	IMesh_10137850 *pMesh = (IMesh_10137850 *)materials->GetDynamicMesh(true, 0, 0, GetMaterial());
+
+	CMeshBuilder meshBuilder;
+	meshBuilder.m_unk80[2] = 0;
+	meshBuilder.m_unk80[3] = 0;
+	meshBuilder.m_n90 = 0;
+	meshBuilder.m_nCurrentIndex = 0;
+	meshBuilder.m_i98 = 0;
+	meshBuilder.m_nIndexCount = 0;
+	*(char *)&meshBuilder.m_unka0[1] = 0;
+	meshBuilder.m_unk80[0] = (int)pMesh;
+	*(char *)&meshBuilder.m_unk80[1] = 0;
+	meshBuilder.sub_100421f0(7, 1);
+	meshBuilder.m_nCurrentIndex = 0;
+	meshBuilder.m_n90 = 0;
+	*(char *)&meshBuilder.m_unka0[1] = 1;
+	meshBuilder.m_unka0[0] = 7;
+	((IMesh_10137850 *)meshBuilder.m_unk80[0])->SetPrimitiveType(2);
+	((IMesh_10137850 *)meshBuilder.m_unk80[0])->LockMesh(meshBuilder.m_unk80[2], meshBuilder.m_unk80[3], meshBuilder);
+	meshBuilder.sub_100422e0();
+
+	float color[3];
+	((block_101376e0::CUnknown10136f40 *)this)->sub_10136f40(color);
+
+	MB_Color3fv(meshBuilder, color);
+	MB_TexCoord2f(meshBuilder, 0, fLeft, fTop);
+	MB_Position3f(meshBuilder, x, y, 0.0f);
+	MB_AdvanceVertex(meshBuilder);
+
+	MB_Color3fv(meshBuilder, color);
+	MB_TexCoord2f(meshBuilder, 0, fRight, fTop);
+	MB_Position3f(meshBuilder, x + w, y, 0.0f);
+	((block_mb::MBX &)meshBuilder).sub_10005230();
+
+	MB_Color3fv(meshBuilder, color);
+	MB_TexCoord2f(meshBuilder, 0, fRight, fBottom);
+	((block_mb::MBX &)meshBuilder).sub_100319d0(x + w, y + h, 0.0f);
+	((block_mb::MBX &)meshBuilder).sub_10005230();
+
+	((block_mb::MBX &)meshBuilder).sub_10059af0(color);
+	((block_mb::MBX &)meshBuilder).sub_10031a20(0, fLeft, fBottom);
+	((block_mb::MBX &)meshBuilder).sub_100319d0(x, y + h, 0.0f);
+	((block_mb::MBX &)meshBuilder).sub_10005230();
+
+	meshBuilder.sub_10041c90(false, false);
+	pMesh->Draw();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10137ce0 size=0x51
 #include <string.h>
 #pragma intrinsic(strcmp)
