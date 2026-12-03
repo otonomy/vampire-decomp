@@ -765,7 +765,6 @@ void CGameMovement::vfunc18()
 // END FUNCTION
 
 // FUNCTION: 0x100eaaf0 size=0x65b
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CGameMovement.h"
 #include "CGameMovementViews.h"
 #include "IClientCollideable.h"
@@ -806,14 +805,10 @@ static inline void TracePlayerBBox_100eaaf0(CGameMovement *gm, const Vector &sta
 	sub_100e7380((int)&ray, 0x201400b, (int)((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&((CMovePlayerView *)gm->m_pPlayer)->m_hRef), 6, (int)&pm);
 }
 
-static inline float DotF_100eaaf0(const float *v1, const float *v2)
-{
-	return v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
-}
 
 int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 {
-	int bumpcount;
+	int bumpcount, numbumps;
 	Vector dir;
 	float d;
 	int numplanes;
@@ -824,18 +819,21 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 	CGameTrace pm;
 	Vector end;
 	float time_left, allFraction;
-	long blocked = 0;
+	int blocked;
+
+	numbumps = 4;
+	blocked = 0;
 	numplanes = 0;
 
 	VectorCopy(PLAYER->m_vecVelocity, original_velocity);
-	allFraction = 0;
-
 	VectorCopy(PLAYER->m_vecVelocity, primal_velocity);
+
+	allFraction = 0;
 	time_left = gpGlobals->frametime;
 
 	new_velocity.Init();
 
-	for (bumpcount = 0; bumpcount < 4; bumpcount++)
+	for (bumpcount = 0; bumpcount < numbumps; bumpcount++)
 	{
 		if (PLAYER->m_vecVelocity.Length() == 0.0)
 			break;
@@ -850,24 +848,28 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 				pm.m_fractionleftsolid = pFirstTrace->m_fractionleftsolid;
 				pm.m_surfaceName = pFirstTrace->m_surfaceName;
 				*(int *)&pm.m_surfaceProps = *(int *)&pFirstTrace->m_surfaceProps;
-				int t0 = pFirstTrace->m_hitgroup; pm.m_hitgroup = t0;
+				pm.m_hitgroup = pFirstTrace->m_hitgroup;
 				pm.m_physicsbone = pFirstTrace->m_physicsbone;
 				pm.m_pEnt = pFirstTrace->m_pEnt;
-				int t1; t1 = pFirstTrace->m_hitbox; pm.m_hitbox = t1;
+				pm.m_hitbox = pFirstTrace->m_hitbox;
 			}
 			else
 				TracePlayerBBox_100eaaf0(this, PLAYER->m_vecOrigin, end, pm);
 		}
 		else
+		{
 			TracePlayerBBox_100eaaf0(this, PLAYER->m_vecOrigin, end, pm);
+		}
 
-		allFraction = allFraction + pm.m_fraction;
+		allFraction += pm.m_fraction;
 
 		if (pm.m_allsolid)
 		{
 			VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
 			return 4;
-		} else { if (pm.m_fraction > 0)
+		}
+
+		if (pm.m_fraction > 0)
 		{
 			VectorCopy(*(Vector *)pm.m_endpos, PLAYER->m_vecOrigin);
 			VectorCopy(PLAYER->m_vecVelocity, original_velocity);
@@ -875,16 +877,22 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 		}
 
 		if (pm.m_fraction == 1)
+		{
 			break;
+		}
 
 		g_104df784->vfunc2(&pm, &PLAYER->m_vecVelocity);
 
 		if (pm.m_planeNormal[2] > 0.7)
+		{
 			blocked |= 1;
+		}
 		if (!pm.m_planeNormal[2])
+		{
 			blocked |= 2;
+		}
 
-		time_left = time_left - (time_left * pm.m_fraction);
+		time_left -= time_left * pm.m_fraction;
 
 		if (numplanes >= 5)
 		{
@@ -892,29 +900,37 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 			break;
 		}
 
-		VectorCopy(*(Vector *)pm.m_planeNormal, *(planes + numplanes));
+		VectorCopy(*(Vector *)pm.m_planeNormal, planes[numplanes]);
 		numplanes++;
 
-		if (1 == numplanes && COLL->GetSolid() == 3 && 0 == MOVEDATA->g104())
+		if (numplanes == 1 && COLL->GetSolid() == 3 && MOVEDATA->g104() == 0)
 		{
 			if (planes[0][2] > 0.7)
+			{
 				sub_100ebb50(original_velocity, planes[0], new_velocity, 1);
+			}
 			else
-				sub_100ebb50(original_velocity, planes[0], new_velocity, 1.0 + (1 - m_fieldA0) * g_104df980.GetFloat());
+			{
+				sub_100ebb50(original_velocity, planes[0], new_velocity, 1.0 + g_104df980.GetFloat() * (1 - m_fieldA0));
+			}
 
-			VectorCopy(new_velocity, PLAYER->m_vecVelocity);
-			VectorCopy(pcd_stage(new_velocity), original_velocity);
+			PLAYER->m_vecVelocity = new_velocity;
+			original_velocity = new_velocity;
 		}
 		else
 		{
-			i = 0; while (i < numplanes) { sub_100ebb50(original_velocity, planes[i], PLAYER->m_vecVelocity, 1);
-				j = 0; while (j < numplanes) { if (j != i)
+			for (i = 0; i < numplanes; i++)
+			{
+				sub_100ebb50(original_velocity, planes[i], PLAYER->m_vecVelocity, 1);
+				for (j = 0; j < numplanes; j++)
+					if (j != i)
 					{
-						if (DotF_100eaaf0(&PLAYER->m_vecVelocity.x, &planes[j].x) < 0.0f)
+						if (DotProduct(PLAYER->m_vecVelocity, planes[j]) < 0)
 							break;
-					} j++; }
+					}
 				if (j == numplanes)
-					break; i = i + 1; }
+					break;
+			}
 
 			if (i != numplanes)
 			{
@@ -922,7 +938,7 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 			}
 			else
 			{
-				if (2 != numplanes)
+				if (numplanes != 2)
 				{
 					VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
 					break;
@@ -934,16 +950,18 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 			}
 
 			d = PLAYER->m_vecVelocity.Dot(primal_velocity);
-			if (d <= 0.0f)
+			if (d <= 0)
 			{
 				VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
 				break;
 			}
-		} }
+		}
 	}
 
 	if (allFraction == 0)
+	{
 		VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
+	}
 
 	return blocked;
 }
