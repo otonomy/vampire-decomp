@@ -655,7 +655,7 @@ public:
 	virtual int Open(const char *, const char *, const char *);	// slot 0; shapes differ
 	virtual void Close(int);	// slot 1; shapes differ
 	virtual int vfunc2(void *, int, int);	// slot 2; seen as Read 1
-	virtual int vfunc3();	// slot 3
+	virtual int vfunc3(const void *, int, int);	// slot 3: Write (SaveChangesToSoundScript writes the buffer)
 	virtual void vfunc4(int, int, int);	// slot 4; seen as Seek 1
 	virtual unsigned int vfunc5(int);	// slot 5; seen as Tell 1
 	virtual int vfunc6(int);	// slot 6

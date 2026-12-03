@@ -222,6 +222,9 @@ public:
 	int sub_1012e3f0(const char *pszName);	// index of the sound record (0xe8 bytes each, table at +0x54) named pszName, -1 when unknown
 	char sub_1012e510(int index);	// true when index is within the sound record count at +0x64
 	char sub_1012f1a0(int index);	// when index is valid, the byte at +0x15 of its sound record (0xe8 bytes, table at +0x54)
+	void sub_1012fed0(int scriptindex);	// SaveChangesToSoundScript
+	const char *sub_1012fe70(int i);	// GetSoundScriptName (ret 4)
+	const char *sub_1012f970(int i);	// GetSourceFileForSound
 	void sub_1012fd30(const char *pszName);	// flags the sound record and its script file (record dword +0x18, flag table at +0x9c, 0x82 bytes each) as changed; DevWarning when there is no such sound
 	int sub_1012dec0(int i);	// "CUtlRBTree::NextInorder" of the sound record tree at +0x50 (sentinel 0x1072c414)
 	int sub_1012e570();	// "GetSoundCount" (stub 0x100070a9)
