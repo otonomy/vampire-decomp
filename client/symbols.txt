@@ -3343,6 +3343,7 @@
 0x1005df10 func   ?sub_1005df10@CUnknown1005df10@@QAEDD@Z CUnknown1005df10::sub_1005df10
 0x1005df20 func   ?vfunc107@CHudTimerUI@@UAE_NXZ CHudTimerUI::vfunc107
 0x1005df70 func   ?vfunc114@CHudTimerUI@@UAEXHHH@Z CHudTimerUI::vfunc114
+0x1005dff0 func   ??_ECHudTimerUI@@WBHA@AEPAXI@Z ??_ECHudTimerUI@@WBHA@AEPAXI@Z
 0x1005e000 func   ?sub_1005e000@@YAHXZ sub_1005e000
 0x1005e010 func   ?sub_1005e010@CUnknown1005e010@@QAEDXZ CUnknown1005e010::sub_1005e010
 0x1005e020 func   ??0CHudUseIcon@@QAE@H@Z CHudUseIcon::CHudUseIcon
