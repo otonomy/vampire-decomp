@@ -159795,6 +159795,52 @@ void CParsedValue::sub_101616b0(void *pOwner, const char *pszText)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10161760 size=0x98
+#include "CVDmg_t.h"
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *, unsigned int, const char *, ...);
+struct StatName_10161760 { int a[10]; };
+struct StatOwner { StatName_10161760 *sub_10160590(int id); };
+extern StatOwner g_105f985c;
+extern char g_105f9870[];
+extern char g_102de300[];
+
+struct CNames_10161760 { const char *sub_10160d90(int id); };
+
+struct CStatRef_10161760
+{
+	int m_type;
+	int m_value;
+	const char *sub_10161760(CNames_10161760 *pNames);
+};
+
+const char *CStatRef_10161760::sub_10161760(CNames_10161760 *pNames)
+{
+    if (m_type == -1)
+        return "<ERROR>";
+    switch (m_type) {
+    case 0:
+        if (pNames == 0) {
+            Q_snprintf(g_105f9870, 0x80, "%d", m_value);
+            return g_105f9870;
+        }
+        return pNames->sub_10160d90(m_value);
+    case 1:
+        return ((CVDmgBlock16_t *)&m_value)->sub_10160740();
+    case 2: {
+        const char **ppsz = (const char **)&g_105f985c.sub_10160590(m_value)->a[2];
+        if (*ppsz == 0)
+            return g_102de300;
+        return *ppsz;
+    }
+    case 3:
+        return "<Function>";
+    default:
+        return "<ERROR>";
+    }
+}
+// END FUNCTION
+
 // FUNCTION: 0x10161800 size=0x1c
 #include "CVTraitDependencyValue_t.h"
 
