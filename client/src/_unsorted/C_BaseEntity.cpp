@@ -1944,6 +1944,20 @@ int C_BaseEntity::ComputeFxBlend()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a1a20 size=0x4a
+#include "C_BaseEntity.h"
+
+// TARGET: C_BaseEntity::GetColorModulation
+// IClientRenderable slot 13: m_clrRender (color32 at +0x50) as floats
+void C_BaseEntity::GetColorModulation(float *color)
+{
+	const unsigned char *clr = (const unsigned char *)this + 0x50;
+	color[0] = clr[0] * (1.0f / 255.0f);
+	color[1] = clr[1] * (1.0f / 255.0f);
+	color[2] = clr[2] * (1.0f / 255.0f);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a1aa0 size=0x73
 #include "engineclient.h"
 #include "C_BaseEntity.h"
