@@ -207,3 +207,13 @@ int VHotkeysUI::vfunc102()
     return (int)&lifted::g_102d1f00;
 }
 // END FUNCTION
+
+// FUNCTION: 0x10184560 size=0xb
+#include "VHotkeysUI.h"
+
+// The vtable of VHotkeysUI's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of VHotkeysUI::Think; VC6 writes it
+// with the class's vtables, which `new` in a function nothing calls emits here
+VHotkeysUI *pcd_emit_10184560(const VHotkeysUI &other) { return new VHotkeysUI(other); }
+
+// TARGET: ?Think@VHotkeysUI@@WBHA@AEXXZ
+// END FUNCTION
