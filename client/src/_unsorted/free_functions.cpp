@@ -146943,6 +146943,60 @@ void CUnknown101ed170::sub_10150bc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10150ea0 size=0x141
+#include <stdio.h>
+
+void sub_1015fbb0(const char *psz);	// the console print
+
+inline const char *STRINGR_10150ea0(const char *const &s) { return s ? s : ""; }
+
+class CUnknown10150b90
+{
+public:
+	int m_nId;
+	int m_iInternalName;
+	const char *m_iName;
+	int m_nEquip;
+	const char **m_pEquipItems;
+	int *m_pEquipCosts;
+	int *m_pEquipFlags;
+	int m_nArmor;
+	const char **m_pArmorItems;
+	int *m_pArmorCosts;
+	int *m_pArmorFlags;
+
+	void sub_10150ea0();
+};
+
+// TARGET: CUnknown10150b90::sub_10150ea0
+// the record's debug dump (twin of vampire.dll's matched 0x101ed510); the armor lines test the equip flags, as the game does
+void CUnknown10150b90::sub_10150ea0()
+{
+	char buf[128];
+	int i;
+	sprintf(buf, "[%d]: [ %s ]\n", m_nId, STRINGR_10150ea0(m_iName));
+	sub_1015fbb0(buf);
+	for (i = 0; i < m_nEquip; i++)
+	{
+		if (!(m_pEquipFlags[i] & 1))
+			sprintf(buf, "\t\t(%d): %s [%d xp]\n", i, STRINGR_10150ea0(m_pEquipItems[i]), m_pEquipCosts[i]);
+		else
+			sprintf(buf, "\t\t(%d): %s [%d xp]  ON\n", i, STRINGR_10150ea0(m_pEquipItems[i]), m_pEquipCosts[i]);
+		sub_1015fbb0(buf);
+	}
+	sub_1015fbb0("\n");
+	for (i = 0; i < m_nArmor; i++)
+	{
+		if (!(m_pEquipFlags[i] & 1))
+			sprintf(buf, "\t\t(%d): %s [%d xp]\n", i, STRINGR_10150ea0(m_pArmorItems[i]), m_pArmorCosts[i]);
+		else
+			sprintf(buf, "\t\t(%d): %s [%d xp]  ON\n", i, STRINGR_10150ea0(m_pArmorItems[i]), m_pArmorCosts[i]);
+		sub_1015fbb0(buf);
+	}
+	sub_1015fbb0("\n\n");
+}
+// END FUNCTION
+
 // FUNCTION: 0x10150ff0 size=0xf9
 struct DataVBase {
 	virtual void vf0();
