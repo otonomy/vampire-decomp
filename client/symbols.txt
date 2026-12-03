@@ -10333,6 +10333,7 @@
 0x10189a20 func   ?sub_10189a20@@YAXXZ sub_10189a20
 0x10189a30 func   ?sub_10189a30@CUnknown10189a30@@QAEHXZ CUnknown10189a30::sub_10189a30
 0x10189a70 func   ?sub_10189a70@CUnknown10189a70@@QAEHXZ CUnknown10189a70::sub_10189a70
+0x10189af0 func   ??0CGUIClientRenderable@@QAE@XZ CGUIClientRenderable::CGUIClientRenderable
 0x10189be0 func   ?sub_10189be0@CUnknown10189be0@@QAEPADXZ CUnknown10189be0::sub_10189be0
 0x10189bf0 func   ?sub_10189bf0@CUnknown10189bf0@@QAEPADXZ CUnknown10189bf0::sub_10189bf0
 0x10189c00 func   ?sub_10189c00@@YADXZ sub_10189c00
