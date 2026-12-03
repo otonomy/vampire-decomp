@@ -1159,6 +1159,206 @@ void vgui2::TextEntry::vfunc161(int *x, int *y)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ae6a0 size=0x60d
+#include "vgui2__TextEntry.h"
+#include "vgui2__ClickPanel.h"
+
+extern "C" int __cdecl isspace(int);
+extern "C" __declspec(noreturn) void __cdecl exit(int);
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+extern "C" __declspec(dllimport) int Q_isprint(int c);
+extern void *vt_102501c4;
+int sub_101ad550(int font, char ch);
+
+struct PV { int sub_101ab130(); };
+struct TV { int sub_101ae190(int index); };
+
+template <class T> struct TEDar
+{
+	int _count;
+	int _capacity;
+	T *_data;
+
+	void ensureCapacity(int wantedCapacity)
+	{
+		if (wantedCapacity <= _capacity)
+			return;
+		int newCapacity = _capacity;
+		if (newCapacity == 0)
+			newCapacity = 1;
+		while (newCapacity < wantedCapacity)
+			newCapacity *= 2;
+		T *newData = new T[newCapacity];
+		if (newData == 0) {
+			exit(0);
+			return;
+		}
+		memset(newData, 0, sizeof(T) * newCapacity);
+		_capacity = newCapacity;
+		for (int i = 0; i < _count; i++)
+			newData[i] = _data[i];
+		delete[] _data;
+		_data = newData;
+	}
+	void sub_101b1cb0(int wantedCapacity);
+	void addElementOut(T elem) { sub_101b1cb0(_count + 1); _data[_count] = elem; _count++; }
+	void addElementOutD(T elem) { sub_101b1d40(_count + 1); _data[_count] = elem; _count++; }
+	void addElement(T elem) { ensureCapacity(_count + 1); _data[_count] = elem; _count++; }
+	void sub_101b1d40(int wantedCapacity);
+	T get(int index) { if (index >= 0 && index < _count) return _data[index]; return 0; }
+	void removeElementAt(int index)
+	{
+		if (index >= 0 && index < _count) {
+			for (int i = index; i < _count - 1; i++)
+				_data[i] = _data[i + 1];
+			_count--;
+		}
+	}
+};
+
+struct TEClickPanel
+{
+	char m_pad[0x58];
+	int m_textIndex;
+};
+
+struct TEFields
+{
+	char m_pad0000[0x58];
+	TEDar<char> m_TextStream;
+	TEDar<int> m_LineBreaks;
+	char m_pad0070[0x89 - 0x70];
+	bool m_bHideText;
+	char m_pad008a[0xa8 - 0x8a];
+	int m_nCharCount;
+	char m_pad00ac[0xb1 - 0xac];
+	bool m_bMultiline;
+	char m_pad00b2[2];
+	vgui2::Panel *m_pVertScrollBar;
+	char m_pad00b8[0xd9 - 0xb8];
+	bool m_bD9;
+	char m_pad00da[0xe0 - 0xda];
+	TEDar<TEClickPanel *> m_ClickPanels;
+	char m_pad00ec[0x100 - 0xec];
+	bool m_bRecalcBreaks;
+	char m_pad0101[0x114 - 0x101];
+	int m_nRecalculateBreaksIndex;
+	char m_pad0118[0x124 - 0x118];
+	int m_hFont;
+};
+
+typedef vgui2::Panel TEPanelBase;
+
+static __forceinline TEClickPanel *TEInitClickPanel(vgui2::ClickPanel *p, vgui2::Panel *parent)
+{
+	p->sub_101a93d0();
+	*(void **)p = &vt_102501c4;
+	((TEClickPanel *)p)->m_textIndex = 0;
+	p->TEPanelBase::vfunc33((int)parent);
+	p->TEPanelBase::vfunc41((int)parent);
+	p->TEPanelBase::vfunc54(13);
+	p->TEPanelBase::vfunc63(0);
+	p->TEPanelBase::vfunc64(0);
+	p->TEPanelBase::vfunc62(0);
+	return (TEClickPanel *)p;
+}
+
+void vgui2::TextEntry::vfunc149()
+{
+	TEFields *self = (TEFields *)this;
+	if (!self->m_bMultiline || self->m_bHideText)
+		return;
+
+	int font = self->m_hFont;
+	self->m_bRecalcBreaks = true;
+	int wide = ((PV *)this)->sub_101ab130() - 2;
+	if (self->m_pVertScrollBar)
+		wide -= ((PV *)self->m_pVertScrollBar)->sub_101ab130();
+
+	int x = 3, y = 1;
+	int wordStartIndex = 0;
+	bool hasWord = false;
+	bool justStartedNewLine = true;
+	bool wordStartedOnNewLine = true;
+	bool inLink = false;
+
+	int startChar;
+	if (self->m_nRecalculateBreaksIndex <= 0) {
+		self->m_LineBreaks._count = 0;
+		startChar = 0;
+	} else {
+		for (int j = self->m_nRecalculateBreaksIndex + 1; j < self->m_LineBreaks._count; )
+			self->m_LineBreaks.removeElementAt(j);
+		startChar = self->m_LineBreaks.get(self->m_nRecalculateBreaksIndex);
+	}
+	if (self->m_TextStream.get(startChar) == '\r' || self->m_TextStream.get(startChar) == '\n')
+		startChar++;
+
+	int k = ((TV *)this)->sub_101ae190(startChar) + 1;
+	int i = startChar;
+	while (i < self->m_TextStream._count) {
+		unsigned char ch = self->m_TextStream.get(i);
+		if (ch == 1) {
+			int i0 = i;
+			i = vfunc171(&self->m_TextStream, i, (int)&x, (int)&y);
+			font = self->m_hFont;
+			if (self->m_bD9 != inLink) {
+				if (self->m_bD9) {
+					if (k >= self->m_ClickPanels._count) {
+						void *mem = TEPanelBase::operator new(0x5c);
+						TEClickPanel *p = mem ? TEInitClickPanel((vgui2::ClickPanel *)mem, this) : 0;
+						self->m_ClickPanels.addElementOutD(p);
+					}
+					self->m_ClickPanels.get(k++)->m_textIndex = i0;
+				}
+				inLink = self->m_bD9;
+			}
+		} else {
+			if (!isspace(ch)) {
+				if (!hasWord) {
+					wordStartIndex = i;
+					hasWord = true;
+					wordStartedOnNewLine = justStartedNewLine;
+				}
+			} else {
+				hasWord = false;
+			}
+			int charWidth = sub_101ad550(font, ch);
+			if (Q_isprint(ch))
+				justStartedNewLine = false;
+			if ((x + charWidth) >= wide || ch == '\r' || ch == '\n') {
+				vfunc161(&x, &y);
+				justStartedNewLine = true;
+				hasWord = false;
+				if (ch == '\r' || ch == '\n') {
+					self->m_LineBreaks.addElementOut(i);
+				} else if (wordStartedOnNewLine) {
+					self->m_LineBreaks.addElementOut(i);
+					if (inLink) {
+						int textIndex = self->m_ClickPanels.get(k - 1)->m_textIndex;
+						if (k >= self->m_ClickPanels._count) {
+							void *mem = TEPanelBase::operator new(0x5c);
+							TEClickPanel *p = mem ? TEInitClickPanel((vgui2::ClickPanel *)mem, this) : 0;
+							self->m_ClickPanels.addElementOutD(p);
+						}
+						self->m_ClickPanels.get(k++)->m_textIndex = textIndex;
+					}
+				} else {
+					self->m_LineBreaks.addElement(wordStartIndex);
+					i = wordStartIndex;
+				}
+			}
+			x += charWidth;
+		}
+		i++;
+	}
+	self->m_nCharCount = i - 1;
+	self->m_LineBreaks.addElement(999999);
+	vfunc150();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aed20 size=0x1cb
 #include "vgui2__TextEntry.h"
 struct SurfV
