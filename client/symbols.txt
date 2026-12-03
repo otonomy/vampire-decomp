@@ -4980,6 +4980,7 @@
 0x100b4c20 func   ?sub_100b4c20@CUtlVector100@@QAEXH@Z CUtlVector100::sub_100b4c20
 0x100b4cc0 func   ?ShiftElementsRight@?$CUtlVector@UFollowedElem_t@@V?$CUtlMemory@UFollowedElem_t@@@@@@QAEXHH@Z CUtlVector<FollowedElem_t,CUtlMemory<FollowedElem_t> >::ShiftElementsRight
 0x100b4cc0 func   ?sub_100b4cc0@VecView@@QAEXHH@Z VecView::sub_100b4cc0
+0x100b4d10 func   ?CopyConstruct@@YAXPAUFollowedElem_t@@ABU1@@Z CopyConstruct
 0x100b4d10 func   ?sub_100b4d10@@YAXPAUS100_100b4d10@@PBU1@@Z sub_100b4d10
 0x100b4d30 func   ?sub_100b4d30@CUtlVector40@@QAEXH@Z CUtlVector40::sub_100b4d30
 0x100b4dc0 func   ?sub_100b4dc0@UtlVec40@@QAEXHH@Z UtlVec40::sub_100b4dc0
