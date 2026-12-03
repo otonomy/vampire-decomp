@@ -40,5 +40,12 @@ public:
 	void sub_10115c00(float nx, float ny, float nz);	// Normal3f (out of line)
 	void sub_100319f0(const float *n);	// Normal3fv (out of line)
 	void sub_10041e00(const float *v);	// Position3fv (out of line)
+	// the inline bodies, where the game inlined them (CFXQuad::vfunc1)
+	__forceinline void Position3fv(const float *v) { float *pDst = (float *)m_a8; *pDst++ = *v++; *pDst++ = *v++; *pDst = *v; }
+	__forceinline void Normal3fv(const float *n) { float *pDst = (float *)m_ac; *pDst++ = *n++; *pDst++ = *n++; *pDst = *n; }
+	__forceinline void TexCoord2f(int stage, float s, float t) { float *pDst = (float *)m_b0; *pDst++ = s; *pDst = t; }
+	static __forceinline unsigned char FastFToC(float c) { float dc; dc = c * 255.0f + (float)(1 << 23); return *(unsigned char *)&dc; }
+	__forceinline void Color4fv(const float *rgba) { int col = (FastFToC(rgba[2])) | (FastFToC(rgba[1]) << 8) | (FastFToC(rgba[0]) << 16) | (FastFToC(rgba[3]) << 24); *(int *)m_pCurrColor = col; }
+	__forceinline void AdvanceVertex() { if (++m_i98 > m_n90) m_n90 = m_i98; m_a8 += m_i0; m_ac += m_ic; m_b0 += m_i18; m_b4 += m_i1c; m_b8 += m_i20; m_bc += m_i24; m_c0 += m_i10; }
 	void sub_10084560();	// the constructor's body, out of line
 };
