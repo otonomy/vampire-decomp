@@ -130307,6 +130307,127 @@ void sub_1013bb00(bf_write *buf, CUserCmd *to, CUserCmd *from)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013c230 size=0x55b
+#include "bf_read.h"
+#include "CUserCmd.h"
+
+// bitbuf.h inlines as the game's unit compiled them: VC6's inline budget declines ReadOneBit's nested CheckForOverflow
+// (0x1013c7b0) and ReadOneBitNoCheck (0x100885e0) and, late in ReadUsercmd, ReadUBitLong (0x1013c7d0): this unit's COMDATs.
+// CheckForOverflow through a view of the reader: bf_read's own inline (bool m_bOverflow) changes the budget (180)
+struct BitOverflow_1013c230
+{
+	int m_n0;
+	int m_n4;
+	int m_nLimit8;
+	int m_nCurrentC;
+	char m_bFlag10;
+
+	char sub_1013c7b0(int nBits)	// CheckForOverflow
+	{
+		int sum = m_nCurrentC + nBits;
+		if (sum > m_nLimit8) {
+			m_bFlag10 = 1;
+		}
+		return m_bFlag10;
+	}
+};
+
+struct bf_readL : bf_read
+{
+	int ReadOneBit()
+	{
+		return (!((BitOverflow_1013c230 *)this)->sub_1013c7b0(1)) ? ReadOneBitNoCheck() : 0;
+	}
+};
+
+// mathlib.h
+#define clamp(val, min, max) (((val) > (max)) ? (max) : (((val) < (min)) ? (min) : (val)))
+
+inline void CopyUserCmd(CUserCmd *dst, const CUserCmd *src)
+{
+	if (dst == src)
+		return;
+	dst->command_number = src->command_number;
+	dst->m_fl08 = src->m_fl08;
+	dst->msec = src->msec;
+	dst->frametime = src->frametime;
+	dst->viewangles.sub_1013c790(src->viewangles);
+	dst->forwardmove = src->forwardmove;
+	dst->sidemove = src->sidemove;
+	dst->upmove = src->upmove;
+	dst->m_b2c = src->m_b2c;
+	dst->buttons = src->buttons;
+	dst->m_n34 = src->m_n34;
+	dst->impulse = src->impulse;
+	dst->m_n3c = src->m_n3c;
+	dst->m_n40 = src->m_n40;
+	dst->m_b44 = src->m_b44;
+	dst->m_b45 = src->m_b45;
+	dst->m_b46 = src->m_b46;
+	dst->m_b47 = src->m_b47;
+	dst->m_n48 = src->m_n48;
+	dst->m_n4c = src->m_n4c;
+	dst->m_vec50.sub_10039080(src->m_vec50);
+	dst->m_b5c = src->m_b5c;
+}
+
+void sub_1013c230(bf_read *buf, CUserCmd *move, CUserCmd *from)
+{
+	CopyUserCmd(move, from);
+
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->command_number = buf->ReadUBitLong(32);
+	else
+		move->command_number = from->command_number + 1;
+
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->viewangles.x = buf->sub_10087df0(16);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->viewangles.y = buf->sub_10087df0(16);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->viewangles.z = buf->sub_10087df0(8);
+
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->forwardmove = buf->sub_10087f50(16);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->sidemove = buf->sub_10087f50(16);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->upmove = buf->sub_10087f50(16);
+
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->buttons = buf->ReadUBitLong(32);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->m_n34 = buf->ReadUBitLong(32);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->impulse = buf->ReadUBitLong(8);
+
+	move->msec = buf->ReadUBitLong(8);
+	move->msec = clamp(move->msec, 0, 250);
+	move->frametime = move->msec * 0.001f;
+	move->frametime = clamp(move->frametime, 0.0f, 0.25f);
+
+	move->m_b44 = ((bf_readL *)buf)->ReadOneBit() != 0;
+	move->m_b45 = ((bf_readL *)buf)->ReadOneBit() != 0;
+
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->m_fl08 = buf->ReadUBitLong(8);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->m_b47 = buf->ReadUBitLong(8);
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->m_b46 = buf->ReadUBitLong(8);
+
+	if (((bf_readL *)buf)->ReadOneBit())
+	{
+		move->m_n3c = buf->ReadUBitLong(11);
+		if (((bf_readL *)buf)->ReadOneBit())
+			move->m_n40 = buf->ReadUBitLong(6);
+	}
+
+	if (((bf_readL *)buf)->ReadOneBit())
+		move->m_n48 = buf->ReadUBitLong(32);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013c790 size=0x19
 #include "Vector.h"
 Vector &Vector::sub_1013c790(const Vector &v)

@@ -8230,6 +8230,7 @@
 0x1013bab0 func   ?sub_1013bab0@@YAHXZ sub_1013bab0
 0x1013bae0 func   ??_GCTimeMaterialProxy@@UAEPAXI@Z ??_GCTimeMaterialProxy@@UAEPAXI@Z
 0x1013bb00 func   ?sub_1013bb00@@YAXPAVbf_write@@PAVCUserCmd@@1@Z sub_1013bb00
+0x1013c230 func   ?sub_1013c230@@YAXPAVbf_read@@PAVCUserCmd@@1@Z sub_1013c230
 0x1013c790 func   ?sub_1013c790@Vector@@QAEAAV1@ABV1@@Z Vector::sub_1013c790
 0x1013c7b0 func   ?CheckForOverflow@bf_read@@QAE_NH@Z bf_read::CheckForOverflow
 0x1013c7b0 func   ?sub_1013c7b0@CUnk1011d310@@QAEDH@Z CUnk1011d310::sub_1013c7b0
