@@ -59,7 +59,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_unk4; int m_unk8; int m_unkc;
 	int m_n10; int m_n14; int m_n18; int m_unk1c; int m_n20;
 	union { int m_unk24; bool m_bDragging; }; int m_unk28; int m_unk2c; int m_unk30; int m_unk34; int m_unk38; union { int m_unk3c; Panel *m_pCurrentPanel; };
-	CUtlVector<Panel *> m_Panels;
+	CUtlVector<PHandle> m_Panels;	// 0x40: the game constructs it with CUtlMemory<PHandle>'s ctor 0x101c2bd0 (SDK _panelDar)
 	int m_unk54; union { int m_unk58; Panel *m_pBuildDialog; }; union { int m_unk5c; Panel *m_pParent; }; int m_unk60;
 	CUtlVector<PHandle> m_Controls;
 	CUtlVector<int> m_DeltaX;	// 0x78
