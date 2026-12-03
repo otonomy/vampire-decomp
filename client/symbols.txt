@@ -5254,6 +5254,7 @@
 0x100be930 func   ?sub_100be930@@YAHXZ sub_100be930
 0x100be960 func   ?vfunc0@CPhysicsDelegate@C_RopeKeyframe@@UAEXPAUCRopeNode@@HPAVVector@@@Z C_RopeKeyframe::CPhysicsDelegate::vfunc0
 0x100beb90 func   ?sub_100beb90@@YAXABVVector@@AAV1@0@Z sub_100beb90
+0x100bec20 func   ?vfunc1@CPhysicsDelegate@C_RopeKeyframe@@UAEXPAUCRopeNode@@H@Z C_RopeKeyframe::CPhysicsDelegate::vfunc1
 0x100befd0 func   ?sub_100befd0@CFastTimer@@QAEXXZ CFastTimer::sub_100befd0
 0x100bf010 func   ??0C_RopeKeyframe@@QAE@XZ C_RopeKeyframe::C_RopeKeyframe
 0x100bf130 func   ??_GC_RopeKeyframe@@UAEPAXI@Z ??_GC_RopeKeyframe@@UAEPAXI@Z
