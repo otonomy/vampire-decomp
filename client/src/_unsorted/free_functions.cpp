@@ -33746,6 +33746,16 @@ void CHudInfo_10055d30::sub_10055d30(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10055f10 size=0xb
+#include "CHudInfo.h"
+
+// The vtable of CHudInfo's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CHudInfo *pcd_emit_10055f10(const CHudInfo &other) { return new CHudInfo(other); }
+
+// TARGET: ??_ECHudInfo@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10055f20 size=0xa
 struct CUnknown10055f20 { char sub_10055f20(char); };
 char CUnknown10055f20::sub_10055f20(char a0)
