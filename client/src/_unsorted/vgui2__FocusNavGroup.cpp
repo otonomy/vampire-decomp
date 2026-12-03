@@ -12,7 +12,6 @@ vgui2::FocusNavGroup::FocusNavGroup(vgui2::Panel *panel) : m_unk4(-1), m_pPanel(
 // END FUNCTION
 
 // FUNCTION: 0x101c2e40 size=0x14e
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "vgui2__FocusNavGroup.h"
 #include "vgui2__Panel.h"
 
@@ -28,54 +27,79 @@ struct PanelB
 };
 
 // TARGET: vgui2::FocusNavGroup::vfunc4
-void vgui2::FocusNavGroup::vfunc4(vgui2::Panel *panel)
+void vgui2::FocusNavGroup::vfunc4(vgui2::Panel *panel)	// RequestFocusPrev
 {
-	m_hCurrent.sub_101ac6b0((PanelX *)0);
-	int position = 9999999;
+	m_hCurrent.sub_101ac6b0((PanelX *)0);	// _currentFocus = NULL
+	int newPosition = 9999999;
 	if (panel)
-		position = panel->vfunc30();
-	Panel *best = 0;
-	bool first; first = true;
-	int bestPos;
-	for (;;)
 	{
-		int target = position - 1;
-		int i = 0;
-		if (0 < target)
+		newPosition = panel->vfunc30();	// GetTabPosition
+	}
+
+	bool bRepeat = true;
+	Panel *best = 0;
+	while (1)
+	{
+		newPosition--;
+		if (newPosition > 0)
 		{
-			bestPos = i;
-			while (i < m_pPanel->vfunc36()) { Panel *child = m_pPanel->vfunc37(i);
-				if (((PanelB *)child)->v22() && child->vfunc47() && pcd_stage(child->vfunc30()))
+			int bestPosition = 0;
+
+			// look for the next tab position
+			for (int i = 0; i < m_pPanel->vfunc36(); i++)	// GetChildCount
+			{
+				Panel *child = m_pPanel->vfunc37(i);	// GetChild
+				if (((PanelB *)child)->v22() && child->vfunc47() && child->vfunc30())	// IsVisible, IsEnabled, GetTabPosition
 				{
-					int pos = child->vfunc30();
-					if (pos == target)
+					int tabPosition = child->vfunc30();
+					if (tabPosition == newPosition)
 					{
+						// we've found the right tab
 						best = child;
+						bestPosition = newPosition;
+
+						// don't loop anymore since we've found the correct panel
 						break;
 					}
-					if (pos < target && pos > bestPos)
+					else if (tabPosition < newPosition && tabPosition > bestPosition)
 					{
+						// record the match since this is the closest so far
+						bestPosition = tabPosition;
 						best = child;
-						bestPos = pos;
 					}
-				} i++; }
-			if (!first || (int)best)
+				}
+			}
+
+			if (!bRepeat)
+				break;
+
+			if (best)
 				break;
 		}
-		if (!m_bFlag && m_pPanel->vfunc31())
+
+		// haven't found an item
+
+		if (!m_bFlag)	// _topLevelFocus
 		{
-			Panel *parent = (Panel *)m_pPanel->vfunc31();
-			if (parent->vfunc0() != sub_101ac8d0()->v6())
+			// check to see if we should push the focus request up
+			if (m_pPanel->vfunc31() && m_pPanel->vfunc31()->vfunc0() != sub_101ac8d0()->v6())	// GetParent, GetVPanel, surface()->GetEmbeddedPanel()
 			{
-				((Panel *)m_pPanel->vfunc31())->vfunc58((int)m_pPanel);
+				// we're not a top level panel, so forward up the request instead of looping
+				m_pPanel->vfunc31()->vfunc58((int)m_pPanel);	// RequestFocusPrev
 				break;
 			}
 		}
-		position = 9999999;
-		first = false;
+
+		// reset new position for next loop
+		newPosition = 9999999;
+		bRepeat = false;
 	}
-	if (!(best)) return; m_hCurrent.sub_101ac6b0((PanelX *)best);
-		best->vfunc15(-1);
+
+	if (best)
+	{
+		m_hCurrent.sub_101ac6b0((PanelX *)best);
+		best->vfunc15(-1);	// RequestFocus
+	}
 }
 // END FUNCTION
 
