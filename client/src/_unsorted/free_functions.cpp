@@ -52808,6 +52808,106 @@ void sub_10085ad0(const model_t *pSprite, BeamTrail_t *pHead, int frame, int ren
 }
 // END FUNCTION
 
+// FUNCTION: 0x10086330 size=0x1cc
+#include "Vector.h"
+#include <math.h>
+
+extern Vector g_104d4970;	// vec3_origin
+
+struct CUnknown10086500 { void *sub_10086500(); };	// CBeamSeg::CBeamSeg (compiler-generated, out of line)
+
+struct CBeamSeg_10086330
+{
+	Vector m_vPos;
+	Vector m_vColor;
+	float m_flTexCoord;
+	float m_flWidth;
+	float m_flAlpha;
+};
+
+struct CBeamSegHolder_10086330
+{
+	char m_data[0x24];
+	CBeamSegHolder_10086330() { ((CUnknown10086500 *)this)->sub_10086500(); }
+};
+
+struct CMeshBuilder_10086330
+{
+	int m_unk0[0x80 / 4];
+	int m_p80;
+	int m_u84;
+	int m_i88;
+	int m_i8c;
+	int m_i90;
+	int m_i94;
+	int m_i98;
+	int m_i9c;
+	char m_ba0[4];
+	char m_ba4;
+	int m_ia8[(0xc4 - 0xa8) / 4];
+	CMeshBuilder_10086330()
+	{
+		m_p80 = 0;
+		m_i88 = 0;
+		m_i8c = 0;
+		m_i90 = 0;
+		m_i94 = 0;
+		m_i98 = 0;
+		m_i9c = 0;
+		m_ba4 = 0;
+	}
+};
+
+struct CBeamSegDraw : public CMeshBuilder_10086330
+{
+	Vector m_vNormalLast;	// 0xc4
+	int m_nTotalSegs;	// 0xd0
+	int m_nSegsDrawn;	// 0xd4
+	CBeamSegHolder_10086330 m_Seg;	// 0xd8
+	void sub_100813c0(int, void *);
+	void sub_100814e0(CBeamSeg_10086330 *);
+	void sub_10081b90();
+};
+
+// TARGET: sub_10086330
+void sub_10086330(const Vector &start, const Vector &control, const Vector &end, float width, const Vector &color, float scrollOffset)
+{
+	int subdivisions = 16;
+
+	CBeamSegDraw beamDraw;
+	beamDraw.sub_100813c0(subdivisions, 0);
+
+	CBeamSeg_10086330 seg;
+	seg.m_flAlpha = 1.0;
+	seg.m_flWidth = width;
+
+	float t = 0;
+	float u = fmod(scrollOffset, 1);
+	float dt = 1.0 / (float)subdivisions;
+	for (int i = 0; i <= subdivisions; i++, t += dt)
+	{
+		float omt = (1 - t);
+		float p0 = omt * omt;
+		float p1 = 2 * t * omt;
+		float p2 = t * t;
+
+		seg.m_vPos = p0 * start + p1 * control + p2 * end;
+		seg.m_flTexCoord = u - t;
+		if (i == 0 || i == subdivisions)
+		{
+			seg.m_vColor = g_104d4970;
+		}
+		else
+		{
+			seg.m_vColor = color;
+		}
+		beamDraw.sub_100814e0(&seg);
+	}
+
+	beamDraw.sub_10081b90();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10086500 size=0x3
 struct CUnknown10086500 { void * sub_10086500(); };
 void * CUnknown10086500::sub_10086500()
