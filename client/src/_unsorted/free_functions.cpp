@@ -174671,7 +174671,6 @@ int CUnknown1016b1a0::sub_1016b1a0()
 #include "VBarterUI.h"
 #include "VBarterButton.h"
 #include "VBarterLabel.h"
-#include "CUnknown1016b120.h"
 #include "CHUDSprite.h"
 #include "CVStatInfo_t.h"
 #include "CHud.h"
@@ -174881,9 +174880,9 @@ void VBarterUI::sub_1016b790()
 	{
 		VBarterSlot &slot = m_Slots1[i];
 		sprintf(name, "LeftBarterItm%d", i);
-		void *mem = vgui2::Panel::operator new(0xc8);
-		vgui2::Label *item = mem ? (vgui2::Label *)((CUnknown1016b120 *)mem)->sub_1016b120((int)parent, (int)name, (int)name, 0) : 0;
+		vgui2::Label *item = new VBarterLabel(parent, name, name, false);
 		slot.a = item;
+		void *mem;
 		item->vfunc108(g_102de300);
 		item->vfunc63(0);
 		item->vfunc62(0);
@@ -174914,9 +174913,9 @@ void VBarterUI::sub_1016b790()
 	{
 		VBarterSlot &slot = m_Slots2[i];
 		sprintf(name, "RightBarterItm%d", i);
-		void *mem = vgui2::Panel::operator new(0xc8);
-		vgui2::Label *item = mem ? (vgui2::Label *)((CUnknown1016b120 *)mem)->sub_1016b120((int)parent, (int)name, (int)name, 0) : 0;
+		vgui2::Label *item = new VBarterLabel(parent, name, name, false);
 		slot.a = item;
+		void *mem;
 		item->vfunc108(g_102de300);
 		item->vfunc63(0);
 		item->vfunc62(0);
