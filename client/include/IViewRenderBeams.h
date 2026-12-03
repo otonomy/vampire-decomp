@@ -14,7 +14,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc2();
     virtual void vfunc3();
     virtual void vfunc4(class Beam_t *pbeam);	// DrawBeam
-    virtual void vfunc5();
+    virtual void vfunc5(class C_Beam *pBeam);	// DrawBeam(C_Beam *)
     virtual void vfunc6();
     virtual void vfunc7(int startEnt, int endEnt, int modelIndex, int haloIndex, float haloScale, float life, float width, float endWidth, float fadeLength, float amplitude, float brightness, float speed, int startFrame, float framerate, float r, float g, float b, int type);	// CreateBeamEnts
     virtual void vfunc8();
