@@ -174,6 +174,7 @@ public:
 	virtual void vfunc22();
 	virtual void vfunc23();
 	virtual void vfunc24(unsigned short);	// slot 24
+	virtual void vfunc25(unsigned short);	// slot 25 (FireEvent 5103 passes the model instance handle +0x164)
 };
 extern IVModelRender *g_104a57d8;
 

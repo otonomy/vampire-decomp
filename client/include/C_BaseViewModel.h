@@ -26,6 +26,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual float vfunc122();
 	virtual void vfunc127(const Vector &origin, const QAngle &angles, int event, const char *options);
 	C_BasePlayer *sub_100ac070();
+	void sub_100ab7e0(const Vector &origin, const QAngle &angles, int t, int iAttachment, bool bFirstPerson);	// muzzle flash at an attachment
 	virtual int vfunc139(int);
 	virtual void vfunc141();
 	virtual bool vfunc142();

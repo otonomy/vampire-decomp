@@ -83,6 +83,7 @@ public:
 	bool sub_100923a0();	// IsBoneAccessAllowed
 	virtual void OnDataChanged(int updateType);
 	void sub_10094930();
+	void sub_10093e20(const char *options);	// FireEvent 5105
 	void sub_10093cf0(int activity);
 	void sub_10090b70(struct EntView_10090b70 *pEnt);
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
@@ -112,7 +113,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc125(int, int);
 	virtual int vfunc126();
 	virtual void vfunc127(const Vector &origin, const QAngle &angles, int event, const char *options);
-	virtual void vfunc128();
+	virtual void vfunc128(int, int);	// slot 128: FireEvent 5101/5102 call it with (atoi(options), 1 / 0)
 	virtual float vfunc129(int, float, float, float);
 	virtual void vfunc130(const struct CBitVecWords *boneMask, Vector *pos, Quaternion *q);
 	void sub_10091110(const struct CBitVecWords *boneMask, float cycle, float *poseParameter, Vector *pos, Quaternion *q);
