@@ -78,6 +78,8 @@ public:
 	void sub_1007eb60();
 	void sub_100a2220(Vector v);
 	void sub_1009f6c0(int, float);
+	float sub_1009f670(int i);
+	float sub_1009f6b0(int i);
 	void sub_1007e040();
 	void sub_100a2850(const Vector *mins, const Vector *maxs);
 	void sub_100a10b0(int a);

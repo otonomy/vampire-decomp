@@ -925,7 +925,7 @@ struct CV1009f670
 
 
 
-void CTempEnts::vfunc13(C_LocalTempEntity *pEnt, int n)
+void CTempEnts::vfunc13(C_LocalTempEntity *pEnt, float scale)	// Sprite_Smoke
 {
 	if (!pEnt)
 		return;
@@ -944,7 +944,7 @@ void CTempEnts::vfunc13(C_LocalTempEntity *pEnt, int n)
 	pEnt->sub_1009f680(2, f + 20.0f);
 
 	((int *)pEnt)[0x7ac / 4] = 0x200000;
-	pEnt->m_unk7f0 = n;
+	pEnt->m_flSpriteScale = scale;
 }
 // END FUNCTION
 
@@ -1092,7 +1092,7 @@ struct CVAll
 };
 float __stdcall sub_1009f670(int);
 // TARGET: CTempEnts::vfunc10
-void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, int n, int flags)
+void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, float scale, int flags)	// Sprite_Explode
 {
 	if (!pEnt)
 		return;
@@ -1115,7 +1115,7 @@ void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, int n, int flags)
 	((unsigned char *)pEnt)[0x51] = 0xff;
 	((unsigned char *)pEnt)[0x52] = 0xff;
 	e->sub_1009f680(2, sub_1009f670(2) + 10.0f);
-	pEnt->m_unk7f0 = n;
+	pEnt->m_flSpriteScale = scale;
 }
 // END FUNCTION
 

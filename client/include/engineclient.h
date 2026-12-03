@@ -92,7 +92,7 @@ public:
 	virtual void vfunc65();
 	virtual int vfunc66(const Vector &, int, const Vector &, const QAngle &);	// slot 66
 	virtual void vfunc67();
-	virtual void vfunc68();
+	virtual void vfunc68(const Vector &, const Vector &, const Vector &, const Vector &, void *, unsigned int, CGameTrace *, int);
 	virtual void *vfunc69(const Vector &start, const Vector &delta, Vector &diffuseColor, Vector &baseColor);	// slot 69: TraceLineMaterialAndLighting (FX_Explosion 0x10047c80)
 	virtual int vfunc70(const Vector &, const Vector &);	// slot 70: IsBoxVisible(mins, maxs) (beam ring cull 0x10085000: test eax, then slot 72 CullBox)
 	virtual void vfunc71();
