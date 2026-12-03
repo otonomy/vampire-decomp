@@ -36838,6 +36838,16 @@ char CUnknown1005df10::sub_1005df10(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005dff0 size=0xb
+#include "CHudTimerUI.h"
+
+// The vtable of CHudTimerUI's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CHudTimerUI *pcd_emit_1005dff0(const CHudTimerUI &other) { return new CHudTimerUI(other); }
+
+// TARGET: ??_ECHudTimerUI@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1005e000 size=0x6
 int sub_1005e000()
 {
