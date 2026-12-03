@@ -12,4 +12,5 @@ public:
 	CParticleCollision m_collision;
 	CPlasmaSpray(const char *name) : CSimpleEmitter(name), m_78(-1) {}
 	void vfunc11(void *pVec, int arg1);
+	bool vfunc3(struct Particle *pParticle, struct ParticleDraw *pDraw, float &sortDist);	// SimulateAndRender
 };
