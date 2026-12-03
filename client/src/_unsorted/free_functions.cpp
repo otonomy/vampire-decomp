@@ -136265,42 +136265,36 @@ bool sub_1013a4f0(const char *pPath, unsigned int *pLo, unsigned int *pHi, int *
 // END FUNCTION
 
 // FUNCTION: 0x1013a5c0 size=0xaa
-template <class T> __forceinline T pcd_stage(T x) { return x; }
+#include "utlmemory.h"
 struct IFS1013a5c0
 {
-	virtual void *v0(const char *name, const char *mode, int a);
-	virtual void v1(void *h);
-	virtual int v2(void *buf, int size, void *h);
+	virtual void *v0(const char *name, const char *mode, int a);	// Open
+	virtual void v1(void *h);	// Close
+	virtual int v2(void *buf, int size, void *h);	// Read
 	virtual void v3();
-	virtual void v4(void *h, int a, int b);
+	virtual void v4(void *h, int a, int b);	// Seek
 	virtual void v5();
-	virtual int v6(void *h);
+	virtual int v6(void *h);	// Size
 };
 extern IFS1013a5c0 *g_105e74bc;
-extern void *(__cdecl *g_101e3100)(unsigned int);
-extern void *(__cdecl *g_101e3104)(void *, unsigned int);
-struct Buf1013a5c0 { void *m_pData; int m_nSize; int m_nGrow; };
 
-bool sub_1013a5c0(const char *name, Buf1013a5c0 *buf, int size)
+bool sub_1013a5c0(const char *name, CUtlMemory<unsigned char> *buf, int size)
 {
 	if (!g_105e74bc)
-		return false; else { void *h = g_105e74bc->v0(name, "rb", 0);
+		return false;
+
+	void *h = g_105e74bc->v0(name, "rb", 0);
 	if (!h)
 		return false;
+
 	if (size < 0)
 		size = g_105e74bc->v6(h);
-	if (buf->m_nSize < size && buf->m_nGrow != -1)
-	{
-		buf->m_nSize = size;
-		if (buf->m_pData)
-			buf->m_pData = g_101e3104(buf->m_pData, size);
-		else
-			buf->m_pData = g_101e3100(size);
-	}
+
+	buf->EnsureCapacity(size);
 	g_105e74bc->v4(h, 0, 0);
-	int n; n = g_105e74bc->v2(pcd_stage(buf->m_pData), size, h);
+	int n = g_105e74bc->v2(buf->Base(), size, h);
 	g_105e74bc->v1(h);
-	return n == size; }
+	return n == size;
 }
 // END FUNCTION
 
