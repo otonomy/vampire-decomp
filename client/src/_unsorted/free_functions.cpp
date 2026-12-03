@@ -38190,6 +38190,16 @@ void CSignUI::sub_10061f60(CKeyValuesX *pData)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10062270 size=0xb
+#include "CSignUI.h"
+
+// The vtable of CSignUI's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CSignUI *pcd_emit_10062270(const CSignUI &other) { return new CSignUI(other); }
+
+// TARGET: ??_ECSignUI@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10062280 size=0x1e
 struct CUnknown10062280 { char sub_10062280(char, char, char, char); };
 char CUnknown10062280::sub_10062280(char a0, char a1, char a2, char a3)
