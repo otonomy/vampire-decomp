@@ -264,39 +264,55 @@ void CClientLeafSystem::vfunc19(unsigned short elem, const Vector &origin, const
 // END FUNCTION
 
 // FUNCTION: 0x100d2490 size=0xc2
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 struct LeafEnumV { virtual bool Enum(unsigned short leaf); };
-struct LLeaf { unsigned short m_0; unsigned short m_id; int m_tag; int m_8; };
-struct LInfo { unsigned short m_leaf; unsigned short m_2; };
-struct LNode { LInfo m_Element; unsigned short m_prev; unsigned short m_next; };
-struct LNodeList {
-	LNode *m_pMemory;
-	LInfo &Element(int i) { return m_pMemory[i].m_Element; }
-	int Next(int i) { return m_pMemory[i].m_next; }
+template <class T> struct LMem {
+	T *m_pMemory; int m_nAllocationCount; int m_nGrowSize;
+	T &operator[](int i) { return m_pMemory[i]; }
 };
+template <class T, class I> struct LList {
+	struct ListElem_t { T m_Element; I m_Previous; I m_Next; };
+	LMem<ListElem_t> m_Memory;
+	T &operator[](I i) { return m_Memory[i].m_Element; }
+	I Next(I i) const { return ((LList *)this)->m_Memory[i].m_Next; }
+};
+struct ShadowInfo_t { unsigned short m_FirstLeaf; unsigned short m_Shadow; int m_EnumCount; };
+struct ElementListInfo_t { unsigned short m_Element; unsigned short m_BucketListIndex; };
 struct CLSView {
-	char pad0[0x3c]; LLeaf *m_pLeaves;
-	char pad1[0x98 - 0x40]; LNodeList m_Nodes;
-	char pad2[0xd4 - 0x9c]; unsigned short *(__cdecl *m_pfnGetHead)(int);
-	int pad3; int m_enumTag;
+	char pad0[0x3c]; LList<ShadowInfo_t, unsigned short> m_Shadows;
+	char pad1[0x98 - 0x48]; LList<ElementListInfo_t, unsigned short> m_ElementsInBucket;
+	char pad2[0xd4 - 0xa4]; unsigned short &(__cdecl *m_FirstElement)(int);
+	int pad3; int m_ShadowEnum;
+	unsigned short FirstElement(int leaf) { return m_FirstElement(leaf); }
+	unsigned short NextElement(unsigned short i) { return m_ElementsInBucket.Next(i); }
+	unsigned short Element(unsigned short i) { return m_ElementsInBucket[i].m_Element; }
 };
 // TARGET: sub_100d2490
-void __fastcall sub_100d2490(CLSView *s, int edx, int nCount, int *pHandles, LeafEnumV *e)
+void __fastcall sub_100d2490(CLSView *s, int edx, int leafCount, int *pLeaves, LeafEnumV *pEnum)
 {
-	if (!nCount)
+	if (leafCount == 0)
 		return;
-	s->m_enumTag += 1;
-	for (long i = 0; i < nCount; i++) {
-		int h = *(pHandles + i);
-		unsigned short idx; idx = *s->m_pfnGetHead(h);
-		while (0xffff != idx) {
-			LLeaf &l = *(s->m_pLeaves + pcd_stage(s->m_Nodes.Element(idx).m_leaf));
-			if (l.m_tag != s->m_enumTag) {
-				if (!e->Enum(l.m_id))
+
+	++s->m_ShadowEnum;
+
+	for (int i = 0; i < leafCount; ++i)
+	{
+		int leaf = pLeaves[i];
+
+		unsigned short j = s->FirstElement(leaf);
+		while (j != 0xffff)
+		{
+			unsigned short shadow = s->Element(j);
+			ShadowInfo_t &info = s->m_Shadows[shadow];
+
+			if (info.m_EnumCount != s->m_ShadowEnum)
+			{
+				if (!pEnum->Enum(info.m_Shadow))
 					return;
-				int t0; t0 = s->m_enumTag; l.m_tag = t0;
+
+				info.m_EnumCount = s->m_ShadowEnum;
 			}
-			idx = s->m_Nodes.Next(idx);
+
+			j = s->NextElement(j);
 		}
 	}
 }
