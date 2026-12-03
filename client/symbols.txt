@@ -2906,6 +2906,7 @@
 0x10049160 func   ??1CLightRays@@UAE@XZ CLightRays::~CLightRays
 0x100491c0 func   ?sub_100491c0@CLightRays@@QAEXXZ CLightRays::sub_100491c0
 0x100492b0 func   ?vfunc1@CLightRays@@UAEXXZ CLightRays::vfunc1
+0x10049f20 func   ??0Vector@@QAE@MMM@Z Vector::Vector
 0x10049f20 func   ?sub_10049f20@CUnknown100f2f90@@QAEPAXHHH@Z CUnknown100f2f90::sub_10049f20
 0x10049f40 func   ?sub_10049f40@Vector@@QBE?AV1@ABV1@@Z Vector::sub_10049f40
 0x10049f90 func   ?sub_10049f90@CMeshBuilder@@QAEXG@Z CMeshBuilder::sub_10049f90
