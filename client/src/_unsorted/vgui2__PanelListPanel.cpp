@@ -283,38 +283,53 @@ void PanelListPanel::sub_101cab80(int itemID)
 
 // FUNCTION: 0x101cabf0 size=0x77
 #include "vgui2__PanelListPanel.h"
+namespace
+{
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+}
 
-struct PItem
+struct DATAITEM_101cabf0
 {
 	vgui2::Panel *panel;
 };
 
-struct PVec
+// TARGET: vgui2::PanelListPanel::vfunc112
+void vgui2::PanelListPanel::vfunc112()	// DeleteAllItems
 {
-	char pad[0x58];
-	volatile int m_Size;
-	char pad5c[4];
-	PItem ** volatile m_pMem;
-};
-
-static inline PItem *GetItem(PVec *v, int i)
-{
-	if (i < 0 || i >= v->m_Size)
-		return 0;
-	return v->m_pMem[i];
-}
-
-void vgui2::PanelListPanel::vfunc112()
-{
-	int i;
-	for (i = 0; i < ((PVec *)this)->m_Size; i++)
+	for (int i = 0; i < ((Dar<DATAITEM_101cabf0 *> *)&m_p58)->GetCount(); i++)	// m_DataItems
 	{
-		if (GetItem((PVec *)this, i))
-			delete GetItem((PVec *)this, i)->panel;
-		delete GetItem((PVec *)this, i);
+		if ((*(Dar<DATAITEM_101cabf0 *> *)&m_p58)[i])
+		{
+			delete (*(Dar<DATAITEM_101cabf0 *> *)&m_p58)[i]->panel;
+		}
+		delete (*(Dar<DATAITEM_101cabf0 *> *)&m_p58)[i];
 	}
-	((PVec *)this)->m_Size = 0;
-	vfunc57(0, 0);
+
+	((Dar<DATAITEM_101cabf0 *> *)&m_p58)->RemoveAll();
+	vfunc57(0, 0);	// InvalidateLayout
 }
 // END FUNCTION
 
