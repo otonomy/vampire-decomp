@@ -96345,6 +96345,35 @@ int CHud::sub_100f2e80(int x, int y, int iFlags, int iNumber, int r, int g, int 
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f31e0 size=0x160
+#include "engineclient.h"
+
+// after header_patch.md:
+// CHud::DrawProgressBar (cl_dll/hud_redraw.cpp) with r, g, b, a ints, never called (kept: no /Gy)
+#include "CHud.h"
+// TARGET: CHud::sub_100f31e0
+void CHud::sub_100f31e0(int x, int y, int width, int height, float percentage, int r, int g, int b, int a, unsigned char type)
+{
+	if (1.0f < percentage)
+		percentage = 1.0f;
+	else if (0.0f > percentage)
+		percentage = 0.0f;
+
+	if (type == 1)
+	{
+		int barOfs = height * percentage;
+		engine->vfunc25(x, y, width, barOfs, r / 2, g / 2, b / 2, a);
+		engine->vfunc25(x, y + barOfs, width, height - barOfs, r, g, b, a);
+	}
+	else if (type == 0)
+	{
+		int barOfs = width * percentage;
+		engine->vfunc25(x, y, barOfs, height, r / 2, g / 2, b / 2, a);
+		engine->vfunc25(x + barOfs, y, width - barOfs, height, r, g, b, a);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3340 size=0x1a7
 #define V1(n) virtual void n();
 #define V10(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3) V1(p##4) V1(p##5) V1(p##6) V1(p##7) V1(p##8) V1(p##9)
