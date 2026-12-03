@@ -100,3 +100,13 @@ void VCharWizardUI::Think() {}
 extern bool g_105fb201;
 int VCharWizardUI::sub_10174c60() { if (sub_100f05b0() && g_105fb201) return 1; return 0; }
 // END FUNCTION
+
+// FUNCTION: 0x101760b0 size=0x8
+#include "VCharWizardUI.h"
+
+// The vtable of VCharWizardUI's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of VCharWizardUI::Think; VC6 writes it
+// with the class's vtables, which `new` in a function nothing calls emits here
+VCharWizardUI *pcd_emit_101760b0(const VCharWizardUI &other) { return new VCharWizardUI(other); }
+
+// TARGET: ?Think@VCharWizardUI@@WBA@AEXXZ
+// END FUNCTION
