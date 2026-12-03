@@ -155,7 +155,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual C_BaseEntity *vfunc194(const char *pName);
 	virtual char * vfunc195();
 	virtual int vfunc196(int, int, int);
-	char m_pad1438[0x14d0 - 0x1438];
+	float m_fl1438[17];	// 0x1438: per stat id, the time the discipline cooldown started
+	float m_fl147c[17];	// 0x147c: per stat id, the cooldown duration
+	char m_pad14c0[0x14d0 - 0x14c0];
 	float m_fl14d0;
 	bool m_b14d4;
 	char m_c14d5; char m_c14d6; char m_c14d7;
@@ -164,7 +166,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_n14e0;
 	int m_unk14e4;
 	CBaseHandle m_h14e8;
-	char m_pad14ec[0x15f0 - 0x14ec];
+	char m_pad14ec[0x15e0 - 0x14ec];
+	bool m_b15e0;	// discipline id 8 drawn at half alpha when false
+	char m_pad15e1[0x15f0 - 0x15e1];
 	float m_fl15f0;
 	unsigned char m_c15f4;
 	char m_c15f5;
