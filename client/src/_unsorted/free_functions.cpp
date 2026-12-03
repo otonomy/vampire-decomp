@@ -32468,6 +32468,16 @@ void __stdcall sub_10051b30(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10051b40 size=0xb
+#include "CHealthAnkh.h"
+
+// The vtable of CHealthAnkh's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CHealthAnkh *pcd_emit_10051b40(const CHealthAnkh &other) { return new CHealthAnkh(other); }
+
+// TARGET: ??_ECHealthAnkh@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10051b50 size=0x4
 struct CUnknown10051b50 { char sub_10051b50(); };
 char CUnknown10051b50::sub_10051b50()
