@@ -10,6 +10,7 @@ class CharEditPanel : public CHudElement, public vgui2::PropertyDialog
 public:
 	virtual ~CharEditPanel();
 	void sub_10173110();
+	void sub_10172c50();	// 0x10172c50: refreshes the sheet (clan image, experience bubbles, masquerade strikes, "Name: %s")
 	void sub_10172380(void *, int, int, int, int, int, int);
 	void sub_10173210(void *dst, void *src, void *flag, void *defs);
 	void sub_101740e0(bool bApply);
