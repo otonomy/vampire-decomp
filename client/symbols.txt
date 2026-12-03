@@ -6394,6 +6394,7 @@
 0x100eee60 func   ?sub_100eee60@CGlowOverlay@@QAEXABVVector@@@Z CGlowOverlay::sub_100eee60
 0x100ef0c0 func   ?vfunc2@CGlowOverlay@@UAEXMPAVCGlowSprite@@PAM1PAVVector@@@Z CGlowOverlay::vfunc2
 0x100ef190 func   ?vfunc3@CGlowOverlay@@UAEXABVVector@@MMAAV2@11@Z CGlowOverlay::vfunc3
+0x100ef2c0 func   ?vfunc4@CGlowOverlay@@UAEXXZ CGlowOverlay::vfunc4
 0x100efd40 func   ?sub_100efd40@CGlowOverlay@@QAEXXZ CGlowOverlay::sub_100efd40
 0x100efe70 func   ?sub_100efe70@CUnknown100efe70@@QAEXXZ CUnknown100efe70::sub_100efe70
 0x100efe80 func   ?sub_100efe80@@YAXXZ sub_100efe80
