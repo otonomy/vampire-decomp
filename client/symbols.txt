@@ -7141,6 +7141,7 @@
 0x101111f0 func   ?sub_101111f0@@YA_NPBG0@Z sub_101111f0
 0x10111210 func   ?sub_10111210@CUtlRBTree16@@QAEGPBX@Z CUtlRBTree16::sub_10111210
 0x10111320 func   ?sub_10111320@List_10111320@@QAEXG@Z List_10111320::sub_10111320
+0x10111350 func   ?InsertAt@?$CUtlRBTree@UElem_t@?$CPanelDict@UMetaClassDict_t@@@@G@@QAEGG_N@Z CUtlRBTree<CPanelDict<MetaClassDict_t>::Elem_t,unsigned short>::InsertAt
 0x10111350 func   ?sub_10111350@CUtlRBTree20@@QAEGG_N@Z CUtlRBTree20::sub_10111350
 0x10111690 func   ?sub_10111690@CUtlRBTree20@@QBE_NG@Z CUtlRBTree20::sub_10111690
 0x10111750 func   ?sub_10111750@Tree_10111750@@QAEXG@Z Tree_10111750::sub_10111750
