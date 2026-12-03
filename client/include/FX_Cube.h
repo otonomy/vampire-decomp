@@ -25,6 +25,12 @@ public:
 	virtual ~FX_Cube() { if (m_pMaterial) ((FXMatView *)m_pMaterial)->vfunc13(0); }
 	virtual void vfunc1(double frametime);	// Draw: the six faces, lit by a fixed light direction; the life (+0x30) counts down
 	virtual bool vfunc3();
+	void SetupVec(Vector &v, int dim1, int dim2, int fixedDim, float dim1Val, float dim2Val, float fixedDimVal)	// SDK fx_cube.cpp, in-class inline; out of line at 0x100e3b10
+	{
+		v[dim1] = dim1Val;
+		v[dim2] = dim2Val;
+		v[fixedDim] = fixedDimVal;
+	}
 	void sub_100e3b10(float *v, int i0, int i1, int i2, float a, float b, float c);	// v[i0] = a, v[i1] = b, v[i2] = c
 	void sub_100e3b40(int i0, int i1, int i2, float a0, float b0, float a1, float b1, float c, bool bFlip, float flScale);	// DrawFace: one face as a 2-triangle strip; Draw expands the first two inline
 	int m_unk4; int m_unk8;
