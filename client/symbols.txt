@@ -5838,6 +5838,7 @@
 0x100d7130 func   ?sub_100d7130@CClientShadowMgr@@QAEXHGPAH@Z CClientShadowMgr::sub_100d7130
 0x100d7180 func   ?sub_100d7180@CClientShadowMgr@@QAEXHGPAH@Z CClientShadowMgr::sub_100d7180
 0x100d71d0 func   ?sub_100d71d0@CClientShadowMgr_100d71d0@@QAEXIABVVector@@00PBUBounds_100d71d0@@_N@Z CClientShadowMgr_100d71d0::sub_100d71d0
+0x100d75a0 func   ?sub_100d75a0@CClientShadowMgr@@QAE_NGPAVIClientRenderable@@0@Z CClientShadowMgr::sub_100d75a0
 0x100d77d0 func   ?sub_100d77d0@@YAXPAVIClientRenderable@@AAVVector@@AAM@Z sub_100d77d0
 0x100d7910 func   ?sub_100d7910@@YA_NPAVIClientRenderable@@0ABVVector@@@Z sub_100d7910
 0x100d7c60 func   ?vfunc12@CClientShadowMgr@@QAEXHH@Z CClientShadowMgr::vfunc12

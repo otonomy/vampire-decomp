@@ -84486,6 +84486,111 @@ void CClientShadowMgr::sub_100d7180(int a0, unsigned short h, int *a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d75a0 size=0x222
+#include "CClientShadowMgr.h"
+#include "VMatrix.h"
+#include "engineclient.h"
+
+struct ShadowEntry_100d75a0
+{
+	int m_unk00;
+	unsigned short m_ShadowHandle;	// 0x04
+	unsigned short m_unk06;
+	int m_unk08;
+	VMatrix m_WorldToShadow;	// 0x0c
+	float m_WorldSizeX;	// 0x4c
+	float m_WorldSizeY;	// 0x50
+	int m_unk54;
+	int m_unk58;
+	int m_unk5c;
+	Vector m_ShadowDir;	// 0x60
+	int m_unk6c[14];
+	float m_MaxDist;	// 0xa4
+};
+
+struct cplane_100d75a0
+{
+	Vector normal;
+	float dist;
+	unsigned char type;
+	unsigned char signbits;
+	unsigned char pad[2];
+};
+
+void sub_100d77d0(class IClientRenderable *pRenderable, Vector &center, float &radius);
+bool sub_100da7a0(const Vector &mins, const Vector &maxs, const Vector &center, float radius);
+bool sub_100da750(const Vector &center1, float radius1, const Vector &center2, float radius2);
+bool sub_100d7910(class IClientRenderable *pRenderable, class IClientRenderable *pSource, cplane_100d75a0 *pPlane);
+
+static inline void Vector3DMultiplyPosition(const VMatrix &src1, const Vector &src2, Vector &dst)
+{
+	Vector tmp;
+	const Vector &v = (&src2 == &dst) ? static_cast<const Vector>(tmp) : src2;
+	if (&src2 == &dst)
+	{
+		VectorCopy(src2, tmp);
+	}
+	float y = (src1[1][0] * v[0] + src1[1][2] * v[2]) + src1[1][1] * v[1] + src1[1][3];
+	float z = (src1[2][0] * v[0] + src1[2][2] * v[2]) + src1[2][1] * v[1] + src1[2][3];
+	dst[0] = src1[0][0] * v.x + src1[0][1] * v[1] + src1[0][2] * v[2] + src1[0][3];
+	dst[1] = y;
+	dst[2] = z;
+}
+
+// TARGET: CClientShadowMgr::sub_100d75a0
+bool CClientShadowMgr::sub_100d75a0(unsigned short handle, class IClientRenderable *pRenderable, class IClientRenderable *pSourceRenderable)
+{
+	Vector origin;
+	float radius;
+	sub_100d77d0(pRenderable, origin, radius);
+
+	ShadowEntry_100d75a0 &shadow = *(ShadowEntry_100d75a0 *)&m_Shadows.InternalElement(handle);
+	shadowmgr->vfunc3(shadow.m_ShadowHandle);
+
+	Vector localOrigin;
+	Vector3DMultiplyPosition(shadow.m_WorldToShadow, origin, localOrigin);
+
+	Vector shadowMin(-0.5f * shadow.m_WorldSizeX, -0.5f * shadow.m_WorldSizeY, 0.0f);
+	Vector shadowMax(0.5f * shadow.m_WorldSizeX, 0.5f * shadow.m_WorldSizeY, -shadow.m_MaxDist / shadow.m_ShadowDir.z);
+	if (!sub_100da7a0(shadowMin, shadowMax, localOrigin, radius))
+		return true;
+
+	Vector originSource;
+	float radiusSource;
+	sub_100d77d0(pSourceRenderable, originSource, radiusSource);
+
+	bool foundSeparatingPlane;
+	cplane_100d75a0 plane;
+	if (!sub_100da750(originSource, radiusSource, origin, radius))
+	{
+		foundSeparatingPlane = true;
+		VectorSubtract(origin, originSource, plane.normal);
+	}
+	else
+	{
+		foundSeparatingPlane = sub_100d7910(pRenderable, pSourceRenderable, &plane);
+	}
+
+	if (foundSeparatingPlane)
+	{
+		float receiverDot = DotProduct(plane.normal, origin);
+		float sourceDot = DotProduct(originSource, plane.normal);
+		float shadowDot = DotProduct(plane.normal, shadow.m_ShadowDir);
+		if (shadowDot > 0.0f)
+		{
+			if (receiverDot <= sourceDot)
+				return true;
+		}
+		else
+		{
+			if (receiverDot >= sourceDot)
+				return true;
+		}
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d77d0 size=0x13f
 #include "IClientRenderable.h"
 #include "vector.h"
