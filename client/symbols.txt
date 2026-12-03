@@ -3069,6 +3069,7 @@
 0x10050100 func   ?sub_10050100@CUtlVector16@@QAEXXZ CUtlVector16::sub_10050100
 0x10050140 func   ?RemoveAll@?$CUtlVector@HV?$CUtlMemory@H@@@@QAEXXZ CUtlVector<int,CUtlMemory<int> >::RemoveAll
 0x10050140 func   ?sub_10050140@CUnknown10050140@@QAEXXZ CUnknown10050140::sub_10050140
+0x10050150 func   ??_ECDiscipline@@WBHA@AEPAXI@Z ??_ECDiscipline@@WBHA@AEPAXI@Z
 0x10050160 func   ??0CFeedBar@@QAE@H@Z CFeedBar::CFeedBar
 0x10050200 func   ??_GCFeedBar@@UAEPAXI@Z ??_GCFeedBar@@UAEPAXI@Z
 0x10050220 func   ??1CFeedBar@@UAE@XZ CFeedBar::~CFeedBar
