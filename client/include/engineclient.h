@@ -571,7 +571,7 @@ public:
 	virtual void vfunc11(void *);	// slot 11; seen as RecomputeTranslucency 1
 	virtual int GetModelIndex(const char *);	// slot 12
 	virtual void vfunc13();
-	virtual void vfunc14();
+	virtual void vfunc14(const void *, int, void **);	// slot 14: GetModelMaterials(model, count, materials) (C_EnvParticle::vfunc120)
 	virtual void vfunc15(const void *model, const Vector &origin, const QAngle &angles, int, CGameTrace *pTrace, Vector &lighting, Vector &matColor);	// slot 15: GetModelMaterialColorAndLighting (GetColorForSurface 0x1002d8f0)
 	virtual bool vfunc16(void *);	// slot 16; seen as IsModelVertexLit 1
 	virtual void vfunc17();
