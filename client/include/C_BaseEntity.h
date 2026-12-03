@@ -306,7 +306,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual C_BaseEntity *vfunc104();
 	virtual CGameTrace vfunc105(const Vector &move);
 	virtual bool vfunc106();
-	virtual int vfunc107(int);
+	virtual Vector vfunc107();	// EyePosition (0x1007dbb0: GetAbsOrigin() + view offset)
 	virtual int vfunc108();
 	void sub_1002a3e0(Vector *forward, Vector *right, Vector *up);
 	virtual char * vfunc109();

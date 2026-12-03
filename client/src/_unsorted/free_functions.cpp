@@ -70095,8 +70095,7 @@ void C_BasePlayer::sub_100a73a0()
 		M_DL->b = M_DL->g = 10;
 	}
 	M_DL->exponent = g_1049e7f4->vfunc1() ? 0 : g_1049e7f4->m_nValue;
-	Vector tmp;
-	M_DL->origin = *(Vector *)vfunc107((int)&tmp);
+	M_DL->origin = vfunc107();
 	M_DL->origin.z += g_104a0cec->vfunc1() ? 0.0f : g_104a0cec->m_fValue;
 	M_DL->die = engine->Time(0) + 0.2f;
 	M_DL->radius = g_1049fd6c->vfunc1() ? 0 : g_1049fd6c->m_nValue;

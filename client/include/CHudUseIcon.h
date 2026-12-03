@@ -22,6 +22,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_1005e1a0();
 	const char *sub_1005e400(int);
 	void sub_1005e4a0(bool);
+	bool sub_1005e720(class C_BaseEntity *pTarget);
 	void sub_101a9890(int, int);
 	void sub_101a98f0(int, int);
 	int m_unk194; int m_unk198; int m_unk19c; int m_unk1a0; int m_unk1a4; float m_f1a8; char m_b1ac; char m_b1ad; char m_b1ae; char m_b1af; int m_unk1b0; int m_unk1b4; int m_unk1b8; int m_unk1bc;

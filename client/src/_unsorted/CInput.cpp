@@ -888,8 +888,7 @@ void CInput::CreateMove(int sequence_number, int totalslots, float tick_frametim
 			C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
 			if (pPlayer)
 			{
-				Vector eye;
-				Vector dir = *(Vector *)((char *)pPlayer + 0x1754) - *(Vector *)pPlayer->vfunc107((int)&eye);
+				Vector dir = *(Vector *)((char *)pPlayer + 0x1754) - pPlayer->vfunc107();
 				QAngle angles;
 				sub_10109340(dir, angles);
 				float flPitch = (float)((angles.x + 180.0f) * (1.0f / 360.0f) - floor((angles.x + 180.0f) * (1.0f / 360.0f))) * 360.0f - 180.0f;

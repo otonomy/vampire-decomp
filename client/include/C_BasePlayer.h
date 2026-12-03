@@ -138,7 +138,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc84();
 	virtual int vfunc86();
 	virtual bool vfunc94();
-	virtual int vfunc107(int);
+	virtual Vector vfunc107();	// EyePosition: the base's
 	virtual int vfunc108();
 	virtual char * vfunc109();
 	virtual void vfunc119(int);
