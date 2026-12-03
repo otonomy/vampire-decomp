@@ -49,7 +49,7 @@ public:
 	virtual void vfunc22();
 	virtual Vector *vfunc23(Vector *, void *, int);	// slot 23; shapes differ
 	virtual void vfunc24();
-	virtual void vfunc25();
+	virtual void vfunc25(int x, int y, int w, int h, int r, int g, int b, int a);	// slot 25: a filled rectangle (0x100f31e0)
 	virtual void vfunc26(int *, int *);
 	virtual void vfunc27(const char *, int);	// slot 27; seen as ClientCmd 7, ServerCmd 4; shapes differ
 	virtual void ClientCmd(const char *);	// slot 28
