@@ -7145,6 +7145,7 @@
 0x10111350 func   ?sub_10111350@CUtlRBTree20@@QAEGG_N@Z CUtlRBTree20::sub_10111350
 0x10111690 func   ?sub_10111690@CUtlRBTree20@@QBE_NG@Z CUtlRBTree20::sub_10111690
 0x10111750 func   ?sub_10111750@Tree_10111750@@QAEXG@Z Tree_10111750::sub_10111750
+0x10111ac0 func   ?CopyConstruct@@YAXPAUElem_t@?$CPanelDict@UMetaClassDict_t@@@@ABU12@@Z CopyConstruct
 0x10111ac0 func   ?sub_10111ac0@@YAHHH@Z sub_10111ac0
 0x10111ae0 func   ?sub_10111ae0@CUtlRBTree16@@QAEGG_N@Z CUtlRBTree16::sub_10111ae0
 0x10111dd0 func   ?sub_10111dd0@CUtlRBTree16@@QAEXPBXAAGAA_N@Z CUtlRBTree16::sub_10111dd0
