@@ -3514,6 +3514,7 @@
 0x100664e0 func   ?sub_100664e0@MainMenu_100664e0@@QAEXXZ MainMenu_100664e0::sub_100664e0
 0x100665d0 func   ?sub_100665d0@MMObject@@QAEX_N@Z MMObject::sub_100665d0
 0x100666a0 func   ?sub_100666a0@CUnknown100666a0@@QAEHHH@Z CUnknown100666a0::sub_100666a0
+0x100666a0 func   ?sub_100666a0@CVMainMenu@@QAEXMH@Z CVMainMenu::sub_100666a0
 0x100666d0 func   ?sub_100666d0@@YGXHHH@Z sub_100666d0
 0x100666d0 func   ?sub_100666d0@CVMainMenu@@QAEXPBDMH@Z CVMainMenu::sub_100666d0
 0x10066700 func   ?sub_10066700@@YGHH@Z sub_10066700
