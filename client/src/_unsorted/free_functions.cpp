@@ -134566,6 +134566,108 @@ PFN_1013b710 sub_1013b710(Hdr_1013b710 *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013b7d0 size=0xd9
+extern "C" __declspec(dllimport) void Plat_Free(void *);
+
+struct Buf1013a5c0
+{
+	void *m_pData;
+	int m_nSize;
+	int m_nGrow;
+};
+
+class CInitView	// a CUtlBuffer over the loaded file
+{
+public:
+	char *m_pBuffer;	// 0x00
+	int m_nSize;	// 0x04
+	int m_nGrow;	// 0x08
+	int m_nGet;	// 0x0c
+	int m_nPut;	// 0x10
+	unsigned char m_nError;	// 0x14
+	unsigned char m_nFlags;	// 0x15
+
+	CInitView *sub_1013c8a0(int a, int b, unsigned char c);
+};
+
+struct IFS1013a5c0
+{
+	virtual void *v0(const char *name, const char *mode, int a);
+	virtual void v1(void *h);
+	virtual int v2(void *buf, int size, void *h);
+	virtual void v3();
+	virtual void v4(void *h, int a, int b);
+	virtual void v5();
+	virtual int v6(void *h);
+};
+extern IFS1013a5c0 *g_105e74bc;
+extern void *(__cdecl *g_101e3100)(unsigned int);
+extern void *(__cdecl *g_101e3104)(void *, unsigned int);
+
+// same-unit copy of the matched ReadFile 0x1013a5c0 (compiled before the caller in the game)
+namespace block_1013b7d0 {
+#pragma auto_inline(off)
+bool sub_1013a5c0(const char *name, Buf1013a5c0 *buf, int size)
+{
+	if (!g_105e74bc)
+		return false;
+	void *h = g_105e74bc->v0(name, "rb", 0);
+	if (!h)
+		return false;
+	if (size < 0)
+		size = g_105e74bc->v6(h);
+	if (buf->m_nSize < size && buf->m_nGrow != -1)
+	{
+		buf->m_nSize = size;
+		if (buf->m_pData)
+			buf->m_pData = g_101e3104(buf->m_pData, size);
+		else
+			buf->m_pData = g_101e3100(size);
+	}
+	g_105e74bc->v4(h, 0, 0);
+	int n = g_105e74bc->v2(buf->m_pData, size, h);
+	g_105e74bc->v1(h);
+	return n == size;
+}
+#pragma auto_inline(on)
+}
+using namespace block_1013b7d0;
+
+bool sub_1013b4c0(int arg0, CInitView *buf, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+
+// TARGET: sub_1013b7d0
+bool sub_1013b7d0(int arg0, const char *pPath, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+{
+	Buf1013a5c0 buf;
+	buf.m_pData = 0;
+	buf.m_nSize = 0;
+	buf.m_nGrow = 0;
+
+	if (!sub_1013a5c0(pPath, &buf, -1))
+	{
+		if (buf.m_nGrow != -1 && buf.m_pData)
+			Plat_Free(buf.m_pData);
+		return false;
+	}
+
+	CInitView view;
+	view.sub_1013c8a0((int)buf.m_pData, buf.m_nSize, 0);
+	bool bOk = sub_1013b4c0(arg0, &view, a2, a3, a4, a5, a6, a7, a8);
+	if (view.m_nGrow != -1)
+	{
+		if (view.m_pBuffer)
+		{
+			Plat_Free(view.m_pBuffer);
+			view.m_pBuffer = 0;
+		}
+		view.m_nSize = 0;
+	}
+	if (buf.m_nGrow != -1 && buf.m_pData)
+		Plat_Free(buf.m_pData);
+	return bOk;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013b970 size=0xd5
 #include "CUnknown1006c1c0.h"
 
