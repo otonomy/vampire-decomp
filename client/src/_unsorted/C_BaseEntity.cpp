@@ -1677,36 +1677,43 @@ bool C_BaseEntity::vfunc75()
 // END FUNCTION
 
 // FUNCTION: 0x100a0c10 size=0xff
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "C_BaseEntity.h"
 #include "engineclient.h"
+struct ColorRGBExp32_100a0c10 {
+	unsigned char r, g, b;
+	signed char exponent;
+};
 struct dlight_100a0c10 {
-	int m_unk0;
+	int flags;
 	Vector origin;
 	float radius;
-	unsigned char r, g, b, e;
+	ColorRGBExp32_100a0c10 color;
 	float die;
 };
 #define F(t, o) (*(t *)((char *)this + (o)))
 // TARGET: C_BaseEntity::vfunc76
 void C_BaseEntity::vfunc76()
 {
-	unsigned int index = F(int, 0x44);
-	if (index == render->vfunc39())
+	dlight_100a0c10 *dl;
+
+	if (F(int, 0x44) == render->vfunc39())
 		return;
-	if (F(unsigned char, 0x74) & 4) {
-		dlight_100a0c10 *dl = (dlight_100a0c10 *)effects->CL_AllocDlight(index);
+
+	if (F(int, 0x74) & 4)
+	{
+		dl = (dlight_100a0c10 *)effects->CL_AllocDlight(F(int, 0x44));
 		dl->origin = GetAbsOrigin();
-		pcd_stage(dl)->origin.z += 16.0f;
-		dl->r = dl->g = dl->b = 250;
-		dl->radius = enginerandom->RandomFloat(400.0, 431.0f);
+		dl->origin[2] += 16;
+		dl->color.r = dl->color.g = dl->color.b = 250;
+		dl->radius = enginerandom->RandomFloat(400, 431);
 		dl->die = engine->Time(0) + 0.001;
 	}
-	if (F(unsigned char, 0x74) & 8) {
-		dlight_100a0c10 *dl = (dlight_100a0c10 *)effects->CL_AllocDlight(F(int, 0x44));
+	if (F(int, 0x74) & 8)
+	{
+		dl = (dlight_100a0c10 *)effects->CL_AllocDlight(F(int, 0x44));
 		dl->origin = GetAbsOrigin();
-		dl->r = dl->g = dl->b = 100;
-		dl->radius = enginerandom->RandomFloat(200.0, 231.0f);
+		dl->color.r = dl->color.g = dl->color.b = 100;
+		dl->radius = enginerandom->RandomFloat(200, 231);
 		dl->die = engine->Time(0) + 0.001;
 	}
 }
