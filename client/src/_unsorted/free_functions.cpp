@@ -38970,6 +38970,16 @@ void sub_100652e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100652f0 size=0xb
+#include "CTargeted.h"
+
+// The vtable of CTargeted's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CTargeted *pcd_emit_100652f0(const CTargeted &other) { return new CTargeted(other); }
+
+// TARGET: ??_ECTargeted@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10065660 size=0x6
 namespace lifted {
 extern char g_103ef088;
