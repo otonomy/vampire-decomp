@@ -197173,33 +197173,51 @@ bool UV::sub_101afaf0(int index)
 
 // FUNCTION: 0x101afbf0 size=0x3f
 #include "vgui2__TextEntry.h"
-struct VecView
+namespace
 {
-	char pad[0x58];
-	int m_n58;
-	char pad2[0x64 - 0x5c];
-	int m_Size;
-	int pad3;
-	int *m_pData;
-	int m_nCursor;
-	char pad4;
-	char m_bFlag;
-	int Get(int i) const { return (i >= 0 && i < *(volatile int *)&m_Size) ? m_pData[i] : 0; }
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
 };
+}
+// TARGET: vgui2::TextEntry::sub_101afbf0
 int vgui2::TextEntry::sub_101afbf0()
 {
-	VecView *v = (VecView *)this;
-	int n = v->m_Size;
-	int i;
-	for (i = 0; i < n; i++)
+	// find which line the cursor is on
+	for (int cursorLine = 0; cursorLine < ((Dar<int> *)((char *)this + 0x64))->GetCount(); cursorLine++)	// m_LineBreaks
 	{
-		int cur = v->m_nCursor;
-		if (cur < v->Get(i))
+		if (*(int *)((char *)this + 0x70) < (*(Dar<int> *)((char *)this + 0x64))[cursorLine])	// _cursorPos
 			break;
 	}
-	if (v->m_bFlag && v->m_nCursor != v->m_n58)
-		i--;
-	return i;
+
+	if (*((char *)this + 0x75))	// _putCursorAtEnd
+	{
+		// we are not at end of buffer, in which case there is no next line to be at the Start of
+		if (*(int *)((char *)this + 0x70) != ((Dar<int> *)((char *)this + 0x58))->GetCount())	// m_TextStream
+			cursorLine--;
+	}
+
+	return cursorLine;
 }
 // END FUNCTION
 
