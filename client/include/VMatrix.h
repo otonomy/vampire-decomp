@@ -42,6 +42,18 @@ public:
 		m[1][2] = vUp.y;
 		m[2][2] = vUp.z;
 	}
+	void SetBasisVectors(const Vector &vForward, const Vector &vLeft, const Vector &vUp)
+	{
+		SetForward(vForward);
+		SetLeft(vLeft);
+		SetUp(vUp);
+	}
+	void SetTranslation(const Vector &vTrans)
+	{
+		m[0][3] = vTrans.x;
+		m[1][3] = vTrans.y;
+		m[2][3] = vTrans.z;
+	}
 
 	struct VPlane sub_101a1550(const struct VPlane &in) const;	// VMatrix * VPlane
 	Vector &sub_101a1d40(Vector &out) const;	// column 1 (GetLeft), out of line; returns out
