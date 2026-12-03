@@ -79,3 +79,99 @@ void CDownloadSliderPanel::vfunc108()
 {
 }
 // END FUNCTION
+
+// FUNCTION: 0x10165bc0 size=0x1e3
+#include "CDownloadSliderPanel.h"
+#include "ConVar.h"
+#include "engineclient.h"
+int sub_100cd0f0();
+int sub_100cd100();
+struct DSSurface
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10();
+	virtual void DrawSetColor(int r, int g, int b, int a);
+	virtual void DrawFilledRect(int x0, int y0, int x1, int y1);
+};
+DSSurface *sub_101ac8d0();
+#ifndef max
+#define max(a,b)            (((a) > (b)) ? (a) : (b))
+#endif
+#ifndef min
+#define min(a,b)            (((a) < (b)) ? (a) : (b))
+#endif
+typedef struct vrect_s
+{
+	int				x,y,width,height;
+	struct vrect_s	*pnext;
+} vrect_t;
+// TARGET: CDownloadSliderPanel::vfunc98
+void CDownloadSliderPanel::vfunc98()
+{
+	int nPercent;
+	int w, h, x, y;
+	vrect_t rcFill;
+
+	nPercent = (*(ConVar **)((char *)this + 0x58))->GetInt();
+	nPercent = max(0,nPercent);
+	nPercent = min(100,nPercent);
+
+	if ( engine->IsInGame() )
+	{
+		if (sub_100cd100() <= 100 )
+			w = sub_100cd100()-10;
+		else
+			w = 100;
+
+		if (sub_100cd0f0() <= 6)
+			h = sub_100cd0f0() -2;
+		else
+			h = 6;
+
+		x = 3;
+		y = sub_100cd0f0() - 3 - h;
+	}
+	else
+	{
+		if (sub_100cd100() <= 250)
+			w = sub_100cd100()-2;
+		else
+			w = 250;
+
+		if (sub_100cd0f0() <= 10)
+			h = sub_100cd0f0() -2;
+		else
+			h = 10;
+
+		x = (sub_100cd100() - w)/2 + 1;
+		y = sub_100cd0f0() -2 - 100;
+	}
+
+	if (y <= 2)
+		y = 2;
+
+	rcFill.x      = x;
+	rcFill.y      = y;
+	rcFill.width  = w;
+	rcFill.height = h;
+
+	sub_101ac8d0()->DrawSetColor( 63, 63, 63, 255 );
+	sub_101ac8d0()->DrawFilledRect( rcFill.x, rcFill.y, rcFill.x + rcFill.width, rcFill.y + rcFill.height );
+
+	rcFill.x += 2;
+	rcFill.y += 2;
+	rcFill.height -= 4;
+	rcFill.width = (int)(( (float)nPercent/100.0f ) * (w-4) + 0.5f);
+
+	sub_101ac8d0()->DrawSetColor( 180, 170, 160, 255 );
+	sub_101ac8d0()->DrawFilledRect( rcFill.x, rcFill.y, rcFill.x + rcFill.width, rcFill.y + rcFill.height );
+
+	rcFill.x += rcFill.width;
+	rcFill.width = ( w - 4 ) - (int)(( (float)nPercent/100.0f ) * (w-4) + 0.5f);
+
+	sub_101ac8d0()->DrawSetColor( 0, 0, 0, 255 );
+	sub_101ac8d0()->DrawFilledRect( rcFill.x, rcFill.y, rcFill.x + rcFill.width, rcFill.y + rcFill.height );
+
+	vfunc108();
+}
+// END FUNCTION

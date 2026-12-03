@@ -9647,6 +9647,7 @@
 0x10165b30 func   ?vfunc2@CDownloadSliderPanel@@UAEXXZ CDownloadSliderPanel::vfunc2
 0x10165b50 func   ?vfunc107@CDownloadSliderPanel@@UAE_NXZ CDownloadSliderPanel::vfunc107
 0x10165bb0 func   ?vfunc108@CDownloadSliderPanel@@UAEXXZ CDownloadSliderPanel::vfunc108
+0x10165bc0 func   ?vfunc98@CDownloadSliderPanel@@UAEXXZ CDownloadSliderPanel::vfunc98
 0x10165de0 func   ?vfunc0@CDownloadSlider@@UAEHH@Z CDownloadSlider::vfunc0
 0x10165e10 func   ?vfunc1@CDownloadSlider@@UAEXXZ CDownloadSlider::vfunc1
 0x10165ee0 func   ??0CFPSPanel@@QAE@PAVPanel@vgui2@@@Z CFPSPanel::CFPSPanel
