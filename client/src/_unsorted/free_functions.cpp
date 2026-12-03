@@ -37406,6 +37406,16 @@ int sub_1005fa60(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005fa80 size=0xb
+#include "CPhysicsHand.h"
+
+// The vtable of CPhysicsHand's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CPhysicsHand *pcd_emit_1005fa80(const CPhysicsHand &other) { return new CPhysicsHand(other); }
+
+// TARGET: ??_ECPhysicsHand@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1005fa90 size=0x68
 namespace lifted {
 extern char g_1022a780;
