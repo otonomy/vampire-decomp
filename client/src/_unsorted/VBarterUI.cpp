@@ -141,6 +141,16 @@ bool VBarterUI::vfunc9()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10170c60 size=0x8
+#include "VBarterUI.h"
+
+// The vtable of VBarterUI's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of VBarterUI::Think; VC6 writes it
+// with the class's vtables, which `new` in a function nothing calls emits here
+VBarterUI *pcd_emit_10170c60(const VBarterUI &other) { return new VBarterUI(other); }
+
+// TARGET: ?Think@VBarterUI@@WBA@AEXXZ
+// END FUNCTION
+
 // FUNCTION: 0x10170c90 size=0x7
 #include "VBarterUI.h"
 bool VBarterUI::vfunc10()
