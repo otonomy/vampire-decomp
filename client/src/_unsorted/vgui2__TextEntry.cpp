@@ -2235,6 +2235,157 @@ int vgui2::TextEntry::vfunc117()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b0390 size=0x2bf
+#include "vgui2__TextEntry.h"
+#define F(T,o) (*(T*)((char*)this + o))
+#define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
+struct ISurfaceV { V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) virtual void PlaySound(const char *); };
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveElementsBefore(int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return;
+		}
+		for(int i=index;i<(_count);i++)
+		{
+			_data[i-index]=_data[i];
+		}
+		_count=_count-index;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int       _count;
+	int       _capacity;
+	ELEMTYPE *_data;
+};
+ISurfaceV *sub_101ac8d0();
+struct CUnknown101b1890 { void sub_101b1890(); };
+#define m_TextStream F(Dar<char>, 0x58)
+#define m_LineBreaks F(Dar<int>, 0x64)
+#define _cursorPos F(int, 0x70)
+#define _select0 F(int, 0x9c)
+#define _select1 F(int, 0xa0)
+#define _maxCharCount F(int, 0xac)
+#define _dataChanged F(bool, 0xb0)
+#define _multiline F(bool, 0xb1)
+#define _wrap F(bool, 0xf5)
+#define _recalculateBreaksIndex F(int, 0x114)
+namespace vgui2 {
+void TextEntry::vfunc120(char ch)
+{
+	// throw away redundant linefeed characters
+	if (ch == '\r')
+		return;
+
+	// no newline characters in single-line dialogs
+	if (!_multiline && ch == '\n')
+		return;
+
+	((CUnknown101b1890 *)this)->sub_101b1890();
+
+	// don't add characters if the max char count has been reached
+	if (_maxCharCount > -1 && m_TextStream.GetCount() >= _maxCharCount)
+	{
+		if (_maxCharCount>0 && _multiline && _wrap)
+		{
+			while (m_TextStream.GetCount() > _maxCharCount)
+			{
+				if (_recalculateBreaksIndex==0)
+				{
+					vfunc149();
+				}
+				if (m_LineBreaks[0]> m_TextStream.GetCount())
+				{
+					_recalculateBreaksIndex=-1;
+					vfunc149();
+				}
+				if (m_LineBreaks[0]+1 < m_TextStream.GetCount())
+				{
+					m_TextStream.RemoveElementsBefore(m_LineBreaks[0] + 1);
+
+					if( _cursorPos> m_TextStream.GetCount())
+					{
+						_cursorPos=m_TextStream.GetCount();
+					}
+					else
+					{
+						_cursorPos-=m_LineBreaks[0]+1;
+						if(_cursorPos<0)
+						{
+							_cursorPos=0;
+						}
+					}
+
+					if(_select0>-1)
+					{
+						_select0 -=m_LineBreaks[0]+1;
+						if(_select0 <=0)
+						{
+							_select0 =-1;
+						}
+						_select1 -=m_LineBreaks[0]+1;
+						if(_select1 <=0)
+						{
+							_select1 =-1;
+						}
+					}
+
+					for (int i = m_TextStream.GetCount() - 1; i >= 0; i--)
+					{
+						vfunc156(m_TextStream[i], i+1);
+					}
+
+					_recalculateBreaksIndex=-1;
+					vfunc149();
+				}
+			}
+		}
+		else
+		{
+			sub_101ac8d0()->PlaySound("Resource\\warning.wav");
+			return;
+		}
+	}
+
+	if (_wrap)
+	{
+		vfunc156(ch, m_TextStream.GetCount());
+		_cursorPos=m_TextStream.GetCount();
+	}
+	else
+	{
+		for (int i =  m_TextStream.GetCount()- 1; i >= _cursorPos; i--)
+		{
+			vfunc156(m_TextStream[i], i+1);
+		}
+		vfunc156(ch, _cursorPos);
+		_cursorPos++;
+	}
+	if (ch == '\n')
+		vfunc149();
+	sub_101aff20();
+	_dataChanged = true;
+	sub_101b0650();
+	vfunc150();
+	vfunc109();
+	vfunc6();
+}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b06b0 size=0x4b
 #include "vgui2__TextEntry.h"
 struct TEView2 { char pad[0xb0]; bool m_b0; };
