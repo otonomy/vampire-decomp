@@ -39018,7 +39018,6 @@ void CHudUseIcon::sub_1005e4a0( bool bShow )
 // END FUNCTION
 
 // FUNCTION: 0x1005e720 size=0x1c1
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "Vector.h"
 #include "QAngle.h"
 #include "Ray_t.h"
@@ -39076,7 +39075,8 @@ bool UseIcon_1005e720::sub_1005e720(C_BaseEntity *pEnt)
 	sub_101090a0(pView->angles, &vecForward, 0, 0);
 
 	Vector start = pView->origin;
-	Vector end = start + (pcd_stage(vecForward) * 80.0f) * 2.0f;
+	Vector vecDir = vecForward * 80.0f;
+	Vector end = start + vecDir * 2.0f;
 
 	Ray_t ray;
 	ray.Init(start, end);
