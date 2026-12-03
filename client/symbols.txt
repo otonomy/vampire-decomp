@@ -5081,6 +5081,7 @@
 0x100bbd90 func   ?vfunc2@CHudElement@@UAEXXZ CHudElement::vfunc2
 0x100bbda0 func   ?vfunc3@CHudElement@@UAEXXZ CHudElement::vfunc3
 0x100bbdb0 func   ?vfunc4@CHudElement@@UAEXXZ CHudElement::vfunc4
+0x100bbdc0 func   ?Think@CHudElement@@UAEXXZ CHudElement::Think
 0x100bbdc0 func   ?vfunc6@CHudElement@@UAEXXZ CHudElement::vfunc6
 0x100bbdd0 func   ?vfunc7@CHudElement@@UAEXXZ CHudElement::vfunc7
 0x100bbde0 func   ?vfunc8@CHudElement@@UAEHXZ CHudElement::vfunc8
