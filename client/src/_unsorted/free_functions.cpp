@@ -150855,6 +150855,109 @@ void CUnknown101ed170::sub_10150bc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10150c40 size=0x260
+extern "C" int __cdecl _strcmpi(const char *, const char *);
+
+#define SV(n) virtual void s##n();
+struct CRecKVX {
+	virtual const char *s0();
+	SV(1)
+	virtual CRecKVX *s2(const char *pszKey);
+	SV(3)
+	virtual CRecKVX *s4();
+	virtual CRecKVX *s5();
+	SV(6) SV(7) SV(8) SV(9)
+	virtual int s10(const char *pszKey, int nDefault);
+};
+
+struct CPooledStringX {
+	int m_iString;
+	CPooledStringX() {}
+};
+CPooledStringX sub_1015f7e0(CRecKVX *pKV, const char *pszKey);
+CPooledStringX sub_1015f810(CRecKVX *pKV);
+
+class CUnknown10150b90
+{
+public:
+	int m_nId;
+	int m_iInternalName;
+	int m_iName;
+	int m_nEquip;
+	int *m_pEquipItems;
+	int *m_pEquipCosts;
+	int *m_pEquipFlags;
+	int m_nArmor;
+	int *m_pArmorItems;
+	int *m_pArmorCosts;
+	int *m_pArmorFlags;
+
+	bool sub_10150c40(CRecKVX *pKV);
+};
+
+bool CUnknown10150b90::sub_10150c40(CRecKVX *pKV)
+{
+	if (pKV) {
+		m_iInternalName = sub_1015f7e0(pKV, "InternalName").m_iString;
+		m_iName = sub_1015f810(pKV).m_iString;
+		CRecKVX *pList = pKV->s2("Equip");
+		CRecKVX *pItem;
+		int i;
+		if (pList) {
+			for (pItem = pList->s4(); pItem; pItem = pItem->s5()) {
+				if (_strcmpi(pItem->s0(), "Item") != 0)
+					return false;
+				m_nEquip++;
+			}
+			if (m_nEquip > 0) {
+				m_pEquipItems = new int[m_nEquip];
+				m_pEquipCosts = new int[m_nEquip];
+				m_pEquipFlags = new int[m_nEquip];
+				pItem = pList->s4();
+				i = 0;
+				while (pItem) {
+					CRecKVX *pValue = pItem->s4();
+					m_pEquipItems[i] = sub_1015f7e0(pValue, 0).m_iString;
+					m_pEquipCosts[i] = pItem->s10("Cost", 0);
+					m_pEquipFlags[i] = 0;
+					if (pItem->s10("StartsOn", 0))
+						m_pEquipFlags[i] |= 1;
+					i++;
+					pItem = pItem->s5();
+				}
+			}
+		}
+		pList = pKV->s2("Armor");
+		if (pList) {
+			for (pItem = pList->s4(); pItem; pItem = pItem->s5()) {
+				if (_strcmpi(pItem->s0(), "Item") != 0)
+					return false;
+				m_nArmor++;
+			}
+			if (m_nArmor > 0) {
+				m_pArmorItems = new int[m_nArmor];
+				m_pArmorCosts = new int[m_nArmor];
+				m_pArmorFlags = new int[m_nArmor];
+				pItem = pList->s4();
+				i = 0;
+				while (pItem) {
+					CRecKVX *pValue = pItem->s4();
+					m_pArmorItems[i] = sub_1015f7e0(pValue, 0).m_iString;
+					m_pArmorCosts[i] = pItem->s10("Cost", 0);
+					m_pArmorFlags[i] = 0;
+					if (pItem->s10("StartsOn", 0))
+						m_pArmorFlags[i] = 1 | m_pArmorFlags[i];
+					i++;
+					pItem = pItem->s5();
+				}
+			}
+		}
+		return true;
+	}
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10150ea0 size=0x141
 #include <stdio.h>
 
