@@ -484,13 +484,13 @@ public:
 	virtual void vfunc132();
 	virtual void vfunc133();
 	virtual void vfunc134();
-	virtual void vfunc135();
+	virtual void vfunc135(const Vector &, float);	// slot 135: occlusion query depth position (GlowBlend)
 	virtual void vfunc136(void *);	// slot 136
-	virtual void vfunc137();
+	virtual unsigned short vfunc137();	// slot 137: CreateOcclusionQueryObject
 	virtual void vfunc138(unsigned short);	// slot 138: frees a handle (C_SpriteRenderer::~C_SpriteRenderer)
-	virtual void vfunc139();
-	virtual void vfunc140();
-	virtual void vfunc141();
+	virtual void vfunc139(unsigned short);	// slot 139: BeginOcclusionQueryDrawing
+	virtual void vfunc140(unsigned short);	// slot 140: EndOcclusionQueryDrawing
+	virtual int vfunc141(unsigned short);	// slot 141: OcclusionQuery_GetNumPixelsRendered
 	virtual void vfunc142();	// slot 142: the last call of CViewRender::ViewDrawScene
 };
 extern IMaterialSystem *g_104a57ec;
