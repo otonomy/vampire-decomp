@@ -17,6 +17,7 @@ public:
 	void sub_10118080(const class Vector *);
 	void sub_10118060(int);
 	int sub_10117fc0();
+	void sub_100ad1c0(float flTime, float flArg1);	// time-corrected Verlet step of the particles at +0x28 (count +0x24, damping +0x10, gravity +0x14, last step +0x1c)
 	void vfunc5(int);
 	void sub_10117fe0();
 	void *sub_101180b0(const char *pMaterialName);	// GetPMaterial
