@@ -24,7 +24,7 @@ CFXLine::~CFXLine()
 #include "CFXLine.h"
 #include "engineclient.h"
 
-#define Assert(_exp) ((void)(_exp))
+#define Assert(_exp) ((void)0)
 
 struct MeshDesc_10045780
 {
@@ -132,12 +132,16 @@ struct MeshBuilder_10045780 : public MeshDesc_10045780
 
 	void sub_10042960(unsigned char r, unsigned char g, unsigned char b, unsigned char a)	// Color4ub
 	{
+		Assert(m_pColor && m_pCurrColor);
 		int col = b | (g << 8) | (r << 16) | (a << 24);
 		*(int *)m_pCurrColor = col;
 	}
 
 	void sub_10041e00(const float *v)	// Position3fv
 	{
+		Assert(v);
+		Assert(m_pPosition && m_pCurrPosition);
+
 		float *pDst = m_pCurrPosition;
 		*pDst++ = *v++;
 		*pDst++ = *v++;
@@ -146,6 +150,13 @@ struct MeshBuilder_10045780 : public MeshDesc_10045780
 
 	void sub_100319f0(const float *n)	// Normal3fv
 	{
+		Assert(n);
+		Assert(m_pNormal && m_pCurrNormal);
+		Assert(IsFinite(n[0]) && IsFinite(n[1]) && IsFinite(n[2]));
+		Assert(n[0] >= -1.05f && n[0] <= 1.05f);
+		Assert(n[1] >= -1.05f && n[1] <= 1.05f);
+		Assert(n[2] >= -1.05f && n[2] <= 1.05f);
+
 		float *pDst = m_pCurrNormal;
 		*pDst++ = *n++;
 		*pDst++ = *n++;
@@ -155,6 +166,8 @@ struct MeshBuilder_10045780 : public MeshDesc_10045780
 	void sub_10031a20(int stage, float s, float t)	// TexCoord2f
 	{
 		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+
 		float *pDst = m_pCurrTexCoord[stage];
 		*pDst++ = s;
 		*pDst = t;
