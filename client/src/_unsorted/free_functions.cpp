@@ -42030,7 +42030,6 @@ void CUnknown100675e0::sub_100675e0(int a0)
 // END FUNCTION
 
 // FUNCTION: 0x10067610 size=0x140
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CVMainMenu.h"
 #include "engineclient.h"
 struct IGameUI_10067610 {
@@ -42052,9 +42051,25 @@ extern IGameUI_10067610 *g_104a5828;
 extern IPSys_10067610 *g_104a581c;
 extern int g_103ef0b8;
 extern int g_103ef0c0;
-#define m_pElems (*(char **)((char *)this + 0x2ec))
-#define m_nElems (*(int *)((char *)this + 0x2f8))
-#define m_n2dc (*(int *)((char *)this + 0x2dc))
+struct Effect_10067610
+{
+	char pad0[0x44];
+	int m_h44;		// 0x44
+	char pad48[0x64 - 0x48];
+};
+struct MMView_10067610
+{
+	char pad[0x2ec];
+	CUtlVector<Effect_10067610> m_Effects;
+};
+struct PanelSlots_10067610 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21();
+	virtual bool v22();
+};
 // TARGET: CVMainMenu::sub_10067610
 void CVMainMenu::sub_10067610(int action)
 {
@@ -42064,7 +42079,7 @@ void CVMainMenu::sub_10067610(int action)
 		return;
 	switch (action) {
 	case 3:
-		pcd_stage(engine)->ClientCmd("showsavegame");
+		engine->ClientCmd("showsavegame");
 		return;
 	case 1:
 		engine->ClientCmd("showloadgame");
@@ -42087,16 +42102,15 @@ void CVMainMenu::sub_10067610(int action)
 	case 11:
 		if (!sub_10065d30())
 			return;
-		if (!(char)vfunc22())
+		if (!((PanelSlots_10067610 *)this)->v22())
 			return;
 		break;
 	}
 	m_unk2e8 = action;
-	for (int i = 0; i < m_nElems; i++) {
-		int off = i * 0x64;
-		g_104a581c->v16(*(int *)(&m_pElems[off] + 0x44));
-	}
-	m_n2dc = 0;
+	MMView_10067610 *pView = (MMView_10067610 *)this;
+	for (int i = 0; i < pView->m_Effects.Count(); i++)
+		g_104a581c->v16(pView->m_Effects[i].m_h44);
+	m_f2dc = 0;
 }
 /* judged with these header patches (not saved):
 [
