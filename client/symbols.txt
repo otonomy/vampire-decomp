@@ -9799,6 +9799,7 @@
 0x10172b10 func   ?sub_10172b10@CUnknown10172b10@@QAEHH@Z CUnknown10172b10::sub_10172b10
 0x10172b50 func   ?sub_10172b50@CUnknown10172b50@@QAEHXZ CUnknown10172b50::sub_10172b50
 0x10172bc0 func   ?sub_10172bc0@@YAXXZ sub_10172bc0
+0x10172c50 func   ?sub_10172c50@CharEditPanel@@QAEXXZ CharEditPanel::sub_10172c50
 0x101730e0 func   ?sub_101730e0@@YAXXZ sub_101730e0
 0x101730f0 func   ?sub_101730f0@CUnknown101730f0@@QAEHXZ CUnknown101730f0::sub_101730f0
 0x10173100 func   ?sub_10173100@CUnknown10173100@@QAEXXZ CUnknown10173100::sub_10173100

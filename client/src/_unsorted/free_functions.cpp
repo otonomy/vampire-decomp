@@ -164257,6 +164257,178 @@ void sub_10172bc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10172c50 size=0x489
+#include "CharEditPanel.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include "ConVar.h"
+#include "Tier1.h"
+#include "CStatDefault3List.h"
+#include "CVStatList_t.h"
+#include "vgui2__TextEntry.h"
+#include <stdlib.h>
+
+struct CClanInfoView { char *sub_1013f320(); };
+struct CUnknown1018b350 { int sub_1018b350(int); };
+struct CUnknown1018bc30 { void sub_1018bc30(const char *); };
+struct CUnknown101b1760 { int sub_101b1760(); };
+struct ISchemeView_10172c50 { virtual void v0(); virtual const char *GetResourceString(const char *name); };
+#define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
+struct BubbleView_10172c50
+{
+	V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) V10(h) V10(i) V10(j) V10(k) V10(l)
+	virtual void s120(); virtual void s121(); virtual void s122();
+	virtual void SetImage(int a, const char *s, int b);	// slot 123
+};
+struct LimitView_10172c50 { char pad[0x6c]; int m_n6c; };
+struct LimitsView_10172c50 { char pad[0xc]; LimitView_10172c50 *m_pMax; char pad10[4]; LimitView_10172c50 *m_pFilled; };
+LimitsView_10172c50 *sub_10180c00(int i);
+
+extern vgui2::TextEntry *g_105fb120;
+extern CStatDefault3List g_105e74fc;
+extern int g_102cfda0, g_102cfda4, g_102cfda8;
+extern unsigned char g_10680f94;
+extern CVStatList_t g_10680fa0;
+void __cdecl sub_1004c530();
+
+inline CVStatList_t *FindStatList(CVStatListManager_t *m, int type)
+{
+	for (int i = 0; i < m->m_nLists; i++)
+	{
+		if (m->m_pLists[i]->m_field10 == type)
+			return m->m_pLists[i];
+	}
+	if (!(g_10680f94 & 1))
+	{
+		g_10680f94 |= 1;
+		g_10680fa0.CVStatList_t::CVStatList_t(-1);
+		atexit(sub_1004c530);
+	}
+	return &g_10680fa0;
+}
+
+// ConVar::GetString as this function's two copies have it (returns, no psz local)
+static inline const char *GetString_10172c50(ConVar *pVar)
+{
+	if (pVar->m_pParent->vfunc1())
+		return "";
+	if (pVar->m_nFlags & 0x1000)
+		return "FCVAR_NEVER_AS_STRING";
+	ConVar *pParent = pVar->m_pParent;
+	return pParent->m_pszString ? pParent->m_pszString : "";
+}
+
+#define F(type, off) (*(type *)((char *)this + (off)))
+#define MODEL F(void *, 0x280)
+#define BUBBLE(i) ((BubbleView_10172c50 *)m_p4d4[i])
+#define STRIKE(i) ((BubbleView_10172c50 *)m_p4c0[i])
+
+struct PlayerView_10172c50 { char pad[0x14c0]; int m_n14c0; };
+
+// TARGET: ?sub_10172c50@CharEditPanel@@QAEXXZ
+void CharEditPanel::sub_10172c50()
+{
+	if (!engine->IsInGame())
+		return;
+
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (pPlayer)
+	{
+		if (g_102cfda0 != pPlayer->sub_1008ebb0())
+		{
+			sub_10173110();
+			g_102cfda0 = pPlayer->sub_1008ebb0();
+			if (MODEL)
+			{
+				((CUnknown1018b350 *)MODEL)->sub_1018b350(pPlayer->vfunc51());
+				((CUnknown1018bc30 *)MODEL)->sub_1018bc30("ACT_CHARSHEET_FIDGET");
+			}
+		}
+		else if (g_102cfda4 != pPlayer->m_unkfd0)
+		{
+			g_102cfda4 = pPlayer->m_unkfd0;
+			if (MODEL)
+			{
+				((CUnknown1018b350 *)MODEL)->sub_1018b350(pPlayer->vfunc51());
+				((CUnknown1018bc30 *)MODEL)->sub_1018bc30("ACT_CHARSHEET_FIDGET");
+			}
+		}
+		if (g_102cfda8 != ((PlayerView_10172c50 *)pPlayer)->m_n14c0)
+		{
+			sub_10173110();
+			g_102cfda8 = ((PlayerView_10172c50 *)pPlayer)->m_n14c0;
+		}
+	}
+
+	if (F(bool, 0xcf8))
+	{
+		static ConVar *pName = cvar->FindVar("name");
+		if (pName)
+		{
+			char buf[256];
+			g_101e3190(buf, sizeof(buf), "Name: %s", GetString_10172c50(pName));
+			g_105fb120->vfunc134(1);
+			((CUnknown101b1760 *)g_105fb120)->sub_101b1760();
+			g_105fb120->vfunc123();
+			g_105fb120->vfunc121(GetString_10172c50(pName));
+			if (!m_unk274)
+				g_105fb120->vfunc134(0);
+		}
+		F(bool, 0xcf8) = false;
+	}
+
+	ISchemeView_10172c50 *pScheme = (ISchemeView_10172c50 *)sub_101ac830();
+	if (!pPlayer)
+		return;
+
+	const char *pszClanImage = pScheme->GetResourceString(((CClanInfoView *)g_105e74fc.sub_10140000(pPlayer->sub_1008ebb0()))->sub_1013f320());
+	((BubbleView_10172c50 *)m_p294)->SetImage(0, pszClanImage, 0);
+
+	int nFilled = FindStatList(&pPlayer->m_StatListManager, 0)->sub_1015dbd0(0x1b);
+	LimitsView_10172c50 *pLimits = sub_10180c00(0);
+	if (!pLimits)
+		return;
+
+	int i;
+	for (i = 0; i < nFilled; i++)
+	{
+		BubbleView_10172c50 *pBubble = BUBBLE(i);
+		int nMax = pLimits->m_pMax->m_n6c;
+		if (i < nMax && nMax <= 11)
+		{
+			if (i < pLimits->m_pFilled->m_n6c)
+				pBubble->SetImage(0, pScheme->GetResourceString("interface/charactermaintenance/cm_Bubble_Filled"), 0);
+			else
+				pBubble->SetImage(0, pScheme->GetResourceString("interface/charactermaintenance/cm_Bubble_Pending"), 0);
+		}
+	}
+	for (; i < 10; i++)
+	{
+		BubbleView_10172c50 *pBubble = BUBBLE(i);
+		pBubble->SetImage(0, pScheme->GetResourceString("interface/charactermaintenance/cm_Bubble_Empty"), 0);
+	}
+
+	if (!m_unk274)
+	{
+		int nStrikes = FindStatList(&pPlayer->m_StatListManager, 0)->sub_1015dbd0(0x1c);
+		for (i = 0; i < nStrikes; i++)
+		{
+			vgui2::Panel *pStrike = m_p4c0[i];
+			const char *pszStrike = pScheme->GetResourceString("interface/charactermaintenance/cm_Masquerade_Strike");
+			((BubbleView_10172c50 *)pStrike)->SetImage(0, pszStrike, 0);
+			pStrike->vfunc21(1);
+		}
+		for (; i < 5; i++)
+			m_p4c0[i]->vfunc21(0);
+	}
+	else
+	{
+		for (i = 0; i < 5; i++)
+			m_p4c0[i]->vfunc21(0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101730e0 size=0xb
 #include "CInput.h"
 void sub_101730e0()
