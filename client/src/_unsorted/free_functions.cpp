@@ -53911,6 +53911,407 @@ void sub_10084ae0(int noise_divisions, float *prgNoise, const char *spritemodel,
 }
 // END FUNCTION
 
+// FUNCTION: 0x10085000 size=0xacb
+#include "engineclient.h"
+#include <math.h>
+
+class CSpriteHandle;
+CSpriteHandle *sub_10081cd0(const char *, int, int);
+void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);
+const Vector &sub_10198d70();
+const Vector &sub_10198d60();
+int sub_1019e2a0(const Vector &, Vector &);
+
+#define M_PI 3.14159265358979323846
+
+inline void SinCos( float radians, float *sine, float *cosine )
+{
+	_asm
+	{
+		fld		DWORD PTR [radians]
+		fsincos
+
+		mov edx, DWORD PTR [cosine]
+		mov eax, DWORD PTR [sine]
+
+		fstp DWORD PTR [edx]
+		fstp DWORD PTR [eax]
+	}
+}
+
+inline unsigned char FastFToC( float c )
+{
+	volatile float dc;
+	dc = c * 255.0f + (float)(1 << 23);
+	return *(unsigned char*)&dc;
+}
+
+#define Assert(_exp) ((void)0)
+struct IMeshView
+{
+	virtual void LockMesh(int nVertexCount, int nIndexCount, void *desc);
+	virtual void UnlockMesh(int nVertexCount, int nIndexCount, void *desc);
+	virtual void vfunc2();
+	virtual void vfunc3();
+	virtual void GenerateSequentialIndexBuffer(unsigned short *pIndices, int nIndexCount, int nFirstVertex);
+	virtual void GenerateQuadIndexBuffer(unsigned short *pIndices, int nIndexCount, int nFirstVertex);
+	virtual void GeneratePolygonIndexBuffer(unsigned short *pIndices, int nIndexCount, int nFirstVertex);
+	virtual void GenerateLineStripIndexBuffer(unsigned short *pIndices, int nIndexCount, int nFirstVertex);
+	virtual void GenerateLineLoopIndexBuffer(unsigned short *pIndices, int nIndexCount, int nFirstVertex);
+	virtual void vfunc9();
+	virtual void SetPrimitiveType(int type);
+	virtual void vfunc11();
+	virtual void Draw(int firstIndex = -1, int numIndices = 0);
+	virtual void vfunc13();
+	virtual void vfunc14();
+	virtual void Spew(int nVertexCount, int nIndexCount, void *desc);
+	virtual void vfunc16();
+	virtual void vfunc17(void *desc);
+};
+
+struct MeshDim
+{
+	void sub_100421f0(int type, int numPrimitives);
+};
+
+struct BeamMeshBuilder
+{
+	int m_VertexSize_Position;
+	int m_VertexSize_BoneWeight;
+	int m_VertexSize_BoneMatrixIndex;
+	int m_VertexSize_Normal;
+	int m_VertexSize_Color;
+	int m_VertexSize_Specular;
+	int m_VertexSize_TexCoord[4];
+	int m_unk28;
+	int m_unk2c;
+	int m_unk30;
+	int m_unk34;
+	int m_unk38;
+	int m_nFirstVertex;
+	int m_unk40;
+	int m_unk44;
+	int m_unk48;
+	int m_unk4c;
+	int m_unk50;
+	int m_unk54;
+	int m_unk58;
+	int m_unk5c;
+	int m_unk60;
+	int m_unk64;
+	int m_unk68;
+	int m_unk6c;
+	int m_unk70;
+	int m_unk74;
+	int m_unk78;
+	unsigned short *m_pIndices;
+	IMeshView *m_pMesh;
+	bool m_b84;
+	int m_nMaxVertices;
+	int m_nMaxIndices;
+	int m_nVertexCount;
+	int m_nIndexCount;
+	int m_nCurrentVertex;
+	int m_nCurrentIndex;
+	int m_Type;
+	bool m_bGenerateIndices;
+	float *m_pCurrPosition;
+	float *m_pCurrNormal;
+	float *m_pCurrTexCoord[4];
+	unsigned char *m_pCurrColor;
+
+	BeamMeshBuilder()
+	{
+		m_nMaxVertices = 0;
+		m_nMaxIndices = 0;
+		m_nVertexCount = 0;
+		m_nIndexCount = 0;
+		m_nCurrentVertex = 0;
+		m_nCurrentIndex = 0;
+		m_bGenerateIndices = false;
+	}
+
+	void sub_100422e0();
+
+	void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+	{
+		pBufferPointer = reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(pBufferPointer) + vertexSize);
+	}
+
+	int IndicesFromVertices(int type, int numVerts)
+	{
+		if (type == 7)
+		{
+			Assert((numVerts & 0x3) == 0);
+			return (numVerts * 6) / 4;
+		}
+		else if (type == 6)
+		{
+			Assert(numVerts >= 3);
+			return (numVerts - 2) * 3;
+		}
+		else if (type == 4)
+		{
+			Assert(numVerts >= 2);
+			return (numVerts - 1) * 2;
+		}
+		else if (type == 5)
+		{
+			Assert(numVerts >= 3);
+			return numVerts * 2;
+		}
+
+		return numVerts;
+	}
+
+	void Begin(IMeshView *pMesh, int type, int numPrimitives)
+	{
+		Assert(pMesh && (!m_pMesh));
+		m_pMesh = pMesh;
+		m_b84 = false;
+
+		Assert(type != 8);
+
+		((MeshDim *)this)->sub_100421f0(type, numPrimitives);
+		m_nIndexCount = 0; m_nVertexCount = 0;
+		m_bGenerateIndices = true;
+		m_Type = type;
+
+		if ((type == 7) || (type == 6))
+		{
+			m_pMesh->SetPrimitiveType(2);
+		}
+		else if ((type == 4) || (type == 5))
+		{
+			m_pMesh->SetPrimitiveType(1);
+		}
+		else
+		{
+			m_pMesh->SetPrimitiveType(type);
+		}
+
+		m_pMesh->LockMesh(m_nMaxVertices, m_nMaxIndices, this);
+
+		sub_100422e0();
+	}
+
+	void End(bool spewData = false, bool bDraw = false)
+	{
+		Assert(!m_b84);
+
+		if (m_bGenerateIndices)
+		{
+			m_nIndexCount = IndicesFromVertices(m_Type, m_nVertexCount);
+			if (m_Type == 7)
+			{
+				m_pMesh->GenerateQuadIndexBuffer(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			}
+			else if (m_Type == 6)
+			{
+				m_pMesh->GeneratePolygonIndexBuffer(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			}
+			else if (m_Type == 4)
+			{
+				m_pMesh->GenerateLineStripIndexBuffer(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			}
+			else if (m_Type == 5)
+			{
+				m_pMesh->GenerateLineLoopIndexBuffer(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			}
+			else if (m_Type != 0)
+			{
+				m_pMesh->GenerateSequentialIndexBuffer(m_pIndices, m_nIndexCount, m_nFirstVertex);
+			}
+		}
+
+		if (m_nVertexCount > 0)
+		{
+			m_pMesh->vfunc17(this);
+		}
+
+		if (spewData)
+			m_pMesh->Spew(m_nVertexCount, m_nIndexCount, this);
+
+		m_pMesh->UnlockMesh(m_nVertexCount, m_nIndexCount, this);
+
+		if (bDraw)
+			m_pMesh->Draw();
+
+		m_pMesh = 0;
+		m_nMaxVertices = m_nMaxIndices = 0;
+	}
+
+	void Color3fv(const float *rgb)
+	{
+		Assert(rgb);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgb[0]) && IsFinite(rgb[1]) && IsFinite(rgb[2]));
+		Assert((rgb[0] >= 0.0) && (rgb[1] >= 0.0) && (rgb[2] >= 0.0));
+		Assert((rgb[0] <= 1.0) && (rgb[1] <= 1.0) && (rgb[2] <= 1.0));
+
+		int col = (FastFToC(rgb[2])) | (FastFToC(rgb[1]) << 8) | (FastFToC(rgb[0]) << 16) | 0xFF000000;
+		*(int *)m_pCurrColor = col;
+	}
+
+	void TexCoord2f(int stage, float s, float t)
+	{
+		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+
+		float *pDst = m_pCurrTexCoord[stage];
+		*pDst++ = s;
+		*pDst = t;
+	}
+
+	void Position3fv(const float *v)
+	{
+		Assert(v);
+		Assert(m_pPosition && m_pCurrPosition);
+
+		float *pDst = m_pCurrPosition;
+		*pDst++ = *v++;
+		*pDst++ = *v++;
+		*pDst = *v;
+	}
+
+	void AdvanceVertex()
+	{
+		if (++m_nCurrentVertex > m_nVertexCount)
+			m_nVertexCount = m_nCurrentVertex;
+
+		IncrementFloatPointer(m_pCurrPosition, m_VertexSize_Position);
+		IncrementFloatPointer(m_pCurrNormal, m_VertexSize_Normal);
+		IncrementFloatPointer(m_pCurrTexCoord[0], m_VertexSize_TexCoord[0]);
+		IncrementFloatPointer(m_pCurrTexCoord[1], m_VertexSize_TexCoord[1]);
+		IncrementFloatPointer(m_pCurrTexCoord[2], m_VertexSize_TexCoord[2]);
+		IncrementFloatPointer(m_pCurrTexCoord[3], m_VertexSize_TexCoord[3]);
+		m_pCurrColor += m_VertexSize_Color;
+	}
+};
+
+void sub_10085000(int noise_divisions, float *prgNoise, void (*pfnNoise)(float *noise, int divs, float scale),
+	const char *spritemodel, float frame, int rendermode, const Vector &source, const Vector &delta,
+	float width, float amplitude, float freq, float speed, int segments, float *color)
+{
+	int i, j, noiseIndex, noiseStep;
+	float div, length, fraction, factor, vLast, vStep;
+	Vector last1, last2, point, screen, screenLast(0, 0, 0), tmp, normal;
+	Vector center, xaxis, yaxis, zaxis;
+	float radius, x, y, scale;
+	Vector d;
+
+	CSpriteHandle *pSprite = sub_10081cd0(spritemodel, (int)frame, rendermode);
+	if (!pSprite)
+		return;
+
+	VectorCopy(delta, d);
+
+	if (segments < 2)
+		return;
+
+	segments = segments * M_PI;
+
+	if (segments > noise_divisions * 8)
+		segments = noise_divisions * 8;
+
+	length = VectorLength(d) * 0.01 * M_PI;
+	if (length < 0.5)
+		length = 0.5;
+	div = 1.0 / (segments - 1);
+
+	vStep = length * div / 8.0;
+
+	vLast = fmod(freq * speed, 1);
+	scale = amplitude * length / 8.0;
+
+	noiseStep = (int)((float)(noise_divisions - 1) * div * 65536.0) * 8;
+	noiseIndex = 0;
+
+	VectorScale(d, 0.5, d);
+	VectorAdd(source, d, center);
+
+	zaxis[0] = 0; zaxis[1] = 0; zaxis[2] = 1;
+
+	VectorCopy(d, xaxis);
+	radius = VectorLength(xaxis);
+
+	last1[0] = radius;
+	last1[1] = radius;
+	last1[2] = scale;
+	VectorAdd(center, last1, tmp);
+	VectorSubtract(center, last1, screen);
+
+	if (!engine->vfunc70(screen, tmp) || engine->vfunc72(screen, tmp))
+		return;
+
+	yaxis[0] = xaxis[1];
+	yaxis[1] = -xaxis[0];
+	yaxis[2] = 0;
+	VectorNormalize(yaxis);
+	VectorScale(yaxis, radius, yaxis);
+
+	j = segments / 8;
+
+	IMeshView *pMesh = (IMeshView *)materials->GetDynamicMesh(true, 0, 0, 0);
+	BeamMeshBuilder meshBuilder;
+	meshBuilder.Begin(pMesh, 3, segments * 2);
+
+	for (i = 0; i < segments + 1; i++)
+	{
+		fraction = i * div;
+		SinCos(fraction * 2 * M_PI, &x, &y);
+
+		point[0] = xaxis[0] * x + yaxis[0] * y + center[0];
+		point[1] = xaxis[1] * x + yaxis[1] * y + center[1];
+		point[2] = xaxis[2] * x + yaxis[2] * y + center[2];
+
+		factor = prgNoise[(noiseIndex >> 16) & 0x7F] * scale;
+		sub_10108fd0(point, factor, sub_10198d70(), point);
+
+		factor = prgNoise[(noiseIndex >> 16) & 0x7F] * scale * cos(fraction * M_PI * 3 * 8 + freq);
+		sub_10108fd0(point, factor, sub_10198d60(), point);
+
+		sub_1019e2a0(point, screen);
+
+		if (i != 0)
+		{
+			VectorSubtract(screen, screenLast, tmp);
+			tmp[2] = 0;
+			VectorNormalize(tmp);
+
+			VectorScale(sub_10198d70(), tmp[0], normal);
+			sub_10108fd0(normal, -tmp[1], sub_10198d60(), normal);
+
+			sub_10108fd0(point, width, normal, last1);
+			sub_10108fd0(point, -width, normal, last2);
+
+			vLast += vStep;
+			meshBuilder.Color3fv(color);
+			meshBuilder.TexCoord2f(0, 1, vLast);
+			meshBuilder.Position3fv(last2.Base());
+			meshBuilder.AdvanceVertex();
+
+			meshBuilder.Color3fv(color);
+			meshBuilder.TexCoord2f(0, 0, vLast);
+			meshBuilder.Position3fv(last1.Base());
+			meshBuilder.AdvanceVertex();
+		}
+		VectorCopy(screen, screenLast);
+		noiseIndex += noiseStep;
+
+		j--;
+		if (j == 0 && amplitude != 0)
+		{
+			j = segments / 8;
+			(*pfnNoise)(prgNoise, noise_divisions, 1.0f);
+		}
+	}
+
+	meshBuilder.End();
+	pMesh->Draw();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10085ad0 size=0x860
 #include "Vector.h"
 #include "engineclient.h"
