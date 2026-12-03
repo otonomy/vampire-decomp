@@ -172680,9 +172680,9 @@ int CNetGraphPanel::sub_10169c80(NGState *s, int a1, unsigned char r, unsigned c
 struct ISurf16a { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void DrawSetColor(int r, int g, int b, int a); virtual void DrawFilledRect(int a, int b, int c, int d); virtual void v13(); virtual void v14(); virtual void DrawLine(int a, int b, int c, int d); };
 ISurf16a *sub_101ac8d0();
 
-void CNetGraphPanel::sub_1016a550(NGState *rect, unsigned char *color, int alpha)
+void CNetGraphPanel::sub_1016a550(NGState *rect, unsigned char *color, unsigned char alpha)
 {
-	sub_101ac8d0()->DrawSetColor(color[0], color[1], color[2], (unsigned char)alpha);
+	sub_101ac8d0()->DrawSetColor(color[0], color[1], color[2], alpha);
 	if (rect->m_8 == 1)
 	{
 		sub_101ac8d0()->DrawLine(rect->m_0, rect->m_4, rect->m_0, rect->m_4 + rect->m_c);

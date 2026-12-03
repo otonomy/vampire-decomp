@@ -52,7 +52,10 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc98();
 	// the slots CNetGraphPanel adds to its base's vtable: 107-107, vfuncK at slot K
 	virtual bool vfunc107();
-	unsigned int sub_101698d0();
+	int sub_101698d0();	// GraphValue
+	void sub_101694c0(void *cmdinfo);	// GetCommandInfo
+	void sub_10169900(struct vrect_t *vrect, int w, int &x, int &y);	// GraphGetXY
+	void sub_10169550(int graphtype, int x, int y, void *graph, void *cmdinfo, int count, float avg, float *framerate, int loss, int choke, int extra);	// DrawTextFields
 	void sub_10169140(struct packet_latency_t *packet_latency, struct netbandwidthgraph_t *graph, int *choke_count, int *loss_count, int *biggest_message, float *latency, int *latency_count, float *avg_message, float *f95thpercentile);
 	void sub_10168ce0(int, unsigned char *, unsigned char *);
 	void sub_10168da0();
@@ -60,6 +63,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_10169c20(int, int);
 	void sub_10169ab0(int x, int y, int maxmsgbytes);
 	int sub_10169c80(NGState *, int, unsigned char, unsigned char, unsigned char, int);
-	void sub_1016a550(NGState *, unsigned char *, int);
+	void sub_1016a550(NGState *, unsigned char *, unsigned char);	// DrawLine(rect, color, alpha)
 	void sub_10168eb0(struct vrect_10168eb0 vrect, struct cmdinfo_10168eb0 *cmdinfo, int x, int w);
 };
