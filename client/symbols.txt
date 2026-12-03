@@ -4684,6 +4684,7 @@
 0x100a52a0 func   ??0C_BasePlayer@@QAE@XZ C_BasePlayer::C_BasePlayer
 0x100a5410 func   ??0Vector@@QAE@XZ Vector::Vector
 0x100a5410 func   ?sub_100a5410@CUnknown100a5410@@QAEPAXXZ CUnknown100a5410::sub_100a5410
+0x100a5420 func   ?Reset@CUserCmd@@QAEXXZ CUserCmd::Reset
 0x100a5420 func   ?sub_100a5420@SInit@@QAEXXZ SInit::sub_100a5420
 0x100a5480 func   ?sub_100a5480@CUnknown100a5480@@QAEPAXD@Z CUnknown100a5480::sub_100a5480
 0x100a54a0 func   ??_GC_BasePlayer@@UAEPAXI@Z ??_GC_BasePlayer@@UAEPAXI@Z
