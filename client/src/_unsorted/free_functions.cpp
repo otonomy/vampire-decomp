@@ -38373,6 +38373,16 @@ void CStealth::sub_10063630(bool b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10063720 size=0xb
+#include "CStealth.h"
+
+// The vtable of CStealth's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CStealth *pcd_emit_10063720(const CStealth &other) { return new CStealth(other); }
+
+// TARGET: ??_ECStealth@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10063960 size=0x6
 int sub_10063960()
 {
