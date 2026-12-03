@@ -21192,6 +21192,145 @@ int CUnknown10031a20::sub_10031a20(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10031a40 size=0x333
+#include "Vector.h"
+extern "C" {
+double __cdecl sin(double);
+double __cdecl cos(double);
+}
+#pragma intrinsic(sin, cos)
+
+struct PMeshBuilder
+{
+	int m_VertexSize_Position;	// 0x00
+	int m_unk04[2];
+	int m_VertexSize_Normal;	// 0x0c
+	int m_VertexSize_Color;	// 0x10
+	int m_unk14;
+	int m_VertexSize_TexCoord[4];	// 0x18
+	int m_unk28[(0x90 - 0x28) / 4];
+	int m_NumVertices;	// 0x90
+	int m_unk94;
+	int m_CurrentVertex;	// 0x98
+	int m_unk9c[3];
+	float *m_pCurrPosition;	// 0xa8
+	float *m_pCurrNormal;	// 0xac
+	float *m_pCurrTexCoord[4];	// 0xb0
+	unsigned char *m_pCurrColor;	// 0xc0
+
+	void sub_100052c0(const unsigned char *rgba);	// Color4ubv (out of line)
+	void sub_10005230();	// AdvanceVertex (out of line)
+
+	void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+	{
+		pBufferPointer = reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(pBufferPointer) + vertexSize);
+	}
+	void Position3f(float x, float y, float z)
+	{
+		float *pDst = m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+	void TexCoord2f(int stage, float s, float t)
+	{
+		float *pDst = m_pCurrTexCoord[stage];
+		*pDst++ = s;
+		*pDst = t;
+	}
+	void Color4ubv(unsigned char const *rgba)
+	{
+		*(int *)m_pCurrColor = (((((rgba[3] << 8) | rgba[0]) << 8) | rgba[1]) << 8) | rgba[2];
+	}
+	void AdvanceVertex()
+	{
+		if (++m_CurrentVertex > m_NumVertices)
+			m_NumVertices = m_CurrentVertex;
+
+		IncrementFloatPointer(m_pCurrPosition, m_VertexSize_Position);
+		IncrementFloatPointer(m_pCurrNormal, m_VertexSize_Normal);
+		IncrementFloatPointer(m_pCurrTexCoord[0], m_VertexSize_TexCoord[0]);
+		IncrementFloatPointer(m_pCurrTexCoord[1], m_VertexSize_TexCoord[1]);
+		IncrementFloatPointer(m_pCurrTexCoord[2], m_VertexSize_TexCoord[2]);
+		IncrementFloatPointer(m_pCurrTexCoord[3], m_VertexSize_TexCoord[3]);
+		m_pCurrColor += m_VertexSize_Color;
+	}
+};
+
+struct ParticleDraw
+{
+	PMeshBuilder *m_pMeshBuilder;
+	PMeshBuilder *GetMeshBuilder() { return m_pMeshBuilder; }
+};
+
+inline int RoundFloatToInt(float f)
+{
+	int nResult;
+	__asm
+	{
+		fld f
+		fistp nResult
+	}
+	return nResult;
+}
+
+#include "CMeshBuilder.h"
+namespace block_100052c0 {
+#pragma auto_inline(off)
+struct CIC {
+	char pad[0xc0]; unsigned int *m_pOut;
+	void sub_100052c0(const unsigned char *c);
+};
+struct V : CIC { void sub_100052c0(const unsigned char *c); };
+void V::sub_100052c0(const unsigned char *c)
+{
+	*m_pOut = (((c[3] << 8 | c[0]) << 8 | c[1]) << 8) | c[2];
+}
+#pragma auto_inline(on)
+}
+
+// TARGET: sub_10031a40
+void sub_10031a40(ParticleDraw *pDraw, const Vector &pos, const Vector &color, const float alpha, const float size, const float angle)
+{
+	// Don't render totally transparent particles.
+	if (alpha < 0.001f)
+		return;
+
+	PMeshBuilder *pBuilder = pDraw->GetMeshBuilder();
+	if (!pBuilder)
+		return;
+
+	unsigned char ubColor[4];
+	ubColor[0] = (unsigned char)RoundFloatToInt(color.x * 254.9f);
+	ubColor[1] = (unsigned char)RoundFloatToInt(color.y * 254.9f);
+	ubColor[2] = (unsigned char)RoundFloatToInt(color.z * 254.9f);
+	ubColor[3] = (unsigned char)RoundFloatToInt(alpha * 254.9f);
+
+	float ca = (float)cos(angle);
+	float sa = (float)sin(angle);
+
+	pBuilder->Position3f(pos.x + (-ca + sa) * size, pos.y + (-sa - ca) * size, pos.z);
+	pBuilder->Color4ubv(ubColor);
+	pBuilder->TexCoord2f(0, 0, 1.0f);
+	pBuilder->AdvanceVertex();
+
+	pBuilder->Position3f(pos.x + (-ca - sa) * size, pos.y + (-sa + ca) * size, pos.z);
+	pBuilder->Color4ubv(ubColor);
+	pBuilder->TexCoord2f(0, 0, 0);
+	pBuilder->AdvanceVertex();
+
+	pBuilder->Position3f(pos.x + (ca - sa) * size, pos.y + (sa + ca) * size, pos.z);
+	pBuilder->Color4ubv(ubColor);
+	pBuilder->TexCoord2f(0, 1.0f, 0);
+	pBuilder->sub_10005230();
+
+	pBuilder->Position3f(pos.x + (ca + sa) * size, pos.y + (sa - ca) * size, pos.z);
+	((block_100052c0::V *)pBuilder)->sub_100052c0(ubColor);
+	pBuilder->TexCoord2f(0, 1.0f, 1.0f);
+	pBuilder->sub_10005230();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10031d80 size=0x3e3
 #include "C_SteamJet.h"
 #include "engineclient.h"
