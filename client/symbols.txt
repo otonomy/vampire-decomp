@@ -3000,6 +3000,7 @@
 0x1004d410 func   ?sub_1004d410@@YGXHH@Z sub_1004d410
 0x1004d420 func   ?sub_1004d420@XKey30@@QAEXD@Z XKey30::sub_1004d420
 0x1004d460 func   ?sub_1004d460@CBloodBar@@QAEXXZ CBloodBar::sub_1004d460
+0x1004d480 func   ??_ECBloodBar@@WBHA@AEPAXI@Z ??_ECBloodBar@@WBHA@AEPAXI@Z
 0x1004d490 func   ?sub_1004d490@CUnknown1004d490@@QAEDXZ CUnknown1004d490::sub_1004d490
 0x1004d4a0 func   ?sub_1004d4a0@@YAHXZ sub_1004d4a0
 0x1004d4b0 func   ??0CBossHealthBar@@QAE@H@Z CBossHealthBar::CBossHealthBar
