@@ -10299,6 +10299,7 @@
 0x101898c0 func   ?sub_101898c0@QuestLogPanel@@QAEXPAUQuestRecY@@PADPAH@Z QuestLogPanel::sub_101898c0
 0x10189960 func   ?vfunc123@QuestLogPanel@@UAEXXZ QuestLogPanel::vfunc123
 0x10189990 func   ?vfunc21@QuestLogPanel@@UAEHH@Z QuestLogPanel::vfunc21
+0x10189a10 func   ?Think@QuestLogPanel@@UAEXXZ QuestLogPanel::Think
 0x10189a10 func   ?vfunc3@QuestLogPanel@@UAEXXZ QuestLogPanel::vfunc3
 0x10189a20 func   ?sub_10189a20@@YAXXZ sub_10189a20
 0x10189a30 func   ?sub_10189a30@CUnknown10189a30@@QAEHXZ CUnknown10189a30::sub_10189a30
