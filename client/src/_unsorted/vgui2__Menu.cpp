@@ -55,15 +55,44 @@ Menu::~Menu()
 
 // FUNCTION: 0x101bf520 size=0x3a
 #include "vgui2__Menu.h"
+
+namespace
+{
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+}
+
 // TARGET: vgui2::Menu::vfunc125
 void vgui2::Menu::vfunc125()
 {
-	for (int i = 0; i < m_i64; i++)
+
+	for (int i = 0; i < ((Dar<vgui2::Panel *> *)&m_i64)->GetCount(); i++)
 	{
-		vgui2::Panel *p = (i >= 0 && i < *(volatile int *)&m_i64) ? ((vgui2::Panel **)m_i6c)[i] : 0;
-		p->vfunc71();
+		(*(Dar<vgui2::Panel *> *)&m_i64)[i]->vfunc71();
 	}
-	m_i64 = 0;
+	((Dar<vgui2::Panel *> *)&m_i64)->RemoveAll();
 }
 // END FUNCTION
 
