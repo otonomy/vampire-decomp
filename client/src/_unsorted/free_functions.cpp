@@ -33171,9 +33171,9 @@ void CHudAreaIcon::sub_10051df0()
 	}
 	m_unk194 = sub_100cd9e0(m_unk194, m_fl198, flFrameTime, 105.0f);
 
-	if (pPlayer->m_h16ec)
+	if (pPlayer->m_Local.m_h16ec)
 	{
-		C_BaseEntity *pTarget = cl_entitylist->sub_100d0cf0(pPlayer->m_h16ec);
+		C_BaseEntity *pTarget = cl_entitylist->sub_100d0cf0(pPlayer->m_Local.m_h16ec);
 		if (pTarget)
 		{
 			float flDist = (pTarget->GetAbsOrigin() - pPlayer->GetAbsOrigin()).Length();
@@ -69664,7 +69664,7 @@ void C_BasePlayer::sub_100a5fc0()
 		}
 	}
 
-	if (m_unk16b0 == m_unk14e4)
+	if (m_Local.m_unk16b0 == m_unk14e4)
 		return;
 
 	if (m_unk14e4 > 0)
@@ -69677,9 +69677,9 @@ void C_BasePlayer::sub_100a5fc0()
 			m_h14e8.m_Index = 0xffffffff;
 		}
 	}
-	if (m_unk16b0 > 0)
+	if (m_Local.m_unk16b0 > 0)
 	{
-		C_BaseEntity *pEnt = sub_100a2a90(m_unk16b0);
+		C_BaseEntity *pEnt = sub_100a2a90(m_Local.m_unk16b0);
 		if (pEnt)
 		{
 			C_BaseAnimating *pAnim = *(C_BaseAnimating **)((char *)pEnt + 0x3f0);
@@ -69702,7 +69702,7 @@ void C_BasePlayer::sub_100a5fc0()
 			}
 		}
 	}
-	m_unk14e4 = m_unk16b0;
+	m_unk14e4 = m_Local.m_unk16b0;
 }
 // END FUNCTION
 
@@ -71056,7 +71056,7 @@ inline float SimpleSplineRemapVal(float val, float A, float B, float C, float D)
 
 float __fastcall sub_100aa5f0(C_BasePlayer *self)
 {
-	float fFOV = self->m_iFOV1690;
+	float fFOV = self->m_Local.m_iFOV1690;
 	if (fFOV == 0)
 	{
 		int n;
@@ -71067,16 +71067,16 @@ float __fastcall sub_100aa5f0(C_BasePlayer *self)
 		fFOV = n;
 	}
 
-	if ((fFOV != self->m_iFOVStart1698) && (self->m_flFOVRate1694 > 0.0f))
+	if ((fFOV != self->m_Local.m_iFOVStart1698) && (self->m_Local.m_flFOVRate1694 > 0.0f))
 	{
-		float deltaTime = (float)(gpGlobals->curtime - self->m_flFOVTime169c) / self->m_flFOVRate1694;
+		float deltaTime = (float)(gpGlobals->curtime - self->m_Local.m_flFOVTime169c) / self->m_Local.m_flFOVRate1694;
 		if (deltaTime >= 1.0f)
 		{
-			self->m_iFOVStart1698 = fFOV;
+			self->m_Local.m_iFOVStart1698 = fFOV;
 		}
 		else
 		{
-			fFOV = SimpleSplineRemapVal(deltaTime, 0.0f, 1.0f, self->m_iFOVStart1698, fFOV);
+			fFOV = SimpleSplineRemapVal(deltaTime, 0.0f, 1.0f, self->m_Local.m_iFOVStart1698, fFOV);
 		}
 	}
 	return fFOV;
