@@ -31327,6 +31327,16 @@ void CUnkFade::sub_1004dbe0(bool on)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004dc20 size=0xb
+#include "CBossHealthBar.h"
+
+// The vtable of CBossHealthBar's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CBossHealthBar *pcd_emit_1004dc20(const CBossHealthBar &other) { return new CBossHealthBar(other); }
+
+// TARGET: ??_ECBossHealthBar@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1004dc30 size=0x6
 namespace lifted {
 extern int g_103ede3c;
