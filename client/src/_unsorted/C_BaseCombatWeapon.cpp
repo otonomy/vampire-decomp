@@ -232,6 +232,43 @@ int C_BaseCombatWeapon::vfunc246(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007a9f0 size=0x127
+#include "C_BaseCombatWeapon.h"
+short sub_101a47a0();
+#define F(T, o) (*(T *)((char *)this + (o)))
+// TARGET: ??0C_BaseCombatWeapon@@QAE@XZ
+C_BaseCombatWeapon::C_BaseCombatWeapon() : m_f93c(65.0f), m_f940(65.0f)
+{
+	F(float, 0x944) = 1024.0f;
+	F(float, 0x948) = 1024.0f;
+	F(char, 0x8d0) = 0;
+	F(int, 0x8a8) = 0;
+	F(int, 0x8ac) = 0;
+	F(int, 0x8b0) = 2;
+	F(char, 0x94c) = 0;
+	F(char, 0x91e) = 0;
+	F(char, 0x91d) = 0;
+	F(char, 0x91c) = 0;
+	F(int, 0x914) = 0;
+	F(int, 0x960) = 0;
+	F(int, 0x964) = 0;
+	F(int, 0x934) = 0;
+	F(int, 0x96c) = -1;
+	F(int, 0x968) = -1;
+	F(int, 0x970) = 0;
+	F(void *, 0x3ec) = this;
+	F(char, 0x8d3) = 0;
+	m_h910 = CBaseHandle();
+	F(int, 0x950) = 0;
+	F(int, 0x8b8) = 0;
+	F(char, 0x8d2) = 0;
+	F(short, 0x95e) = sub_101a47a0();
+	F(int, 0x958) = -1;
+	F(int, 0x954) = 1;
+	F(char, 0x95c) = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007ab20 size=0x1e
 #include "C_BaseCombatWeapon.h"
 
@@ -1284,6 +1321,38 @@ void C_BaseCombatWeapon::vfunc206(int sound_type, int channel, float flVolume, i
             filter.sub_100be0d0();
         enginesound->EmitSound(filter, entindex(), channel, snd->m_szName, volume, *(int *)&attn, iFlags, iPitch, 0, 0, 1, 0);
     }
+}
+// END FUNCTION
+
+// FUNCTION: 0x1007c7e0 size=0xe7
+#include "C_BaseCombatWeapon.h"
+#include "engineclient.h"
+
+// source for after header_patch.md (vfunc207(int, int) in C_BaseCombatWeapon.h)
+struct WeaponSoundEntry_t { char m_szName[0x90]; bool m_b90; };
+
+// TARGET: C_BaseCombatWeapon::vfunc207
+void C_BaseCombatWeapon::vfunc207(int soundType, int channel)
+{
+	if (vfunc222(soundType) <= 0)
+		return;
+	for (int i = 0; i < vfunc222(soundType); i++)
+	{
+		WeaponSoundEntry_t *pEntry = (WeaponSoundEntry_t *)sub_1007ba10(soundType, i);
+		if (pEntry->m_b90)
+		{
+			if (sub_1007bab0())
+				enginesound->vfunc7(((C_BaseEntity *)sub_1007bab0())->entindex(), 6, pEntry->m_szName);
+		}
+		else if (sub_1007bab0())
+		{
+			enginesound->vfunc7(((C_BaseEntity *)sub_1007bab0())->entindex(), channel, pEntry->m_szName);
+		}
+		else
+		{
+			enginesound->vfunc7(entindex(), channel, pEntry->m_szName);
+		}
+	}
 }
 // END FUNCTION
 

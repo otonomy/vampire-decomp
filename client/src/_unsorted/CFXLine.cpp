@@ -24,7 +24,7 @@ CFXLine::~CFXLine()
 #include "CFXLine.h"
 #include "engineclient.h"
 
-#define Assert(_exp) ((void)(_exp))
+#define Assert(_exp) ((void)0)
 
 struct MeshDesc_10045780
 {
@@ -114,19 +114,34 @@ struct MeshBuilder_10045780 : public MeshDesc_10045780
 		m_MaxVertex = 0;
 		m_GenerateIndices = true;
 		m_Type = type;
-		m_pMesh->SetPrimitiveType(type == 7 ? 2 : type);
+		if ((type == 7) || (type == 6))
+		{
+			m_pMesh->SetPrimitiveType(2);
+		}
+		else if ((type == 4) || (type == 5))
+		{
+			m_pMesh->SetPrimitiveType(1);
+		}
+		else
+		{
+			m_pMesh->SetPrimitiveType(type);
+		}
 		m_pMesh->LockMesh(m_NumVertices, m_NumIndices, *this);
 		sub_100422e0();
 	}
 
 	void sub_10042960(unsigned char r, unsigned char g, unsigned char b, unsigned char a)	// Color4ub
 	{
+		Assert(m_pColor && m_pCurrColor);
 		int col = b | (g << 8) | (r << 16) | (a << 24);
 		*(int *)m_pCurrColor = col;
 	}
 
 	void sub_10041e00(const float *v)	// Position3fv
 	{
+		Assert(v);
+		Assert(m_pPosition && m_pCurrPosition);
+
 		float *pDst = m_pCurrPosition;
 		*pDst++ = *v++;
 		*pDst++ = *v++;
@@ -135,6 +150,13 @@ struct MeshBuilder_10045780 : public MeshDesc_10045780
 
 	void sub_100319f0(const float *n)	// Normal3fv
 	{
+		Assert(n);
+		Assert(m_pNormal && m_pCurrNormal);
+		Assert(IsFinite(n[0]) && IsFinite(n[1]) && IsFinite(n[2]));
+		Assert(n[0] >= -1.05f && n[0] <= 1.05f);
+		Assert(n[1] >= -1.05f && n[1] <= 1.05f);
+		Assert(n[2] >= -1.05f && n[2] <= 1.05f);
+
 		float *pDst = m_pCurrNormal;
 		*pDst++ = *n++;
 		*pDst++ = *n++;
@@ -144,6 +166,8 @@ struct MeshBuilder_10045780 : public MeshDesc_10045780
 	void sub_10031a20(int stage, float s, float t)	// TexCoord2f
 	{
 		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+
 		float *pDst = m_pCurrTexCoord[stage];
 		*pDst++ = s;
 		*pDst = t;
@@ -168,6 +192,13 @@ const Vector &sub_10198d30();	// MainViewOrigin
 void sub_10045630(const Vector &a, const Vector &b, Vector &result);	// CrossProduct
 void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);	// VectorMA
 
+static inline Vector FXCross_10045780(const Vector &a, const Vector &b)
+{
+	Vector res;
+	sub_10045630(a, b, res);
+	return res;
+}
+
 void CFXLine::vfunc1(double frametime)
 {
 	vfunc5(frametime);
@@ -180,10 +211,8 @@ void CFXLine::vfunc1(double frametime)
 	VectorSubtract(end, start, lineDir);
 	Vector viewDir;
 	VectorSubtract(end, sub_10198d30(), viewDir);
-	Vector cross;
-	sub_10045630(lineDir, viewDir, cross);
-	Vector normal = cross;
-	VectorNormalize(normal);
+	Vector cross = FXCross_10045780(lineDir, viewDir);
+	VectorNormalize(cross);
 
 	IMesh_10045780 *pMesh = (IMesh_10045780 *)materials->GetDynamicMesh(true, 0, 0, *(void **)((char *)this + 0xc));
 
@@ -192,32 +221,32 @@ void CFXLine::vfunc1(double frametime)
 
 	Vector tmp;
 
-	sub_10108fd0(start, -scale, normal, tmp);
+	sub_10108fd0(start, -scale, cross, tmp);
 	meshBuilder.sub_10041e00(&tmp.x);
 	meshBuilder.sub_10031a20(0, 1.0f, 1.0f);
 	meshBuilder.sub_10042960(255, 255, 255, 255);
-	meshBuilder.sub_100319f0(&normal.x);
+	meshBuilder.sub_100319f0(&cross.x);
 	meshBuilder.sub_10005230();
 
-	sub_10108fd0(start, scale, normal, tmp);
+	sub_10108fd0(start, scale, cross, tmp);
 	meshBuilder.sub_10041e00(&tmp.x);
 	meshBuilder.sub_10031a20(0, 0.0f, 1.0f);
 	meshBuilder.sub_10042960(255, 255, 255, 255);
-	meshBuilder.sub_100319f0(&normal.x);
+	meshBuilder.sub_100319f0(&cross.x);
 	meshBuilder.sub_10005230();
 
-	sub_10108fd0(end, scale, normal, tmp);
+	sub_10108fd0(end, scale, cross, tmp);
 	meshBuilder.sub_10041e00(&tmp.x);
 	meshBuilder.sub_10031a20(0, 0.0f, 0.0f);
 	meshBuilder.sub_10042960(255, 255, 255, 255);
-	meshBuilder.sub_100319f0(&normal.x);
+	meshBuilder.sub_100319f0(&cross.x);
 	meshBuilder.sub_10005230();
 
-	sub_10108fd0(end, -scale, normal, tmp);
+	sub_10108fd0(end, -scale, cross, tmp);
 	meshBuilder.sub_10041e00(&tmp.x);
 	meshBuilder.sub_10031a20(0, 1.0f, 0.0f);
 	meshBuilder.sub_10042960(255, 255, 255, 255);
-	meshBuilder.sub_100319f0(&normal.x);
+	meshBuilder.sub_100319f0(&cross.x);
 	meshBuilder.sub_10005230();
 
 	meshBuilder.sub_10041c90(false, false);

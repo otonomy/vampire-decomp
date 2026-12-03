@@ -1,6 +1,26 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101c8410 size=0x8d
+#include "vgui2__PropertySheet.h"
+#include "CheckImage.h"
+
+// TARGET: ??0PropertySheet@vgui2@@QAE@PAVPanel@1@PBD@Z
+vgui2::PropertySheet::PropertySheet(Panel *parent, const char *panelName) : Panel(parent, panelName)
+{
+	int w, h;
+	sub_101ac8d0()->GetScreenSize(w, h);
+	m_i70 = 0;
+	m_i74 = 0;
+	m_unk78 = (int)(64 * (w / 1024.0));
+	m_h80 = 0;
+	m_w7c = 0;
+	m_unk84 = 3;
+	m_b88 = false;
+	m_bA8 = true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c84a0 size=0x1e
 #include "vgui2__PropertySheet.h"
 
@@ -512,22 +532,39 @@ void vgui2::PropertySheet::vfunc101()
 
 // FUNCTION: 0x101c8d00 size=0x3e
 #include "vgui2__PropertySheet.h"
-struct VecView
+namespace
 {
-	char pad[0x64];
-	int m_Size;
-	int pad2;
-	int *m_pData;
-	int Count() const { return m_Size; }
-	int Get(int i) const { return (i >= 0 && i < *(volatile int *)&m_Size) ? m_pData[i] : 0; }
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
 };
+}
+// TARGET: vgui2::PropertySheet::vfunc126
 void vgui2::PropertySheet::vfunc126(int panel)
 {
-	VecView *v = (VecView *)this;
-	int n = v->Count();
-	for (int i = 0; i < n; i++)
+	for (int i = 0; i < ((Dar<vgui2::Panel *> *)((char *)this + 0x64))->GetCount(); i++)
 	{
-		if (v->Get(i) == panel)
+		if ((*(Dar<vgui2::Panel *> *)((char *)this + 0x64))[i] == (vgui2::Panel *)panel)
 		{
 			vfunc127(i);
 			return;
@@ -863,14 +900,14 @@ void vgui2::PropertySheet::vfunc127(int index)
 #include "vgui2__PropertySheet.h"
 
 // TARGET: vgui2::PropertySheet::vfunc72
-int vgui2::PropertySheet::vfunc72(int direction)
+int vgui2::PropertySheet::vfunc72(unsigned short key)
 {
 	if ( !*(vgui2::Panel **)((char *)this + 0x70) )
 		return 0;
 
 	for ( int i = 0; i < (*(vgui2::Panel **)((char *)this + 0x70))->vfunc36(); i++ )
 	{
-		int nRet = (*(vgui2::Panel **)((char *)this + 0x70))->vfunc37(i)->vfunc72(direction);
+		int nRet = (*(vgui2::Panel **)((char *)this + 0x70))->vfunc37(i)->vfunc72(key);
 		if ( nRet )
 			return nRet;
 	}

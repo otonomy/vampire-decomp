@@ -43,6 +43,9 @@ class C_BaseEntity : public CBaseEntityHead
 {
 public:
 	C_BaseEntity();
+	// the entity flags (m_iEFlags, +0x184)
+	bool IsEFlagSet(int nEFlagMask) const { return (*(const int *)((const char *)this + 0x184) & nEFlagMask) != 0; }
+	void RemoveEFlags(int nEFlagMask) { *(int *)((char *)this + 0x184) &= ~nEFlagMask; }
 	void sub_1011d5b0();
 	void sub_100a2410(int f);
 	void sub_1011ac00();
@@ -75,6 +78,8 @@ public:
 	void sub_1007eb60();
 	void sub_100a2220(Vector v);
 	void sub_1009f6c0(int, float);
+	float sub_1009f670(int i);
+	float sub_1009f6b0(int i);
 	void sub_1007e040();
 	void sub_100a2850(const Vector *mins, const Vector *maxs);
 	void sub_100a10b0(int a);
@@ -91,6 +96,7 @@ public:
 	void sub_1011bdf0(C_BaseEntity *other);
 	bool sub_1011b290(int type);
 	void sub_1011b320(int type);
+	void *sub_1011b5c0(int type);	// CreateDataObject
 	void sub_1011b3b0(int type);
 	void sub_1011b890();
 	void sub_1011b730(int type);
@@ -106,6 +112,7 @@ public:
 	int sub_100a31e0(void *pDataMap);
 	void sub_100a0450();
 	void sub_1009e2d0(int bForce);	// UpdateShadows
+	void sub_1009e240();	// DestroyShadow: destroys every handle in the vector at +0x168 (VecB), then RemoveAll
 	void sub_100a02e0(bool force);
 	char *sub_1009f760();
 	char *sub_1009f770();
@@ -137,7 +144,7 @@ public:
 	void sub_1011c9a0(Vector &move);
 	int sub_1011cac0(Vector &in, const Vector &normal, Vector &out, float overbounce);
 	void sub_100a23f0(int flag);
-	void sub_100a1ce0(struct Ray_t &ray, const Vector &center, int decal, bool doTrace, CGameTrace &tr, int lod);
+	void sub_100a1ce0(struct Ray_t &ray, const Vector &center, int decal, bool doTrace, CGameTrace &tr, char lod);
 	void sub_100a1b40(struct Ray_t &ray, int hitbox, int decal, bool doTrace, CGameTrace &tr, int lod);
 	void sub_100a1d60(const Vector &start, const Vector &pos, const Vector &dir, int hitbox, int decal, bool, CGameTrace &tr, int);	// AddDecal (TE_Decal)
 	virtual ICollideable *GetClientCollideable();	// IClientUnknown slot 2
@@ -236,7 +243,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual char * vfunc41();
 	virtual void vfunc42(char *);
 	virtual char * vfunc43();
-	virtual int vfunc44(int);
+	virtual void SetLocalOrigin(const Vector &origin);	// slot 44 (0x100a2360)
 	virtual char * vfunc45();
 	virtual int vfunc46(int);
 	virtual int vfunc47(int);
@@ -299,7 +306,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual C_BaseEntity *vfunc104();
 	virtual CGameTrace vfunc105(const Vector &move);
 	virtual bool vfunc106();
-	virtual int vfunc107(int);
+	virtual Vector vfunc107();	// EyePosition (0x1007dbb0: GetAbsOrigin() + view offset)
 	virtual int vfunc108();
 	void sub_1002a3e0(Vector *forward, Vector *right, Vector *up);
 	virtual char * vfunc109();

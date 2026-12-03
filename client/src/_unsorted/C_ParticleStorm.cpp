@@ -20,6 +20,33 @@ int C_ParticleStorm::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100042d0 size=0x12e
+#include "C_ParticleStorm.h"
+// TARGET: ??0C_ParticleStorm@@QAE@XZ
+C_ParticleStorm::C_ParticleStorm()
+{
+	m_pMgr = 0;
+	m_Mat = 0;
+
+	m_SpawnRate = 10;
+	m_ParticleSpawn.Init(10);
+	m_StartColor.Init(0.5, 0.5, 0.5);
+	m_EndColor.Init(0, 0, 0);
+	m_ParticleLifetime = 5;
+	m_MinSpeed = 2;
+	m_MaxSpeed = 4;
+	m_StartSize = 35;
+	m_EndSize = 55;
+	m_SpawnRadius = 2;
+	m_VelocityOffset.Init();
+
+	m_Pos.Init();
+	m_LastPos.Init();
+
+	m_bEmit = true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10004400 size=0x1e
 #include "C_ParticleStorm.h"
 
@@ -61,12 +88,6 @@ void C_ParticleStorm::OnDataChanged(int updateType)
 #include "CParticleMgr.h"
 #include "CParticleEffectBinding.h"
 struct CL { int sub_101165c0(unsigned char); };
-struct SpawnTimer
-{
-    float m_t0;
-    float m_t1;
-    void Init(float rate) { m_t0 = 1.0f / rate; m_t1 = 0; }
-};
 #define BIND ((CParticleEffectBinding *)((char *)this + 0x414))
 // TARGET: C_ParticleStorm::vfunc1
 void C_ParticleStorm::vfunc1(void *pParticleMgr, void *pArgs)
@@ -79,7 +100,7 @@ void C_ParticleStorm::vfunc1(void *pParticleMgr, void *pArgs)
     IMaterial *pMaterial = (IMaterial *)((CL *)BIND)->sub_101165c0(m_Mat);
     if (pMaterial)
         m_Renderer.sub_1004a860(pMaterial);
-    ((SpawnTimer *)&m_t0)->Init(m_SpawnRate);
+    m_ParticleSpawn.Init(m_SpawnRate);
     m_pMgr = pMgr;
 }
 // END FUNCTION

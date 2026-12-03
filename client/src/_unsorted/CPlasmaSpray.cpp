@@ -70,3 +70,97 @@ void CPlasmaSpray::vfunc11(void *pVec, int arg1)
 	*pOrigin += Vector(0.0f, 0.0f, -1000.0f) * flScale;
 }
 // END FUNCTION
+
+// FUNCTION: 0x10005560 size=0x1ad
+#include "CPlasmaSpray.h"
+#include "VMatrix.h"
+#include "CGameTrace.h"
+#include "engineclient.h"
+#include "ehandle.h"
+#include "CParticleMgr.h"
+
+struct Particle
+{
+	Particle *m_pPrev;
+	Particle *m_pNext;
+	void *m_pSubTexture;
+	Vector m_Pos;			// 0x0c
+};
+struct SimpleParticle : public Particle
+{
+	Vector m_vecVelocity;	// 0x18
+	float m_unk24;
+	float m_flDieTime;		// 0x28
+	float m_flLifetime;		// 0x2c
+};
+struct ParticleDraw
+{
+	int m_unk00[2];
+	float m_flTimeDelta;	// 0x08
+	float GetTimeDelta() const { return m_flTimeDelta; }
+};
+
+extern CParticleMgr g_104e0768;	// g_ParticleMgr
+
+// CParticleMgr::GetModelView (the SDK's inline): the model view matrix is m_mModelView at +0x16c
+struct CParticleMgrMV : CParticleMgr
+{
+	const VMatrix &GetModelView() const { return *(const VMatrix *)&m_unk16c; }
+};
+
+extern const VMatrix &sub_10198d80();	// CurrentWorldToViewMatrix
+extern void sub_101a2930(const VMatrix &src1, const Vector &src2, Vector &dst);	// Vector3DMultiply
+extern void sub_100425c0(ParticleDraw *pDraw, Vector &start, Vector &delta, float width, float *color);	// Tracer_Draw
+
+inline void TransformParticle_10005560(const VMatrix &vMat, const Vector &vIn, Vector &vOut)
+{
+	//vOut = vMat.VMul4x3(vIn);
+	vOut.x = vMat.m[0][0]*vIn.x + vMat.m[0][1]*vIn.y + vMat.m[0][2]*vIn.z + vMat.m[0][3];
+	vOut.y = vMat.m[1][0]*vIn.x + vMat.m[1][1]*vIn.y + vMat.m[1][2]*vIn.z + vMat.m[1][3];
+	vOut.z = vMat.m[2][0]*vIn.x + vMat.m[2][1]*vIn.y + vMat.m[2][2]*vIn.z + vMat.m[2][3];
+}
+
+
+// TARGET: CPlasmaSpray::vfunc3
+bool CPlasmaSpray::vfunc3(Particle *pParticle, ParticleDraw *pDraw, float &sortDist)
+{
+	SimpleParticle* pSimpleParticle = (SimpleParticle*)pParticle;
+
+	//Should this particle die?
+	pSimpleParticle->m_flLifetime += pDraw->GetTimeDelta();
+
+	char *pNode = (char *)((CBaseHandle *)&m_78)->Get();
+	if ( pSimpleParticle->m_flLifetime >= pSimpleParticle->m_flDieTime )
+	{
+		return false;
+	}
+	// If owner is gone or spray off remove me
+	else if (pNode == 0 || !pNode[0x410])
+	{
+		return false;
+	}
+
+	float scale = enginerandom->RandomFloat( 0.02, 0.08 );
+
+	// NOTE: We need to do everything in screen space
+	Vector  delta;
+	Vector	start;
+	TransformParticle_10005560(((CParticleMgrMV &)g_104e0768).GetModelView(), pSimpleParticle->m_Pos, start);
+
+	sub_101a2930( sub_10198d80(), pSimpleParticle->m_vecVelocity, delta );
+
+	delta[0] *= scale;
+	delta[1] *= scale;
+	delta[2] *= scale;
+
+	// See c_tracer.* for this method
+	sub_100425c0( pDraw, start, delta, enginerandom->RandomInt( 2, 8 ), 0 );
+
+	//Simulate the movement with collision
+	CGameTrace trace;
+	float   timeDelta = pDraw->GetTimeDelta();
+	m_collision.vfunc5( pSimpleParticle->m_Pos, pSimpleParticle->m_vecVelocity, 0, timeDelta, &trace );
+
+	return true;
+}
+// END FUNCTION

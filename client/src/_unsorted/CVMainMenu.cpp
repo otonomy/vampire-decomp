@@ -38,7 +38,7 @@ CVMainMenu::CVMainMenu(int parent)
 	m_n440 = 0;
 	sub_101aa0a0(1);
 	m_b444 = false;
-	m_unk2e4 = 0;
+	m_f2e4 = 0;
 }
 // END FUNCTION
 

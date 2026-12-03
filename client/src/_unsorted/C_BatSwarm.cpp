@@ -17,6 +17,15 @@ int C_BatSwarm::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002a640 size=0x5b
+#include "C_BatSwarm.h"
+// TARGET: ??0C_BatSwarm@@QAE@XZ
+C_BatSwarm::C_BatSwarm()
+{
+	*(int *)((char *)this + 0xab0) = *(int *)((char *)this + 0xab4) = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002a6a0 size=0xb9
 #include "C_BatSwarm.h"
 

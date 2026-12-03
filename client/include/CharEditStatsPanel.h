@@ -26,7 +26,7 @@ public:
 	void sub_10181b80(int);
 	void sub_1017dbc0();
 	void sub_10182230(int, int);
-	char m_pad0[0x1f0 - 0x170];
+	char m_pad0[0x1f0 - 0xf4];
 	vgui2::Label *m_p1f0;	// the selected feat label
 	int m_n1f4;
 	int m_n1f8;
@@ -61,7 +61,7 @@ public:
 	static void operator delete(void *pMem) { free(pMem); }
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CharEditStatsPanel's own function
-	virtual void vfunc3();
+	virtual void Think();
 	virtual int vfunc21(int);
 	virtual void vfunc78(int);
 	virtual void vfunc98();

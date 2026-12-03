@@ -38,6 +38,7 @@ public:
 	virtual void GetRenderBoundsWorldspace(Vector &mins, Vector &maxs);	// IClientRenderable slot 19
 	virtual bool Renderable_vfunc20();	// IClientRenderable slot 20
 	virtual ~CBaseStaticModel();
+	virtual bool vfunc9(int index, const Vector &org, const Vector &angles, int model);	// slot 9: Init (SDK)
 #ifdef PCD_CBSM_CTOR
 	CBaseStaticModel() {}
 #else

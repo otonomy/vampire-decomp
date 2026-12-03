@@ -129,6 +129,40 @@ void *C_SoundscapeSystem::sub_100c0a90(unsigned int flags)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c0ca0 size=0x123
+#include "engineclient.h"
+#include "C_SoundscapeSystem.h"
+#include "CUnknown10248a50.h"
+#include "utlvector.h"
+
+// the members at +4 (the soundscape key tree) and +8 (CUtlVector of its top keys); the header still has m_unk04..
+struct SSView
+{
+	void *m_vtable;
+	CUnknown10248a50 *m_pSoundscapes;	// 0x04
+	CUtlVector<CUnknown10248a50 *> m_soundscapes;	// 0x08
+};
+
+// TARGET: C_SoundscapeSystem::vfunc0
+bool C_SoundscapeSystem::vfunc0()
+{
+	((SSView *)this)->m_pSoundscapes = new CUnknown10248a50("soundscapes");
+	IFileSys *pFileSystem = (IFileSys *)filesystem;
+	if (((SSView *)this)->m_pSoundscapes->sub_10127c90("scripts/soundscapes.txt", pFileSystem, 0, true))
+	{
+		CUnknown10248a50 *pKeys = ((SSView *)this)->m_pSoundscapes;
+		while (pKeys)
+		{
+			if (pKeys->sub_101283a0())
+				((SSView *)this)->m_soundscapes.AddToTail(pKeys);
+			pKeys = pKeys->sub_101283b0();
+		}
+	}
+	m_unk84 = 0;
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c0e10 size=0x59
 #include "C_SoundscapeSystem.h"
 

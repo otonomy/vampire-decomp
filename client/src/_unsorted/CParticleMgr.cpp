@@ -6,7 +6,7 @@
 
 // VC6 writes CParticleMgr's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-CParticleMgr *pcd_emit_10117340() { return new CParticleMgr; }
+CParticleMgr *pcd_emit_10117340(const CParticleMgr &other) { return new CParticleMgr(other); }
 
 // TARGET: ??_GCParticleMgr@@UAEPAXI@Z
 // END FUNCTION

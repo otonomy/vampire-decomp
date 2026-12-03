@@ -73,7 +73,6 @@ public:
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with TextEntry's own function
 	virtual void vfunc11(int, int);
-	virtual void vfunc14();
 	bool vfunc14(vgui2::KeyValues *data);
 	virtual int vfunc46(int);
 	virtual int vfunc74(int);
@@ -90,8 +89,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc88(int);
 	virtual void vfunc89(int);
 	virtual void vfunc90(int);
-	virtual void vfunc92();
-	virtual void vfunc93(int);
+	virtual void vfunc92(int);
+	virtual void vfunc93(unsigned short);	// slot 93: OnKeyTyped(wchar_t unichar)
 	virtual void vfunc95();
 	virtual void vfunc96();
 	virtual void vfunc97();

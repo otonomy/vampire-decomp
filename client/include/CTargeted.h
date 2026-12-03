@@ -3,6 +3,7 @@
 // the destructor is slot 20 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "CManagedHudElement.h"
+#include "CHUDSprite.h"
 
 class CTargeted : public CManagedHudElement
 {
@@ -22,6 +23,11 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	void sub_101a98f0(int, int);
 	void sub_10063a70();
 	void sub_10063d40();
+	const char *sub_10065230(int);
+	void sub_10064c70(int, const char *, int *);
+	void sub_10064700(CHUDSprite *, int, float);
+	void sub_10064960(CHUDSprite *, int);
+	void sub_10064a00(CHUDSprite *, int, int, int, int);
 	int m_unk174; int m_n178; int m_n17c; int m_n180; int m_n184;
 	int m_n188; int m_n18c; int m_n190; int m_n194; int m_n198; int m_n19c; int m_n1a0; int m_pad1a4;
 	int m_nFont1a8; int m_nFont1ac; int m_nFont1b0;

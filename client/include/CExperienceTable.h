@@ -22,6 +22,7 @@ public:
 	CExperienceAward *m_pElements;	// 0x10
 	char m_flag14;	// 0x14
 
+	int sub_101634e0(const char *pszName);	// "ExperienceTable::FindIndex"
 	CExperienceAward *sub_10163600(int index);
 	void sub_101636a0(int file);	// "ExperienceTable::GetAward": scope trace, record `index` or a warning and the static dummy record
 	void sub_10163410();	// "ExperienceTable::PurgeExperience": scope trace, frees the two strings of every record and purges the memory

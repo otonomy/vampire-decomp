@@ -31,5 +31,7 @@ public:
 	int m_count;	// 0x08
 	CUnknown101dbe30 **m_pItems;	// 0x0c
 
+	void sub_10147300();	// Purge: deletes every item, then the pointer array; count and allocation count 0
+	CUnknown101dc5a0 *sub_10147350(const CUnknown101dc5a0 &src);	// copy constructor body: grow 1, then a copy of every item of src; returns this
 	bool sub_101475e0(CUnknown101dc5a0Keys *pKeys);	// parses every "SoundFX" block of pKeys into a new item; false (with a message) when an item cannot be created, true otherwise
 };

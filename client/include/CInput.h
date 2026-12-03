@@ -2,6 +2,8 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "IInput.h"
+#include "Vector.h"
+#include "QAngle.h"
 
 class CInput : public IInput
 {
@@ -14,6 +16,7 @@ public:
     void sub_101025f0(float, struct Vector &);
     void sub_101003b0();
     void sub_10101d10(const char *, int);
+    void sub_101009f0();	// Init_Joystick
     void sub_101068a0(int);
     int m_unk04;
     int m_unk08;
@@ -45,10 +48,20 @@ public:
     float m_f100;
     int m_unk104[(0x138 - 0x104) / 4];
     float m_f138;
-    int m_unk13c[(0x144 - 0x13c) / 4];
+    float m_f13c;	// 0x13c: camera path start time (engine->Time() - m_f13c)
+    float m_f140;	// 0x140: camera path base yaw
     bool m_b144;
     char m_c145; char m_c146; char m_c147;
-    int m_unk148[(0x19c - 0x148) / 4];
+    float m_f148;	// 0x148
+    float m_f14c;	// 0x14c
+    int m_n150;	// 0x150: rotate direction (1 / -1, 0 = not chosen yet)
+    float m_f154;	// 0x154 camera distance (smoothed), CInput::sub_100fd350
+    float m_f158;	// 0x158 camera pitch (smoothed)
+    float m_f15c;	// 0x15c camera yaw (smoothed)
+    float m_f160;	// 0x160 camera pitch offset (smoothed)
+    Vector m_vecCamOffset;	// 0x164: scripted camera offset (sub_100fe600's last out argument)
+    QAngle m_angCam;	// 0x170: scripted camera angles
+    int m_unk17c[(0x19c - 0x17c) / 4];
     int m_fCameraDistanceMove;	// 0x19c
     int m_nCameraOldX;	// 0x1a0
     int m_nCameraOldY;	// 0x1a4
@@ -72,6 +85,10 @@ public:
     void sub_100fc170();	// CAM_Think-like: mouse / key camera angles and distance into cam_idealpitch/yaw/dist
     char sub_100ff0a0(struct CUnkPlayer *);
     void sub_100fc900();
+    void sub_100fcca0(class Vector *pOut, int);
+    void sub_100fd350(class Vector *pOrigin, class QAngle *pAngles, class Vector *pOut);
+    void sub_100fdfa0(class Vector *pOrigin);
+    void sub_100fe7f0();
     // vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CInput adds to its base's vtable: 0-56, vfuncK at slot K
     virtual void Init_All();	// slot 0

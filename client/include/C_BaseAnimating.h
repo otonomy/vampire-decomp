@@ -61,6 +61,7 @@ public:
 	int sub_100940d0(int index, int *pOut);
 	int LookupBone(const char *pszName);
 	void sub_10096c30();
+	void sub_1009f160(int flag, int a);	// clears an animation flag (pairs with sub_1009f140 = test flag)
 	void sub_10096060(int count, float flDistScale, float flTimeScale);
 	int sub_100965d0(int, int);
 	void sub_100bdbd0(Vector &, Vector &);
@@ -83,6 +84,8 @@ public:
 	bool sub_100923a0();	// IsBoneAccessAllowed
 	virtual void OnDataChanged(int updateType);
 	void sub_10094930();
+	void sub_10093e20(const char *options);	// FireEvent 5105
+	void sub_10093cf0(int activity);
 	void sub_10090b70(struct EntView_10090b70 *pEnt);
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_BaseAnimating's own function
@@ -111,7 +114,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc125(int, int);
 	virtual int vfunc126();
 	virtual void vfunc127(const Vector &origin, const QAngle &angles, int event, const char *options);
-	virtual void vfunc128();
+	virtual void vfunc128(int, int);	// slot 128: FireEvent 5101/5102 call it with (atoi(options), 1 / 0)
 	virtual float vfunc129(int, float, float, float);
 	virtual void vfunc130(const struct CBitVecWords *boneMask, Vector *pos, Quaternion *q);
 	void sub_10091110(const struct CBitVecWords *boneMask, float cycle, float *poseParameter, Vector *pos, Quaternion *q);
@@ -120,7 +123,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc132(bool);
 	virtual int vfunc133();
 	virtual void vfunc134(int numbones, const matrix3x4_t &cameraTransform, void *pBoneAccessor);
-	virtual void vfunc135();
+	virtual bool vfunc135(Vector *pos, Quaternion *q);	// copies the cached bone pose (0x10090e80)
 	virtual float vfunc136(float flInterval);
 	virtual float vfunc137(float);
 	virtual float vfunc138(int iSequence);

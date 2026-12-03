@@ -1,6 +1,18 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100d13e0 size=0xec
+#include "CClientLeafSystem.h"
+
+// TARGET: ??0CClientLeafSystem@@QAE@XZ
+CClientLeafSystem::CClientLeafSystem()
+	: m_unkc(0), m_unk10(0), m_unk14(0), m_unk18(0), m_unk1c(0), m_bd8(true), m_bd9(true)
+{
+	m_c.SetFns(sub_100d1550, sub_100d1530);
+	m_d.SetFns(sub_100d1590, sub_100d1570);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d1510 size=0x1
 #include "CClientLeafSystem.h"
 void CClientLeafSystem::vfunc22()
@@ -129,7 +141,7 @@ void CClientLeafSystem::vfunc1(unsigned short elem)
 #include "CClientLeafSystem.h"
 struct LeafRec { int a0, a4, a8, ac; unsigned short w10; short w12; int a14, a18, a1c, a20, a24, a28, a2c, a30; };
 // TARGET: ?vfunc5@CClientLeafSystem@@UAE_NG@Z
-bool CClientLeafSystem::vfunc5(unsigned short h) { return ((LeafRec *)m_pData)[h].w10 != 0xffff; }
+bool CClientLeafSystem::vfunc5(unsigned short h) { return ((LeafRec *)m_a.m_pData)[h].w10 != 0xffff; }
 // END FUNCTION
 
 // FUNCTION: 0x100d1eb0 size=0x29
@@ -252,39 +264,55 @@ void CClientLeafSystem::vfunc19(unsigned short elem, const Vector &origin, const
 // END FUNCTION
 
 // FUNCTION: 0x100d2490 size=0xc2
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 struct LeafEnumV { virtual bool Enum(unsigned short leaf); };
-struct LLeaf { unsigned short m_0; unsigned short m_id; int m_tag; int m_8; };
-struct LInfo { unsigned short m_leaf; unsigned short m_2; };
-struct LNode { LInfo m_Element; unsigned short m_prev; unsigned short m_next; };
-struct LNodeList {
-	LNode *m_pMemory;
-	LInfo &Element(int i) { return m_pMemory[i].m_Element; }
-	int Next(int i) { return m_pMemory[i].m_next; }
+template <class T> struct LMem {
+	T *m_pMemory; int m_nAllocationCount; int m_nGrowSize;
+	T &operator[](int i) { return m_pMemory[i]; }
 };
+template <class T, class I> struct LList {
+	struct ListElem_t { T m_Element; I m_Previous; I m_Next; };
+	LMem<ListElem_t> m_Memory;
+	T &operator[](I i) { return m_Memory[i].m_Element; }
+	I Next(I i) const { return ((LList *)this)->m_Memory[i].m_Next; }
+};
+struct ShadowInfo_t { unsigned short m_FirstLeaf; unsigned short m_Shadow; int m_EnumCount; };
+struct ElementListInfo_t { unsigned short m_Element; unsigned short m_BucketListIndex; };
 struct CLSView {
-	char pad0[0x3c]; LLeaf *m_pLeaves;
-	char pad1[0x98 - 0x40]; LNodeList m_Nodes;
-	char pad2[0xd4 - 0x9c]; unsigned short *(__cdecl *m_pfnGetHead)(int);
-	int pad3; int m_enumTag;
+	char pad0[0x3c]; LList<ShadowInfo_t, unsigned short> m_Shadows;
+	char pad1[0x98 - 0x48]; LList<ElementListInfo_t, unsigned short> m_ElementsInBucket;
+	char pad2[0xd4 - 0xa4]; unsigned short &(__cdecl *m_FirstElement)(int);
+	int pad3; int m_ShadowEnum;
+	unsigned short FirstElement(int leaf) { return m_FirstElement(leaf); }
+	unsigned short NextElement(unsigned short i) { return m_ElementsInBucket.Next(i); }
+	unsigned short Element(unsigned short i) { return m_ElementsInBucket[i].m_Element; }
 };
 // TARGET: sub_100d2490
-void __fastcall sub_100d2490(CLSView *s, int edx, int nCount, int *pHandles, LeafEnumV *e)
+void __fastcall sub_100d2490(CLSView *s, int edx, int leafCount, int *pLeaves, LeafEnumV *pEnum)
 {
-	if (!nCount)
+	if (leafCount == 0)
 		return;
-	s->m_enumTag += 1;
-	for (long i = 0; i < nCount; i++) {
-		int h = *(pHandles + i);
-		unsigned short idx; idx = *s->m_pfnGetHead(h);
-		while (0xffff != idx) {
-			LLeaf &l = *(s->m_pLeaves + pcd_stage(s->m_Nodes.Element(idx).m_leaf));
-			if (l.m_tag != s->m_enumTag) {
-				if (!e->Enum(l.m_id))
+
+	++s->m_ShadowEnum;
+
+	for (int i = 0; i < leafCount; ++i)
+	{
+		int leaf = pLeaves[i];
+
+		unsigned short j = s->FirstElement(leaf);
+		while (j != 0xffff)
+		{
+			unsigned short shadow = s->Element(j);
+			ShadowInfo_t &info = s->m_Shadows[shadow];
+
+			if (info.m_EnumCount != s->m_ShadowEnum)
+			{
+				if (!pEnum->Enum(info.m_Shadow))
 					return;
-				int t0; t0 = s->m_enumTag; l.m_tag = t0;
+
+				info.m_EnumCount = s->m_ShadowEnum;
 			}
-			idx = s->m_Nodes.Next(idx);
+
+			j = s->NextElement(j);
 		}
 	}
 }
@@ -299,9 +327,9 @@ void CClientLeafSystem::vfunc2(unsigned short arg, int count, unsigned short *li
 {
     for (int i = 0; i < count; i++)
         sub_100d2560(list[i], arg);
-    char *base = (char *)m_pData + (arg & 0xffff) * 0x34;
+    char *base = (char *)m_a.m_pData + (arg & 0xffff) * 0x34;
     *(unsigned short *)(base + 0x16) = ((LSView *)this)->sub_100d1e10(arg);
-    char *item = (char *)m_pData + (arg & 0xffff) * 0x34;
+    char *item = (char *)m_a.m_pData + (arg & 0xffff) * 0x34;
     (*(IVf **)item)->v19(item + 0x18, item + 0x24);
 }
 // END FUNCTION
@@ -333,7 +361,7 @@ struct LeafV {
 // TARGET: CClientLeafSystem::sub_100d2a40
 void CClientLeafSystem::sub_100d2a40(int handle, int group)
 {
-    CClientLeafSystem::Item_t *p = &((CClientLeafSystem::Item_t *)m_pData)[handle & 0xffff];
+    CClientLeafSystem::Item_t *p = &((CClientLeafSystem::Item_t *)m_a.m_pData)[handle & 0xffff];
     unsigned char flags = *(unsigned char *)&p->m_a14;
     if (group == 3) {
         group = 2;
@@ -376,97 +404,189 @@ bool CClientLeafSystem::vfunc9(int i, int v)
 // END FUNCTION
 
 // FUNCTION: 0x100d2b50 size=0x1f4
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CClientLeafSystem.h"
-struct CCycleCount_ {
-	unsigned long m_lo, m_hi;
-	void Sample() { __asm { mov ecx, this
-		rdtsc
-		mov [ecx], eax
-		mov [ecx+4], edx } }
+__declspec(dllimport) void vtune( bool resume );
+
+class CCycleCount
+{
+public:
+	__int64 m_Int64;
+	CCycleCount &operator+=(const CCycleCount &other) { m_Int64 += other.m_Int64; return *this; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
 };
-struct Cyc {
-	unsigned __int64 m;
-	void SubFrom(Cyc &o) { m = o.m - m; }
-	void Accum(Cyc &o) { m += o.m; }
+
+class CFastTimer
+{
+public:
+	CCycleCount m_Duration;
+	void Start()
+	{
+		m_Duration.Sample();
+	}
+	void End()
+	{
+		CCycleCount cnt;
+		cnt.m_Int64 = 0;
+		cnt.Sample();
+		m_Duration.m_Int64 = cnt.m_Int64 - m_Duration.m_Int64;
+	}
+	const CCycleCount &GetDuration() const
+	{
+		return m_Duration;
+	}
 };
-struct VNode {
-	const char *m_pszName;
-	int m_u4;
-	Cyc m_CurTime;
-	int m_nRecursions;
-	int m_nCurFrameCalls;
-	Cyc m_TotalTime;
-	char m_pad[0x28];
-	VNode *m_pParent;
-	VNode *GetSubNode(const char *, int, const char *);
-	void EnterScope();
+
+class CVProfNode;
+
+class CVProfile
+{
+public:
+	bool m_bVTuneGroupEnabled;	// 0x0
+	int m_nVTuneGroupID;	// 0x4
+	int m_BudgetGroupStack[1024];	// 0x8
+	int m_nBudgetGroupStackPtr;	// 0x1008
+	int m_enabled;	// 0x100c
+	bool m_fAtRoot;	// 0x1010
+	CVProfNode *m_pCurNode;	// 0x1014
+	CVProfNode *m_pRoot;	// 0x1018
+
+	inline void EnterScope( const char *pszName, int detailLevel, const char *pBudgetGroupName );
+	inline void ExitScope();
+	inline void PushBudgetGroup( int id )
+	{
+		m_BudgetGroupStack[m_nBudgetGroupStackPtr] = id;
+		m_nBudgetGroupStackPtr++;
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr - 2] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( true );
+	}
+	inline void PopBudgetGroup()
+	{
+		m_nBudgetGroupStackPtr--;
+		int id = m_BudgetGroupStack[m_nBudgetGroupStackPtr + 1];
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( false );
+	}
 };
-struct VProfG {
-	bool m_bVTune; int m_TargetGroup;
-	int m_Stack[1024];
-	int m_nStack; int m_enabled; bool m_fAtRoot; VNode *m_pCurNode; VNode *m_pRoot;
+
+extern "C" __declspec(dllimport) CVProfile g_VProfCurrentProfile;
+
+class CVProfNode
+{
+public:
+	const char *m_pszName;	// 0x00
+	int m_unk04;
+	CFastTimer m_Timer;	// 0x08
+	int m_nRecursions;	// 0x10
+	int m_nCalls;	// 0x14
+	CCycleCount m_CurFrameTime;	// 0x18
+	char m_pad[0x48 - 0x20];
+	CVProfNode *m_pParent;	// 0x48
+	char m_pad2[0x54 - 0x4c];
+	int m_BudgetGroupID;	// 0x54
+
+	__declspec(dllimport) CVProfNode *GetSubNode( const char *pszName, int detailLevel, const char *pBudgetGroupName );
+
+	__declspec(dllimport) void EnterScope();
+	inline bool ExitScope()
+	{
+		if ( --m_nRecursions == 0 && m_nCalls != 0 )
+		{
+			m_Timer.End();
+			m_CurFrameTime += m_Timer.GetDuration();
+			g_VProfCurrentProfile.PopBudgetGroup();
+		}
+		return m_nRecursions == 0;
+	}
 };
-extern "C" __declspec(dllimport) void vtune(bool);
-extern VProfG *g_101e3138;
-extern VNode *(VNode::*g_101e314c)(const char *, int, const char *);
-extern void (VNode::*g_101e3148)();
-struct Info { int a0; int m_RenderFrame; int a8; int ac; short a10; short m_RenderLeaf; unsigned char m_Flags; unsigned char m_RenderGroup; short a16; int a18; int a1c; int a20; int a24; int a28; int a2c; int a30; };
-struct Node8 { unsigned short elem; unsigned short a2; unsigned short a4; unsigned short next; };
+
+inline void CVProfile::EnterScope( const char *pszName, int detailLevel, const char *pBudgetGroupName )
+{
+	if ( m_enabled || !m_fAtRoot )
+	{
+		if ( m_pCurNode->m_pszName != pszName )
+			m_pCurNode = m_pCurNode->GetSubNode( pszName, detailLevel, pBudgetGroupName );
+		m_pCurNode->EnterScope();
+		m_fAtRoot = false;
+	}
+}
+
+inline void CVProfile::ExitScope()
+{
+	if ( !m_fAtRoot || m_enabled )
+	{
+		if ( m_pCurNode->ExitScope() )
+			m_pCurNode = m_pCurNode->m_pParent;
+		m_fAtRoot = ( m_pCurNode == m_pRoot );
+	}
+}
+
+
+struct RenderableInfo_t { int m_pRenderable; int m_RenderFrame; int m_RenderFrame2; int m_EnumCount; unsigned short m_LeafList; unsigned short m_RenderLeaf; unsigned char m_Flags; unsigned char m_RenderGroup; unsigned short m_FirstShadow; int a18; int a1c; int a20; int a24; int a28; int a2c; int a30; };
+template <class T> struct LMem {
+	T *m_pMemory; int m_nAllocationCount; int m_nGrowSize;
+	T &operator[](int i) { return m_pMemory[i]; }
+	const T &operator[](int i) const { return m_pMemory[i]; }
+};
+template <class T, class I> struct LList {
+	struct ListElem_t { T m_Element; I m_Previous; I m_Next; };
+	LMem<ListElem_t> m_Memory;
+	T &operator[](I i) { return m_Memory[i].m_Element; }
+	const T &operator[](I i) const { return m_Memory[i].m_Element; }
+	I Next(I i) const { return m_Memory[i].m_Next; }
+};
+struct ElementListInfo_t { unsigned short m_Element; unsigned short m_BucketListIndex; };
 struct LeafView {
-	char pad0[0x20]; Info *m_Renderables;
-	char pad1[0x34]; Node8 *m_InLeaf;
-	char pad2[0x38]; unsigned short *(*pfn94)(int);
+	char pad0[0x20]; LMem<RenderableInfo_t> m_Renderables;
+	char pad1[0x58 - 0x2c]; LList<ElementListInfo_t, unsigned short> m_ElementsInBucket;
+	char pad2[0x94 - 0x64]; unsigned short &(__cdecl *m_FirstElement)(int);
+	unsigned short FirstElement(int leaf) const { return m_FirstElement(leaf); }
+	unsigned short NextElement(unsigned short i) const { return m_ElementsInBucket.Next(i); }
+	unsigned short Element(unsigned short i) const { return m_ElementsInBucket[i].m_Element; }
 };
 void CClientLeafSystem::vfunc12(int count, int *pLeafList, int *pLeafFogVolumeList, int frameNumber)
 {
+	g_VProfCurrentProfile.EnterScope( "CDetailObjectSystem::BuildDetailObjectRenderLists", 0, "Unaccounted" );
 	LeafView *v = (LeafView *)this;
-	VProfG *g = g_101e3138;
-	if (g->m_enabled || !g->m_fAtRoot) {
-		if (g->m_pCurNode->m_pszName != "CDetailObjectSystem::BuildDetailObjectRenderLists")
-			g->m_pCurNode = (g->m_pCurNode->*g_101e314c)("CDetailObjectSystem::BuildDetailObjectRenderLists", 0, "Unaccounted");
-		(g->m_pCurNode->*g_101e3148)();
-		g->m_fAtRoot = false;
-	}
-	for (int i = 0; i < count; ++i) {
+	for (int i = 0; i < count; ++i )
+	{
 		int leaf = pLeafList[i];
-		unsigned short idx = *v->pfn94(leaf);
-		while (idx != 0xffff) {
-			Node8 &n8 = v->m_InLeaf[idx];
-			Info &info = v->m_Renderables[n8.elem];
-			if (info.m_RenderFrame != frameNumber) {
-				if (info.m_RenderGroup == 2)
-					info.m_RenderLeaf = (short)leaf;
+
+		unsigned short idx = v->FirstElement(leaf);
+		while (idx != 0xffff)
+		{
+			RenderableInfo_t& info = v->m_Renderables[v->Element(idx)];
+			if( info.m_RenderFrame != frameNumber )
+			{
+				if( info.m_RenderGroup == 2 )
+				{
+					info.m_RenderLeaf = leaf;
+				}
 				info.m_RenderFrame = frameNumber;
-				info.m_Flags &= ~0x18;
+				info.m_Flags &= ~( 0x10 | 0x08 );
 			}
-			if (pLeafFogVolumeList[i] == -1)
+			if( pLeafFogVolumeList[i] == -1 )
+			{
 				info.m_Flags |= 0x10;
+			}
 			else
-				info.m_Flags |= 8;
-			idx = v->m_InLeaf[idx].next;
+			{
+				info.m_Flags |= 0x08;
+			}
+
+			idx = v->NextElement(idx);
 		}
 	}
-	g = g_101e3138;
-	if (!g->m_fAtRoot || g->m_enabled) {
-		VNode *n = g->m_pCurNode;
-		if (--pcd_stage(n)->m_nRecursions == 0 && n->m_nCurFrameCalls != 0) {
-			CCycleCount_ t;
-			t.m_lo = 0; t.m_hi = 0;
-			t.Sample();
-			n->m_CurTime.SubFrom(*(Cyc *)&t);
-			n->m_TotalTime.Accum(n->m_CurTime);
-			VProfG *g2 = g_101e3138;
-			int cur = --g2->m_nStack;
-			int to = g2->m_Stack[cur + 1];
-			int from = g2->m_Stack[cur];
-			if (from != to && g2->m_bVTune && to == g2->m_TargetGroup)
-				vtune(false);
-		}
-		if (n->m_nRecursions == 0)
-			g->m_pCurNode = g->m_pCurNode->m_pParent;
-		g->m_fAtRoot = (g->m_pCurNode == g->m_pRoot);
-	}
+	g_VProfCurrentProfile.ExitScope();
 }
 // END FUNCTION
 
@@ -708,5 +828,5 @@ next:
 // FUNCTION: 0x100d3310 size=0x19
 #include "CClientLeafSystem.h"
 // TARGET: CClientLeafSystem::vfunc21
-void *CClientLeafSystem::vfunc21(unsigned short h) { return &m_pData->m_Items[h]; }
+void *CClientLeafSystem::vfunc21(unsigned short h) { return &m_a.m_pData->m_Items[h]; }
 // END FUNCTION

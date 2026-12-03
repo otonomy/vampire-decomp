@@ -17,6 +17,18 @@ struct V { virtual void v0(); virtual void v1(); virtual void v2(); virtual void
 void __fastcall sub_100431e0(CCollisionProperty *self, int edx) { ((V *)((char *)self->m_unk3c + 0xc))->v12(); }
 // END FUNCTION
 
+// FUNCTION: 0x100431f0 size=0x1a
+#include "CCollisionProperty.h"
+// TARGET: CCollisionProperty::vfunc16
+bool CCollisionProperty::vfunc16()
+{
+	bool notSolid = (m_unk44 >> 3) & 1;
+	if (!notSolid && vfunc14() != 1)
+		return true;
+	return false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10043210 size=0xa
 #include "CCollisionProperty.h"
 namespace lifted {
@@ -151,6 +163,32 @@ void CCollisionProperty::vfunc4() { ((V *)((char *)m_unk3c + 0xc))->v0(); }
 #include "CCollisionProperty.h"
 struct CColView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); };
 void CCollisionProperty::vfunc5() { ((CColView *)m_unk3c)->v27(); }
+// END FUNCTION
+
+// FUNCTION: 0x10044340 size=0xb7
+#include "CCollisionProperty.h"
+#include "C_BaseEntity.h"
+
+#define EFL_DIRTY_SURROUNDING_COLLISION_BOUNDS (1<<14)
+
+// TARGET: CCollisionProperty::vfunc15
+// WorldSpaceSurroundingBounds: the surrounding bounds, recomputed when the outer entity marked them dirty
+void CCollisionProperty::vfunc15(Vector &vecMins, Vector &vecMaxs)
+{
+	const Vector &vecAbsOrigin = vfunc8();	// GetCollisionOrigin()
+	if (GetOuter()->IsEFlagSet(EFL_DIRTY_SURROUNDING_COLLISION_BOUNDS))
+	{
+		GetOuter()->RemoveEFlags(EFL_DIRTY_SURROUNDING_COLLISION_BOUNDS);
+		sub_100440a0(&vecMins, &vecMaxs);	// ComputeSurroundingBox
+		VectorSubtract(vecMins, vecAbsOrigin, m_vecMinsOff);
+		VectorSubtract(vecMaxs, vecAbsOrigin, m_vecMaxsOff);
+	}
+	else
+	{
+		VectorAdd(m_vecMinsOff, vecAbsOrigin, vecMins);
+		VectorAdd(m_vecMaxsOff, vecAbsOrigin, vecMaxs);
+	}
+}
 // END FUNCTION
 
 // FUNCTION: 0x10044630 size=0x1

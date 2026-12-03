@@ -74,7 +74,6 @@ void VBarterLabel::vfunc86()
 
 // FUNCTION: 0x1016b300 size=0x24a
 #include "C_BasePlayer.h"
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "ehandle.h"
 #include "CHud.h"
 #include "VBarterUI.h"
@@ -112,7 +111,6 @@ struct BL {
 	char pad[0xb8]; bool m_b8, m_b9, m_ba, m_bb; CBaseHandle m_h;
 };
 
-extern CHud g_104cfe38;
 extern EngV *g_104a57d4;
 extern int g_104a0d48;
 
@@ -121,9 +119,9 @@ void VBarterLabel::vfunc89(int)
 	BL *p = (BL *)this;
 	if (p->m_bb) {
 		p->m_bb = false;
-		void *e1 = p->m_h.Get();
-		((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_1016f500(e1, p->m_b8);
-		if (((HE *)pcd_stage(g_104cfe38.sub_100f0ed0("VBarterUI")))->m181) {
+		((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_1016f500(p->m_h.Get(), p->m_b8);
+		HE *pUI = (HE *)gHUD.sub_100f0ed0("VBarterUI");
+		if (pUI->m181) {
 			void *ent = p->m_h.Get();
 			PlayerV *pl = ((PlayerV *)C_BasePlayer::GetLocalPlayer());
 			if (!pl || !ent)
@@ -132,18 +130,18 @@ void VBarterLabel::vfunc89(int)
 			g_104a57d4->vf27(pl->vf167()->vf223(1));
 			g_104a0d48 = pl->vf167()->in8.vf9();
 		} else {
-			if (((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_10170030()) {
-				((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_1016f4a0();
-				((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_10170aa0(p->m_h.Get(), p->m_b8);
+			if (((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_10170030()) {
+				((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_1016f4a0();
+				((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_10170aa0(p->m_h.Get(), p->m_b8);
 			}
 		}
 	} else {
-		((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_1016f4a0();
+		((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_1016f4a0();
 		p->m_ba = true;
-		((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_1016f5f0(p->m_h.Get(), p->m_b8);
+		((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_1016f5f0(p->m_h.Get(), p->m_b8);
 	}
-	((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_10170430(1);
-	((HE *)g_104cfe38.sub_100f0ed0("VBarterUI"))->sub_1016d150();
+	((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_10170430(1);
+	((HE *)gHUD.sub_100f0ed0("VBarterUI"))->sub_1016d150();
 }
 // END FUNCTION
 

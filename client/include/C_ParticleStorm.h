@@ -23,11 +23,30 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	CParticleSphereRenderer m_Renderer;
 	int m_unk4cc;
 	float m_SpawnRate;
-	char m_pad4d4[0x538 - 0x4d4];
-	char m_Mat;
-	float m_t0;
-	float m_t1;
-	Vector m_Pos;
-	char m_pad550[0x55c - 0x550];
+	Vector m_StartColor;	// 0x4d4
+	Vector m_EndColor;	// 0x4e0
+	float m_ParticleLifetime;	// 0x4ec
+	float m_MinSpeed;
+	float m_MaxSpeed;
+	float m_StartSize;
+	float m_EndSize;
+	float m_SpawnRadius;	// 0x500
+	Vector m_VelocityOffset;	// 0x504
+	Vector m_vecVelocity;	// 0x510
+	bool m_bEmit;	// 0x51c
+	Vector m_vecAttachVel;	// 0x520
+	float m_flSuck;
+	float m_flDim;
+	int m_nTargetEntity;	// 0x534
+	char m_Mat;	// 0x538, the SDK's m_MaterialHandle
+	struct TimedEvent
+	{
+		TimedEvent() { m_TimeBetweenEvents = -1; m_fNextEvent = 0; }
+		void Init(float rate) { m_TimeBetweenEvents = 1.0f / rate; m_fNextEvent = 0; }
+		float m_TimeBetweenEvents;
+		float m_fNextEvent;
+	} m_ParticleSpawn;	// 0x53c
+	Vector m_Pos;	// 0x544
+	Vector m_LastPos;	// 0x550
 	class CParticleMgr *m_pMgr;
 };

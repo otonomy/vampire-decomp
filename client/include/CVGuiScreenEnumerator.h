@@ -2,6 +2,7 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "IPartitionEnumerator.h"
+#include "CBaseHandle.h"	// IHandleEntity
 
 extern "C" __declspec(dllimport) void Plat_Free(void *);
 
@@ -9,7 +10,7 @@ class CVGuiScreenEnumerator : public IPartitionEnumerator
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CVGuiScreenEnumerator adds to its base's vtable: 0-0, vfuncK at slot K
-    virtual void vfunc0();
+    virtual int vfunc0(IHandleEntity *pHandleEntity);	// EnumElement: returns ITERATION_CONTINUE (0), ret 4
 
 	struct ScreenList	// CUtlVector< CHandle< C_VGuiScreen > > m_VguiScreens (memory, allocation count, grow size, size, element pointer)
 	{

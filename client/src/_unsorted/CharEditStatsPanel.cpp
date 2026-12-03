@@ -303,7 +303,7 @@ int CharEditStatsPanel::vfunc21(int bShow)
 
 // FUNCTION: 0x10182440 size=0x1
 #include "CharEditStatsPanel.h"
-void CharEditStatsPanel::vfunc3()
+void CharEditStatsPanel::Think()
 {
 }
 // END FUNCTION

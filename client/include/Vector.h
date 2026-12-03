@@ -33,7 +33,7 @@ public:
 	bool operator==(const Vector &v) const;
 	bool operator!=(const Vector &v) const;
 
-	Vector &operator+=(const Vector &v);
+	__forceinline Vector &operator+=(const Vector &v);
 	Vector &operator-=(const Vector &v);
 	Vector &operator*=(const Vector &v);
 	Vector &operator*=(float s);
@@ -105,7 +105,7 @@ __forceinline void VectorAdd(const Vector &a, const Vector &b, Vector &c)
 	c.z = a.z + b.z;
 }
 
-inline void VectorSubtract(const Vector &a, const Vector &b, Vector &c)
+__forceinline void VectorSubtract(const Vector &a, const Vector &b, Vector &c)
 {
 	c.x = a.x - b.x;
 	c.y = a.y - b.y;
@@ -249,7 +249,7 @@ inline void Vector::Negate()
 	x = -x; y = -y; z = -z;
 }
 
-inline Vector &Vector::operator+=(const Vector &v)
+__forceinline Vector &Vector::operator+=(const Vector &v)
 {
 	x += v.x; y += v.y; z += v.z;
 	return *this;

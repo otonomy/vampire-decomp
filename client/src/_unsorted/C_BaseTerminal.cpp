@@ -229,3 +229,79 @@ void C_BaseTerminal::vfunc29(char b)
 	}
 }
 // END FUNCTION
+
+// FUNCTION: 0x100c83a0 size=0x11c
+#include "C_BaseTerminal.h"
+#include "engineclient.h"
+class bf_read;
+void sub_10114660(bf_read &msg, int classID);
+int sub_10114690();
+int sub_101146a0();
+char sub_10114680();
+struct CTermParts_100c83a0
+{
+	void sub_100c7f40();
+	void sub_100c7f30();
+	void sub_100c7e60(int x, int y);
+};
+void C_BaseTerminal::ReceiveMessage(int classID, bf_read &msg)
+{
+	sub_10114660(msg, classID);
+	switch (sub_10114690())
+	{
+	case 1:
+		{
+			int dx = sub_101146a0();
+			int dy = sub_101146a0();
+			sub_100c7ec0(dx, dy);
+		}
+		break;
+	case 2:
+		{
+			char *buf = (char *)::operator new(classID + 1);
+			char *p = buf;
+			int c;
+			do
+			{
+				c = sub_10114690();
+				*p++ = c;
+			} while (c);
+			sub_100c7fb0(buf);
+			::operator delete(buf);
+		}
+		break;
+	case 3:
+		sub_100c82e0();
+		break;
+	case 4:
+		sub_100c7f50();
+		break;
+	case 5:
+		((CTermParts_100c83a0 *)this)->sub_100c7f40();
+		break;
+	case 6:
+		((CTermParts_100c83a0 *)this)->sub_100c7f30();
+		break;
+	case 7:
+		{
+			int x = sub_10114690();
+			int y = sub_10114690();
+			((CTermParts_100c83a0 *)this)->sub_100c7e60(x, y);
+		}
+		break;
+	case 8:
+		sub_100c8060(0x7f);
+		m_bE88 = false;
+		engine->vfunc12(this);
+		break;
+	case 9:
+		{
+			char ch = sub_10114680();
+			sub_100c8060(ch);
+			m_bE88 = false;
+			engine->vfunc12(this);
+		}
+		break;
+	}
+}
+// END FUNCTION

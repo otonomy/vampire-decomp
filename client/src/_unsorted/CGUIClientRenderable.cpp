@@ -1,6 +1,36 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10189af0 size=0xeb
+#include "CGUIClientRenderable.h"
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+
+// TARGET: ??0CGUIClientRenderable@@QAE@XZ
+CGUIClientRenderable::CGUIClientRenderable()
+{
+	m_hModelInstance = 0xffff;
+	m_vec14.Init();
+	m_ang20.Init();
+	m_pModel = 0;
+	m_unk08 = 0;
+	m_nSequence = 0;
+	m_unk40 = 0;
+	m_flCycle = 0;
+	m_pStudioHdr = 0;
+	m_unk6c = 0;
+	m_unk70 = 0;
+	m_flPlaybackRate = 1.0f;
+	memset(m_flEncodedController, 0, sizeof(m_flEncodedController));
+	memset(m_flPrevController, 0, sizeof(m_flPrevController));
+	m_unk18c = 0;
+	m_f190 = 0;
+	m_b3c = false;
+	memset(m_unk194, 0, sizeof(m_unk194) + sizeof(m_f1ac));
+}
+// END FUNCTION
+
 // FUNCTION: 0x10189c30 size=0x4
 #include "CGUIClientRenderable.h"
 char * CGUIClientRenderable::vfunc12()
@@ -65,6 +95,42 @@ CGUIClientRenderable::~CGUIClientRenderable()
 	v->a.~PurgeVec();
 	v->b.~PurgeVec();
 	v->c.~PurgeVec();
+}
+// END FUNCTION
+
+// FUNCTION: 0x1018a130 size=0xb6
+#include "CGUIClientRenderable.h"
+#include "StudioHdr.h"
+#include "QAngle.h"
+#include "engineclient.h"
+
+void sub_101094b0(const QAngle &angles, const Vector &position, matrix3x4_t &matrix);	// AngleMatrix(angles, position, matrix)
+
+// TARGET: CGUIClientRenderable::vfunc9
+bool CGUIClientRenderable::vfunc9()
+{
+	m_pStudioHdr = 0;
+	if (m_unk70 == 0)
+		return false;
+
+	StudioHdr *pStudio = modelrender->GetStudiomodel((void *)m_unk70);
+	if (pStudio == 0)
+		return false;
+
+	m_pStudioHdr = pStudio;
+
+	if (m_Bones.Count() != pStudio->m_nBones)
+		m_Bones.SetSize(pStudio->m_nBones);
+
+	if (m_Attachments.Count() != *(int *)((char *)m_pStudioHdr + 0x148))
+	{
+		m_Attachments.SetSize(*(int *)((char *)m_pStudioHdr + 0x148));
+		for (int i = 0; i < m_Attachments.Count(); i++)
+			sub_101094b0(*(QAngle *)vfunc13(), *(Vector *)vfunc12(), m_Attachments[i].m_matrix);
+	}
+
+	m_BoneAccessor.Init(m_pStudioHdr, m_Bones.Base());
+	return true;
 }
 // END FUNCTION
 

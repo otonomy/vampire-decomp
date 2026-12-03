@@ -206,7 +206,7 @@ static inline const char *SafeStr(const char *const &s)
 	return s ? s : "";
 }
 
-void CharEditCharPanel::vfunc3()
+void CharEditCharPanel::Think()
 {
 	if (!engine->IsInGame())
 		return;

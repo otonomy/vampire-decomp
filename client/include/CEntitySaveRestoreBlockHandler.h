@@ -5,6 +5,7 @@
 class CSave;
 class CUnknown101a2c30;
 class CBaseEntity;
+class CRestore;
 
 class CEntitySaveRestoreBlockHandler
 {
@@ -21,6 +22,6 @@ public:
 	virtual void vfunc4();
 	virtual void vfunc5();
 	virtual void vfunc6(void *pRestore);	// "ReadRestoreHeaders": reads the entity table ("ETABLE" records) into the save info
-	virtual void vfunc7();
+	virtual void vfunc7(CRestore *pRestore, int, int);	// "Restore" (0x1012b4f0, ret 0xc; the SDK has (IRestore *, bool createPlayers))
 	virtual void vfunc8();
 };

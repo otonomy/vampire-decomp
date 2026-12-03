@@ -20,6 +20,18 @@ int C_BaseFlex::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c3880 size=0x69
+#include "C_BaseFlex.h"
+// TARGET: ??0C_BaseFlex@@QAE@XZ
+C_BaseFlex::C_BaseFlex()
+{
+	m_iBlink = -1;
+	m_iEyeUpdown = -1;
+	m_iEyeRightleft = -1;
+	m_iEyeAttachment = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c38f0 size=0x1e
 #include "C_BaseFlex.h"
 
@@ -32,57 +44,35 @@ C_BaseFlex *pcd_emit_100c38f0(const C_BaseFlex &other) { return new C_BaseFlex(o
 
 // FUNCTION: 0x100c3910 size=0x98
 #include "C_BaseFlex.h"
-extern "C" __declspec(dllimport) void __cdecl Plat_Free(void *);
-struct FlexVec { void *m_pMemory; int m_allocationCount; int m_growSize; int m_size; void *m_pElements; };
 // TARGET: ??1C_BaseFlex@@UAE@XZ
 C_BaseFlex::~C_BaseFlex()
 {
 	sub_100c40a0();
-	FlexVec *v = (FlexVec *)((char *)this + 0xfb4);
-	v->m_size = 0;
-	if (v->m_growSize != -1) {
-		if (v->m_pMemory) { Plat_Free(v->m_pMemory); v->m_pMemory = 0; }
-		v->m_allocationCount = 0;
-	}
-	v->m_pElements = v->m_pMemory;
-	if (v->m_growSize != -1) {
-		if (v->m_pMemory) { Plat_Free(v->m_pMemory); v->m_pMemory = 0; }
-		v->m_allocationCount = 0;
-	}
 }
 // END FUNCTION
 
 // FUNCTION: 0x100c39b0 size=0x45
 #include "C_BaseFlex.h"
+#include "Vector.h"
 #pragma warning(disable: 4716)
-
-struct Blob200 { int d[0x80]; };
 
 struct FlexView
 {
 	char m_pad0[0xb80];
-	volatile int m_b80;
-	volatile int m_b84;
-	volatile int m_b88;
-	Blob200 m_b8c;
+	Vector m_viewtarget;
+	float m_flexweight[128];
 	char m_pad_d8c[0xd94 - 0xd8c];
-	volatile int m_d94;
-	volatile int m_d98;
-	volatile int m_d9c;
-	Blob200 m_da0;
+	Vector m_prevviewtarget;
+	float m_prevflexweight[128];
 };
 
 int C_BaseFlex::vfunc70()
 {
 	C_BaseAnimatingOverlay::vfunc70();
 	FlexView *v = (FlexView *)this;
-	Blob200 *dst; { if (*(short *)&v == -1) dst = &v->m_da0; else dst = &v->m_da0; }
-	Blob200 *src = (Blob200 *)((char *)dst - 0x214);
-	src = &v->m_b8c;
-	*dst = *src;
-	v->m_d94 = v->m_b80;
-	v->m_d98 = v->m_b84;
-	v->m_d9c = v->m_b88;
+	for (int i = 0; i < 128; i++)
+		v->m_prevflexweight[i] = v->m_flexweight[i];
+	v->m_prevviewtarget = v->m_viewtarget;
 }
 // END FUNCTION
 

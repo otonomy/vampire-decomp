@@ -30,6 +30,17 @@ int C_WeaponRanged_Domination::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10007040 size=0x6d
+#include "C_WeaponRanged_Domination.h"
+#include "StatOwner2.h"
+// TARGET: ??0C_WeaponRanged_Domination@@QAE@XZ
+C_WeaponRanged_Domination::C_WeaponRanged_Domination()
+{
+	m_i978 = 6;
+	m_i99c = g_105f93c0.sub_1015f160("UI_Dom_Targeting");
+}
+// END FUNCTION
+
 // FUNCTION: 0x100070b0 size=0x1e
 #include "C_WeaponRanged_Domination.h"
 

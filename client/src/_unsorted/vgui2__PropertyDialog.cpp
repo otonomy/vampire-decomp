@@ -272,7 +272,7 @@ int vgui2::PropertyDialog::vfunc155()
 #include "vgui2__EditablePanel.h"
 int vgui2::PropertyDialog::vfunc108()
 {
-	EditablePanel *p = dynamic_cast<EditablePanel *>((Panel *)vfunc145());
+	EditablePanel *p = dynamic_cast<EditablePanel *>((Panel *)vfunc147());
 	if (p)
 		return p->vfunc108();
 }

@@ -3,6 +3,7 @@
 // the destructor is slot 20 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "vgui2__Panel.h"
+#include "vgui2__FocusNavGroup.h"
 
 namespace vgui2
 {
@@ -11,7 +12,7 @@ class EditablePanel : public vgui2::Panel
 public:
 	// moved from vgui2::Panel (class-sizes push-down)
 	void *m_p58;
-	union { int m_unk5c[(0x70 - 0x5c) / 4]; char *m_psz5c; struct { int m_unk5c_a; int m_unk60; char m_bTree64; char m_unk65; char m_unk66; char m_unk67; CUtlVectorDel4 *m_pTree68; }; };
+	FocusNavGroup m_NavGroup;	// 0x5c: the SDK's _navGroup
 	int m_i70;
 	int m_i74;
 	int m_unk78;
@@ -42,27 +43,27 @@ public:
 	char m_b0ed;
 	char m_c0ee;
 	char m_c0ef;
-	int m_unk0f0[(0x170 - 0xf0) / 4];
+	int m_unk0f0;
 	EditablePanel(vgui2::Panel *parent, const char *name);
+	EditablePanel(vgui2::Panel *parent, const char *panelName, int hScheme);	// 0x101b46e0
 	virtual ~EditablePanel();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with EditablePanel's own function
 	virtual void vfunc10(int);
 	virtual void vfunc11(int, int);
-	virtual void vfunc14();
-	bool vfunc14(void *kv);
+	bool vfunc14(vgui2::KeyValues *kv);
 	virtual int vfunc15(int);
 	virtual int vfunc17();
 	virtual void vfunc58(int);
 	virtual void vfunc59(int);
-	virtual int vfunc72(int);
+	virtual int vfunc72(unsigned short);	// slot 72: HasHotkey(wchar_t key)
 	virtual void vfunc75(int);
 	virtual void vfunc80();
 	virtual void vfunc97();
 	virtual int vfunc102();
 	virtual void vfunc105(Panel *);
 	// the slots EditablePanel adds to its base's vtable: 107-117, vfuncK at slot K
-	virtual void vfunc107();
+	virtual void vfunc107(int);	// slot 107: LoadControlSettings(const char *resourceName) -> BuildGroup slot 3
 	void sub_101b4d70(int);
 	virtual int vfunc108();
 	virtual int vfunc109();

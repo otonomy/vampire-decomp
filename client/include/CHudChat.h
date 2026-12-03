@@ -46,7 +46,7 @@ public:
 	CHudChat(int a);
 	virtual ~CHudChat();
 	void sub_100f1bb0();
-	void sub_100f1c40();
+	virtual void Think();	// slot 6 of CHudElement and slot 3 of vgui2::Panel: one function
 	virtual void vfunc13(int, int);
 	void sub_100f24b0(int, int, int);
 	void sub_100f2670(const char *name);

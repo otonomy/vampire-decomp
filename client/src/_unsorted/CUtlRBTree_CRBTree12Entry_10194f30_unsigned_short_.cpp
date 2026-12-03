@@ -1,6 +1,23 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x1013d830 size=0xfa
+#include "utlrbtree.h"
+
+struct CRBTree12Entry_10194f30
+{
+	int m_n0;
+};
+
+typedef unsigned short (CUtlRBTree<CRBTree12Entry_10194f30, unsigned short>::*NewNodeFn_1013d830)();
+
+// TARGET: ?NewNode@?$CUtlRBTree@UCRBTree12Entry_10194f30@@G@@QAEGXZ
+NewNodeFn_1013d830 pcd_emit_1013d830()
+{
+	return &CUtlRBTree<CRBTree12Entry_10194f30, unsigned short>::NewNode;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1013d930 size=0x37f
 #include "utlrbtree.h"
 

@@ -132,6 +132,16 @@ void VBarterUI::sub_1016edf0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016eef0 size=0x5
+#include "VBarterUI.h"
+
+// CHudElement's slot 6 and vgui2::Panel's slot 3: VC6 turns the call into a jmp (same this, no arguments)
+void VBarterUI::Think()
+{
+	sub_1016d150();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016ef10 size=0x21
 #include "VBarterUI.h"
 // TARGET: VBarterUI::vfunc9
@@ -139,6 +149,16 @@ bool VBarterUI::vfunc9()
 {
 	return CHudElement::sub_100f05b0() && *(bool *)((char *)this + 0x4d8);
 }
+// END FUNCTION
+
+// FUNCTION: 0x10170c60 size=0x8
+#include "VBarterUI.h"
+
+// The vtable of VBarterUI's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of VBarterUI::Think; VC6 writes it
+// with the class's vtables, which `new` in a function nothing calls emits here
+VBarterUI *pcd_emit_10170c60(const VBarterUI &other) { return new VBarterUI(other); }
+
+// TARGET: ?Think@VBarterUI@@WBA@AEXXZ
 // END FUNCTION
 
 // FUNCTION: 0x10170c90 size=0x7

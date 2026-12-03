@@ -1,6 +1,26 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100cab10 size=0x37
+#include <string.h>
+#include "CCamoMaterialProxy.h"
+#pragma warning (disable:4355)
+// TARGET: ??0CCamoMaterialProxy@@QAE@XZ
+// the SDK's CCamoMaterialProxy constructor (cl_dll/camomaterialproxy.cpp)
+CCamoMaterialProxy::CCamoMaterialProxy() : m_TextureRegen(this)
+{
+	memset( &m_camoImageDataCache, 0,sizeof( m_camoImageDataCache ) );
+	m_pointsInNormalizedBox = NULL;
+	m_pCamoPatternImage = NULL;
+	m_pMaterial = NULL;
+	m_pCamoTextureVar = NULL;
+	m_pCamoPatternTextureVar = NULL;
+	m_pointsInNormalizedBox = NULL;
+	m_pEnt = NULL;
+}
+#pragma warning (default:4355)
+// END FUNCTION
+
 // FUNCTION: 0x100cab60 size=0xc
 #include "CCamoMaterialProxy.h"
 namespace lifted {
@@ -19,7 +39,7 @@ void CCamoMaterialProxy::vfunc2()
 
 // VC6 writes CCamoMaterialProxy's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-CCamoMaterialProxy *pcd_emit_100cab70() { return new CCamoMaterialProxy; }
+CCamoMaterialProxy *pcd_emit_100cab70(const CCamoMaterialProxy &other) { return new CCamoMaterialProxy(other); }
 
 // TARGET: ??_GCCamoMaterialProxy@@UAEPAXI@Z
 // END FUNCTION

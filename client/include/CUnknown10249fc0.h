@@ -1,4 +1,4 @@
-// CUnknown10249fc0: a handle to a CUtlRBTree16 instance (CUtlRBTree<CUnknown10249fc0_Entry, unsigned short>, its sentinel link lives at 0x1088ae24) that keeps a second
+// CUnknown10249fc0: a handle to a CUtlRBTree16 instance (CUtlRBTree<CUnknown10249fc0_Entry, unsigned short>, its sentinel link lives at 0x105e5d8c, guard 0x10680e8d) that keeps a second
 // container at +0x18; real name not yet known.
 #pragma once
 
@@ -24,7 +24,7 @@ public:
 	int sub_1013d6f0(CUnknown10249fc0_Key key);	// stub 0x10002202
 };
 
-class CUnknown10249fc0_Tree : public CUtlRBTree16Of<CUnknown10249fc0_Entry>	// the CUtlRBTree<CUnknown10249fc0_Entry, unsigned short> instance (sentinel 0x1088ae24)
+class CUnknown10249fc0_Tree : public CUtlRBTree16Of<CUnknown10249fc0_Entry>	// the CUtlRBTree<CUnknown10249fc0_Entry, unsigned short> instance (sentinel 0x105e5d8c; Links out of line 0x101397f0)
 {
 public:
 	CUnknown10249fc0_Sub m_sub;	// 0x18

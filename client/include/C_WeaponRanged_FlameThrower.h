@@ -7,6 +7,7 @@ class C_WeaponRanged_FlameThrower : public C_BaseCombatWeapon
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	C_WeaponRanged_FlameThrower();
+	void sub_10027990(struct FlameHit *p);
     // the base slots the game's vtable fills with C_WeaponRanged_FlameThrower's own function
     virtual int vfunc15();
     virtual int vfunc16();

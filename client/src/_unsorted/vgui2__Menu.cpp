@@ -55,15 +55,102 @@ Menu::~Menu()
 
 // FUNCTION: 0x101bf520 size=0x3a
 #include "vgui2__Menu.h"
+
+namespace
+{
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+}
+
 // TARGET: vgui2::Menu::vfunc125
 void vgui2::Menu::vfunc125()
 {
-	for (int i = 0; i < m_i64; i++)
+
+	for (int i = 0; i < ((Dar<vgui2::Panel *> *)&m_i64)->GetCount(); i++)
 	{
-		vgui2::Panel *p = (i >= 0 && i < *(volatile int *)&m_i64) ? ((vgui2::Panel **)m_i6c)[i] : 0;
-		p->vfunc71();
+		(*(Dar<vgui2::Panel *> *)&m_i64)[i]->vfunc71();
 	}
-	m_i64 = 0;
+	((Dar<vgui2::Panel *> *)&m_i64)->RemoveAll();
+}
+// END FUNCTION
+
+// FUNCTION: 0x101bf560 size=0x100
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+extern "C" __declspec(noreturn) void __cdecl exit(int);
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+// vgui's Dar<MenuItem *> _menuItems at +0x64 (count, capacity, data)
+struct MenuItemDar
+{
+	int _count;
+	int _capacity;
+	vgui2::MenuItem **_data;
+
+	void EnsureCapacity(int wantedCapacity)
+	{
+		if (wantedCapacity <= _capacity)
+			return;
+		int newCapacity = _capacity;
+		if (newCapacity == 0)
+			newCapacity = 1;
+		while (newCapacity < wantedCapacity)
+			newCapacity *= 2;
+		vgui2::MenuItem **newData = new vgui2::MenuItem *[newCapacity];
+		if (newData == 0)
+			exit(0);
+		memset(newData, 0, sizeof(vgui2::MenuItem *) * newCapacity);
+		_capacity = newCapacity;
+		for (int i = 0; i < _count; i++)
+			newData[i] = _data[i];
+		delete[] _data;
+		_data = newData;
+	}
+	void AddElement(vgui2::MenuItem *elem)
+	{
+		EnsureCapacity(_count + 1);
+		_data[_count] = elem;
+		_count++;
+	}
+};
+
+// TARGET: vgui2::Menu::vfunc107
+void vgui2::Menu::vfunc107(vgui2::MenuItem *panel)
+{
+	panel->vfunc33((int)this);	// SetParent(this)
+	((MenuItemDar *)((char *)this + 0x64))->AddElement(panel);
+	vfunc57(0, 0);	// InvalidateLayout(false)
+	*((bool *)((char *)this + 0x7c)) = true;	// _recalculateWidth
+	if (vfunc131() != -1)
+		panel->vfunc118(vfunc131());
+	if (panel->sub_101c74f0())
+	{
+		int tall;
+		panel->sub_101c7440(*(int *)((char *)this + 0x88), tall);
+	}
 }
 // END FUNCTION
 
@@ -171,13 +258,13 @@ inline void *operator new(unsigned int, void *p) { return p; }
 
 extern void *sub_101ac650(int);
 
-int vgui2::Menu::vfunc109(int a, int b, int c, int d)
+void vgui2::Menu::vfunc109(int a, int b, int c, int d)
 {
 	void *mem = sub_101ac650(0x104);
 	vgui2::MenuItem *item = mem ? ::new(mem) vgui2::MenuItem((int)this, a, b, 0, 0) : 0;
 	item->vfunc161(c);
 	item->vfunc41(d);
-	return this->vfunc107(item);
+	this->vfunc107(item);
 }
 // END FUNCTION
 
@@ -415,7 +502,7 @@ void *sub_101ac650(unsigned int);
 inline void *operator new(unsigned int, void *p) { return p; }
 
 // TARGET: vgui2::Menu::vfunc121
-int vgui2::Menu::vfunc121(int a1, int a2, int a3, int a4, int a5)
+void vgui2::Menu::vfunc121(int a1, int a2, int a3, int a4, int a5)
 {
     void *mem = sub_101ac650(0x104);
     vgui2::MenuItem *item;
@@ -425,7 +512,7 @@ int vgui2::Menu::vfunc121(int a1, int a2, int a3, int a4, int a5)
         item = 0;
     item->vfunc162(a3);
     item->vfunc41(a4);
-    return vfunc107(item);
+    vfunc107(item);
 }
 // END FUNCTION
 
@@ -448,7 +535,7 @@ void *sub_101ac650(unsigned int);
 inline void *operator new(unsigned int, void *p) { return p; }
 
 // TARGET: vgui2::Menu::vfunc119
-int vgui2::Menu::vfunc119(int a1, int a2, int a3, int a4, int a5)
+void vgui2::Menu::vfunc119(int a1, int a2, int a3, int a4, int a5)
 {
     void *mem = sub_101ac650(0x104);
     vgui2::MenuItem *item;
@@ -458,7 +545,7 @@ int vgui2::Menu::vfunc119(int a1, int a2, int a3, int a4, int a5)
         item = 0;
     item->vfunc161(a3);
     item->vfunc41(a4);
-    return vfunc107(item);
+    vfunc107(item);
 }
 // END FUNCTION
 
@@ -481,6 +568,37 @@ struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void
 int vgui2::Menu::vfunc118(int a0, int a1, int a2)
 {
     return ((lifted::V *)this)->f122(a0, a0, a1, a2);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101bf9e0 size=0x5d
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+
+namespace vgui2
+{
+struct MenuItemList101bf9e0
+{
+	int m_Size;
+	int m_unk;
+	MenuItem **m_pItems;
+	bool IsValidIndex(const int &i) const { return (i >= 0) && (i < m_Size); }
+	MenuItem *Get(const int &i) const { return IsValidIndex(i) ? m_pItems[i] : 0; }
+};
+
+// Menu::UpdateMenuItem(int itemID, const char *itemText, KeyValues *message) (vgui2/controls/Menu.cpp)
+// TARGET: vgui2::Menu::vfunc123
+void Menu::vfunc123(int itemID, const char *itemText, int message)
+{
+	if (itemID >= m_i64)
+		return;
+	MenuItem *menuItem = dynamic_cast<MenuItem *>(((MenuItemList101bf9e0 *)&m_i64)->Get(itemID));
+	if (menuItem)
+	{
+		menuItem->vfunc108(itemText);
+		menuItem->vfunc161(message);
+	}
+}
 }
 // END FUNCTION
 
@@ -765,7 +883,7 @@ struct MenuItemDar
 	vgui2::MenuItem *Get(int i) { if (i < 0 || i >= m_count) return 0; return m_data[i]; }
 };
 
-void vgui2::Menu::vfunc93(int code)
+void vgui2::Menu::vfunc93(unsigned short code)
 {
 	if ( (short)code == 0 )
 		return;
@@ -878,6 +996,29 @@ void vgui2::Menu::vfunc81()
 
 	vfunc43(new vgui2::KeyValues("MenuClose"));
 	vfunc21(0);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101c0500 size=0x8a
+#include "vgui2__Menu.h"
+#include "vgui2__KeyValues.h"
+// TARGET: vgui2::Menu::vfunc21
+int vgui2::Menu::vfunc21(int state)
+{
+	if ((char)vfunc22() && (char)state == 0)
+	{
+		vfunc43(new vgui2::KeyValues("MenuClose"));
+		sub_101c0080(0);
+		sub_101c0990(-1);
+	}
+	else if ((char)state == 1)
+	{
+		vfunc49();
+		vfunc15(0);
+	}
+	int r = Panel::vfunc21(state);
+	*(char *)&m_i74 = 0;
+	return r;
 }
 // END FUNCTION
 

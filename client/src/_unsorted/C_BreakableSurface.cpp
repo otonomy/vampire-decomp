@@ -118,6 +118,17 @@ void C_BreakableSurface::ReceiveMessage(int classID, bf_read &msg)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b7650 size=0x109
+#include "C_BreakableSurface.h"
+
+// TARGET: C_BreakableSurface::C_BreakableSurface
+C_BreakableSurface::C_BreakableSurface()
+{
+	m_vNormal.Init();
+	m_vCorner.Init();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b7760 size=0x1e
 #include "C_BreakableSurface.h"
 
@@ -126,6 +137,14 @@ void C_BreakableSurface::ReceiveMessage(int classID, bf_read &msg)
 C_BreakableSurface *pcd_emit_100b7760(const C_BreakableSurface &other) { return new C_BreakableSurface(other); }
 
 // TARGET: ??_GC_BreakableSurface@@UAEPAXI@Z
+// END FUNCTION
+
+// FUNCTION: 0x100b7780 size=0x117
+#include "C_BreakableSurface.h"
+
+C_BreakableSurface::~C_BreakableSurface()
+{
+}
 // END FUNCTION
 
 // FUNCTION: 0x100b7b00 size=0x12

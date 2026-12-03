@@ -15,6 +15,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc5();
     Vector m_vecOrigin;	// 0x04
     Vector m_vecDirection;	// 0x10
-    int m_unk1c;
+    float m_flForce;	// 0x1c (SDK name)
     int m_fFlags;	// 0x20
 };

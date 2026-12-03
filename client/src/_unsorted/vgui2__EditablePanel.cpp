@@ -1,6 +1,18 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101b4660 size=0x59
+#include "vgui2__EditablePanel.h"
+#include "vgui2__BuildGroup.h"
+
+// TARGET: vgui2::EditablePanel::EditablePanel
+vgui2::EditablePanel::EditablePanel(vgui2::Panel *parent, const char *name) : Panel(parent, name), m_NavGroup(this)
+{
+	m_p58 = new BuildGroup(this, this);
+	sub_101a9920(&m_i70, &m_i74);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b46c0 size=0x1e
 #include "vgui2__EditablePanel.h"
 
@@ -9,6 +21,18 @@
 vgui2::EditablePanel *pcd_emit_101b46c0(const vgui2::EditablePanel &other) { return new vgui2::EditablePanel(other); }
 
 // TARGET: ??_GEditablePanel@vgui2@@UAEPAXI@Z
+// END FUNCTION
+
+// FUNCTION: 0x101b46e0 size=0x5e
+#include "vgui2__EditablePanel.h"
+#include "vgui2__BuildGroup.h"
+
+// TARGET: ??0EditablePanel@vgui2@@QAE@PAVPanel@1@PBDH@Z
+vgui2::EditablePanel::EditablePanel(vgui2::Panel *parent, const char *panelName, int hScheme) : Panel(parent, panelName, hScheme), m_NavGroup(this)
+{
+	m_p58 = new BuildGroup(this, this);
+	sub_101a9920(&m_i70, &m_i74);
+}
 // END FUNCTION
 
 // FUNCTION: 0x101b4740 size=0x32
@@ -147,11 +171,11 @@ int vgui2::EditablePanel::vfunc108()
 // FUNCTION: 0x101b4d70 size=0x8
 #include "vgui2__EditablePanel.h"
 namespace lifted {
-struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual int f3(); };
+struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual int f3(int); };
 }
-void vgui2::EditablePanel::vfunc107()
+void vgui2::EditablePanel::vfunc107(int a)
 {
-    ((lifted::V *)(*(int *)((char *)this + 0x58)))->f3();
+    ((lifted::V *)(*(int *)((char *)this + 0x58)))->f3(a);
 }
 // END FUNCTION
 
@@ -172,9 +196,8 @@ struct EV {
 	virtual vgui2::Panel *f110(vgui2::Panel *, const char *);
 };
 
-bool vgui2::EditablePanel::vfunc14(void *pkv)
+bool vgui2::EditablePanel::vfunc14(vgui2::KeyValues *kv)
 {
-	vgui2::KeyValues *kv = (vgui2::KeyValues *)pkv;
 	if (!strcmp((const char *)kv->vfunc0(), "BuildDialog"))
 	{
 		void *pMem = sub_101ac650(0x234);
@@ -349,8 +372,8 @@ int vgui2::EditablePanel::vfunc17()
 
 // FUNCTION: 0x101b4ff0 size=0x48
 #include "vgui2__EditablePanel.h"
-// TARGET: ?vfunc72@EditablePanel@vgui2@@UAEHH@Z
-int vgui2::EditablePanel::vfunc72(int a)
+// TARGET: ?vfunc72@EditablePanel@vgui2@@UAEHG@Z
+int vgui2::EditablePanel::vfunc72(unsigned short a)
 {
 	for (int i = 0; i < vfunc36(); i++) {
 		int r = vfunc37(i)->vfunc72(a);

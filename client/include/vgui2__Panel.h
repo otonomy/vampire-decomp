@@ -10,6 +10,7 @@ struct ISubAC { virtual void v0(); virtual void v1(int, int); };
 struct CHUDSprite10059620 { void sub_10059620(int, int, int, int); };
 namespace vgui2
 {
+class KeyValues;
 class Panel : public vgui2::IClientPanel
 {
 public:
@@ -30,7 +31,7 @@ public:
 	void sub_101ab2d0();
 	void sub_101aa260(int a, int b);
 	void sub_101a9810(const char *pszName);
-	void *sub_101a95f0(void *parent, const char *name, int value);
+	Panel(Panel *parent, const char *name, int scheme);	// 0x101a95f0
 	void *sub_101a9480(void *parent);
 	void *sub_101a93d0();
 	void sub_101a96a0(int x, int y, int wide, int tall);
@@ -46,7 +47,8 @@ public:
 	void sub_101aa0a0(int);
 	int sub_101a99f0(int);
 	void sub_101aa6f0(int);
-	void sub_101aa720(int);
+	void sub_101aa720(unsigned short);
+	void sub_101aa490(int code);
 	void *sub_101ac830();	// GetScheme: the panel's IScheme
 	int m_unk4[(0x18 - 4) / 4];
 	bool m_b18;
@@ -72,18 +74,18 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc0();
 	virtual void * vfunc1();
 	virtual void vfunc2();
-	virtual void vfunc3();
+	virtual void Think();	// slot 3: OnThink (slot 83), then the layout when visible (slot 22) and it is due (+0x30)
 	virtual void vfunc4();
 	virtual void vfunc5();
 	virtual int vfunc6();
-	virtual int vfunc7(int, int, int);
+	virtual int vfunc7(int, int, bool);	// slot 7: IsWithinTraverse(x, y, traversePopups)
 	virtual int vfunc8(int, int, int, int);
 	virtual int vfunc9(int, int, int, int);
 	virtual void vfunc10(int);
 	virtual void vfunc11(int, int);
 	virtual int vfunc12();
 	virtual void vfunc13(int);
-	virtual void vfunc14();
+	virtual bool vfunc14(vgui2::KeyValues *data);	// RequestInfo (0x101ac540)
 	virtual int vfunc15(int);
 	virtual void vfunc16(void *params, int from);
 	virtual int vfunc17();
@@ -92,7 +94,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual ~Panel();
 	virtual int vfunc21(int);
 	virtual int vfunc22();
-	virtual void vfunc23(void *, void *, void *);
+	virtual void vfunc23(Panel *, void *, float);	// PostMessage(Panel *target, KeyValues *message, float delay) (0x101ac470)
 	virtual void vfunc24(int, int, float);	// PostMessage(target, message, delay)
 	virtual bool vfunc25(int, int);
 	virtual void vfunc26(int *, int *);
@@ -100,11 +102,11 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc28(bool);
 	virtual int vfunc29(int);
 	virtual int vfunc30();
-	virtual int vfunc31();
+	virtual Panel *vfunc31();	// GetParent
 	virtual int vfunc32(int);
 	virtual void vfunc33(int);
 	virtual bool vfunc34(int);
-	virtual void vfunc35();
+	virtual bool vfunc35(vgui2::Panel *);	// HasParent(Panel *) (0x101aa130)
 	virtual int vfunc36();
 	virtual Panel *vfunc37(int);
 	virtual vgui2::Panel *vfunc38(int, bool);
@@ -141,7 +143,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc69();
 	virtual void vfunc70();
 	virtual void vfunc71();
-	virtual int vfunc72(int);
+	virtual int vfunc72(unsigned short);	// slot 72: HasHotkey(wchar_t key)
 	virtual bool vfunc73();
 	virtual int vfunc74(int);
 	virtual void vfunc75(int);
@@ -161,8 +163,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc89(int);
 	virtual void vfunc90(int);
 	virtual void vfunc91(int);
-	virtual void vfunc92();
-	virtual void vfunc93(int);
+	virtual void vfunc92(int);
+	virtual void vfunc93(unsigned short);	// slot 93: OnKeyTyped(wchar_t unichar)
 	virtual void vfunc94(int);
 	virtual void vfunc95();
 	virtual void vfunc96();

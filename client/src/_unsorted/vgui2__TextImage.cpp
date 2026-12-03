@@ -395,6 +395,111 @@ int vgui2::TextImage::vfunc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ba420 size=0x2d5
+#include "vgui2__TextImage.h"
+
+int sub_101ac8d0();	// vgui2::surface()
+
+#define SV(n) virtual void s##n();
+#define SV10(p) SV(p##0) SV(p##1) SV(p##2) SV(p##3) SV(p##4) SV(p##5) SV(p##6) SV(p##7) SV(p##8) SV(p##9)
+struct ISurfaceTextView	// vgui2::ISurface, the two font slots the text code uses
+{
+	SV10(0) SV10(1) SV10(2) SV10(3) SV10(4) SV10(5)
+	SV(60) SV(61) SV(62)
+	virtual int GetFontTall(int font);	// slot 63
+	virtual void GetCharABCwide(int font, int ch, int &a, int &b, int &c);	// slot 64
+};
+
+#define surface() ((ISurfaceTextView *)sub_101ac8d0())
+
+namespace vgui2
+{
+
+
+void TextImage::vfunc34(int *wide, int *tall, const unsigned short *text)
+{
+	*wide = 0;
+	*tall = 0;
+	if (!text)
+		return;
+
+	int maxWide, maxTall;
+	vfunc2((int)&maxWide, (int)&maxTall);
+	int font = vfunc31();
+	int fontTall = surface()->GetFontTall(font);
+	unsigned short ch = text[0];
+	int x = 0;
+	int i = 0;
+	int a, b, c;
+	surface()->GetCharABCwide(font, ch, a, b, c);
+	int charWide = a + b + c;
+	if (!ch)
+		return;
+	int y = fontTall;
+	while (ch)
+	{
+		if (ch == '\r')
+		{
+		}
+		else if (ch == '\n')
+		{
+			x = 0;
+			y += fontTall;
+		}
+		else if (ch == ' ')
+		{
+			ch = text[i + 1];
+			surface()->GetCharABCwide(font, ' ', a, b, c);
+			if (ch && ch != '\n' && ch != '\r')
+			{
+				x += a + b + c;
+				if (x > maxWide)
+				{
+					x = 0;
+					y += fontTall;
+				}
+			}
+		}
+		else
+		{
+			int wordLen = 1;
+			ch = text[i + wordLen];
+			while (ch && ch != '\n' && ch != '\r' && ch != ' ')
+			{
+				int a2, b2, c2;
+				surface()->GetCharABCwide(font, ch, a2, b2, c2);
+				charWide += a2 + b2 + c2;
+				wordLen++;
+				ch = text[i + wordLen];
+			}
+			if (charWide + x > maxWide)
+			{
+				x = 0;
+				y += fontTall;
+			}
+			for (int j = 0; j < wordLen; j++)
+			{
+				ch = ((unsigned short *)m_pText)[i + j];
+				surface()->GetCharABCwide(font, ch, a, b, c);
+				if ((a + b + c + x) > *wide)
+					*wide = a + b + c + x;
+				if (y > *tall)
+					*tall = y;
+				x = a + b + c + x;
+			}
+			wordLen--;
+			i += wordLen;
+		}
+		i++;
+		ch = text[i];
+		surface()->GetCharABCwide(font, ch, a, b, c);
+		charWide = a + b + c;
+	}
+}
+
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ba700 size=0xe9
 #include "vgui2__TextImage.h"
 #include <wchar.h>

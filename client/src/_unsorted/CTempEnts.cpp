@@ -864,6 +864,50 @@ void CTempEnts::vfunc4(const void *pos, int r, int g, int b, int a, int modelInd
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003c880 size=0x121
+#include "engineclient.h"
+#include "CTempEnts.h"
+#include "Vector.h"
+extern "C" __declspec(dllimport) void DevWarning(int, const char *, ...);
+struct TV12 {
+	char pad0[0x7ac]; int flags; float die; float m_flFrameMax;
+	char pad7b8[0x7f0 - 0x7b8]; float m_flSpriteScale; int m_pad7f4; float m_flFrameRate; float m_flFrame;
+	void sub_100a2030(const void *);
+};
+// TARGET: CTempEnts::vfunc12
+C_LocalTempEntity *CTempEnts::vfunc12(const Vector &pos, int spriteIndex, float framerate)
+{
+	if (engine->vfunc41(0) == 0.0)
+		return 0;
+
+	const void *pSprite = modelinfo->GetModel(spriteIndex);
+	if (!spriteIndex || !pSprite || modelinfo->GetModelType(pSprite) != 2)
+	{
+		DevWarning(1, "No Sprite %d!\n", spriteIndex);
+		return 0;
+	}
+
+	int frameCount = modelinfo->GetModelFrameCount(pSprite);
+
+	TV12 *pTemp = (TV12 *)sub_1003cdd0(&pos, (void *)pSprite);
+	if (!pTemp)
+		return 0;
+
+	pTemp->m_flFrameMax = frameCount;
+	pTemp->m_flSpriteScale = 1.0;
+	pTemp->flags |= 0x100;
+	if (framerate == 0)
+		framerate = 10;
+
+	pTemp->m_flFrameRate = framerate;
+	pTemp->die = engine->Time(0) + (float)frameCount / framerate;
+	pTemp->m_flFrame = 0;
+	pTemp->sub_100a2030(&pos);
+
+	return (C_LocalTempEntity *)pTemp;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1003c9b0 size=0x77
 #include "engineclient.h"
 #include "CTempEnts.h"
@@ -881,7 +925,7 @@ struct CV1009f670
 
 
 
-void CTempEnts::vfunc13(C_LocalTempEntity *pEnt, int n)
+void CTempEnts::vfunc13(C_LocalTempEntity *pEnt, float scale)	// Sprite_Smoke
 {
 	if (!pEnt)
 		return;
@@ -900,7 +944,7 @@ void CTempEnts::vfunc13(C_LocalTempEntity *pEnt, int n)
 	pEnt->sub_1009f680(2, f + 20.0f);
 
 	((int *)pEnt)[0x7ac / 4] = 0x200000;
-	pEnt->m_unk7f0 = n;
+	pEnt->m_flSpriteScale = scale;
 }
 // END FUNCTION
 
@@ -1048,7 +1092,7 @@ struct CVAll
 };
 float __stdcall sub_1009f670(int);
 // TARGET: CTempEnts::vfunc10
-void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, int n, int flags)
+void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, float scale, int flags)	// Sprite_Explode
 {
 	if (!pEnt)
 		return;
@@ -1071,7 +1115,7 @@ void CTempEnts::vfunc10(C_LocalTempEntity *pEnt, int n, int flags)
 	((unsigned char *)pEnt)[0x51] = 0xff;
 	((unsigned char *)pEnt)[0x52] = 0xff;
 	e->sub_1009f680(2, sub_1009f670(2) + 10.0f);
-	pEnt->m_unk7f0 = n;
+	pEnt->m_flSpriteScale = scale;
 }
 // END FUNCTION
 

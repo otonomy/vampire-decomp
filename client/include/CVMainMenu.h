@@ -39,6 +39,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int sub_10065db0(int, int, int);
 	void sub_10065950();
 	void sub_10065a00();
+	void sub_100666d0(const char *sample, float volume, int flags);	// enginesound->vfunc10(sample, volume, 100, flags | 0x2800, 0)
+	void sub_10066700(const char *sample);	// enginesound->vfunc10(sample, 1.0f, 100, 4 /*stop*/, 0)
+	void sub_100666a0(float volume, int flags);	// enginesound->vfunc10(this + 0x1d4, volume, 100, flags | 0x2800, 0)
 	void sub_10066af0();
 	CUtlVector<int> m_vec170;
 	int m_n184;
@@ -49,7 +52,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	float m_f2d8;
 	float m_f2dc;
 	float m_f2e0;
-	int m_unk2e4;
+	float m_f2e4;	// current fade volume
 	int m_unk2e8;
 	CUtlVector<int> m_vec2ec;
 	struct CVMenuSub *m_p300;

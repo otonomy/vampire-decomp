@@ -1,6 +1,97 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10168ab0 size=0x1c8
+#include "CNetGraphPanel.h"
+#include "engineclient.h"
+#include <string.h>
+#pragma intrinsic(memset)
+
+int sub_100cd0f0();
+int sub_100cd100();
+int sub_101ac8f0();
+
+struct PanelV21_10168ab0
+{
+	void sub_101a99f0(int);
+};
+
+struct IVGui_10168ab0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual void v16(); virtual void v17();
+	virtual void AddTickSignal(int vpanel, int tick);
+};
+
+struct Color_10168ab0
+{
+	unsigned char r, g, b, a;
+	Color_10168ab0(int _r, int _g, int _b, int _a) { r = _r; g = _g; b = _b; a = _a; }
+};
+
+struct netcolors_t { unsigned char color[3]; unsigned char alpha; };
+
+#define F(T, off) (*(T *)((char *)this + (off)))
+
+// TARGET: ??0CNetGraphPanel@@QAE@PAVPanel@vgui2@@@Z
+CNetGraphPanel::CNetGraphPanel(vgui2::Panel *parent)
+	: vgui2::Panel(parent, "CNetGraphPanel")
+{
+	sub_101a98f0(sub_100cd100(), sub_100cd0f0());
+	sub_101a9890(0, 0);
+	((PanelV21_10168ab0 *)(void *)this)->sub_101a99f0(0);
+	vfunc54(0);
+
+	Color_10168ab0 col(0, 0, 0, 255);
+	F(int, 0x98d0) = 0;
+	vfunc51(*(int *)&col);
+	vfunc63(0);
+	sub_10168da0();
+
+	F(void *, 0x98d4) = cvar->FindVar("cl_updaterate");
+	F(void *, 0x98d8) = cvar->FindVar("cl_cmdrate");
+	F(void *, 0x98dc) = cvar->FindVar("rate");
+
+	memset((char *)this + 0xa0, 0, 3);	// sendcolor
+	memset((char *)this + 0xa3, 0, 3);	// holdcolor
+	memset((char *)this + 0xa6, 255, 3);	// extrap_base_color
+	memset((char *)this + 0xac, 0, 0x2000);
+	memset((char *)this + 0x20ac, 0, 0x3000);
+	memset((char *)this + 0x50ac, 0, 0x4800);
+	F(int, 0x98ac) = 0;
+	F(int, 0x98b0) = 0;
+	F(int, 0x98b4) = 0;
+	F(int, 0x98b8) = 0;
+	int vp = F(int, 4);
+	netcolors_t *netcolors = &F(netcolors_t, 0x98bc);
+	netcolors[0].color[0] = 255;
+	netcolors[0].color[1] = 0;
+	netcolors[0].color[2] = 0;
+	netcolors[0].alpha = 255;
+	netcolors[1].color[0] = 0;
+	netcolors[1].color[1] = 0;
+	netcolors[1].color[2] = 255;
+	netcolors[1].alpha = 255;
+	netcolors[2].color[0] = 240;
+	netcolors[2].color[1] = 127;
+	netcolors[2].color[2] = 63;
+	netcolors[2].alpha = 255;
+	netcolors[3].color[0] = 255;
+	netcolors[3].color[1] = 255;
+	netcolors[3].color[2] = 0;
+	netcolors[3].alpha = 255;
+	netcolors[4].color[0] = 63;
+	netcolors[4].color[1] = 255;
+	netcolors[4].color[2] = 63;
+	netcolors[4].alpha = 150;
+
+	((IVGui_10168ab0 *)(void *)sub_101ac8f0())->AddTickSignal(vp, 100);	// ivgui()->AddTickSignal(GetVPanel(), 100)
+}
+// END FUNCTION
+
 // FUNCTION: 0x10168c80 size=0x1e
 #include "CNetGraphPanel.h"
 

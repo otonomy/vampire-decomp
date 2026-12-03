@@ -24,6 +24,6 @@ public:
 	VHotkeysTail *Tail() { return (VHotkeysTail *)((char *)this + 0x1d40); }
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
 public:
-    virtual void vfunc3();
+    virtual void Think();
     virtual int vfunc102();
 };

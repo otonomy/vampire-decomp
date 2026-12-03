@@ -30,7 +30,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual ~CLightRays();
 	virtual void vfunc1();
 	void sub_100491c0();
-	virtual void vfunc2();
+	virtual void vfunc2(const Vector &origin, const Vector &direction, float fov);	// 0x10049500, ret 0xc; CGodLight::vfunc3 calls it as CLightRays::vfunc2(...)
 
 	CUtlVector<LightRay_t> m_Rays;
 	Vector m_v18;

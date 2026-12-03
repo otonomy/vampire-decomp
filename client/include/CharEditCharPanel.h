@@ -13,7 +13,7 @@ public:
 	static void operator delete(void *pMem) { free(pMem); }
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CharEditCharPanel's own function
-	virtual void vfunc3();
+	virtual void Think();
 	virtual int vfunc21(int);
 	virtual void vfunc78(int);
 	virtual void vfunc87(int);
@@ -23,7 +23,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc119();
 	// the slots CharEditCharPanel adds to its base's vtable: 123-124, vfuncK at slot K
 	virtual void vfunc123();
-	virtual void vfunc124();
+	virtual void vfunc124(const char *pszValue);	// ret 4: the selected value string
 	void sub_10176f80();
 	void sub_101744c0(int);
 	void sub_10177000();

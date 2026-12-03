@@ -27,7 +27,7 @@ public:
 	CGameMovement();	// stores the vftable, sets the hull / view vectors and caches a tuning float (0x10739d08 + 0x3c8) at +0xa8
 	CGameMovement *vfunc0(unsigned int flags);	// slot 0, the scalar deleting destructor (0x1011e1d0), matched under this name
 	virtual void vfunc1(void *pMove, void *pPlayer);	// slot 1 "ProcessMovement": stores the arguments at +8 / +4, picks the frame time from the global at 0x109ef04c, runs slot 5 and sub_1011f6e0, and restores the global time step (+0x10 of 0x1070b228)
-	virtual float *vfunc2(char flag, int unused);	// returns the sub-object at +0x2c when flag is set, else the one at +0x14
+	virtual float *vfunc2(char flag, char unused);	// returns the sub-object at +0x2c when flag is set, else the one at +0x14
 	virtual float *slot3(char bDucked, char b1edc);	// slot 3 (+0xc): the hull maxs view (0x101200c0 calls it with the two flag bytes at +0x1edd / +0x1edc of the move data)
 	virtual float *slot4(int which, char flag);	// slot 4 (stub 0x10011c52 -> 0x1011e390): the hull view offsets; `which` picks ducked / standing
 	virtual void vfunc5();
@@ -75,10 +75,14 @@ public:
 	float *sub_100e6ef0();
 	void sub_100ee140(CMoveTrace_t &pm, Vector &move);	// "PerformFlyCollisionResolution"
 	CMoveTrace_t sub_100eb9d0(Vector &push);	// "PushEntity": returns the trace
+	bool sub_100e7850();
 	void sub_100e73c0();	// "UpdateStepSound": step sound timer (player +0x1994), surface from m_pSurface9c or the ladder / wade / water props, volume from the texture type (m_bA4) and the convar 0x104cf7cc, then slot 16
 	void sub_100ec660(C_BaseEntity *pNew);
 	void sub_100e85b0();
 	void sub_100e7a20();	// "CGameMovement::CheckParameters"
+	char sub_100e6ea0(int type);	// CheckInterval (0x100e6ea0: mov al,1; ret 4)
+	int sub_100ebf70();	// CheckStuck (0x100ebf70), nonzero when stuck
+	void sub_100ee370();	// 0x100ee370, the move-type 5/6 worker
 	float sub_100e7870();	// the constraint speed factor: 1.0f unless the origin lies outside the inner constraint sphere and the wish velocity points away from its center
 		// "CGameMovement::CheckVelocity" (this in ecx, no args): skipped for move types 2 / 9; clamps the player's move speed (m_flMaxSpeed +0x38, client max +0x3c), scales the forward / side / up moves (+0x2c/+0x30/+0x34) by speed/|move| when they exceed it, applies the surface factor; the view-punch block (m_fFlags24 & 0x20000, not bit 2, once per m_bDc +0xdc) saves +0x58/+0x5c/+0x60, calls slot 6(QAngle, Vector +0x40, two tuning floats) and scales the moves; zeroes the moves for flags 0x20 / 8 or when the moved entity is dead; then the view offset: restores the saved vector, else (* (this+8))->slot94 checks 2/9 and slot 6 builds the eye offset with the global objects 0x109eee54 / 0x109ef31c, and the pitch at +0x5c is corrected by -360.0f when above 180.0f
 	Vector m_vecView;	// 0x5c
@@ -129,6 +133,7 @@ public:
 	bool sub_100ec450();	// "CGameMovement::CheckWater"
 	void sub_100e8660();	// WaterMove (called by vfunc12)
 	void sub_100e8f10();	// Friction (called by vfunc12)
+	void sub_100e70b0();	// CategorizeGroundSurface
 	void sub_100ecb40();	// CheckFalling (called by vfunc12)
 	float sub_100ee750();	// the view-offset blend duration (vfunc12 divides the time left by it)
 		// "CGameMovement::AirAccelerate": unless the object at +8 is dead (+0x2068) or in a water jump (+0x2314), adds up to min(frametime * surface friction (+0xa0) * wishspeed * accel, min(wishspeed, 30.0f) - velocity . wishdir) along wishdir to the velocity (+0x40 of the object at +4) and to the wish velocity (+0x80)

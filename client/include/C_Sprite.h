@@ -14,7 +14,7 @@ class C_Sprite : public C_BaseEntity, public C_SpriteMembers14, public C_SpriteR
 {
 public:
 	__forceinline C_Sprite() {}
-	void sub_10136310(const char *name, int a);
+	void sub_10136310(const char *name, const Vector &origin);	// SpriteInit
 	virtual void GetRenderBounds(Vector &vecMins, Vector &vecMaxs);	// IClientRenderable slot 18
 	virtual int vfunc16();
 	virtual int vfunc17();
@@ -25,6 +25,7 @@ public:
 	virtual float vfunc121_slot();
 	virtual int vfunc122();
 	virtual void vfunc19();
+	virtual void vfunc21();	// OnRestore (0x10136220)
 	void sub_10136580(int, int);
 	void sub_101365a0(float, int);
 	void sub_101365d0();

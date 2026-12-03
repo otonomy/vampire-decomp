@@ -39,7 +39,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc29(int);
 	virtual void vfunc30();
 	virtual void vfunc31();
-	virtual void vfunc32();
+	virtual void vfunc32(bool bFlag);	// ClientModeHLNormal 0x100297c0: ret 4
 	virtual int vfunc33(int);
 	virtual int vfunc34();
 	virtual void vfunc35();

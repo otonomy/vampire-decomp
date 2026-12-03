@@ -49,6 +49,13 @@ public:
 
 	unsigned int sub_1013c7d0(int numbits);
 
+	int ReadOneBitNoCheck()	// 0x100885e0 where the inline budget declines it
+	{
+		int value = ((unsigned char *)m_pData)[m_iCurBit >> 3] & (1 << (m_iCurBit & 7));
+		++m_iCurBit;
+		return value != 0;
+	}
+
 	int ReadOneBit()
 	{
 		if ((m_iCurBit + 1) > m_nDataBits)
@@ -86,5 +93,7 @@ public:
 	bool sub_10088880(int iBit);	// "Seek" (stub 0x1001477c): sets the current bit; out of range (negative or past the end) sets the overflow flag, parks at the end and answers false
 	void sub_100888b0(int iStart, int nBits);	// removes nBits bits at iStart: the bits behind them are moved down through a bf_write at iStart, then the size shrinks by nBits and the position goes back to iStart
 	int sub_100885e0();	// the unchecked single bit read (stub 0x10013791), called by the checked reads of ReadBitVec3Normal
+	int sub_10088650();	// "ReadChar": ReadSBitLong(8)
+	bool sub_100887a0(char *pStr, int maxLen, bool bLine, int *pOutNumChars);	// "ReadString"
 	void sub_100884f0(Vector &fa);	// "ReadBitVec3Normal": x / y flag bits, ReadBitNormal for each set one (else 0), the z sign bit, z = sqrt(1 - x*x - y*y) (0 when the sum reaches 1), negated by the sign bit
 };

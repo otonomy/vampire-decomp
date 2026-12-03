@@ -1,6 +1,80 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x1012b4f0 size=0xd1
+// needs header_patch.md (vfunc7(CRestore *, int, int))
+#include "CEntitySaveRestoreBlockHandler.h"
+#include "CRestore.h"
+#include "C_BaseEntity.h"
+#include "CHandle.h"
+#include "ehandle.h"
+#include "CClientEntityList.h"
+
+struct entitytable_t
+{
+	char m_pad00[0xc];
+	int restoreentityindex;	// +0x0c
+	int m_hEnt;	// +0x10
+	int location;	// +0x14
+	char m_pad18[0x18];
+};
+
+struct CGameSaveRestoreInfo
+{
+	char m_pad0[0x1318];
+	int m_nEntities;
+	entitytable_t *m_pEntityTable;
+	int NumEntities() { return m_nEntities; }
+	entitytable_t *GetEntityInfo(int i) { return &m_pEntityTable[i]; }
+};
+
+// the SDK's CEntitySaveRestoreBlockHandler helpers (members there; this is not used)
+static inline bool DoRestoreEntity(C_BaseEntity *pEntity, CRestore *pRestore)
+{
+	CHandle<C_BaseEntity> hEntity;
+	hEntity.Set((IHandleEntity *)pEntity);
+	pEntity->vfunc36((int)pRestore);
+	return hEntity.Get() != 0;
+}
+static inline int RestoreEntity(C_BaseEntity *pEntity, CRestore *pRestore, entitytable_t *pEntInfo)
+{
+	if (!DoRestoreEntity(pEntity, pRestore))
+		return 0;
+	return 0;
+}
+static inline void AddRestoredEntity(C_BaseEntity *pEntity)
+{
+	pEntity->vfunc33();
+}
+
+// TARGET: CEntitySaveRestoreBlockHandler::vfunc7
+void CEntitySaveRestoreBlockHandler::vfunc7(CRestore *pRestore, int a2, int a3)
+{
+	entitytable_t *pEntInfo;
+	C_BaseEntity *pent;
+
+	CGameSaveRestoreInfo *pSaveData = (CGameSaveRestoreInfo *)pRestore->vfunc33();
+
+	int i;
+	for (i = 0; i < pSaveData->NumEntities(); i++)
+	{
+		pEntInfo = pSaveData->GetEntityInfo(i);
+		if (pEntInfo->restoreentityindex >= 0)
+		{
+			pent = ClientEntityList().sub_100d0cf0(pEntInfo->restoreentityindex);
+			pRestore->vfunc1(pEntInfo->location);
+			if (pent)
+			{
+				if (RestoreEntity(pent, pRestore, pEntInfo) >= 0)
+				{
+					AddRestoredEntity(pent);
+				}
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1012b5f0 size=0x6
 #include "CEntitySaveRestoreBlockHandler.h"
 namespace lifted {

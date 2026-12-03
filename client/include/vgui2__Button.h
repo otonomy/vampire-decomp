@@ -27,7 +27,6 @@ public:
 	void sub_101b4100(int);
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with Button's own function
-	virtual void vfunc14();
 	bool vfunc14(vgui2::KeyValues *data);
 	virtual int vfunc74(int);
 	virtual void vfunc75(int);

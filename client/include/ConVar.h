@@ -52,6 +52,7 @@ public:
 	void sub_100dfa90(int nValue);	// slot 4's implementation as called directly with an integer ("ConVar::SetValue( int )", stub 0x1000c5cc)
 
 	const char *GetString() { const char *psz = ""; if (!m_pParent->vfunc1()) { if (m_nFlags & 0x1000) return "FCVAR_NEVER_AS_STRING"; if (m_pParent->m_pszString) psz = m_pParent->m_pszString; } return psz; }
+	int sub_10005de0();	// GetInt's out-of-line copy
 	int GetInt() { return m_pParent->vfunc1() ? 0 : m_pParent->m_nValue; }
 	bool GetBool() { return GetInt() != 0; }
 	float GetFloat() { return m_pParent->vfunc1() ? 0.0f : m_pParent->m_fValue; }

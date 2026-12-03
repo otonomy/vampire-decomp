@@ -76,7 +76,7 @@ int CGameMovement::vfunc14(int type)
 
 // FUNCTION: 0x100e6eb0 size=0x11
 #include "CGameMovement.h"
-float * CGameMovement::vfunc2(char a0, int a1)
+float * CGameMovement::vfunc2(char a0, char a1)
 {
     if (a0 != 0) {
         return (float *)((char *)this + 0x2c);
@@ -393,7 +393,6 @@ void CGameMovement::vfunc10(Vector &wishdir, float wishspeed, float accel)
 // END FUNCTION
 
 // FUNCTION: 0x100e9710 size=0x724
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CBaseEntityList.h"
 #include "CGameMovement.h"
 #include "CGameMovementViews.h"
@@ -455,16 +454,18 @@ void CGameMovement::vfunc11()
 {
 	int i;
 	Vector wishvel;
+	float spd;
 	float fmove, smove;
 	Vector wishdir;
 	float wishspeed;
 	Vector dest;
+	Vector original, originalvel;
+	Vector down, downvel;
+	float downdist, updist;
 	CGameTrace pm;
 	Vector forward, right, up;
-	Vector original, originalvel, down, downvel;
-	sub_101090a0(*(QAngle *)&PLAYER->m_vec58, &forward, &right, &up);
 
-	float downdist, updist;
+	sub_101090a0(*(QAngle *)&PLAYER->m_vec58, &forward, &right, &up);
 
 	CUnknown100e9e40 oldground;
 	oldground.sub_100e9e40((int)((CMoveDataView *)m_pMove)->g104());
@@ -493,7 +494,9 @@ void CGameMovement::vfunc11()
 		VectorNormalize(right);
 	}
 
-	i = 0; while (i < 2) { wishvel[i] = fmove * forward[i] + right[i] * smove; i = 1 + i; }
+	for (i = 0; i < 2; i++)
+		wishvel[i] = forward[i] * fmove + right[i] * smove;
+
 	wishvel[2] = 0;
 
 	VectorCopy(wishvel, wishdir);
@@ -505,8 +508,8 @@ void CGameMovement::vfunc11()
 		wishspeed = PLAYER->m_flMaxSpeed;
 	}
 
-	PLAYER->m_vecVelocity[2] = 0;
-	if (pcd_stage(PLAYER->m_bD0))
+	PLAYER->m_vecVelocity.z = 0;
+	if (PLAYER->m_bD0)
 	{
 		PLAYER->m_vecVelocity = wishvel;
 	}
@@ -514,23 +517,25 @@ void CGameMovement::vfunc11()
 	{
 		vfunc10(wishdir, wishspeed, g_104dfc98.GetFloat());
 	}
-	PLAYER->m_vecVelocity[2] = 0;
+	PLAYER->m_vecVelocity.z = 0;
 
 	VectorAdd(PLAYER->m_vecVelocity, MOVE->m_vecBaseVelocity, PLAYER->m_vecVelocity);
 
-	if (PLAYER->m_vecVelocity.Length() < 1.0f)
+	spd = VectorLength(PLAYER->m_vecVelocity);
+
+	if (spd < 1.0f)
 	{
 		PLAYER->m_vecVelocity.Init();
 		return;
 	}
 
 	dest[0] = PLAYER->m_vecOrigin[0] + PLAYER->m_vecVelocity[0] * gpGlobals->frametime;
-	dest[1] = PLAYER->m_vecOrigin[1] + gpGlobals->frametime * PLAYER->m_vecVelocity[1];
+	dest[1] = PLAYER->m_vecOrigin[1] + PLAYER->m_vecVelocity[1] * gpGlobals->frametime;
 	dest[2] = PLAYER->m_vecOrigin[2];
 
 	TracePlayerBBox(this, PLAYER->m_vecOrigin, dest, 0x201400b, 6, pm);
 
-	PLAYER->m_vec80 += (wishdir * wishspeed);
+	PLAYER->m_vec80 += wishdir * wishspeed;
 
 	if (pm.m_fraction == 1)
 	{
@@ -538,8 +543,13 @@ void CGameMovement::vfunc11()
 		return;
 	}
 
-	if (0 == ((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&oldground.m_Index) && MOVE->m_nWaterLevel == 0)
-		return; else { if (!(MOVE->m_flWaterJumpTime)) { VectorCopy(PLAYER->m_vecOrigin, original);
+	if (((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&oldground.m_Index) == 0 && MOVE->m_nWaterLevel == 0)
+		return;
+
+	if (MOVE->m_flWaterJumpTime)
+		return;
+
+	VectorCopy(PLAYER->m_vecOrigin, original);
 	VectorCopy(PLAYER->m_vecVelocity, originalvel);
 
 	slot19((int)&dest, (int)&pm);
@@ -552,12 +562,14 @@ void CGameMovement::vfunc11()
 
 	VectorCopy(PLAYER->m_vecOrigin, dest);
 	if (MOVE->m_bAllowAutoMovement)
-		dest[2] = MOVE->m_flStepSize + dest[2];
+		dest[2] += MOVE->m_flStepSize;
 
 	TracePlayerBBox(this, PLAYER->m_vecOrigin, dest, 0x201400b, 6, pm);
 
 	if (!pm.m_startsolid && !pm.m_allsolid)
+	{
 		VectorCopy(*(Vector *)pm.m_endpos, PLAYER->m_vecOrigin);
+	}
 
 	slot19(0, 0);
 
@@ -567,18 +579,20 @@ void CGameMovement::vfunc11()
 
 	TracePlayerBBox(this, PLAYER->m_vecOrigin, dest, 0x201400b, 6, pm);
 
-	if (0.7 > pm.m_planeNormal[2])
+	if (pm.m_planeNormal[2] < 0.7)
 		goto usedown;
 
 	if (!pm.m_startsolid && !pm.m_allsolid)
+	{
 		VectorCopy(*(Vector *)pm.m_endpos, PLAYER->m_vecOrigin);
+	}
 
 	VectorCopy(PLAYER->m_vecOrigin, up);
 
 	downdist = (down[0] - original[0]) * (down[0] - original[0])
 		+ (down[1] - original[1]) * (down[1] - original[1]);
-	updist = ((up[1] - original[1]) * (up[1] - original[1]))
-		+ ((up[0] - original[0]) * (up[0] - original[0]));
+	updist = (up[0] - original[0]) * (up[0] - original[0])
+		+ (up[1] - original[1]) * (up[1] - original[1]);
 
 	if (downdist > updist)
 	{
@@ -589,9 +603,147 @@ usedown:
 	else
 		PLAYER->m_vecVelocity[2] = downvel[2];
 
-	float stepDist; stepDist = PLAYER->m_vecOrigin.z - original.z;
+	float stepDist = PLAYER->m_vecOrigin.z - original.z;
 	if (stepDist > 0)
-		PLAYER->m_fl007C = stepDist + PLAYER->m_fl007C; } }
+	{
+		PLAYER->m_fl007C += stepDist;
+	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x100e9ea0 size=0x3a1
+#include "CGameMovement.h"
+#include "C_BaseEntity.h"
+#include "CGlobalVarsBase.h"
+
+struct GMMoveData
+{
+    char m_pad0[0x24];
+    int m_nButtons;	// 0x24
+    int m_nOldButtons;	// 0x28
+    char m_pad2c[0x40 - 0x2c];
+    Vector m_vecVelocity;	// 0x40
+    char m_pad4c[0xbc - 0x4c];
+    float m_flBC;	// 0xbc
+    int m_nC0;	// 0xc0
+};
+
+struct GMPlayer
+{
+    char m_pad0[0x90];
+    int m_nWaterLevel;	// 0x90
+    char m_pad94[0x148 - 0x94];
+    Vector m_vecViewOffset;	// 0x148
+    Vector m_vecBaseVelocity;	// 0x154
+    char m_pad160[0x16f8 - 0x160];
+    bool m_b16f8;	// 0x16f8
+    bool m_b16f9;	// 0x16f9
+    char m_pad16fa[0x199c - 0x16fa];
+    float m_flWaterJumpTime;	// 0x199c
+};
+
+inline void VectorLerpI(const Vector& src1, const Vector& src2, vec_t t, Vector& dest )
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+#define MV ((GMMoveData *)m_pPlayer)
+#define PL ((GMPlayer *)m_pMove)
+#define PLENT ((C_BaseEntity *)m_pMove)
+
+void CGameMovement::vfunc12()
+{
+    if (!sub_100ec450())
+        sub_100e8170();
+
+    if (PL->m_flWaterJumpTime)
+    {
+        sub_100e85b0();
+        slot19(0, 0);
+        sub_100ec450();
+        return;
+    }
+
+    if (PL->m_nWaterLevel >= 2)
+    {
+        if (PL->m_nWaterLevel == 2)
+            sub_100e8210();
+        if (PL->m_nWaterLevel >= 3)
+            sub_100ec660(0);
+
+        if (MV->m_vecVelocity.z < 0 && PL->m_flWaterJumpTime)
+            PL->m_flWaterJumpTime = 0;
+
+        if (MV->m_nButtons & 2)
+            slot17();
+        else
+            MV->m_nOldButtons &= ~2;
+
+        sub_100e8660();
+        VectorSubtract(MV->m_vecVelocity, PL->m_vecBaseVelocity, MV->m_vecVelocity);
+        vfunc22();
+        if (PLENT->vfunc104())
+            MV->m_vecVelocity.z = 0;
+    }
+    else
+    {
+        if (MV->m_nButtons & 2)
+            slot17();
+        else
+            MV->m_nOldButtons &= ~2;
+
+        if (PLENT->vfunc104())
+        {
+            MV->m_vecVelocity.z = 0;
+            sub_100e8f10();
+        }
+
+        sub_100eb7a0();
+
+        if (PLENT->vfunc104())
+            vfunc11();
+        else
+            vfunc8();
+
+        vfunc22();
+        VectorSubtract(MV->m_vecVelocity, PL->m_vecBaseVelocity, MV->m_vecVelocity);
+        sub_100eb7a0();
+
+        if (!sub_100ec450())
+            sub_100e9390();
+
+        if (PLENT->vfunc104())
+            MV->m_vecVelocity.z = 0;
+
+        sub_100ecb40();
+    }
+
+    if (!PLENT->vfunc104() && !(PLENT->sub_100a2450() & 2))
+    {
+        if (MV->m_nC0 >= 8)
+        {
+            float flDuration = sub_100ee750();
+            float t = (MV->m_flBC - gpGlobals->curtime) / flDuration;
+            if (t > 0)
+            {
+                Vector a = *(Vector *)slot4(1, PL->m_b16f8);
+                Vector b = *(Vector *)slot4(0, PL->m_b16f8);
+                if (MV->m_nC0 == 8)
+                    a = 0.5f * (a + b);
+                Vector v;
+                VectorLerpI(b, a, t, v);
+                PL->m_vecViewOffset = v;
+            }
+        }
+        else if (!PL->m_b16f9)
+        {
+            PL->m_vecViewOffset = *(Vector *)slot4(0, PL->m_b16f8);
+        }
+    }
+
+    if ((m_field0c == 0 && PL->m_nWaterLevel != 0) || (m_field0c != 0 && PL->m_nWaterLevel == 0))
+        sub_100ea590();
 }
 // END FUNCTION
 
@@ -629,7 +781,6 @@ void CGameMovement::vfunc18()
 // END FUNCTION
 
 // FUNCTION: 0x100eaaf0 size=0x65b
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CGameMovement.h"
 #include "CGameMovementViews.h"
 #include "IClientCollideable.h"
@@ -670,14 +821,10 @@ static inline void TracePlayerBBox_100eaaf0(CGameMovement *gm, const Vector &sta
 	sub_100e7380((int)&ray, 0x201400b, (int)((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&((CMovePlayerView *)gm->m_pPlayer)->m_hRef), 6, (int)&pm);
 }
 
-static inline float DotF_100eaaf0(const float *v1, const float *v2)
-{
-	return v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
-}
 
 int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 {
-	int bumpcount;
+	int bumpcount, numbumps;
 	Vector dir;
 	float d;
 	int numplanes;
@@ -688,18 +835,21 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 	CGameTrace pm;
 	Vector end;
 	float time_left, allFraction;
-	long blocked = 0;
+	int blocked;
+
+	numbumps = 4;
+	blocked = 0;
 	numplanes = 0;
 
 	VectorCopy(PLAYER->m_vecVelocity, original_velocity);
-	allFraction = 0;
-
 	VectorCopy(PLAYER->m_vecVelocity, primal_velocity);
+
+	allFraction = 0;
 	time_left = gpGlobals->frametime;
 
 	new_velocity.Init();
 
-	for (bumpcount = 0; bumpcount < 4; bumpcount++)
+	for (bumpcount = 0; bumpcount < numbumps; bumpcount++)
 	{
 		if (PLAYER->m_vecVelocity.Length() == 0.0)
 			break;
@@ -714,24 +864,28 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 				pm.m_fractionleftsolid = pFirstTrace->m_fractionleftsolid;
 				pm.m_surfaceName = pFirstTrace->m_surfaceName;
 				*(int *)&pm.m_surfaceProps = *(int *)&pFirstTrace->m_surfaceProps;
-				int t0 = pFirstTrace->m_hitgroup; pm.m_hitgroup = t0;
+				pm.m_hitgroup = pFirstTrace->m_hitgroup;
 				pm.m_physicsbone = pFirstTrace->m_physicsbone;
 				pm.m_pEnt = pFirstTrace->m_pEnt;
-				int t1; t1 = pFirstTrace->m_hitbox; pm.m_hitbox = t1;
+				pm.m_hitbox = pFirstTrace->m_hitbox;
 			}
 			else
 				TracePlayerBBox_100eaaf0(this, PLAYER->m_vecOrigin, end, pm);
 		}
 		else
+		{
 			TracePlayerBBox_100eaaf0(this, PLAYER->m_vecOrigin, end, pm);
+		}
 
-		allFraction = allFraction + pm.m_fraction;
+		allFraction += pm.m_fraction;
 
 		if (pm.m_allsolid)
 		{
 			VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
 			return 4;
-		} else { if (pm.m_fraction > 0)
+		}
+
+		if (pm.m_fraction > 0)
 		{
 			VectorCopy(*(Vector *)pm.m_endpos, PLAYER->m_vecOrigin);
 			VectorCopy(PLAYER->m_vecVelocity, original_velocity);
@@ -739,16 +893,22 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 		}
 
 		if (pm.m_fraction == 1)
+		{
 			break;
+		}
 
 		g_104df784->vfunc2(&pm, &PLAYER->m_vecVelocity);
 
 		if (pm.m_planeNormal[2] > 0.7)
+		{
 			blocked |= 1;
+		}
 		if (!pm.m_planeNormal[2])
+		{
 			blocked |= 2;
+		}
 
-		time_left = time_left - (time_left * pm.m_fraction);
+		time_left -= time_left * pm.m_fraction;
 
 		if (numplanes >= 5)
 		{
@@ -756,29 +916,37 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 			break;
 		}
 
-		VectorCopy(*(Vector *)pm.m_planeNormal, *(planes + numplanes));
+		VectorCopy(*(Vector *)pm.m_planeNormal, planes[numplanes]);
 		numplanes++;
 
-		if (1 == numplanes && COLL->GetSolid() == 3 && 0 == MOVEDATA->g104())
+		if (numplanes == 1 && COLL->GetSolid() == 3 && MOVEDATA->g104() == 0)
 		{
 			if (planes[0][2] > 0.7)
+			{
 				sub_100ebb50(original_velocity, planes[0], new_velocity, 1);
+			}
 			else
-				sub_100ebb50(original_velocity, planes[0], new_velocity, 1.0 + (1 - m_fieldA0) * g_104df980.GetFloat());
+			{
+				sub_100ebb50(original_velocity, planes[0], new_velocity, 1.0 + g_104df980.GetFloat() * (1 - m_fieldA0));
+			}
 
-			VectorCopy(new_velocity, PLAYER->m_vecVelocity);
-			VectorCopy(pcd_stage(new_velocity), original_velocity);
+			PLAYER->m_vecVelocity = new_velocity;
+			original_velocity = new_velocity;
 		}
 		else
 		{
-			i = 0; while (i < numplanes) { sub_100ebb50(original_velocity, planes[i], PLAYER->m_vecVelocity, 1);
-				j = 0; while (j < numplanes) { if (j != i)
+			for (i = 0; i < numplanes; i++)
+			{
+				sub_100ebb50(original_velocity, planes[i], PLAYER->m_vecVelocity, 1);
+				for (j = 0; j < numplanes; j++)
+					if (j != i)
 					{
-						if (DotF_100eaaf0(&PLAYER->m_vecVelocity.x, &planes[j].x) < 0.0f)
+						if (DotProduct(PLAYER->m_vecVelocity, planes[j]) < 0)
 							break;
-					} j++; }
+					}
 				if (j == numplanes)
-					break; i = i + 1; }
+					break;
+			}
 
 			if (i != numplanes)
 			{
@@ -786,7 +954,7 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 			}
 			else
 			{
-				if (2 != numplanes)
+				if (numplanes != 2)
 				{
 					VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
 					break;
@@ -798,16 +966,18 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 			}
 
 			d = PLAYER->m_vecVelocity.Dot(primal_velocity);
-			if (d <= 0.0f)
+			if (d <= 0)
 			{
 				VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
 				break;
 			}
-		} }
+		}
 	}
 
 	if (allFraction == 0)
+	{
 		VectorCopy(g_104d4970, PLAYER->m_vecVelocity);
+	}
 
 	return blocked;
 }
@@ -1014,6 +1184,200 @@ float CGameMovement::vfunc6(const QAngle &angles, const Vector &vec, float scale
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ec700 size=0x3e1
+#include <math.h>
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CGameTrace.h"
+#include "Ray_t.h"
+#include "CVProfile.h"
+#include "CUnknown100290c0.h"
+#include "CUnknown10739d08.h"
+#include "CBaseEntityList.h"
+#include "engineclient.h"
+
+extern "C" __declspec(dllimport) CVProfile g_VProfCurrentProfile;
+extern CUnknown10739d08 g_105e8120;
+
+typedef void (CVProfile::*EnterScopeFn)(const char *pszName, int detailLevel, const char *pBudgetGroupName, bool bAssertAccounted);
+typedef void (CVProfile::*ExitScopeFn)();
+extern EnterScopeFn g_101e3134;
+extern ExitScopeFn g_101e3130;
+
+struct CUnknown1004b5c0
+{
+    void *m_vt;
+    int m_a;
+    int m_b;
+    void *sub_1004b5c0(int, int);
+};
+
+struct IMoveHelperC
+{
+    virtual void vfunc0();
+    virtual void vfunc1();
+    virtual void vfunc2(CGameTrace *pTrace, Vector *pVelocity);
+};
+extern IMoveHelperC *g_104df784;
+
+struct CGMEntSubView
+{
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual unsigned int vfunc7();
+    virtual int vfunc8();
+};
+
+#define CGV(n) virtual void c##n();
+#define CGV10(p) CGV(p##0) CGV(p##1) CGV(p##2) CGV(p##3) CGV(p##4) CGV(p##5) CGV(p##6) CGV(p##7) CGV(p##8) CGV(p##9)
+struct CGMEntView
+{
+    CGV10(0) CGV10(1) CGV10(2) CGV10(3) CGV10(4) CGV10(5) CGV10(6) CGV10(7) CGV10(8) CGV10(9)
+    CGV(100) CGV(101) CGV(102) CGV(103)
+    virtual C_BaseEntity *GetGroundEntity();
+    CGV(105) CGV(106) CGV(107) CGV(108) CGV(109)
+    CGV10(11) CGV10(12) CGV10(13) CGV10(14)
+    CGV(150) CGV(151) CGV(152)
+    virtual bool vfunc153();
+    int m_unk4;
+    int m_unk8;
+    CGMEntSubView m_sub;
+};
+#define PLAYERV ((CGMEntView *)m_pMove)
+#define MV ((CMovePlayerView *)m_pPlayer)
+
+void sub_100e7380(int pRay, int fMask, int pIgnore, int group, int pTrace);
+
+namespace block_100ec700 {
+#pragma auto_inline(off)
+struct Ray_tViewH { Vector m_Start; Vector m_Delta; Vector m_StartOffset; Vector m_Extents; bool m_IsRay; bool m_IsSwept; char m_b32; char m_b33; float m_f34; };
+struct RayHull : Ray_t { void sub_100e91e0(const Vector &start, const float *pEnd, const float *pMins, const float *pMaxs, char a, char b); };
+void RayHull::sub_100e91e0(const Vector &start, const float *pEnd, const float *pMins, const float *pMaxs, char a, char b)
+{
+	const Vector &end = *(const Vector *)pEnd;
+	Ray_tViewH *r = (Ray_tViewH *)this;
+	const Vector &mins = *(const Vector *)pMins;
+	const Vector &maxs = *(const Vector *)pMaxs;
+	VectorSubtract(end, start, r->m_Delta);
+	r->m_IsSwept = (r->m_Delta.LengthSqr() != 0.0f);
+	VectorSubtract(maxs, mins, r->m_Extents);
+	r->m_Extents *= 0.5f;
+	r->m_IsRay = (r->m_Extents.LengthSqr() < 1e-6);
+	VectorAdd(mins, maxs, r->m_StartOffset);
+	r->m_StartOffset *= 0.5f;
+	VectorAdd(start, r->m_StartOffset, r->m_Start);
+	r->m_StartOffset *= -1.0f;
+	r->m_b32 = b;
+	r->m_b33 = 0;
+	r->m_f34 = 0.0f;
+	if (a && !r->m_IsRay) {
+		r->m_f34 = (float)sqrt((r->m_Extents.x * r->m_Extents.x) + (r->m_Extents.y * r->m_Extents.y));
+		if (1e-6 < r->m_f34)
+			r->m_b33 = 1;
+	}
+}
+#pragma auto_inline(on)
+struct CGameMovementUnit : CGameMovement
+{
+	void TracePlayerBBox(const Vector &start, const Vector &end, unsigned int fMask, int collisionGroup, CGameTrace &pm)
+	{
+		(g_VProfCurrentProfile.*g_101e3134)("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
+		Ray_t ray;
+		((RayHull *)&ray)->sub_100e91e0(start, &end.x, sub_100e6ef0(), (const float *)sub_100e6f20(), (char)((((CGMEntView *)m_pMove)->m_sub.vfunc7() >> 6) & 1), 0);
+		CUnknown1004b5c0 filter;
+		filter.sub_1004b5c0(((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&((CMovePlayerView *)m_pPlayer)->m_hRef), collisionGroup);
+		enginetrace->vfunc4((int)&ray, fMask, &filter, (int)&pm);
+		(g_VProfCurrentProfile.*g_101e3130)();
+	}
+	void TracePlayerBBoxB(const Vector &start, const Vector &end, unsigned int fMask, int collisionGroup, CGameTrace &pm)
+	{
+		(g_VProfCurrentProfile.*g_101e3134)("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
+		Ray_t ray;
+		((RayHull *)&ray)->sub_100e91e0(start, &end.x, sub_100e6ef0(), (const float *)sub_100e6f20(), (char)((((CGMEntView *)m_pMove)->m_sub.vfunc7() >> 6) & 1), 0);
+		sub_100e7380((int)&ray, fMask, ((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&((CMovePlayerView *)m_pPlayer)->m_hRef), collisionGroup, (int)&pm);
+		(g_VProfCurrentProfile.*g_101e3130)();
+	}
+};
+}
+using namespace block_100ec700;
+
+// TARGET: CGameMovement::vfunc22
+void CGameMovement::vfunc22()
+{
+	if (PLAYERV->vfunc153())
+		return;
+	sub_100ec450();
+	float fUp = MV->m_vecVelocity.z;
+	float fOff;
+	if (m_field10 == 1) {
+		fUp = 2.0f;
+		fOff = -2.0f;
+	} else if (MV->m_n00c0 == 0) {
+		fUp = 3.0f;
+		fOff = -9.0f;
+	} else if (fUp > 50.0f && (MV->m_n00c0 == 5 || MV->m_n00c0 == 2 || MV->m_n00c0 == 3 || MV->m_n00c0 == 1)) {
+		fUp = fUp * 0.04;
+		if (fUp > 12.0f) {
+			fOff = -1.0f;
+			fUp = 12.0f;
+		} else {
+			if (fUp < 0.0f)
+				fUp = 0.0f;
+			fOff = -1.0f;
+		}
+	} else if (fUp < -50.0f && MV->m_n00c0 == 6) {
+		float t = fUp * 0.04;
+		if (t > 0.0f) {
+			fOff = 0.0f;
+		} else {
+			if (t < -12.0f)
+				t = -12.0f;
+			fOff = t;
+		}
+		fUp = 12.0f + fOff;
+	} else {
+		fUp = 6.0f;
+		fOff = -2.0f;
+	}
+	const Vector &org = MV->m_vecOrigin;
+	Vector bump;
+	bump.x = org.x;
+	bump.y = org.y;
+	bump.z = org.z;
+	bump.z = bump[2] + fOff;
+	Vector point(org);
+	point.z += fUp;
+	float flLimit = g_105e8120.sub_1014cfb0() * 0.75f;
+	if (flLimit < MV->m_vecVelocity.z
+		|| (MV->m_vecVelocity.z > 0.0f && PLAYERV->m_sub.vfunc8() == 10)) {
+		sub_100ec660(0);
+		return;
+	}
+	CGameTrace tr;
+	((CGameMovementUnit *)this)->TracePlayerBBox(point, bump, 0x201400b, 6, tr);
+	if (tr.m_startsolid) {
+		point = MV->m_vecOrigin;
+		((CGameMovementUnit *)this)->TracePlayerBBoxB(point, bump, 0x201400b, 6, tr);
+	}
+	if (tr.m_planeNormal[2] < 0.7f)
+		sub_100ec660(0);
+	else
+		sub_100ec660((C_BaseEntity *)tr.m_pEnt);
+	if (PLAYERV->GetGroundEntity()) {
+		*(int *)((char *)m_pMove + 0x199c) = 0;
+		if (*(int *)((char *)m_pMove + 0x90) < 2 && !tr.m_startsolid && !tr.m_allsolid && tr.m_fraction != 0.0f)
+			MV->m_vecOrigin = *(Vector *)tr.m_endpos;
+	}
+	if (!tr.sub_100ee8e0())
+		g_104df784->vfunc2(&tr, &MV->m_vecVelocity);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ed950 size=0x4f
 #include "CGameMovement.h"
 #include "CGameMovementViews.h"
@@ -1030,5 +1394,214 @@ void CGameMovement::vfunc25()
 	((CMovePlayerView *)m_pPlayer)->m_flSideMove *= 0.33333334f;
 	((CMovePlayerView *)m_pPlayer)->m_flUpMove *= 0.33333334f;
 	m_bDc = 1;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100edd80 size=0x3bc
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "C_BaseEntity.h"
+#include "IClientCollideable.h"
+#include "CVProfile.h"
+
+extern "C" __declspec(dllimport) void DevMsg(int level, const char *pMsg, ...);
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
+void sub_100e70b0();
+extern Vector g_104d4970;	// vec3_origin
+extern CVProfile *g_101e3138;
+extern void (*g_101e312c)(bool);	// vtune
+
+struct IMoveHelper_100edd80 { virtual void v0(); virtual void ResetTouchList(); };
+extern IMoveHelper_100edd80 *g_104df784;
+
+struct CUnknown1009fc90 { int sub_1009fc90(int a); };
+
+#define GMV(n) virtual void g##n();
+#define GMV10(p) GMV(p##0) GMV(p##1) GMV(p##2) GMV(p##3) GMV(p##4) GMV(p##5) GMV(p##6) GMV(p##7) GMV(p##8) GMV(p##9)
+struct MoveEnt_100edd80
+{
+	GMV10(0) GMV(10) GMV(11) GMV(12) GMV(13) GMV(14) GMV(15) GMV(16) GMV(17)
+	virtual bool IsAlive();	// slot 18
+	GMV(19) GMV10(2) GMV10(3) GMV10(4) GMV10(5) GMV10(6) GMV10(7) GMV10(8) GMV10(9)
+	GMV(100) GMV(101) GMV(102) GMV(103)
+	virtual void *GetGroundEntity();	// slot 104
+};
+struct MoveEntData_100edd80
+{
+	char m_pad0000[0x90];
+	int m_nWaterLevel;	// 0x90
+	char m_pad0094[0x1704 - 0x94];
+	float m_flFallVelocity;	// 0x1704
+	char m_pad1708[0x1884 - 0x1708];
+	int m_deadflag;	// 0x1884
+};
+
+class CFastTimer
+{
+public:
+	void sub_100befd0();	// CFastTimer::End, out of line
+	unsigned __int64 m_Duration;
+};
+
+struct CCycleCount_100edd80
+{
+	unsigned __int64 m_Int64;
+	CCycleCount_100edd80() { m_Int64 = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
+};
+
+static inline void VProfEnter(const char *pszName, int detailLevel, const char *pBudgetGroupName)
+{
+	CVProfile *p = g_101e3138;
+	if (p->m_nPause != 0 || !p->m_fAtRoot)
+	{
+		if (pszName != *(const char **)p->m_pCurNode)
+			p->m_pCurNode = p->m_pCurNode->GetSubNode(pszName, detailLevel, pBudgetGroupName);
+		p->m_pCurNode->EnterScope();
+		p->m_fAtRoot = false;
+	}
+}
+
+static inline void VProfExitOOL()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		CVProfNode *node = p->m_pCurNode;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0)
+		{
+			((CFastTimer *)&node->m_CurFrameTime)->sub_100befd0();
+			node->m_TotalTime += node->m_CurFrameTime;
+			g_101e3138->PopGroup();
+		}
+		if (node->m_nRecursions == 0)
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+static inline void VProfExitInline()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		CVProfNode *node = p->m_pCurNode;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0)
+		{
+			CCycleCount_100edd80 cnt;
+			cnt.Sample();
+			node->m_CurFrameTime.v = cnt.m_Int64 - node->m_CurFrameTime.v;
+			node->m_TotalTime += node->m_CurFrameTime;
+			CVProfile *g = g_101e3138;
+			g->m_nDepth--;
+			if (g->m_Stack[g->m_nDepth] != g->m_Stack[g->m_nDepth + 1] && g->m_bEnabled && g->m_Stack[g->m_nDepth + 1] == g->m_nCurBudget)
+				g_101e312c(false);
+		}
+		if (node->m_nRecursions == 0)
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+#define PLAYER ((CMovePlayerView *)m_pPlayer)
+#define MOVEENT ((MoveEnt_100edd80 *)m_pMove)
+#define MOVEDATA ((MoveEntData_100edd80 *)m_pMove)
+#define COLL ((IClientCollideable *)((char *)m_pMove + 0xc))
+
+#pragma auto_inline(off)
+char CGameMovement::sub_100e6ea0(int type)
+{
+	return 1;
+}
+#pragma auto_inline(on)
+
+// TARGET: CGameMovement::vfunc5
+void CGameMovement::vfunc5()
+{
+	VProfEnter("CGameMovement::PlayerMove", 0, "Unaccounted");
+
+	sub_100e7a20();
+
+	PLAYER->m_vec80 = g_104d4970;
+
+	g_104df784->ResetTouchList();
+
+	slot24();
+
+	sub_101090a0(PLAYER->m_vecViewAngles0c, &m_vecForward, &m_vecRight, &m_vecUp);
+
+	if (sub_100e6ea0(1))
+	{
+		if (COLL->GetSolid() != 9 && COLL->GetSolid() != 0 && COLL->GetSolid() != 2 && MOVEENT->IsAlive())
+		{
+			if (sub_100ebf70())
+			{
+				VProfExitOOL();
+				return;
+			}
+		}
+	}
+
+	vfunc22();
+
+	m_field0c = MOVEDATA->m_nWaterLevel;
+
+	if (!MOVEENT->GetGroundEntity())
+		MOVEDATA->m_flFallVelocity = -PLAYER->m_vecVelocity[2];
+
+	m_field10 = 0;
+
+	sub_100e73c0();
+
+	if (sub_100e6ea0(0))
+		sub_100e70b0();
+
+	sub_100ed9a0();
+
+	if (!MOVEDATA->m_deadflag && !(((C_BaseEntity *)m_pMove)->sub_100a2450() & 8) && sub_100e6ea0(2))
+	{
+		if (!vfunc20() && COLL->GetSolid() == 10)
+		{
+			((C_BaseEntity *)m_pMove)->sub_1009fc60(3, 0);
+			((CUnknown1009fc90 *)m_pMove)->sub_1009fc90(0);
+		}
+	}
+
+	switch (COLL->GetSolid())
+	{
+	case 0:
+		break;
+	case 9:
+		sub_100ea260();
+		break;
+	case 5:
+	case 6:
+		sub_100ee370();
+		break;
+	case 10:
+		vfunc18();
+		break;
+	case 3:
+		vfunc12();
+		break;
+	case 2:
+		vfunc12();
+		break;
+	default:
+		DevMsg(1, "Bogus pmove player movetype %i on (%i) 0=cl 1=sv\n", COLL->GetSolid(), 0);
+		break;
+	}
+
+	VProfExitInline();
 }
 // END FUNCTION

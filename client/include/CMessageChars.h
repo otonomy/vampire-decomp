@@ -11,7 +11,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc1();
     virtual void vfunc2();
     virtual int vfunc3(int a1, int a2, int a3, int a4, int a5, int a6, int a7, const char *fmt, int messageID, ...);
-    virtual void vfunc4();
+    virtual int vfunc4(int a0, int hCustomFont, int x, int y, const char *fmt, int messageID, ...);	// DrawString with the default colour read from the convar at +8 ("%i %i %i"); a0 unused
     virtual int vfunc5(float time, int a1, int a2, int a3, int a4, int a5, int a6, int a7, const char *fmt, int messageID, ...);
     virtual int vfunc6();
     virtual void vfunc7(int a1, int a2, int a3, const char *fmt, ...);

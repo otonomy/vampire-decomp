@@ -7,4 +7,5 @@ class IClientLeafShadowEnum
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots IClientLeafShadowEnum adds to its base's vtable: 0-0, vfuncK at slot K
     virtual void vfunc0();
+	bool sub_100d7990(unsigned short clientShadowHandle);
 };

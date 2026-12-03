@@ -42,7 +42,7 @@ CStudiomodelPanel::~CStudiomodelPanel()
 namespace lifted {
 struct C1018b110 { int sub_1018b110(); };
 }
-void CStudiomodelPanel::vfunc3()
+void CStudiomodelPanel::Think()
 {
     if ((*(int *)((char *)this + 0x58)) != 0) {
         if ((*(char *)((char *)this + 0x74)) == 0) {

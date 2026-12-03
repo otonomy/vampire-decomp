@@ -264,7 +264,7 @@ void CStealth::vfunc98()
 
         if (!v || !bActive)
         {
-            int idx = (player->m_n16b4 >> 8) & 0x7f;
+            int idx = (player->m_Local.m_n16b4 >> 8) & 0x7f;
             if (m_b193)
                 idx = 3;
             ((CHUDSprite *)m_arr1e8[idx])->sub_10059b70(XRES(31), YRES(187), XRES(64), YRES(64), (int)m_fl180);
@@ -274,7 +274,7 @@ void CStealth::vfunc98()
                 int ty = YRES(204);
                 sub_100cd100();
                 char num[32];
-                sprintf(num, "%d", player->m_n16b4 & 0x7f);
+                sprintf(num, "%d", player->m_Local.m_n16b4 & 0x7f);
                 int w = g_pMatSystemSurface->vfunc15(m_unk1f8, num);
                 int h;
                 g_pMatSystemSurface->vfunc14(m_unk1f8, w, &h, num);

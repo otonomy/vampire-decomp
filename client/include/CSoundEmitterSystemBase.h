@@ -181,6 +181,7 @@ public:
 class CSoundEmitterSystemBase
 {
 public:
+	void sub_10130570(const char *soundname, const CSoundParamsFull &params);	// UpdateSoundParameters
 	bool sub_1012eca0(const char *pszSoundName, CUnknown10248a50 *pKeys, CUnknown101b2570 *pParams);	// 0x101b3bb0: applies one sound-script block (channel/volume/pitch/wave/rndwave/attenuation/soundlevel/play_to_owner_only/precache) to the parameter record
 	void *m_vtbl;	// 0x00
 	void *m_pfn04;
@@ -209,6 +210,9 @@ public:
 	CUnknown1024b2d0 m_listb0;	// 0xb0
 
 	CSoundEmitterSystemBase *sub_1012dd70();
+	bool sub_1012e1d0();	// slot 1, BaseInit (manifest scripts/game_sounds_manifest.txt)
+	void sub_1012ec80();	// the empty function slot 1 calls before the manifest load
+	void sub_1012f1d0(const char *pszFile, bool bPrecache);	// AddSoundsFromFile
 		// slot 1 (0x101b2c60, stub 0x10005597), "BaseInit"-like: when the count at +0xa8 is positive calls slot 2 (the class has no real virtuals yet: call (*(void (__fastcall **)(CSoundEmitterSystemBase *))((char *)m_vtbl + 8))(this)), sub_101b3b70(), loads "scripts/game_sounds_manifest.txt" into a new CUnknown10248a50 (g_1070b238, 0, true), for each sub key: name "precache_file" -> sub_101b4240(key->GetString(0, ""), true), "declare_file" -> sub_101b4240(key->GetString(0, ""), false), else DevWarning("CSoundEmitterSystemBase::BaseInit:  Manifest '%s' with bogus file type '%s', expecting 'declare_file' or 'precache_file'\n"); Error-like message when the file is missing; deletes the tree; DevMsg(1, "Registered %i sounds ( %i missing )") using sub_101b4740(false); returns true
 	float sub_1012f720(const char *pszAttenuation);	// stub 0x10001c85: TranslateAttenuation, the attenuation of an ATTN_ name
 		// empty (a plain ret), called by slot 1 before the manifest load
@@ -218,6 +222,9 @@ public:
 	int sub_1012e3f0(const char *pszName);	// index of the sound record (0xe8 bytes each, table at +0x54) named pszName, -1 when unknown
 	char sub_1012e510(int index);	// true when index is within the sound record count at +0x64
 	char sub_1012f1a0(int index);	// when index is valid, the byte at +0x15 of its sound record (0xe8 bytes, table at +0x54)
+	void sub_1012fed0(int scriptindex);	// SaveChangesToSoundScript
+	const char *sub_1012fe70(int i);	// GetSoundScriptName (ret 4)
+	const char *sub_1012f970(int i);	// GetSourceFileForSound
 	void sub_1012fd30(const char *pszName);	// flags the sound record and its script file (record dword +0x18, flag table at +0x9c, 0x82 bytes each) as changed; DevWarning when there is no such sound
 	int sub_1012dec0(int i);	// "CUtlRBTree::NextInorder" of the sound record tree at +0x50 (sentinel 0x1072c414)
 	int sub_1012e570();	// "GetSoundCount" (stub 0x100070a9)
@@ -234,6 +241,7 @@ public:
 	int sub_1012f130(const char *pszName);	// "LookupSoundLevel"-like: the sound level of the named sound, 75 when it cannot be resolved
 	const char *sub_1012f9c0(const CSoundWaveEntry *pWave);	// the wave name of an entry: looks its symbol up in the string table at +0xb0 (stub 0x10008981)
 		// "CSoundEmitterSystemBase::RenameSound" (ret 8): _strcmpi equal -> nothing; sub_101b2f60(old) / sub_101b31a0 check -> DevMsg "Can't rename %s, no such sound\n"; new name known -> DevMsg "Can't rename %s to %s, new name already in list\n"; else copies the 0xe8 byte record (m_i54 table +0x14 + index * 0xe8: 8 bytes into a local, +8 into CUnknown101b6320Params::sub_101b5b70 (stub 0x10006e6f)), removes the old name from the RB tree at +0x50 (string table m_list70 = tree +0x20: sub_1024b5e0 -> CUtlRBTreeFind232::sub_101b68f0, 0x101b7970 / 0x101b7370 remove, --count at +0x64), inserts the new name (0x101b6d60, 0x101b6bd0, 0x101b6ea0, 0x101b6320), destroys two 0x14 byte CUtlVector temps (0x101b6120), sets the changed byte m_i9c[recordScript * 0x82] = 1, then two local CUtlVector purges (0x100076f8 + 0x101b6b90 + Plat_Free)
+	void sub_10130310(const char *pszOld, const char *pszNew);	// RenameSound (ret 8)
 	int sub_1012f5c0(bool bVerbose);	// "CheckForMissingWavFiles": counts the sound records whose waves are not on disk ("sound/<name>" without the leading wave characters), flags them (+0x48) and DevMsg's each missing file when bVerbose
 };
 

@@ -31,7 +31,7 @@ void CHudElement::vfunc4()
 
 // FUNCTION: 0x100bbdc0 size=0x1
 #include "CHudElement.h"
-void CHudElement::vfunc6()
+void CHudElement::Think()
 {
 }
 // END FUNCTION

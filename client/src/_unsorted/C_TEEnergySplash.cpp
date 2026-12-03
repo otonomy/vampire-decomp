@@ -1,12 +1,24 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10036500 size=0x33
+#include "C_TEEnergySplash.h"
+// TARGET: ??0C_TEEnergySplash@@QAE@XZ
+C_TEEnergySplash::C_TEEnergySplash()
+{
+	m_vecPos.Init();
+	m_vecDir.Init();
+	m_bExplosive = false;
+	m_pModel = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10036540 size=0x1e
 #include "C_TEEnergySplash.h"
 
 // VC6 writes C_TEEnergySplash's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-C_TEEnergySplash *pcd_emit_10036540() { return new C_TEEnergySplash; }
+C_TEEnergySplash *pcd_emit_10036540(const C_TEEnergySplash &other) { return new C_TEEnergySplash(other); }
 
 // TARGET: ??_GC_TEEnergySplash@@UAEPAXI@Z
 // END FUNCTION

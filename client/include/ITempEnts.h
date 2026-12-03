@@ -21,7 +21,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc9(const Vector &start, const Vector &end, float flHeight, int modelIndex, int count, float speed);
     virtual void vfunc10();
     virtual void vfunc11(class C_BaseEntity *pent, int modelIndex, int density);	// FizzEffect
-    virtual void vfunc12();
+    virtual class C_LocalTempEntity *vfunc12(const Vector &pos, int spriteIndex, float framerate);	// DefaultSprite
     virtual void vfunc13();
     virtual class C_LocalTempEntity *vfunc14(const Vector &pos, const Vector &dir, float scale, int modelIndex, int rendermode, int renderfx, float a, float life, int flags, int r, int g, int b);
     virtual void vfunc15();

@@ -20,6 +20,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 
 	C_RopeKeyframe();
     void sub_100c0850(float **pSubdivs, int *pSubdivCount);
+    void sub_100bfa80();	// DrawBeams
     bool sub_100c0630(struct AttV *pEnt, int iAttachment, Vector &vPos, QAngle &angles);
     void sub_100c07b0(int iPoint, Vector &vPos, QAngle &angles);
     bool sub_100c0700(int iPt, Vector &vPos);
@@ -47,23 +48,28 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     bool m_bPrevEndPointPos[2];
     short m_n42a;
     Vector m_vPrevEndPointPos[2];
-    int m_unk444;
-    int m_unk448;
+    float m_flCurScroll;	// 0x444
+    float m_flScrollSpeed;	// 0x448
     unsigned int m_RopeFlags;
     char m_pad0450[0x458 - 0x450];
     CRopePhysics<10> m_RopePhysics;	// 0x458
-    char m_pad0640[0x6bc - 0x640];
+    Vector m_LightValues[10];	// 0x640
+    int m_unk6b8;
     CBaseHandle m_hStartPoint;
     CBaseHandle m_hEndPoint;
     short m_iStartAttachment;
     short m_iEndAttachment;
     unsigned char m_nSubdivs;
-    char m_pad06c9[0x6d8 - 0x6c9];
+    char m_c6c9;
+    short m_n6ca;
+    int m_Slack;	// 0x6cc
+    int m_RopeLength;	// 0x6d0
+    float m_TextureScale;	// 0x6d4
     int m_fLockedPoints;
-    char m_pad06dc[0x6e0 - 0x6dc];
+    float m_Width;	// 0x6dc
     CPhysicsDelegate m_PhysicsDelegate;	// 0x6e0
     void *m_pMaterial;	// 0x6e8
-    int m_unk6ec;
+    int m_TextureHeight;	// 0x6ec
     Vector m_vForce;
     float m_flCurWindTime;
     float m_flWindDuration;

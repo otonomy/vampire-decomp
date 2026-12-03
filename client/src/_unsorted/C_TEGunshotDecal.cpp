@@ -124,6 +124,78 @@ void C_TEGunshotDecal::vfunc18(CGameTrace *pTrace)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10039190 size=0x2c9
+#include "C_TEGunshotDecal.h"
+#include "CClientEntityList.h"
+#include "engineclient.h"
+#include "Ray_t.h"
+#include "CGameTrace.h"
+
+void sub_10108fd0(const float *start, float scale, const float *direction, float *dest);	// VectorMA
+
+struct CDecalEntView
+{
+	void sub_100a1d60(const Vector &rayStart, const Vector &rayEnd, const Vector &decalCenter, int hitbox, int decalIndex, bool doTrace, CGameTrace &tr, int maxLODToDecal);
+};
+
+#define GD_ENTINDEX (*(int *)&m_v3.x)
+#define GD_HITBOX (*(int *)&m_v3.y)
+#define GD_DECAL (*(int *)&m_v3.z)
+#define GD_TYPE (*(int *)&m_v4.y)
+
+void C_TEGunshotDecal::PostDataUpdate(int updateType)
+{
+	CGameTrace tr;
+	Ray_t ray;
+	Vector endpos;
+	C_BaseEntity *ent = ClientEntityList().GetEnt(GD_ENTINDEX);
+	if (!ent)
+		return;
+
+	Vector dir = m_v1 - m_v2;
+	float len = dir.Length();
+	bool bStaticProp = (GD_ENTINDEX == 0 && GD_HITBOX != 0);
+	bool bHit = sub_10038f20();
+	VectorNormalize(dir);
+
+	sub_10108fd0(&m_v2.x, len + 1.0f, &dir.x, &endpos.x);
+
+	if (GD_TYPE == 4)
+	{
+		if (bStaticProp)
+			staticpropmgr->vfunc5(m_v2, endpos, GD_HITBOX - 1, effects->Draw_DecalIndex(GD_DECAL), true, tr, 1);
+		else
+			((CDecalEntView *)ent)->sub_100a1d60(m_v2, endpos, m_v1, GD_HITBOX, effects->Draw_DecalIndex(GD_DECAL), true, tr, 1);
+	}
+	else
+	{
+		ray.Init(m_v2, endpos);
+		ray.m_Delta[0] *= 1.1f;
+		ray.m_Delta[1] *= 1.1f;
+		ray.m_Delta[2] *= 1.1f;
+		enginetrace->vfunc2(&ray, 0x46004003, ent, &tr);
+		if (tr.m_fraction != 1.0f)
+			tr.m_pEnt = (CBaseEntity *)ent;
+	}
+
+	if (tr.m_fraction == 1.0f)
+	{
+		char c = m_unk38;
+		if (c == 'F' || c == 'K')
+			vfunc16((int)&tr, (int)&dir);
+		else if (c == 'A' || c == 'B' || c == 'R')
+			vfunc16((int)&tr, (int)&dir);
+		else if (c == 'Z' || c == 'Q')
+			vfunc16((int)&tr, (int)&dir);
+	}
+	else if (bHit)
+		return;
+
+	vfunc17(&tr, &dir, bStaticProp);
+	vfunc18(&tr);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10039470 size=0x1a9
 #include "C_TEGunshotDecal.h"
 #include "CClientEntityList.h"

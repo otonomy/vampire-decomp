@@ -32,10 +32,10 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc7(const Vector &pos, const Vector &size, const Vector &dir, float randRange, float life, int count, int modelIndex, char flags);	// BreakModel
 	virtual void vfunc8(const Vector &mins, const Vector &maxs, float height, int modelIndex, int count, float speed);	// Bubbles
 	virtual void vfunc9(const Vector &start, const Vector &end, float flHeight, int modelIndex, int count, float speed);
-	virtual void vfunc10(C_LocalTempEntity *, int, int);
+	virtual void vfunc10(C_LocalTempEntity *, float scale, int flags);	// Sprite_Explode
 	virtual void vfunc11(class C_BaseEntity *pent, int modelIndex, int density);	// FizzEffect
-	virtual void vfunc12();
-	virtual void vfunc13(C_LocalTempEntity *, int);
+	virtual C_LocalTempEntity *vfunc12(const Vector &pos, int spriteIndex, float framerate);	// DefaultSprite
+	virtual void vfunc13(C_LocalTempEntity *, float scale);	// Sprite_Smoke
 	virtual C_LocalTempEntity *vfunc14(const Vector &pos, const Vector &dir, float scale, int modelIndex, int rendermode, int renderfx, float a, float life, int flags, int r, int g, int b);
 	virtual void vfunc15(int, int, float, float);
 	virtual void vfunc16(int);

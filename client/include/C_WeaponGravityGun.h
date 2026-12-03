@@ -2,6 +2,7 @@
 // declared: its bases, the game's vtable slots it adds or fills on the entity chain (vtable-slot layer, 2026-11-22)
 #pragma once
 #include "C_BaseCombatWeapon.h"
+#include "C_BeamQuadratic.h"
 
 class C_WeaponGravityGun : public C_BaseCombatWeapon
 {
@@ -13,5 +14,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual bool vfunc188();
     virtual bool vfunc189(int);
     virtual int vfunc246(int, int, int);
-    char m_pad0978[0x9b0 - 0x978];
+    C_BeamQuadratic m_beam;	// 0x978 (the SDK's last member; ctor 0x100285a0 runs in the implicit ctor)
 };

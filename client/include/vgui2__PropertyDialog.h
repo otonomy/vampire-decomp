@@ -16,7 +16,7 @@ public:
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with PropertyDialog's own function
 	virtual void vfunc78(int);
-	virtual void vfunc92();
+	virtual void vfunc92(int);
 	virtual void vfunc101();
 	virtual int vfunc108();
 	// the slots PropertyDialog adds to its base's vtable: 145-155, vfuncK at slot K

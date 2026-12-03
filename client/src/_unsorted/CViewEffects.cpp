@@ -306,6 +306,69 @@ void CViewEffects::vfunc9(Vector &origin, QAngle &angles, float factor)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10196e50 size=0x188
+// source for after header_patch.md (vfunc3 typed in CViewEffects.h)
+#include "CViewEffects.h"
+#include "ScopeTrace.h"
+#include "engineclient.h"
+
+void sub_10114660(void *pbuf, int iSize);
+int sub_10114690();
+float sub_101146d0();
+
+
+
+// TARGET: CViewEffects::vfunc3
+int CViewEffects::vfunc3(const char *pszName, int iSize, void *pbuf)
+{
+	ScopeTrace st("CViewEffects::Shake", g_102de300);
+	sub_10114660(pbuf, iSize);
+
+	int eCommand = sub_10114690();
+	float amplitude = sub_101146d0();
+	float frequency = sub_101146d0();
+	float duration = sub_101146d0();
+	float extra = sub_101146d0();
+
+	if (eCommand == 5 || eCommand == 6)
+		return sub_10196d70(eCommand, *(int *)&amplitude, *(int *)&frequency, *(int *)&duration, extra);
+
+	if (eCommand == 1)
+	{
+		m_Shake.amplitude = 0;
+		m_Shake.frequency = 0;
+		m_Shake.duration = 0;
+	}
+	else
+	{
+		bool bStart = eCommand == 0 || eCommand == 4;
+		if (eCommand != 0)
+		{
+			if (eCommand == 4)
+				m_Shake.type = 1;
+		}
+		else
+			m_Shake.type = 0;
+
+		if (bStart || eCommand == 3)
+			m_Shake.frequency = frequency;
+
+		if (bStart || eCommand == 2)
+		{
+			if (amplitude > m_Shake.amplitude || eCommand == 2)
+				m_Shake.amplitude = amplitude;
+			if (bStart)
+			{
+				m_Shake.duration = duration;
+				m_Shake.nextShake = 0;
+				m_Shake.time = engine->Time(0) + duration;
+			}
+		}
+	}
+	return 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10196fe0 size=0x1a7
 #include "CViewEffects.h"
 #include "engineclient.h"

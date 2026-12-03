@@ -8,7 +8,7 @@ class IClientShadowMgr : public IGameSystem
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots IClientShadowMgr adds to its base's vtable: 9-16, vfuncK at slot K
     virtual void vfunc9();
-    virtual void vfunc10();
+    virtual void vfunc10(unsigned short handle);	// DestroyShadow(ClientShadowHandle_t), 0x1009e240 calls it
     virtual void vfunc11();
     virtual void vfunc12();
     virtual void vfunc13();

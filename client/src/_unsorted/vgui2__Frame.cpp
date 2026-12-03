@@ -1067,7 +1067,7 @@ void vgui2::Frame::vfunc143()
 		sub_101ac8d0()->FlashWindow(vfunc0(), *(bool *)((char *)this + 0xc9));
 		*(bool *)((char *)this + 0xc9) = !*(bool *)((char *)this + 0xc9);
 		vgui2::KeyValues *kv = new vgui2::KeyValues("FlashWindow");
-		vfunc23(this, kv, (void *)0x3fe66666);
+		vfunc23(this, kv, 1.8f);	// PostMessage(this, new KeyValues("FlashWindow"), 1.8f)
 	}
 }
 // END FUNCTION
@@ -1193,7 +1193,7 @@ void vgui2::Frame::vfunc92(int code)
 
 // FUNCTION: 0x101b9970 size=0x3
 #include "vgui2__Frame.h"
-void vgui2::Frame::vfunc93(int a0)
+void vgui2::Frame::vfunc93(unsigned short a0)
 {
 }
 // END FUNCTION

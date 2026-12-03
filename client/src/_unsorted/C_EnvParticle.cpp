@@ -20,6 +20,42 @@ int C_EnvParticle::vfunc15()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ae970 size=0x14b
+#include "C_EnvParticle.h"
+#include "engineclient.h"
+
+// TARGET: C_EnvParticle::C_EnvParticle
+C_EnvParticle::C_EnvParticle()
+{
+	m_n408 = 0;
+	m_n40c = 0;
+	m_nEffect410 = 1;
+	m_f414 = engine->Time(0);
+	m_nState418 = 1;
+	m_n41c = -1;
+	m_nOld45c = 0;
+	m_n464 = 0;
+	m_n480 = 0;
+	m_n420 = 1.0f;
+	m_f424 = 1.0f;
+	m_f428 = 1.0f;
+	m_f42c = 1.0f;
+	m_f430 = 1.0f;
+	m_f434 = 1.0f;
+	m_f438 = 1.0f;
+	m_n43c = 0;
+	m_n440 = 0;
+	m_n448 = 1.0f;
+	m_f44c = 0;
+	m_f454 = 0;
+	m_f458 = 0;
+	m_f450 = 1.0f;
+	m_f460 = -1.0f;
+	m_n47c = -1;
+	m_n4ac = -1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100aeac0 size=0x1e
 #include "C_EnvParticle.h"
 

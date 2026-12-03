@@ -78,5 +78,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc24(int);
     virtual void vfunc25();
     virtual bool vfunc27();
-    virtual void vfunc32();
+    virtual void vfunc32(bool bFlag);
 };

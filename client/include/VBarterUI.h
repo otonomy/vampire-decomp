@@ -28,6 +28,7 @@ public:
 	void sub_1016cfc0(int x, int y);
 	void sub_1016cfc0(VBarterPt pt);
 	virtual ~VBarterUI();
+	virtual void Think();	// slot 6 of CHudElement and slot 3 of vgui2::Panel: one function	// 0x1016eef0: a tail call of sub_1016d150
 	void sub_1016ec60();
 	void sub_1016cdc0();
 	void sub_1016b790();

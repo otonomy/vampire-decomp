@@ -208,6 +208,68 @@ void vgui2::TextEntry::vfunc81()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ad050 size=0xd0
+#include "vgui2__TextEntry.h"
+#include <stdlib.h>
+#include <string.h>
+
+namespace
+{
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	void EnsureCapacity(int wantedCapacity)
+	{
+		if(wantedCapacity<=_capacity){return;}
+
+		int newCapacity=_capacity;
+		if(newCapacity==0){newCapacity=1;}
+		while(newCapacity<wantedCapacity){newCapacity*=2;}
+
+		ELEMTYPE* newData=new ELEMTYPE[newCapacity];
+		if(newData==0){exit(0);return;}
+		memset(newData,0,sizeof(ELEMTYPE)*newCapacity);
+		_capacity=newCapacity;
+
+		for(int i=0;i<_count;i++){newData[i]=_data[i];}
+
+		delete[] _data;
+		_data=newData;
+	}
+	int AddElement(ELEMTYPE elem)
+	{
+		EnsureCapacity(_count+1);
+		_data[_count]=elem;
+		_count++;
+		return _count - 1;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+}
+
+#define BUFFER_SIZE 999999
+
+// TARGET: vgui2::TextEntry::vfunc11
+void vgui2::TextEntry::vfunc11(int newWide, int newTall)
+{
+	Panel::vfunc11(newWide, newTall);
+
+	*(int *)((char *)this + 0x114) = 0;	// _recalculateBreaksIndex
+	((Dar<int> *)((char *)this + 0x64))->RemoveAll();	// m_LineBreaks
+	((Dar<int> *)((char *)this + 0x64))->AddElement(BUFFER_SIZE);
+
+	*(int *)((char *)this + 0xf8) = newWide;	// _drawWidth
+	vfunc57(0, 0);	// InvalidateLayout
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ad120 size=0x23f
 #include "vgui2__TextEntry.h"
 
@@ -1097,6 +1159,206 @@ void vgui2::TextEntry::vfunc161(int *x, int *y)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ae6a0 size=0x60d
+#include "vgui2__TextEntry.h"
+#include "vgui2__ClickPanel.h"
+
+extern "C" int __cdecl isspace(int);
+extern "C" __declspec(noreturn) void __cdecl exit(int);
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+extern "C" __declspec(dllimport) int Q_isprint(int c);
+extern void *vt_102501c4;
+int sub_101ad550(int font, char ch);
+
+struct PV { int sub_101ab130(); };
+struct TV { int sub_101ae190(int index); };
+
+template <class T> struct TEDar
+{
+	int _count;
+	int _capacity;
+	T *_data;
+
+	void ensureCapacity(int wantedCapacity)
+	{
+		if (wantedCapacity <= _capacity)
+			return;
+		int newCapacity = _capacity;
+		if (newCapacity == 0)
+			newCapacity = 1;
+		while (newCapacity < wantedCapacity)
+			newCapacity *= 2;
+		T *newData = new T[newCapacity];
+		if (newData == 0) {
+			exit(0);
+			return;
+		}
+		memset(newData, 0, sizeof(T) * newCapacity);
+		_capacity = newCapacity;
+		for (int i = 0; i < _count; i++)
+			newData[i] = _data[i];
+		delete[] _data;
+		_data = newData;
+	}
+	void sub_101b1cb0(int wantedCapacity);
+	void addElementOut(T elem) { sub_101b1cb0(_count + 1); _data[_count] = elem; _count++; }
+	void addElementOutD(T elem) { sub_101b1d40(_count + 1); _data[_count] = elem; _count++; }
+	void addElement(T elem) { ensureCapacity(_count + 1); _data[_count] = elem; _count++; }
+	void sub_101b1d40(int wantedCapacity);
+	T get(int index) { if (index >= 0 && index < _count) return _data[index]; return 0; }
+	void removeElementAt(int index)
+	{
+		if (index >= 0 && index < _count) {
+			for (int i = index; i < _count - 1; i++)
+				_data[i] = _data[i + 1];
+			_count--;
+		}
+	}
+};
+
+struct TEClickPanel
+{
+	char m_pad[0x58];
+	int m_textIndex;
+};
+
+struct TEFields
+{
+	char m_pad0000[0x58];
+	TEDar<char> m_TextStream;
+	TEDar<int> m_LineBreaks;
+	char m_pad0070[0x89 - 0x70];
+	bool m_bHideText;
+	char m_pad008a[0xa8 - 0x8a];
+	int m_nCharCount;
+	char m_pad00ac[0xb1 - 0xac];
+	bool m_bMultiline;
+	char m_pad00b2[2];
+	vgui2::Panel *m_pVertScrollBar;
+	char m_pad00b8[0xd9 - 0xb8];
+	bool m_bD9;
+	char m_pad00da[0xe0 - 0xda];
+	TEDar<TEClickPanel *> m_ClickPanels;
+	char m_pad00ec[0x100 - 0xec];
+	bool m_bRecalcBreaks;
+	char m_pad0101[0x114 - 0x101];
+	int m_nRecalculateBreaksIndex;
+	char m_pad0118[0x124 - 0x118];
+	int m_hFont;
+};
+
+typedef vgui2::Panel TEPanelBase;
+
+static __forceinline TEClickPanel *TEInitClickPanel(vgui2::ClickPanel *p, vgui2::Panel *parent)
+{
+	p->sub_101a93d0();
+	*(void **)p = &vt_102501c4;
+	((TEClickPanel *)p)->m_textIndex = 0;
+	p->TEPanelBase::vfunc33((int)parent);
+	p->TEPanelBase::vfunc41((int)parent);
+	p->TEPanelBase::vfunc54(13);
+	p->TEPanelBase::vfunc63(0);
+	p->TEPanelBase::vfunc64(0);
+	p->TEPanelBase::vfunc62(0);
+	return (TEClickPanel *)p;
+}
+
+void vgui2::TextEntry::vfunc149()
+{
+	TEFields *self = (TEFields *)this;
+	if (!self->m_bMultiline || self->m_bHideText)
+		return;
+
+	int font = self->m_hFont;
+	self->m_bRecalcBreaks = true;
+	int wide = ((PV *)this)->sub_101ab130() - 2;
+	if (self->m_pVertScrollBar)
+		wide -= ((PV *)self->m_pVertScrollBar)->sub_101ab130();
+
+	int x = 3, y = 1;
+	int wordStartIndex = 0;
+	bool hasWord = false;
+	bool justStartedNewLine = true;
+	bool wordStartedOnNewLine = true;
+	bool inLink = false;
+
+	int startChar;
+	if (self->m_nRecalculateBreaksIndex <= 0) {
+		self->m_LineBreaks._count = 0;
+		startChar = 0;
+	} else {
+		for (int j = self->m_nRecalculateBreaksIndex + 1; j < self->m_LineBreaks._count; )
+			self->m_LineBreaks.removeElementAt(j);
+		startChar = self->m_LineBreaks.get(self->m_nRecalculateBreaksIndex);
+	}
+	if (self->m_TextStream.get(startChar) == '\r' || self->m_TextStream.get(startChar) == '\n')
+		startChar++;
+
+	int k = ((TV *)this)->sub_101ae190(startChar) + 1;
+	int i = startChar;
+	while (i < self->m_TextStream._count) {
+		unsigned char ch = self->m_TextStream.get(i);
+		if (ch == 1) {
+			int i0 = i;
+			i = vfunc171(&self->m_TextStream, i, (int)&x, (int)&y);
+			font = self->m_hFont;
+			if (self->m_bD9 != inLink) {
+				if (self->m_bD9) {
+					if (k >= self->m_ClickPanels._count) {
+						void *mem = TEPanelBase::operator new(0x5c);
+						TEClickPanel *p = mem ? TEInitClickPanel((vgui2::ClickPanel *)mem, this) : 0;
+						self->m_ClickPanels.addElementOutD(p);
+					}
+					self->m_ClickPanels.get(k++)->m_textIndex = i0;
+				}
+				inLink = self->m_bD9;
+			}
+		} else {
+			if (!isspace(ch)) {
+				if (!hasWord) {
+					wordStartIndex = i;
+					hasWord = true;
+					wordStartedOnNewLine = justStartedNewLine;
+				}
+			} else {
+				hasWord = false;
+			}
+			int charWidth = sub_101ad550(font, ch);
+			if (Q_isprint(ch))
+				justStartedNewLine = false;
+			if ((x + charWidth) >= wide || ch == '\r' || ch == '\n') {
+				vfunc161(&x, &y);
+				justStartedNewLine = true;
+				hasWord = false;
+				if (ch == '\r' || ch == '\n') {
+					self->m_LineBreaks.addElementOut(i);
+				} else if (wordStartedOnNewLine) {
+					self->m_LineBreaks.addElementOut(i);
+					if (inLink) {
+						int textIndex = self->m_ClickPanels.get(k - 1)->m_textIndex;
+						if (k >= self->m_ClickPanels._count) {
+							void *mem = TEPanelBase::operator new(0x5c);
+							TEClickPanel *p = mem ? TEInitClickPanel((vgui2::ClickPanel *)mem, this) : 0;
+							self->m_ClickPanels.addElementOutD(p);
+						}
+						self->m_ClickPanels.get(k++)->m_textIndex = textIndex;
+					}
+				} else {
+					self->m_LineBreaks.addElement(wordStartIndex);
+					i = wordStartIndex;
+				}
+			}
+			x += charWidth;
+		}
+		i++;
+	}
+	self->m_nCharCount = i - 1;
+	self->m_LineBreaks.addElement(999999);
+	vfunc150();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aed20 size=0x1cb
 #include "vgui2__TextEntry.h"
 struct SurfV
@@ -1683,7 +1945,7 @@ void vgui2::TextEntry::sub_101af3d0(int code)
 // FUNCTION: 0x101af940 size=0x89
 #include "vgui2__TextEntry.h"
 extern int (__cdecl *g_101e31cc)(int);
-void vgui2::TextEntry::vfunc93(int code)
+void vgui2::TextEntry::vfunc93(unsigned short code)
 {
 	char *p = (char *)this;
 	p[0x74] = p[0x75];
@@ -2173,6 +2435,157 @@ int vgui2::TextEntry::vfunc117()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b0390 size=0x2bf
+#include "vgui2__TextEntry.h"
+#define F(T,o) (*(T*)((char*)this + o))
+#define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
+struct ISurfaceV { V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) virtual void PlaySound(const char *); };
+template<class ELEMTYPE> class Dar
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void RemoveElementsBefore(int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return;
+		}
+		for(int i=index;i<(_count);i++)
+		{
+			_data[i-index]=_data[i];
+		}
+		_count=_count-index;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int       _count;
+	int       _capacity;
+	ELEMTYPE *_data;
+};
+ISurfaceV *sub_101ac8d0();
+struct CUnknown101b1890 { void sub_101b1890(); };
+#define m_TextStream F(Dar<char>, 0x58)
+#define m_LineBreaks F(Dar<int>, 0x64)
+#define _cursorPos F(int, 0x70)
+#define _select0 F(int, 0x9c)
+#define _select1 F(int, 0xa0)
+#define _maxCharCount F(int, 0xac)
+#define _dataChanged F(bool, 0xb0)
+#define _multiline F(bool, 0xb1)
+#define _wrap F(bool, 0xf5)
+#define _recalculateBreaksIndex F(int, 0x114)
+namespace vgui2 {
+void TextEntry::vfunc120(char ch)
+{
+	// throw away redundant linefeed characters
+	if (ch == '\r')
+		return;
+
+	// no newline characters in single-line dialogs
+	if (!_multiline && ch == '\n')
+		return;
+
+	((CUnknown101b1890 *)this)->sub_101b1890();
+
+	// don't add characters if the max char count has been reached
+	if (_maxCharCount > -1 && m_TextStream.GetCount() >= _maxCharCount)
+	{
+		if (_maxCharCount>0 && _multiline && _wrap)
+		{
+			while (m_TextStream.GetCount() > _maxCharCount)
+			{
+				if (_recalculateBreaksIndex==0)
+				{
+					vfunc149();
+				}
+				if (m_LineBreaks[0]> m_TextStream.GetCount())
+				{
+					_recalculateBreaksIndex=-1;
+					vfunc149();
+				}
+				if (m_LineBreaks[0]+1 < m_TextStream.GetCount())
+				{
+					m_TextStream.RemoveElementsBefore(m_LineBreaks[0] + 1);
+
+					if( _cursorPos> m_TextStream.GetCount())
+					{
+						_cursorPos=m_TextStream.GetCount();
+					}
+					else
+					{
+						_cursorPos-=m_LineBreaks[0]+1;
+						if(_cursorPos<0)
+						{
+							_cursorPos=0;
+						}
+					}
+
+					if(_select0>-1)
+					{
+						_select0 -=m_LineBreaks[0]+1;
+						if(_select0 <=0)
+						{
+							_select0 =-1;
+						}
+						_select1 -=m_LineBreaks[0]+1;
+						if(_select1 <=0)
+						{
+							_select1 =-1;
+						}
+					}
+
+					for (int i = m_TextStream.GetCount() - 1; i >= 0; i--)
+					{
+						vfunc156(m_TextStream[i], i+1);
+					}
+
+					_recalculateBreaksIndex=-1;
+					vfunc149();
+				}
+			}
+		}
+		else
+		{
+			sub_101ac8d0()->PlaySound("Resource\\warning.wav");
+			return;
+		}
+	}
+
+	if (_wrap)
+	{
+		vfunc156(ch, m_TextStream.GetCount());
+		_cursorPos=m_TextStream.GetCount();
+	}
+	else
+	{
+		for (int i =  m_TextStream.GetCount()- 1; i >= _cursorPos; i--)
+		{
+			vfunc156(m_TextStream[i], i+1);
+		}
+		vfunc156(ch, _cursorPos);
+		_cursorPos++;
+	}
+	if (ch == '\n')
+		vfunc149();
+	sub_101aff20();
+	_dataChanged = true;
+	sub_101b0650();
+	vfunc150();
+	vfunc109();
+	vfunc6();
+}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101b06b0 size=0x4b
 #include "vgui2__TextEntry.h"
 struct TEView2 { char pad[0xb0]; bool m_b0; };
@@ -2275,6 +2688,200 @@ void vgui2::TextEntry::vfunc122()
 	vfunc150();
 	vfunc109();
 	vfunc6();
+}
+// END FUNCTION
+
+// FUNCTION: 0x101b07e0 size=0xdc
+#include "vgui2__TextEntry.h"
+
+struct TEView
+{
+	char pad0[0x58];
+	int m_nLength;		// 0x58
+	int m_nCapacity;	// 0x5c
+	char *m_pText;		// 0x60
+	int m_n64;		// 0x64
+	char pad68[0x6c - 0x68];
+	int *m_p6c;		// 0x6c
+	int m_nCursor;		// 0x70
+	char pad74[0x8a - 0x74];
+	char m_bFlag;		// 0x8a
+	char pad8b[0xb0 - 0x8b];
+	char m_bB0;		// 0xb0
+	char padB1[0xd0 - 0xb1];
+	int m_nD0;		// 0xd0
+	char padD4[0x114 - 0xd4];
+	int m_n114;		// 0x114
+};
+
+struct TEBuf
+{
+	int m_nCount;
+	int m_nCapacity;
+	char *m_pData;
+};
+
+inline char TEGetChar(TEBuf *b, int i)
+{
+	if (i >= 0 && i < b->m_nCount)
+		return b->m_pData[i];
+	return 0;
+}
+
+#pragma auto_inline(off)
+void __fastcall sub_101b0650(void *self)
+{
+	TEView *v = (TEView *)self;
+	int n = v->m_nLength;
+	int cur = v->m_nCursor;
+	if (cur == n)
+	{
+		v->m_n114 = v->m_n64 - 2;
+		return;
+	}
+	v->m_n114 = 0;
+	int a;
+	for (;;)
+	{
+		a = v->m_n114;
+		int d = (a >= 0 && a < v->m_n64) ? v->m_p6c[a] : 0;
+		if (cur <= d)
+			break;
+		v->m_n114 = a + 1;
+	}
+	v->m_n114 = a - 1;
+}
+#pragma auto_inline(on)
+
+// TARGET: vgui2::TextEntry::vfunc129
+void vgui2::TextEntry::vfunc129()
+{
+	TEView *v = (TEView *)this;
+	TEBuf *b = (TEBuf *)((char *)this + 0x58);
+	if (!v->m_bFlag)
+		return;
+	if (v->m_nLength == 0)
+		return;
+	int x0, x1;
+	if (!vfunc158((int)&x0, (int)&x1))
+		return;
+	vfunc131();
+	int dif = x1 - x0;
+	for (int i = x1; i < v->m_nLength; i++)
+	{
+		char c = TEGetChar(b, i);
+		vfunc156(c, i - dif);
+	}
+	int n = v->m_nLength - dif;
+	if (n >= 0 && n <= v->m_nCapacity)
+		v->m_nLength = n;
+	vfunc109();
+	vfunc124();
+	v->m_bB0 = 1;
+	v->m_nCursor = x0;
+	::sub_101b0650(this);
+	vfunc150();
+}
+// END FUNCTION
+
+// FUNCTION: 0x101b08c0 size=0xf1
+#include "vgui2__TextEntry.h"
+
+struct TEView
+{
+	char m_pad0[0x58];
+	int m_58;
+	char m_pad5c[0x8];
+	int m_64;
+	char m_pad68[0x4];
+	int *m_6c;
+	int m_70;
+	char m_pad74[0xa0];
+	int m_114;
+};
+
+#pragma auto_inline(off)
+void vgui2::TextEntry::sub_101b0650()
+{
+	TEView *v = (TEView *)this;
+	if ( v->m_70 == v->m_58 )
+	{
+		v->m_114 = v->m_64 - 2;
+		return;
+	}
+
+	v->m_114 = 0;
+	while ( v->m_70 > ((v->m_114 >= 0 && v->m_114 < v->m_64) ? v->m_6c[v->m_114] : 0) )
+	{
+		v->m_114++;
+	}
+	v->m_114--;
+}
+#pragma auto_inline(on)
+
+template<class ELEMTYPE> class Dar_101b08c0
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	void SetCount(int count)
+	{
+		if ((count < 0) || (count > _capacity))
+		{
+			return;
+		}
+		_count = count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if ((index < 0) || (index >= _count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+struct TEView_101b08c0 { char pad[0x58]; Dar_101b08c0<char> m_TextStream; char pad64[0x70 - 0x64]; int _cursorPos; };
+#define TS (((TEView_101b08c0 *)this)->m_TextStream)
+
+// TARGET: vgui2::TextEntry::vfunc123
+void vgui2::TextEntry::vfunc123()
+{
+	if (!*(char *)((char *)this + 0x8a))
+		return;
+	if (TS.GetCount() == 0)
+		return;
+
+	int x0, x1;
+	bool selection = vfunc158((int)&x0, (int)&x1);
+	if (!selection)
+	{
+		x0 = ((TEView_101b08c0 *)this)->_cursorPos;
+		x1 = x0 + 1;
+		if (((TEView_101b08c0 *)this)->_cursorPos >= TS.GetCount())
+			return;
+	}
+
+	vfunc131();
+
+	int dif = x1 - x0;
+	for (int i = x1; i < TS.GetCount(); i++)
+	{
+		vfunc156(TS[i], i - dif);
+	}
+	TS.SetCount(TS.GetCount() - dif);
+
+	vfunc109();
+	vfunc124();
+	*(char *)((char *)this + 0xb0) = 1;
+	((TEView_101b08c0 *)this)->_cursorPos = x0;
+	sub_101b0650();
+	vfunc150();
 }
 // END FUNCTION
 
@@ -2804,6 +3411,48 @@ int vgui2::TextEntry::vfunc172(int *pLineIdx)
 	if (F(char, 0xb1))
 		return lineStart;
 	return F(int, 0xd0);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101b1300 size=0x89
+#include "vgui2__TextEntry.h"
+template<class ELEMTYPE> class Dar_101b1300
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+struct TEView_101b1300 { char pad[0x58]; Dar_101b1300<char> m_TextStream; };
+// TARGET: vgui2::TextEntry::vfunc108
+void vgui2::TextEntry::vfunc108(int offset, char *buf, int bufLen)
+{
+	if (!buf)
+		return;
+	int i;
+	for (i = offset; i < bufLen - 1; i++)
+	{
+		if (!vfunc163(&((TEView_101b1300 *)this)->m_TextStream, &i))
+		{
+			if (i >= ((TEView_101b1300 *)this)->m_TextStream.GetCount())
+				break;
+			buf[i - offset] = ((TEView_101b1300 *)this)->m_TextStream[i];
+		}
+	}
+	buf[i - offset] = 0;
+	buf[bufLen - 1] = 0;
 }
 // END FUNCTION
 

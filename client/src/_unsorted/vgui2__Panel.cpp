@@ -130,7 +130,7 @@ int vgui2::Panel::vfunc19()
 
 // FUNCTION: 0x101a99b0 size=0x3d
 #include "vgui2__Panel.h"
-struct Chain2 { virtual void c0(); virtual int Slot1(); };
+struct Chain2 { virtual void c0(); virtual vgui2::Panel *Slot1(); };	// IClientPanel: GetPanel
 struct Chain1 { virtual void c0(); virtual Chain2 *Slot1(int); };
 struct SurfView
 {
@@ -140,7 +140,7 @@ struct SurfView
 	virtual void v15(); virtual void v16(); virtual void v17(); virtual int Slot18(int);
 };
 SurfView *sub_101ac900();
-int vgui2::Panel::vfunc31()
+vgui2::Panel *vgui2::Panel::vfunc31()	// GetParent
 {
 	int h = sub_101ac900()->Slot18(vfunc0());
 	if (h)
@@ -286,7 +286,7 @@ namespace lifted {
 struct C101a9af0 { int sub_101a9af0(); };
 struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20(); virtual void u21(); virtual bool f22(); virtual void u23(); virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27(); virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35(); virtual void u36(); virtual void u37(); virtual void u38(); virtual void u39(); virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43(); virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47(); virtual void u48(); virtual void u49(); virtual void u50(); virtual void u51(); virtual void u52(); virtual void u53(); virtual void u54(); virtual void u55(); virtual void u56(); virtual void u57(); virtual void u58(); virtual void u59(); virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63(); virtual void u64(); virtual void u65(); virtual void u66(); virtual void u67(); virtual void u68(); virtual void u69(); virtual void u70(); virtual void u71(); virtual void u72(); virtual void u73(); virtual void u74(); virtual void u75(); virtual void u76(); virtual void u77(); virtual void u78(); virtual void u79(); virtual void u80(); virtual void u81(); virtual void u82(); virtual int f83(); virtual void u84(); virtual void u85(); virtual void u86(); virtual void u87(); virtual void u88(); virtual void u89(); virtual void u90(); virtual void u91(); virtual void u92(); virtual void u93(); virtual void u94(); virtual void u95(); virtual void u96(); virtual void u97(); virtual void u98(); virtual void u99(); virtual void u100(); virtual int f101(); };
 }
-void vgui2::Panel::vfunc3()
+void vgui2::Panel::Think()
 {
     ((lifted::V *)this)->f83();
     bool t0 = ((lifted::V *)this)->f22();
@@ -696,6 +696,27 @@ bool vgui2::Panel::vfunc34(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa130 size=0x38
+#include "vgui2__Panel.h"
+struct IPanel_101aa130
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual bool HasParent(int vpanel, int potentialParent);
+};
+IPanel_101aa130 *sub_101ac900();
+// TARGET: vgui2::Panel::vfunc35
+// the SDK's Panel::HasParent, taking a Panel: ipanel()->HasParent(GetVPanel(), potentialParent->GetVPanel())
+bool vgui2::Panel::vfunc35(vgui2::Panel *potentialParent)
+{
+	if (!potentialParent)
+		return false;
+	return sub_101ac900()->HasParent(vfunc0(), potentialParent->vfunc0());
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa170 size=0x86
 #include "vgui2__Panel.h"
 extern "C" int _strcmpi(const char *, const char *);
@@ -737,7 +758,7 @@ bool vgui2::Panel::vfunc40()
 
 // FUNCTION: 0x101aa250 size=0x5
 #include "vgui2__Panel.h"
-int vgui2::Panel::vfunc72(int a0)
+int vgui2::Panel::vfunc72(unsigned short a0)
 {
     return 0;
 }
@@ -886,6 +907,16 @@ void vgui2::Panel::sub_101aa6f0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101aa720 size=0x2a
+#include "vgui2__Panel.h"
+// vgui Panel::OnKeyTyped(wchar_t unichar): VtMB forwards the key to the parent
+void vgui2::Panel::vfunc93(unsigned short unichar)
+{
+	if (vfunc31())
+		((Panel *)vfunc31())->vfunc93(unichar);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101aa750 size=0x22
 #include "vgui2__Panel.h"
 namespace lifted {
@@ -957,6 +988,100 @@ bool vgui2::Panel::vfunc25(int x, int y)
 		return false;
 	bool inside = y < b;
 	return inside;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101aa840 size=0x1b8
+#include "vgui2__Panel.h"
+
+#define V1(n) virtual void n();
+#define V10(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3) V1(p##4) V1(p##5) V1(p##6) V1(p##7) V1(p##8) V1(p##9)
+struct Target_101aa840
+{
+	V1(a0) V1(a1) V1(a2) V1(a3) V1(a4) V1(a5) V1(a6)
+	virtual int vfunc7(int x, int y, bool bFlag);
+};
+struct IPanelV_101aa840
+{
+	V1(a0)
+	virtual Target_101aa840 *vfunc1(int vpanel);
+	V10(b)
+	V1(c0) V1(c1) V1(c2) V1(c3) V1(c4)
+	virtual int vfunc17(int vpanel, int index);
+	V1(d0) V1(d1) V1(d2)
+	virtual bool vfunc21(int vpanel);
+};
+extern IPanelV_101aa840 *sub_101ac900();
+
+// TARGET: vgui2::Panel::vfunc7
+// IsWithinTraverse(int x, int y, bool traversePopups)
+int vgui2::Panel::vfunc7(int x, int y, bool traversePopups)
+{
+	// if this one is not visible, its children won't be either
+	if (!(char)vfunc22())	// IsVisible() (bool: the header slot is still int)
+		return 0;
+
+	if (traversePopups)
+	{
+		int i, childCount = vfunc36();
+		// check popups first
+		for (i = childCount - 1; i >= 0; i--)
+		{
+			int panel = sub_101ac900()->vfunc17(vfunc0(), i);
+			if (sub_101ac900()->vfunc21(panel))
+			{
+				panel = sub_101ac900()->vfunc1(panel)->vfunc7(x, y, true);
+				if (panel != 0)
+				{
+					return panel;
+				}
+			}
+		}
+
+		// check children recursive, if you find one, just return first one
+		for (i = childCount - 1; i >= 0; i--)
+		{
+			int panel = sub_101ac900()->vfunc17(vfunc0(), i);
+			// we've already checked popups so ignore
+			if (!sub_101ac900()->vfunc21(panel))
+			{
+				panel = sub_101ac900()->vfunc1(panel)->vfunc7(x, y, true);
+				if (panel != 0)
+				{
+					return panel;
+				}
+			}
+		}
+
+		// check ourself
+		if (vfunc25(x, y))
+		{
+			return vfunc0();
+		}
+	}
+	else
+	{
+		// since we're not checking popups, it must be within us, so we can check ourself first
+		if (vfunc25(x, y))
+		{
+			for (int i = vfunc36() - 1; i >= 0; i--)
+			{
+				int panel = sub_101ac900()->vfunc17(vfunc0(), i);
+				// ignore popups
+				if (!sub_101ac900()->vfunc21(panel))
+				{
+					panel = sub_101ac900()->vfunc1(panel)->vfunc7(x, y, false);
+					if (panel != 0)
+					{
+						return panel;
+					}
+				}
+			}
+			return vfunc0();
+		}
+	}
+
+	return 0;
 }
 // END FUNCTION
 
@@ -1189,85 +1314,106 @@ void vgui2::Panel::vfunc79()
 
 // FUNCTION: 0x101aad80 size=0xda
 #include "vgui2__Panel.h"
+#include <stdlib.h>
+#include <string.h>
 
-extern "C" void *memset(void *, int, unsigned int);
-#pragma intrinsic(memset)
+namespace
+{
+// vgui's Dar<ELEMTYPE> (public/vgui/Dar.h): count, capacity, data
+template<class ELEMTYPE> class Dar
+{
+public:
+	void EnsureCapacity(int wantedCapacity)
+	{
+		if(wantedCapacity<=_capacity){return;}
 
-int sub_101ac8f0();
-void *sub_101d12a1(unsigned int);
-void sub_101d1296(void *);
-__declspec(noreturn) void sub_101d309f(int);
+		//double capacity until it is >= wantedCapacity
+		//this could be done with math, but iterative is just so much more fun
+		int newCapacity=_capacity;
+		if(newCapacity==0){newCapacity=1;}
+		while(newCapacity<wantedCapacity){newCapacity*=2;}
 
-struct IPanelV
+		//allocate and zero newData
+		ELEMTYPE* newData=new ELEMTYPE[newCapacity];
+		if(newData==0){exit(0);return;}
+		memset(newData,0,sizeof(ELEMTYPE)*newCapacity);
+		_capacity=newCapacity;
+
+		//copy data into newData
+		for(int i=0;i<_count;i++){newData[i]=_data[i];}
+
+		delete[] _data;
+		_data=newData;
+	}
+	int GetCount()
+	{
+		return _count;
+	}
+	int AddElement(ELEMTYPE elem)
+	{
+		EnsureCapacity(_count+1);
+		_data[_count]=elem;
+		_count++;
+		return _count - 1;
+	}
+	// returns the index of the element in the array, -1 if not found
+	int FindElement(ELEMTYPE elem)
+	{
+		for(int i=0;i<_count;i++)
+		{
+			if(_data[i]==elem)
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+	bool HasElement(ELEMTYPE elem)
+	{
+		if (FindElement(elem) >= 0)
+		{
+			return true;
+		}
+		return false;
+	}
+	void RemoveAll()
+	{
+		_count=0;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int _count;
+	int _capacity;
+	ELEMTYPE *_data;
+};
+}
+
+int sub_101ac8f0();	// ivgui()
+
+struct IVGuiV_101aad80
 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
 	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
 	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
 	virtual void v12(); virtual void v13(); virtual void v14();
-	virtual int v15(int id);
+	virtual int PanelToHandle(int panel);
 };
 
-struct CIntList
+// TARGET: vgui2::Panel::vfunc41
+void vgui2::Panel::vfunc41(int arg)	// AddActionSignalTarget
 {
-	int m_nCount;
-	int m_nCapacity;
-	int *m_pData;
-};
-
-void vgui2::Panel::vfunc41(int arg)
-{
-	Panel *pTarget = (Panel *)arg;
-	int value = ((IPanelV *)sub_101ac8f0())->v15(pTarget->vfunc0());
-
-	CIntList &list = *(CIntList *)((char *)this + 0x38);
-
-	int i = 0;
-	if ( list.m_nCount > 0 )
+	Panel *messageTarget = (Panel *)arg;
+	int target = ((IVGuiV_101aad80 *)sub_101ac8f0())->PanelToHandle(messageTarget->vfunc0());
+	if (!((Dar<int> *)((char *)this + 0x38))->HasElement(target))	// _actionSignalTargetDar
 	{
-		int size = list.m_nCount;
-		int *p = list.m_pData;
-		do
-		{
-			if ( *p == value )
-				goto found;
-			i++;
-			p++;
-		}
-		while ( i < size );
+		((Dar<int> *)((char *)this + 0x38))->AddElement(target);
 	}
-	goto grow;
-
-found:
-	if ( i >= 0 )
-		return;
-
-grow:
-	int newSize = *(volatile int *)&list.m_nCount + 1;
-	int cap = list.m_nCapacity;
-	if ( newSize > cap )
-	{
-		if ( cap == 0 )
-			cap = 1;
-		while ( cap < newSize )
-			cap += cap;
-
-		int nBytes = cap * 4;
-		int *pNew = (int *)sub_101d12a1(nBytes);
-		if ( !pNew )
-			sub_101d309f(0);
-
-		memset(pNew, 0, nBytes);
-		list.m_nCapacity = cap;
-
-		for ( int j = 0; j < list.m_nCount; j++ )
-			pNew[j] = list.m_pData[j];
-
-		sub_101d1296(list.m_pData);
-		list.m_pData = pNew;
-	}
-
-	list.m_pData[list.m_nCount] = value;
-	list.m_nCount = list.m_nCount + 1;
 }
 // END FUNCTION
 
@@ -1390,6 +1536,30 @@ void vgui2::Panel::vfunc43(void *pv)
 	{
 		message->vfunc21();
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x101aafb0 size=0x89
+#include "vgui2__Panel.h"
+struct PanelParentView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int *, int *, int *, int *); };
+struct PanelSurfaceView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(int, int, int, int, int); };
+PanelSurfaceView *sub_101ac900();
+// TARGET: vgui2::Panel::vfunc60
+void vgui2::Panel::vfunc60(void *parent)
+{
+    if (*(void **)((char *)this + 0x14) == parent)
+        return;
+    *(void **)((char *)this + 0x14) = parent;
+    if (parent)
+    {
+        int x, y, wide, tall;
+        ((PanelParentView *)parent)->v4(&x, &y, &wide, &tall);
+        sub_101ac900()->v11(vfunc0(), x, y, wide, tall);
+    }
+    else
+    {
+        sub_101ac900()->v11(vfunc0(), 0, 0, 0, 0);
+    }
 }
 // END FUNCTION
 
@@ -1932,6 +2102,25 @@ bool vgui2::Panel::vfunc44(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac470 size=0x33
+#include "vgui2__Panel.h"
+struct IVGuiPM {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void PostMessage(int target, void *params, int from, float delaySeconds);
+};
+extern IVGuiPM *sub_101ac8f0();
+
+// Panel::PostMessage(Panel *target, KeyValues *message, float delay) (vgui_controls/Panel.cpp)
+// TARGET: vgui2::Panel::vfunc23
+void vgui2::Panel::vfunc23(Panel *target, void *message, float delay)
+{
+	sub_101ac8f0()->PostMessage(target->vfunc0(), message, vfunc0(), delay);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac4b0 size=0x2f
 #include "vgui2__Panel.h"
 
@@ -1986,6 +2175,19 @@ void vgui2::Panel::vfunc45(int childName, void *message)
 	{
 		((KeyValuesView101ac4e0 *)message)->deleteThis();
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ac540 size=0x21
+#include "vgui2__Panel.h"
+#include "vgui2__KeyValues.h"
+// TARGET: vgui2::Panel::vfunc14
+// the SDK's Panel::RequestInfo(KeyValues *): ask the parent
+bool vgui2::Panel::vfunc14(vgui2::KeyValues *data)
+{
+	if (vfunc31())
+		return vfunc31()->vfunc14(data);
+	return false;
 }
 // END FUNCTION
 

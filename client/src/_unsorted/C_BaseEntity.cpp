@@ -608,6 +608,140 @@ C_BaseEntity::~C_BaseEntity()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009deb0 size=0x18f
+#include "C_BaseEntity.h"
+#include "CGlobalVarsBase.h"
+#include "Vector.h"
+#include "QAngle.h"
+#include "CBaseHandle.h"
+#include <string.h>
+
+extern Vector g_104d4970;
+extern QAngle g_104d5190;
+
+struct Sub164_1009deb0
+{
+	unsigned short m_w164;
+	short m_pad166;
+	char pad168[0x174 - 0x168];
+	int m_n174;
+	void Clear() { m_w164 = 0xffff; m_n174 = 0; }
+};
+
+struct ColView190
+{
+	void sub_10043150(void *);
+	void sub_10043230(int);
+	void sub_100432a0(int);
+};
+
+struct EntView1009deb0
+{
+	void sub_100a2460();
+	void sub_1009fc90(int);
+};
+
+struct color32_t
+{
+	unsigned char r, g, b, a;
+};
+
+struct EntFields_1009deb0
+{
+	char pad0[0x40];
+	int m_n40;          // 0x40
+	int m_n44;          // 0x44
+	int m_n48;          // 0x48
+	int m_n4c;          // 0x4c
+	color32_t m_clr50;  // 0x50
+	int m_arr54[7];     // 0x54..0x6f
+	float m_fl70;       // 0x70
+	float m_fl74;       // 0x74
+	int m_n78;          // 0x78
+	float m_fl7c;       // 0x7c
+	float m_fl80;       // 0x80
+	char pad84[0x9c - 0x84];
+	int m_n9c;          // 0x9c
+	int m_na0;          // 0xa0
+	int m_na4;          // 0xa4
+	Vector m_vecA8;     // 0xa8..0xb3
+	char padb4[0xd0 - 0xb4];
+	char *m_pD0;        // 0xd0
+	char padd4[0xe4 - 0xd4];
+	CBaseHandle m_hE4;  // 0xe4
+	unsigned short m_wE8; // 0xe8
+	short m_padEA;
+	char padec[0xf8 - 0xec];
+	int m_nF8;          // 0xf8
+	int m_arrFC[12];    // 0xfc..0x12b
+	char m_c12c;        // 0x12c
+	bool m_b12d;        // 0x12d
+	short m_pad12e;
+	char pad130[0x148 - 0x130];
+	Vector m_vec148;    // 0x148..0x153
+	QAngle m_ang154;    // 0x154..0x15f
+	int m_n160;         // 0x160
+	Sub164_1009deb0 m_164;
+	char pad178[0x180 - 0x178];
+	int m_n180;         // 0x180
+	int m_n184;         // 0x184
+	char pad188[0x190 - 0x188];
+	ColView190 m_Collision; // 0x190
+	char pad191[0x23c - 0x191];
+	Vector m_vec23c;    // 0x23c..0x247
+	QAngle m_ang248;    // 0x248..0x253
+};
+
+// TARGET: C_BaseEntity::vfunc78
+void C_BaseEntity::vfunc78()
+{
+	EntFields_1009deb0 *f = (EntFields_1009deb0 *)this;
+	f->m_b12d = true;
+	f->m_hE4 = CBaseHandle();
+	f->m_164.Clear();
+	f->m_wE8 = 0xffff;
+	f->m_n180 = 0xffff;
+	ColView190 &col = f->m_Collision;
+	col.sub_10043150(this);
+	f->m_n44 = -1;
+	col.sub_10043150(this);
+	vfunc40((char *)&g_104d4970);
+	vfunc42((char *)&g_104d5190);
+	f->m_n40 = 0;
+	f->m_vec23c.Init();
+	f->m_ang248.Init();
+	f->m_vecA8.Init();
+	((EntView1009deb0 *)this)->sub_100a2460();
+	f->m_vec148.Init();
+	f->m_ang154.Init();
+	f->m_fl80 = 0.0f;
+	f->m_fl70 = 0.0f;
+	col.sub_10043230(0);
+	col.sub_100432a0(0);
+	((EntView1009deb0 *)this)->sub_1009fc90(0);
+	sub_1009fc60(0, 0);
+	color32_t c;
+	c.r = 255;
+	c.g = 255;
+	c.b = 255;
+	c.a = 255;
+	f->m_fl74 = 0.0f;
+	f->m_nF8 = 0;
+	f->m_n48 = 0;
+	f->m_clr50 = c;
+	f->m_n4c = 0;
+	f->m_n9c = 0;
+	f->m_n160 = 0;
+	vfunc97(0);
+	f->m_fl7c = gpGlobals->curtime;
+	memset(f->m_arr54, 0, sizeof(f->m_arr54));
+	memset(f->m_arrFC, 0, sizeof(f->m_arrFC));
+	delete f->m_pD0;
+	f->m_pD0 = 0;
+	f->m_n184 |= 0x40000;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009e040 size=0x1
 #include "C_BaseEntity.h"
 void C_BaseEntity::vfunc19()
@@ -1166,6 +1300,8 @@ void C_BaseEntity::NotifyShouldTransmit(int state)
 // END FUNCTION
 
 // FUNCTION: 0x100a0240 size=0x94
+#include "Vector.h"
+#include "QAngle.h"
 #include "C_BaseEntity.h"
 char sub_100cc190(void *, int, void *);
 struct Ent_100a0240 {
@@ -1176,16 +1312,20 @@ struct Ent_100a0240 {
 	virtual void v19();
 	bool sub_100a2ba0();
 };
+struct EntOld_100a0240 {
+	char pad[0x29c];
+	Vector m_vecOldOrigin;	// 0x29c
+	QAngle m_angOldRotation;	// 0x2a8
+	Vector m_vecNetworkOrigin;	// 0x2b4
+	QAngle m_angNetworkAngles;	// 0x2c0
+	char pad2[0x3dc - 0x2cc];
+	int m_DataChangeEventRef;	// 0x3dc
+};
 void C_BaseEntity::PreDataUpdate(int updateType)
 {
-	volatile int *p = (volatile int *)this + 2;
-	p[0x294/4] = p[0x2ac/4];
-	p[0x298/4] = p[0x2b0/4];
-	p[0x29c/4] = p[0x2b4/4];
-	p[0x2a0/4] = p[0x2b8/4];
-	p[0x2a4/4] = p[0x2bc/4];
-	p[0x2a8/4] = p[0x2c0/4];
-	if (sub_100cc190(this ? (char *)this + 8 : 0, updateType, (char *)p + 0x3d4)) {
+	((EntOld_100a0240 *)this)->m_vecOldOrigin = ((EntOld_100a0240 *)this)->m_vecNetworkOrigin;
+	((EntOld_100a0240 *)this)->m_angOldRotation = ((EntOld_100a0240 *)this)->m_angNetworkAngles;
+	if (sub_100cc190(this ? (char *)this + 8 : 0, updateType, &((EntOld_100a0240 *)this)->m_DataChangeEventRef)) {
 		OnPreDataChanged(updateType);
 	}
 	if (updateType == 0) {
@@ -1268,7 +1408,7 @@ struct NetPair { float a; float b; };
 // TARGET: ?PostDataUpdate@C_BaseEntity@@UAEXH@Z
 void C_BaseEntity::PostDataUpdate(int updateType)
 {
-	vfunc44((int)&F(Vector, 0x2b4));
+	SetLocalOrigin(F(Vector, 0x2b4));
 	vfunc46((int)&F(Vector, 0x2c0));
 	if (F(int, 0x44) == 0) {
 		F(int, 0x80) = 1;
@@ -1537,36 +1677,43 @@ bool C_BaseEntity::vfunc75()
 // END FUNCTION
 
 // FUNCTION: 0x100a0c10 size=0xff
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "C_BaseEntity.h"
 #include "engineclient.h"
+struct ColorRGBExp32_100a0c10 {
+	unsigned char r, g, b;
+	signed char exponent;
+};
 struct dlight_100a0c10 {
-	int m_unk0;
+	int flags;
 	Vector origin;
 	float radius;
-	unsigned char r, g, b, e;
+	ColorRGBExp32_100a0c10 color;
 	float die;
 };
 #define F(t, o) (*(t *)((char *)this + (o)))
 // TARGET: C_BaseEntity::vfunc76
 void C_BaseEntity::vfunc76()
 {
-	unsigned int index = F(int, 0x44);
-	if (index == render->vfunc39())
+	dlight_100a0c10 *dl;
+
+	if (F(int, 0x44) == render->vfunc39())
 		return;
-	if (F(unsigned char, 0x74) & 4) {
-		dlight_100a0c10 *dl = (dlight_100a0c10 *)effects->CL_AllocDlight(index);
+
+	if (F(int, 0x74) & 4)
+	{
+		dl = (dlight_100a0c10 *)effects->CL_AllocDlight(F(int, 0x44));
 		dl->origin = GetAbsOrigin();
-		pcd_stage(dl)->origin.z += 16.0f;
-		dl->r = dl->g = dl->b = 250;
-		dl->radius = enginerandom->RandomFloat(400.0, 431.0f);
+		dl->origin[2] += 16;
+		dl->color.r = dl->color.g = dl->color.b = 250;
+		dl->radius = enginerandom->RandomFloat(400, 431);
 		dl->die = engine->Time(0) + 0.001;
 	}
-	if (F(unsigned char, 0x74) & 8) {
-		dlight_100a0c10 *dl = (dlight_100a0c10 *)effects->CL_AllocDlight(F(int, 0x44));
+	if (F(int, 0x74) & 8)
+	{
+		dl = (dlight_100a0c10 *)effects->CL_AllocDlight(F(int, 0x44));
 		dl->origin = GetAbsOrigin();
-		dl->r = dl->g = dl->b = 100;
-		dl->radius = enginerandom->RandomFloat(200.0, 231.0f);
+		dl->color.r = dl->color.g = dl->color.b = 100;
+		dl->radius = enginerandom->RandomFloat(200, 231);
 		dl->die = engine->Time(0) + 0.001;
 	}
 }
@@ -1645,7 +1792,7 @@ void C_BaseEntity::vfunc77()
 		}
 		{
 			Vector b = vOffset + pEnt->GetAbsOrigin();
-			vfunc44((int)&b);
+			SetLocalOrigin(b);
 		}
 		angles = pEnt->GetAbsAngles();
 		angles.x += 90.0f;
@@ -1703,6 +1850,258 @@ void C_BaseEntity::OnDataChanged(int updateType)
 	if (a[0] != b[0] || a[1] != b[1] || a[2] != b[2] || a[3] != b[3] || a[4] != b[4] || a[5] != b[5])
 		sub_1009e2d0(1);
 	sub_100a0650("OnDataChanged");
+}
+// END FUNCTION
+
+// FUNCTION: 0x100a1400 size=0x61f
+#include "C_BaseEntity.h"
+#include "C_BasePlayer.h"
+#include "CInput.h"
+#include "engineclient.h"
+#include <math.h>
+
+#pragma intrinsic(sin, fabs)
+
+struct CViewRender_100a1400 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void vfunc42(C_BaseEntity *pEnt); };
+extern CViewRender_100a1400 *g_102d43d8;
+
+const Vector &sub_10198d30();	// CurrentViewOrigin
+const Vector &sub_10198d50();	// CurrentViewForward
+
+struct HV { C_BaseEntity *sub_1007bab0(); };
+struct COwner_100ac070 { C_BaseEntity *sub_100ac070(); };
+struct CAnim_100a1400 { bool sub_10093e40(); float sub_10093e90(int); };
+struct CObf_100a1400 { float sub_10099880(); };
+struct CTimer3f0 { char pad[0x10a4]; float m_flStart; };
+struct CTimer404 { char pad[0x64c]; float m_flStart; };
+
+struct CFxView_100a1400
+{
+	char m_pad0000[0x44];
+	int index;	// 0x44
+	int m_nRenderMode;	// 0x48
+	int m_nRenderFX;	// 0x4c
+	unsigned char m_r, m_g, m_b, m_a;	// 0x50 m_clrRender
+	char m_pad0054[0x3ec - 0x54];
+	HV *m_p3ec;	// 0x3ec
+	CTimer3f0 *m_p3f0;	// 0x3f0
+	char m_pad03f4[0x400 - 0x3f4];
+	COwner_100ac070 *m_p400;	// 0x400
+	CTimer404 *m_p404;	// 0x404
+};
+
+#define FXV ((CFxView_100a1400 *)this)
+
+int C_BaseEntity::ComputeFxBlend()
+{
+	int iBlend = 0;
+	float offset = FXV->index * 363.0;
+
+	switch (FXV->m_nRenderFX)
+	{
+	case 3:
+		iBlend = FXV->m_a + 0x40 * sin(engine->Time(0) * 2 + offset);
+		break;
+	case 4:
+		iBlend = FXV->m_a + 0x40 * sin(engine->Time(0) * 8 + offset);
+		break;
+	case 28:
+		iBlend = 0xff * fabs(sin(engine->Time(0) * 12 + offset));
+		break;
+	case 1:
+		iBlend = FXV->m_a + 0x10 * sin(engine->Time(0) * 2 + offset);
+		break;
+	case 2:
+		iBlend = FXV->m_a + 0x10 * sin(engine->Time(0) * 8 + offset);
+		break;
+	case 5:
+		if (FXV->m_a > 0)
+			FXV->m_a = FXV->m_a - 1;
+		else
+			FXV->m_a = 0;
+		iBlend = FXV->m_a;
+		break;
+	case 6:
+		if (FXV->m_a > 3)
+			FXV->m_a = FXV->m_a - 4;
+		else
+			FXV->m_a = 0;
+		iBlend = FXV->m_a;
+		break;
+	case 7:
+		if (FXV->m_a < 255)
+			FXV->m_a = FXV->m_a + 1;
+		else
+			FXV->m_a = 255;
+		iBlend = FXV->m_a;
+		break;
+	case 8:
+		if (FXV->m_a < 252)
+			FXV->m_a = FXV->m_a + 4;
+		else
+			FXV->m_a = 255;
+		iBlend = FXV->m_a;
+		break;
+	case 9:
+		iBlend = 20 * sin(engine->Time(0) * 4 + offset);
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 10:
+		iBlend = 20 * sin(engine->Time(0) * 16 + offset);
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 11:
+		iBlend = 20 * sin(engine->Time(0) * 36 + offset);
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 12:
+		iBlend = 20 * (sin(engine->Time(0) * 2) + sin(engine->Time(0) * 17 + offset));
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 13:
+		iBlend = 20 * (sin(engine->Time(0) * 16) + sin(engine->Time(0) * 23 + offset));
+		if (iBlend < 0)
+			iBlend = 0;
+		else
+			iBlend = FXV->m_a;
+		break;
+	case 15:
+	case 16:
+		{
+			Vector tmp;
+			float dist;
+
+			VectorCopy(GetAbsOrigin(), tmp);
+			VectorSubtract(tmp, sub_10198d30(), tmp);
+			dist = DotProduct(tmp, sub_10198d50());
+
+			if (FXV->m_nRenderFX == 15)
+				dist = 1;
+			if (dist <= 0)
+			{
+				iBlend = 0;
+			}
+			else
+			{
+				FXV->m_a = 180;
+				if (dist <= 100)
+					iBlend = FXV->m_a;
+				else
+					iBlend = (int)((1.0 - (dist - 100) * (1.0 / 400.0)) * FXV->m_a);
+				iBlend += enginerandom->RandomInt(-32, 31);
+			}
+		}
+		break;
+	case 30:
+		{
+			CTimer3f0 *p = FXV->m_p3f0;
+			iBlend = 255;
+			if (p)
+				iBlend = 255.0 - (engine->Time(0) - p->m_flStart) * 127.5;
+		}
+		break;
+	case 31:
+		{
+			CTimer3f0 *p = FXV->m_p3f0;
+			iBlend = 255;
+			if (p)
+				iBlend = (engine->Time(0) - p->m_flStart) * 127.5;
+		}
+		break;
+	case 35:
+		{
+			CTimer404 *p = FXV->m_p404;
+			iBlend = 128;
+			if (p)
+				iBlend = (engine->Time(0) - p->m_flStart) * 255.0;
+		}
+		break;
+	case 34:
+		{
+			CTimer404 *p = FXV->m_p404;
+			iBlend = 128;
+			if (p)
+				iBlend = 255 - (int)((engine->Time(0) - p->m_flStart) * 255.0);
+		}
+		break;
+	default:
+		{
+			C_BasePlayer *pLocal = C_BasePlayer::GetLocalPlayer();
+			COwner_100ac070 *p400 = FXV->m_p400;
+			CAnim_100a1400 *pAnim = (CAnim_100a1400 *)FXV->m_p404;
+			C_BaseEntity *pOwner;
+			if (FXV->m_p3ec)
+				pOwner = FXV->m_p3ec->sub_1007bab0();
+			else if (p400)
+				pOwner = p400->sub_100ac070();
+			else
+				pOwner = (C_BaseEntity *)FXV->m_p3f0;
+
+			if (pAnim && pAnim->sub_10093e40())
+			{
+				iBlend = pAnim->sub_10093e90(0) * 255.0;
+			}
+			else if (pOwner)
+			{
+				iBlend = ((CObf_100a1400 *)pOwner)->sub_10099880();
+				if (iBlend < 254 && iBlend > 0)
+				{
+					g_102d43d8->vfunc42(this);
+				}
+				else if (input->vfunc29() && pOwner == pLocal)
+				{
+					float f = input->vfunc53();
+					if (f <= 0.15)
+						f = 0;
+					iBlend = f * 255.0;
+				}
+			}
+			else
+			{
+				if (FXV->m_nRenderMode == 0)
+					iBlend = 255;
+				else
+					iBlend = FXV->m_a;
+			}
+		}
+		break;
+	}
+
+	if (iBlend > 255)
+		iBlend = 255;
+	else if (iBlend < 0)
+		iBlend = 0;
+	return iBlend;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100a1a20 size=0x4a
+#include "C_BaseEntity.h"
+
+// TARGET: C_BaseEntity::GetColorModulation
+// IClientRenderable slot 13: m_clrRender (color32 at +0x50) as floats
+void C_BaseEntity::GetColorModulation(float *color)
+{
+	const unsigned char *clr = (const unsigned char *)this + 0x50;
+	color[0] = clr[0] * (1.0f / 255.0f);
+	color[1] = clr[1] * (1.0f / 255.0f);
+	color[2] = clr[2] * (1.0f / 255.0f);
 }
 // END FUNCTION
 
@@ -1773,15 +2172,10 @@ char * C_BaseEntity::vfunc43()
 
 // FUNCTION: 0x100a2360 size=0x21
 #include "C_BaseEntity.h"
-int C_BaseEntity::vfunc44(int a0)
+#include "Vector.h"
+void C_BaseEntity::SetLocalOrigin(const Vector &origin)
 {
-    int t0 = *(int *)((char *)a0);
-    *(int *)((char *)this + 0x254) = t0;
-    int t1 = *(int *)((char *)a0 + 4);
-    *(int *)((char *)this + 0x258) = t1;
-    int t2 = *(int *)((char *)a0 + 8);
-    *(int *)((char *)this + 0x25c) = t2;
-    return t2;
+	*(Vector *)((char *)this + 0x254) = origin;
 }
 // END FUNCTION
 

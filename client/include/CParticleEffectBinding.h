@@ -34,6 +34,14 @@ public:
 	void sub_10116720(bool bBucketSort, bool bNoRender, void *pMaterial, float flFrameTime, Vector *pMins, Vector *pMaxs, bool *pbWireframe, bool bWireframePass);	// DrawMaterialParticles
 	void sub_10116010(bool bBucketSort, bool bWireframe, Vector *pMins, Vector *pMaxs);
 	virtual int DrawModel(int flags, int a1);	// IClientRenderable slot 9 (0x10116070)
+	virtual const Vector &GetRenderOrigin();	// IClientRenderable slot 1 (0x10115ea0)
+	virtual const QAngle &GetRenderAngles();	// slot 2 (0x10115ef0)
+	virtual bool ShouldDraw();	// slot 3 (0x10115f90)
+	virtual bool IsTransparent();	// slot 4 (0x10115fa0)
+	virtual bool Renderable_vfunc6();	// slot 6 (0x10115df0)
+	virtual int Renderable_vfunc10(int a0, int a1);	// slot 10 (0x10115e00)
+	virtual void GetRenderBounds(Vector &mins, Vector &maxs);	// slot 18 (0x10115f00)
+	virtual void GetRenderBoundsWorldspace(Vector &mins, Vector &maxs);	// slot 19 (0x10115f60)
 	void SetAlwaysSimulate(bool bAlwaysSimulate) { if (bAlwaysSimulate) m_unk34 |= 0x10; else m_unk34 &= ~0x10; }
 	void SetDrawn(bool bDrawn) { if (bDrawn) m_unk34 |= 0x20; else m_unk34 &= ~0x20; }	// the flags at +0x34 (FLAGS_DRAWN)
 	unsigned short m_unk08; unsigned short m_unk0a;

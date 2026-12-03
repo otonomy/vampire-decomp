@@ -33,18 +33,17 @@ void CHudEntityElement::vfunc5(int)
 	if (!self->m_i10)
 		self->m_i10 = sub_100ccbd0(modelinfo->GetModelName(modelinfo->GetModel(self->m_pData->m_i410)));
 	g_102bc800->v6(self->m_i10, self->m_pData->m_r, self->m_pData->m_g, self->m_pData->m_b);
-	HudEntData *volatile *vp = &self->m_pData;
-	int x0 = (int)(sub_100cd100() * (*vp)->m_f41c);
-	HudEntData *p = *vp;
-	int y0 = (int)(sub_100cd0f0() * (1.0f - p->m_f420));
-	int x1 = (int)p->m_f424;
-	int y1 = (int)-p->m_f428;
+	
+	int x0 = (int)(sub_100cd100() * self->m_pData->m_f41c);
+		int y0 = (int)(sub_100cd0f0() * (1.0f - self->m_pData->m_f420));
+	int x1 = (int)self->m_pData->m_f424;
+	int y1 = (int)-self->m_pData->m_f428;
 	if (x1 < 0) { x0 += x1; x1 = -x1; }
 	if (y1 < 0) { y0 += y1; y1 = -y1; }
-	if (p->m_b430)
-		g_102bc800->v12(p->m_i418, x0, y0, x1, y1, 0);
+	if (self->m_pData->m_b430)
+		g_102bc800->v12(self->m_pData->m_i418, x0, y0, x1, y1, 0);
 	else
-		g_102bc800->v7(p->m_i418, x0, y0, x1, y1, 0);
+		g_102bc800->v7(self->m_pData->m_i418, x0, y0, x1, y1, 0);
 }
 // END FUNCTION
 
