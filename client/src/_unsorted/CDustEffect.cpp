@@ -12,7 +12,7 @@ extern "C" double sin(double);
 #pragma intrinsic(sin)
 
 #define M_PI 3.14159265358979323846
-#define Assert(_exp) ((void)(_exp))
+#define Assert(_exp) ((void)0)
 
 inline int RoundFloatToInt(float f)
 {
@@ -75,6 +75,8 @@ public:
 	}
 	inline void sub_100319d0(float x, float y, float z)	// Position3f
 	{
+		Assert(m_pPosition && m_pCurrPosition);
+		Assert(IsFinite(x) && IsFinite(y) && IsFinite(z));
 		float *pDst = m_pCurrPosition;
 		*pDst++ = x;
 		*pDst++ = y;
@@ -82,6 +84,9 @@ public:
 	}
 	inline void sub_10031a20(int stage, float s, float t)	// TexCoord2f
 	{
+		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+
 		float *pDst = m_pCurrTexCoord[stage];
 		*pDst++ = s;
 		*pDst = t;
