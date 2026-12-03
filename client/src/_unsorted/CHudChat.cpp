@@ -101,3 +101,13 @@ void CHudChat::vfunc13(int w, int h)
 	((vgui2::Panel *)this)->sub_101a9890(w, h);
 }
 // END FUNCTION
+
+// FUNCTION: 0x100f2700 size=0x8
+#include "CHudChat.h"
+
+// The vtable of CHudChat's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of CHudChat::Think; VC6 writes it
+// with the class's vtables, which `new` in a function nothing calls emits here
+CHudChat *pcd_emit_100f2700(const CHudChat &other) { return new CHudChat(other); }
+
+// TARGET: ?Think@CHudChat@@WBA@AEXXZ
+// END FUNCTION
