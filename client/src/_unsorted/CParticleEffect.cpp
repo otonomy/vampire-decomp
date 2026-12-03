@@ -4,23 +4,18 @@
 // FUNCTION: 0x10117f60 size=0x1e
 #include "CParticleEffect.h"
 
-// VC6 writes CParticleEffect's scalar deleting destructor where it emits the class's vtable; `new` in a function
-// nothing calls makes it emit both here
-CParticleEffect *pcd_emit_10117f60() { return new CParticleEffect; }
+// VC6 writes CParticleEffect's scalar deleting destructor where it emits the class's vtable; the implicit copy
+// constructor in a function nothing calls makes it emit both here (the class has its own constructor now)
+CParticleEffect *pcd_emit_10117f60(const CParticleEffect &other) { return new CParticleEffect(other); }
 
 // TARGET: ??_GCParticleEffect@@UAEPAXI@Z
 // END FUNCTION
 
 // FUNCTION: 0x10117f80 size=0x20
 #include "CParticleEffect.h"
-#include "CParticleEffectBinding.h"
-extern void *vt_101e5584[];
 CParticleEffect::~CParticleEffect()
 {
-	m_unk68 = 0;
-	CParticleEffectBinding *b = (CParticleEffectBinding *)&m_unk08;
-	b->~CParticleEffectBinding();
-	*(void ***)this = vt_101e5584;
+	m_Flags = 0;
 }
 // END FUNCTION
 
@@ -29,18 +24,17 @@ CParticleEffect::~CParticleEffect()
 struct Vec3 { float x, y, z; };
 void CParticleEffect::sub_10118010(Vec3 &out)
 {
-	out.x = *(float *)&m_unk5c;
-	out.y = *(float *)&m_unk60;
-	out.z = *(float *)&m_unk64;
+	out.x = m_vSortOrigin.x;
+	out.y = m_vSortOrigin.y;
+	out.z = m_vSortOrigin.z;
 }
 // END FUNCTION
 
 // FUNCTION: 0x10118030 size=0x2a
 #include "CParticleEffect.h"
-#include "CParticleEffectBinding.h"
 void CParticleEffect::vfunc5(int a)
 {
-	CParticleEffectBinding *b = (CParticleEffectBinding *)&m_unk08;
+	CParticleEffectBinding *b = &m_ParticleEffect;
 	if (!b->sub_10116710() && sub_10117fc0())
 		b->m_unk34 |= 1;
 }

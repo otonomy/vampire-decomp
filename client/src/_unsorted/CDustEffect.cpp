@@ -237,7 +237,7 @@ bool CDustEffect::vfunc3(CFuncDustParticle *pParticle, ParticleDraw *pDraw, floa
 
 // VC6 writes CDustEffect's scalar deleting destructor where it emits the class's vtable; `new` in a function
 // nothing calls makes it emit both here
-CDustEffect *pcd_emit_100bb410() { return new CDustEffect; }
+CDustEffect *pcd_emit_100bb410(const CDustEffect &other) { return new CDustEffect(other); }
 
 // TARGET: ??_GCDustEffect@@UAEPAXI@Z
 // END FUNCTION

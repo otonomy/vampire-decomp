@@ -74354,7 +74354,7 @@ void C_Func_Dust::sub_100babb0()
 				pParticle->m_Color = *(int *)m_Color;
 				pParticle->m_unk34 = 0;
 				pParticle->m_unk38 = 0;
-				DustPMaterial_view *pMat = ((DustMaterialList_view *)&m_ParticleEffect.m_unk08)->sub_101165c0(m_hMaterial);
+				DustPMaterial_view *pMat = ((DustMaterialList_view *)&m_ParticleEffect.m_ParticleEffect)->sub_101165c0(m_hMaterial);
 				if (pMat)
 					pParticle->m_unk3c = pMat->v6();
 				else
@@ -114421,7 +114421,7 @@ public:
 CSmartPtr<CSimple3DEmitter> sub_10115600(const char *name)
 {
 	CSimple3DEmitter *p = new CSimple3DEmitter(name);
-	int *pf = &p->m_unk3c;
+	int *pf = &p->m_ParticleEffect.m_unk34;	// the binding flags (CParticleEffect +0x08, +0x34)
 	*pf &= ~0x80;
 	return CSmartPtr<CSimple3DEmitter>(p);
 }
@@ -116139,17 +116139,16 @@ int CView::sub_10117fc0() { return m6c == 0; }
 // TARGET: CParticleEffect::sub_10117fd0
 void CParticleEffect::sub_10117fd0()
 {
-	m_unk6c++;
+	m_RefCount++;
 }
 // END FUNCTION
 
 // FUNCTION: 0x10117fe0 size=0x28
 #include "CParticleEffect.h"
-#include "CParticleEffectBinding.h"
 void CParticleEffect::sub_10117fe0()
 {
-	if (--m_unk6c == 0 && (m_unk68 & 2)) {
-		CParticleEffectBinding *b = (CParticleEffectBinding *)&m_unk08;
+	if (--m_RefCount == 0 && (m_Flags & FLAG_ALLOCATED)) {
+		CParticleEffectBinding *b = &m_ParticleEffect;
 		if (!b->sub_10116710())
 			b->m_unk34 |= 1;
 	}

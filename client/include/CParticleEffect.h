@@ -3,10 +3,14 @@
 // the destructor is slot 0 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "IParticleEffect.h"
+#include "CParticleEffectBinding.h"
+#include "Vector.h"
 
 class CParticleEffect : public IParticleEffect
 {
 public:
+	enum { FLAG_ALLOCATED = (1<<1) };
+	CParticleEffect( const char *pDebugName );
 	virtual ~CParticleEffect();
 	void sub_10117fd0();
 	void sub_10118010(struct Vec3 &out);
@@ -17,31 +21,9 @@ public:
 	void sub_10117fe0();
 	void *sub_101180b0(const char *pMaterialName);	// GetPMaterial
 	void *sub_101180c0(int size, void *pMaterial, const class Vector &pos);	// AddParticle
-	int m_unk04;
-	int m_unk08;
-	int m_unk0c;
-	int m_unk10;
-	int m_unk14;
-	int m_unk18;
-	int m_unk1c;
-	int m_unk20;
-	int m_unk24;
-	int m_unk28;
-	int m_unk2c;
-	int m_unk30;
-	int m_unk34;
-	int m_unk38;
-	int m_unk3c;
-	int m_unk40;
-	int m_unk44;
-	int m_unk48;
-	int m_unk4c;
-	int m_unk50;
-	int m_unk54;
-	int m_unk58;
-	int m_unk5c;
-	int m_unk60;
-	int m_unk64;
-	int m_unk68;
-	int m_unk6c;
+	char const *m_pDebugName;	// 0x04
+	CParticleEffectBinding m_ParticleEffect;	// 0x08 .. 0x5c
+	Vector m_vSortOrigin;	// 0x5c
+	int m_Flags;	// 0x68
+	int m_RefCount;	// 0x6c
 };
