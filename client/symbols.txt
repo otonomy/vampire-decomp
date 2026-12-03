@@ -3511,6 +3511,7 @@
 0x10064bb0 func   ?sub_10064bb0@@YAXXZ sub_10064bb0
 0x10064c60 func   ?sub_10064c60@@YAXXZ sub_10064c60
 0x10064c70 func   ?sub_10064c70@@YGXHHPAH@Z sub_10064c70
+0x10064c70 func   ?sub_10064c70@CTargeted@@QAEXHPBDPAH@Z CTargeted::sub_10064c70
 0x10064cf0 func   ?sub_10064cf0@@YAX_NM@Z sub_10064cf0
 0x10064d50 func   ?sub_10064d50@@YAXPAUSEnt@@00@Z sub_10064d50
 0x10064dd0 func   ?sub_10064dd0@@YAHHD@Z sub_10064dd0
