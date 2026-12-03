@@ -393,7 +393,6 @@ void CGameMovement::vfunc10(Vector &wishdir, float wishspeed, float accel)
 // END FUNCTION
 
 // FUNCTION: 0x100e9710 size=0x724
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CBaseEntityList.h"
 #include "CGameMovement.h"
 #include "CGameMovementViews.h"
@@ -455,16 +454,18 @@ void CGameMovement::vfunc11()
 {
 	int i;
 	Vector wishvel;
+	float spd;
 	float fmove, smove;
 	Vector wishdir;
 	float wishspeed;
 	Vector dest;
+	Vector original, originalvel;
+	Vector down, downvel;
+	float downdist, updist;
 	CGameTrace pm;
 	Vector forward, right, up;
-	Vector original, originalvel, down, downvel;
-	sub_101090a0(*(QAngle *)&PLAYER->m_vec58, &forward, &right, &up);
 
-	float downdist, updist;
+	sub_101090a0(*(QAngle *)&PLAYER->m_vec58, &forward, &right, &up);
 
 	CUnknown100e9e40 oldground;
 	oldground.sub_100e9e40((int)((CMoveDataView *)m_pMove)->g104());
@@ -493,7 +494,9 @@ void CGameMovement::vfunc11()
 		VectorNormalize(right);
 	}
 
-	i = 0; while (i < 2) { wishvel[i] = fmove * forward[i] + right[i] * smove; i = 1 + i; }
+	for (i = 0; i < 2; i++)
+		wishvel[i] = forward[i] * fmove + right[i] * smove;
+
 	wishvel[2] = 0;
 
 	VectorCopy(wishvel, wishdir);
@@ -505,8 +508,8 @@ void CGameMovement::vfunc11()
 		wishspeed = PLAYER->m_flMaxSpeed;
 	}
 
-	PLAYER->m_vecVelocity[2] = 0;
-	if (pcd_stage(PLAYER->m_bD0))
+	PLAYER->m_vecVelocity.z = 0;
+	if (PLAYER->m_bD0)
 	{
 		PLAYER->m_vecVelocity = wishvel;
 	}
@@ -514,23 +517,25 @@ void CGameMovement::vfunc11()
 	{
 		vfunc10(wishdir, wishspeed, g_104dfc98.GetFloat());
 	}
-	PLAYER->m_vecVelocity[2] = 0;
+	PLAYER->m_vecVelocity.z = 0;
 
 	VectorAdd(PLAYER->m_vecVelocity, MOVE->m_vecBaseVelocity, PLAYER->m_vecVelocity);
 
-	if (PLAYER->m_vecVelocity.Length() < 1.0f)
+	spd = VectorLength(PLAYER->m_vecVelocity);
+
+	if (spd < 1.0f)
 	{
 		PLAYER->m_vecVelocity.Init();
 		return;
 	}
 
 	dest[0] = PLAYER->m_vecOrigin[0] + PLAYER->m_vecVelocity[0] * gpGlobals->frametime;
-	dest[1] = PLAYER->m_vecOrigin[1] + gpGlobals->frametime * PLAYER->m_vecVelocity[1];
+	dest[1] = PLAYER->m_vecOrigin[1] + PLAYER->m_vecVelocity[1] * gpGlobals->frametime;
 	dest[2] = PLAYER->m_vecOrigin[2];
 
 	TracePlayerBBox(this, PLAYER->m_vecOrigin, dest, 0x201400b, 6, pm);
 
-	PLAYER->m_vec80 += (wishdir * wishspeed);
+	PLAYER->m_vec80 += wishdir * wishspeed;
 
 	if (pm.m_fraction == 1)
 	{
@@ -538,8 +543,13 @@ void CGameMovement::vfunc11()
 		return;
 	}
 
-	if (0 == ((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&oldground.m_Index) && MOVE->m_nWaterLevel == 0)
-		return; else { if (!(MOVE->m_flWaterJumpTime)) { VectorCopy(PLAYER->m_vecOrigin, original);
+	if (((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&oldground.m_Index) == 0 && MOVE->m_nWaterLevel == 0)
+		return;
+
+	if (MOVE->m_flWaterJumpTime)
+		return;
+
+	VectorCopy(PLAYER->m_vecOrigin, original);
 	VectorCopy(PLAYER->m_vecVelocity, originalvel);
 
 	slot19((int)&dest, (int)&pm);
@@ -552,12 +562,14 @@ void CGameMovement::vfunc11()
 
 	VectorCopy(PLAYER->m_vecOrigin, dest);
 	if (MOVE->m_bAllowAutoMovement)
-		dest[2] = MOVE->m_flStepSize + dest[2];
+		dest[2] += MOVE->m_flStepSize;
 
 	TracePlayerBBox(this, PLAYER->m_vecOrigin, dest, 0x201400b, 6, pm);
 
 	if (!pm.m_startsolid && !pm.m_allsolid)
+	{
 		VectorCopy(*(Vector *)pm.m_endpos, PLAYER->m_vecOrigin);
+	}
 
 	slot19(0, 0);
 
@@ -567,18 +579,20 @@ void CGameMovement::vfunc11()
 
 	TracePlayerBBox(this, PLAYER->m_vecOrigin, dest, 0x201400b, 6, pm);
 
-	if (0.7 > pm.m_planeNormal[2])
+	if (pm.m_planeNormal[2] < 0.7)
 		goto usedown;
 
 	if (!pm.m_startsolid && !pm.m_allsolid)
+	{
 		VectorCopy(*(Vector *)pm.m_endpos, PLAYER->m_vecOrigin);
+	}
 
 	VectorCopy(PLAYER->m_vecOrigin, up);
 
 	downdist = (down[0] - original[0]) * (down[0] - original[0])
 		+ (down[1] - original[1]) * (down[1] - original[1]);
-	updist = ((up[1] - original[1]) * (up[1] - original[1]))
-		+ ((up[0] - original[0]) * (up[0] - original[0]));
+	updist = (up[0] - original[0]) * (up[0] - original[0])
+		+ (up[1] - original[1]) * (up[1] - original[1]);
 
 	if (downdist > updist)
 	{
@@ -589,9 +603,11 @@ usedown:
 	else
 		PLAYER->m_vecVelocity[2] = downvel[2];
 
-	float stepDist; stepDist = PLAYER->m_vecOrigin.z - original.z;
+	float stepDist = PLAYER->m_vecOrigin.z - original.z;
 	if (stepDist > 0)
-		PLAYER->m_fl007C = stepDist + PLAYER->m_fl007C; } }
+	{
+		PLAYER->m_fl007C += stepDist;
+	}
 }
 // END FUNCTION
 
