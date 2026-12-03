@@ -159928,7 +159928,6 @@ void __fastcall sub_10158950(CVDmg_t *self, int, int a, int b, int c)
 // END FUNCTION
 
 // FUNCTION: 0x101589c0 size=0xbb
-template <class T> __forceinline T pcd_stage(T x) { return x; }
 #include "CVDmg_t.h"
 #include "ScopeTrace.h"
 struct IEdictIdxX
@@ -159951,14 +159950,18 @@ void CVDmg_t::sub_101589c0(CVDmgNewSrcX *pSrc)
 	ScopeTrace st("CVDmg_t::SetSrc", g_102de300);
 	if (pSrc)
 	{
-		if (!m_block14.sub_10160660())
-			m_field04 -= m_block14.sub_10160b40(pcd_stage(pSrc->m_pCharacter));
+		if (!m_block14.sub_10160660()) {
+			void *pCharacter = pSrc->m_pCharacter;
+			m_field04 -= m_block14.sub_10160b40(pCharacter);
+		}
 		m_field34 = pSrc->m_edict.vfunc9();
 	}
 	else
 		m_field34 = 0;
-	if (!m_block14.sub_10160660())
-		m_field04 += m_block14.sub_10160b40(pcd_stage(pSrc->m_pCharacter));
+	if (!m_block14.sub_10160660()) {
+		void *pCharacter = pSrc->m_pCharacter;
+		m_field04 += m_block14.sub_10160b40(pCharacter);
+	}
 }
 // END FUNCTION
 
