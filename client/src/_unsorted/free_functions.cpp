@@ -35369,6 +35369,43 @@ void PanelView::sub_10057b70(int a, int b, int c)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10057bd0 size=0xc4
+#include "CBossHealthBar.h"
+#include "CHudManagerPanel.h"
+#include <malloc.h>
+
+struct HudNode { IManagedHudElement *elem; HudNode *next; };
+struct PanelView {
+	char pad[0x170];
+	HudNode *m170;
+	void sub_10057bd0(int a, int b, int c);
+};
+void sub_10114660(int a, int b);
+int sub_10114690();
+int sub_101146c0();
+// TARGET: PanelView::sub_10057bd0
+void PanelView::sub_10057bd0(int a, int b, int c)
+{
+	sub_10114660(c, b * 2);
+	char n = sub_10114690();
+	char *names = 0;
+	int *vals = 0;
+	if (n > 0) {
+		names = (char *)_alloca(n);
+		vals = (int *)_alloca(n * 4);
+		for (int i = 0; i < n; i++) {
+			names[i] = sub_10114690();
+			vals[i] = sub_101146c0();
+		}
+	}
+	for (HudNode *p = m170; p; p = p->next) {
+		CBossHealthBar *f = dynamic_cast<CBossHealthBar *>(p->elem);
+		if (f)
+			f->vfunc114(n, names, vals, true);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10057ca0 size=0x5d
 #include "CFrenzyBar.h"
 #include "CHudManagerPanel.h"

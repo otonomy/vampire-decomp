@@ -3234,6 +3234,7 @@
 0x10057ab0 func   ?sub_10057ab0@PanelView@@QAEXHHH@Z PanelView::sub_10057ab0
 0x10057b10 func   ?sub_10057b10@PanelView@@QAEXHHH@Z PanelView::sub_10057b10
 0x10057b70 func   ?sub_10057b70@PanelView@@QAEXHHH@Z PanelView::sub_10057b70
+0x10057bd0 func   ?sub_10057bd0@PanelView@@QAEXHHH@Z PanelView::sub_10057bd0
 0x10057ca0 func   ?sub_10057ca0@PanelView@@QAEXHHH@Z PanelView::sub_10057ca0
 0x10057d00 func   ?sub_10057d00@@YGXHHH@Z sub_10057d00
 0x10057d20 func   ?sub_10057d20@@YGXHHH@Z sub_10057d20
