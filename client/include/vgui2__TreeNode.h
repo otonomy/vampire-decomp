@@ -54,5 +54,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc101();
 	void sub_101bddb0(int &nStart, int &nCount, int x, int &y);
 	int sub_101bdd30();
+	void sub_101bd1d0(TreeNode *pCurrentChild);	// SelectNextChild (0x101bd1d0)
 };
 }
