@@ -1032,3 +1032,212 @@ void CGameMovement::vfunc25()
 	m_bDc = 1;
 }
 // END FUNCTION
+
+// FUNCTION: 0x100edd80 size=0x3bc
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "C_BaseEntity.h"
+#include "IClientCollideable.h"
+#include "CVProfile.h"
+
+extern "C" __declspec(dllimport) void DevMsg(int level, const char *pMsg, ...);
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);	// AngleVectors
+void sub_100e70b0();
+extern Vector g_104d4970;	// vec3_origin
+extern CVProfile *g_101e3138;
+extern void (*g_101e312c)(bool);	// vtune
+
+struct IMoveHelper_100edd80 { virtual void v0(); virtual void ResetTouchList(); };
+extern IMoveHelper_100edd80 *g_104df784;
+
+struct CUnknown1009fc90 { int sub_1009fc90(int a); };
+
+#define GMV(n) virtual void g##n();
+#define GMV10(p) GMV(p##0) GMV(p##1) GMV(p##2) GMV(p##3) GMV(p##4) GMV(p##5) GMV(p##6) GMV(p##7) GMV(p##8) GMV(p##9)
+struct MoveEnt_100edd80
+{
+	GMV10(0) GMV(10) GMV(11) GMV(12) GMV(13) GMV(14) GMV(15) GMV(16) GMV(17)
+	virtual bool IsAlive();	// slot 18
+	GMV(19) GMV10(2) GMV10(3) GMV10(4) GMV10(5) GMV10(6) GMV10(7) GMV10(8) GMV10(9)
+	GMV(100) GMV(101) GMV(102) GMV(103)
+	virtual void *GetGroundEntity();	// slot 104
+};
+struct MoveEntData_100edd80
+{
+	char m_pad0000[0x90];
+	int m_nWaterLevel;	// 0x90
+	char m_pad0094[0x1704 - 0x94];
+	float m_flFallVelocity;	// 0x1704
+	char m_pad1708[0x1884 - 0x1708];
+	int m_deadflag;	// 0x1884
+};
+
+class CFastTimer
+{
+public:
+	void sub_100befd0();	// CFastTimer::End, out of line
+	unsigned __int64 m_Duration;
+};
+
+struct CCycleCount_100edd80
+{
+	unsigned __int64 m_Int64;
+	CCycleCount_100edd80() { m_Int64 = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
+};
+
+static inline void VProfEnter(const char *pszName, int detailLevel, const char *pBudgetGroupName)
+{
+	CVProfile *p = g_101e3138;
+	if (p->m_nPause != 0 || !p->m_fAtRoot)
+	{
+		if (pszName != *(const char **)p->m_pCurNode)
+			p->m_pCurNode = p->m_pCurNode->GetSubNode(pszName, detailLevel, pBudgetGroupName);
+		p->m_pCurNode->EnterScope();
+		p->m_fAtRoot = false;
+	}
+}
+
+static inline void VProfExitOOL()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		CVProfNode *node = p->m_pCurNode;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0)
+		{
+			((CFastTimer *)&node->m_CurFrameTime)->sub_100befd0();
+			node->m_TotalTime += node->m_CurFrameTime;
+			g_101e3138->PopGroup();
+		}
+		if (node->m_nRecursions == 0)
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+static inline void VProfExitInline()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		CVProfNode *node = p->m_pCurNode;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0)
+		{
+			CCycleCount_100edd80 cnt;
+			cnt.Sample();
+			node->m_CurFrameTime.v = cnt.m_Int64 - node->m_CurFrameTime.v;
+			node->m_TotalTime += node->m_CurFrameTime;
+			CVProfile *g = g_101e3138;
+			g->m_nDepth--;
+			if (g->m_Stack[g->m_nDepth] != g->m_Stack[g->m_nDepth + 1] && g->m_bEnabled && g->m_Stack[g->m_nDepth + 1] == g->m_nCurBudget)
+				g_101e312c(false);
+		}
+		if (node->m_nRecursions == 0)
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+#define PLAYER ((CMovePlayerView *)m_pPlayer)
+#define MOVEENT ((MoveEnt_100edd80 *)m_pMove)
+#define MOVEDATA ((MoveEntData_100edd80 *)m_pMove)
+#define COLL ((IClientCollideable *)((char *)m_pMove + 0xc))
+
+#pragma auto_inline(off)
+char CGameMovement::sub_100e6ea0(int type)
+{
+	return 1;
+}
+#pragma auto_inline(on)
+
+// TARGET: CGameMovement::vfunc5
+void CGameMovement::vfunc5()
+{
+	VProfEnter("CGameMovement::PlayerMove", 0, "Unaccounted");
+
+	sub_100e7a20();
+
+	PLAYER->m_vec80 = g_104d4970;
+
+	g_104df784->ResetTouchList();
+
+	slot24();
+
+	sub_101090a0(PLAYER->m_vecViewAngles0c, &m_vecForward, &m_vecRight, &m_vecUp);
+
+	if (sub_100e6ea0(1))
+	{
+		if (COLL->GetSolid() != 9 && COLL->GetSolid() != 0 && COLL->GetSolid() != 2 && MOVEENT->IsAlive())
+		{
+			if (sub_100ebf70())
+			{
+				VProfExitOOL();
+				return;
+			}
+		}
+	}
+
+	vfunc22();
+
+	m_field0c = MOVEDATA->m_nWaterLevel;
+
+	if (!MOVEENT->GetGroundEntity())
+		MOVEDATA->m_flFallVelocity = -PLAYER->m_vecVelocity[2];
+
+	m_field10 = 0;
+
+	sub_100e73c0();
+
+	if (sub_100e6ea0(0))
+		sub_100e70b0();
+
+	sub_100ed9a0();
+
+	if (!MOVEDATA->m_deadflag && !(((C_BaseEntity *)m_pMove)->sub_100a2450() & 8) && sub_100e6ea0(2))
+	{
+		if (!vfunc20() && COLL->GetSolid() == 10)
+		{
+			((C_BaseEntity *)m_pMove)->sub_1009fc60(3, 0);
+			((CUnknown1009fc90 *)m_pMove)->sub_1009fc90(0);
+		}
+	}
+
+	switch (COLL->GetSolid())
+	{
+	case 0:
+		break;
+	case 9:
+		sub_100ea260();
+		break;
+	case 5:
+	case 6:
+		sub_100ee370();
+		break;
+	case 10:
+		vfunc18();
+		break;
+	case 3:
+		vfunc12();
+		break;
+	case 2:
+		vfunc12();
+		break;
+	default:
+		DevMsg(1, "Bogus pmove player movetype %i on (%i) 0=cl 1=sv\n", COLL->GetSolid(), 0);
+		break;
+	}
+
+	VProfExitInline();
+}
+// END FUNCTION
