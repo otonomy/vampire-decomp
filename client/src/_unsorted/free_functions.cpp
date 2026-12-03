@@ -178980,6 +178980,9 @@ bool VView380::sub_10198ea0(bool arg1, const char *arg2)
 // END FUNCTION
 
 // FUNCTION: 0x10198fa0 size=0x51e
+#define memcpy memmove
+#include "utlvector.h"
+#undef memcpy
 #include "CViewRender.h"
 #include "ScopeTrace.h"
 #include "engineclient.h"
@@ -178987,9 +178990,6 @@ bool VView380::sub_10198ea0(bool arg1, const char *arg2)
 #include "C_EnvParticle.h"
 #include "C_BasePlayer.h"
 #include "ehandle.h"
-#define memcpy memmove
-#include "utlvector.h"
-#undef memcpy
 
 struct ParticleMgrView {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();

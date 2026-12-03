@@ -3,6 +3,7 @@
 // the destructor is slot 8 of its vtable; the virtual functions before it are not declared yet
 #pragma once
 #include "C_BaseAnimatingOverlay.h"
+#include "utlvector.h"
 
 class C_BaseFlex : public C_BaseAnimatingOverlay
 {
@@ -21,5 +22,10 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc143();
 	virtual void vfunc144(float *dest);
 	virtual void vfunc145();
-	char m_pad0b80[0xfc8 - 0xb80];
+	char m_pad0b80[0xfa4 - 0xb80];
+	int m_iBlink;	// 0xfa4
+	int m_iEyeUpdown;	// 0xfa8
+	int m_iEyeRightleft;	// 0xfac
+	int m_iEyeAttachment;	// 0xfb0
+	CUtlVector<struct CFlexController *> m_FlexControllers;	// 0xfb4 (sub_100c40a0 empties it)
 };
