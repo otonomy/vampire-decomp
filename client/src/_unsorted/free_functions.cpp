@@ -123922,6 +123922,85 @@ int CUnknown101302f0::sub_101302f0(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10130570 size=0x261
+#include "CSoundEmitterSystemBase.h"
+__declspec(dllimport) void DevMsg(const char *, ...);
+
+struct SndSym { unsigned short m_Id; bool operator!=(const SndSym &o) const { return m_Id != o.m_Id; } };
+struct SndFile { SndSym symbol; char pad[6]; };
+struct SndVec { char *m_pMemory; int m_a, m_g, m_Size; int Count() const { return m_Size; } const SndFile &operator[](int i) const { return ((const SndFile *)m_pMemory)[i]; } };
+// stand-in for the CSoundParamsFull header patch (header_patch.md): operator= and the operator== loop form
+struct CSoundParamsX : CSoundParamsFull
+{
+	CSoundParamsX &operator=(const CSoundParamsX &o)
+	{
+		m_channel = o.m_channel;
+		m_f04 = o.m_f04; m_f08 = o.m_f08; m_f0c = o.m_f0c; m_f10 = o.m_f10; m_f14 = o.m_f14; m_f18 = o.m_f18;
+		m_b1c = o.m_b1c; m_b1d = o.m_b1d;
+		m_waves.sub_10130b30((const SElem8 *)o.m_waves.m_pMemory, o.m_waves.m_Size);
+		m_sub.sub_10130860(o.m_sub);
+		m_b48 = o.m_b48;
+		for (unsigned i = 0; i < 0x20; i++) m_s49[i] = o.m_s49[i];
+		for (unsigned j = 0; j < 0x20; j++) m_s69[j] = o.m_s69[j];
+		for (unsigned k = 0; k < 0x20; k++) m_s89[k] = o.m_s89[k];
+		for (unsigned l = 0; l < 0x20; l++) m_sa9[l] = o.m_sa9[l];
+		return *this;
+	}
+	bool operator==(const CSoundParamsX &other) const
+	{
+		if (this == &other)
+			return true;
+		if (m_channel != other.m_channel) return false;
+		if (m_f04 != other.m_f04) return false;
+		if (m_f08 != other.m_f08) return false;
+		if (m_f0c != other.m_f0c) return false;
+		if (m_f10 != other.m_f10) return false;
+		if (m_f14 != other.m_f14) return false;
+		if (m_f18 != other.m_f18) return false;
+		if (_strcmpi(m_s69, other.m_s69)) return false;
+		if (_strcmpi(m_s49, other.m_s49)) return false;
+		if (_strcmpi(m_sa9, other.m_sa9)) return false;
+		if (_strcmpi(m_s89, other.m_s89)) return false;
+		if (m_b1c != other.m_b1c) return false;
+		if (m_b1d != other.m_b1d) return false;
+		if (((const SndVec &)m_waves).Count() != ((const SndVec &)other.m_waves).Count()) return false;
+		int c = ((const SndVec &)m_waves).Count();
+		for (int i = 0; i < c; i++)
+		{
+			if (((const SndVec &)m_waves)[i].symbol != ((const SndVec &)other.m_waves)[i].symbol)
+				return false;
+		}
+		return true;
+	}
+};
+struct CSoundRecordX
+{
+	char m_pad00[4];
+	int m_nScript;
+	CSoundParamsX m_params;
+};
+char CSoundEmitterSystemBase::sub_1012e510(int index)
+{
+	return index >= 0 && index < m_i64;
+}
+
+// TARGET: CSoundEmitterSystemBase::sub_10130570
+void CSoundEmitterSystemBase::sub_10130570(const char *soundname, const CSoundParamsFull &params)
+{
+	int idx = sub_1012e3f0(soundname);
+	if (!sub_1012e510(idx))
+	{
+		DevMsg("Can't UpdateSoundParameters %s, no such sound\n", soundname);
+		return;
+	}
+	CSoundRecordX *entry = (CSoundRecordX *)((char *)m_i54 + 0x14 + idx * 0xe8);
+	if (entry->m_params == (const CSoundParamsX &)params)
+		return;
+	entry->m_params = (const CSoundParamsX &)params;
+	*((char *)m_i9c + entry->m_nScript * 0x82) = 1;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101307e0 size=0x5
 namespace lifted {
 int sub_1012d9d0();
