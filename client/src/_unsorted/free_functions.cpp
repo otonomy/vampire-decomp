@@ -32322,6 +32322,16 @@ void CFeedBar::sub_10050270()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10050990 size=0xb
+#include "CFeedBar.h"
+
+// The vtable of CFeedBar's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CFeedBar *pcd_emit_10050990(const CFeedBar &other) { return new CFeedBar(other); }
+
+// TARGET: ??_ECFeedBar@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x100509a0 size=0x4
 struct CUnknown100509a0 { char sub_100509a0(); };
 char CUnknown100509a0::sub_100509a0()
