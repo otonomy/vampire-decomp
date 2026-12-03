@@ -176843,6 +176843,16 @@ char *sub_1018e330(char *pBuffer, const char *pszFormat, ...)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018e360 size=0x8
+#include "CVProfPanel.h"
+
+// The vtable of CVProfPanel's base at +0x10 holds the this-adjusting thunk (this -= 0x10) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CVProfPanel *pcd_emit_1018e360(const CVProfPanel &other) { return new CVProfPanel(other); }
+
+// TARGET: ??_ECVProfPanel@@WBA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1018f340 size=0x6
 namespace lifted {
 extern char g_105fc464;
