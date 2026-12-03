@@ -37610,6 +37610,16 @@ const char * __stdcall sub_1005fea0(int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10060390 size=0xb
+#include "CProgBar.h"
+
+// The vtable of CProgBar's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CProgBar *pcd_emit_10060390(const CProgBar &other) { return new CProgBar(other); }
+
+// TARGET: ??_ECProgBar@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10060420 size=0x10b
 #include <string.h>
 #include "CSignTextBlock.h"
