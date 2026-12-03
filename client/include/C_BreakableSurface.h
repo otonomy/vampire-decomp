@@ -127,6 +127,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	CTextureReference m_pMaterialBoxTexture;	// 0x93c
 	void sub_100b7bf0(class IBrushSurface *pBrushSurface);	// DrawRenderList
 	void sub_100b7e60(class IBrushSurface *pBrushSurface);	// DrawRenderListHighlights
+	void sub_100b85f0(class IBrushSurface *pBrushSurface);	// DrawSolidBlocks
 	bool sub_100b80f0(int x, int y);
 	void sub_100b8130(int nWidth, int nHeight);	// UpdateEdgeType: the eight neighbours' solidity picks each edge's style
 	void sub_100b84c0(int nWidth, int nHeight, int nEdge, int nStyle);	// SetupEdge-like
