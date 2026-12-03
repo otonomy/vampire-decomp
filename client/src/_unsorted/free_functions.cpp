@@ -56310,6 +56310,67 @@ void CUnknown100c7f30::sub_1008e230(CUnknown100c7f30Hdr *hdr, unsigned int mask)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008e2c0 size=0xad
+struct SeqDesc_8e2c0
+{
+	char m_pad00[0x88];
+	unsigned int m_nFlags;	// 0x88
+	char m_pad8c[0xa0 - 0x8c];
+};
+
+struct SeqHdr_8e2c0
+{
+	char m_pad00[0xf0];
+	int m_nSeq;	// 0xf0
+	int m_nSeqIndex;	// 0xf4
+	SeqDesc_8e2c0 *Seq(int i) { return (SeqDesc_8e2c0 *)((char *)this + m_nSeqIndex) + i; }
+};
+
+struct CBitListFill
+{
+	int m_nBits;
+	unsigned int m_Ints[1];
+	void sub_1008e2c0(SeqHdr_8e2c0 *pHdr, unsigned int m1, unsigned int m2);
+};
+
+#define F(x) ((((int)-(~((int)-((x) & m2) >> 16) & (x) & m1)) >> 16))
+
+// TARGET: CBitListFill::sub_1008e2c0
+void CBitListFill::sub_1008e2c0(SeqHdr_8e2c0 *pHdr, unsigned int m1, unsigned int m2)
+{
+	if (!pHdr)
+	{
+		m_nBits = 0;
+		return;
+	}
+	unsigned int *out = m_Ints;
+	unsigned int acc = 0;
+	unsigned int bit = 1;
+	SeqDesc_8e2c0 *pSeq = pHdr->Seq(0);
+	m_nBits = pHdr->m_nSeq;
+	int n = m_nBits;
+	if (n > 0)
+	{
+		
+		acc = F(pSeq->m_nFlags) & bit;
+		while (--n != 0)
+		{
+			bit += bit;
+			pSeq++;
+			if (bit == 0)
+			{
+				*out = acc;
+				out++;
+				bit = 1;
+				acc = 0;
+			}
+			acc += F(pSeq->m_nFlags) & bit;
+		}
+	}
+	*out = acc;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008e370 size=0xa4
 #include "CUnknown100c80d0.h"
 
