@@ -193525,3 +193525,31 @@ void sub_101d0d28()
     }
 }
 // END FUNCTION
+
+// FUNCTION: 0x101e1fa0 size=0x58
+#include <stdio.h>
+#include <stdlib.h>
+extern "C" extern int g_10682820;
+extern "C" extern FILE **g_10681808;
+
+#pragma optimize("s", on)
+extern "C" int __cdecl _fcloseall(void)
+{
+	int count = 0;
+	int i;
+	for (i = 3; i < g_10682820; i++) {
+		if (g_10681808[i] != NULL) {
+			if (g_10681808[i]->_flag & (_IOREAD | _IOWRT | _IORW)) {
+				if (fclose(g_10681808[i]) != EOF)
+					count++;
+			}
+			if (i >= 20) {
+				free(g_10681808[i]);
+				g_10681808[i] = NULL;
+			}
+		}
+	}
+	return count;
+}
+// merged row: the bytes after 0x101e1ff8 belong to other functions
+// END FUNCTION
