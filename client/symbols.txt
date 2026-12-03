@@ -5171,6 +5171,7 @@
 0x100bcc50 func   ?vfunc86@C_PhysBox@@UAEHXZ C_PhysBox::vfunc86
 0x100bcc70 func   ??1C_PhysBox@@UAE@XZ C_PhysBox::~C_PhysBox
 0x100bcd00 func   ?ClientClassInit@@YAHPAUignored@DT_PlayerLocalPredictedData@@@Z ClientClassInit
+0x100bce00 func   ??0CPlayerLocalBlock1658@@QAE@XZ CPlayerLocalBlock1658::CPlayerLocalBlock1658
 0x100bce00 func   ?sub_100bce00@CPlayerLocalPredictedData@@QAEPAV1@XZ CPlayerLocalPredictedData::sub_100bce00
 0x100bce30 func   ?vfunc16@C_PlayerResource@@UAEHXZ C_PlayerResource::vfunc16
 0x100bce40 func   ?vfunc15@C_PlayerResource@@UAEHXZ C_PlayerResource::vfunc15
