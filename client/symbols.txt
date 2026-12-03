@@ -19333,3 +19333,4 @@
 0x102db388 data   ??_R0?AVbad_cast@@@8 ??_R0?AVbad_cast@@@8
 0x104a0d50 data   ?g_pLocalPlayer@@3PAVC_BasePlayer@@A g_pLocalPlayer
 0x104cfe38 data   ?gHUD@@3VCHud@@A gHUD
+0x105e5d8c data   ?s_Sentinel@?1??Links@?$CUtlRBTree@UCUnknown10249fc0_Entry@@G@@QBEABULinks_t@2@G@Z@4U32@A ?s_Sentinel@?1??Links@?$CUtlRBTree@UCUnknown10249fc0_Entry@@G@@QBEABULinks_t@2@G@Z@4U32@A
