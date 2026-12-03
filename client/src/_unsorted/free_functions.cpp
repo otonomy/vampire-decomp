@@ -32413,6 +32413,16 @@ bool sub_10050f60(void)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10050f70 size=0xb
+#include "CFrenzyBar.h"
+
+// The vtable of CFrenzyBar's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CFrenzyBar *pcd_emit_10050f70(const CFrenzyBar &other) { return new CFrenzyBar(other); }
+
+// TARGET: ??_ECFrenzyBar@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x10051100 size=0xb0
 #include "CHealthAnkh.h"
 int sub_100cd0f0();
