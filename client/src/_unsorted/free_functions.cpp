@@ -118292,6 +118292,36 @@ void S10032fb0::sub_1011a3c0(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1011a5f0 size=0x88
+#include "C_BaseEntity.h"
+#include "Vector.h"
+void sub_1011a680(C_BaseEntity *, const Vector &, const Vector &, const Vector &, const Vector &, int, CGameTrace &);	// Physics_TraceHull
+enum SolidType_t { SOLID_NONE = 0 };
+inline bool IsSolid(SolidType_t solidType, int nSolidFlags)
+{
+	return (solidType != SOLID_NONE) && ((nSolidFlags & 4) == 0);	// FSOLID_NOT_SOLID
+}
+// the collision sub-object at +0x1d0 (2003 tree CCollisionProperty's solid type and flags)
+struct CCollisionPropertyV
+{
+	SolidType_t m_Solid;	// 0x1d0
+	unsigned short m_usSolidFlags;	// 0x1d4
+	bool IsSolidFlagSet(int flagMask) const { return (m_usSolidFlags & flagMask) != 0; }
+	bool IsSolid() const { return ::IsSolid(m_Solid, m_usSolidFlags); }
+};
+inline const CCollisionPropertyV &Collision(const C_BaseEntity *pEnt) { return *(const CCollisionPropertyV *)((const char *)pEnt + 0x1d0); }
+// TARGET: C_BaseEntity::sub_1011a5f0
+void C_BaseEntity::sub_1011a5f0(const Vector &start, const Vector &delta, CGameTrace &tr)
+{
+	unsigned int mask = vfunc102();
+	Vector end;
+	VectorAdd(start, delta, end);
+	if (!Collision(this).IsSolid() || Collision(this).IsSolidFlagSet(0x20))
+		mask &= ~0x2000000;
+	sub_1011a680(this, start, end, vfunc52(), vfunc53(), mask, tr);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1011a680 size=0x1cb
 #include "Ray_t.h"
 #include "engineclient.h"
