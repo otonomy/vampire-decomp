@@ -1,6 +1,34 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x1004dc40 size=0xd9
+#include "CCredits.h"
+const char *sub_1018c870(const char *);
+struct CUnknown1004ddd0 { void sub_1004ddd0(); };
+struct CUnknown1004e200 { void sub_1004e200(int); };
+extern CCredits *g_103ede3c;
+CCredits::CCredits(int a)
+	: CManagedHudElement(a, (int)"Credits")
+{
+	((CUnknown1004ddd0 *)this)->sub_1004ddd0();
+	vfunc63(0);
+	((CUnknown1004e200 *)(IManagedHudElement *)this)->sub_1004e200(0);
+	m_b188 = 0;
+	m_p178 = (IFontHolder *)sub_101ac830();
+	m_unk184 = m_p178->vfunc4(sub_1018c870("Copperplate"));
+	m_unk1b0 = 0xff;
+	m_unk1ac = 0xff;
+	m_unk1a8 = 0xff;
+	m_unk1a4 = 0xff;
+	m_unk1c0 = 0;
+	m_unk1bc = 0;
+	m_unk1b8 = 0;
+	m_unk1b4 = 0;
+	vfunc112();
+	g_103ede3c = this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004dd20 size=0x1e
 #include "CCredits.h"
 
