@@ -37095,6 +37095,16 @@ bool UseIcon_1005e720::sub_1005e720(C_BaseEntity *pEnt)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1005ecf0 size=0xb
+#include "CHudUseIcon.h"
+
+// The vtable of CHudUseIcon's base at +0x170 holds the this-adjusting thunk (this -= 0x170) of the deleting
+// destructor; VC6 writes it with the class's vtables, which `new` in a function nothing calls emits here
+CHudUseIcon *pcd_emit_1005ecf0(const CHudUseIcon &other) { return new CHudUseIcon(other); }
+
+// TARGET: ??_ECHudUseIcon@@WBHA@AEPAXI@Z
+// END FUNCTION
+
 // FUNCTION: 0x1005ed00 size=0x6
 int sub_1005ed00()
 {
