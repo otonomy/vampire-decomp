@@ -241,6 +241,7 @@ public:
 	int sub_1012f130(const char *pszName);	// "LookupSoundLevel"-like: the sound level of the named sound, 75 when it cannot be resolved
 	const char *sub_1012f9c0(const CSoundWaveEntry *pWave);	// the wave name of an entry: looks its symbol up in the string table at +0xb0 (stub 0x10008981)
 		// "CSoundEmitterSystemBase::RenameSound" (ret 8): _strcmpi equal -> nothing; sub_101b2f60(old) / sub_101b31a0 check -> DevMsg "Can't rename %s, no such sound\n"; new name known -> DevMsg "Can't rename %s to %s, new name already in list\n"; else copies the 0xe8 byte record (m_i54 table +0x14 + index * 0xe8: 8 bytes into a local, +8 into CUnknown101b6320Params::sub_101b5b70 (stub 0x10006e6f)), removes the old name from the RB tree at +0x50 (string table m_list70 = tree +0x20: sub_1024b5e0 -> CUtlRBTreeFind232::sub_101b68f0, 0x101b7970 / 0x101b7370 remove, --count at +0x64), inserts the new name (0x101b6d60, 0x101b6bd0, 0x101b6ea0, 0x101b6320), destroys two 0x14 byte CUtlVector temps (0x101b6120), sets the changed byte m_i9c[recordScript * 0x82] = 1, then two local CUtlVector purges (0x100076f8 + 0x101b6b90 + Plat_Free)
+	void sub_10130310(const char *pszOld, const char *pszNew);	// RenameSound (ret 8)
 	int sub_1012f5c0(bool bVerbose);	// "CheckForMissingWavFiles": counts the sound records whose waves are not on disk ("sound/<name>" without the leading wave characters), flags them (+0x48) and DevMsg's each missing file when bVerbose
 };
 
