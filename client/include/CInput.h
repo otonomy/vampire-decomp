@@ -55,7 +55,10 @@ public:
     float m_f148;	// 0x148
     float m_f14c;	// 0x14c
     int m_n150;	// 0x150: rotate direction (1 / -1, 0 = not chosen yet)
-    int m_unk154[(0x164 - 0x154) / 4];
+    float m_f154;	// 0x154 camera distance (smoothed), CInput::sub_100fd350
+    float m_f158;	// 0x158 camera pitch (smoothed)
+    float m_f15c;	// 0x15c camera yaw (smoothed)
+    float m_f160;	// 0x160 camera pitch offset (smoothed)
     Vector m_vecCamOffset;	// 0x164: scripted camera offset (sub_100fe600's last out argument)
     QAngle m_angCam;	// 0x170: scripted camera angles
     int m_unk17c[(0x19c - 0x17c) / 4];
