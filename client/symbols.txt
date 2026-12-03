@@ -7131,6 +7131,7 @@
 0x101105e0 func   ??_GCPanelMetaClassMgrImp@@UAEPAXI@Z ??_GCPanelMetaClassMgrImp@@UAEPAXI@Z
 0x10110600 func   ??1CPanelMetaClassMgrImp@@UAE@XZ CPanelMetaClassMgrImp::~CPanelMetaClassMgrImp
 0x101106a0 func   ?sub_101106a0@CPanelMetaClassMgrImp@@QAEXPBDPAX@Z CPanelMetaClassMgrImp::sub_101106a0
+0x101107c0 func   ?sub_101107c0@CPanelMetaClassMgrImp@@QAE_NPBD0PAVCKeyValuesX@@H@Z CPanelMetaClassMgrImp::sub_101107c0
 0x10110ab0 func   ?sub_10110ab0@CPanelMetaClassMgrImp@@QAE_NPBDPAVCKeyValuesX@@H@Z CPanelMetaClassMgrImp::sub_10110ab0
 0x10110d80 func   ?vfunc2@CPanelMetaClassMgrImp@@UAEPAVPanel@vgui2@@PBDHPAXPAV23@0@Z CPanelMetaClassMgrImp::vfunc2
 0x10110ef0 func   ?sub_10110ef0@@YAXPAUNode@@PBD@Z sub_10110ef0

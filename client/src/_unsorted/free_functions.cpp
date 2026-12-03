@@ -107674,6 +107674,43 @@ int sub_101104b0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101107c0 size=0x2ed
+#include "CPanelMetaClassMgrImp.h"
+#include "CKeyValuesX.h"
+extern "C" __declspec(dllimport) void __cdecl Warning(const char *, ...);
+
+// TARGET: CPanelMetaClassMgrImp::sub_101107c0
+bool CPanelMetaClassMgrImp::sub_101107c0(const char *pFileName, const char *pName, CKeyValuesX *pKeyValues, int keyValueIdx)
+{
+	if (m_MetaClassDict.Find(pName) != m_MetaClassDict.InvalidIndex())
+	{
+		Warning("Meta class %s duplicately defined (file %s)\n", pName, pFileName);
+		return false;
+	}
+
+	const char *pPanelType = pKeyValues->sub_10128590("type", "");
+	if (!pPanelType || !pPanelType[0])
+	{
+		Warning("Unable to find type of meta class %s in file %s\n", pName, pFileName);
+		return false;
+	}
+
+	unsigned short i = m_PanelTypeDict.Find(pPanelType);
+	if (i == m_PanelTypeDict.InvalidIndex())
+	{
+		Warning("Type %s of meta class %s undefined!\n", pPanelType, pName);
+		return false;
+	}
+
+	MetaClassDict_t element;
+	element.m_KeyValueIndex = keyValueIdx;
+	element.m_pKeyValues = pKeyValues;
+	element.m_TypeIndex = i;
+	m_MetaClassDict.Insert(pName, element);
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10110ab0 size=0x5d
 #include "CPanelMetaClassMgrImp.h"
 #include "CKeyValuesX.h"
