@@ -65654,6 +65654,31 @@ bool RView100a5930::sub_100a5930()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a5980 size=0x99
+#include "Vector.h"
+#include "C_BasePlayer.h"
+#include "CInput.h"
+#define V10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct PlrX { V10(a) V10(b) V10(c) V10(d) V10(e) V10(f) V10(g) V10(h) V10(i) V10(j) virtual void k0(); virtual void k1(); virtual void k2(); virtual void k3(); virtual void k4(); virtual void k5(); virtual void k6(); virtual Vector vfunc107(); };
+struct InX { V10(a) V10(b) V10(c) virtual void d0(); virtual void d1(); virtual void vfunc32(Vector &ofs); };
+
+Vector C_BasePlayer::sub_100a5980()
+{
+	Vector v;
+	if (sub_100a5910())
+	{
+		Vector ofs;
+		((InX *)input)->vfunc32(ofs);
+		v = ofs + GetAbsOrigin();
+	}
+	else
+	{
+		v = ((PlrX *)this)->vfunc107();
+	}
+	return v;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a5a20 size=0x5
 namespace lifted {
 struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual int f9(); };
