@@ -63,7 +63,7 @@ public:
 	virtual void *vfunc36(const char *);	// slot 36; seen as LoadModel 1
 	virtual void vfunc37();
 	virtual float vfunc38();	// slot 38; seen as Time 1
-	virtual double Time(int);	// slot 39
+	virtual double Time(bool);	// slot 39
 	virtual double vfunc40();	// slot 40: compared with Time(0) by C_BaseAnimating::DoAnimationEvents
 	virtual double vfunc41(int);	// slot 41; seen as GetFrameTime 1, Time 1; returns double (0x100bab00: min(vfunc41(0), 0.1f) compares against the qword (double)0.1f)
 	virtual float vfunc42();	// slot 42
