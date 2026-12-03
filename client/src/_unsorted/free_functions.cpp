@@ -51581,6 +51581,221 @@ void sub_10084ae0(int noise_divisions, float *prgNoise, const char *spritemodel,
 }
 // END FUNCTION
 
+// FUNCTION: 0x10085ad0 size=0x860
+#include "Vector.h"
+#include "engineclient.h"
+#include "CGlobalVarsBase.h"
+#include "CMeshBuilder.h"
+
+class CSpriteHandle;
+struct model_t;
+
+struct BeamTrail_t
+{
+    BeamTrail_t *next;
+    float die;
+    Vector org;
+    Vector vel;
+};
+
+struct IMesh_10085ad0
+{
+    virtual void LockMesh(int numVerts, int numIndices, void *desc);
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void SetPrimitiveType(int type);
+    virtual void v11();
+    virtual void Draw(int firstIndex, int numIndices);
+};
+
+struct MeshDim { void sub_100421f0(int type, int numPrimitives); };
+
+struct MeshBuilder_10085ad0
+{
+    int m_Stride[10];
+    int m_unk28[(0x80 - 0x28) / 4];
+    IMesh_10085ad0 *m_pMesh;
+    bool m_b84;
+    int m_nNumVertices;
+    int m_nNumIndices;
+    int m_nVertexCount;
+    int m_nIndexCount;
+    int m_nCurrentVertex;
+    int m_n9c;
+    int m_nType;
+    bool m_bGenerateIndices;
+    float *m_pPosition;
+    float *m_pNormal;
+    float *m_pTexCoord[4];
+    unsigned char *m_pColor;
+
+    MeshBuilder_10085ad0()
+    {
+        m_nNumVertices = 0;
+        m_nNumIndices = 0;
+        m_nVertexCount = 0;
+        m_nIndexCount = 0;
+        m_nCurrentVertex = 0;
+        m_n9c = 0;
+        m_bGenerateIndices = false;
+    }
+    void Begin(IMesh_10085ad0 *pMesh, int type, int numPrimitives)
+    {
+        m_pMesh = pMesh;
+        m_b84 = false;
+        ((MeshDim *)this)->sub_100421f0(type, numPrimitives);
+        m_nIndexCount = 0;
+        m_nVertexCount = 0;
+        m_bGenerateIndices = true;
+        m_nType = type;
+        m_pMesh->SetPrimitiveType(2);
+        m_pMesh->LockMesh(m_nNumVertices, m_nNumIndices, this);
+        ((CMeshBuilder *)this)->sub_100422e0();
+    }
+    void End()
+    {
+        ((CMeshBuilder *)this)->sub_10041c90(false, false);
+    }
+    void Position3fv(const float *v)
+    {
+        float *pDst = m_pPosition;
+        *pDst++ = *v++;
+        *pDst++ = *v++;
+        *pDst = *v;
+    }
+    void Color3ubv(const unsigned char *rgb)
+    {
+        int col = rgb[2] | (rgb[1] << 8) | (rgb[0] << 16) | 0xFF000000;
+        *(int *)m_pColor = col;
+    }
+    void TexCoord2f(int stage, float s, float t)
+    {
+        float *pDst = m_pTexCoord[stage];
+        pDst[0] = s;
+        pDst[1] = t;
+    }
+    void AdvanceVertex()
+    {
+        if (++m_nCurrentVertex > m_nVertexCount)
+            m_nVertexCount = m_nCurrentVertex;
+        m_pPosition = (float *)((char *)m_pPosition + m_Stride[0]);
+        m_pNormal = (float *)((char *)m_pNormal + m_Stride[3]);
+        m_pTexCoord[0] = (float *)((char *)m_pTexCoord[0] + m_Stride[6]);
+        m_pTexCoord[1] = (float *)((char *)m_pTexCoord[1] + m_Stride[7]);
+        m_pTexCoord[2] = (float *)((char *)m_pTexCoord[2] + m_Stride[8]);
+        m_pTexCoord[3] = (float *)((char *)m_pTexCoord[3] + m_Stride[9]);
+        m_pColor = m_pColor + m_Stride[4];
+    }
+};
+
+CSpriteHandle *sub_10081cd0(const char *pSprite, int frame, int rendermode);	// Draw_SetSpriteTexture
+void sub_10108fd0(const Vector &start, float scale, const Vector &direction, Vector &dest);	// VectorMA (out of line)
+const Vector &sub_10198d70();	// CurrentViewUp
+const Vector &sub_10198d60();	// CurrentViewRight
+int sub_1019e2a0(const Vector &point, Vector &screen);	// ScreenTransform
+
+#define clamp_10085ad0(val, min, max) (((val) > (max)) ? (max) : (((val) < (min)) ? (min) : (val)))
+
+// DrawBeamFollow (2003 SDK beamdraw.cpp), with VtMB's fixed texture coordinates
+void sub_10085ad0(const model_t *pSprite, BeamTrail_t *pHead, int frame, int rendermode,
+                  Vector &delta, Vector &screen, Vector &screenLast, float die,
+                  const Vector &source, int flags, float width, float amplitude,
+                  float freq, float *color)
+{
+    float fraction;
+    float div;
+    Vector last1, last2, tmp, normal;
+    Vector scaledColor;
+
+    if (!sub_10081cd0((const char *)pSprite, frame, rendermode))
+        return;
+
+    VectorSubtract(screen, screenLast, tmp);
+    tmp[2] = 0;
+    VectorNormalize(tmp);
+
+    VectorScale(sub_10198d70(), tmp[0], normal);
+    sub_10108fd0(normal, -tmp[1], sub_10198d60(), normal);
+
+    sub_10108fd0(delta, width, normal, last1);
+    sub_10108fd0(delta, -width, normal, last2);
+
+    div = 1.0 / amplitude;
+    fraction = (die - gpGlobals->curtime) * div;
+    unsigned char nColor[3];
+
+    VectorScale(*(Vector *)color, fraction, scaledColor);
+    nColor[0] = (unsigned char)clamp_10085ad0((int)(scaledColor[0] * 255.0f), 0, 255);
+    nColor[1] = (unsigned char)clamp_10085ad0((int)(scaledColor[1] * 255.0f), 0, 255);
+    nColor[2] = (unsigned char)clamp_10085ad0((int)(scaledColor[2] * 255.0f), 0, 255);
+
+    int count = 0;
+    BeamTrail_t *pTraverse = pHead;
+    while (pTraverse)
+    {
+        ++count;
+        pTraverse = pTraverse->next;
+    }
+
+    IMesh_10085ad0 *pMesh = (IMesh_10085ad0 *)materials->GetDynamicMesh(true, 0, 0, 0);
+    MeshBuilder_10085ad0 meshBuilder;
+    meshBuilder.Begin(pMesh, 7, count);
+
+    while (pHead)
+    {
+        meshBuilder.Position3fv(last1.Base());
+        meshBuilder.Color3ubv(nColor);
+        meshBuilder.TexCoord2f(0, 0.0f, 0.0f);
+        meshBuilder.AdvanceVertex();
+
+        meshBuilder.Position3fv(last2.Base());
+        meshBuilder.Color3ubv(nColor);
+        meshBuilder.TexCoord2f(0, 1.0f, 0.0f);
+        meshBuilder.AdvanceVertex();
+
+        sub_1019e2a0(pHead->org, screen);
+        VectorSubtract(screen, screenLast, tmp);
+        tmp[2] = 0;
+        VectorNormalize(tmp);
+        VectorScale(sub_10198d70(), tmp[0], normal);
+        sub_10108fd0(normal, -tmp[1], sub_10198d60(), normal);
+
+        sub_10108fd0(pHead->org, width, normal, last1);
+        sub_10108fd0(pHead->org, -width, normal, last2);
+
+        if (pHead->next != 0)
+        {
+            fraction = (pHead->die - gpGlobals->curtime) * div;
+            VectorScale(*(Vector *)color, fraction, scaledColor);
+            nColor[0] = (unsigned char)clamp_10085ad0((int)(scaledColor[0] * 255.0f), 0, 255);
+            nColor[1] = (unsigned char)clamp_10085ad0((int)(scaledColor[1] * 255.0f), 0, 255);
+            nColor[2] = (unsigned char)clamp_10085ad0((int)(scaledColor[2] * 255.0f), 0, 255);
+        }
+        else
+        {
+            nColor[0] = nColor[1] = nColor[2] = 0;
+        }
+
+        meshBuilder.Position3fv(last2.Base());
+        meshBuilder.Color3ubv(nColor);
+        meshBuilder.TexCoord2f(0, 1.0f, 1.0f);
+        meshBuilder.AdvanceVertex();
+
+        meshBuilder.Position3fv(last1.Base());
+        meshBuilder.Color3ubv(nColor);
+        meshBuilder.TexCoord2f(0, 0.0f, 1.0f);
+        meshBuilder.AdvanceVertex();
+
+        screenLast = screen;
+
+        pHead = pHead->next;
+    }
+
+    meshBuilder.End();
+    pMesh->Draw(-1, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10086500 size=0x3
 struct CUnknown10086500 { void * sub_10086500(); };
 void * CUnknown10086500::sub_10086500()
