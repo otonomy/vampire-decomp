@@ -33,7 +33,7 @@ public:
 	CKeyValuesX *sub_10128270(const char *pszName);	// creates a sub key of that name at the end of the list (stub 0x10004eee)
 
 	const char *sub_10128590(const char *pszKey, const char *pszDefault);	// "GetString" (called through the stub 0x1000ed95)
-	CKeyValuesX *sub_10128350(const char *pszName, int bCreate);	// stub 0x1001569a: finds the sub key of that name
+	CKeyValuesX *sub_10128350(const char *pszName, bool bCreate);	// stub 0x1001569a: FindKey(name, bCreate): a jump to sub_101282e0 with both arguments
 	CKeyValuesX *sub_101283a0();	// stub 0x10004c8c: the first sub key
 	CKeyValuesX *sub_101283b0();	// stub 0x1000fa65: the next key of the same level
 	const char *sub_10127c70();	// "GetName" (stub 0x1000fec0): the key's name

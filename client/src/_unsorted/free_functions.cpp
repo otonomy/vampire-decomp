@@ -129396,9 +129396,13 @@ bool S::sub_10128340() { if (m14) return true; return false; }
 // END FUNCTION
 
 // FUNCTION: 0x10128350 size=0xd
-struct CView { int sub_101282e0(int, int); int sub_10128350(int, int); };
-// TARGET: ?sub_10128350@CView@@QAEHHH@Z
-int CView::sub_10128350(int a, int b) { b = *(volatile int *)&b; return sub_101282e0(a, b); }
+#include "CKeyValuesX.h"
+
+// FindKey(name, bCreate): passes both on to sub_101282e0 (the bool is copied to its own slot: bool to bool)
+CKeyValuesX *CKeyValuesX::sub_10128350(const char *pszName, bool bCreate)
+{
+	return sub_101282e0(pszName, bCreate);
+}
 // END FUNCTION
 
 // FUNCTION: 0x10128360 size=0x33
