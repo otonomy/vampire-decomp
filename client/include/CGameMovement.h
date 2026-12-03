@@ -132,6 +132,7 @@ public:
 	bool sub_100ec450();	// "CGameMovement::CheckWater"
 	void sub_100e8660();	// WaterMove (called by vfunc12)
 	void sub_100e8f10();	// Friction (called by vfunc12)
+	void sub_100e70b0();	// CategorizeGroundSurface
 	void sub_100ecb40();	// CheckFalling (called by vfunc12)
 	float sub_100ee750();	// the view-offset blend duration (vfunc12 divides the time left by it)
 		// "CGameMovement::AirAccelerate": unless the object at +8 is dead (+0x2068) or in a water jump (+0x2314), adds up to min(frametime * surface friction (+0xa0) * wishspeed * accel, min(wishspeed, 30.0f) - velocity . wishdir) along wishdir to the velocity (+0x40 of the object at +4) and to the wish velocity (+0x80)
