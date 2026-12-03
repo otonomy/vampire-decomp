@@ -158970,6 +158970,78 @@ int CUnknown10204c60::sub_10160de0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160e80 size=0x80
+#include "CVStatCost_t.h"
+struct CUnknown10160e80
+{
+	int m_type;
+	int m_n4;
+	int sub_10160e80(CVStatCost_t *cost, int limit, int level);
+};
+// TARGET: CUnknown10160e80::sub_10160e80
+int CUnknown10160e80::sub_10160e80(CVStatCost_t *pCost, int nValue, int nBase)
+{
+	int nCost;
+	if (m_n4 != -1) {
+		switch (m_type) {
+		case 0:
+			if (nBase < nValue)
+				nCost = pCost->sub_10159e00(nBase, false);
+			else
+				nCost = 30000;
+			break;
+		case 1:
+			if (nBase < nValue) {
+				if (nBase > 0)
+					nCost = pCost->sub_10159e00(nBase, false);
+				else
+					nCost = pCost->sub_10159e00(nBase, true);
+			} else {
+				nCost = 30000;
+			}
+			break;
+		case 2:
+			if (nBase < nValue) {
+				if (nBase > 0)
+					nCost = pCost->sub_10159e00(nBase, false);
+				else
+					nCost = pCost->sub_10159e00(nBase, true);
+			} else {
+				nCost = 30000;
+			}
+			break;
+		case 3:
+			nCost = 30000;
+			break;
+		case 4:
+			nCost = 30000;
+			break;
+		case 5:
+			nCost = 30000;
+			break;
+		case 6:
+			nCost = 30000;
+			break;
+		case 7:
+			nCost = 30000;
+			break;
+		case 8:
+			nCost = 30000;
+			break;
+		case 9:
+			nCost = 30000;
+			break;
+		default:
+			nCost = 30000;
+			break;
+		}
+	} else {
+		nCost = 30000;
+	}
+	return nCost;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10160f00 size=0x88
 #include "CVStatCost_t.h"
 struct CUnknown10160e80
