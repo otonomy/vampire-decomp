@@ -123302,6 +123302,18 @@ unsigned char CUnknown101b52d0::sub_1012fea0(int i)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101302f0 size=0x1c
+namespace lifted {
+struct C1013d520 { int sub_1013d520(int, int); };
+}
+struct CUnknown101302f0 { int sub_101302f0(int, int); };
+int CUnknown101302f0::sub_101302f0(int a0, int a1)
+{
+    ((lifted::C1013d520 *)((int)this + 0xb0))->sub_1013d520(a0, a1);
+    return a0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101307e0 size=0x5
 namespace lifted {
 int sub_1012d9d0();
