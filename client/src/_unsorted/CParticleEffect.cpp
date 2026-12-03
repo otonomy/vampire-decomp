@@ -1,6 +1,21 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x10117f10 size=0x49
+#include "CParticleEffect.h"
+#include "CParticleMgr.h"
+extern CParticleMgr g_104e0768;	// g_ParticleMgr
+// TARGET: CParticleEffect::CParticleEffect
+CParticleEffect::CParticleEffect( const char *pName )
+{
+	m_pDebugName = pName;
+	m_vSortOrigin.Init();
+	m_Flags = FLAG_ALLOCATED;
+	m_RefCount = 0;
+	g_104e0768.sub_101175b0( &m_ParticleEffect, this );
+}
+// END FUNCTION
+
 // FUNCTION: 0x10117f60 size=0x1e
 #include "CParticleEffect.h"
 
