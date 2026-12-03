@@ -21167,6 +21167,212 @@ void SteamJetParticleView::sub_10031160(float fTimeDelta)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10031540 size=0x48a
+// needs header_patch.md: __forceinline VectorSubtract (as both SDKs declare it)
+#include "Vector.h"
+#include "VMatrix.h"
+#include "CMeshBuilder.h"
+#include "particle_util.h"
+
+extern "C" double sin(double);
+#pragma intrinsic(sin)
+
+#define STEAM_NORMAL	0
+#define STEAM_HEATWAVE	1
+#define STEAMJET_NUMRAMPS	5
+#ifndef min
+#define min(a,b)  (((a) < (b)) ? (a) : (b))
+#endif
+
+inline int RoundFloatToInt(float f)
+{
+	int nResult;
+	__asm
+	{
+		fld f
+		fistp nResult
+	}
+	return nResult;
+}
+
+// the 2003 SDK's cl_dll/particlemgr.h TransformParticle, as written there
+inline void TransformParticle2003(const VMatrix &vMat, const Vector &vIn, Vector &vOut)
+{
+	//vOut = vMat.VMul4x3(vIn);
+	vOut.x = vMat.m[0][0]*vIn.x + vMat.m[0][1]*vIn.y + vMat.m[0][2]*vIn.z + vMat.m[0][3];
+	vOut.y = vMat.m[1][0]*vIn.x + vMat.m[1][1]*vIn.y + vMat.m[1][2]*vIn.z + vMat.m[1][3];
+	vOut.z = vMat.m[2][0]*vIn.x + vMat.m[2][1]*vIn.y + vMat.m[2][2]*vIn.z + vMat.m[2][3];
+}
+
+inline float FLerp(float f1, float f2, float t)
+{
+	return f1 + (f2 - f1) * t;
+}
+
+struct Particle10031540	// SteamJetParticle
+{
+	int m_unk0;
+	int m_unk4;
+	int m_unk8;
+	Vector m_Pos;
+	Vector m_Velocity;
+	float m_flRoll;
+	float m_flRollDelta;
+	float m_Lifetime;
+	float m_DieTime;
+	unsigned char m_uchStartSize;
+	unsigned char m_uchEndSize;
+};
+
+struct ParticleDraw10031540
+{
+	CMeshBuilder *m_pMeshBuilder;
+	int m_unk4;
+	float m_flTimeDelta;
+	CMeshBuilder *GetMeshBuilder() { return m_pMeshBuilder; }
+	float GetTimeDelta() const { return m_flTimeDelta; }
+};
+
+struct ParticleMgr10031540
+{
+	char m_pad0[0x16c];
+	VMatrix m_mModelView;
+	const VMatrix &GetModelView() const { return m_mModelView; }
+};
+
+#define CLR_RENDER_A (*((const unsigned char *)this - 0x410 + 0x53))
+
+void sub_10031a40(ParticleDraw10031540 *pDraw, const Vector &pos, const Vector &color, float alpha, float size, float roll);	// RenderParticle_ColorSizeAngle
+
+// Render a quad on the screen where you pass in color and size.
+// Normal is random and "flutters"
+inline void RenderParticle_ColorSizePerturbNormal(
+	ParticleDraw10031540* pDraw,
+	const Vector &pos,
+	const Vector &color,
+	const float alpha,
+	const float size
+	)
+{
+	// Don't render totally transparent particles.
+	if( alpha < 0.001f )
+		return;
+
+	CMeshBuilder *pBuilder = pDraw->m_pMeshBuilder;
+	if( !pBuilder )
+		return;
+
+	unsigned char ubColor[4];
+	ubColor[0] = (unsigned char)RoundFloatToInt( color.x * 254.9f );
+	ubColor[1] = (unsigned char)RoundFloatToInt( color.y * 254.9f );
+	ubColor[2] = (unsigned char)RoundFloatToInt( color.z * 254.9f );
+	ubColor[3] = (unsigned char)RoundFloatToInt( alpha * 254.9f );
+
+	Vector vNorm;
+
+	vNorm.sub_10004ce0( -1.0f, 1.0f );
+
+	// Add the 4 corner vertices.
+	pBuilder->sub_100319d0( pos.x-size, pos.y-size, pos.z );
+	pBuilder->sub_100052c0( ubColor );
+	pBuilder->sub_100319f0( vNorm.Base() );
+	pBuilder->sub_10031a20( 0, 0, 1.0f );
+	pBuilder->sub_10005230();
+
+	pBuilder->sub_100319d0( pos.x-size, pos.y+size, pos.z );
+	pBuilder->sub_100052c0( ubColor );
+	pBuilder->sub_100319f0( vNorm.Base() );
+	pBuilder->sub_10031a20( 0, 0, 0 );
+	pBuilder->sub_10005230();
+
+	pBuilder->sub_100319d0( pos.x+size, pos.y+size, pos.z );
+	pBuilder->sub_100052c0( ubColor );
+	pBuilder->sub_100319f0( vNorm.Base() );
+	pBuilder->sub_10031a20( 0, 1.0f, 0 );
+	pBuilder->sub_10005230();
+
+	pBuilder->sub_100319d0( pos.x+size, pos.y-size, pos.z );
+	pBuilder->sub_100052c0( ubColor );
+	pBuilder->sub_100319f0( vNorm.Base() );
+	pBuilder->sub_10031a20( 0, 1.0f, 1.0f );
+	pBuilder->sub_10005230();
+}
+
+// C_SteamJet's IParticleEffect part (this = the entity + 0x410)
+struct SteamJetPE10031540
+{
+	char m_pad0[0x64];
+	float m_StartSize;	// +0x64 (entity 0x474)
+	float m_EndSize;	// +0x68
+	float m_Rate;
+	float m_JetLength;
+	int m_bEmit;
+	int m_nType;	// +0x78 (entity 0x488)
+	char m_pad7c[0x9c - 0x7c];
+	Vector m_Ramps[STEAMJET_NUMRAMPS];	// +0x9c (entity 0x4ac)
+	ParticleMgr10031540 *m_pParticleMgr;	// +0xd8 (entity 0x4e8)
+
+	bool sub_10031540(Particle10031540 *pInParticle, ParticleDraw10031540 *pDraw, float &sortKey);
+};
+
+// TARGET: SteamJetPE10031540::sub_10031540
+// C_SteamJet::SimulateAndRender (2003 cl_dll/c_steamjet.cpp)
+bool SteamJetPE10031540::sub_10031540(Particle10031540 *pInParticle, ParticleDraw10031540 *pDraw, float &sortKey)
+{
+	Particle10031540 *pParticle = pInParticle;
+
+	// Should this particle die?
+	pParticle->m_Lifetime += pDraw->GetTimeDelta();
+
+	if( pParticle->m_Lifetime > pParticle->m_DieTime )
+		return false;
+
+	// Render.
+	Vector tPos;
+	TransformParticle2003(m_pParticleMgr->m_mModelView, pParticle->m_Pos, tPos);
+	sortKey = tPos.z;
+
+	float lifetimeT = pParticle->m_Lifetime / (pParticle->m_DieTime + 0.001);
+	float fRamp = lifetimeT * (STEAMJET_NUMRAMPS-1);
+	int iRamp = (int)fRamp;
+	float fraction = fRamp - iRamp;
+
+	Vector vRampColor = m_Ramps[iRamp] + (m_Ramps[iRamp+1] - m_Ramps[iRamp]) * fraction;
+
+	vRampColor[0] = min( 1.0f, vRampColor[0] );
+	vRampColor[1] = min( 1.0f, vRampColor[1] );
+	vRampColor[2] = min( 1.0f, vRampColor[2] );
+
+	float sinLifetime = sin(pParticle->m_Lifetime * 3.14159f / pParticle->m_DieTime);
+
+	pParticle->m_flRoll += pParticle->m_flRollDelta * pDraw->GetTimeDelta();
+
+	if ( m_nType == STEAM_HEATWAVE )
+	{
+		RenderParticle_ColorSizePerturbNormal(
+			pDraw,
+			tPos,
+			vRampColor,
+			sinLifetime * (CLR_RENDER_A/255.0f),
+			FLerp(m_StartSize, m_EndSize, pParticle->m_Lifetime));
+	}
+	else
+	{
+		sub_10031a40(
+			pDraw,
+			tPos,
+			vRampColor,
+			sinLifetime * (CLR_RENDER_A/255.0f),
+			FLerp(pParticle->m_uchStartSize, pParticle->m_uchEndSize, pParticle->m_Lifetime),
+			pParticle->m_flRoll );
+	}
+
+	// Add velocity.
+	pParticle->m_Pos = pParticle->m_Pos + pParticle->m_Velocity * pDraw->GetTimeDelta();
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100319d0 size=0x1f
 struct Vec_100319d0 { int x, y, z; };
 struct Obj_100319d0
