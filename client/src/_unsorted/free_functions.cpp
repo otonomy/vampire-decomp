@@ -36248,6 +36248,193 @@ void CMeshBuilder::sub_10059af0(const float *rgb)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10059b70 size=0x50a
+#include "engineclient.h"
+#include "CMeshBuilder.h"
+#include "CHUDSprite.h"
+#include "ScopeTrace.h"
+
+struct IMesh_10059b70
+{
+	virtual void LockMesh(int numVerts, int numIndices, CMeshBuilder &desc) = 0;
+	virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0; virtual void v4() = 0;
+	virtual void v5() = 0; virtual void v6() = 0; virtual void v7() = 0; virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void SetPrimitiveType(int type) = 0;
+	virtual void v11() = 0;
+	virtual void Draw(int firstIndex = -1, int numIndices = 0) = 0;
+};
+
+struct MeshDim { void sub_100421f0(int type, int numPrimitives); };
+struct Obj_100319d0 { void sub_100319d0(float x, float y, float z); };
+
+static __forceinline unsigned char FastFToC(float c)
+{
+	volatile float dc;
+	dc = c * 255.0f + (float)(1 << 23);
+	return *(unsigned char *)&dc;
+}
+
+static __forceinline void MB_AdvanceVertex(CMeshBuilder &mb)
+{
+	if (++mb.m_i98 > mb.m_n90)
+		mb.m_n90 = mb.m_i98;
+	mb.m_a8 += mb.m_i0;
+	mb.m_ac += mb.m_ic;
+	mb.m_b0 += mb.m_i18;
+	mb.m_b4 += mb.m_i1c;
+	mb.m_b8 += mb.m_i20;
+	mb.m_bc += mb.m_i24;
+	mb.m_c0 += mb.m_i10;
+}
+
+static __forceinline void MB_Color4fv(CMeshBuilder &mb, const float *rgba)
+{
+	int col = (FastFToC(rgba[2])) | (FastFToC(rgba[1]) << 8) | (FastFToC(rgba[0]) << 16) | (FastFToC(rgba[3]) << 24);
+	*(int *)mb.m_pCurrColor = col;
+}
+
+static __forceinline void MB_TexCoord2f(CMeshBuilder &mb, int stage, const float &s, const float &t)
+{
+	float *pDst = (float *)(&mb.m_b0)[stage];
+	float fs = s;
+	*pDst++ = fs;
+	float ft = t;
+	*pDst = ft;
+}
+
+// same-unit copy of the matched callee 0x100594b0 (lever 48)
+struct wrect_100593e0
+{
+	int left, right, top, bottom;
+};
+
+struct IHudMatDim
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual int GetMappingWidth();
+	virtual int GetMappingHeight();
+};
+
+void CHUDSprite::sub_100594b0(float *pfLeft, float *pfRight, float *pfTop, float *pfBottom, int *pw, int *ph, void *rect)
+{
+	ScopeTrace st("CHUDSprite::AdjustSubRect", g_102de300);
+	wrect_100593e0 rc;
+	float f;
+
+	rc.left = m_unk08;
+	rc.top = m_unk0c;
+	rc.right = m_unk08 + *pw;
+	rc.bottom = m_unk0c + *ph;
+
+	wrect_100593e0 *prcSubRect = (wrect_100593e0 *)rect;
+	if (prcSubRect)
+	{
+		prcSubRect->left += m_unk08;
+		prcSubRect->right += m_unk08;
+		prcSubRect->top += m_unk0c;
+		prcSubRect->bottom += m_unk0c;
+		sub_100593e0(prcSubRect, &rc, &rc);
+	}
+
+	*pw = rc.right - rc.left;
+	*ph = rc.bottom - rc.top;
+
+	if (m_unk18 < 0)
+		m_unk18 = ((IHudMatDim *)m_unk04)->GetMappingWidth();
+	f = 1.0 / (float)m_unk18;
+	*pfLeft = ((float)rc.left + 0.5) * f;
+	*pfRight = ((float)rc.right - 0.5) * f;
+
+	if (m_unk1c < 0)
+		m_unk1c = ((IHudMatDim *)m_unk04)->GetMappingHeight();
+	f = 1.0 / (float)m_unk1c;
+	*pfTop = ((float)rc.top + 0.5) * f;
+	*pfBottom = ((float)rc.bottom - 0.5) * f;
+}
+
+// TARGET: CHUDSprite::sub_10059b70
+void CHUDSprite::sub_10059b70(int x, int y, int w, int h, int alpha)
+{
+	ScopeTrace st("CHUDSprite::drawAlpha", g_102de300);
+	if (!m_unk04)
+		return;
+	float fLeft = 0;
+	float fRight = 1;
+	float fTop = 0;
+	float fBottom = 1;
+	{
+		int iWidth = m_unk10;
+		int iHeight = m_unk14;
+		sub_100594b0(&fLeft, &fRight, &fTop, &fBottom, &iWidth, &iHeight, 0);
+	}
+	materials->Bind((void *)m_unk04, 0);
+	IMesh_10059b70 *pMesh = (IMesh_10059b70 *)materials->GetDynamicMesh(true, 0, 0, 0);
+	float color[4];
+	color[0] = 1.0f;
+	color[1] = 1.0f;
+	color[2] = 1.0f;
+	color[3] = alpha * (1.0f / 255.0f);
+	if (!pMesh)
+		return;
+	CMeshBuilder meshBuilder;
+	int *mb = (int *)&meshBuilder;
+	mb[0x88 / 4] = 0;
+	mb[0x8c / 4] = 0;
+	mb[0x90 / 4] = 0;
+	mb[0x94 / 4] = 0;
+	mb[0x98 / 4] = 0;
+	mb[0x9c / 4] = 0;
+	*(bool *)&mb[0xa4 / 4] = false;
+	mb[0x80 / 4] = (int)pMesh;
+	*(bool *)&mb[0x84 / 4] = false;
+	((MeshDim *)&meshBuilder)->sub_100421f0(7, 1);
+	mb[0x94 / 4] = 0;
+	mb[0x90 / 4] = 0;
+	*(bool *)&mb[0xa4 / 4] = true;
+	mb[0xa0 / 4] = 7;
+	((IMesh_10059b70 *)mb[0x80 / 4])->SetPrimitiveType(2);
+	((IMesh_10059b70 *)mb[0x80 / 4])->LockMesh(mb[0x88 / 4], mb[0x8c / 4], meshBuilder);
+	meshBuilder.sub_100422e0();
+
+	MB_Color4fv(meshBuilder, color);
+	MB_TexCoord2f(meshBuilder, 0, fLeft, fTop);
+	{
+		float *pDst = (float *)meshBuilder.m_a8;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = 0.0f;
+	}
+	MB_AdvanceVertex(meshBuilder);
+
+	MB_Color4fv(meshBuilder, color);
+	MB_TexCoord2f(meshBuilder, 0, fRight, fTop);
+	{
+		float *pDst = (float *)meshBuilder.m_a8;
+		*pDst++ = fTop = (float)(x + w);
+		*pDst++ = y;
+		*pDst = 0.0f;
+	}
+	meshBuilder.sub_10005230();
+
+	MB_Color4fv(meshBuilder, color);
+	MB_TexCoord2f(meshBuilder, 0, fRight, fBottom);
+	((Obj_100319d0 *)&meshBuilder)->sub_100319d0(fTop, y + h, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, fLeft, fBottom);
+	((Obj_100319d0 *)&meshBuilder)->sub_100319d0(x, y + h, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90(false, false);
+	pMesh->Draw();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1005a9e0 size=0x4cc
 #include "CHUDSprite.h"
 #include "ScopeTrace.h"
