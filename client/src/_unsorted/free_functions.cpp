@@ -31271,13 +31271,9 @@ void * CUnknown1004b050::sub_1004b050()
 // END FUNCTION
 
 // FUNCTION: 0x1004b0a0 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown1004b0a0 { void sub_1004b0a0(); };
-void CUnknown1004b0a0::sub_1004b0a0()
+#include "CThermalMaterialProxy.h"
+CThermalMaterialProxy::~CThermalMaterialProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 

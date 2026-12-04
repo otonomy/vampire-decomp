@@ -1,10 +1,12 @@
 // CThermalMaterialProxy: skeleton from the game's RTTI (vtable-slot skeletons, 2026-11-22)
-// declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
+// declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22)
 #pragma once
 #include "IMaterialProxy.h"
 
 class CThermalMaterialProxy : public IMaterialProxy
 {
+public:
+	virtual ~CThermalMaterialProxy();
 public:
     void *m_ThermalVar; void *m_ThermalPeriod; void *m_ThermalMax; void *m_ThermalMin;
     // the base slots the game's vtable fills with CThermalMaterialProxy's own function

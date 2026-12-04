@@ -2951,7 +2951,6 @@
 0x1004b070 func   ?vfunc2@CThermalMaterialProxy@@UAEXXZ CThermalMaterialProxy::vfunc2
 0x1004b080 func   ?vfunc3@CThermalMaterialProxy@@QAEPAXD@Z CThermalMaterialProxy::vfunc3
 0x1004b0a0 func   ??1CThermalMaterialProxy@@UAE@XZ CThermalMaterialProxy::~CThermalMaterialProxy
-0x1004b0a0 func   ?sub_1004b0a0@CUnknown1004b0a0@@QAEXXZ CUnknown1004b0a0::sub_1004b0a0
 0x1004b0b0 func   ?vfunc3@IMaterialProxy@@QAEPAXD@Z IMaterialProxy::vfunc3
 0x1004b0d0 func   ?vfunc0@CThermalMaterialProxy@@UAE_NPAX0@Z CThermalMaterialProxy::vfunc0
 0x1004b170 func   ?vfunc1@CThermalMaterialProxy@@UAEXH@Z CThermalMaterialProxy::vfunc1
