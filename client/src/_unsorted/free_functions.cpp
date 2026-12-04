@@ -92613,13 +92613,9 @@ void * CUnknown100d8330::sub_100d8330()
 // END FUNCTION
 
 // FUNCTION: 0x100d8380 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown100d8380 { void sub_100d8380(); };
-void CUnknown100d8380::sub_100d8380()
+#include "CShadowModelProxy.h"
+CShadowModelProxy::~CShadowModelProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 
