@@ -5859,6 +5859,7 @@
 0x100d3ed0 func   ?sub_100d3ed0@UtlMem@@QAEXH@Z UtlMem::sub_100d3ed0
 0x100d3f40 func   ?sub_100d3f40@CUnknown100d3f40@@QAEPAXXZ CUnknown100d3f40::sub_100d3f40
 0x100d3f50 func   ??_GClientModeShared@@UAEPAXI@Z ??_GClientModeShared@@UAEPAXI@Z
+0x100d3f70 func   ??1ClientModeShared@@UAE@XZ ClientModeShared::~ClientModeShared
 0x100d3f70 func   ??1IClientMode@@UAE@XZ IClientMode::~IClientMode
 0x100d3f70 func   ?sub_100d3f70@CUnknown100d3f70@@QAEXXZ CUnknown100d3f70::sub_100d3f70
 0x100d3f80 func   ?vfunc0@IClientMode@@QAEPAXD@Z IClientMode::vfunc0
