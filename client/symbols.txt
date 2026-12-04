@@ -4848,6 +4848,7 @@
 0x100ab850 func   ?vfunc118@C_BaseViewModel@@UAEXH@Z C_BaseViewModel::vfunc118
 0x100ab890 func   ?sub_100ab890@C_BaseViewModel@@QAEXPAX@Z C_BaseViewModel::sub_100ab890
 0x100ab990 func   ?sub_100ab990@CUnknown100ab990@@QAEXPAUSubModelView@@@Z CUnknown100ab990::sub_100ab990
+0x100aba00 func   ?DrawModel@C_BaseViewModel@@UAEHHH@Z C_BaseViewModel::DrawModel
 0x100abdb0 func   ?sub_100abdb0@CUnknown100abdb0@@QAEHXZ CUnknown100abdb0::sub_100abdb0
 0x100abdf0 func   ?sub_100abdf0@CUnknown100abdf0@@QAEHXZ CUnknown100abdf0::sub_100abdf0
 0x100abe30 func   ?vfunc122@C_BaseViewModel@@UAEMXZ C_BaseViewModel::vfunc122
