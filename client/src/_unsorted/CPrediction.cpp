@@ -627,6 +627,180 @@ void CPrediction::vfunc19(const Vector &origin, const QAngle &angles, const Vect
 */
 // END FUNCTION
 
+// FUNCTION: 0x10122bc0 size=0x4fc
+#include "CPrediction.h"
+#include "C_BasePlayer.h"
+#include "C_BaseEntity.h"
+#include "CGlobalVarsBase.h"
+#include "CInput.h"
+#include "ConVar.h"
+#include "ehandle.h"
+#include "engineclient.h"
+#include "Vector.h"
+#include "QAngle.h"
+
+struct CommandAck_local
+{
+	int m_unk0;
+	int m_unk4;
+	int m_unk8;
+	bool m_bProcessed;
+};
+
+struct UserCmd_local
+{
+	int m_unk0;
+	int m_unk4;
+	int m_unk8;
+	int m_unkc;
+	float frametime;
+};
+
+extern ConVar g_104e1708;
+extern ConVar g_104e1538;
+extern ConVar g_104e1620;
+extern int g_104e16f4;
+extern int g_104e16fc;
+
+inline int Float2Int( float a )
+{
+	int CtrlwdHolder;
+	int CtrlwdSetter;
+	int RetVal;
+
+	__asm 
+	{
+		fld    a
+		fnstcw CtrlwdHolder
+		movzx  eax, CtrlwdHolder
+		and    eax, 0xFFFFF3FF
+		or     eax, 0x00000400
+		mov    CtrlwdSetter, eax
+		fldcw  CtrlwdSetter
+		fistp  RetVal
+		fldcw  CtrlwdHolder
+	}
+
+	return RetVal;
+}
+
+
+inline int CL_UPDATE_BACKUP() { return engine->GetMaxClients() == 1 ? 8 : 64; }
+
+#define max(a,b)  (((a) > (b)) ? (a) : (b))
+#define min(a,b)  (((a) < (b)) ? (a) : (b))
+
+void CPrediction::vfunc3(bool received_new_world_update, int startframe, bool validframe, int incoming_acknowledged, int outgoing_command)
+{
+	int backup;
+	if (engine->GetMaxClients() == 1)
+		backup = 8;
+	else
+		backup = 64;
+	int mask = backup - 1;
+
+	if (render->vfunc37())
+		return;
+
+	C_BasePlayer *player = C_BasePlayer::GetLocalPlayer();
+	if (!player)
+		return;
+
+	QAngle viewangles;
+	engine->GetViewAngles(viewangles);
+	player->vfunc196(viewangles);
+
+	if (!validframe)
+		return;
+
+	int i, skip;
+	skip = i = 1;
+	if (received_new_world_update)
+		skip = 0;
+
+	if (!g_104e1708.GetBool())
+	{
+		*(Vector *)((char *)player + 0x19b8) = *(const Vector *)player->vfunc195();
+		return;
+	}
+
+	sub_10122840(incoming_acknowledged & mask);
+	sub_10122930(received_new_world_update);
+
+	Float2Int(*(float *)((char *)player + 0x19f0) * 1000.0f + 0.5f);
+
+	gpGlobals->maxClients = engine->GetMaxClients();
+
+	m_bInPrediction = true;
+	while (1)
+	{
+		if (i >= mask)
+			break;
+
+		int current_command = incoming_acknowledged + i;
+		int slot = current_command & mask;
+		if (current_command >= skip + outgoing_command)
+			break;
+		CommandAck_local *ack = (CommandAck_local *)engine->vfunc74(slot);
+		UserCmd_local *cmd = (UserCmd_local *)input->GetUsercmd(slot);
+
+		m_nCommandsPredicted = (startframe + i) & mask;
+		m_bFirstTimePredicted = !ack->m_bProcessed;
+
+		float frametime = *(float *)((char *)player + 0x19f0);
+		sub_101229c0(current_command, received_new_world_update, frametime, cmd, player);
+
+		gpGlobals->curtime = frametime;
+		gpGlobals->frametime = cmd->frametime;
+
+		sub_10122ad0();
+		sub_10122b20(m_nCommandsPredicted);
+
+		ack->m_bProcessed = true;
+		i++;
+	}
+
+	m_bInPrediction = false;
+
+	if (i >= mask)
+		return;
+
+	player->vfunc196(viewangles);
+
+	g_104e16f4 = -1;
+	if (player->sub_100a2450() & 1)
+		g_104e16f4 = ((C_BaseEntity *)m_hGroundEntity.Get())->entindex();
+	else
+		g_104e16f4 = -1;
+	g_104e16fc = 0;
+
+	if (m_flSmooth > 0.0 && g_104e1538.GetBool() && g_104e1620.GetFloat() != 0.0f)
+	{
+		if (!received_new_world_update)
+		{
+			double s = m_flSmooth;
+			m_flSmooth = s - engine->vfunc41(0);
+		}
+
+		if (g_104e1620.GetFloat() <= 0.0)
+			g_104e1620.vfunc6("0.1");
+
+		m_flSmooth = max(0.0, m_flSmooth);
+		m_flSmooth = min(m_flSmooth, g_104e1620.GetFloat());
+
+		float frac = 1.0 - m_flSmooth / g_104e1620.GetFloat();
+		Vector delta;
+		VectorSubtract(player->GetAbsOrigin(), m_vecSmoothOrigin, delta);
+		VectorScale(delta, frac, delta);
+		Vector newOrigin = m_vecSmoothOrigin + delta;
+		player->sub_100a2030(&newOrigin);
+	}
+
+	m_vecSmoothOrigin = player->GetAbsOrigin();
+	vfunc19(player->GetAbsOrigin(), player->GetAbsAngles(), *(Vector *)((char *)player + 0x148));
+}
+// END FUNCTION
+
 // FUNCTION: 0x101230c0 size=0x4
 #include "CPrediction.h"
 bool CPrediction::vfunc12()
