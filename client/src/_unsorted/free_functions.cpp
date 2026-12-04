@@ -126677,13 +126677,9 @@ void * CUnknown10120e00::sub_10120e00()
 // END FUNCTION
 
 // FUNCTION: 0x10120e60 size=0x7
-namespace lifted {
-extern char g_10235c04;
-}
-struct CUnknown10120e60 { void sub_10120e60(); };
-void CUnknown10120e60::sub_10120e60()
+#include "IPrediction.h"
+IPrediction::~IPrediction()
 {
-    *(int *)this = (int)&lifted::g_10235c04;
 }
 // END FUNCTION
 
