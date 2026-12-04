@@ -151,6 +151,38 @@ int C_BasePlayer::vfunc17()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a52a0 size=0x161
+#include "C_BasePlayer.h"
+#include "ehandle.h"
+
+extern int g_104a0d4c;
+
+// TARGET: C_BasePlayer::C_BasePlayer
+C_BasePlayer::C_BasePlayer()
+{
+	m_vec19f8.Init();
+	m_h19f4.Set(0);
+	m_n18c8 = 0;
+	m_h1a0c.Set(0);
+	m_h1a08.Set(0);
+	m_fl15f0 = 0;
+	g_104a0d4c = 0;
+	m_n1624 = 0;
+	m_n1638 = 0;
+	m_Local.m_n16dc = 0;
+	m_n15e8 = 0;
+	m_n15ec = 0;
+	m_unk14e4 = 0;
+	m_n1628 = 1;
+	*(C_BasePlayer **)((char *)this + 0x3f8) = this;
+	*(C_BasePlayer **)((char *)this + 0x3f4) = this;
+	m_fl1648 = 1.0f;
+	m_h14e8.Set(0);
+	for (int i = 0; i < 0x3c; i++)
+		m_a14f0[i] = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a54a0 size=0x1e
 #include "C_BasePlayer.h"
 
