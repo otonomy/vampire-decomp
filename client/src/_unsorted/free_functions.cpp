@@ -208076,6 +208076,51 @@ int sub_101cd2a0(int count, const int *a, const int *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ce980 size=0x1d6
+extern int g_102dafac[];
+extern double g_102dafc8[][6][2][2];
+extern double g_1067c4b8[2][3];
+extern double g_106804e0[2];
+double sub_101ceb60(int mode, int n, double *pixels, double *weights, double *scale, double (*endpoints)[3], int (*outEndpoints)[3], int *outIndices);
+
+double sub_101ce980(int *pState, int nModes, int n, double *pixels, double *weights, double *scale, double (*endpoints)[3], int (*outEndpoints)[3], int *outIndices)
+{
+	int ends[2][2][3];
+	int idx[2][16];
+	int which[2];
+	int cur, i, j, e, k;
+
+	cur = (*pState == 4);
+	which[0] = cur;
+	g_106804e0[0] = sub_101ceb60(cur + 3, n, pixels, weights, scale, endpoints, ends[0], idx[0]);
+	cur = 1;
+	nModes -= 2;
+	*pState -= 2;
+	for (i = 0; i < nModes; i++)
+	{
+		for (j = 0; j < g_102dafac[*pState + i * 3]; j++)
+		{
+			for (e = 0; e < 2; e++)
+				for (k = 0; k < 3; k++)
+					g_1067c4b8[e][k] = g_102dafc8[2 * i + *pState][j][e][0] * endpoints[0][k]
+						+ g_102dafc8[2 * i + *pState][j][e][1] * endpoints[1][k];
+			which[cur] = i;
+			g_106804e0[cur] = sub_101ceb60(i + 3, n, pixels, weights, scale, g_1067c4b8, ends[cur], idx[cur]);
+			if (g_106804e0[cur] < g_106804e0[1 - cur])
+				cur = 1 - cur;
+		}
+	}
+	cur = 1 - cur;
+	for (i = 0; i < n; i++)
+		outIndices[i] = idx[cur][i];
+	for (e = 0; e < 2; e++)
+		for (k = 0; k < 3; k++)
+			outEndpoints[e][k] = ends[cur][e][k];
+	*pState = which[cur] + 3;
+	return g_106804e0[cur];
+}
+// END FUNCTION
+
 // FUNCTION: 0x101d0d28 size=0x18
 // TARGET: sub_101d0d28
 void sub_101d0d40();
