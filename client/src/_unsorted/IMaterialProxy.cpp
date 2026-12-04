@@ -17,6 +17,16 @@ void * IMaterialProxy::vfunc3(char a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101154c0 size=0x17
+#include "ParticleSphereProxy.h"
+
+// VC6 writes IMaterialProxy's inline constructor out of line in this /Od unit (inlining off); `new` calls it
+// through ParticleSphereProxy's constructor; the body is the real factory's (EXPOSE_INTERFACE)
+ParticleSphereProxy *pcd_emit_101154c0() { return new ParticleSphereProxy; }
+
+// TARGET: ??0IMaterialProxy@@QAE@XZ
+// END FUNCTION
+
 // FUNCTION: 0x101155e0 size=0x14
 #include "ParticleSphereProxy.h"
 
