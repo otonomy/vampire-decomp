@@ -189725,6 +189725,271 @@ void CVProfPanel::sub_1018dda0(void *kvp, void *nodep, int parent)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1018dfc0 size=0x291
+#include "CVProfPanel.h"
+
+struct IV {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual bool IsVisible();
+};
+struct IKV {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void SetString(const char *k, const char *v);
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void deleteThis();
+	IKV *sub_101b5670(const char *name);
+};
+struct IT {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+	virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+	virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+	virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+	virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+	virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+	virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+	virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+	virtual void v105(); virtual void v106(); virtual int AddItem(IKV *kv, int parent);
+	virtual int GetItemCount();
+	virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113();
+	virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+	virtual void v119(); virtual void ExpandItem(int item, bool b);
+};
+struct ITitle {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+	virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+	virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+	virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+	virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+	virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+	virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+	virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+	virtual void v105(); virtual void v106(); virtual void v107();
+	virtual void SetTitle(const char *t);
+};
+__declspec(dllimport) void vtune( bool resume );
+
+class CCycleCount
+{
+public:
+	__int64 m_Int64;
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
+};
+
+class CFastTimer
+{
+public:
+	CCycleCount m_Duration;
+	void Start()
+	{
+		m_Duration.Sample();
+	}
+	void End()
+	{
+		CCycleCount cnt;
+		cnt.m_Int64 = 0;
+		cnt.Sample();
+		m_Duration.m_Int64 = cnt.m_Int64 - m_Duration.m_Int64;
+	}
+	const CCycleCount &GetDuration() const
+	{
+		return m_Duration;
+	}
+};
+
+class CVProfNode;
+
+class CVProfile
+{
+public:
+	bool m_bVTuneGroupEnabled;	// 0x0
+	int m_nVTuneGroupID;	// 0x4
+	int m_BudgetGroupStack[1024];	// 0x8
+	int m_nBudgetGroupStackPtr;	// 0x1008
+	int m_enabled;	// 0x100c
+	bool m_fAtRoot;	// 0x1010
+	CVProfNode *m_pCurNode;	// 0x1014
+	CVProfNode *m_pRoot;	// 0x1018
+	int m_nFrames;	// 0x101c
+	int m_unk1020;
+	int m_pausedEnabledDepth;	// 0x1024
+
+	bool IsEnabled() const { return ( m_enabled != 0 ); }
+	bool AtRoot() const { return m_fAtRoot; }
+	int NumFramesSampled() { return m_nFrames; }
+	inline void Pause();
+	inline void Resume();
+	inline void MarkFrame();
+	inline void PushBudgetGroup( int id )
+	{
+		m_BudgetGroupStack[m_nBudgetGroupStackPtr] = id;
+		m_nBudgetGroupStackPtr++;
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr - 2] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( true );
+	}
+	inline void PopBudgetGroup()
+	{
+		m_nBudgetGroupStackPtr--;
+		int id = m_BudgetGroupStack[m_nBudgetGroupStackPtr + 1];
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( false );
+	}
+};
+
+extern "C" __declspec(dllimport) CVProfile g_VProfCurrentProfile;
+
+class CVProfNode
+{
+public:
+	const char *m_pszName;	// 0x00
+	int m_unk04;
+	CFastTimer m_Timer;	// 0x08
+	int m_nRecursions;	// 0x10
+	int m_nCalls;	// 0x14
+	__int64 m_CurFrameTime;	// 0x18
+	char m_pad[0x48 - 0x20];
+	CVProfNode *m_pParent;	// 0x48
+	char m_pad2[0x54 - 0x4c];
+	int m_BudgetGroupID;	// 0x54
+
+	__declspec(dllimport) void Pause();
+	__declspec(dllimport) void Resume();
+	__declspec(dllimport) void MarkFrame();
+
+	inline void EnterScope()
+	{
+		m_nCalls++;
+		if ( m_nRecursions++ == 0 )
+		{
+			m_Timer.Start();
+			g_VProfCurrentProfile.PushBudgetGroup( m_BudgetGroupID );
+		}
+	}
+	inline bool ExitScope()
+	{
+		if ( --m_nRecursions == 0 && m_nCalls != 0 )
+		{
+			m_Timer.End();
+			m_CurFrameTime += m_Timer.GetDuration().m_Int64;
+			g_VProfCurrentProfile.PopBudgetGroup();
+		}
+		return m_nRecursions == 0;
+	}
+};
+
+inline void CVProfile::Pause()
+{
+	m_pausedEnabledDepth = m_enabled;
+	m_enabled = 0;
+	if ( !AtRoot() )
+		m_pRoot->Pause();
+}
+
+inline void CVProfile::Resume()
+{
+	m_enabled = m_pausedEnabledDepth;
+	if ( !AtRoot() )
+		m_pRoot->Resume();
+}
+
+inline void CVProfile::MarkFrame()
+{
+	if ( m_enabled )
+	{
+		++m_nFrames;
+		m_pRoot->ExitScope();
+		m_pRoot->MarkFrame();
+		m_pRoot->EnterScope();
+	}
+}
+
+void sub_1018e260();
+char *sub_1018e330(char *pBuffer, const char *pszFormat, ...);
+void *sub_101b6840(int n);
+
+// TARGET: CVProfPanel::sub_1018dfc0
+void CVProfPanel::sub_1018dfc0()
+{
+	sub_1018e260();
+	if ( ((IV *)((char *)this + 0x10))->IsVisible() )
+	{
+		char buf[256];
+		const char *pTitle = sub_1018e330( buf, "VProf (%s) --  %d frames sampled",
+			g_VProfCurrentProfile.IsEnabled() ? "running" : "not running",
+			g_VProfCurrentProfile.NumFramesSampled() );
+		((ITitle *)((char *)this + 0x6c))->SetTitle( pTitle );
+
+		// It's important to cache bEnabled since calling pause can disable.
+		bool bEnabled = g_VProfCurrentProfile.IsEnabled();
+		if ( bEnabled )
+		{
+			g_VProfCurrentProfile.Pause();
+
+			IKV *pMem = (IKV *)sub_101b6840( 0x1c );
+			IKV *pVal = pMem ? pMem->sub_101b5670( "" ) : 0;
+
+			IT *pHierarchy = (IT *)((char *)this + 0x124);
+			if ( !pHierarchy->GetItemCount() )
+			{
+				pVal->SetString( "Text", "Call tree" );
+				pHierarchy->AddItem( pVal, -1 );
+				pHierarchy->ExpandItem( 0, true );
+			}
+
+			sub_1018dda0( pVal, g_VProfCurrentProfile.m_pRoot, 0 );
+
+			pVal->deleteThis();
+
+			g_VProfCurrentProfile.Resume();
+		}
+	}
+	if ( g_VProfCurrentProfile.IsEnabled() )
+	{
+		g_VProfCurrentProfile.MarkFrame();
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1018e260 size=0x16
 extern void (*g_105fbc28)();
 void sub_1018e260()
