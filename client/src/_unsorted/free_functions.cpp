@@ -64241,6 +64241,162 @@ void C_BaseAnimating::sub_10094250(int iBone, int arg2, int arg3)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10094350 size=0x45b
+#include "ScopeTrace.h"
+#include "engineclient.h"
+#include "CGlobalVarsBase.h"
+#include "C_BaseAnimating.h"
+#ifndef FLT_MAX
+#define FLT_MAX 3.402823466e+38F
+#endif
+
+struct HitboxSet10094350 { int sznameindex; int numhitboxes; int hitboxindex; };
+struct Hitbox10094350 { int bone; int group; Vector bbmin; Vector bbmax; };
+struct SeqBox10094350 { char pad[0x1c]; Vector bbmin; Vector bbmax; };
+struct BoneMat10094350 { float m[3][4]; };
+
+void *sub_1008d9d0(void *hdr, int seq);
+void sub_1010b210(const BoneMat10094350 *matrix, const Vector *mins, const Vector *maxs, Vector *outMins, Vector *outMaxs);
+void sub_1010b400(const float *matrix, const Vector *mins, const Vector *maxs, Vector *outMins, Vector *outMaxs);
+void sub_101094b0(const QAngle *angles, const Vector *origin, float *matrix);
+extern int g_1049c4d4;
+
+struct ColView10094350
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual int GetSolid();
+};
+
+struct BoundsSrc10094350
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual void GetBounds(Vector &mins, Vector &maxs);
+};
+
+struct AnimEnt10094350
+{
+	bool sub_10094020();
+	char *sub_1008f900(int);
+	bool sub_100923a0();
+	SeqBox10094350 *sub_10096830(int);
+	void sub_1009e2d0(int);
+};
+
+struct RendAnim10094350
+{
+	virtual void v0();
+	virtual const Vector &GetRenderOrigin();
+	virtual const QAngle &GetRenderAngles();
+	virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual const void *GetModel();
+	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual bool SetupBones(void *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4);
+	void sub_10094350(Vector &mins, Vector &maxs);
+	AnimEnt10094350 *Ent() { return (AnimEnt10094350 *)((char *)this - 4); }
+
+	void *m_pNet;
+	ColView10094350 m_coll;
+	char m_pad0c[0x560 - 0x0c];
+	int m_nHitboxSet;
+	char m_pad564[0x638 - 0x564];
+	int m_nSequence;
+	char m_pad63c[0x6ac - 0x63c];
+	BoundsSrc10094350 *m_pBounds;
+	char m_pad6b0[0x6e4 - 0x6b0];
+	BoneMat10094350 *m_pBones;
+	char m_pad6e8[0x738 - 0x6e8];
+	int m_nBoundsStamp;
+	Vector m_vecRenderMins;
+	Vector m_vecRenderMaxs;
+	Vector m_vecCachedMins;
+	Vector m_vecCachedMaxs;
+};
+
+void RendAnim10094350::sub_10094350(Vector &mins, Vector &maxs)
+{
+	ScopeTrace st("C_BaseAnimating::GetLocalRenderBounds", g_102de300);
+	if (Ent()->sub_10094020() && m_coll.GetSolid() != 12)
+	{
+		m_pBounds->GetBounds(mins, maxs);
+		return;
+	}
+	char *hdr = Ent()->sub_1008f900(-1);
+	SeqBox10094350 *seq = (SeqBox10094350 *)sub_1008d9d0(hdr, m_nSequence);
+	if (seq)
+	{
+		mins = seq->bbmin;
+		maxs = seq->bbmax;
+	}
+	else
+	{
+		if (hdr)
+		{
+			int stamp = g_1049c4d4;
+			if (g_1049c4d4 != m_nBoundsStamp && Ent()->sub_100923a0())
+			{
+				SetupBones(0, -1, 4, gpGlobals->curtime, 0);
+				HitboxSet10094350 *set = (HitboxSet10094350 *)(hdr + *(int *)(hdr + 0x104)) + m_nHitboxSet;
+				if (set && set->numhitboxes)
+				{
+					Hitbox10094350 *pbox = (Hitbox10094350 *)((char *)set + set->hitboxindex);
+					Vector localMins(FLT_MAX, FLT_MAX, FLT_MAX);
+					Vector localMaxs(-FLT_MAX, -FLT_MAX, -FLT_MAX);
+					for (int i = 0; i < set->numhitboxes; i++, pbox++)
+					{
+						Vector boxMins, boxMaxs;
+						sub_1010b210(&m_pBones[pbox->bone], &pbox->bbmin, &pbox->bbmax, &boxMins, &boxMaxs);
+						if (boxMins.x < localMins.x) localMins.x = boxMins.x;
+						if (boxMins.y < localMins.y) localMins.y = boxMins.y;
+						if (boxMins.z < localMins.z) localMins.z = boxMins.z;
+						if (boxMaxs.x > localMaxs.x) localMaxs.x = boxMaxs.x;
+						if (boxMaxs.y > localMaxs.y) localMaxs.y = boxMaxs.y;
+						if (boxMaxs.z > localMaxs.z) localMaxs.z = boxMaxs.z;
+					}
+					if (localMins.x < localMaxs.x)
+					{
+						m_nBoundsStamp = stamp;
+						float matrix[12];
+						sub_101094b0(&GetRenderAngles(), &GetRenderOrigin(), matrix);
+						sub_1010b400(matrix, &localMins, &localMaxs, &m_vecRenderMins, &m_vecRenderMaxs);
+						if (m_vecCachedMins.x - 8.0f > localMins.x || m_vecCachedMins.y - 8.0f > localMins.y || m_vecCachedMins.z - 8.0f > localMins.z ||
+							m_vecCachedMaxs.x + 8.0f < localMaxs.x || m_vecCachedMaxs.y + 8.0f < localMaxs.y || m_vecCachedMaxs.z + 8.0f < localMaxs.z)
+						{
+							m_vecCachedMins = localMins;
+							m_vecCachedMaxs = localMaxs;
+							Ent()->sub_1009e2d0(1);
+						}
+					}
+				}
+			}
+			int cached = m_nBoundsStamp;
+			if (stamp != cached && stamp != cached + 1)
+			{
+				seq = Ent()->sub_10096830(m_nSequence);
+				if (seq)
+				{
+					mins = seq->bbmin;
+					maxs = seq->bbmax;
+				}
+				else
+				{
+					modelinfo->vfunc4((void *)GetModel(), 0, &mins, &maxs);
+				}
+			}
+			else
+			{
+				mins = m_vecRenderMins;
+				maxs = m_vecRenderMaxs;
+			}
+		}
+		else
+		{
+			modelinfo->vfunc4((void *)GetModel(), 0, &mins, &maxs);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100947b0 size=0xa1
 #include "Vector.h"
 struct IntVec { int x, y, z; };
