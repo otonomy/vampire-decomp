@@ -5998,6 +5998,7 @@
 0x100d9190 func   ?vfunc4@CClientSideEffect@@UAEXXZ CClientSideEffect::vfunc4
 0x100d91e0 func   ?sub_100d91e0@CUnknown100d91e0@@QAEPAXXZ CUnknown100d91e0::sub_100d91e0
 0x100d91f0 func   ??_GCEffectsList@@UAEPAXI@Z ??_GCEffectsList@@UAEPAXI@Z
+0x100d9210 func   ??1CEffectsList@@UAE@XZ CEffectsList::~CEffectsList
 0x100d9210 func   ??1IEffectsList@@UAE@XZ IEffectsList::~IEffectsList
 0x100d9210 func   ?sub_100d9210@CUnknown100d9210@@QAEXXZ CUnknown100d9210::sub_100d9210
 0x100d9220 func   ?vfunc0@IEffectsList@@QAEPAXD@Z IEffectsList::vfunc0
