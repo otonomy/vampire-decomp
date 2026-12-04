@@ -16,6 +16,11 @@ start = 0x10115270
 end = 0x10115600
 flags = ["/Od", "/GR"]
 
+[[compiler.ranges]]
+cl = "G:\\decomp\\tools\\vc6-work\\cd1\\VC98\\BIN\\CL.EXE"
+start = 0x101cb0b0
+end = 0x101d0d40
+
 [agents]
 claim_expiry_min = 30
 max_attempts_per_claim = 20
