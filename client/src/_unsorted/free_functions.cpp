@@ -84435,8 +84435,8 @@ void * CUnknown100c8a40::sub_100c8a40()
 // END FUNCTION
 
 // FUNCTION: 0x100c8a80 size=0xb
-#include "C_SingleplayRules.h"
-C_SingleplayRules::~C_SingleplayRules()
+#include "C_VampSP_GameRules.h"
+C_VampSP_GameRules::~C_VampSP_GameRules()
 {
 }
 // END FUNCTION

@@ -7,5 +7,5 @@
 class C_SingleplayRules : public C_GameRules
 {
 public:
-	virtual ~C_SingleplayRules();
+	virtual ~C_SingleplayRules() {}
 };

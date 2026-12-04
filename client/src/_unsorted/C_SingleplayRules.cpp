@@ -3,7 +3,6 @@
 
 // FUNCTION: 0x100c8b60 size=0x24
 #include "C_SingleplayRules.h"
-inline C_SingleplayRules::~C_SingleplayRules() {}
 C_SingleplayRules *pcd_emit_100c8b60() { return new C_SingleplayRules; }
 // TARGET: ??_GC_SingleplayRules@@UAEPAXI@Z
 // END FUNCTION
