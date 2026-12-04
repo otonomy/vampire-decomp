@@ -97953,7 +97953,7 @@ struct LeafSystem_100e0a40
 };
 extern LeafSystem_100e0a40 *g_102b9060;
 
-#define m_DetailObjects (*(DetailList_100e0a40 *)&m_data.m_unk1c)
+#define m_DetailObjects (*(DetailList_100e0a40 *)&this->m_DetailObjects)
 
 void CDetailObjectSystem::sub_100e0a40(Buf_100e0900 &buf)
 {
@@ -97973,12 +97973,12 @@ void CDetailObjectSystem::sub_100e0a40(Buf_100e0900 &buf)
 				g_102b9060->SetDetailObjectsInLeaf(detailObjectLeaf, firstDetailObject, detailObjectCount);
 
 			detailObjectLeaf = lump.m_Leaf;
-			firstDetailObject = m_data.m_w2e;
+			firstDetailObject = m_DetailObjects.m_ElementCount;
 			detailObjectCount = 0;
 		}
 
 		int i = m_DetailObjects.AddToTail();
-		m_DetailObjects.Element(i).sub_100e02c0(i, lump.m_Origin, lump.m_Angles, ((void **)m_data.m_unk8)[lump.m_DetailModel], lump.m_Lighting, lump.m_LightStyles, lump.m_LightStyleCount);
+		m_DetailObjects.Element(i).sub_100e02c0(i, lump.m_Origin, lump.m_Angles, m_DetailObjectDict[lump.m_DetailModel].m_pModel, lump.m_Lighting, lump.m_LightStyles, lump.m_LightStyleCount);
 		++detailObjectCount;
 	}
 
