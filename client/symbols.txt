@@ -5497,6 +5497,7 @@
 0x100c8ad0 func   ?sub_100c8ad0@CUnknown100c8ad0@@QAEPAXXZ CUnknown100c8ad0::sub_100c8ad0
 0x100c8af0 func   ??_GC_VampMP_GameRules@@UAEPAXI@Z ??_GC_VampMP_GameRules@@UAEPAXI@Z
 0x100c8b10 func   ??1C_MultiplayRules@@UAE@XZ C_MultiplayRules::~C_MultiplayRules
+0x100c8b10 func   ??1C_VampMP_GameRules@@UAE@XZ C_VampMP_GameRules::~C_VampMP_GameRules
 0x100c8b10 func   ?sub_100c8b10@CUnknown100c8b10@@QAEHXZ CUnknown100c8b10::sub_100c8b10
 0x100c8b20 func   ?vfunc7@C_VampMP_GameRules@@UAEHXZ C_VampMP_GameRules::vfunc7
 0x100c8b60 func   ??_GC_SingleplayRules@@UAEPAXI@Z ??_GC_SingleplayRules@@UAEPAXI@Z
