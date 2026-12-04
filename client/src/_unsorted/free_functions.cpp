@@ -98537,8 +98537,8 @@ void * CUnknown100e32d0::sub_100e32d0()
 // END FUNCTION
 
 // FUNCTION: 0x100e3300 size=0x7
-#include "IMaterialProxy.h"
-IMaterialProxy::~IMaterialProxy()
+#include "CResultProxy.h"
+CResultProxy::~CResultProxy()
 {
 }
 // END FUNCTION

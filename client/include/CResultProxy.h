@@ -7,6 +7,7 @@ class CResultProxy : public IMaterialProxy
 {
 public:
     CResultProxy();
+    virtual ~CResultProxy();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the base slots the game's vtable fills with CResultProxy's own function
     virtual bool vfunc0(void*, void*);

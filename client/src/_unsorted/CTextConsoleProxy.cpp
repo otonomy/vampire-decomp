@@ -25,7 +25,6 @@ CTextConsoleProxy *pcd_emit_100c8530() { return new CTextConsoleProxy; }
 // END FUNCTION
 
 // FUNCTION: 0x100c8550 size=0x21
-#define PCDECOMP_CTEXTCONSOLE_PROXY
 #include "CTextConsoleProxy.h"
 
 // TARGET: CTextConsoleProxy::~CTextConsoleProxy
