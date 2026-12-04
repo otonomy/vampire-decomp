@@ -10,6 +10,12 @@ prelude = "client.h"
 flags = ["/O2", "/GR"]
 timeout_s = 30
 
+[[compiler.ranges]]
+cl = "G:\\decomp\\tools\\vc6\\VC98\\BIN\\CL.EXE"
+start = 0x10115270
+end = 0x10115600
+flags = ["/Od", "/GR"]
+
 [agents]
 claim_expiry_min = 30
 max_attempts_per_claim = 20
