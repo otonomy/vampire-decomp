@@ -207880,6 +207880,38 @@ void sub_101cc1d0(const unsigned char *src, unsigned int *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cd010 size=0x106
+#include <math.h>
+static double g_1067c298;
+static double g_106805b8;
+void sub_101cd010(int n, double (*p)[3], double *out)
+{
+	int i, j;
+	int bi, bj;
+	g_1067c298 = 0;
+	for (i = 0; i < n; i++)
+	{
+		for (j = i; j < n; j++)
+		{
+			double dx = p[i][0] - p[j][0];
+			double dy = p[i][1] - p[j][1];
+			double dz = p[i][2] - p[j][2];
+			g_106805b8 = dx * dx + dy * dy + dz * dz;
+			if (g_106805b8 > g_1067c298)
+			{
+				g_1067c298 = g_106805b8;
+				bi = i;
+				bj = j;
+			}
+		}
+	}
+	g_1067c298 = 1.0 / sqrt(g_1067c298);
+	out[0] = (p[bi][0] - p[bj][0]) * g_1067c298;
+	out[1] = (p[bi][1] - p[bj][1]) * g_1067c298;
+	out[2] = (p[bi][2] - p[bj][2]) * g_1067c298;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cd2a0 size=0x64
 int sub_101cd2a0(int count, const int *a, const int *b)
 {
