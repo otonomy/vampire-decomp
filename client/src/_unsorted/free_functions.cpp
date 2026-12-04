@@ -208121,6 +208121,98 @@ double sub_101ce980(int *pState, int nModes, int n, double *pixels, double *weig
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cfe30 size=0x33a
+struct QuantBlock_101cfe30
+{
+	int m_nValues;	// 0x00
+	float m_flValues[16];	// 0x04
+	int m_bExact0;	// 0x44
+	int m_bExact1;	// 0x48
+	int m_nBits;	// 0x4c
+	int m_nParam0;	// 0x50
+	int m_nParam1;	// 0x54
+	int m_nCodes[16];	// 0x58
+};
+
+extern double g_1067e1d0[5][16];
+extern double g_1067c2f8[5];
+
+double sub_101d0170(int nBits, int nValues, double *pValues, int *pParams, int *pCodes);
+
+void sub_101cfe30(QuantBlock_101cfe30 *pBlock)
+{
+	int nBits[5] = { 8, 6, 6, 6, 6 };
+	int bSkips0[5] = { 0, 0, 1, 0, 1 };
+	int bSkips1[5] = { 0, 0, 0, 1, 1 };
+	int count[5];
+	int bCheck0, bCheck1;
+	int bUse[5];
+	int params[5][2];
+	int codes[5][16];
+	int i, best, n;
+
+	for (i = 0; i < 5; i++)
+		count[i] = 0;
+
+	for (i = 0; i < pBlock->m_nValues; i++)
+	{
+		g_1067e1d0[0][count[0]++] = pBlock->m_flValues[i];
+		g_1067e1d0[1][count[1]++] = pBlock->m_flValues[i];
+		if (pBlock->m_flValues[i] != 0.0)
+			g_1067e1d0[2][count[2]++] = pBlock->m_flValues[i];
+		if (pBlock->m_flValues[i] != 1.0)
+			g_1067e1d0[3][count[3]++] = pBlock->m_flValues[i];
+		if (pBlock->m_flValues[i] != 0.0 && pBlock->m_flValues[i] != 1.0)
+			g_1067e1d0[4][count[4]++] = pBlock->m_flValues[i];
+	}
+
+	bCheck0 = pBlock->m_bExact0 && count[0] != count[2];
+	bCheck1 = pBlock->m_bExact1 && count[0] != count[3];
+
+	bUse[0] = 1;
+	bUse[1] = 1;
+	bUse[2] = count[2] != count[1];
+	bUse[3] = count[3] != count[1];
+	bUse[4] = count[4] != count[1];
+
+	for (i = 0; i < 5; i++)
+	{
+		if (bUse[i])
+		{
+			g_1067c2f8[i] = sub_101d0170(nBits[i], count[i], g_1067e1d0[i], params[i], codes[i]);
+			bUse[i] = 1;
+			if (bCheck0 && !bSkips0[i])
+				bUse[i] &= params[i][0] == 0 || params[i][1] == 0;
+			if (bCheck1 && !bSkips1[i])
+				bUse[i] &= params[i][0] == 1 || params[i][1] == 1;
+		}
+	}
+
+	for (i = 0; i < 5; i++)
+		if (bUse[i])
+			break;
+	best = i;
+	for (i++; i < 5; i++)
+		if (bUse[i] && g_1067c2f8[i] < g_1067c2f8[best])
+			best = i;
+
+	pBlock->m_nBits = nBits[best];
+	pBlock->m_nParam0 = params[best][0];
+	pBlock->m_nParam1 = params[best][1];
+
+	n = 0;
+	for (i = 0; i < pBlock->m_nValues; i++)
+	{
+		if (pBlock->m_flValues[i] == 0.0 && bSkips0[best])
+			pBlock->m_nCodes[i] = 6;
+		else if (pBlock->m_flValues[i] == 1.0 && bSkips1[best])
+			pBlock->m_nCodes[i] = 7;
+		else
+			pBlock->m_nCodes[i] = codes[best][n++];
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101d0d28 size=0x18
 // TARGET: sub_101d0d28
 void sub_101d0d40();
