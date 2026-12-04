@@ -90674,8 +90674,8 @@ void * CUnknown100d3f40::sub_100d3f40()
 // END FUNCTION
 
 // FUNCTION: 0x100d3f70 size=0x7
-#include "IClientMode.h"
-IClientMode::~IClientMode()
+#include "ClientModeShared.h"
+ClientModeShared::~ClientModeShared()
 {
 }
 // END FUNCTION
