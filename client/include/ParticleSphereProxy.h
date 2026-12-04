@@ -11,6 +11,7 @@ public:
     virtual bool vfunc0(void*, void*);
     void *sub_10115470(unsigned int flags);
     void sub_101154a0();
+    ~ParticleSphereProxy();
     int m_unk4[(0x150 - 4) / 4];
     void *m_pLights;
     virtual void vfunc1(int);
