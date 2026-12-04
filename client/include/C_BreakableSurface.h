@@ -7,17 +7,7 @@
 #include "Vector.h"
 #include "CMaterialReference.h"
 #include "utlmemory.h"
-
-// the SDK's CTextureReference (materialsystem helper): one ITexture *; its constructor body is 0x100cd290
-class CTextureReference
-{
-public:
-	CTextureReference() { sub_100cd290(); }
-	~CTextureReference() { sub_100cd2a0(); }
-	void *sub_100cd290();	// stores 0, returns this
-	void sub_100cd2a0();	// Shutdown: releases the texture
-	void *m_pTexture;	// ITexture *
-};
+#include "CTextureReference.h"
 
 // C_BreakableSurface's Panel_t and its CUtlLinkedList<Panel_t, unsigned short> (inline constructor of tier1)
 struct C_BreakableSurfacePanel_t

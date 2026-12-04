@@ -301,7 +301,7 @@ void CClientShadowMgr::vfunc13(int w, int h)
 	if (!*((bool *)this + 0xd8))
 		return;
 
-	materials->Bind((const void *)m_unk1c, 0);
+	materials->Bind((const void *)m_unk1c.m_unk0, 0);
 	MeshView_100d5d70 *pMesh = (MeshView_100d5d70 *)materials->GetDynamicMesh(true, 0, 0, 0);
 
 	MeshBuilder_100d5d70 meshBuilder;
@@ -397,17 +397,17 @@ unsigned short CClientShadowMgr::vfunc9(CBaseHandle entity, int flags)
 	shadow->m_Entity = *(int *)&entity;
 	shadow->m_Leaf = g_102b9060->AddShadow(h);
 	shadow->m_Flags = flags;
-	int mat1 = m_unk18;
-	int mat2 = m_unk18;
+	int mat1 = m_unk18.m_unk0;
+	int mat2 = m_unk18.m_unk0;
 	int idx = 0xffff;
 	if (flags & 1)
 	{
 		sub_100d5bd0(h);
 		if (!g_104cf014->v1() && g_104cf014->m_n2c)
-			mat1 = m_unk20;
+			mat1 = m_unk20.m_unk0;
 		else
-			mat1 = m_unk1c;
-		mat2 = m_unk24;
+			mat1 = m_unk1c.m_unk0;
+		mat2 = m_unk24.m_unk0;
 		idx = h;
 	}
 	shadow->m_ShadowHandle = shadowmgr->vfunc0((void *)mat1, (void *)mat2, idx, 1);

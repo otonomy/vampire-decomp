@@ -91517,9 +91517,9 @@ int __stdcall sub_100d5150(int a0, int a1)
 #include "TexAlloc_100d5050.h"
 void TexAlloc_100d5050::sub_100d5170(unsigned short idx, int *px, int *py, int *pw, int *ph)
 {
-	unsigned short *r = (unsigned short *)(m_pRects + (*(unsigned short *)(m_pEntries + idx * 10) << 4));
+	unsigned short *r = (unsigned short *)(m_Fragments.m_Memory.m_pMemory + (*(unsigned short *)(m_Textures.m_Memory.m_pMemory + idx * 10) << 4));
 	unsigned int w0 = r[0];
-	int scale = 1 << ((unsigned char *)this)[0x6a + w0 * 2];
+	int scale = 1 << m_Shift[w0 * 2];
 	unsigned int col = w0 >> 2;
 	int t = 0x100 / scale;
 	int w1 = r[1];
