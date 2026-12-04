@@ -12144,6 +12144,7 @@
 0x101cb0c0 func   ?sub_101cb0c0@@YAHPAUTexQ@@H@Z sub_101cb0c0
 0x101cb0f0 func   ?sub_101cb0f0@@YAHHHHHHH@Z sub_101cb0f0
 0x101cbdf0 func   ?sub_101cbdf0@@YAHPAUS@@@Z sub_101cbdf0
+0x101cbe00 func   ?sub_101cbe00@@YAXPAUDXTSourceImage@@PAUDXTDestSurface@@PAI@Z sub_101cbe00
 0x101cc1d0 func   ?sub_101cc1d0@@YAXPBEPAI@Z sub_101cc1d0
 0x101cd010 func   ?sub_101cd010@@YAXHPAY02NPAN@Z sub_101cd010
 0x101cd2a0 func   ?sub_101cd2a0@@YAHHPBH0@Z sub_101cd2a0

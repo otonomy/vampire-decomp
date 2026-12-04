@@ -207853,6 +207853,153 @@ struct S { int a, b, w, h; };
 int sub_101cbdf0(S *p) { return p->h * p->w * 4; }
 // END FUNCTION
 
+// FUNCTION: 0x101cbe00 size=0x289
+extern "C" double __cdecl floor(double);
+
+struct DXTSourceImage
+{
+	int m_unk00;
+	int m_unk04;
+	int m_nHeight;	// 0x08
+	int m_nWidth;	// 0x0c
+	int m_unk10[5];
+	unsigned char *m_pData;	// 0x24
+	int m_unk28[11];
+	unsigned int m_nFormat;	// 0x54
+};
+
+struct DXTDestSurface
+{
+	int dwSize;
+	int dwFlags;	// 0x04
+	int dwHeight;	// 0x08
+	int dwWidth;	// 0x0c
+	int lPitch;	// 0x10
+	int m_unk14[4];
+	unsigned int *lpSurface;	// 0x24
+	int m_unk28[8];
+	int pfSize;	// 0x48
+	int pfFlags;	// 0x4c
+	int pfFourCC;	// 0x50
+	int pfRGBBitCount;	// 0x54
+	unsigned int pfRBitMask;	// 0x58
+	unsigned int pfGBitMask;	// 0x5c
+	unsigned int pfBBitMask;	// 0x60
+	unsigned int pfABitMask;	// 0x64
+};
+
+void sub_101cc1d0(const unsigned char *pBlock, unsigned int *pAlpha);
+void sub_101cc090(const unsigned char *pBlock, unsigned int *pColors);
+
+void sub_101cbe00(DXTSourceImage *pSrc, DXTDestSurface *pDest, unsigned int *pPixels)
+{
+	unsigned int colors[8];
+	int x, y, i, j, h, w;
+	unsigned int *p;
+	unsigned int bits;
+
+	pDest->dwFlags = 0x180e;
+	pDest->dwWidth = pSrc->m_nWidth;
+	pDest->dwHeight = pSrc->m_nHeight;
+	pDest->lpSurface = pPixels;
+	pDest->lPitch = pSrc->m_nWidth * 4;
+	pDest->pfSize = 0x20;
+	pDest->pfFlags = 0x41;
+	pDest->pfRGBBitCount = 0x20;
+	pDest->pfRBitMask = 0xff0000;
+	pDest->pfGBitMask = 0xff00;
+	pDest->pfBBitMask = 0xff;
+	pDest->pfABitMask = 0xff000000;
+
+	const unsigned char *pBlock = pSrc->m_pData;
+	unsigned int *pRow = pPixels;
+
+	for (y = 0; y < pSrc->m_nHeight; y += 4, pRow += pDest->lPitch)
+	{
+		h = pSrc->m_nHeight - y;
+		if ((unsigned int)h >= 4)
+			h = 4;
+
+		unsigned int *pBlockDest = pRow;
+		for (x = 0; x < pSrc->m_nWidth; x += 4, pBlockDest += 4)
+		{
+		w = pSrc->m_nWidth - x;
+		if ((unsigned int)w >= 4)
+			w = 4;
+
+		switch (pSrc->m_nFormat & 0xff00)
+		{
+		case 0x100:
+			p = pBlockDest;
+			for (j = 0; j < 4; j++)
+			{
+				unsigned short alpha = *(const unsigned short *)pBlock;
+				pBlock += 2;
+				if (j < h)
+				{
+					for (i = 0; i < 4; i++, p++)
+					{
+						if (i < w)
+						{
+							float a = (alpha & 0xf) / 15.0f;
+							*p = ((int)floor(a * 255.0f) << 24) | 0xffffff;
+						}
+						alpha >>= 4;
+					}
+				}
+				p += pDest->dwWidth - 4;
+			}
+			break;
+
+		case 0x200:
+			sub_101cc1d0(pBlock, colors);
+			p = pBlockDest;
+			pBlock += 2;
+			bits = *(const unsigned int *)pBlock;
+			for (j = 0; j < 4; j++)
+			{
+				if (j == 2)
+					bits = *(const unsigned int *)(pBlock + 3);
+				if (j < h)
+				{
+					for (i = 0; i < 4; i++, p++, bits >>= 3)
+					{
+						if (i < w)
+							*p = colors[bits & 7];
+					}
+				}
+				p += pDest->dwWidth - 4;
+			}
+			pBlock += 6;
+			break;
+		}
+
+		sub_101cc090(pBlock, colors);
+		p = pBlockDest;
+		pBlock += 4;
+		for (j = 0; j < 4; j++)
+		{
+			unsigned char cbits = *pBlock++;
+			if (j < h)
+			{
+				for (i = 0; i < 4; i++, p++, cbits >>= 2)
+				{
+					if (i < w)
+					{
+						*p &= 0xff000000;
+						unsigned int c = colors[cbits & 3] & 0xffffff;
+						colors[cbits & 3] = c;
+						*p |= colors[cbits & 3];
+					}
+				}
+			}
+			p += pDest->dwWidth - 4;
+		}
+	}
+		}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cc1d0 size=0xe3
 // TARGET: sub_101cc1d0
 void sub_101cc1d0(const unsigned char *src, unsigned int *out)
