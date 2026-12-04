@@ -22,6 +22,22 @@ void CClientShadowMgr::vfunc7(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d5530 size=0x13c
+#include "CClientShadowMgr.h"
+
+// The scalar deleting destructor: ~CClientShadowMgr (members in reverse: the texture allocator, the shadow list,
+// the five material references), then IGameSystem's destructor.
+// TARGET: ?vfunc8@CClientShadowMgr@@QAEPAXI@Z
+void *CClientShadowMgr::vfunc8(unsigned int flags)
+{
+	this->~CClientShadowMgr();
+	sub_100f3f80();
+	if (flags & 1)
+		::operator delete(this);
+	return this;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d5830 size=0xb2
 #include "engineclient.h"
 #include "CClientShadowMgr.h"
