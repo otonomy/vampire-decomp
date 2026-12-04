@@ -7333,6 +7333,7 @@
 0x10115500 func   ?sub_10115500@CView@@QAEPAHXZ CView::sub_10115500
 0x10115520 func   ?sub_10115520@CView@@QAEHXZ CView::sub_10115520
 0x10115540 func   ?sub_10115540@@YAXQAY03$$CBMPBMPAM@Z sub_10115540
+0x101155e0 func   ??1IMaterialProxy@@UAE@XZ IMaterialProxy::~IMaterialProxy
 0x10115600 func   ?sub_10115600@@YA?AV?$CSmartPtr@VCSimple3DEmitter@@@@PBD@Z sub_10115600
 0x10115670 func   ?vfunc3@CSimple3DEmitter@@QAE_NPAX0AAM@Z CSimple3DEmitter::vfunc3
 0x10115c00 func   ?sub_10115c00@S_10115c00@@QAEXMMM@Z S_10115c00::sub_10115c00
