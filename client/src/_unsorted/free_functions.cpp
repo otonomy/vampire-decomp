@@ -97760,13 +97760,9 @@ void * CUnknown100e1ab0::sub_100e1ab0()
 // END FUNCTION
 
 // FUNCTION: 0x100e1b00 size=0x7
-namespace lifted {
-extern char g_10232134;
-}
-struct CUnknown100e1b00 { void sub_100e1b00(); };
-void CUnknown100e1b00::sub_100e1b00()
+#include "IPredictionSystem.h"
+IPredictionSystem::~IPredictionSystem()
 {
-    *(int *)this = (int)&lifted::g_10232134;
 }
 // END FUNCTION
 
