@@ -41,7 +41,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_unk30;	// 0x30
 	void sub_10122840(int incoming_acknowledged);
 	void sub_10122930(bool received_new_world_update);
-	void sub_101229c0(int current_command, int i, float frametime, void *cmd, class C_BasePlayer *player);
+	void sub_101229c0(int current_command, bool received_new_world_update, float frametime, void *cmd, class C_BasePlayer *player);
 	void sub_10122ad0();
 	void sub_10122b20(int commands_predicted);
 	bool m_bOldCLPredictValue;
