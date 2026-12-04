@@ -7,7 +7,7 @@ class IPrediction
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the slots IPrediction adds to its base's vtable: 0-15, vfuncK at slot K
-	virtual ~IPrediction();
+	virtual ~IPrediction() {}
 	virtual void vfunc1();
 	virtual void vfunc2();
 	virtual void vfunc3(bool received_new_world_update, int startframe, bool validframe, int incoming_acknowledged, int outgoing_command);	// slot 3: Update

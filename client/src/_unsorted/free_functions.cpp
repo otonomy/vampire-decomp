@@ -126677,8 +126677,8 @@ void * CUnknown10120e00::sub_10120e00()
 // END FUNCTION
 
 // FUNCTION: 0x10120e60 size=0x7
-#include "IPrediction.h"
-IPrediction::~IPrediction()
+#include "CPrediction.h"
+CPrediction::~CPrediction()
 {
 }
 // END FUNCTION
