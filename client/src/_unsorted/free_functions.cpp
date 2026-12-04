@@ -84435,15 +84435,9 @@ void * CUnknown100c8a40::sub_100c8a40()
 // END FUNCTION
 
 // FUNCTION: 0x100c8a80 size=0xb
-namespace lifted {
-extern char g_10233730;
-int sub_100bbbc0();
-}
-struct CUnknown100c8a80 { int sub_100c8a80(); };
-int CUnknown100c8a80::sub_100c8a80()
+#include "C_SingleplayRules.h"
+C_SingleplayRules::~C_SingleplayRules()
 {
-    *(int *)this = (int)&lifted::g_10233730;
-    return lifted::sub_100bbbc0();
 }
 // END FUNCTION
 
