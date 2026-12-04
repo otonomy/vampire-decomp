@@ -97760,8 +97760,8 @@ void * CUnknown100e1ab0::sub_100e1ab0()
 // END FUNCTION
 
 // FUNCTION: 0x100e1b00 size=0x7
-#include "IPredictionSystem.h"
-IPredictionSystem::~IPredictionSystem()
+#include "CEffectsClient.h"
+CEffectsClient::~CEffectsClient()
 {
 }
 // END FUNCTION

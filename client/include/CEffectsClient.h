@@ -6,6 +6,7 @@
 class CEffectsClient : public IEffects
 {
 public:
+	virtual ~CEffectsClient();
 	virtual void vfunc4(const class Vector &origin, int a, int b, int c);
 	virtual void vfunc3(const class Vector &origin, int a, int b, int c);
 	virtual void vfunc5(const class Vector &origin, int a, int b, int c);
