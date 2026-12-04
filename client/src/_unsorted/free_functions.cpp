@@ -208332,6 +208332,50 @@ void sub_101cd010(int n, double (*p)[3], double *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cd120 size=0x179
+extern double g_1067c4f0[];
+void sub_101cd120(int n, double (*p)[3], double *v, int *out, int bFlag)
+{
+	int used[16];
+	int i, k, best;
+	for (k = 0; k < n; k++)
+	{
+		used[k] = 1;
+		g_1067c4f0[k] = p[k][0] * v[0] + p[k][1] * v[1] + p[k][2] * v[2];
+	}
+	if (bFlag)
+	{
+		for (k = 0; k < n; k++)
+		{
+			for (i = 0; i < n; i++)
+				if (used[i])
+					break;
+			best = i;
+			for (i++; i < n; i++)
+				if (used[i] && g_1067c4f0[i] <= g_1067c4f0[best])
+					best = i;
+			used[best] = 0;
+			out[k] = best;
+		}
+	}
+	else
+	{
+		for (k = 0; k < n; k++)
+		{
+			for (i = 0; i < n; i++)
+				if (used[i])
+					break;
+			best = i;
+			for (i++; i < n; i++)
+				if (used[i] && g_1067c4f0[i] < g_1067c4f0[best])
+					best = i;
+			used[best] = 0;
+			out[k] = best;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cd2a0 size=0x64
 int sub_101cd2a0(int count, const int *a, const int *b)
 {
