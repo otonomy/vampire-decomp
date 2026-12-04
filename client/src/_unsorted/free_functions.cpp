@@ -93397,8 +93397,8 @@ void * CUnknown100d91e0::sub_100d91e0()
 // END FUNCTION
 
 // FUNCTION: 0x100d9210 size=0x7
-#include "IEffectsList.h"
-IEffectsList::~IEffectsList()
+#include "CEffectsList.h"
+CEffectsList::~CEffectsList()
 {
 }
 // END FUNCTION
