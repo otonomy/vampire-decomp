@@ -208000,6 +208000,40 @@ void sub_101cbe00(DXTSourceImage *pSrc, DXTDestSurface *pDest, unsigned int *pPi
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cc090 size=0x13a
+// TARGET: sub_101cc090
+void sub_101cc090(const unsigned short *src, unsigned int *out)
+{
+	unsigned int rgb[2][3];
+	int i, shift;
+
+	for (i = 0; i < 2; i++)
+	{
+		rgb[i][0] = ((src[i] >> 11) << 3) | (src[i] >> 13);
+		rgb[i][1] = (((src[i] >> 6) & 0x18) | (src[i] & 0x7e0)) >> 3;
+		rgb[i][2] = ((src[i] & 0x1f) << 3) | ((src[i] >> 3) & 3);
+		out[i] = 0xff000000 | (rgb[i][0] << 16) | (rgb[i][1] << 8) | rgb[i][2];
+	}
+
+	if (src[0] > src[1])
+	{
+		out[2] = out[3] = 0xff000000;
+		for (shift = 0, i = 0; shift < 24; i++, shift += 8)
+		{
+			out[2] |= ((2 * rgb[0][i] + rgb[1][i] + 1) / 3) << (16 - shift);
+			out[3] |= ((rgb[0][i] + 2 * rgb[1][i] + 1) / 3) << (16 - shift);
+		}
+	}
+	else
+	{
+		out[2] = 0xff000000;
+		out[3] = 0xff00ff;
+		for (shift = 0, i = 0; shift < 24; i++, shift += 8)
+			out[2] |= ((rgb[0][i] + rgb[1][i]) >> 1) << (16 - shift);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cc1d0 size=0xe3
 // TARGET: sub_101cc1d0
 void sub_101cc1d0(const unsigned char *src, unsigned int *out)
