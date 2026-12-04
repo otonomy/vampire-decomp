@@ -208601,6 +208601,233 @@ void sub_101cfe30(QuantBlock_101cfe30 *pBlock)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101d0170 size=0xa7a
+#include <math.h>
+
+extern double g_1067c2e8;
+extern double g_106802d8;
+extern double g_1067c288;
+extern double g_10680500[2];
+extern double g_106806e8[2];
+extern double g_1067e140[16];
+extern double g_10680570[8];
+extern double g_106804f0;
+extern double g_1067c0a8;
+extern double g_106800f0;
+extern double g_1067c6f0;
+extern double g_1067c238;
+extern double g_1067c2f0;
+
+double sub_101d0170(int nLevels, int n, double *v, int *ends, int *codes)
+{
+	int iter, same, i, j, k, used, side, best;
+	int counts[8];
+	int ext[2][8];
+	double kk1, sgn, km, kk, kx, skk;
+	double x;
+
+	iter = 64;
+	if (n == 0)
+		return 0.0;
+
+	g_1067c2e8 = n;
+	g_106802d8 = 1.0 / g_1067c2e8;
+	g_1067c288 = g_10680500[0] = g_10680500[1] = v[0];
+	codes[0] = 0;
+	for (i = 1; i < n; i++)
+	{
+		if (g_10680500[0] > v[i])
+			g_10680500[0] = v[i];
+		if (g_10680500[1] < v[i])
+			g_10680500[1] = v[i];
+		g_1067c288 += v[i];
+		codes[0] = 0;
+	}
+	g_1067c288 *= g_106802d8;
+	for (i = 0; i < n; i++)
+		g_1067e140[i] = v[i] - g_1067c288;
+	g_10680500[0] -= g_1067c288;
+	g_10680500[1] -= g_1067c288;
+
+	while (1)
+	{
+		same = 1;
+		for (k = 0; k < (nLevels - 1); k++)
+		{
+			counts[k] = 0;
+			g_10680570[k] = (k + 0.5) * ((g_10680500[1] - g_10680500[0]) / (nLevels - 1)) + g_10680500[0];
+		}
+		counts[nLevels - 1] = 0;
+		for (i = 0; i < n; i++)
+		{
+			for (j = 0; j < (nLevels - 1); j++)
+				if (g_1067e140[i] < g_10680570[j])
+					break;
+			counts[j]++;
+			same &= codes[i] == j;
+			codes[i] = j;
+		}
+		used = 0;
+		for (j = 0; j < nLevels; j++)
+			used += counts[j] != 0;
+		if (used == 1)
+			break;
+
+		g_106804f0 = 0;
+		g_1067c0a8 = 0;
+		g_106800f0 = 0;
+		for (i = 0; i < n; i++)
+		{
+			g_106800f0 += codes[i] * g_1067e140[i];
+			g_1067c0a8 += codes[i];
+			g_106804f0 += (double)codes[i] * codes[i];
+		}
+		g_1067c0a8 *= g_106802d8;
+		g_106804f0 -= g_1067c0a8 * g_1067c0a8 * g_1067c2e8;
+
+		{
+			double a, b, c, d, e, ec, f, g, h, ta, t, lo, hi, p, s;
+
+		a = -g_1067c0a8;
+		b = nLevels - 1.0 - g_1067c0a8;
+		c = g_1067c2e8 * a * a + g_106804f0;
+		d = g_1067c2e8 * b * a + g_106804f0;
+		e = g_1067c2e8 * b * b + g_106804f0;
+		ec = e * c;
+		f = (nLevels - 1.0) * (nLevels - 1.0) * g_106804f0 * ec * ec;
+		g = -(g_106804f0 * g_1067c288);
+		h = (1.0 - g_1067c288) * g_106804f0;
+		ta = g_106800f0 * a;
+		t = g_106800f0 * b;
+		lo = g - ta;
+		hi = h - ta;
+		g = (g - t) * c;
+		h = (h - t) * c;
+		p = d * (((hi - fabs(hi)) + (fabs(lo) + lo)) * 0.5);
+		lo *= ec;
+		hi *= ec;
+		g_106806e8[0] = g_10680500[0];
+		g_106806e8[1] = g_10680500[1];
+		p = ((h - fabs(h - p)) + (fabs(g - p) + g)) * 0.5;
+		s = p * d;
+		t = p * e;
+		s = ((hi - fabs(hi - s)) + (fabs(lo - s) + lo)) * 0.5;
+		lo = s - t;
+		hi = a * t - s * b;
+		g_1067c6f0 = (g_106804f0 * lo * lo) + (g_1067c2e8 * hi * hi) - (g_106800f0 * g_106800f0 * f);
+		g_1067c238 = g_106804f0 * f;
+		g_10680500[0] = (s / ec + g_106800f0 * a) / g_106804f0;
+		g_10680500[1] = (t / ec + g_106800f0 * b) / g_106804f0;
+		}
+		if (iter-- == 0)
+			break;
+		if (!same)
+			continue;
+
+		for (j = 0; j < nLevels; j++)
+			ext[0][j] = -1;
+		for (i = 0; i < n; i++)
+		{
+			j = codes[i];
+			if (ext[0][j] == -1)
+			{
+				ext[1][j] = i;
+				ext[0][j] = i;
+			}
+			else
+			{
+				if (g_1067e140[ext[0][j]] > g_1067e140[i])
+					ext[0][j] = i;
+				if (g_1067e140[ext[1][j]] < g_1067e140[i])
+					ext[1][j] = i;
+			}
+		}
+
+		kk1 = g_106804f0 + 1.0;
+		side = 0;
+		for (;;)
+		{
+			sgn = side == 0 ? 1.0 : -1.0;
+			km = g_106802d8 * sgn + g_1067c0a8;
+			kk = kk1 - (g_1067c0a8 * sgn + g_1067c0a8 * sgn) - g_106802d8;
+			for (j = side; j < nLevels - 1 + side; j++)
+			{
+				if (counts[j] == 0)
+					continue;
+				if (counts[j] <= 1 && used <= 2)
+					continue;
+				double a, b, c, d, e, ec, f, g, h, ta, t, lo, hi, p, s, err;
+
+				kx = sgn * g_1067e140[ext[1 - side][j]] + g_106800f0;
+				skk = j * sgn * 2 + kk;
+				a = -km;
+				b = nLevels - 1.0 - km;
+				c = g_1067c2e8 * (a * a) + skk;
+				d = g_1067c2e8 * (b * a) + skk;
+				e = g_1067c2e8 * (b * b) + skk;
+				ec = e * c;
+				f = (nLevels - 1.0) * (nLevels - 1.0) * ec * ec * skk;
+				g = -(skk * g_1067c288);
+				h = (1.0 - g_1067c288) * skk;
+				ta = a * kx;
+				t = b * kx;
+				lo = g - ta;
+				hi = h - ta;
+				g = (g - t) * c;
+				h = (h - t) * c;
+				p = d * (((hi - fabs(hi)) + (fabs(lo) + lo)) * 0.5);
+				lo *= ec;
+				hi *= ec;
+				p = ((h - fabs(h - p)) + (fabs(g - p) + g)) * 0.5;
+				s = p * d;
+				t = p * e;
+				s = ((hi - fabs(hi - s)) + (fabs(lo - s) + lo)) * 0.5;
+				lo = s - t;
+				hi = t * a - s * b;
+				err = (g_1067c2e8 * hi * hi) + (skk * lo * lo) - (f * kx * kx);
+				f *= skk;
+				if (f * g_1067c6f0 > err * g_1067c238)
+				{
+					g_10680500[0] = (s / ec + a * kx) / skk;
+					g_10680500[1] = (t / ec + b * kx) / skk;
+					g_1067c6f0 = err;
+					g_1067c238 = f;
+					goto next;
+				}
+			}
+			if (++side >= 2)
+				break;
+		}
+		break;
+next:
+		;
+	}
+
+	for (i = 0; i < 2; i++)
+	{
+		counts[i] = (int)floor((g_1067c288 + g_10680500[i]) * 255.0 + 0.5);
+		counts[i] = counts[i] < 0 ? 0 : (counts[i] > 255 ? 255 : counts[i]);
+	}
+	for (i = 2; i < nLevels; i++)
+		counts[i] = ((nLevels - i) * counts[0] + (i - 1) * counts[1] + (nLevels - 2) / 2) / (nLevels - 1);
+	ends[0] = counts[0];
+	ends[1] = counts[1];
+
+	g_1067c2f0 = 0;
+	for (i = 0; i < n; i++)
+	{
+		best = 0;
+		for (j = 1; j < nLevels; j++)
+			if (fabs(counts[j] - v[i] * 255.0) < fabs(counts[best] - v[i] * 255.0))
+				best = j;
+		codes[i] = best;
+		x = counts[best] - v[i] * 255.0;
+		g_1067c2f0 += x * x;
+	}
+	return g_1067c2f0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101d0d28 size=0x18
 // TARGET: sub_101d0d28
 void sub_101d0d40();
