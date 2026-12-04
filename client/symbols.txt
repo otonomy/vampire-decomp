@@ -5072,7 +5072,6 @@
 0x100b9b80 func   ?sub_100b9b80@Vector@@QBE?AV1@ABV1@@Z Vector::sub_100b9b80
 0x100b9bd0 func   ?vfunc3@CBreakableSurfaceProxy@@QAEPAXD@Z CBreakableSurfaceProxy::vfunc3
 0x100b9bf0 func   ??1CBreakableSurfaceProxy@@UAE@XZ CBreakableSurfaceProxy::~CBreakableSurfaceProxy
-0x100b9bf0 func   ?sub_100b9bf0@CUnknown100b9bf0@@QAEXXZ CUnknown100b9bf0::sub_100b9bf0
 0x100b9c00 func   ?vfunc0@CBreakableSurfaceProxy@@UAE_NPAX0@Z CBreakableSurfaceProxy::vfunc0
 0x100b9c50 func   ?vfunc4@CBreakableSurfaceProxy@@UAEXPAVC_BaseEntity@@@Z CBreakableSurfaceProxy::vfunc4
 0x100b9cd0 func   ?sub_100b9cd0@@YAHXZ sub_100b9cd0
