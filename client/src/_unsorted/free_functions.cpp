@@ -127678,6 +127678,231 @@ void CPrediction::sub_10120ee0(int commands_acknowledged)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10121150 size=0x60f
+#include "C_BaseEntity.h"
+#include "CPrediction.h"
+#include "utlvector.h"
+#include "Tier1.h"
+#include "type_info.h"
+#include <string.h>
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+
+// the dump records (sub_10121760 fills them): SDK DumpInfo
+struct PEntry {
+    char m_szName[0x80];
+    bool m_b80;
+    char m_szDesc[0x80];
+    bool m_b101;
+    bool m_b102;
+    bool m_b103;
+};
+extern CUtlVector<PEntry> g_104e160c;	// m_DumpEntityInfo
+extern int g_104cfefc;	// the big font
+
+void sub_10121760(const char *a1, const char *a2, int a3, bool a4, unsigned char a5, unsigned char a6, unsigned char a7, const char *a8);
+void sub_10121850(bool a0, bool a1, bool a2, bool a3, int &r, int &g, int &b, int &a);
+int sub_100cd100();	// ScreenWidth
+int sub_100cd0f0();	// ScreenHeight
+
+struct Ent_10121150 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15();
+	virtual const char *v16();	// GetClassname
+	virtual int *v17();	// GetPredDescMap
+	int sub_100a2fa0(int);
+	int sub_100a2fc0();
+	char sub_100a2600();
+};
+struct Data_100a2610 {
+	int m[13];
+	Data_100a2610 *sub_10123290(int, void *, bool, const void *, bool, bool, bool, bool, void (*)(const char *, const char *, int, bool, unsigned char, unsigned char, unsigned char, const char *));
+	void sub_10124440(int *, int, int);
+};
+
+#define SV(n) virtual void s##n();
+#define SV10(p) SV(p##0) SV(p##1) SV(p##2) SV(p##3) SV(p##4) SV(p##5) SV(p##6) SV(p##7) SV(p##8) SV(p##9)
+struct ISurfaceView_10121150
+{
+	SV10(0) SV10(1) SV10(2) SV10(3) SV10(4) SV10(5)
+	SV(60) SV(61) SV(62)
+	virtual int GetFontTall(int font);	// slot 63
+};
+struct ISchemeView_10121150
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual int GetFont(const char *fontName);	// slot 4
+};
+struct ISchemeManagerView_10121150
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual int GetDefaultScheme();	// slot 3
+	virtual ISchemeView_10121150 *GetIScheme(int scheme);	// slot 4
+};
+ISchemeManagerView_10121150 *sub_101ac8c0();	// vgui2::scheme()
+ISurfaceView_10121150 *sub_101ac8d0();	// vgui2::surface()
+
+// g_102cef78: the screen text overlay (slot 5: a __cdecl text call with a lifetime)
+struct ITextOverlay_10121150
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void DrawText(float duration, int font, int x, int y, int r, int g, int b, int a, const char *fmt, ...);
+};
+extern ITextOverlay_10121150 *g_102cef78;
+
+// TARGET: sub_10121150
+void CPrediction::sub_10121150(void *pEnt, int commands_acknowledged)
+{
+	C_BaseEntity *pEntity = (C_BaseEntity *)pEnt;
+	Ent_10121150 *ent = (Ent_10121150 *)pEntity;
+
+	void *original_state_data = 0;
+	const void *predicted_state_data = 0;
+
+	bool data_type_original = true;
+	bool data_type_predicted = true;
+
+	if (ent->sub_100a2600())
+	{
+		original_state_data = (void *)ent->sub_100a2fc0();
+		predicted_state_data = (const void *)ent->sub_100a2fa0(commands_acknowledged);
+	}
+	else
+	{
+		original_state_data = (void *)ent;
+		data_type_original = false;
+		predicted_state_data = original_state_data;
+		data_type_predicted = data_type_original;
+	}
+
+	g_104e160c.RemoveAll();
+
+	Data_100a2610 datacompare;
+	datacompare.sub_10123290(0, original_state_data, data_type_original, predicted_state_data, data_type_predicted, true, false, true, sub_10121760);
+	int *p = ent->v17();
+	datacompare.sub_10124440(ent->v17(), p[0], ent->v17()[1]);
+
+	ISchemeView_10121150 *pScheme = sub_101ac8c0()->GetIScheme(sub_101ac8c0()->GetDefaultScheme());
+	int fontSmall = pScheme->GetFont("DefaultVerySmall");
+	int fontMedium = pScheme->GetFont("DefaultSmall");
+	int fontBig = g_104cfefc;
+
+	int x[5];
+	x[0] = 20;
+	int columnwidth = 375;
+	int numcols = sub_100cd100() / columnwidth;
+	int i;
+
+	if (numcols > 5)
+		numcols = 5;
+	else if (numcols < 1)
+		numcols = 1;
+
+	for (i = 0; i < numcols; i++)
+	{
+		if (i == 0)
+		{
+			x[i] = 20;
+		}
+		else
+		{
+			x[i] = x[i - 1] + columnwidth - 20;
+		}
+	}
+
+	int c = g_104e160c.Size();
+	int fonttall = sub_101ac8d0()->GetFontTall(fontSmall) - 3;
+	int fonttallMedium = sub_101ac8d0()->GetFontTall(fontMedium);
+	int fonttallBig = sub_101ac8d0()->GetFontTall(fontBig);
+
+	char currentclass[128];
+	currentclass[0] = 0;
+
+	int starty = 60;
+	int y = starty;
+
+	int col = 0;
+
+	int r = 255;
+	int g = 255;
+	int b = 255;
+	int a = 255;
+
+	char classextra[32];
+	classextra[0] = 0;
+	char classprefix[32];
+	Q_strncpy(classprefix, "class ", sizeof(classprefix));
+	const char *classname = ent->v16();
+	if (!classname[0])
+	{
+		classname = typeid(*pEntity).name();
+		Q_strncpy(classextra, " (classmap missing)", sizeof(classextra));
+		classprefix[0] = 0;
+	}
+
+	g_102cef78->DrawText(0.2f, fontBig, x[col] - 10, y - fonttallBig - 2, 255, 255, 255, 255, "entity # %i: %s%s%s", pEntity->entindex(), classprefix, classname, classextra, 0);
+
+	for (i = 0; i < c; i++)
+	{
+		PEntry *slot = &g_104e160c[i];
+
+		if (_strcmpi(slot->m_szName, currentclass))
+		{
+			y += 2;
+
+			g_102cef78->DrawText(0.2f, fontMedium, x[col] - 10, y, 0, 255, 100, 255, slot->m_szName, 0);
+
+			y += fonttallMedium - 1;
+			strcpy(currentclass, slot->m_szName);
+		}
+
+		sub_10121850(slot->m_b80, !slot->m_b103, slot->m_b101, slot->m_b102, r, g, b, a);
+
+		g_102cef78->DrawText(0.2f, fontSmall, x[col], y, r, g, b, a, slot->m_szDesc, 0);
+
+		y += fonttall;
+
+		if (y >= sub_100cd0f0() - fonttall - 60)
+		{
+			y = starty;
+			col++;
+			if (col >= numcols)
+				break;
+		}
+	}
+
+	// Draw a legend now
+	int xpos = sub_100cd100() - 140;
+	y = sub_100cd0f0() - 7 * fonttall - 80;
+
+	sub_10121850(false, false, false, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Not networked, no differences", 0);
+	y += fonttall;
+
+	sub_10121850(true, false, false, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Networked, not checked", 0);
+	y += fonttall;
+
+	sub_10121850(true, true, false, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Networked, error checked", 0);
+	y += fonttall;
+
+	sub_10121850(true, true, true, true, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Differs, but within tolerance", 0);
+	y += fonttall;
+
+	sub_10121850(false, true, true, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Differs, but not networked", 0);
+	y += fonttall;
+
+	sub_10121850(true, true, true, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Differs, networked", 0);
+
+	g_104e160c.RemoveAll();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10121760 size=0xe8
 #include "utlvector.h"
 #include "Tier1.h"
