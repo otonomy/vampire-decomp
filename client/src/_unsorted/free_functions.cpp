@@ -71810,6 +71810,74 @@ void CUnknown100a8dc0::sub_100a8fd0(C_BasePlayer *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a9000 size=0x18e
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+
+void __cdecl sub_10186e20(C_BasePlayer *, bool);
+
+struct CWeaponSel100a9000
+{
+	int m_type;
+	int m_val;
+	void sub_100a5280(int v);
+	void sub_100a5290(int v);
+};
+
+struct CPlayerView_100a9000
+{
+	char pad0[0x1614];
+	CWeaponSel100a9000 m_Pair[2];
+	int m_nPair;
+	CWeaponSel100a9000 &GetCur() { return m_Pair[m_nPair]; }
+};
+
+// TARGET: C_BasePlayer::sub_100a9000
+void *C_BasePlayer::sub_100a9000(int nSlot)
+{
+	CPlayerView_100a9000 *pv = (CPlayerView_100a9000 *)this;
+	if (nSlot == 0)
+	{
+		pv->GetCur().sub_100a5280(nSlot);
+		pv->GetCur().sub_100a5290(nSlot);
+	}
+	else if (nSlot == 7)
+	{
+		pv->GetCur().sub_100a5280(nSlot);
+		pv->GetCur().sub_100a5290(0);
+	}
+	else
+	{
+		C_BaseCombatWeapon *pWeapon = (C_BaseCombatWeapon *)vfunc148();
+		if (pWeapon && pWeapon->vfunc220() == nSlot - 1 && pWeapon->vfunc176())
+		{
+			pv->GetCur().sub_100a5280(nSlot);
+			pv->GetCur().sub_100a5290(pWeapon->vfunc221());
+			vfunc168((int)pWeapon);
+			sub_10186e20(this, false);
+		}
+		else
+		{
+			pWeapon = vfunc164(nSlot - 1);
+			if (!pWeapon)
+			{
+				pv->GetCur().sub_100a5280(nSlot);
+				pv->GetCur().sub_100a5290(-1);
+				vfunc168((int)pWeapon);
+			}
+			else
+			{
+				pv->GetCur().sub_100a5280(nSlot);
+				pv->GetCur().sub_100a5290(pWeapon->vfunc221());
+				vfunc168((int)pWeapon);
+				sub_10186e20(this, false);
+			}
+		}
+	}
+	return &pv->GetCur();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a9190 size=0x197
 #include "C_BasePlayer.h"
 #include "C_BaseCombatWeapon.h"
