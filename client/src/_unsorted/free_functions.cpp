@@ -175876,19 +175876,12 @@ void BarterView::sub_1016f540(int bUp)
 #include "CClientEntityList.h"
 #include "CVStatList_t.h"
 #include "StatOwner2.h"
+#include "CUnknown1014ada0.h"
 #include "vgui2__Button.h"
 #include <stdio.h>
+#include <new.h>
 
 #define F(type, p, off) (*(type *)((char *)(p) + (off)))
-
-inline void *operator new(unsigned int, void *p) { return p; }
-
-struct Feat_1016f5f0
-{
-    int m_type;
-    void sub_1014ada0(int a);
-    int sub_1014b3b0(C_BasePlayer *pPlayer);
-};
 
 struct PlayerView_1016f5f0
 {
@@ -175910,9 +175903,9 @@ struct BarterView_1016f5f0
 };
 
 extern int g_105e8138;
-extern Feat_1016f5f0 **g_105e813c;
+extern CUnknown1014ada0 **g_105e813c;
 extern unsigned char g_10680f34;
-extern Feat_1016f5f0 g_10680f40;
+extern CUnknown1014ada0 g_10680f40;
 extern unsigned char g_10680f94;
 extern CVStatList_t g_10680fa0;
 void __cdecl sub_1007db20();
@@ -175922,17 +175915,17 @@ int sub_10186830();
 
 extern unsigned int g_105faf6c, g_105faf98, g_105faf9c, g_105fafc8, g_105fafd0, g_105fafd4;
 
-static inline Feat_1016f5f0 *FindFeat_1016f5f0(int type)
+static inline CUnknown1014ada0 *FindFeat_1016f5f0(int type)
 {
     for (int i = 0; i < g_105e8138; i++)
     {
-        if (g_105e813c[i]->m_type == type)
+        if (g_105e813c[i]->m_unk00 == type)
             return g_105e813c[i];
     }
     if (!(g_10680f34 & 1))
     {
         g_10680f34 |= 1;
-        g_10680f40.sub_1014ada0(-1);
+        new (&g_10680f40) CUnknown1014ada0(-1);
         atexit(sub_1007db20);
     }
     return &g_10680f40;
