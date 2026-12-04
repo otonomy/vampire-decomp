@@ -84456,15 +84456,9 @@ void * CUnknown100c8ad0::sub_100c8ad0()
 // END FUNCTION
 
 // FUNCTION: 0x100c8b10 size=0xb
-namespace lifted {
-extern char g_10233778;
-int sub_100bbbc0();
-}
-struct CUnknown100c8b10 { int sub_100c8b10(); };
-int CUnknown100c8b10::sub_100c8b10()
+#include "C_MultiplayRules.h"
+C_MultiplayRules::~C_MultiplayRules()
 {
-    *(int *)this = (int)&lifted::g_10233778;
-    return lifted::sub_100bbbc0();
 }
 // END FUNCTION
 
