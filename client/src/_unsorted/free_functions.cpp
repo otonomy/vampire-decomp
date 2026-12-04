@@ -98537,13 +98537,9 @@ void * CUnknown100e32d0::sub_100e32d0()
 // END FUNCTION
 
 // FUNCTION: 0x100e3300 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown100e3300 { void sub_100e3300(); };
-void CUnknown100e3300::sub_100e3300()
+#include "IMaterialProxy.h"
+IMaterialProxy::~IMaterialProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 
