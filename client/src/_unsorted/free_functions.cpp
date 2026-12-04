@@ -208061,6 +208061,245 @@ void sub_101cc1d0(const unsigned char *src, unsigned int *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101cc2c0 size=0x939
+#include <math.h>
+
+struct ColorBlock
+{
+    int n;
+    int pad4;
+    double pts[16][3];
+    double w[3];
+    int mode;
+    int nEnd;
+    int ends[2][3];
+    int idx[16];
+};
+
+extern double g_1067c230;
+extern double g_1067c240[2][3];
+extern double g_1067c0b0[16][3];
+extern double g_1067c570[16][3];
+extern double g_1067c6f8[16][3];
+extern double g_1067e5d8[3];
+extern double g_10680158[16][3];
+extern double g_106800f8[2][2][3];
+extern double g_10680460[16];
+extern double g_10680540[12];
+extern double g_106805a8[2];
+extern double g_10680640[3];
+
+float sub_101ce430(int *pMode, int n, double (*pts)[3], double *w, int (*ends)[3], int *idx);
+float sub_101ce980(int *pn, int mode, int nu, double (*u)[3], double *cnt, double *w, double (*e)[3], int (*outEnds)[3], int *remap);
+void sub_101ccc00(int n, double (*pts)[3], double *axis);
+void sub_101cd010(int nu, double (*u)[3], double *axis);
+void sub_101cd120(int nu, double (*u)[3], double *axis, int *tour, int r);
+int sub_101cd2a0(int n, const int *a, const int *b);
+float sub_101cd310(int *pMode, int nu, double (*us)[3], double *cnt, int *tour, double (*ends)[3], double *axis);
+float sub_101cda00(int *pMode, int nu, double (*us)[3], double *cnt, int *tour, double (*box)[3], double (*ends)[3], double *axis);
+
+void sub_101cc2c0(ColorBlock *b)
+{
+    int allSame = 1;
+    int n, nu;
+    int i, j, k, t, r;
+    int cur, wrapped, found, iter, sel, out;
+    double dn;
+    int map[16];
+    int remap[16];
+    int tours[16][16];
+    int best[2][16];
+    int lastMode[2];
+
+    if (!b)
+        return;
+    n = b->n;
+    if (!n)
+        return;
+
+    dn = n;
+    g_1067c230 = 1.0 / dn;
+    for (k = 0; k < 3; k++)
+        g_10680640[k] = b->w[k] < 0.0 ? 0.0 : b->w[k];
+
+    for (k = 0; k < 3; k++)
+    {
+        g_1067e5d8[k] = 0.0;
+        for (i = 0; i < n; i++)
+        {
+            allSame &= fabs(b->pts[i][k] - b->pts[0][k]) < 0.00048828125;
+            g_1067e5d8[k] += g_1067c570[i][k] = b->pts[i][k] * g_10680640[k];
+        }
+    }
+
+    if (allSame)
+    {
+        lastMode[0] = b->mode;
+        sub_101ce430(lastMode, n, g_1067c570, g_10680640, b->ends, b->idx);
+        b->nEnd = lastMode[0];
+        return;
+    }
+
+    for (k = 0; k < 3; k++)
+    {
+        g_1067e5d8[k] /= dn;
+        for (i = 0; i < n; i++)
+            g_10680158[i][k] = g_1067c570[i][k] - g_1067e5d8[k];
+        g_1067c240[0][k] = -g_1067e5d8[k];
+        g_1067c240[1][k] = g_10680640[k] - g_1067e5d8[k];
+    }
+
+    nu = 0;
+    for (i = 0; i < n; i++)
+    {
+        for (j = 0; j < nu; j++)
+        {
+            if (g_1067c0b0[j][0] == g_1067c570[i][0] &&
+                g_1067c0b0[j][1] == g_1067c570[i][1] &&
+                g_1067c0b0[j][2] == g_1067c570[i][2])
+                break;
+        }
+        if (j == nu)
+        {
+            g_1067c0b0[j][0] = g_1067c570[i][0];
+            g_1067c0b0[j][1] = g_1067c570[i][1];
+            g_1067c0b0[j][2] = g_1067c570[i][2];
+            g_1067c6f8[j][0] = g_10680158[i][0];
+            g_1067c6f8[j][1] = g_10680158[i][1];
+            g_1067c6f8[j][2] = g_10680158[i][2];
+            g_10680460[j] = 1.0;
+            nu++;
+        }
+        else
+        {
+            g_1067c6f8[j][0] += g_10680158[i][0];
+            g_1067c6f8[j][1] += g_10680158[i][1];
+            g_1067c6f8[j][2] += g_10680158[i][2];
+            g_10680460[j] += 1.0;
+        }
+        map[i] = j;
+    }
+
+    for (j = 0; j < nu; j++)
+    {
+        g_10680460[j] *= g_1067c230;
+        g_1067c6f8[j][0] *= g_1067c230;
+        g_1067c6f8[j][1] *= g_1067c230;
+        g_1067c6f8[j][2] *= g_1067c230;
+    }
+
+    if (nu == 2)
+    {
+        b->nEnd = nu;
+        sub_101ce980(&b->nEnd, b->mode, nu, g_1067c0b0, g_10680460, g_10680640, g_1067c0b0, b->ends, remap);
+        for (i = 0; i < n; i++)
+            b->idx[i] = remap[map[i]];
+        return;
+    }
+
+    cur = 0;
+    wrapped = 0;
+    sub_101ccc00(n, g_10680158, g_10680540);
+    sub_101cd120(nu, g_1067c0b0, g_10680540, tours[0], 0);
+
+    for (t = 0; t < 2; t++)
+    {
+        iter = 16;
+        do
+        {
+            lastMode[t] = b->mode - 1;
+            if (t + iter - 1 != 16)
+            {
+                g_106805a8[t] = sub_101cd310(&lastMode[t], nu, g_1067c6f8, g_10680460, tours[cur], g_106800f8[t], g_10680540);
+                sel = t;
+            }
+            else
+                sub_101cd010(nu, g_1067c0b0, g_10680540);
+            cur = (cur + 1) % 16;
+            wrapped |= cur == 0;
+            for (r = 0; r < 2; r++)
+            {
+                sub_101cd120(nu, g_1067c0b0, g_10680540, tours[cur], r);
+                for (j = cur - 1; j >= 0; j--)
+                {
+                    found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                    if (found)
+                        break;
+                }
+                if (!found && wrapped)
+                {
+                    for (j = cur + 1; j < 16; j++)
+                    {
+                        found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                        if (found)
+                            break;
+                    }
+                }
+                if (!found || !iter)
+                    break;
+            }
+        } while (iter-- && !found);
+
+        for (j = 0; j < nu; j++)
+            best[t][j] = tours[cur][j];
+    }
+
+    if (sel == 1)
+        sel = g_106805a8[0] < g_106805a8[1] ? 0 : 1;
+
+    out = 0;
+    for (t = 0; t < 2; t++)
+        for (j = 0; j < 3; j++)
+            out = out || g_106800f8[sel][t][j] < g_1067c240[0][j] || g_106800f8[sel][t][j] > g_1067c240[1][j];
+
+    if (out)
+    {
+        for (j = 0; j < nu; j++)
+            tours[0][j] = best[sel][j];
+        iter = 8;
+        cur = 0;
+        wrapped = 0;
+        do
+        {
+            lastMode[sel] = b->mode - 1;
+            g_106805a8[sel] = sub_101cda00(&lastMode[sel], nu, g_1067c6f8, g_10680460, tours[cur], g_1067c240, g_106800f8[sel], g_10680540);
+            cur = (cur + 1) % 16;
+            wrapped |= cur == 0;
+            for (r = 0; r < 2; r++)
+            {
+                sub_101cd120(nu, g_1067c0b0, g_10680540, tours[cur], r);
+                for (j = cur - 1; j >= 0; j--)
+                {
+                    found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                    if (found)
+                        break;
+                }
+                if (!found && wrapped)
+                {
+                    for (j = cur + 1; j < 16; j++)
+                    {
+                        found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                        if (found)
+                            break;
+                    }
+                }
+                if (!found)
+                    break;
+            }
+        } while (iter-- && !found);
+    }
+
+    for (j = 0; j < 2; j++)
+        for (k = 0; k < 3; k++)
+            g_106800f8[1 - sel][j][k] = g_106800f8[sel][j][k] + g_1067e5d8[k];
+
+    b->nEnd = lastMode[sel] + 1;
+    sub_101ce980(&b->nEnd, b->mode, nu, g_1067c0b0, g_10680460, g_10680640, g_106800f8[1 - sel], b->ends, remap);
+    for (i = 0; i < n; i++)
+        b->idx[i] = remap[map[i]];
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cd010 size=0x106
 #include <math.h>
 static double g_1067c298;
