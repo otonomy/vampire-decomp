@@ -90674,13 +90674,9 @@ void * CUnknown100d3f40::sub_100d3f40()
 // END FUNCTION
 
 // FUNCTION: 0x100d3f70 size=0x7
-namespace lifted {
-extern char g_102346cc;
-}
-struct CUnknown100d3f70 { void sub_100d3f70(); };
-void CUnknown100d3f70::sub_100d3f70()
+#include "IClientMode.h"
+IClientMode::~IClientMode()
 {
-    *(int *)this = (int)&lifted::g_102346cc;
 }
 // END FUNCTION
 
