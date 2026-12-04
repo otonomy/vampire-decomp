@@ -3127,6 +3127,7 @@
 0x10051d10 func   ?sub_10051d10@CUnknown10051d10@@QAEDXZ CUnknown10051d10::sub_10051d10
 0x10051d20 func   ??_GCHudAreaIcon@@UAEPAXI@Z ??_GCHudAreaIcon@@UAEPAXI@Z
 0x10051d40 func   ??1CHudAreaIcon@@UAE@XZ CHudAreaIcon::~CHudAreaIcon
+0x10051da0 func   ?sub_10051da0@CHudAreaIcon@@QAEPBDXZ CHudAreaIcon::sub_10051da0
 0x10051df0 func   ?sub_10051df0@CHudAreaIcon@@QAEXXZ CHudAreaIcon::sub_10051df0
 0x100524a0 func   ?vfunc98@CHudAreaIcon@@UAEXXZ CHudAreaIcon::vfunc98
 0x10052760 func   ?vfunc107@CHudAreaIcon@@UAE_NXZ CHudAreaIcon::vfunc107

@@ -33370,6 +33370,19 @@ char CUnknown10051d10::sub_10051d10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10051da0 size=0x47
+#include "CHudAreaIcon.h"
+// view of the client world entity (sub_100ca9c0's result); the area type at +0x430 is read through an inline accessor
+struct World_430 { char pad[0x430]; int m_n430; int GetAreaType() const { return m_n430; } };
+World_430 *sub_100ca9c0();
+extern const char *g_102857e0[];
+// TARGET: ?sub_10051da0@CHudAreaIcon@@QAEPBDXZ
+const char *CHudAreaIcon::sub_10051da0()
+{
+	return g_102857e0[::sub_100ca9c0()->GetAreaType() > 2 ? 2 : (::sub_100ca9c0()->GetAreaType() < 0 ? 0 : ::sub_100ca9c0()->GetAreaType())];
+}
+// END FUNCTION
+
 // FUNCTION: 0x10051df0 size=0x51f
 #include "CHudAreaIcon.h"
 #include "CHUDSprite.h"
