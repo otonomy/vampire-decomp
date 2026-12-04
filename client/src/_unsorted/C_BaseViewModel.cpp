@@ -314,6 +314,161 @@ void C_BaseViewModel::vfunc118(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100aba00 size=0x3a9
+#include "C_BaseViewModel.h"
+#include "engineclient.h"
+#include "CHud.h"
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+
+#define VMRV(n) virtual void v##n();
+#define VMRV10(p) VMRV(p##0) VMRV(p##1) VMRV(p##2) VMRV(p##3) VMRV(p##4) VMRV(p##5) VMRV(p##6) VMRV(p##7) VMRV(p##8) VMRV(p##9)
+
+struct RenderView_100aba00
+{
+	VMRV(0) VMRV(1) VMRV(2) VMRV(3) VMRV(4) VMRV(5)
+	virtual void SetBlend(float blend);
+	VMRV(7)
+	virtual void SetColorModulation(const float *color);
+};
+struct ModelRender_100aba00
+{
+	VMRV(0) VMRV(1)
+	virtual int DrawModel(int flags, void *pRenderable, unsigned short instance, int model, const Vector &origin, const QAngle &angles, int skin, int body, int a8);
+	virtual void ForcedMaterialOverride(void *pMaterial);
+	virtual void SetFn(void (*pfn)());
+};
+struct MatSys_100aba00
+{
+	VMRV(0) VMRV(1) VMRV(2) VMRV(3) VMRV(4) VMRV(5) VMRV(6) VMRV(7) VMRV(8) VMRV(9) VMRV10(1)
+	VMRV(20) VMRV(21) VMRV(22) VMRV(23) VMRV(24) VMRV(25) VMRV(26) VMRV(27) VMRV(28)
+	virtual void vfunc29(int);
+};
+struct TempEnts_100aba00
+{
+	VMRV(0) VMRV(1) VMRV(2) VMRV(3) VMRV(4) VMRV(5)
+	virtual void MuzzleFlash(const Vector *pos, const QAngle *angles, int a, int b, char c, int d, int e, void *pEnt, int f);
+};
+extern TempEnts_100aba00 *g_1028073c;
+struct MatRef_100aba00 { VMRV(0) VMRV(1) VMRV(2) VMRV(3) VMRV(4) VMRV(5) VMRV(6) VMRV(7) VMRV(8) VMRV(9) VMRV10(1) VMRV10(2) VMRV(30) VMRV(31) VMRV(32) VMRV(33) VMRV(34) VMRV(35) virtual void *vfunc36(); };
+extern MatRef_100aba00 *g_102d43d8;
+void sub_100abff0();
+
+struct PlayerV_100aba00
+{
+	VMRV(0) VMRV(1) VMRV(2) VMRV(3) VMRV(4) VMRV(5) VMRV(6) VMRV(7) VMRV(8) VMRV(9)
+	VMRV10(1) VMRV10(2) VMRV10(3) VMRV10(4) VMRV10(5) VMRV10(6) VMRV10(7) VMRV10(8) VMRV10(9)
+	VMRV10(10) VMRV10(11) VMRV10(12) VMRV10(13)
+	VMRV(140) VMRV(141) VMRV(142) VMRV(143) VMRV(144) VMRV(145) VMRV(146) VMRV(147)
+	virtual C_BaseCombatWeapon *vfunc148();
+	VMRV(149) VMRV10(15) VMRV10(16)
+	VMRV(170) VMRV(171) VMRV(172) VMRV(173)
+	virtual bool vfunc174();
+	virtual int vfunc175(void *pEntity, int flags);
+	float sub_100a9de0();
+	float sub_10099ac0(int);
+	char m_pad[0x4c - 4];
+	int m_n4c;
+	char m_pad50[0x64c - 0x50];
+	float m_fl64c;
+};
+
+struct WeaponV_100aba00 { char *sub_1007b160(); };
+C_BaseCombatWeapon *sub_1009b210();
+
+struct RendBase_100aba00 { virtual void r0(); };
+
+#define VM_INT(off) (*(int *)((char *)this + (off)))
+#define VM_FLOAT(off) (*(float *)((char *)this + (off)))
+#define VM_BOOL(off) (*(bool *)((char *)this + (off)))
+
+int C_BaseViewModel::DrawModel(int flags, int a1)
+{
+	PlayerV_100aba00 *pPlayer;
+
+	if (!VM_BOOL(0xe0))
+		return 0;
+	if (gHUD.sub_100f10d0(1))
+		return 0;
+
+	if (VM_BOOL(0x790))
+	{
+		pPlayer = (PlayerV_100aba00 *)C_BasePlayer::GetLocalPlayer();
+		if (pPlayer)
+		{
+			C_BaseCombatWeapon *pWeapon = pPlayer->vfunc148();
+			if (pWeapon)
+				g_1028073c->MuzzleFlash((Vector *)((char *)this + 0x794), (QAngle *)((char *)this + 0x7a0), 0, VM_INT(0x7ac), *((char *)this + 0x7b0),
+					(int)(((WeaponV_100aba00 *)pWeapon)->sub_1007b160() + 0x50270),
+					(int)(((WeaponV_100aba00 *)pWeapon)->sub_1007b160() + 0x502f0),
+					this, VM_INT(0x7b4));
+		}
+		VM_BOOL(0x790) = false;
+	}
+
+	float blend = 1.0f;
+	float color[3];
+	if (flags & 1)
+	{
+		blend = ComputeFxBlend() * (1.0f / 255.0f);
+		if (blend <= 0.0f)
+			return 0;
+		render->vfunc6(blend);
+		GetColorModulation(color);
+		render->vfunc8(color);
+	}
+
+	pPlayer = (PlayerV_100aba00 *)C_BasePlayer::GetLocalPlayer();
+	if (m_unk7f0 != m_unk7e4)
+	{
+		VM_INT(0x648) = 0;
+		VM_FLOAT(0x6c) = VM_FLOAT(0x70) = pPlayer ? pPlayer->sub_100a9de0() : (float)engine->Time(0);
+	}
+
+	int ret;
+	if (pPlayer && pPlayer->vfunc174())
+		ret = pPlayer->vfunc175(this, flags);
+	else
+		ret = C_BaseAnimating::DrawModel(flags, a1);
+
+	materials->vfunc29(0);
+
+	if (ret && pPlayer)
+	{
+		if (pPlayer->m_n4c == 0x18)
+		{
+			float f = 1.0 - (engine->Time(0) - pPlayer->m_fl64c) * 0.5;
+			if (f > 0.01f)
+			{
+				render->vfunc6(f * blend);
+				modelrender->vfunc4((void *)sub_100abff0);
+				modelrender->vfunc2(flags, this, *(unsigned short *)((char *)this + 0x164), *(const void **)((char *)this + 0x40), GetRenderOrigin(), GetRenderAngles(), GetSequence(), VM_INT(0x560), (const Vector *)a1);
+				modelrender->vfunc3(0);
+				render->vfunc6(blend);
+			}
+		}
+		if (pPlayer->sub_10099ac0(0) > 0.0f)
+		{
+			render->vfunc6(pPlayer->sub_10099ac0(0));
+			modelrender->vfunc3(g_102d43d8->vfunc36());
+			modelrender->vfunc2(flags, this, *(unsigned short *)((char *)this + 0x164), *(const void **)((char *)this + 0x40), GetRenderOrigin(), GetRenderAngles(), GetSequence(), VM_INT(0x560), (const Vector *)a1);
+			modelrender->vfunc3(0);
+			render->vfunc6(blend);
+		}
+	}
+
+	if (flags & 1)
+	{
+		if (m_unk7f0 != m_unk7e4)
+			m_unk7f0 = m_unk7e4;
+		C_BaseCombatWeapon *pWeapon = sub_1009b210();
+		if (pWeapon)
+			pWeapon->vfunc236((int)this);
+	}
+	return ret;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100abe30 size=0x4f
 #include "C_BasePlayer.h"
 #include "engineclient.h"
