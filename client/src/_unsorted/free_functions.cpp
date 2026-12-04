@@ -19165,6 +19165,114 @@ char CUnknown1002a9c0::sub_1002a9c0(int a0, int a1, int a2, int a3, int a4)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002aa30 size=0x678
+#include "C_BatSwarm.h"
+#include "ConVar.h"
+#include "engineclient.h"
+#include <math.h>
+
+void sub_10109340(const Vector &forward, QAngle &angles);
+float sub_1010c410(float a, float b);
+
+struct BatPathNode
+{
+	float m_flTime;
+	Vector m_vecPos[32];
+	Vector m_vecVel[32];
+};
+
+inline void VectorLerpIdx(const Vector &src1, const Vector &src2, float t, Vector &dest)
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+
+bool C_BatSwarm::sub_1002aa30()
+{
+	if (m_list.m_ElementCount < 1) {
+		m_vecMaxs = GetAbsOrigin();
+		m_vecMins = m_vecMaxs;
+		return false;
+	}
+	float now = engine->Time(0);
+	if (now > m_flLastTime) {
+		sub_1002b0c0(now);
+		int head = m_list.Head();
+		Vector pos[32];
+		Vector vel[32];
+		BatPathNode *node = (BatPathNode *)&m_list.InternalElement(head);
+		float dt = now - node->m_flTime;
+		int i;
+		for (i = 0; i < 32; i++) {
+			VectorMA(node->m_vecPos[i], dt, node->m_vecVel[i], pos[i]);
+			vel[i] = node->m_vecVel[i];
+		}
+		int idx = ((CUtlLinkedList776Node *)node)->m_Next;
+		float prevTime = node->m_flTime;
+		while (idx != m_list.InvalidIndex()) {
+			BatPathNode *next = (BatPathNode *)&m_list.InternalElement(idx);
+			float dtNext = now - next->m_flTime;
+			float interval = next->m_flTime - prevTime;
+			interval = (interval > 0.2) ? 0.2 : ((interval < 1e-5f) ? 1e-5f : interval);
+			float s = dtNext / interval;
+			s = (s > 1.0f) ? 1.0f : ((s < 0.0f) ? 0.0f : s);
+			float s2 = s * s;
+			float h = 3.0f * s2 - s2 * s * 2;
+			for (i = 0; i < 32; i++) {
+				Vector np;
+				VectorMA(next->m_vecPos[i], dtNext, next->m_vecVel[i], np);
+				VectorLerpIdx(pos[i], np, h, pos[i]);
+				VectorLerpIdx(vel[i], next->m_vecVel[i], h, vel[i]);
+			}
+			prevTime = next->m_flTime;
+			idx = ((CUtlLinkedList776Node *)next)->m_Next;
+		}
+
+		if (!(now - m_flLastTime > 0.5f) && m_flLastTime != 0.0f) {
+			for (i = 0; i < 32; i++) {
+				if (fabs(vel[i].y) + fabs(vel[i].x) > 0.0001f) {
+					QAngle ang;
+					sub_10109340(vel[i], ang);
+					float flDiff = sub_1010c410(ang.y, m_angBat[i].y);
+					float rate = flDiff / (now - m_flLastTime);
+					static ConVar bat_rollscale("bat_rollscale", "0", 0);
+					ang.z = bat_rollscale.GetFloat() * rate;
+					m_angBat[i] = ang;
+				}
+				m_vecBatPos[i] = pos[i];
+			}
+		} else {
+			for (i = 0; i < 32; i++) {
+				if (VectorNormalize(vel[i]) > 0.0f)
+					sub_10109340(vel[i], m_angBat[i]);
+				else
+					sub_10109340(Vector(0, 0, 1), m_angBat[i]);
+				m_vecBatPos[i] = pos[i];
+			}
+		}
+
+		m_vecMins.Init(100000.0f, 100000.0f, 100000.0f);
+		m_vecMaxs = -m_vecMins;
+		for (i = 0; i < 32; i++) {
+			if (m_nAliveMask & (1 << i)) {
+				VectorMin(m_vecBatPos[i], m_vecMins, m_vecMins);
+				VectorMax(m_vecBatPos[i], m_vecMaxs, m_vecMaxs);
+			}
+		}
+		if (m_vecMins.x > m_vecMaxs.x) {
+			m_vecMaxs = GetAbsOrigin();
+			m_vecMins = m_vecMaxs;
+		} else {
+			m_vecMins -= Vector(16.0f, 16.0f, 16.0f);
+			m_vecMaxs += Vector(16.0f, 16.0f, 16.0f);
+		}
+		m_flLastTime = now;
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002b0c0 size=0x19b
 struct LLNode
 {

@@ -2064,6 +2064,7 @@
 0x1002a760 func   ?sub_1002a760@Obj_1002a760@@QAEXM@Z Obj_1002a760::sub_1002a760
 0x1002a8e0 func   ?sub_1002a8e0@C_BatSwarm@@QAEHHH@Z C_BatSwarm::sub_1002a8e0
 0x1002a9c0 func   ?sub_1002a9c0@CUnknown1002a9c0@@QAEDHHHHH@Z CUnknown1002a9c0::sub_1002a9c0
+0x1002aa30 func   ?sub_1002aa30@C_BatSwarm@@QAE_NXZ C_BatSwarm::sub_1002aa30
 0x1002b0c0 func   ?sub_1002b0c0@Obj_1002b0c0@@QAEXM@Z Obj_1002b0c0::sub_1002b0c0
 0x1002b260 func   ?sub_1002b260@Inner_1002b260@@QAEPAUElem_1002b260@@XZ Inner_1002b260::sub_1002b260
 0x1002b290 func   ?sub_1002b290@Inner_1002b290@@QAEPAUElem_1002b290@@XZ Inner_1002b290::sub_1002b290
