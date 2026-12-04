@@ -112914,13 +112914,9 @@ void * CUnknown101070e0::sub_101070e0()
 // END FUNCTION
 
 // FUNCTION: 0x10107120 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown10107120 { void sub_10107120(); };
-void CUnknown10107120::sub_10107120()
+#include "CLampBeamProxy.h"
+CLampBeamProxy::~CLampBeamProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 

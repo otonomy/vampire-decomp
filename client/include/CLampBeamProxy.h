@@ -1,11 +1,13 @@
 // CLampBeamProxy: skeleton from the game's RTTI (vtable-slot skeletons, 2026-11-22)
-// declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
+// declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22)
 #pragma once
 #include "IMaterialProxy.h"
 
 struct CUnknown10107120 { void sub_10107120(); };
 class CLampBeamProxy : public IMaterialProxy
 {
+public:
+	virtual ~CLampBeamProxy();
 public:
     void *vfunc3(unsigned int flags);
     int m_unk4;

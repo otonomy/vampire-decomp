@@ -6942,7 +6942,6 @@
 0x101070f0 func   ?vfunc2@CLampBeamProxy@@UAEXXZ CLampBeamProxy::vfunc2
 0x10107100 func   ?vfunc3@CLampBeamProxy@@QAEPAXI@Z CLampBeamProxy::vfunc3
 0x10107120 func   ??1CLampBeamProxy@@UAE@XZ CLampBeamProxy::~CLampBeamProxy
-0x10107120 func   ?sub_10107120@CUnknown10107120@@QAEXXZ CUnknown10107120::sub_10107120
 0x10107130 func   ?vfunc0@CLampBeamProxy@@UAE_NPAX0@Z CLampBeamProxy::vfunc0
 0x10107160 func   ?vfunc1@CLampBeamProxy@@UAEXH@Z CLampBeamProxy::vfunc1
 0x10107210 func   ?sub_10107210@@YAHXZ sub_10107210
