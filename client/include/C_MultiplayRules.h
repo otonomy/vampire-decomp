@@ -7,5 +7,5 @@
 class C_MultiplayRules : public C_GameRules
 {
 public:
-	virtual ~C_MultiplayRules();
+	virtual ~C_MultiplayRules() {}
 };

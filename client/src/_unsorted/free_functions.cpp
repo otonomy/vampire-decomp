@@ -84456,8 +84456,8 @@ void * CUnknown100c8ad0::sub_100c8ad0()
 // END FUNCTION
 
 // FUNCTION: 0x100c8b10 size=0xb
-#include "C_MultiplayRules.h"
-C_MultiplayRules::~C_MultiplayRules()
+#include "C_VampMP_GameRules.h"
+C_VampMP_GameRules::~C_VampMP_GameRules()
 {
 }
 // END FUNCTION
