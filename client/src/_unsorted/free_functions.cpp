@@ -207881,28 +207881,17 @@ void sub_101cc1d0(const unsigned char *src, unsigned int *out)
 // END FUNCTION
 
 // FUNCTION: 0x101cd2a0 size=0x64
-// TARGET: sub_101cd2a0
 int sub_101cd2a0(int count, const int *a, const int *b)
 {
-	int i = 0;
-	if (count > 0)
+	int i;
+	for (i = 0; i < count; i++)
+		if (a[i] != b[i])
+			break;
+	if (i < count)
 	{
-		while (i < count) { if (*(a + i) != b[i])
-				break; i++; }
-		if (i < count)
-		{
-			i = 0;
-			const int *pa = a;
-			const int *pb = b + count - 1;
-			do
-			{
-				if (*pa != *pb)
-					break;
-				i += 1;
-				pb--;
-				pa++;
-			} while (i < count);
-		}
+		for (i = 0; i < count; i++)
+			if (a[i] != b[count - 1 - i])
+				break;
 	}
 	return i == count;
 }
