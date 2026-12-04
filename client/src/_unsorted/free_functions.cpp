@@ -179188,6 +179188,274 @@ int CUnknown10175050::sub_10175050(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101750a0 size=0xa83
+// h28 (zero-constants branch): needs header patch vgui2__TextEntry.h: declare `int sub_101b16e0();` before `int sub_101b1c70();` (address order; readers 10177b20 10186620 10060d70 101b16f0 101be9f0 stay 0)
+#include "VCharWizardUI.h"
+#include "vgui2__Button.h"
+#include "vgui2__TextEntry.h"
+#include "CHUDSprite.h"
+
+__declspec(dllimport) void DevMsg(int level, const char *pMsg, ...);
+extern "C" int sprintf(char *, const char *, ...);
+extern char g_102de300[];
+int sub_100cd0f0();
+int sub_100cd100();
+const char *sub_1018c870(const char *name);
+
+#define XRES(x) ((int)((x) * (sub_100cd100() * 0.0009765625)))
+#define YRES(y) ((int)((y) * (sub_100cd0f0() * 0.0013020833333333333)))
+
+struct SchemeColor
+{
+	SchemeColor() {}
+	unsigned int raw;
+};
+
+struct SchemeView
+{
+	virtual void v0();
+	virtual int vfunc1(const char *name, int);
+	virtual void v2();
+	virtual void v3();
+	virtual int vfunc4(const char *name);
+	virtual void v5();
+	virtual SchemeColor vfunc6(const char *name);
+};
+
+#define VF10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
+	virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct View180
+{
+	VF10(a) VF10(b) VF10(c) VF10(d) VF10(e) VF10(f) VF10(g) VF10(h) VF10(i) VF10(j) VF10(k) VF10(l)
+	virtual void m0(); virtual void m1(); virtual void m2();
+	virtual void vfunc123(int, int);
+};
+
+struct PopUpRect
+{
+	int x, y, w, h;
+	bool sub_10141790();
+};
+
+struct PopUpAction
+{
+	bool sub_10141ac0();
+	const char *sub_10141b80();
+	PopUpRect *sub_10141bc0();
+	const char *sub_10141b90();
+	int sub_10141b00();
+	const char *sub_10141b10();
+	int sub_10141bd0();
+	const char *sub_10141be0();
+	char m_pad0[0x17];
+	bool m_b17;
+	bool m_b18;
+	bool m_b19;
+	bool m_b1a;
+	bool m_b1b;
+	bool m_b1c;
+	char m_pad1d[0x48 - 0x1d];
+};
+
+struct PopUpInfo
+{
+	int m_n0;
+	const char *m_psz4;
+	int m_n8;
+	int m_nc;
+	const char *m_psz10;
+	int m_unk14[(0x44 - 0x14) / 4];
+	int m_x, m_y, m_w, m_h;
+	PopUpAction m_actions[4];
+	const char *sub_101425f0();
+	const char *sub_10142610();
+};
+
+struct PopUpMgr
+{
+	void sub_10142e30(void *pInfo);
+};
+extern PopUpMgr g_105e77d0;
+
+struct Button_101b3630 { Button_101b3630 *sub_101b3630(vgui2::Panel *parent, const char *name, const char *text); };
+struct CheckButton_101ba810 { CheckButton_101ba810 *sub_101ba810(vgui2::Panel *parent, const char *name, const char *text); };
+struct TextEntry_101acaa0 { TextEntry_101acaa0 *sub_101acaa0(vgui2::Panel *parent, const char *name); };
+struct CUnknown10170e70 { void *sub_10170e70(vgui2::Panel *, int, int, int); };
+struct SpriteLabelData_101750a0 { int m_n0b8; int m_n0bc; CHUDSprite *m_pSprite; };
+#define SPRITEDATA(p) ((SpriteLabelData_101750a0 *)((char *)(p) + 0xb8))
+
+void VCharWizardUI::sub_101750a0(void *pData)
+{
+	PopUpInfo *pInfo = (PopUpInfo *)pData;
+	if (!pInfo)
+		return;
+
+	SchemeView *pScheme = (SchemeView *)sub_101ac830();
+	sub_10175b30();
+	m_n3b0 = pInfo->m_n0;
+	DevMsg(4, "CharGenWizard: DisplayPopUp: %s!\n", pInfo->m_psz4 ? pInfo->m_psz4 : g_102de300);
+	g_105e77d0.sub_10142e30(pInfo);
+	if (pInfo->m_psz10)
+		((View180 *)&m_bkg)->vfunc123(0, pScheme->vfunc1(pInfo->m_psz10, 0));
+
+	vgui2::TextEntry *pText = (vgui2::TextEntry *)&m_txt;
+	pText->vfunc107(pInfo->sub_101425f0());
+	pText->sub_101a9950(XRES(pInfo->m_x), YRES(pInfo->m_y), XRES(pInfo->m_w), YRES(pInfo->m_h));
+	pText->vfunc101();
+	pText->vfunc21(1);
+	if (pText->sub_101b16e0() > pText->sub_101b1c70())
+		pText->vfunc140(true);
+	else
+		pText->vfunc140(false);
+
+	int hFont = pScheme->vfunc4(sub_1018c870("ParagraphText"));
+	const char *pszFont = pInfo->sub_10142610();
+	pText->vfunc132((pszFont && *pszFont) ? pScheme->vfunc4(sub_1018c870(pszFont)) : hFont);
+
+	for (int i = 0; i < 4; i++)
+	{
+		PopUpAction *pAction = &pInfo->m_actions[i];
+		PanelGroup *pGroup = &m_groups[i];
+		if (pAction->sub_10141ac0())
+		{
+			char name[32];
+			sprintf(name, "%s%d", "CharWizBtn", i);
+
+			vgui2::Button *pButton;
+			if (!pAction->m_b17)
+			{
+				void *pMem = vgui2::Panel::operator new(0xf0);
+				pButton = pMem ? (vgui2::Button *)((Button_101b3630 *)pMem)->sub_101b3630(this, name, name) : NULL;
+				m_groups[i].m_b8 = false;
+			}
+			else
+			{
+				void *pMem = vgui2::Panel::operator new(0xfc);
+				pButton = pMem ? (vgui2::Button *)((CheckButton_101ba810 *)pMem)->sub_101ba810(this, name, name) : NULL;
+				m_groups[i].m_b8 = true;
+			}
+			if (!pButton)
+				continue;
+			pGroup->m_p0 = pButton;
+
+			const char *pszActionFont = pAction->sub_10141b80();
+			int hActionFont = (pszActionFont && *pszActionFont) ? pScheme->vfunc4(sub_1018c870(pszActionFont)) : hFont;
+			pButton->vfunc118(hActionFont);
+			pButton->vfunc63(false);
+			pButton->vfunc51(pScheme->vfunc6("TitleText").raw);
+			pButton->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+			if (pAction->m_b1a)
+				pButton->vfunc111(4);
+			else
+				pButton->vfunc111(3);
+			pButton->vfunc41((int)(vgui2::Panel *)this);
+
+			PopUpRect *pRect = pAction->sub_10141bc0();
+			if (pRect->sub_10141790())
+			{
+				pButton->sub_101a9950(XRES(pRect->x), YRES(pRect->y), XRES(pRect->w), YRES(pRect->h));
+				int maxY = YRES(pRect->y);
+				int x, y, w, h;
+				pText->sub_101a9980(&x, &y, &w, &h);
+				if (y + h > maxY)
+				{
+					h = maxY - y;
+					pText->sub_101a9950(x, y, w, h);
+				}
+			}
+			else
+			{
+				DevMsg(1, "ERROR: Action Region is invalid: %s!\n", name);
+				pButton->sub_101a9950(XRES(0), YRES(0), XRES(50), YRES(50));
+			}
+			pButton->vfunc162((int)name);
+
+			const char *pszText = pAction->sub_10141b90();
+			if (!pszText || !*pszText)
+			{
+				if (pAction->sub_10141b00() != -1)
+					pszText = pAction->sub_10141b10();
+				else if (pAction->sub_10141bd0() != -1)
+					pszText = pAction->sub_10141be0();
+			}
+
+			if (!pAction->m_b1b)
+			{
+				pButton->vfunc108(pszText);
+			}
+			else
+			{
+				pButton->vfunc108(g_102de300);
+				void *pMem = vgui2::Panel::operator new(0x128);
+				vgui2::TextEntry *pEntry = pMem ? (vgui2::TextEntry *)((TextEntry_101acaa0 *)pMem)->sub_101acaa0(this, name) : NULL;
+				pGroup->m_p4 = pEntry;
+				pEntry->vfunc132(hActionFont);
+				pEntry->vfunc107(pszText);
+				pEntry->vfunc51(pScheme->vfunc6("TitleText").raw);
+				pEntry->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+				if (pRect->sub_10141790())
+					pEntry->sub_101a9950(XRES(pRect->x), YRES(pRect->y), XRES(pRect->w), YRES(pRect->h));
+				else
+					pEntry->sub_101a9950(XRES(0), YRES(0), XRES(50), YRES(50));
+				pEntry->vfunc138(true);
+				pEntry->vfunc140(false);
+				pEntry->vfunc134(false);
+				pEntry->vfunc62(false);
+			}
+
+			if (pAction->m_b1c)
+			{
+				int x, y, w, h;
+				pButton->sub_101a9980(&x, &y, &w, &h);
+				y += h;
+				void *pMem = vgui2::Panel::operator new(0xc4);
+				vgui2::Label *pSep = pMem ? (vgui2::Label *)((CUnknown10170e70 *)pMem)->sub_10170e70((vgui2::Panel *)this, (int)"Separator", (int)"Separator", 0) : NULL;
+				pGroup->m_p10 = pSep;
+				pSep->vfunc108(g_102de300);
+				pSep->vfunc63(false);
+				pSep->vfunc51(pScheme->vfunc6("TitleText").raw);
+				pSep->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+				pSep->vfunc111(4);
+				pSep->sub_101a9950(XRES(0), y, XRES(1024), YRES(2));
+				pSep->vfunc60(0);
+				SPRITEDATA(pSep)->m_n0b8 = XRES(1024);
+				SPRITEDATA(pSep)->m_n0bc = YRES(2);
+				SPRITEDATA(pSep)->m_pSprite = new CHUDSprite("interface/Pop_Ups/Pop_up_line", 0, 6, 0x400, 2, 0x400, 0x10);
+			}
+
+			if (pAction->m_b19)
+			{
+				pButton->vfunc62(false);
+				int x, y, w, h;
+				pButton->sub_101a9980(&x, &y, &w, &h);
+				void *pMem = vgui2::Panel::operator new(0xc4);
+				vgui2::Label *pBorder = pMem ? (vgui2::Label *)((CUnknown10170e70 *)pMem)->sub_10170e70((vgui2::Panel *)this, (int)"Border", (int)"Border", 0) : NULL;
+				pGroup->m_pC = pBorder;
+				pBorder->vfunc108(g_102de300);
+				pBorder->vfunc63(false);
+				pBorder->vfunc51(pScheme->vfunc6("TitleText").raw);
+				pBorder->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+				pBorder->vfunc111(4);
+				pBorder->sub_101a9950(x, y, w, h);
+				pBorder->vfunc60(0);
+				SPRITEDATA(pBorder)->m_n0b8 = XRES(160);
+				SPRITEDATA(pBorder)->m_n0bc = YRES(49);
+				SPRITEDATA(pBorder)->m_pSprite = new CHUDSprite("interface/Pop_Ups/Pop_up_button", 0x2f, 7, 0xa0, 0x31, 0x100, 0x40);
+			}
+			else
+			{
+				pButton->vfunc62(false);
+			}
+			pButton->vfunc49();
+		}
+		else
+		{
+			pGroup->m_p0 = NULL;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10175b30 size=0x60
 #include "VCharWizardUI.h"
 #include "vgui2__Panel.h"
