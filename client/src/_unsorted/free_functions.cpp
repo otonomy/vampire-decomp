@@ -72870,6 +72870,68 @@ void CUnknown100ad130::sub_100ad130( BoneHolder_100ad130 *pBones, float flUnused
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ad1c0 size=0xf1
+#include "Vector.h"
+#include <math.h>
+
+struct matrix3x4_100ad2c0
+{
+	float m[3][4];
+};
+
+// one bone of the chain (0x64 bytes)
+struct BoneChainLink_100ad2c0
+{
+	int iBone;			// 0x00
+	int iParentBone;		// 0x04
+	float flGroundOffset;		// 0x08
+	matrix3x4_100ad2c0 local;	// 0x0c
+	Vector vecAxis;			// 0x3c
+	float flLength;			// 0x48
+	Vector vecEnd;			// 0x4c
+	Vector vecPrevEnd;		// 0x58
+};
+
+struct CUnknown100ad2c0
+{
+	int m_unk0[2];
+	float m_flMaxAngle;		// 0x08
+	float m_flDamping;		// 0x0c
+	float m_flFriction;		// 0x10
+	float m_flGravity;		// 0x14
+	int m_unk18;
+	float m_flLastTime;		// 0x1c
+	int m_unk20;
+	int m_nLinks;			// 0x24
+	BoneChainLink_100ad2c0 *m_pLinks;	// 0x28
+
+	void sub_100ad1c0(float flTime, float flGround);
+};
+
+// TARGET: CUnknown100ad2c0::sub_100ad1c0
+void CUnknown100ad2c0::sub_100ad1c0(float flTime, float flGround)
+{
+	if (m_flLastTime <= 0.0f)
+	{
+		m_flLastTime = flTime;
+		return;
+	}
+
+	float factor = m_flFriction * (flTime / m_flLastTime);
+	m_flLastTime = flTime;
+	for (int i = 0; i < m_nLinks; ++i)
+	{
+		Vector delta = m_pLinks[i].vecEnd - m_pLinks[i].vecPrevEnd;
+		m_pLinks[i].vecPrevEnd = m_pLinks[i].vecEnd;
+		m_pLinks[i].vecEnd += delta * factor;
+		m_pLinks[i].vecEnd.z -= flTime * m_flGravity;
+		float flFloor = flGround + m_pLinks[i].flGroundOffset;
+		if (flFloor > m_pLinks[i].vecEnd.z)
+			m_pLinks[i].vecEnd.z = flFloor;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ad2c0 size=0x442
 #include "Vector.h"
 #include <math.h>
