@@ -123952,6 +123952,135 @@ void __stdcall sub_101197b0(C_BaseEntity *a, C_BaseEntity *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101197d0 size=0x5bd
+// 0x101197d0: PhysicsSplash (2003 SDK cl_dll/physics.cpp), VtMB's client copy with the FX_GunshotSplash calls removed.
+// The out-of-line Vector ctor / operator*(float) / loop operator= are VC6 declining those inlines (the function's
+// inline budget, 2 * its IL size, runs out), as in the vampire.dll twin 0x10151150.
+#include "C_BaseEntity.h"
+#include "engineclient.h"
+#include "matrix3x4_t.h"
+
+#define FVPHYSICS_PART_OF_RAGDOLL	0x0008	// game_shared/physics_shared.h
+
+struct IPhysicsFluidController_101197d0
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void GetSurfacePlane(Vector *pNormal, float *pDist);
+};
+
+struct IPhysicsObject_101197d0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7();
+	virtual unsigned short GetGameFlags() const;
+	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+	virtual const void *GetCollide() const;
+};
+
+// the SDK's C_BaseEntity::EntityToWorldTransform (2003 c_baseentity.h): CalcAbsolutePosition() + m_rgflCoordinateFrame
+struct C_BaseEntity_101197d0 : public C_BaseEntity
+{
+	matrix3x4_t &EntityToWorldTransform()
+	{
+		sub_1009f8a0();
+		return *(matrix3x4_t *)((char *)this + 0x26c);
+	}
+};
+
+int sub_10119d90(const matrix3x4_t &matrix, const Vector &normal);	// BestAxisMatchingNormal
+void sub_10108510(const matrix3x4_t &matrix, int column, Vector &out);	// MatrixGetColumn
+
+// 2003 SDK public/vector.h
+inline Vector CrossProduct(const Vector &a, const Vector &b)
+{
+	return Vector(a.y*b.z - a.z*b.y, a.z*b.x - a.x*b.z, a.x*b.y - a.y*b.x);
+}
+
+inline Vector RandomVector(vec_t minVal, vec_t maxVal)
+{
+	Vector random;
+	random.sub_10004ce0(minVal, maxVal);	// Vector::Random
+	return random;
+}
+
+void sub_101197d0(IPhysicsFluidController_101197d0 *pFluid, IPhysicsObject_101197d0 *pObject, C_BaseEntity_101197d0 *pEntity)
+{
+	//FIXME: For now just allow ragdolls for E3 - jdw
+	if ((pObject->GetGameFlags() & FVPHYSICS_PART_OF_RAGDOLL) == false)
+		return;
+
+	Vector normal;
+	float dist;
+	pFluid->GetSurfacePlane(&normal, &dist);
+
+	matrix3x4_t &matrix = pEntity->EntityToWorldTransform();
+
+	// Find the local axis that best matches the water surface normal
+	int bestAxis = sub_10119d90(matrix, normal);
+
+	Vector tangent, binormal;
+	sub_10108510(matrix, (bestAxis + 1) % 3, tangent);
+	binormal = CrossProduct(normal, tangent);
+	VectorNormalize(binormal);
+	tangent = CrossProduct(binormal, normal);
+	VectorNormalize(tangent);
+
+	// Get object extents in basis
+	Vector tanPts[2], binPts[2];
+	tanPts[0] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), -tangent);
+	tanPts[1] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), tangent);
+	binPts[0] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), -binormal);
+	binPts[1] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), binormal);
+
+	// now compute the centered bbox
+	float mins[2], maxs[2], center[2], extents[2];
+	mins[0] = DotProduct(tanPts[0], tangent);
+	maxs[0] = DotProduct(tanPts[1], tangent);
+
+	mins[1] = DotProduct(binPts[0], binormal);
+	maxs[1] = DotProduct(binPts[1], binormal);
+
+	center[0] = 0.5 * (mins[0] + maxs[0]);
+	center[1] = 0.5 * (mins[1] + maxs[1]);
+
+	extents[0] = maxs[0] - center[0];
+	extents[1] = maxs[1] - center[1];
+
+	Vector centerPoint = center[0] * tangent + center[1] * binormal + dist * normal;
+
+	Vector axes[2];
+	axes[0] = (maxs[0] - center[0]) * tangent;
+	axes[1] = (maxs[1] - center[1]) * binormal;
+
+	Vector corner[4];
+
+	corner[0] = centerPoint - axes[0] - axes[1];
+	corner[1] = centerPoint + axes[0] - axes[1];
+	corner[2] = centerPoint + axes[0] + axes[1];
+	corner[3] = centerPoint - axes[0] + axes[1];
+
+	int splashes = 4;
+	Vector point;
+
+	for (int i = 0; i < splashes; i++)
+	{
+		point = RandomVector(-32.0f, 32.0f);
+		point[2] = 0.0f;
+
+		point += corner[i];
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10119d90 size=0x6b
 #include "matrix3x4_t.h"
 #include <math.h>

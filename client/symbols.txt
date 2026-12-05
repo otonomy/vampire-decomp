@@ -7498,6 +7498,7 @@
 0x10119730 func   ?sub_10119730@@YGHHH@Z sub_10119730
 0x10119770 func   ?vfunc4@CCollisionEvent@@UAEXPAUIObj@@0H@Z CCollisionEvent::vfunc4
 0x101197b0 func   ?sub_101197b0@@YGXPAVC_BaseEntity@@0@Z sub_101197b0
+0x101197d0 func   ?sub_101197d0@@YAXPAUIPhysicsFluidController_101197d0@@PAUIPhysicsObject_101197d0@@PAUC_BaseEntity_101197d0@@@Z sub_101197d0
 0x10119d90 func   ?sub_10119d90@@YAHABUmatrix3x4_t@@ABVVector@@@Z sub_10119d90
 0x10119e00 func   ?sub_10119e00@CUnknown10119e00@@QAEXXZ CUnknown10119e00::sub_10119e00
 0x10119e60 func   ?sub_10119e60@CCollisionEvent@@QAEMH@Z CCollisionEvent::sub_10119e60
