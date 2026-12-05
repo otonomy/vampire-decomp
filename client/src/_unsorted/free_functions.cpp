@@ -211101,6 +211101,137 @@ int sub_101cd2a0(int count, const int *a, const int *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ce430 size=0x550
+extern "C" int abs(int);
+#pragma intrinsic(abs)
+extern "C" double floor(double);
+
+struct OptEntry_101ce430
+{
+	unsigned char valid;
+	unsigned char lohi[2];
+};
+
+extern int g_10680708;
+extern int g_102daf70[3];
+extern int g_102daf7c[3][4];
+extern OptEntry_101ce430 g_1067e5f0[256][3][3];
+extern double g_1067c270[3];
+extern double g_1067e1c0[2];
+
+double sub_101ce430(int *pMode, int count, double *colors, double *scale, int *pOut, int *pIndices)
+{
+	int i, j, k, c, n, v, tv, sign;
+	int ei, ej;
+	unsigned char valid;
+	int best[3][3];
+	int t[2];
+	double d;
+
+	if (!g_10680708)
+	{
+		g_10680708++;
+		for (c = 0; c < 3; c++)
+		{
+			for (i = (1 << g_102daf70[c]) - 1; i >= 0; i--)
+			{
+				for (j = (1 << g_102daf70[c]) - 1; j >= 0; j--)
+				{
+					ei = (i >> (2 * g_102daf70[c] - 8)) | (i << (8 - g_102daf70[c]));
+					ej = (j >> (2 * g_102daf70[c] - 8)) | (j << (8 - g_102daf70[c]));
+					for (tv = 0; tv < 3; tv++)
+					{
+						v = (ei * g_102daf7c[tv][0] + ej * g_102daf7c[tv][1] + g_102daf7c[tv][2]) / g_102daf7c[tv][3];
+						if (!g_1067e5f0[v][c][tv].valid || abs(g_1067e5f0[v][c][tv].lohi[1] - g_1067e5f0[v][c][tv].lohi[0]) > abs(ej - ei))
+						{
+							g_1067e5f0[v][c][tv].valid = 1;
+							g_1067e5f0[v][c][tv].lohi[0] = i << (8 - g_102daf70[c]);
+							g_1067e5f0[v][c][tv].lohi[1] = j << (8 - g_102daf70[c]);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	for (j = 0; j < *pMode - 1; j++)
+	{
+		g_1067c270[j] = 0;
+		for (i = 0; i < 3; i++)
+		{
+			v = (int)floor(colors[i] * 255.0 / scale[i] + 0.5);
+			if (v < 0)
+				v = 0;
+			else if (v >= 256)
+				v = 255;
+			valid = g_1067e5f0[v][i][j].valid;
+			for (k = 0, sign = 1; k < 2; k++, sign = -sign)
+			{
+				tv = v;
+				if (!valid || (colors[i] * 255.0 / scale[i] - v) * sign > 0)
+				{
+					tv = v + sign;
+					if (tv < 0)
+						tv = 0;
+					else if (tv >= 256)
+						tv = 255;
+					while (!g_1067e5f0[tv][i][j].valid)
+						tv += sign;
+				}
+				g_1067e1c0[k] = 0;
+				for (n = 0; n < count; n++)
+				{
+					d = tv * scale[i] - colors[n * 3 + i] * 255.0;
+					g_1067e1c0[k] += d * d;
+				}
+				t[k] = tv;
+			}
+			if (g_1067e1c0[0] < g_1067e1c0[1])
+			{
+				g_1067c270[j] += g_1067e1c0[0];
+				best[i][j] = t[0];
+			}
+			else if (g_1067e1c0[0] > g_1067e1c0[1])
+			{
+				g_1067c270[j] += g_1067e1c0[1];
+				best[i][j] = t[1];
+			}
+			else
+			{
+				g_1067c270[j] += g_1067e1c0[1];
+				best[i][j] = (v & 1) ? t[0] : t[1];
+			}
+		}
+	}
+
+	if (*pMode == 4)
+	{
+		if (g_1067c270[0] <= g_1067c270[1])
+			j = (g_1067c270[0] <= g_1067c270[2]) ? 0 : 2;
+		else
+			j = (g_1067c270[1] <= g_1067c270[2]) ? 1 : 2;
+	}
+	else if (*pMode == 3)
+	{
+		if (g_1067c270[0] <= g_1067c270[1])
+			j = 0;
+		else
+			j = 1;
+	}
+
+	for (i = 0; i < 3; i++)
+	{
+		for (k = 0; k < 2; k++)
+			pOut[k * 3 + i] = g_1067e5f0[best[i][j]][i][j].lohi[k] >> (8 - g_102daf70[i]);
+	}
+	for (n = 0; n < count; n++)
+		pIndices[n] = j + 1;
+	if (j)
+		*pMode = j + 2;
+	return g_1067c270[j];
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ce980 size=0x1d6
 extern int g_102dafac[];
 extern double g_102dafc8[][6][2][2];
