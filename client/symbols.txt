@@ -10096,6 +10096,7 @@
 0x10177080 func   ?sub_10177080@CharEditCharPanel@@QAEXPAUCharEditCtrl_10177080@@HPBDHHP6APBDH@ZP6AHH@ZP6A_NH@ZH@Z CharEditCharPanel::sub_10177080
 0x10177320 func   ?sub_10177320@@YGXH@Z sub_10177320
 0x10177370 func   ?vfunc78@CharEditCharPanel@@UAEXH@Z CharEditCharPanel::vfunc78
+0x10177430 func   ?vfunc124@CharEditCharPanel@@UAEXPBD@Z CharEditCharPanel::vfunc124
 0x10177990 func   ?vfunc102@CharEditCharPanel@@UAEHXZ CharEditCharPanel::vfunc102
 0x101779a0 func   ?sub_101779a0@@YGXH@Z sub_101779a0
 0x101779b0 func   ?sub_101779b0@@YGXH@Z sub_101779b0

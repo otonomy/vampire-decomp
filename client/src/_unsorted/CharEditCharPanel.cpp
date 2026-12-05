@@ -118,6 +118,160 @@ void CharEditCharPanel::vfunc78(int command)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10177430 size=0x3d5
+#include "CharEditCharPanel.h"
+#include "CharEditPanel.h"
+#include "vgui2__Label.h"
+#include "C_BasePlayer.h"
+#include "CHud.h"
+#include "engineclient.h"
+#include "CStatDefault3List.h"
+#include "StatOwner2.h"
+#include <stdio.h>
+
+struct ClanRec1014e6d0 { int m_0; int m_4; const char *m_pszName; const char *m_pszDesc; };
+struct CUnknown101f0e50 { ClanRec1014e6d0 *sub_1014e6d0(int id); };
+struct CNamedList9fd0 { int sub_1014e680(const char *pszName); };
+extern CUnknown101f0e50 g_105e8544;
+extern CStatDefault3List g_105e74fc;
+extern char g_102cc7a8[];	// "MiscStrs"
+
+struct CUnknown101764f0 { void sub_101764f0(bool b); };
+struct Panel10180c40 { void sub_10180c40(int a, int b); };
+struct CharEditOwner10170f60 { char m_pad[0xedc]; Panel10180c40 *m_pEdc; };
+CharEditOwner10170f60 *sub_10170f60();
+bool sub_101713e0();
+
+struct CharEditPage_t { vgui2::Label *m_pPanel; int m_4; int m_8; int m_c; };
+
+#define F(type, off) (*(type *)((char *)this + (off)))
+#define PAGE(i) (((CharEditPage_t *)((char *)this + 0x98))[i].m_pPanel)
+
+static inline const char *SafeStr(const char *const &s)
+{
+	return s ? s : "";
+}
+
+void CharEditCharPanel::vfunc124(const char *pszValue)
+{
+	const char *pszText = pszValue;
+	char buf[32];
+	F(bool, 0xc4) = true;
+	((CUnknown101764f0 *)PAGE(F(int, 0xc0)))->sub_101764f0(false);
+
+	if (!((CharEditPanel *)gHUD.FindElement("CharEditPanel"))->sub_10172ac0())
+	{
+		if (g_105f93c0.sub_1015f2f0("Gender")->sub_1015ed00(pszValue) != -1)
+		{
+			sprintf(buf, "vgender_int %s", pszValue);
+			engine->vfunc27(buf, 1);
+			sprintf(buf, "vhistory %d", -1);
+			engine->vfunc27(buf, 1);
+			F(int, 0xc0) = 1;
+		}
+		else
+		{
+			bool bSet = false;
+			int nClan = -1;
+			int nH = ((CNamedList9fd0 *)&g_105e8544)->sub_1014e680(pszValue);
+			if (nH == -1)
+			{
+				if (g_105f93c0.sub_1015f2f0(g_102cc7a8)->sub_1015ed00(pszValue) != nH)
+				{
+					pszText = g_105e74fc.sub_1013ffa0(nH);
+					sprintf(buf, "vhistory %d", nH);
+					engine->vfunc27(buf, 1);
+					F(int, 0xc0) = 2;
+					bSet = true;
+				}
+				int nNew = g_105e74fc.sub_1013fdf0(pszValue);
+				if (nNew != -1)
+				{
+					C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+					if (pPlayer && nNew == pPlayer->sub_1008ebb0())
+						return;
+					pszText = g_105e74fc.sub_1013ffa0(nNew);
+					sprintf(buf, "vclan %d", nNew);
+					engine->vfunc27(buf, 1);
+					F(int, 0xc0) = 0;
+					nClan = nNew;
+					bSet = true;
+				}
+			}
+			else
+			{
+				sprintf(buf, "vhistory %d", nH);
+				engine->vfunc27(buf, 1);
+				F(int, 0xc0) = 2;
+				pszText = SafeStr(g_105e8544.sub_1014e6d0(nH)->m_pszName);
+				bSet = true;
+			}
+			if (bSet && sub_101713e0())
+			{
+				sub_10170f60()->m_pEdc->sub_10180c40(nClan, 0);
+				engine->vfunc27("giftxp 9000", 1);
+			}
+		}
+	}
+	else
+	{
+		int nKine = g_105f93c0.sub_1015f2f0("KineKindred")->sub_1015ed00(pszValue);
+		if (nKine != -1)
+		{
+			bool bKine = nKine != 0;
+			if (F(bool, 0xbc) != bKine)
+			{
+				F(bool, 0xbc) = bKine;
+				if (nKine)
+					sprintf(buf, "vclan %d", 2);
+				else
+					sprintf(buf, "vclan %d", 9);
+				engine->vfunc27(buf, 1);
+			}
+			F(int, 0xc0) = 0;
+		}
+		else if (g_105f93c0.sub_1015f2f0("Gender")->sub_1015ed00(pszValue) != -1)
+		{
+			sprintf(buf, "vgender_int %s", pszValue);
+			engine->vfunc27(buf, 1);
+			F(int, 0xc0) = 2;
+		}
+		else
+		{
+			int nHist = ((CNamedList9fd0 *)&g_105e8544)->sub_1014e680(pszValue);
+			if (nHist == -1)
+			{
+				if (g_105f93c0.sub_1015f2f0(g_102cc7a8)->sub_1015ed00(pszValue) != -1)
+				{
+					sprintf(buf, "vhistory %d", -1);
+					engine->vfunc27(buf, 1);
+					F(int, 0xc0) = 2;
+				}
+			}
+			else
+			{
+				sprintf(buf, "vhistory %d", nHist);
+				engine->vfunc27(buf, 1);
+				F(int, 0xc0) = 2;
+			}
+			if (nHist == -1)
+			{
+				int nNew = g_105e74fc.sub_1013fdf0(pszValue);
+				if (nNew != -1)
+				{
+					pszText = g_105e74fc.sub_1013ffa0(nNew);
+					sprintf(buf, "vclan %d", nNew);
+					engine->vfunc27(buf, 1);
+					F(int, 0xc0) = 1;
+				}
+			}
+		}
+	}
+	PAGE(F(int, 0xc0))->vfunc108(pszText);
+	((CUnknown101764f0 *)PAGE(F(int, 0xc0)))->sub_101764f0(true);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10177990 size=0x6
 #include "CharEditCharPanel.h"
 namespace lifted {
