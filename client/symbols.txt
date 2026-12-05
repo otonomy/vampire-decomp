@@ -10482,6 +10482,7 @@
 0x1018a860 func   ?sub_1018a860@CGUIClientRenderable@@QAEMHMMM@Z CGUIClientRenderable::sub_1018a860
 0x1018a8c0 func   ?sub_1018a8c0@@YGMMMM_N@Z sub_1018a8c0
 0x1018a990 func   ?sub_1018a990@CGUIClientRenderable@@QAEMMHPAMMM@Z CGUIClientRenderable::sub_1018a990
+0x1018aa60 func   ?vfunc11@CGUIClientRenderable@@UAEXPBVVector@@PBVQuaternion@@ABUmatrix3x4_t@@@Z CGUIClientRenderable::vfunc11
 0x1018adb0 func   ?sub_1018adb0@LHold@@QAEXXZ LHold::sub_1018adb0
 0x1018ae50 func   ?sub_1018ae50@LHold@@QAEXXZ LHold::sub_1018ae50
 0x1018ae80 func   ?sub_1018ae80@CFoo@@QAEXPAVVector@@0@Z CFoo::sub_1018ae80
