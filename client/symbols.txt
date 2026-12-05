@@ -3870,6 +3870,7 @@
 0x1007e690 func   ?vfunc153@C_BaseGrenade@@UAEHH@Z C_BaseGrenade::vfunc153
 0x1007e6a0 func   ?sub_1007e6a0@GrenadeView6a0@@QAEXHHHH@Z GrenadeView6a0::sub_1007e6a0
 0x1007e6e0 func   ?sub_1007e6e0@GrenadeView1007e6e0@@QAEXXZ GrenadeView1007e6e0::sub_1007e6e0
+0x1007e720 func   ?vfunc150@C_BaseGrenade@@UAEXXZ C_BaseGrenade::vfunc150
 0x1007e960 func   ?sub_1007e960@C_BaseEntity@@QAEXPAX@Z C_BaseEntity::sub_1007e960
 0x1007eb60 func   ?sub_1007eb60@C_BaseEntity@@QAEXXZ C_BaseEntity::sub_1007eb60
 0x1007ebe0 func   ?sub_1007ebe0@C_BasePlayer@@QAEXPAVC_BaseEntity@@@Z C_BasePlayer::sub_1007ebe0
