@@ -34624,6 +34624,48 @@ CHudDialog *pcd_emit_10055970(const CHudDialog &other) { return new CHudDialog(o
 // TARGET: ??_ECHudDialog@@WBHA@AEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10055c10 size=0x102
+#include "engineclient.h"
+#include "CHudInfo.h"
+extern int sub_100cd0f0();
+extern int sub_100cd100();
+// TARGET: CHudInfo::sub_10055c10
+void CHudInfo::sub_10055c10()
+{
+	int w = sub_100cd100();
+	int h = sub_100cd0f0();
+	int x = (int)(w * 0.79296875f);
+	m_unk184 = x;
+	int textWide = x;
+	if (m_unk178 == 0)
+		textWide -= 70;
+	else if (m_unk178 == 1)
+		textWide -= 70;
+	if (m_unk178 == 0)
+	{
+		m_unk190 = m_unk194 = m_unk18c = 200;
+	}
+	else if (m_unk178 == 1)
+	{
+		m_unk190 = m_unk194 = m_unk18c = 255;
+	}
+	g_pMatSystemSurface->vfunc14(m_nFont, textWide, &m_unk188, (const char *)m_arr198);
+	if (m_unk178 == 0)
+		m_unk188 += 70;
+	else if (m_unk178 == 1)
+		m_unk188 += 70;
+	int half = (w - m_unk184) / 2;
+	sub_101a98f0(m_unk184, m_unk188);
+	if (m_unk178 == 0)
+	{
+		int ty = (sub_100cd0f0() - m_unk188) / 2;
+		sub_101a9890(half, h - m_unk188 - ty);
+	}
+	else if (m_unk178 == 1)
+		sub_101a9890(half, sub_100cd0f0() - m_unk188);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10055d30 size=0x1d4
 #include "CHudInfo.h"
 #include "StatOwner2.h"

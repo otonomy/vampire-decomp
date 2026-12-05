@@ -3186,6 +3186,7 @@
 0x10055a00 func   ??_GCHudInfo@@UAEPAXI@Z ??_GCHudInfo@@UAEPAXI@Z
 0x10055a20 func   ??1CHudInfo@@UAE@XZ CHudInfo::~CHudInfo
 0x10055a50 func   ?vfunc98@CHudInfo@@UAEXXZ CHudInfo::vfunc98
+0x10055c10 func   ?sub_10055c10@CHudInfo@@QAEXXZ CHudInfo::sub_10055c10
 0x10055d20 func   ?sub_10055d20@@YIHPAUV_10055d20@@@Z sub_10055d20
 0x10055d30 func   ?sub_10055d30@CHudInfo_10055d30@@QAEXHHH@Z CHudInfo_10055d30::sub_10055d30
 0x10055f10 func   ??_ECHudInfo@@WBHA@AEPAXI@Z ??_ECHudInfo@@WBHA@AEPAXI@Z
