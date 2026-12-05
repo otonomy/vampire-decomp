@@ -187096,6 +187096,109 @@ void CHotkeyWindow::sub_10183b90()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10183e90 size=0x240
+#include "CHotkeyWindow.h"
+#include "C_BasePlayer.h"
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
+#define V(n) virtual void v##n();
+#define V10(p) V(p##0) V(p##1) V(p##2) V(p##3) V(p##4) V(p##5) V(p##6) V(p##7) V(p##8) V(p##9)
+struct SPanelV_10183e90
+{
+	V10(0) V10(1) V10(2) V10(3) V10(4) V10(5) V10(6) V10(7) V10(8) V10(9)
+	V(100) V(101) V(102) V(103) V(104) V(105) V(106) V(107)
+	virtual void SetText(const char *psz);
+	virtual void GetText(char *pBuf, int nMax);
+};
+// VtMB's two hotkey arrays at the end of CPlayerLocalData (client DT_Local: m_iHotkeyTypes 476, m_iHotkeyData 516)
+struct CPlayerLocalHotkeys_10183e90
+{
+	char m_pad[0x1dc];
+	int m_iHotkeyTypes[10];
+	int m_iHotkeyData[10];
+};
+struct SPair_10183e90 { unsigned short lo, hi; };
+void sub_100cdb40(int *pCRC);
+void sub_100cdb50(int *pCRC);
+void sub_100cdb90(int *pCRC, const char *pBuffer, int len);
+
+// TARGET: CHotkeyWindow::sub_10183e90
+void CHotkeyWindow::sub_10183e90()
+{
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return;
+	CPlayerLocalHotkeys_10183e90 *pLocal = (CPlayerLocalHotkeys_10183e90 *)&pPlayer->m_Local;
+	int *pData = pLocal->m_iHotkeyData;
+	int *pTypes = pLocal->m_iHotkeyTypes;
+	int values[10];
+	int types[10];
+	memcpy(values, pData, sizeof(values));
+	memcpy(types, pTypes, sizeof(types));
+	for (int i = 0; i < 10; i++)
+	{
+		if (!m_Rows[i].m_pLabel)
+			continue;
+		char szLabel[0x40];
+		((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->GetText(szLabel, 0x40);
+		for (int j = 0; j < m_nItems; j++)
+		{
+			if (types[i] != m_Items[j].m_nType)
+				continue;
+			switch (types[i])
+			{
+			case 1:
+			{
+				int *pv = &values[i];
+				int hi = ((SPair_10183e90 *)pv)->hi - 1;
+				if ((*pv & 0xffff) == m_Items[j].m_nRecord)
+				{
+					((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->SetText(m_Items[j].m_szText);
+					if (hi >= 0)
+					{
+						sub_10183690(i, j);
+						((SPanelV_10183e90 *)m_Rows[i].m_pValue)->SetText(m_Records[m_Items[j].m_nFirst + hi].m_szName);
+					}
+				}
+				break;
+			}
+			case 2:
+			case 3:
+			{
+				((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->SetText(m_Items[j].m_szText);
+				if (m_Items[j].m_nCount)
+				{
+					for (int k = m_Items[j].m_nFirst; k < m_Items[j].m_nFirst + m_Items[j].m_nCount; k++)
+					{
+						const char *pszCommand = m_Records[k].m_szCommand;
+						int crc;
+						int len = strlen(pszCommand);
+						sub_100cdb40(&crc);
+						sub_100cdb90(&crc, pszCommand, len);
+						sub_100cdb50(&crc);
+						if (crc == values[i])
+						{
+							sub_10183690(i, j);
+							((SPanelV_10183e90 *)m_Rows[i].m_pValue)->SetText(m_Records[k].m_szName);
+						}
+					}
+				}
+				break;
+			}
+			case 0:
+			case 4:
+			case 5:
+			case 6:
+				((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->SetText(m_Items[j].m_szText);
+				break;
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10184360 size=0x70
 #include "CHud.h"
 #include "VHotkeysUI.h"
