@@ -4963,6 +4963,7 @@
 0x100b2aa0 func   ?_C_ThaumaturgyParticle_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_ThaumaturgyParticle_CreateObject
 0x100b2b00 func   ??_GC_ThaumaturgyParticle@@UAEPAXI@Z ??_GC_ThaumaturgyParticle@@UAEPAXI@Z
 0x100b2b80 func   ?ClientClassInit@@YAHPAUignored@DT_ThaumaturgyParticle@@@Z ClientClassInit
+0x100b2c40 func   ?vfunc120@C_ThaumaturgyParticle@@UAEXXZ C_ThaumaturgyParticle::vfunc120
 0x100b3030 func   ?vfunc16@C_FuncParticle@@UAEHXZ C_FuncParticle::vfunc16
 0x100b3040 func   ?vfunc15@C_FuncParticle@@UAEHXZ C_FuncParticle::vfunc15
 0x100b3050 func   ?sub_100b3050@@YAHXZ sub_100b3050
