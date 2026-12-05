@@ -11878,6 +11878,7 @@
 0x101c2cc0 func   ?sub_101c2cc0@UtlMem@@QAEXXZ UtlMem::sub_101c2cc0
 0x101c2cf0 func   ?Grow@?$CUtlMemory@VPHandle@vgui2@@@@QAEXH@Z CUtlMemory<vgui2::PHandle>::Grow
 0x101c2cf0 func   ?sub_101c2cf0@UtlMem@@QAEXH@Z UtlMem::sub_101c2cf0
+0x101c2d60 func   ?AddMultipleToTail@?$CUtlVector@HV?$CUtlMemory@H@@@@QAEHHPBH@Z CUtlVector<int,CUtlMemory<int> >::AddMultipleToTail
 0x101c2d60 func   ?sub_101c2d60@CUtlVector4@@QAEHHPBH@Z CUtlVector4::sub_101c2d60
 0x101c2df0 func   ??0FocusNavGroup@vgui2@@QAE@PAVPanel@1@@Z vgui2::FocusNavGroup::FocusNavGroup
 0x101c2e30 func   ?sub_101c2e30@CUnknown101c2e30@@QAEXXZ CUnknown101c2e30::sub_101c2e30
