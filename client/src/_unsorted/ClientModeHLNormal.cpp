@@ -172,6 +172,82 @@ bool ClientModeHLNormal::vfunc27()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100297c0 size=0x1b1
+#include "ClientModeHLNormal.h"
+#include "CHud.h"
+#include "CInput.h"
+#include "CHudElement.h"
+#include "CharEditPanel.h"
+#include "VCharWizardUI.h"
+#include "VBarterUI.h"
+#include "CVProfPanel.h"
+#include "VMapScreenUI.h"
+#include "VHotkeysUI.h"
+
+class ISurface_100297c0
+{
+public:
+#define D(n) virtual void d##n();
+	D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9)
+	D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
+	D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29)
+	D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
+	D(40) D(41) D(42) D(43) D(44) D(45) D(46) D(47) D(48) D(49)
+	D(50) D(51)
+#undef D
+	virtual void vfunc52(int);
+	virtual void d53();
+	virtual void d54();
+	virtual bool vfunc55();
+};
+int sub_101ac8d0();
+
+// TARGET: ClientModeHLNormal::vfunc32
+void ClientModeHLNormal::vfunc32(bool bFlag)
+{
+	bool bShow = false;
+	CharEditPanel *pCharEdit = (CharEditPanel *)gHUD.FindElement("CharEditPanel");
+	if (pCharEdit && (char)pCharEdit->vfunc22())
+		bShow = true;
+	VCharWizardUI *pWizard = (VCharWizardUI *)gHUD.FindElement("VCharWizardUI");
+	if (pWizard && (char)pWizard->vfunc22())
+		bShow = true;
+	VBarterUI *pBarter = (VBarterUI *)gHUD.FindElement("VBarterUI");
+	if (pBarter && (char)pBarter->vfunc22())
+		bShow = true;
+	CVProfPanel *pProf = (CVProfPanel *)gHUD.FindElement("CVProfPanel");
+	if (pProf && (char)pProf->vfunc22())
+		bShow = true;
+	VMapScreenUI *pMap = (VMapScreenUI *)gHUD.FindElement("VMapScreenUI");
+	if (pMap && (char)pMap->vfunc22())
+		bShow = true;
+	VHotkeysUI *pHotkeys = (VHotkeysUI *)gHUD.FindElement("VHotkeysUI");
+	if (pHotkeys && (char)pHotkeys->vfunc22())
+		bShow = true;
+	input->vfunc21(bShow);
+	if (bShow)
+	{
+		((vgui2::Panel *)&m_sub)->vfunc54(2);
+		((ISurface_100297c0 *)sub_101ac8d0())->vfunc52(2);
+	}
+	else
+	{
+		((vgui2::Panel *)&m_sub)->vfunc54(m_unk04);
+		if (bFlag)
+			((ISurface_100297c0 *)sub_101ac8d0())->vfunc52(m_unk04);
+	}
+	if (bFlag)
+	{
+		if (input->vfunc18())
+		{
+			((vgui2::Panel *)&m_sub)->vfunc54(((vgui2::Panel *)&m_sub)->vfunc55());
+			if (!((ISurface_100297c0 *)sub_101ac8d0())->vfunc55())
+				((ISurface_100297c0 *)sub_101ac8d0())->vfunc52(((vgui2::Panel *)&m_sub)->vfunc55());
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10029980 size=0x28
 #include "C_BasePlayer.h"
 #include "ClientModeHLNormal.h"
