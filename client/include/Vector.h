@@ -156,11 +156,13 @@ inline void VectorMA(const Vector &start, float scale, const Vector &direction, 
 	dest.z = start.z + scale * direction.z;
 }
 
-inline void VectorLerp(const Vector &src1, const Vector &src2, vec_t t, Vector &dest)
+inline void VectorLerp(const Vector& src1, const Vector& src2, vec_t t, Vector& dest )
 {
-	dest.x = src1.x + (src2.x - src1.x) * t;
-	dest.y = src1.y + (src2.y - src1.y) * t;
-	dest.z = src1.z + (src2.z - src1.z) * t;
+	CHECK_VALID(src1);
+	CHECK_VALID(src2);
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
 }
 
 __forceinline vec_t DotProduct(const Vector &a, const Vector &b)

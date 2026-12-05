@@ -63629,15 +63629,9 @@ void __cdecl sub_100907f0(BoneAccessor100907f0 *pBones, StudioHdr100907f0 *pHdr,
 // FUNCTION: 0x10090950 size=0x210
 #include "StudioHdr.h"
 #include "matrix3x4_t.h"
+#include "C_ServerRagdoll.h"	// CBoneAccessor
 
-struct BoneAccessorView
-{
-	void *m_pAnimating;
-	matrix3x4_t *m_pBones;
-
-};
-
-struct BlendBone	// 0x28 bytes
+struct BlendBone	// 0x28 bytes: one bone of the two-skeleton blend (C_BaseAnimating::BuildTransformations 0x1008fd00 fills these)
 {
 	float m_flSize;
 	Vector m_pos;
@@ -63650,17 +63644,8 @@ void sub_1010a140(const Quaternion &p, const Quaternion &q, float t, Quaternion 
 void sub_1010a540(const Quaternion &q, const Vector &pos, matrix3x4_t &matrix);
 void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);
 
-inline void VectorLerpSDK(const Vector& src1, const Vector& src2, vec_t t, Vector& dest )
-{
-	CHECK_VALID(src1);
-	CHECK_VALID(src2);
-	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
-	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
-	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
-}
-
-// TARGET: ?sub_10090950@@YAXPAUBoneAccessorView@@PAUStudioHdr@@MPAUBlendBone@@2@Z
-void sub_10090950(BoneAccessorView *pAcc, StudioHdr *pHdr, float t, BlendBone *pA, BlendBone *pB)
+// TARGET: ?sub_10090950@@YAXPAUCBoneAccessor@@PAUStudioHdr@@MPAUBlendBone@@2@Z
+void sub_10090950(CBoneAccessor *pAcc, StudioHdr *pHdr, float t, BlendBone *pA, BlendBone *pB)
 {
 	int i;
 	for (i = 0; i < pHdr->m_nBones; i++)
@@ -63670,7 +63655,7 @@ void sub_10090950(BoneAccessorView *pAcc, StudioHdr *pHdr, float t, BlendBone *p
 		if (pA[i].m_iOther >= 0)
 		{
 			BlendBone *b = &pB[pA[i].m_iOther];
-			VectorLerpSDK(pA[i].m_pos, b->m_pos, t, pos);
+			VectorLerp(pA[i].m_pos, b->m_pos, t, pos);
 			sub_1010a140(pA[i].m_quat, b->m_quat, t, q);
 		}
 		else
