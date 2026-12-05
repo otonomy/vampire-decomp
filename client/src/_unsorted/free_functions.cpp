@@ -125387,16 +125387,9 @@ int C_BaseEntity::sub_1011cac0(Vector &in, const Vector &normal, Vector &out, fl
 #include "Vector.h"
 #include "QAngle.h"
 
-struct FlyTraceEntry
-{
-	const char *name;
-	const void *file;
-	const void *line;
-};
-extern int *g_101e3128;
-extern FlyTraceEntry *g_101e3124;
-extern char g_102de300[];
+#include "ScopeTrace.h"
 
+extern ConVar g_104dfce0;	// sv_gravity
 extern Vector g_104d4970;
 extern QAngle g_104d5190;
 void sub_10108fd0(const float *start, float scale, const float *direction, float *dest);
@@ -125452,10 +125445,10 @@ struct CFlyEntView
 void C_BaseEntity::sub_1011cbd0(CGameTrace &trace, Vector &move)
 {
 	const char *ename = this ? "clientside entity" : "NULL CLIENT ENTITY";
-	g_101e3124[*g_101e3128].name = "CBaseEntity::PerformFlyCollisionResolution";
-	g_101e3124[*g_101e3128].file = ename;
-	g_101e3124[*g_101e3128].line = g_102de300;
-	(*g_101e3128)++;
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].name = "CBaseEntity::PerformFlyCollisionResolution";
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].entity = ename;
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].extra = g_102de300;
+	g_ScopeTraceStackDepth++;
 
 	int moveCollide = GetSolidFlags();
 	if (moveCollide >= 0 && moveCollide <= 1) {
@@ -125471,7 +125464,7 @@ void C_BaseEntity::sub_1011cbd0(CGameTrace &trace, Vector &move)
 		VectorAdd(FLY->m_vecVelocity, FLY->m_vecBaseVelocity, move);
 		float speed = DotProduct(move, move);
 		C_BaseEntity *pEntity = (C_BaseEntity *)trace.m_pEnt;
-		if (move.z < (g_104dfce4->vfunc1() ? 0.0f : g_104dfce4->m_fValue) * gpGlobals->frametime) {
+		if (move.z < g_104dfce0.GetFloat() * gpGlobals->frametime) {
 			if (!(pEntity->sub_100a2450() & 0x8002080)) {
 				sub_100a23f0(1);
 				vfunc103((int)pEntity);
@@ -125493,7 +125486,7 @@ void C_BaseEntity::sub_1011cbd0(CGameTrace &trace, Vector &move)
 			}
 		}
 	}
-	(*g_101e3128)--;
+	g_ScopeTraceStackDepth--;
 }
 // END FUNCTION
 
