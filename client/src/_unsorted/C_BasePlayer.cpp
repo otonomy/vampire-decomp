@@ -1232,6 +1232,129 @@ int C_BasePlayer::vfunc173()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a8070 size=0x3a3
+#define PCD_LPF_CTOR
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+#include "CHud.h"
+#include "ehandle.h"
+
+bool sub_1018c770();
+bool sub_10170bf0();
+void sub_10186e20(C_BasePlayer *pPlayer, int n);
+
+struct CView { int slot; int pos; int GetSlot() { return slot; } int GetPos() { return pos; } char sub_100a8dc0(); void sub_100a5290(int); };
+struct CUnk100aa4a0 { void sub_100aa4a0(void *p); };
+struct CUnknown101a79f0 { void sub_101a79f0(); };
+struct HudSelView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual bool IsActive();	// 10
+	virtual void SetActive(int);	// 11
+};
+struct NetView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8();
+	virtual int entindex();	// 9
+};
+struct PlayerSelView
+{
+	char pad0[0x1614];
+	CView m_sel[2];	// 0x1614
+	int m_iSel;	// 0x1624
+	CView *GetSel() { return &m_sel[m_iSel]; }
+	void *sub_100a9190(int slot, int pos);
+};
+#define SELF ((PlayerSelView *)this)
+
+void C_BasePlayer::vfunc161()
+{
+	if (sub_1018c770())
+		return;
+	if (sub_10170bf0())
+		return;
+	HudSelView *pHud = (HudSelView *)gHUD.sub_100f0ed0("CHudWeaponSelection");
+	if (!pHud->IsActive())
+	{
+		sub_100aa720();
+		return;
+	}
+	CLocalPlayerFilter filter;
+	enginesound->EmitSound(filter, entindex(), 3, "player/UI/SelectionFrame.wav", 0.5f, 0, 0, 100, 0, 0, 1, 0);
+	if (SELF->GetSel()->GetSlot() == 0)
+	{
+		((CUnk100aa4a0 *)this)->sub_100aa4a0(SELF->sub_100a9190(0, SELF->GetSel()->GetPos() + 1));
+		if (!SELF->GetSel()->sub_100a8dc0())
+		{
+			pHud->SetActive(1);
+			return;
+		}
+	}
+	else if (SELF->GetSel()->GetSlot() == 7)
+	{
+		((CUnk100aa4a0 *)this)->sub_100aa4a0(SELF->sub_100a9190(SELF->GetSel()->GetSlot(), SELF->GetSel()->GetPos() + 1));
+		if (!SELF->GetSel()->sub_100a8dc0())
+		{
+			pHud->SetActive(1);
+			return;
+		}
+	}
+	else if (SELF->GetSel()->sub_100a8dc0())
+	{
+		if (!vfunc167())
+		{
+			if (vfunc171())
+			{
+				if (((C_BaseCombatWeapon *)vfunc171())->vfunc176())
+					vfunc168((int)vfunc171());
+				else
+					vfunc168((int)vfunc192());
+			}
+			else
+				vfunc168((int)vfunc192());
+		}
+		int iCur = 0;
+		int iPos = 0;
+		if (vfunc167())
+		{
+			if (!pHud->IsActive())
+			{
+				pHud->SetActive(1);
+				sub_10186e20(this, 0);
+				((CUnknown101a79f0 *)pHud)->sub_101a79f0();
+				return;
+			}
+			iCur = vfunc167()->vfunc220();
+			iPos = vfunc167()->vfunc221() + 1;
+		}
+		for (; iPos < 7; iPos++)
+		{
+			C_BaseCombatWeapon *w = vfunc166(iCur, iPos, 0);
+			if (w && w->vfunc176())
+			{
+				pHud->SetActive(1);
+				vfunc168((int)w);
+				sub_10186e20(this, 0);
+				return;
+			}
+		}
+		SELF->GetSel()->sub_100a5290(0);
+		vfunc168((int)vfunc165(SELF->GetSel()->GetSlot() - 1, 0));
+		if (((CBaseHandle *)((char *)this + 0x1a08))->Get())
+		{
+			sub_10186e20(this, 0);
+			pHud->SetActive(1);
+		}
+		else
+			pHud->SetActive(0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a87e0 size=0x2a
 #include "C_BasePlayer.h"
 namespace lifted {
