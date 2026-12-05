@@ -42,6 +42,47 @@ CFrenzyBar::~CFrenzyBar()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10050ba0 size=0xdd
+#include "CFrenzyBar.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+
+extern int g_103ede98;
+
+struct CPlayerV
+{
+	bool sub_100a5a80();
+};
+
+// TARGET: CFrenzyBar::sub_10050ba0
+void CFrenzyBar::sub_10050ba0(int level, bool b)
+{
+	bool bValid = false;
+	CPlayerV *pPlayer = (CPlayerV *)C_BasePlayer::GetLocalPlayer();
+	if (pPlayer && pPlayer->sub_100a5a80())
+	{
+		m_unk19c = engine->Time(0) - 0.1;
+		level = 0;
+	}
+	if (level < 11 && level > 0)
+	{
+		m_unk198 = level * 100 / 11;
+		bValid = true;
+	}
+	else
+	{
+		m_unk198 = 0;
+		vfunc5_hud(false);
+	}
+	if (bValid && b)
+	{
+		vfunc5_hud(true);
+		m_unk19c = engine->Time(0) + 3.0;
+	}
+	g_103ede98 = m_unk198;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10050c80 size=0x23
 #include "CFrenzyBar.h"
 bool sub_10163bf0();
