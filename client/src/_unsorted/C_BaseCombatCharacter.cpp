@@ -214,6 +214,54 @@ other:
 }
 // END FUNCTION
 
+// FUNCTION: 0x10099e20 size=0x1e1
+#include "C_BaseCombatCharacter.h"
+#include "ehandle.h"
+#include <math.h>
+extern "C" double floor(double);
+struct PoseDesc1008fa70 { int a, b; int flags; };
+int sub_1008d930(int, int);
+struct AnimBase1008fa70 { float sub_1008fa70(int, int, float *, float, float); };
+
+// TARGET: C_BaseCombatCharacter::vfunc121
+float C_BaseCombatCharacter::vfunc121(int a1, int iSequence, float *poseParameter, float cycle, float a5)
+{
+	C_BaseEntity *pOwner = (C_BaseEntity *)((CBaseHandle *)((char *)this + 0x109c))->Get();
+	if (pOwner)
+	{
+		C_BaseAnimating *pAnim = *(C_BaseAnimating **)((char *)pOwner + 0x3f0);
+		if (pAnim && iSequence == *(int *)((char *)this + 0x63c))
+		{
+			float flTime = pAnim->vfunc122();
+			int hdr = pAnim->sub_1008f900(-1);
+			float pose[24];
+			for (int i = 0; i < 24; i++)
+			{
+				if (!sub_1008d930(hdr, i))
+					break;
+				pose[i] = pAnim->vfunc129(i, *(float *)((char *)pAnim + 0x574 + i * 4), *(float *)((char *)pAnim + 0x5d4 + i * 4), flTime);
+			}
+			float newCycle = pAnim->vfunc121(*(int *)((char *)pAnim + 0x648), *(int *)((char *)pAnim + 0x63c), pose, *(float *)((char *)pAnim + 0x640), flTime * 0.1);
+			float a = sub_10095910(iSequence, poseParameter);
+			float b = pAnim->sub_10095910(*(int *)((char *)pAnim + 0x63c), pose);
+			if ((float)fabs(a - b) <= 1e-7f)
+				return newCycle;
+			if (a > 0.0f && b > 0.0f)
+			{
+				PoseDesc1008fa70 *p = sub_10096830(iSequence);
+				bool bLooping = p && (p->flags & 1);
+				if (bLooping)
+				{
+					float x = b / a * newCycle;
+					x -= floor(x);
+				}
+			}
+		}
+	}
+	return ((AnimBase1008fa70 *)this)->sub_1008fa70(a1, iSequence, poseParameter, cycle, a5);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009a010 size=0x29f
 #include "C_BaseCombatCharacter.h"
 #include "C_BaseAnimatingOverlay.h"
