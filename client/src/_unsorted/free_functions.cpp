@@ -99619,6 +99619,291 @@ void __stdcall sub_100e3b10(float *p, int i, int j, int k, float a, float b, flo
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e3b40 size=0x3c3
+#include "engineclient.h"
+#include "FX_Cube.h"
+
+#define Assert(_exp) ((void)0)
+inline bool IsFinite_e3b40(float f) { return ((*reinterpret_cast<unsigned long const *>(&f) & 0x7F800000) != 0x7F800000); }
+#define IsFinite IsFinite_e3b40
+
+inline unsigned char FastFToC(float c)
+{
+	volatile float dc;
+	dc = c * 255.0f + (float)(1 << 23);
+	return *(unsigned char *)&dc;
+}
+
+enum MaterialPrimitiveType_t
+{
+	MATERIAL_POINTS			= 0x0,
+	MATERIAL_LINES,
+	MATERIAL_TRIANGLES,
+	MATERIAL_TRIANGLE_STRIP,
+	MATERIAL_LINE_STRIP,
+	MATERIAL_LINE_LOOP,
+	MATERIAL_POLYGON,
+	MATERIAL_QUADS,
+	MATERIAL_HETEROGENOUS
+};
+
+struct MeshDesc_100e3b40
+{
+	int m_VertexSize_Position;
+	int m_VertexSize_BoneWeight;
+	int m_VertexSize_BoneMatrixIndex;
+	int m_VertexSize_Normal;
+	int m_VertexSize_Color;
+	int m_VertexSize_Specular;
+	int m_VertexSize_TexCoord[4];
+	int m_VertexSize_TangentS;
+	int m_VertexSize_TangentT;
+	int m_VertexSize_TangentSxT;
+	int m_VertexSize_UserData;
+	int m_ActualVertexSize;
+	int m_FirstVertex;
+	int m_NumBoneWeights;
+	float *m_pPosition;
+	float *m_pBoneWeight;
+	unsigned char *m_pBoneMatrixIndex;
+	float *m_pNormal;
+	unsigned char *m_pColor;
+	unsigned char *m_pSpecular;
+	float *m_pTexCoord[4];
+	float *m_pTangentS;
+	float *m_pTangentT;
+	float *m_pTangentSxT;
+	float *m_pUserData;
+	unsigned short *m_pIndices;
+};
+
+struct IMesh_100e3b40
+{
+	virtual void LockMesh(int numVerts, int numIndices, MeshDesc_100e3b40 &desc) = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual void v6() = 0;
+	virtual void v7() = 0;
+	virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void SetPrimitiveType(MaterialPrimitiveType_t type) = 0;
+	virtual void v11() = 0;
+	virtual void Draw(int firstIndex = -1, int numIndices = 0) = 0;
+};
+
+inline void IncrementFloatPointer_100e3b40(float *&pBufferPointer, int vertexSize)
+{
+	pBufferPointer = (float *)((unsigned char *)pBufferPointer + vertexSize);
+}
+
+class MeshBuilderL_e3b40 : private MeshDesc_100e3b40
+{
+public:
+	inline MeshBuilderL_e3b40()
+		: m_pMesh(0), m_NumIndices(0), m_NumVertices(0),
+		  m_CurrentVertex(0), m_CurrentIndex(0), m_MaxVertices(0),
+		  m_MaxIndices(0), m_GenerateIndices(false)
+	{
+	}
+
+	inline void sub_10041b10(IMesh_100e3b40 *pMesh, MaterialPrimitiveType_t type, int numPrimitives)
+	{
+		Assert(pMesh && (!m_pMesh));
+		m_pMesh = pMesh;
+		m_bModify = false;
+
+		Assert( type != MATERIAL_HETEROGENOUS );
+
+		sub_100421f0(type, numPrimitives);
+		m_NumIndices = 0; m_NumVertices = 0;
+		m_GenerateIndices = true;
+		m_Type = type;
+		if ((type == MATERIAL_QUADS) || (type == MATERIAL_POLYGON))
+			m_pMesh->SetPrimitiveType( MATERIAL_TRIANGLES );
+		else if ((type == MATERIAL_LINE_STRIP) || (type == MATERIAL_LINE_LOOP))
+			m_pMesh->SetPrimitiveType( MATERIAL_LINES );
+		else
+			m_pMesh->SetPrimitiveType(type);
+		m_pMesh->LockMesh(m_MaxVertices, m_MaxIndices, *this);
+		sub_100422e0();
+	}
+
+	inline void sub_100421f0(MaterialPrimitiveType_t type, int numPrimitives)
+	{
+		switch (type)
+		{
+		case MATERIAL_POINTS: m_MaxVertices = m_MaxIndices = numPrimitives; break;
+		case MATERIAL_LINES: m_MaxVertices = m_MaxIndices = numPrimitives * 2; break;
+		case MATERIAL_LINE_STRIP: m_MaxVertices = numPrimitives + 1; m_MaxIndices = numPrimitives * 2; break;
+		case MATERIAL_LINE_LOOP: m_MaxVertices = numPrimitives; m_MaxIndices = numPrimitives * 2; break;
+		case MATERIAL_TRIANGLES: m_MaxVertices = m_MaxIndices = numPrimitives * 3; break;
+		case MATERIAL_TRIANGLE_STRIP: m_MaxVertices = m_MaxIndices = numPrimitives + 2; break;
+		case MATERIAL_QUADS: m_MaxVertices = numPrimitives * 4; m_MaxIndices = numPrimitives * 6; break;
+		case MATERIAL_POLYGON: m_MaxVertices = numPrimitives; m_MaxIndices = (numPrimitives - 2) * 3; break;
+		default: break;
+		}
+	}
+	inline void sub_100422e0()
+	{
+		m_CurrentVertex = 0;
+		m_CurrentIndex = 0;
+		m_pCurrPosition = m_pPosition;
+		m_pCurrNormal = m_pNormal;
+		m_pCurrTexCoord[0] = m_pTexCoord[0];
+		m_pCurrTexCoord[1] = m_pTexCoord[1];
+		m_pCurrTexCoord[2] = m_pTexCoord[2];
+		m_pCurrTexCoord[3] = m_pTexCoord[3];
+		m_pCurrColor = m_pColor;
+	}
+	void sub_10041c90(bool spewData = false, bool bDraw = false);
+
+	inline void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+	{
+		pBufferPointer = reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(pBufferPointer) + vertexSize);
+	}
+
+	inline void sub_100319d0(float x, float y, float z)
+	{
+		Assert(m_pPosition && m_pCurrPosition);
+		Assert(IsFinite(x) && IsFinite(y) && IsFinite(z));
+		float *pDst = m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+
+	inline void sub_10041e00(const float *v)
+	{
+		Assert(v);
+		Assert(m_pPosition && m_pCurrPosition);
+		float *pDst = m_pCurrPosition;
+		*pDst++ = *v++;
+		*pDst++ = *v++;
+		*pDst = *v;
+	}
+
+	inline void sub_10031a20(int stage, float s, float t)
+	{
+		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+		float *pDst = m_pCurrTexCoord[stage];
+		*pDst++ = s;
+		*pDst = t;
+	}
+
+	inline void sub_10059af0(const float *rgb)
+	{
+		Assert(rgb);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgb[0]) && IsFinite(rgb[1]) && IsFinite(rgb[2]));
+		Assert((rgb[0] >= 0.0) && (rgb[1] >= 0.0) && (rgb[2] >= 0.0));
+		Assert((rgb[0] <= 1.0) && (rgb[1] <= 1.0) && (rgb[2] <= 1.0));
+		int col = (FastFToC(rgb[2])) | (FastFToC(rgb[1]) << 8) | (FastFToC(rgb[0]) << 16) | 0xFF000000;
+		*(int *)m_pCurrColor = col;
+	}
+
+	inline void sub_100428d0(const float *rgba)
+	{
+		Assert(rgba);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgba[0]) && IsFinite(rgba[1]) && IsFinite(rgba[2]) && IsFinite(rgba[3]));
+		Assert((rgba[0] >= 0.0) && (rgba[1] >= 0.0) && (rgba[2] >= 0.0) && (rgba[3] >= 0.0));
+		Assert((rgba[0] <= 1.0) && (rgba[1] <= 1.0) && (rgba[2] <= 1.0) && (rgba[3] <= 1.0));
+		int col = (FastFToC(rgba[2]) | ((FastFToC(rgba[1]) << 8) | (FastFToC(rgba[0]) << 16))) | (FastFToC(rgba[3]) << 24);
+		*(int *)m_pCurrColor = col;
+	}
+
+	inline void sub_10005230()
+	{
+		if (++m_CurrentVertex > m_NumVertices)
+			m_NumVertices = m_CurrentVertex;
+		IncrementFloatPointer(m_pCurrPosition, m_VertexSize_Position);
+		IncrementFloatPointer(m_pCurrNormal, m_VertexSize_Normal);
+		IncrementFloatPointer(m_pCurrTexCoord[0], m_VertexSize_TexCoord[0]);
+		IncrementFloatPointer(m_pCurrTexCoord[1], m_VertexSize_TexCoord[1]);
+		IncrementFloatPointer(m_pCurrTexCoord[2], m_VertexSize_TexCoord[2]);
+		IncrementFloatPointer(m_pCurrTexCoord[3], m_VertexSize_TexCoord[3]);
+		m_pCurrColor += m_VertexSize_Color;
+	}
+
+private:
+	IMesh_100e3b40 *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertices;
+	int m_MaxIndices;
+	int m_NumVertices;
+	int m_NumIndices;
+	mutable int m_CurrentVertex;
+	mutable int m_CurrentIndex;
+	MaterialPrimitiveType_t m_Type;
+	bool m_GenerateIndices;
+	mutable float *m_pCurrPosition;
+	mutable float *m_pCurrNormal;
+	mutable float *m_pCurrTexCoord[4];
+	mutable unsigned char *m_pCurrColor;
+};
+
+inline void FX_Cube::sub_100e3b40(int dim1, int dim2, int fixedDim, float minX, float minY, float maxX, float maxY, float fixedDimVal, bool bFlip, float shade)
+{
+	Vector v;
+	Vector color;
+	VectorScale(m_vecColor, shade, color);
+
+	IMesh_100e3b40 *pMesh = (IMesh_100e3b40 *)materials->GetDynamicMesh(true, 0, 0, 0);
+
+	MeshBuilderL_e3b40 builder;
+	builder.sub_10041b10(pMesh, MATERIAL_TRIANGLE_STRIP, 2);
+
+		SetupVec(v, dim1, dim2, fixedDim, minX, maxY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+		SetupVec(v, dim1, dim2, fixedDim, bFlip ? maxX : minX, bFlip ? maxY : minY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+		SetupVec(v, dim1, dim2, fixedDim, bFlip ? minX : maxX, bFlip ? minY : maxY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+		SetupVec(v, dim1, dim2, fixedDim, maxX, minY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+	builder.sub_10041c90(false, false);
+	pMesh->Draw();
+}
+
+// TARGET: FX_Cube::sub_100e3b40
+void FX_Cube::vfunc1(double frametime)
+{
+	// Draw it.
+	materials->Bind( m_pMaterial, 0 );
+
+	Vector vLightDir(-1,-2,-3);
+	VectorNormalize( vLightDir );
+
+	sub_100e3b40(1, 2, 0, m_vecMins[1], m_vecMins[2], m_vecMaxs[1], m_vecMaxs[2], m_vecMins[0], false,  vLightDir.x * 0.5f + 0.5f);
+	sub_100e3b40(1, 2, 0, m_vecMins[1], m_vecMins[2], m_vecMaxs[1], m_vecMaxs[2], m_vecMaxs[0], true, -vLightDir.x * 0.5f + 0.5f);
+
+	sub_100e3b40(0, 2, 1, m_vecMins[0], m_vecMins[2], m_vecMaxs[0], m_vecMaxs[2], m_vecMins[1], true,   vLightDir.y * 0.5f + 0.5f);
+	sub_100e3b40(0, 2, 1, m_vecMins[0], m_vecMins[2], m_vecMaxs[0], m_vecMaxs[2], m_vecMaxs[1], false, -vLightDir.y * 0.5f + 0.5f);
+
+	sub_100e3b40(0, 1, 2, m_vecMins[0], m_vecMins[1], m_vecMaxs[0], m_vecMaxs[1], m_vecMins[2], false,  vLightDir.z * 0.5f + 0.5f);
+	sub_100e3b40(0, 1, 2, m_vecMins[0], m_vecMins[1], m_vecMaxs[0], m_vecMaxs[1], m_vecMaxs[2], true, -vLightDir.z * 0.5f + 0.5f);
+
+	// Decrease lifetime.
+	m_flUnk30 -= frametime;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e3f70 size=0x99
 #include "Vector.h"
 

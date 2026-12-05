@@ -6316,6 +6316,7 @@
 0x100e36a0 func   ?vfunc1@FX_Cube@@UAEXN@Z FX_Cube::vfunc1
 0x100e3b10 func   ?SetupVec@FX_Cube@@QAEXAAVVector@@HHHMMM@Z FX_Cube::SetupVec
 0x100e3b10 func   ?sub_100e3b10@@YGXPAMHHHMMM@Z sub_100e3b10
+0x100e3b40 func   ?sub_100e3b40@FX_Cube@@QAEXHHHMMMMM_NM@Z FX_Cube::sub_100e3b40
 0x100e3f10 func   ?vfunc3@FX_Cube@@UAE_NXZ FX_Cube::vfunc3
 0x100e3f30 func   ??_GFX_Cube@@UAEPAXI@Z ??_GFX_Cube@@UAEPAXI@Z
 0x100e3f70 func   ?sub_100e3f70@@YAXPAVVector@@M0HPAX@Z sub_100e3f70
