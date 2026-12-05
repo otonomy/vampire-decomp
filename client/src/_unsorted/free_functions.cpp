@@ -63626,6 +63626,86 @@ void __cdecl sub_100907f0(BoneAccessor100907f0 *pBones, StudioHdr100907f0 *pHdr,
 }
 // END FUNCTION
 
+// FUNCTION: 0x10090950 size=0x210
+#include "StudioHdr.h"
+#include "matrix3x4_t.h"
+
+struct BoneAccessorView
+{
+	void *m_pAnimating;
+	matrix3x4_t *m_pBones;
+
+};
+
+struct BlendBone	// 0x28 bytes
+{
+	float m_flSize;
+	Vector m_pos;
+	Quaternion m_quat;
+	float m_flWeight;
+	int m_iOther;
+};
+
+void sub_1010a140(const Quaternion &p, const Quaternion &q, float t, Quaternion &qt);
+void sub_1010a540(const Quaternion &q, const Vector &pos, matrix3x4_t &matrix);
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);
+
+inline void VectorLerpSDK(const Vector& src1, const Vector& src2, vec_t t, Vector& dest )
+{
+	CHECK_VALID(src1);
+	CHECK_VALID(src2);
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+
+// TARGET: ?sub_10090950@@YAXPAUBoneAccessorView@@PAUStudioHdr@@MPAUBlendBone@@2@Z
+void sub_10090950(BoneAccessorView *pAcc, StudioHdr *pHdr, float t, BlendBone *pA, BlendBone *pB)
+{
+	int i;
+	for (i = 0; i < pHdr->m_nBones; i++)
+	{
+		Vector pos;
+		Quaternion q;
+		if (pA[i].m_iOther >= 0)
+		{
+			BlendBone *b = &pB[pA[i].m_iOther];
+			VectorLerpSDK(pA[i].m_pos, b->m_pos, t, pos);
+			sub_1010a140(pA[i].m_quat, b->m_quat, t, q);
+		}
+		else
+		{
+			pos = pA[i].m_pos;
+			q = pA[i].m_quat;
+		}
+		int parent = pHdr->Bone(i)->m_iParent;
+		if (parent < 0)
+		{
+			sub_1010a540(q, pos, pAcc->m_pBones[i]);
+		}
+		else
+		{
+			matrix3x4_t tmp;
+			sub_1010a540(q, pos, tmp);
+			sub_10108a50(pAcc->m_pBones[parent], tmp, pAcc->m_pBones[i]);
+		}
+	}
+	for (i = 0; i < pHdr->m_nBones; i++)
+	{
+		float s = pA[i].m_flWeight;
+		pAcc->m_pBones[i].m_flMatVal[0][0] *= s;
+		pAcc->m_pBones[i].m_flMatVal[0][1] *= s;
+		pAcc->m_pBones[i].m_flMatVal[0][2] *= s;
+		pAcc->m_pBones[i].m_flMatVal[1][0] *= s;
+		pAcc->m_pBones[i].m_flMatVal[1][1] *= s;
+		pAcc->m_pBones[i].m_flMatVal[1][2] *= s;
+		pAcc->m_pBones[i].m_flMatVal[2][0] *= s;
+		pAcc->m_pBones[i].m_flMatVal[2][1] *= s;
+		pAcc->m_pBones[i].m_flMatVal[2][2] *= s;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10090b70 size=0x1b6
 #include "C_BaseAnimating.h"
 #include "CGlobalVarsBase.h"
