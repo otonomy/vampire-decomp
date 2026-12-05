@@ -1,6 +1,35 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x101c0ef0 size=0x1a8
+#include "vgui2__BuildGroup.h"
+
+// TARGET: vgui2::BuildGroup::BuildGroup
+vgui2::BuildGroup::BuildGroup(vgui2::Panel *parentPanel, vgui2::Panel *contextPanel)
+{
+	m_bEnabled = false;
+	m_unk8 = 1;
+	m_unkc = 1;
+	m_n10 = 7;
+	m_n14 = 8;
+	m_n18 = 9;
+	m_unk1c = 10;
+	m_n20 = 11;
+	m_unk3c = 0;
+	m_bDragging = false;
+	m_unk54 = 0;
+	m_unk58 = 0;
+	m_unk60 = (int)parentPanel;
+	for (int i = 0; i < 4; ++i)
+		m_RulerNumber[i] = 0;
+	vfunc8((int)contextPanel);
+	m_Controls = 0;
+	m_DeltaX = 0;
+	m_DeltaX = 0;
+	m_bShowRulers = false;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c10a0 size=0x101
 #include "vgui2__BuildGroup.h"
 #include "vgui2__Panel.h"
