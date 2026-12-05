@@ -17641,6 +17641,47 @@ void CUnknown10027860::sub_10027860(int updateType)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10027990 size=0xc6
+#include "C_WeaponRanged_FlameThrower.h"
+#include "Vector.h"
+#include "engineclient.h"
+// the flame particle record (0x3c bytes, same as sub_10029eb0's): state, age, pos, vel, hit entity, hit normal, surface
+struct FlameHit
+{
+	int state;		// 0x00
+	float age;		// 0x04
+	Vector pos;		// 0x08
+	Vector vel;		// 0x14
+	int m20, m24;
+	void *pEnt;		// 0x28
+	Vector normal;		// 0x2c
+	int surfaceProps;	// 0x38
+};
+struct FlameSurfaceData
+{
+	char m_pad[0x70];
+	unsigned short material;	// 0x70
+};
+bool sub_100b41d0(Vector origin, const char *name, Vector fwd, Vector up, float f1, float f2, float f3, int i);
+void C_WeaponRanged_FlameThrower::sub_10027990(FlameHit *p)
+{
+	const Vector &vecNormal = p->normal;
+	const char *pszName = "flamethrower_hit_none-emitter";
+	FlameSurfaceData *pData = (FlameSurfaceData *)physprops->vfunc5(p->surfaceProps);
+	switch (pData->material)
+	{
+	case 0x50:
+	case 0x57:
+		pszName = "flamethrower_hit_flame-emitter";
+		break;
+	case 0x53:
+		pszName = "flamethrower_hit_steam-emitter";
+		break;
+	}
+	sub_100b41d0(p->pos, pszName, vecNormal, Vector(0, 0, 1.0f), 1.0f, 1.0f, 1.0f, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10027a60 size=0x187
 #include "engineclient.h"
 
