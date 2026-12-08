@@ -4776,6 +4776,7 @@
 0x100a8030 func   ?vfunc171@C_BasePlayer@@UAEHXZ C_BasePlayer::vfunc171
 0x100a8040 func   ?vfunc173@C_BasePlayer@@UAEHXZ C_BasePlayer::vfunc173
 0x100a8070 func   ?vfunc161@C_BasePlayer@@UAEXXZ C_BasePlayer::vfunc161
+0x100a8420 func   ?vfunc162@C_BasePlayer@@UAEXXZ C_BasePlayer::vfunc162
 0x100a87e0 func   ?vfunc168@C_BasePlayer@@UAEXH@Z C_BasePlayer::vfunc168
 0x100a8810 func   ?vfunc169@C_BasePlayer@@UAEXH@Z C_BasePlayer::vfunc169
 0x100a8840 func   ?vfunc164@C_BasePlayer@@UAEPAVC_BaseCombatWeapon@@H@Z C_BasePlayer::vfunc164
