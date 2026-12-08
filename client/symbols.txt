@@ -2903,6 +2903,7 @@
 0x10045ee0 func   ??_GCTrailParticles@@UAEPAXI@Z ??_GCTrailParticles@@UAEPAXI@Z
 0x10045f00 func   ?vfunc13@CTrailParticles@@UAEXHHHHHHHH@Z CTrailParticles::vfunc13
 0x10045f40 func   ?vfunc3@CTrailParticles@@QAE_NPAUTrailParticle@@PAUParticleDraw@@AAM@Z CTrailParticles::vfunc3
+0x10046170 func   ?sub_10046170@@YAXABVVector@@HHPBV1@@Z sub_10046170
 0x100468f0 func   ?sub_100468f0@@YAXAAVVector@@0@Z sub_100468f0
 0x10046b50 func   ?sub_10046b50@@YAXABVVector@@0@Z sub_10046b50
 0x10046fb0 func   ?FX_EnergySplash@@YAXABVVector@@0_N@Z FX_EnergySplash
