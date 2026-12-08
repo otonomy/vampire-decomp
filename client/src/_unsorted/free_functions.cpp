@@ -21568,6 +21568,217 @@ void CUnknown1002fed0::sub_1002fed0(float fTimeDelta)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10030380 size=0x40e
+#include "C_BaseEntity.h"
+#include "Vector.h"
+#include "VMatrix.h"
+
+struct ParticleDraw;
+void sub_10004e80(ParticleDraw *pDraw, const Vector &pos, const Vector &color, float alpha, float size, const unsigned char *pMinMax, float f);
+
+struct ParticleDraw
+{
+	int m_unk0;
+	int m_unk4;
+	float m_flTimeDelta;	// 0x08
+	float GetTimeDelta() const { return m_flTimeDelta; }
+};
+
+struct Particle
+{
+	Particle *m_pPrev, *m_pNext;
+	void *m_pSubTexture;
+	Vector m_Pos;	// 0x0c
+};
+
+struct SmokeStackParticle : public Particle
+{
+	Vector m_Velocity;	// 0x18
+	Vector m_vAccel;	// 0x24
+	float m_Lifetime;	// 0x30
+};
+
+__forceinline float DistToSqr03(const Vector &a, const Vector &vOther)
+{
+	Vector delta;
+
+	delta.x = a.x - vOther.x;
+	delta.y = a.y - vOther.y;
+	delta.z = a.z - vOther.z;
+
+	return (delta.x*delta.x + delta.y*delta.y + delta.z*delta.z);
+}
+
+struct SmokeStackLight
+{
+	Vector m_vPos;
+	Vector m_vColor;
+	float m_flIntensity;
+};
+
+struct SmokeStackLightSet	// at +0x46c of C_SmokeStack
+{
+	SmokeStackLight m_Lights[3];	// 0x00
+	int m_unk54;
+	unsigned char m_MinMax[4];	// 0x58
+	bool m_bNoThirdLight;	// 0x5c
+	char m_pad5d[3];
+	float m_f60;	// 0x60
+
+	void sub_10005410(Vector *pColor);	// ClampColor
+
+	void AddLightColor(Vector const *pPos, Vector const *pLightPos, Vector const *pLightColor, float flLightIntensity, Vector *pOutColor)
+	{
+		if (flLightIntensity)
+		{
+			float fDist = DistToSqr03(*pPos, *pLightPos);
+			float fAmt;
+			if (fDist > 0.0001f)
+				fAmt = 255.0f / fDist * flLightIntensity;
+			else
+				fAmt = 1000.f;
+
+			if (fAmt > 255.4f)
+				fAmt = 255.4f;
+			*pOutColor += pLightColor->sub_10004d80(fAmt);
+		}
+	}
+
+	inline void RenderParticle_AddColor(ParticleDraw *pDraw, const Vector &vOriginalPos, const Vector &vTransformedPos, float flAlpha, float flParticleSize, const Vector &vInColor);
+};
+
+inline void SmokeStackLightSet::RenderParticle_AddColor(ParticleDraw *pDraw, const Vector &vOriginalPos, const Vector &vTransformedPos, float flAlpha, float flParticleSize, const Vector &vInColor)
+{
+	Vector vColor = vInColor;
+	for (int i = 0; i < 2; i++)
+	{
+		AddLightColor(&vOriginalPos, &m_Lights[i].m_vPos, &m_Lights[i].m_vColor, m_Lights[i].m_flIntensity, &vColor);
+	}
+
+	if (!m_bNoThirdLight)
+	{
+		SmokeStackLight *pDirLight = &m_Lights[2];
+		AddLightColor(&vOriginalPos, &pDirLight->m_vPos, &pDirLight->m_vColor, pDirLight->m_flIntensity, &vColor);
+	}
+
+	sub_10005410(&vColor);
+
+	sub_10004e80(pDraw, vTransformedPos, vColor, flAlpha, flParticleSize, m_MinMax, m_f60);
+}
+
+struct ParticleMgrView
+{
+	char m_pad[0x16c];
+	VMatrix m_mModelView;	// 0x16c
+	const VMatrix &GetModelView() const { return m_mModelView; }
+};
+
+extern float g_104d4070[256];
+void sub_10004e80(ParticleDraw *pDraw, const Vector &pos, const Vector &color, float alpha, float size, const unsigned char *pMinMax, float f);
+
+inline void TransformParticleSS(const VMatrix &vMat, const Vector &vIn, Vector &vOut)
+{
+	vOut.x = vMat.m[0][0]*vIn.x + vMat.m[0][1]*vIn.y + vMat.m[0][2]*vIn.z + vMat.m[0][3];
+	vOut.y = vMat.m[1][0]*vIn.x + vMat.m[1][1]*vIn.y + vMat.m[1][2]*vIn.z + vMat.m[1][3];
+	vOut.z = vMat.m[2][0]*vIn.x + vMat.m[2][1]*vIn.y + vMat.m[2][2]*vIn.z + vMat.m[2][3];
+}
+
+inline float Lerp(float t, float a, float b)
+{
+	return a + (b - a) * t;
+}
+
+#include "C_BaseParticleEntity.h"
+struct SmokePEBase	// the IParticleEffect part (+0x410): SimulateAndRender (0x10030380) is one of its slots
+{
+	virtual bool sub_10030380(Particle *pParticle, ParticleDraw *pDraw, float &sortKey) = 0;
+};
+class C_SmokeStackS : public C_BaseEntityPadPE, public SmokePEBase
+{
+public:
+	char m_pad414[0x46c - 0x414];
+	SmokeStackLightSet m_Lights;	// 0x46c
+	char m_pad4d0[0x4d8 - 0x4d0];
+	float m_StartSize;	// 0x4d8
+	float m_EndSize;	// 0x4dc
+	char m_pad4e0[0x548 - 0x4e0];
+	Vector m_vBaseColor;	// 0x548
+	char m_pad554[0x564 - 0x554];
+	float m_flTwistMat[2][2];	// 0x564
+	int m_bTwist;	// 0x574
+	float m_flRenderAlpha;	// 0x578
+	float m_InvLifetime;	// 0x57c
+	ParticleMgrView *m_pParticleMgr;	// 0x580
+
+	virtual bool sub_10030380(Particle *pParticle, ParticleDraw *pDraw, float &sortKey);
+};
+
+#define SIN_TABLE_SIZE	256
+#define FTOIBIAS	12582912.f
+
+// mathlib.h's TableCos (2003 SDK: a union ftmp, table index = argument * constant + constant) with the argument in
+// turns: VtMB passes the particle's lifetime fraction, cos(2 pi t - pi) -> index 256 t - 64.
+inline float TableCos01( float t )
+{
+	union
+	{
+		int i;
+		float f;
+	} ftmp;
+
+	ftmp.f = t * ( float )SIN_TABLE_SIZE + ( FTOIBIAS - ( SIN_TABLE_SIZE / 4 ) );
+	return g_104d4070[ ftmp.i & ( SIN_TABLE_SIZE - 1 ) ];
+}
+
+bool C_SmokeStackS::sub_10030380(Particle *pInParticle, ParticleDraw *pDraw, float &sortKey)
+{
+	SmokeStackParticle *pParticle = (SmokeStackParticle*)pInParticle;
+
+	// Should this particle die?
+	pParticle->m_Lifetime += pDraw->GetTimeDelta();
+
+	float tLifetime = pParticle->m_Lifetime * m_InvLifetime;
+	if( tLifetime >= 1 )
+		return false;
+
+	// Transform.
+	Vector tPos;
+	if( m_bTwist )
+	{
+		Vector vTwist(
+			pParticle->m_Pos.x - GetAbsOrigin().x,
+			pParticle->m_Pos.y - GetAbsOrigin().y,
+			0);
+
+		pParticle->m_Pos.x = vTwist.x * m_flTwistMat[0][0] + vTwist.y * m_flTwistMat[0][1] + GetAbsOrigin().x;
+		pParticle->m_Pos.y = vTwist.x * m_flTwistMat[1][0] + vTwist.y * m_flTwistMat[1][1] + GetAbsOrigin().y;
+	}
+
+	TransformParticleSS(m_pParticleMgr->GetModelView(), pParticle->m_Pos, tPos);
+	sortKey = tPos.z;
+
+	pParticle->m_Pos = pParticle->m_Pos + pParticle->m_Velocity * pDraw->GetTimeDelta() + (0.5f * pDraw->GetTimeDelta() * pDraw->GetTimeDelta()) * pParticle->m_vAccel;
+	pParticle->m_Velocity += pParticle->m_vAccel * pDraw->GetTimeDelta();
+
+	// Figure out its alpha. Squaring it after it gets halfway through its lifetime
+	// makes it get translucent and fade out for a longer time.
+	float alpha = (1.0f + TableCos01(tLifetime)) * 0.5f;
+	if( tLifetime > 0.5f )
+		alpha *= alpha;
+
+	m_Lights.RenderParticle_AddColor(
+		pDraw,
+		pParticle->m_Pos,
+		tPos,
+		alpha * m_flRenderAlpha,
+		Lerp(tLifetime, m_StartSize, m_EndSize),
+		m_vBaseColor
+	);
+
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10030c10 size=0xb
 #include "C_SmokeStack.h"
 
