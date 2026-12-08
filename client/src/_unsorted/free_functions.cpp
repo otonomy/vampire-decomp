@@ -44309,6 +44309,78 @@ const char *__stdcall sub_10061c40(CKeyValuesX *kv)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10061cc0 size=0x291
+#include "CSignUI.h"
+#include "CSignTextBlock.h"
+#include "CKeyValuesX.h"
+#include "utlvector.h"
+
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
+// 2003 SDK public/vstdlib/strtools.h (release): the inline wrapper, not the bare intrinsic
+inline int Q_strlen(const char *str) { return strlen(str); }
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+
+char *sub_1004ba40(const char *pszFormat, ...);
+
+class SignColor
+{
+public:
+	SignColor();
+	unsigned char m_rgba[4];
+};
+SignColor sub_10061690(const char *pszRGBA);
+
+struct CSignTextBlockData
+{
+	char pad[0x128];
+	char *m_pszText;
+	char *m_pszFont;
+	SignColor m_TextColor;
+	SignColor m_BgColor;
+	int m_nXPos;
+	int m_nYPos;
+	int m_nWide;
+	int m_nTall;
+};
+
+// TARGET: CSignUI::sub_10061cc0
+void CSignUI::sub_10061cc0(CKeyValuesX *pData)
+{
+	const char *pszText = pData->sub_10128590("Text", "");
+	if (!pszText || !Q_strlen(pszText))
+		return;
+
+	CSignTextBlock *pBlock;
+	{
+		void *pMem = vgui2::Panel::operator new(0x148);
+		// m_vecB is the CUtlVector<CSignTextBlock *> of the text blocks (SUVec stand-in in CSignUI.h)
+		pBlock = pMem ? ::new (pMem, (CUtlPlacement *)0) CSignTextBlock(this, sub_1004ba40("SignUITextBlock%d", ((CUtlVector<CSignTextBlock *> &)m_vecB).Count())) : 0;
+	}
+	CSignTextBlockData *pInfo = (CSignTextBlockData *)pBlock;
+
+	pInfo->m_pszText = new char[Q_strlen(pszText) + 2];
+	Q_strncpy(pInfo->m_pszText, pszText, Q_strlen(pszText) + 1);
+
+	pszText = sub_10061c40(pData);
+	pInfo->m_pszFont = new char[Q_strlen(pszText) + 2];
+	Q_strncpy(pInfo->m_pszFont, pszText, Q_strlen(pszText) + 1);
+
+	pInfo->m_nXPos = pData->sub_101284c0("XPos", 50);
+	pInfo->m_nYPos = pData->sub_101284c0("YPos", 50);
+	pInfo->m_nWide = pData->sub_101284c0("Wide", 200);
+	pInfo->m_nTall = pData->sub_101284c0("Tall", 200);
+	pInfo->m_TextColor = sub_10061690(pData->sub_10128590("TextRGBA", "[0,0,0,0]"));
+	pInfo->m_BgColor = sub_10061690(pData->sub_10128590("BackgroundRGBA", "[255,255,255,0]"));
+
+	if (Q_strlen(pData->sub_10128590("Columns", "")))
+		pInfo->m_nWide /= pData->sub_101284c0("Columns", 1);
+
+	CUtlVector<CSignTextBlock *> &vec = *(CUtlVector<CSignTextBlock *> *)&m_vecB;
+	vec.AddToTail(pBlock);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10061f60 size=0x302
 #include "CSignUI.h"
 #include "CSignLabel.h"
