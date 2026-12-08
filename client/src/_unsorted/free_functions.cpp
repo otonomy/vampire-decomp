@@ -190377,6 +190377,241 @@ int sub_101825e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10182750 size=0xb27
+#include "engineclient.h"
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "StatOwner2.h"
+#include "VHotkeysUI.h"
+#include "vgui2__Button.h"
+#include "CVStatInfoList_t.h"
+#include "CVStatList_t.h"
+#include "CUnknown101e0f00.h"
+
+extern "C" int sprintf(char *, const char *, ...);
+extern "C" char *strcpy(char *, const char *);
+#pragma intrinsic(strcpy)
+int sub_100cd0f0();
+int sub_100cd100();
+void sub_1018c2a0(void *panel, int *out, const char *text, int x, int y, int w, int h, const char *font);
+int sub_1018c870(const char *);
+extern CVStatInfoList_t g_105f8c60;
+extern const char g_102de300[];	// the shared empty string
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+void __cdecl sub_1004c530();
+extern unsigned char g_10680f94;
+extern CVStatList_t g_10680fa0;
+
+// CVStatListSet::Find as this unit inlines it: the default list is the game's static 0x10680fa0 (guard 0x10680f94),
+// written out as CStealth.cpp's FindStatList does
+inline CVStatList_t *FindStatList(CVStatListSet *m, int type)
+{
+	for (int i = 0; i < m->m_nLists; i++)
+	{
+		if (m->m_pLists[i]->m_field10 == type)
+			return m->m_pLists[i];
+	}
+	if (!(g_10680f94 & 1))
+	{
+		g_10680f94 |= 1;
+		g_10680fa0.CVStatList_t::CVStatList_t(-1);
+		atexit(sub_1004c530);
+	}
+	return &g_10680fa0;
+}
+extern CUnknown101e0f00 g_105e80d0;
+
+struct HkEnt { int a, b, c, d; char text[0x50]; };
+struct HkRowData { char name[0x50]; char name2[0x40]; };
+inline bool IsStatHidden(const CVStatInfo_t *pInfo) { return (pInfo->m_flags >> 1) & 1; }	// flag bit 1 of the stat info
+struct HkScheme { virtual void s0(); virtual int GetProp(const char *, int); virtual void s2(); virtual void s3(); virtual int GetFont(int); virtual void s5(); virtual int *GetColor(int *, const char *); };
+
+#define XRES(x) ((int)((x) * ((float)sub_100cd100() / 1024.0)))
+#define YRES(y) ((int)((y) * ((float)sub_100cd0f0() / 768.0)))
+#define ENT(i) (((HkEnt *)((char *)this + 0x1800))[i])
+#define ROW(i) (((HkRowData *)((char *)this + 0x180))[i])
+#define N1C80 (*(int *)((char *)this + 0x1c80))
+#define N1C84 (*(int *)((char *)this + 0x1c84))
+extern char g_102cc7a8[];	// "MiscStrs" (the game keeps it in data between pointer tables)
+#define MS(i) g_105f93c0.sub_1015f2f0(g_102cc7a8)->sub_1015ecd0(i)
+
+#define HKV(n) virtual void hv##n();
+#define HKV10(p) HKV(p##0) HKV(p##1) HKV(p##2) HKV(p##3) HKV(p##4) HKV(p##5) HKV(p##6) HKV(p##7) HKV(p##8) HKV(p##9)
+struct HkLabelView	// stand-in: m_Label's slot 123 as this function calls it (two arguments)
+{
+	HKV(0) HKV(1) HKV(2) HKV(3) HKV(4) HKV(5) HKV(6) HKV(7) HKV(8) HKV(9)
+	HKV10(1) HKV10(2) HKV10(3) HKV10(4) HKV10(5) HKV10(6) HKV10(7) HKV10(8) HKV10(9) HKV10(10) HKV10(11)
+	HKV(120) HKV(121) HKV(122)
+	virtual void vfunc123(int, int);
+};
+
+// TARGET: VHotkeysUI::sub_10182750
+void VHotkeysUI::sub_10182750()
+{
+	engine->ClientCmd("setpause");
+	HkScheme *scheme = (HkScheme *)this->sub_101ac830();
+	sub_1018c2a0(this, &Tail()->m_n1d40, MS(6), 0xe1, 0xc, 0x19f, 0x1f, "PercolatorMedium");
+	m_Label.sub_101a9950(0, 0, XRES(866), YRES(512));
+	((HkLabelView *)&m_Label)->vfunc123(0, scheme->GetProp("hud/HotkeyWindow", 0));
+
+	vgui2::Button *btn = new vgui2::Button((int)this, (int)"OKButton", (int)"OKButton");
+	Tail()->m_n1d44 = (int)btn;
+	btn->vfunc111(4);
+	btn->vfunc108(g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(6));
+	btn->sub_101a9950(XRES(496), YRES(470), XRES(110), YRES(24));
+	btn->vfunc41((int)this);
+	btn->vfunc118(scheme->GetFont(sub_1018c870("Copperplate")));
+	btn->vfunc162((int)"OKClicked");
+	btn->vfunc63(1);
+	btn->vfunc49();
+
+	btn = new vgui2::Button((int)this, (int)"CancelButton", (int)"CancelButton");
+	Tail()->m_n1d48 = (int)btn;
+	btn->vfunc111(4);
+	btn->vfunc108(g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(5));
+	btn->sub_101a9950(XRES(616), YRES(470), XRES(110), YRES(24));
+	btn->vfunc41((int)this);
+	btn->vfunc118(scheme->GetFont(sub_1018c870("Copperplate")));
+	btn->vfunc162((int)"CancelClicked");
+	btn->vfunc63(1);
+	btn->vfunc49();
+
+	N1C84 = 0;
+	ENT(N1C84).a = 0;
+	ENT(N1C84).b = 0;
+	ENT(N1C84).c = 0;
+	ENT(N1C84).d = 0;
+	strcpy(ENT(N1C84).text, MS(0));
+	N1C80 = 0;
+	N1C84++;
+
+	C_BasePlayer *pl = C_BasePlayer::GetLocalPlayer();
+	int count = pl->sub_100a93e0();
+	int first;
+	for (int i = 0; i < count; i++)
+	{
+		first = N1C80;
+		bool flag;
+		int id = pl->sub_100a94d0(i, &flag);
+		if (id == -1)
+			continue;
+		if (!IsStatHidden(g_105f8c60.sub_1015cfe0(id)))
+		{
+			for (int k = 0; k < FindStatList((CVStatListSet *)((char *)pl + 0x1164), 2)->sub_1015dbd0(id); k++)
+			{
+				int r = g_105e80d0.sub_10149d40(id, k);
+				if (r != -1)
+				{
+					sprintf(ROW(N1C80).name2, "!%d_%d", id, k);
+					const char *const &s = g_105e80d0.sub_10149ce0(r)->m_pszName;
+					strcpy(ROW(N1C80).name, s ? s : g_102de300);
+					N1C80++;
+				}
+			}
+		}
+		ENT(N1C84).a = id;
+		ENT(N1C84).b = first;
+		ENT(N1C84).c = N1C80 - first;
+		ENT(N1C84).d = 1;
+		const char *const &nm = g_105f8c60.sub_1015cfe0(id)->m_pszTitle;
+		strcpy(ENT(N1C84).text, nm ? nm : g_102de300);
+		N1C84++;
+	}
+
+	int a;
+	first = N1C80;
+	for (a = 0; a < 6; a++)
+	{
+		if (a == 0)
+		{
+			for (int b = 0; b < 7; b++)
+			{
+				C_BaseCombatWeapon *o = (C_BaseCombatWeapon *)pl->vfunc166(a, b, 1);
+				if (o && o->vfunc177())
+				{
+					char *p = (char *)o->sub_1007b160();
+					if (p)
+					{
+						sprintf(ROW(N1C80).name2, "@%s", p + 8);
+						strcpy(ROW(N1C80).name, p + 0x88);
+						N1C80++;
+					}
+				}
+			}
+		}
+	}
+	ENT(N1C84).a = 0;
+	ENT(N1C84).b = first;
+	ENT(N1C84).c = N1C80 - first;
+	ENT(N1C84).d = 2;
+	strcpy(ENT(N1C84).text, MS(1));
+	N1C84++;
+	first = N1C80;
+	for (a = 0; a < 6; a++)
+	{
+		if (a == 1)
+		{
+			for (int b = 0; b < 7; b++)
+			{
+				C_BaseCombatWeapon *o = (C_BaseCombatWeapon *)pl->vfunc166(a, b, 1);
+				if (o && o->vfunc177())
+				{
+					char *p = (char *)o->sub_1007b160();
+					if (p)
+					{
+						sprintf(ROW(N1C80).name2, "#%s", p + 8);
+						strcpy(ROW(N1C80).name, p + 0x88);
+						N1C80++;
+					}
+				}
+			}
+		}
+	}
+	ENT(N1C84).a = 1;
+	ENT(N1C84).b = first;
+	ENT(N1C84).c = N1C80 - first;
+	ENT(N1C84).d = 3;
+	strcpy(ENT(N1C84).text, MS(2));
+	N1C84++;
+	ENT(N1C84).a = 0;
+	ENT(N1C84).b = 0;
+	ENT(N1C84).c = 0;
+	ENT(N1C84).d = 4;
+	strcpy(ENT(N1C84).text, MS(3));
+	N1C84++;
+	ENT(N1C84).a = 0;
+	ENT(N1C84).b = 0;
+	ENT(N1C84).c = 0;
+	ENT(N1C84).d = 5;
+	strcpy(ENT(N1C84).text, MS(4));
+	N1C84++;
+	ENT(N1C84).a = 0;
+	ENT(N1C84).b = 0;
+	ENT(N1C84).c = 0;
+	ENT(N1C84).d = 6;
+	strcpy(ENT(N1C84).text, MS(5));
+	N1C84++;
+
+	char buf[8];
+	int n;
+	for (n = 0; n < 5; n++)
+	{
+		sprintf(buf, "%d", n + 1);
+		sub_10183280((HotkeyRow_10183280 *)&Tail()->m_arr[n], n * 0x50 + 0x82, buf, (int)"MenuFoo", n, true);
+	}
+	for (; n < 10; n++)
+	{
+		if (n != 9)
+			sprintf(buf, "%d", n + 1);
+		else
+			sprintf(buf, "0");
+		sub_10183280((HotkeyRow_10183280 *)((char *)this + 0x1d4c + n * 0x14), n * 0x50 - 0x10e, buf, (int)"MenuFoo", n, false);
+	}
+	sub_10183e90();
+	vfunc57(1, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10183280 size=0x409
 #include "VHotkeysUI.h"
 #include "VLabelComboBox.h"
