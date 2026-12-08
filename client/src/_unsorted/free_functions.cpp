@@ -112628,6 +112628,152 @@ bool __stdcall sub_100fd1e0(Vector *out, CGameTrace *tr, float radius)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fd350 size=0x7d6
+#include "Vector.h"
+#include "QAngle.h"
+#include "CInput.h"
+#include "C_BasePlayer.h"
+#include "ConVar.h"
+#include "CGameTrace.h"
+#include "engineclient.h"
+
+extern "C" double __cdecl sqrt(double);
+extern "C" double __cdecl sin(double);
+extern "C" double __cdecl acos(double);
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(sqrt, sin, acos, fabs)
+
+struct CUnknown100fd0b0
+{
+	Vector sub_100fd0b0(Vector a, Vector b, Vector c, float f);
+};
+
+extern ConVar g_104d1b00;
+extern ConVar g_104d2058;
+extern ConVar g_104d1e08;
+extern ConVar g_104d1ea0;
+extern ConVar g_104d2750;
+extern float g_10235258;
+extern float g_1023525c;
+extern float g_10235260;
+float sub_100fc000(float cur, float target, float a, float b, float c, float ft, int flag);
+float sub_100fdb30(float t);
+float sub_100fdb50(const Vector *start, const Vector *dir, float dist, CGameTrace *tr);
+void sub_101090a0(const QAngle &angles, Vector *forward, Vector *right, Vector *up);
+void sub_10109e90(const Vector *in, float yaw, Vector *out);
+void sub_1010c500(const QAngle *a, const QAngle *b, float t, QAngle *out);
+
+struct trace_v : public CGameTrace
+{
+	bool DidHit() const { return m_fraction < 1 || m_allsolid || m_startsolid; }
+};
+
+#define CAM(type, ofs) (*(type *)((char *)this + (ofs)))
+
+// stand-in for the header patch (header_patch.md): CInput with the floats at 0x154..0x178
+void CInput::sub_100fd350(Vector *pOrigin, QAngle *pAngles, Vector *pTarget)
+{
+	float frametime = engine->vfunc41(0);
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (pPlayer)
+		frametime *= *(float *)((char *)pPlayer + 0x1078);
+
+	Vector delta = *pTarget - *pOrigin;
+	float tmp = sqrt(delta.y * delta.y + delta.x * delta.x);
+	float flCamPitch = g_104d1b00.GetFloat();
+	float yaw = g_104d2058.GetFloat() * sin(flCamPitch * 0.017453292f);
+	float pitch = sqrt(delta.z * delta.z + tmp * tmp);
+	if (yaw > pitch)
+		pitch = yaw;
+	float x = pAngles->x;
+	float flAng = acos(yaw / pitch);
+	pitch = (360.0f / 65536) * ((int)((x - (flAng * 57.29578f + (90.0f - flCamPitch))) * (65536.0f / 360.0f)) & 65535);
+	if (pitch > 270.0f)
+		pitch = 270.0f;
+	yaw = pAngles->y;
+	bool bSnap = false;
+	if (pPlayer) {
+		float t = engine->Time(0);
+		if (*(float *)((char *)pPlayer + 0x1794) > 0.0f
+			&& t >= *(float *)((char *)pPlayer + 0x1790) - 0.1
+			&& t < *(float *)((char *)pPlayer + 0x1790) + *(float *)((char *)pPlayer + 0x1794))
+			bSnap = true;
+		if (t <= *(float *)((char *)pPlayer + 0x1798))
+			bSnap = true;
+	}
+	if (!bSnap) {
+		pitch = sub_100fc000(m_f158, pitch, 30.0f, 60000.0f, 0.1f, frametime, 1);
+		yaw = sub_100fc000(m_f15c, yaw, 30.0f, 60000.0f, 0.1f, frametime, 1);
+	}
+
+	float maxDist = g_104d2058.GetFloat();
+	Vector fwd;
+	sub_101090a0(QAngle(pitch, yaw, 0), &fwd, 0, 0);
+	trace_v tr;
+	float dist = sub_100fdb50(pOrigin, &fwd, maxDist, &tr);
+	if (tr.DidHit()) {
+		if (((Vector *)tr.m_planeNormal)->LengthSqr() >= g_10235258 * g_10235258 && (float)fabs(DotProduct(Vector(0.0f, 0.0f, 1.0f), *(Vector *)tr.m_planeNormal)) >= g_1023525c) {
+			*(bool *)&m_unk04 = true;
+			bSnap = true;
+			dist -= g_10235260;
+		}
+	}
+	bool bClose = false;
+	if (dist < maxDist)
+		bClose = true;
+	if (dist > m_f154 && !bSnap)
+		dist = sub_100fc000(m_f154, dist, 100000.0f, g_104d2058.GetFloat() * 2.0f, 0.0f, frametime, 0);
+
+	m_vecCamOffset = fwd * dist;
+	Vector a = m_vecCamOffset;
+	Vector b = m_vecCamOffset - delta;
+	VectorNormalize(a);
+	VectorNormalize(b);
+	float flDot = DotProduct(a, b);
+	tmp = 180.0 - (float)((float)acos(flDot) * 57.29578f) * 0.5f;
+	if (!bSnap)
+		tmp = sub_100fc000(m_f160, tmp, flCamPitch, 60.0f, 1.0f, frametime, 1);
+
+	m_angCam[0] = pitch + tmp;
+	m_angCam[1] = yaw;
+	m_angCam[2] = 0.0f;
+	m_f160 = tmp;
+	m_f154 = dist;
+	m_f158 = pitch;
+	m_f15c = yaw;
+	m_vecCamOffset *= sub_100fdb30(m_f0fc);
+	sub_1010c500(pAngles, &m_angCam, sub_100fdb30(m_f0fc), &m_angCam);
+
+	if (*(bool *)&m_unk04 || bSnap)
+		CAM(Vector, 0x8) = *pOrigin;
+	Vector v = *pOrigin - CAM(Vector, 0x8);
+	sub_10109e90(&v, -m_angCam.y, &v);
+	v.y = 0.0f;
+	sub_10109e90(&v, m_angCam.y, &v);
+	Vector eye = *pOrigin + m_vecCamOffset;
+	Vector rel = eye - v;
+	if (*(bool *)&m_unk04 || bSnap) {
+		CAM(Vector, 0x14) = eye;
+		*(bool *)&m_unk04 = false;
+	}
+	Vector res;
+	if (g_104d1e08.GetInt()) {
+		if (bClose)
+		{
+			res = ((CUnknown100fd0b0 *)this)->sub_100fd0b0(CAM(Vector, 0x14), rel, eye, g_104d1ea0.GetFloat());
+		}
+		else
+		{
+			res = ((CUnknown100fd0b0 *)this)->sub_100fd0b0(CAM(Vector, 0x14), rel, eye, g_104d2750.GetFloat());
+		}
+	} else
+		res = eye;
+	m_vecCamOffset = res - *pOrigin;
+	CAM(Vector, 0x8) = (res - eye) + *pOrigin;
+	CAM(Vector, 0x14) = res;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100fdb30 size=0x17
 float sub_100fdb30(float value)
 {
