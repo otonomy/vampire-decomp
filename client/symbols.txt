@@ -10275,6 +10275,7 @@
 0x1017f640 func   ?sub_1017f640@CharEditStatsPanel@@QAEXXZ CharEditStatsPanel::sub_1017f640
 0x1017f850 func   ?sub_1017f850@CUnknown1017f850@@QAEPAXXZ CUnknown1017f850::sub_1017f850
 0x1017f870 func   ?sub_1017f870@CStatPageX@@QAEHH@Z CStatPageX::sub_1017f870
+0x1017f910 func   ?sub_1017f910@StatPanel_1017f910@@QAEXPAVPanel@vgui2@@PAVCVStatInfoList_t@@HPAHHH2HHHHHHHH_N3HPBD@Z StatPanel_1017f910::sub_1017f910
 0x101805e0 func   ?sub_101805e0@CPanelCleanup101805e0@@QAEXXZ CPanelCleanup101805e0::sub_101805e0
 0x101806e0 func   ?sub_101806e0@CStatRowView_101806e0@@QAEXXZ CStatRowView_101806e0::sub_101806e0
 0x10180840 func   ?sub_10180840@CStatRowGroupView@@QAEX_N@Z CStatRowGroupView::sub_10180840

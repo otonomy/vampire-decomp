@@ -187230,6 +187230,344 @@ int CStatPageX::sub_1017f870(int idx)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1017f910 size=0xcc6
+#include "vgui2__Panel.h"
+#include "CVStatInfoList_t.h"
+#include "StatOwner2.h"
+
+extern "C" int sprintf(char *, const char *, ...);
+int sub_100cd0f0();
+int sub_100cd100();
+const char *sub_1018c870(const char *name);
+void sub_1018c2a0(void *panel, void *ppOut, const char *name, int x, int y, int w, int h, const char *font);
+void sub_1018c560(void *panel, void *ppOut, void *ref, const char *name, int x, int y, int h);
+void sub_1018c710(void *panel, void *ppOut, void *ref, const char *name, int x, int y, int h);
+bool sub_1017f0d0(unsigned int flags, int bit);
+extern int g_105fb6fc;
+
+#define XRESD(x) ((x) * (sub_100cd100() * 0.0009765625))
+#define XRES(x) ((int)XRESD(x))
+#define YRES(y) ((int)((y) * (sub_100cd0f0() * 0.0013020833333333333)))
+
+struct Color_1017f910
+{
+	unsigned char _color[4];
+	Color_1017f910(int r, int g, int b, int a) { _color[0] = r; _color[1] = g; _color[2] = b; _color[3] = a; }
+};
+
+struct Scheme_1017f910
+{
+	virtual void v0();
+	virtual void *GetImage(const char *name, int hardwareFilter);
+	virtual void v2();
+	virtual void v3();
+	virtual int GetFont(const char *name);
+};
+
+#define V(n) virtual void f##n();
+#define V5(a) V(a##0) V(a##1) V(a##2) V(a##3) V(a##4)
+#define V10(a) V5(a) V(a##5) V(a##6) V(a##7) V(a##8) V(a##9)
+struct PW_1017f910
+{
+	V10(a) V10(b) V10(c) V10(d)
+	virtual void v40();
+	virtual void v41(vgui2::Panel *parent);
+	virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+	virtual void v46(int);
+	virtual void v47(); virtual void v48();
+	virtual void v49();
+	virtual void v50();
+	virtual void v51(Color_1017f910 color);
+	V10(g)
+	virtual void v62(int);
+	virtual void v63(int);
+	V10(h) V10(i) V10(j) V10(k) V(l0) V(l1) V(l2) V(l3)
+	virtual void v108(const char *);
+	virtual void v109();
+	virtual void v110(int &wide, int &tall);
+	virtual void v111(int);
+	V5(m) V(m5)
+	virtual void v118(int);
+	V(n0) V(n1) V(n2) V(n3)
+	virtual void v123(int, void *);
+	V10(o) V10(p) V10(q) V(r0) V(r1) V(r2) V(r3) V(r4) V(r5) V(r6) V(r7)
+	virtual void v162(char *);
+
+	PW_1017f910 *sub_1017d400(vgui2::Panel *parent, const char *name, const char *text);
+	PW_1017f910 *sub_1017d1d0(vgui2::Panel *parent, const char *name, const char *text);
+	PW_1017f910 *sub_1017d510(vgui2::Panel *parent, const char *name, const char *text);
+	PW_1017f910 *sub_1017c900(vgui2::Panel *parent, const char *name, const char *text);
+	void sub_1017d370(int);
+	void sub_101a9920(int *, int *);
+	void sub_101a9950(int x, int y, int wide, int tall);
+
+	char m_pad04[0xb8 - 4];
+	PW_1017f910 *m_pb8;
+	int m_nbc;
+	char m_padc0[0xf0 - 0xc0];
+	int m_nf0;
+	PW_1017f910 *m_pf4;
+	PW_1017f910 *m_pf8;
+};
+#undef V
+#undef V5
+#undef V10
+
+struct StatRow_1017f910
+{
+	PW_1017f910 *m_pName;
+	PW_1017f910 *m_pButton;
+	PW_1017f910 *m_pValue;
+	PW_1017f910 *m_pBubbles[5];
+	int m_nLevel;
+};
+
+struct StatPanel_1017f910
+{
+	int m_n00;
+	vgui2::Panel *m_pParent;
+	CVStatInfoList_t *m_pList;
+	int *m_pValues;
+	int m_n10;
+	int m_n14;
+	int *m_pUsed;
+	int m_n1c;
+	void *m_pTitle;
+	int m_nTabs;
+	PW_1017f910 **m_pTabs;
+	int m_nTable;
+	int m_nCount;
+	int m_nVisible;
+	int m_nFirst;
+	StatRow_1017f910 *m_pRows;
+	bool m_bFilter;
+	void *m_pLeft;
+	void *m_pRight;
+
+	void sub_1017f910(vgui2::Panel *parent, CVStatInfoList_t *pList, int n00, int *pValues, int n10, int n14, int *pUsed, int n1c, int nTable, int nTabs, int nCount, int nFirst, int x, int y, int nColumns, bool bCompact, bool bFilter, int nLevel, const char *pszName);
+};
+
+// TARGET: StatPanel_1017f910::sub_1017f910
+void StatPanel_1017f910::sub_1017f910(vgui2::Panel *parent, CVStatInfoList_t *pList, int n00, int *pValues, int n10, int n14, int *pUsed, int n1c, int nTable, int nTabs, int nCount, int nFirst, int x, int y, int nColumns, bool bCompact, bool bFilter, int nLevel, const char *pszName)
+{
+	y -= 0x67;
+	m_n00 = n00;
+	m_pParent = parent;
+	m_pList = pList;
+	m_pValues = pValues;
+	m_n10 = n10;
+	m_n14 = n14;
+	m_pUsed = pUsed;
+	m_n1c = n1c;
+	m_nTabs = nTabs;
+	m_nCount = nCount;
+	m_nVisible = nCount;
+	m_nFirst = nFirst;
+	if (nTabs > 0)
+		m_pTabs = new PW_1017f910 *[nTabs];
+	else
+		m_pTabs = 0;
+	m_bFilter = bFilter;
+	int i;
+	if (bFilter)
+	{
+		m_nVisible = 0;
+		for (i = 0; i < m_nCount; i++)
+		{
+			int idx = m_nFirst + i;
+			int v = pValues[idx];
+			if (v <= 5 && v > -1 && !pList->sub_1015cfe0(idx)->sub_1015be50())
+				m_nVisible++;
+		}
+	}
+	if (m_nVisible > 0)
+		m_pRows = new StatRow_1017f910[m_nVisible];
+	else
+		m_pRows = 0;
+	for (i = 0; i < m_nCount; i++)
+		m_pUsed[m_nFirst + i] = 0;
+
+	Scheme_1017f910 *pScheme = (Scheme_1017f910 *)parent->sub_101ac830();
+	int fontSmall = pScheme->GetFont(sub_1018c870("PercolatorSmall"));
+	int fontText = pScheme->GetFont(sub_1018c870("Copperplate"));
+
+	const char *pszTitle = pszName ? pszName : (pList->m_pszName24 ? pList->m_pszName24 : "");
+	sub_1018c2a0(m_pParent, &m_pTitle, pszTitle, x, y + 3, 0x2f6, 0x1f, "PercolatorMedium");
+
+	char buf[48];
+	m_nTable = nTable;
+	if (nTable != -1)
+	{
+		m_pTabs = new PW_1017f910 *[nTabs];
+		for (i = 0; i < m_nTabs; i++)
+		{
+			PW_1017f910 *&pTab = m_pTabs[i];
+			sprintf(buf, "%s%d", pszTitle, i);
+			PW_1017f910 *p = (PW_1017f910 *)vgui2::Panel::operator new(0xc4);
+			if (p)
+				p = p->sub_1017d400(parent, buf, buf);
+			else
+				p = 0;
+			pTab = p;
+			p->v63(0);
+			p->v62(0);
+			p->v118(fontSmall);
+			p->v108(g_105f93c0.sub_1015f270(nTable)->sub_1015ecd0(i));
+			p->v111(4);
+			p->sub_101a9950(XRES(x + i * 252), YRES(y + 33), XRES(244), YRES(25));
+			p->m_nbc = nLevel + i;
+		}
+	}
+	else
+		m_pTabs = 0;
+
+	int X = XRES(x);
+	int Y;
+	if (bCompact)
+		Y = YRES(y + 28);
+	else
+		Y = YRES(y + 33);
+
+	int col = 0;
+	for (int k = 0; k < m_nCount; k++)
+	{
+		int idx = m_nFirst + k;
+		if (m_bFilter && (pValues[idx] > 5 || pValues[idx] < 0))
+			continue;
+		if (m_pList->sub_1015cfe0(idx)->sub_1015be50())
+			continue;
+
+		int W, Y2;
+		if (bCompact)
+		{
+			W = (int)(156 * (sub_100cd100() * 0.0009765625) + X);
+			Y2 = (int)(((col % nColumns) * 29 + 28) * (sub_100cd0f0() * 0.0013020833333333333) + Y);
+		}
+		else
+		{
+			W = (int)(156 * (sub_100cd100() * 0.0009765625) + X);
+			Y2 = Y;
+		}
+
+		StatRow_1017f910 *pRow = &m_pRows[col];
+		pRow->m_nLevel = nLevel;
+		const char *const &title = pList->sub_1015cfe0(idx)->m_pszTitle;
+		pszTitle = title ? title : "";
+		const char *const &name = pList->sub_1015cfe0(idx)->m_pszName;
+		const char *pszStat = name ? name : "";
+
+		PW_1017f910 *pName = (PW_1017f910 *)vgui2::Panel::operator new(0xc4);
+		if (pName)
+			pName = pName->sub_1017d1d0(parent, pszStat, pszStat);
+		else
+			pName = 0;
+		pRow->m_pName = pName;
+		pName->v63(0);
+		pName->v62(0);
+		pName->v118(fontText);
+		pName->v111(3);
+		pName->sub_101a9950(X, Y2 + 5, XRES(142), YRES(25));
+		pName->v108(pszTitle);
+		unsigned int flags = pList->sub_1015cfe0(idx)->m_flags;
+		if (sub_1017f0d0(flags, 1))
+			pName->sub_1017d370(1);
+		int px, py;
+		pName->sub_101a9920(&px, &py);
+		int cw, ch;
+		pName->v110(cw, ch);
+		int w2 = W - cw - X - 2;
+
+		PW_1017f910 *pValue = (PW_1017f910 *)vgui2::Panel::operator new(0xc0);
+		if (pValue)
+			pValue = pValue->sub_1017d510(parent, pszStat, pszStat);
+		else
+			pValue = 0;
+		pRow->m_pValue = pValue;
+		pValue->v63(0);
+		pValue->v118(fontText);
+		pValue->v108("");
+		pValue->v111(3);
+		pValue->sub_101a9950(cw + X + 1, (int)(6 * (sub_100cd0f0() * 0.0013020833333333333) + Y2), w2, YRES(16));
+
+		PW_1017f910 *pButton = (PW_1017f910 *)vgui2::Panel::operator new(0x100);
+		if (pButton)
+			pButton = pButton->sub_1017c900(parent, pszStat, pszStat);
+		else
+			pButton = 0;
+		pRow->m_pButton = pButton;
+		pButton->m_pf4 = pName;
+		pButton->v63(0);
+		pButton->v62(0);
+		pButton->v108("");
+		pButton->v111(3);
+		pButton->sub_101a9950(X - 5, Y2, XRES(156), YRES(33));
+		const char *const &name2 = pList->sub_1015cfe0(idx)->m_pszName;
+		sprintf(buf, "s %s", name2 ? name2 : "");
+		pButton->v162(buf);
+		pButton->v46(0);
+		pButton->m_pf8 = pButton;
+		pButton->m_pf4 = pName;
+		pRow->m_pValue->m_pb8 = pName;
+		pRow->m_pValue->m_nbc = (int)pButton;
+		pName->m_pb8 = pButton;
+
+		const char *const &name3 = pList->sub_1015cfe0(idx)->m_pszName;
+		pszStat = name3 ? name3 : "";
+		Color_1017f910 white(255, 255, 255, 255);
+		for (int b = 0; b < 5; b++)
+		{
+			sprintf(buf, "v %d %s", b + 1, pszStat);
+			PW_1017f910 *pBubble = (PW_1017f910 *)vgui2::Panel::operator new(0x100);
+			if (pBubble)
+				pBubble = pBubble->sub_1017c900(parent, buf, buf);
+			else
+				pBubble = 0;
+			pRow->m_pBubbles[b] = pBubble;
+			pBubble->m_pf4 = pName;
+			pBubble->m_pf8 = pButton;
+			pBubble->v63(0);
+			pBubble->v62(0);
+			pBubble->v51(white);
+			pBubble->v41(parent);
+			sprintf(buf, "v %d %s", b + 1, pszStat);
+			pBubble->m_nf0 = b + 1;
+			pBubble->v162(buf);
+			pBubble->sub_101a9950(W, Y2 + 6, XRES(16), YRES(16));
+			pBubble->v123(0, pScheme->GetImage("interface/charactermaintenance/cm_Bubble_Empty", 0));
+			pBubble->v49();
+			W += XRESD(18);
+		}
+
+		if (bCompact)
+		{
+			if (col % nColumns == nColumns - 1)
+			{
+				if (nLevel < 6)
+					nLevel++;
+				X = (int)(252 * (sub_100cd100() * 0.0009765625) + X);
+			}
+		}
+		else
+		{
+			if (col % nColumns == nColumns - 1)
+			{
+				X = XRES(x);
+				Y = (int)(29 * (sub_100cd0f0() * 0.0013020833333333333) + Y);
+			}
+			else
+				X = (int)(252 * (sub_100cd100() * 0.0009765625) + X);
+		}
+		col++;
+	}
+
+	sprintf(buf, "%d", g_105fb6fc);
+	sub_1018c560(m_pParent, &m_pLeft, m_pTitle, buf, x, y + 7, 0x1f);
+	sprintf(buf, "%d", g_105fb6fc);
+	sub_1018c710(m_pParent, &m_pRight, m_pTitle, buf, x + 0x2f6, y + 7, 0x1f);
+	g_105fb6fc++;
+}
+// END FUNCTION
+
 // FUNCTION: 0x101805e0 size=0xf5
 struct VGuiPanelStub
 {
