@@ -69093,6 +69093,348 @@ void C_BaseEntity::sub_1009e240()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009e2d0 size=0xd47
+#include "C_BaseEntity.h"
+#include "engineclient.h"
+#include "ScopeTrace.h"
+#include "ConVar.h"
+#include "utlvector.h"
+#include "ehandle.h"
+
+struct ShadowMem_1009e2d0
+{
+	unsigned short *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	int NumAllocated() const { return m_nAllocationCount; }
+	void sub_100a3670(int num);	// CUtlMemory<unsigned short>::Grow, out of line here
+};
+struct ShadowVec_1009e2d0
+{
+	ShadowMem_1009e2d0 m_Memory;
+	int m_Size;
+	unsigned short *m_pElements;
+	unsigned short &Element(int i) { return m_Memory.m_pMemory[i]; }
+	unsigned short &operator[](int i) { return m_Memory.m_pMemory[i]; }
+	int Count() const { return m_Size; }
+	void ResetDbgInfo() { m_pElements = m_Memory.m_pMemory; }
+	void FastRemove(int elem)
+	{
+		Destruct(&Element(elem));
+		if (m_Size > 0)
+		{
+			memmove(&Element(elem), &Element(m_Size - 1), sizeof(unsigned short));
+			--m_Size;
+		}
+	}
+	void GrowVector(int num = 1)
+	{
+		if (m_Size + num > m_Memory.NumAllocated())
+			m_Memory.sub_100a3670(m_Size + num - m_Memory.NumAllocated());
+		m_Size += num;
+		ResetDbgInfo();
+	}
+	void ShiftElementsRight(int elem, int num = 1)
+	{
+		int numToMove = m_Size - elem - num;
+		if ((numToMove > 0) && (num > 0))
+			memmove(&Element(elem + num), &Element(elem), numToMove * sizeof(unsigned short));
+	}
+	int InsertBefore(int elem, unsigned short const &src)
+	{
+		GrowVector();
+		ShiftElementsRight(elem);
+		CopyConstruct(&Element(elem), src);
+		return elem;
+	}
+	int AddToTail(unsigned short const &src) { return InsertBefore(m_Size, src); }
+};
+
+extern ConVar g_104cf060;
+extern ConVar g_1049dbd8;
+extern ConVar g_105fb370;
+
+struct CUnknown1009f020 { int sub_1009f020(int, int, int); };
+struct CUnknown1009f040 { void *sub_1009f040(); };
+struct CUnknown1002d710 { CBaseHandle sub_1002d710(); };
+
+struct ShadowLightDesc
+{
+	Vector m_vecOrigin;
+	Vector m_vecColor;
+	int m_unk18; int m_unk1c; int m_unk20; int m_unk24; int m_unk28;
+	int m_unk2c; int m_unk30; int m_unk34; int m_unk38; int m_unk3c;
+	float m_flConstant;
+	float m_flLinear;
+	float m_flQuadratic;
+};
+
+struct ShadowCollisionView
+{
+	virtual void vfunc0();
+	virtual const Vector &vfunc1();
+	virtual const Vector &vfunc2();
+};
+
+struct ShadowSysView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+	virtual unsigned short vfunc9(CBaseHandle hEntity, int flags);
+	virtual void vfunc10(unsigned short h);
+	virtual void vfunc11(unsigned short h, const Vector &pos, const Vector &color, const Vector &color2, const Vector &mins, bool bNew);
+	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+	virtual const Vector &vfunc16(unsigned short h);
+};
+extern ShadowSysView *g_102b9470;
+
+struct ShadowLightInfo
+{
+	Vector m_vecPos;
+	Vector m_vecDir;
+	float m_flBrightness;
+	Vector m_vecColor;
+	Vector m_vecColor2;
+	Vector m_vecColor3;
+
+	ShadowLightInfo &operator=(const ShadowLightInfo &o)
+	{
+		m_vecPos.x = o.m_vecPos.x;
+		m_vecPos.y = o.m_vecPos.y;
+		m_vecPos.z = o.m_vecPos.z;
+		m_vecDir.sub_10039080(o.m_vecDir);
+		m_flBrightness = o.m_flBrightness;
+		m_vecColor.sub_10039080(o.m_vecColor);
+		m_vecColor2.sub_10039080(o.m_vecColor2);
+		m_vecColor3.sub_10039080(o.m_vecColor3);
+		return *this;
+	}
+};
+
+#define shadow_min(a, b) (((a) < (b)) ? (a) : (b))
+
+inline float ShadowLuminance(const Vector &c)
+{
+	return c.x * 0.287f + c.y * 0.599f + c.z * 0.114f;
+}
+
+inline void ComputeShadowLightColor(ShadowLightDesc *pLight, const Vector &point, Vector &color)
+{
+	Vector delta = pLight->m_vecOrigin - point;
+	float dist = VectorNormalize(delta);
+	float flDot = delta.z * 1.1 - 0.1f;
+	if (flDot <= 0)
+	{
+		((CUnknown1009f020 *)&color)->sub_1009f020(0, 0, 0);
+	}
+	else
+	{
+		float scale = flDot / (pLight->m_flConstant + dist * (pLight->m_flLinear + dist * pLight->m_flQuadratic));
+		float lum = (pLight->m_vecColor.x * 0.287f + (pLight->m_vecColor.y * 0.599f + pLight->m_vecColor.z * 0.114f)) * 0.5f;
+		color.x = (pLight->m_vecColor.x * 0.5f + lum) * scale;
+		color.y = (pLight->m_vecColor.y * 0.5f + lum) * scale;
+		color.z = (pLight->m_vecColor.z * 0.5f + lum) * scale;
+	}
+}
+
+void C_BaseEntity::sub_1009e2d0(bool bForce)
+{
+	ScopeTrace st("C_BaseEntity::UpdateShadows", g_102de300);
+
+#define m_Shadows (*(ShadowVec_1009e2d0 *)((char *)this + 0x168))
+
+	int shadowType = vfunc86();
+	if (!shadowType || sub_1009f140(0x60) || !g_104cf060.GetInt() || !GetModel())
+	{
+		sub_1009e240();
+		return;
+	}
+
+	if (bForce)
+		sub_1009e240();
+
+	bool bSimple = g_1049dbd8.GetInt() != 0;
+	if (bSimple)
+		shadowType = 1;
+
+	int numLights = 8;
+	ShadowLightDesc *lights[8];
+	Vector ambient;
+	modelrender->vfunc20(this, GetModel(), lights, &numLights, 8, ambient);
+	if (numLights < 1 || !lights[0])
+	{
+		sub_1009e240();
+		return;
+	}
+
+	int i, j, c;
+	ShadowLightInfo info[8];
+	for (i = 0; i < 8; i++)
+		((CUnknown1009f040 *)&info[i])->sub_1009f040();
+
+	Vector bounds[2];
+	GetRenderBounds(bounds[0], bounds[1]);
+
+#define m_Collision (*(ShadowCollisionView *)((char *)this + 0x190))
+	const Vector &obbMins = m_Collision.vfunc1();
+	const Vector &obbMaxs = m_Collision.vfunc2();
+	const Vector &origin = GetAbsOrigin();
+
+	Vector center;
+	center.x = (obbMins.x + obbMaxs.x) * 0.5f + origin.x;
+	center.y = (obbMins.y + obbMaxs.y) * 0.5f + origin.y;
+	center.z = obbMins.z + origin.z;
+	Vector total = ambient;
+	float height = obbMaxs.z - obbMins.z;
+
+	for (i = 0; i < numLights; i++)
+	{
+		info[i].m_vecDir = lights[i]->m_vecOrigin - center;
+		VectorNormalize(info[i].m_vecDir);
+		float f = info[i].m_vecDir.z * 1.1f - 0.1f;
+		if (f <= 0)
+		{
+			info[i].m_vecColor.Init(0, 0, 0);
+			info[i].m_vecColor2.Init(0, 0, 0);
+			info[i].m_vecColor3.Init(0, 0, 0);
+			info[i].m_flBrightness = 0;
+			continue;
+		}
+
+		info[i].m_vecPos = lights[i]->m_vecOrigin;
+		ComputeShadowLightColor(lights[i], center, info[i].m_vecColor);
+		info[i].m_flBrightness = ShadowLuminance(info[i].m_vecColor);
+		total += info[i].m_vecColor;
+		if (shadowType == 1)
+			continue;
+
+		info[i].m_vecDir.z += 0.33f;
+		VectorNormalize(info[i].m_vecDir);
+
+		Vector point(center.x - height * info[i].m_vecDir.x, center.y - height * info[i].m_vecDir.y, center.z);
+		ComputeShadowLightColor(lights[i], point, info[i].m_vecColor2);
+		info[i].m_vecColor2 *= f * f;
+		info[i].m_vecColor3 = ambient + info[i].m_vecColor2;
+
+		for (j = 0; j < numLights; j++)
+		{
+			if (j == i)
+				continue;
+			Vector color;
+			ComputeShadowLightColor(lights[j], point, color);
+			info[i].m_vecColor3 += color;
+		}
+	}
+
+	for (i = 1; i < numLights; i++)
+	{
+		if (info[i].m_flBrightness > info[i - 1].m_flBrightness)
+		{
+			ShadowLightInfo tmp = info[i];
+			j = i;
+			do
+			{
+				info[j] = info[j - 1];
+				j--;
+			} while (j > 0 && info[j - 1].m_flBrightness < tmp.m_flBrightness);
+			info[j] = tmp;
+		}
+	}
+	for (; i < 8; i++)
+		info[i].m_flBrightness = 0;
+
+	numLights = shadow_min(numLights, 7);
+	while (numLights > 0 && info[numLights - 1].m_flBrightness <= 0)
+		numLights--;
+
+	if (numLights < 1)
+	{
+		sub_1009e240();
+		return;
+	}
+
+	float threshold = 0;
+	if (numLights > 0)
+	{
+		float a = ambient.x * 0.086100005f + ambient.z * 0.0342f + ambient.y * 0.1797f + info[numLights].m_flBrightness;
+		float b = info[numLights - 1].m_flBrightness * 0.999f;
+		threshold = shadow_min(a, b);
+	}
+
+	if (shadowType != 1 && g_105fb370.GetInt() > 1)
+	{
+		for (i = 0; i < numLights; i++)
+		{
+			float s = (info[i].m_flBrightness - threshold) / (info[0].m_flBrightness - threshold);
+			for (c = 0; c < 3; c++)
+			{
+				info[i].m_vecColor[c] = info[i].m_vecColor[c] / total[c] * s;
+				info[i].m_vecColor2[c] = info[i].m_vecColor2[c] / info[i].m_vecColor3[c] * s;
+			}
+		}
+	}
+	else
+	{
+		Vector acc = info[0].m_vecColor;
+		if (numLights > 1)
+		{
+			for (i = 1; i < numLights; i++)
+			{
+				float w = (info[i].m_flBrightness - threshold) / (info[0].m_flBrightness - threshold);
+				acc += info[i].m_vecColor * w;
+				info[0].m_vecDir += info[i].m_vecDir * w;
+			}
+		}
+		for (c = 0; c < 3; c++)
+			info[0].m_vecColor[c] = info[0].m_vecColor2[c] = acc[c] / total[c];
+		float lum = ShadowLuminance(info[0].m_vecColor);
+		numLights = 1;
+		float lum2 = lum * lum;
+		info[0].m_vecDir.x *= lum2;
+		info[0].m_vecDir.y *= lum2;
+		info[0].m_vecPos = info[0].m_vecDir * 100.0f + center;
+	}
+
+	int flags = 0;
+	if (shadowType != 1)
+		flags = 1;
+	if (shadowType == 3)
+		flags |= 2;
+
+	int h;
+	for (h = 0; h < m_Shadows.Count(); )
+	{
+		Vector pos = g_102b9470->vfunc16(m_Shadows[h]);
+		for (c = 0; c < numLights; c++)
+		{
+			if (info[c].m_flBrightness > 0 && pos == info[c].m_vecPos)
+				break;
+		}
+		if (c == numLights)
+		{
+			g_102b9470->vfunc10(m_Shadows[h]);
+			m_Shadows.FastRemove(h);
+		}
+		else
+		{
+			g_102b9470->vfunc11(m_Shadows[h], info[c].m_vecPos, info[c].m_vecColor, info[c].m_vecColor2, bounds[0], false);
+			info[c].m_flBrightness = 0;
+			h++;
+		}
+	}
+
+	for (i = 0; i < numLights; i++)
+	{
+		if (info[i].m_flBrightness > 0)
+		{
+			unsigned short hShadow = g_102b9470->vfunc9(((CUnknown1002d710 *)this)->sub_1002d710(), flags);
+			g_102b9470->vfunc11(hShadow, info[i].m_vecPos, info[i].m_vecColor, info[i].m_vecColor2, bounds[0], true);
+			m_Shadows.AddToTail(hShadow);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1009f020 size=0x17
 struct CUnknown1009f020 { int sub_1009f020(int, int, int); };
 int CUnknown1009f020::sub_1009f020(int a0, int a1, int a2)
