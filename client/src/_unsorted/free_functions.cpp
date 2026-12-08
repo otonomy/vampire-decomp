@@ -106356,6 +106356,154 @@ void PanelView_100f1a10::sub_100f1a10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f1c50 size=0x1c6
+#include "engineclient.h"
+#include <stdlib.h>
+
+struct CChatLineV_100f1c50
+{
+	virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+	virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
+	virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
+	virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
+	virtual void vf20(); virtual void vf21();
+	virtual bool IsVisible();
+	virtual void vf23(); virtual void vf24(); virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
+	virtual void vf30(); virtual void vf31(); virtual void vf32(); virtual void vf33(); virtual void vf34(); virtual void vf35(); virtual void vf36();
+	virtual void vf37(); virtual void vf38(); virtual void vf39(); virtual void vf40(); virtual void vf41(); virtual void vf42(); virtual void vf43();
+	virtual void vf44(); virtual void vf45(); virtual void vf46(); virtual void vf47(); virtual void vf48(); virtual void vf49(); virtual void vf50();
+	virtual void vf51(); virtual void vf52(); virtual void vf53(); virtual void vf54(); virtual void vf55(); virtual void vf56(); virtual void vf57();
+	virtual void vf58(); virtual void vf59(); virtual void vf60(); virtual void vf61(); virtual void vf62(); virtual void vf63(); virtual void vf64();
+	virtual void vf65(); virtual void vf66(); virtual void vf67(); virtual void vf68(); virtual void vf69(); virtual void vf70(); virtual void vf71();
+	virtual void vf72(); virtual void vf73(); virtual void vf74(); virtual void vf75(); virtual void vf76(); virtual void vf77(); virtual void vf78();
+	virtual void vf79(); virtual void vf80(); virtual void vf81(); virtual void vf82(); virtual void vf83(); virtual void vf84(); virtual void vf85();
+	virtual void vf86(); virtual void vf87(); virtual void vf88(); virtual void vf89(); virtual void vf90(); virtual void vf91(); virtual void vf92();
+	virtual void vf93(); virtual void vf94(); virtual void vf95(); virtual void vf96(); virtual void vf97(); virtual void vf98(); virtual void vf99();
+	virtual void vf100(); virtual void vf101(); virtual void vf102(); virtual void vf103(); virtual void vf104(); virtual void vf105(); virtual void vf106();
+	virtual void vf107(); virtual void vf108(); virtual void vf109(); virtual void vf110(); virtual void vf111(); virtual void vf112(); virtual void vf113();
+	virtual void vf114(); virtual void vf115(); virtual void vf116(); virtual void vf117(); virtual void vf118(); virtual void vf119(); virtual void vf120();
+	virtual void vf121(); virtual void vf122(); virtual void vf123(); virtual void vf124(); virtual void vf125(); virtual void vf126(); virtual void vf127();
+	virtual void vf128();
+	virtual void vf129();
+	bool sub_100f17f0();
+	void sub_100f1860();
+	void sub_101a9920(int *w, int *h);
+	void sub_101a98f0(int a, int b);
+	void sub_101a9950(int, int, int, int);
+};
+struct IHudObj_100f1c50 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void vf18(); };
+struct IScheme_100f1c50 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65();
+	virtual int vfunc66(int); };
+
+#include "CHudElement.h"
+#include "vgui2__Panel.h"
+
+// the tick is a vgui2::Panel virtual (IClientPanel slot 2 in the game's vtable); a stand-in Panel subclass declares it
+// under the project's name so that CHudChat43's override gets the Panel-adjusted this, as in the game
+class CChatPanelTick43 : public vgui2::Panel
+{
+public:
+	virtual void sub_100f1c50();
+};
+
+class CHudChat43 : public CHudElement, public CChatPanelTick43
+{
+public:
+	CChatLineV_100f1c50 *m_ChatLines[6];
+	bool m_b70;
+	bool m_b71;
+	int m_i74;
+	bool m_b78;
+	struct HomePos { int x, y; } m_home;	// the position CHudChat::SetPos (vfunc13, 0x100f25b0) records
+	int m_i84;
+	int m_i88;
+	int m_i8c;
+	virtual void sub_100f1c50();
+	virtual void SetPos(int x, int y);	// primary vtable slot 13
+};
+
+extern IHudObj_100f1c50 *g_105f99d8;
+extern int g_104d0f54;
+IScheme_100f1c50 *sub_101ac8d0();
+int sub_100f1e20(const void *, const void *);
+
+// TARGET: CHudChat43::sub_100f1c50
+void CHudChat43::sub_100f1c50()
+{
+	if (!engine->IsInGame() && m_i74)
+		g_105f99d8->vf18();
+	int w, h, lw, lh;
+	int maxW = 0;
+	int count = 0;
+	int maxH = 0;
+	int i;
+	for (i = 0; i < 6; i++)
+	{
+		CChatLineV_100f1c50 *line = m_ChatLines[i];
+		if (!line)
+			continue;
+		if (!line->IsVisible())
+			continue;
+		if (line->sub_100f17f0())
+		{
+			line->sub_100f1860();
+			m_b71 = m_b70 = true;
+			continue;
+		}
+		line->vf129();
+		line->sub_101a9920(&lw, &lh);
+		if (lw > maxW)
+			maxW = lw;
+		if (lh > maxH)
+			maxH = lh;
+		count++;
+	}
+	m_i88 = sub_101ac8d0()->vfunc66(g_104d0f54) + maxW;
+	if (m_b71)
+	{
+		m_b71 = false;
+		sub_101a9920(&w, &h);
+		int th = count * 19;
+		if (th != h)
+			m_b70 = true;
+		if (m_b70)
+		{
+			m_i8c = th;
+			m_i84 = 0;
+			if (m_b78)
+			{
+				// move the panel up by the text height without changing the recorded home position
+				HomePos saved = m_home;
+				SetPos(m_home.x, m_home.y - th);
+				m_home = saved;
+			}
+			qsort(m_ChatLines, 6, sizeof(CChatLineV_100f1c50 *), sub_100f1e20);
+			int currentY = th - 19;
+			for (i = 5; i >= 0; i--)
+			{
+				CChatLineV_100f1c50 *line = m_ChatLines[i];
+				if (!line)
+					continue;
+				if (!line->IsVisible())
+				{
+					line->sub_101a98f0(w, 19);
+					continue;
+				}
+				line->sub_101a9950(0, currentY, w, 19);
+				currentY -= 19;
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f1e20 size=0xbc
 #pragma auto_inline(off)
 struct CUnknown100f1850 { char pad[0xbc]; float m_bc; float sub_100f1850(); };
