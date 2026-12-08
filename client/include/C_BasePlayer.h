@@ -167,7 +167,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc163();
 	virtual C_BaseCombatWeapon *vfunc164(int);	// the weapon of a slot (0x100a7c40 hands it to vfunc168)
 	virtual C_BaseCombatWeapon * vfunc165(int, int);
-	virtual C_BaseCombatWeapon *vfunc166(int, int, int);
+	virtual C_BaseCombatWeapon *vfunc166(int, int, bool);
 	virtual C_BaseCombatWeapon * vfunc167();
 	virtual void vfunc168(int);
 	virtual void vfunc169(int);
