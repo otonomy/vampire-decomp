@@ -191850,6 +191850,604 @@ void CUnknown10184ba0::sub_10184ba0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10184bc0 size=0x1883
+#include "VItemInfoUI.h"
+#include "StatOwner2.h"
+#include "C_BasePlayer.h"
+#include "C_ItemGKeyring.h"
+#include "CUnknown101d7520.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define VS1(n) virtual void s##n();
+#define VS10(n) VS1(n##0) VS1(n##1) VS1(n##2) VS1(n##3) VS1(n##4) VS1(n##5) VS1(n##6) VS1(n##7) VS1(n##8) VS1(n##9)
+
+struct VIIEditView
+{
+	VS10(0) VS10(1) VS1(20)
+	virtual void SetVisible(bool b);	// 21
+	VS1(22) VS1(23) VS1(24) VS1(25) VS1(26) VS1(27) VS1(28) VS1(29)
+	VS10(3) VS10(4) VS10(5) VS10(6) VS10(7) VS10(8) VS10(9)
+	VS1(100)
+	virtual void vfunc101();	// 101
+	VS1(102) VS1(103) VS1(104) VS1(105) VS1(106)
+	virtual void SetText(const char *psz);	// 107
+	VS1(108) VS1(109) VS1(110) VS1(111) VS1(112) VS1(113) VS1(114) VS1(115) VS1(116) VS1(117)
+	virtual void vfunc118();	// 118
+	VS1(119) VS1(120)
+	virtual void InsertString(const char *psz);	// 121
+	VS1(122) VS1(123) VS1(124) VS1(125) VS1(126) VS1(127) VS1(128) VS1(129)
+	VS1(130) VS1(131) VS1(132) VS1(133) VS1(134) VS1(135) VS1(136) VS1(137) VS1(138) VS1(139)
+	virtual void vfunc140(bool b);	// 140
+	VS1(141) VS1(142) VS1(143) VS1(144)
+	virtual void SetFgColor(int color);	// 145
+	virtual void vfunc146(int n);	// 146
+
+	int sub_101b1c70();
+	int sub_101b16e0();
+};
+
+struct VIIEntityView
+{
+	VS10(0) VS10(1) VS10(2) VS10(3) VS10(4) VS10(5) VS10(6) VS10(7) VS10(8) VS10(9)
+	VS10(10) VS10(11) VS10(12) VS10(13) VS10(14) VS10(15) VS10(16) VS10(17) VS10(18) VS10(19)
+	VS10(20) VS10(21) VS1(220) VS1(221) VS1(222)
+	virtual const char *GetItemName();	// 223
+};
+
+struct VIIModelView
+{
+	void sub_1018b320(const char *pszModel);
+	void sub_1018bc30(const char *pszActivity);
+	void sub_1018b350(int a);
+};
+
+struct VIIItemView
+{
+	void *sub_1007b160();
+	int sub_1007d520(C_BasePlayer *pPlayer, int a, char b);
+	int sub_1007d600(C_BasePlayer *pPlayer, int a, char b);
+	bool sub_1007d760(C_BasePlayer *pPlayer, int a, int b);
+	bool sub_1007d790(C_BasePlayer *pPlayer, int a, int b);
+};
+
+struct VIIItemTypeRec
+{
+	int m_id;
+	int m_unk4;
+	int m_unk8;
+	unsigned char m_bit0 : 1;
+	unsigned char m_bit1 : 1;
+	unsigned char m_bit2 : 1;
+	void sub_1014f1d0(int id);
+};
+
+struct VIIStatRec
+{
+	int m_id;
+	int m_unk4; int m_unk8; int m_unkc; int m_unk10;
+	const char *m_pszName;
+	void sub_1014ada0(int id);
+	int sub_1014b3b0(C_BasePlayer *pPlayer);
+};
+
+struct VIIMap
+{
+	int sub_10160280(int v);
+	int sub_10160250(int v);
+};
+
+struct VIIMapTables
+{
+	int sub_10160500(const char *pszName);
+	VIIMap *sub_10160590(int id);
+};
+
+struct VIIStatInfo { char m_pad[0x14]; const char *m_pszName; };
+struct VIIStatInfoList { VIIStatInfo *sub_1015cfe0(int id); };
+
+struct VIIDmg { const char *sub_10159400(); };
+
+extern VIIMapTables g_105f985c;
+extern VIIStatInfoList g_105f90b8;
+
+extern int g_105e85dc;
+extern VIIItemTypeRec **g_105e85e0;
+extern unsigned char g_10680f7c;
+extern VIIItemTypeRec g_10680f80;
+extern int g_105e8138;
+extern VIIStatRec **g_105e813c;
+extern unsigned char g_10680f34;
+extern VIIStatRec g_10680f40;
+extern unsigned char g_10680f94;
+
+extern void *g_105fb7e8;
+extern char g_105fb7e4;
+extern int g_105fb764;
+extern int g_105fb768;
+extern int g_105fb7d4;
+extern int g_105fb7d8;
+extern int g_105fb7e0;
+extern unsigned char g_105fb76c;
+extern int g_105fb770;
+extern int g_105fb774;
+extern int g_105fb7a8;
+extern char g_102c9d34[];
+extern char g_1027feac[];
+
+void __cdecl sub_1007daf0();
+void __cdecl sub_1007db20();
+void __cdecl sub_1004c530();
+
+#define UISTR(tab, i) g_105f93c0.sub_1015f2f0(tab)->sub_1015ecd0(i)
+#define DATA_INT(off) (*(int *)((char *)pData + (off)))
+
+static __forceinline VIIItemTypeRec *GetItemTypeRec(int id)
+{
+	for (int i = 0; i < g_105e85dc; i++)
+		if (g_105e85e0[i]->m_id == id)
+			return g_105e85e0[i];
+	if (!(g_10680f7c & 1))
+	{
+		g_10680f7c |= 1;
+		g_10680f80.sub_1014f1d0(-1);
+		atexit(sub_1007daf0);
+	}
+	return &g_10680f80;
+}
+
+static __forceinline VIIStatRec *GetStatRec(int id)
+{
+	for (int i = 0; i < g_105e8138; i++)
+		if (g_105e813c[i]->m_id == id)
+			return g_105e813c[i];
+	if (!(g_10680f34 & 1))
+	{
+		g_10680f34 |= 1;
+		g_10680f40.sub_1014ada0(-1);
+		atexit(sub_1007db20);
+	}
+	return &g_10680f40;
+}
+
+extern CVStatList_t g_10680fa0;
+
+inline CVStatList_t *FindStatList(CVStatListManager_t *m, int type)
+{
+	for (int i = 0; i < m->m_nLists; i++)
+	{
+		if (m->m_pLists[i]->m_field10 == type)
+			return m->m_pLists[i];
+	}
+	if (!(g_10680f94 & 1))
+	{
+		g_10680f94 |= 1;
+		g_10680fa0.CVStatList_t::CVStatList_t(-1);
+		atexit(sub_1004c530);
+	}
+	return &g_10680fa0;
+}
+
+void VItemInfoUI::sub_10184bc0(int a, char bAlt, bool bForce)
+{
+	C_BaseCombatWeapon *pItem = (C_BaseCombatWeapon *)a;
+
+	if ((void *)pItem == g_105fb7e8 && bAlt == g_105fb7e4 && !bForce)
+		return;
+
+	g_105fb7e8 = pItem;
+	g_105fb7e4 = bAlt;
+
+	if (pItem)
+	{
+		void *pData = ((VIIItemView *)pItem)->sub_1007b160();
+		C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+		const char *pszName;
+		const char *pszModel;
+		if (bAlt)
+		{
+			pszName = (char *)pData + 0x2780;
+			pszModel = (char *)pData + 0x26fc;
+		}
+		else
+		{
+			pszName = (char *)pData + 0x88;
+			pszModel = (char *)pData + 0x2388;
+		}
+		if (*pszModel)
+		{
+			((VIIModelView *)m_n184)->sub_1018b320(pszModel);
+			((VIIModelView *)m_n184)->sub_1018bc30("ACT_IDLE");
+		}
+
+		bool bCanAfford = false;
+		char szCost[0x28];
+		if (m_b180)
+		{
+			if (pPlayer && !*(int *)((char *)pPlayer + 0x1624))
+			{
+				sprintf(szCost, "%s: %s%d", UISTR("CostStrings", 6), UISTR("UIInfoStrs", 4), ((VIIItemView *)pItem)->sub_1007d520(pPlayer, 0, bAlt));
+				if (((VIIItemView *)pItem)->sub_1007d790(pPlayer, 0, 0))
+					bCanAfford = true;
+			}
+			else
+			{
+				sprintf(szCost, "%s: %s%d", UISTR("CostStrings", 6), UISTR("UIInfoStrs", 4), ((VIIItemView *)pItem)->sub_1007d600(pPlayer, 0, bAlt));
+				if (((VIIItemView *)pItem)->sub_1007d760(pPlayer, 0, 0))
+					bCanAfford = true;
+			}
+		}
+		else
+		{
+			szCost[0] = 0;
+		}
+
+		char szLine[0x100];
+		char szAlt[0x100];
+		char sz274[0x100];
+		char sz374[0x100];
+		char sz474[0x100];
+		char sz574[0x100];
+		char sz674[0x100];
+		char sz774[0x100];
+		char sz874[0x100];
+		char sz974[0x100];
+		char sza74[0x100];
+		char szTmp[0x20];
+
+		bool bWeapon = GetItemTypeRec(DATA_INT(0x24d0))->m_bit2;
+		bool bShow = GetItemTypeRec(DATA_INT(0x24d0))->m_bit0 && bWeapon;
+		if (bShow)
+		{
+			if (bAlt)
+				sprintf(szAlt, "Magazine Size: ~ %d\n", DATA_INT(0x2668));
+			else
+				sprintf(szAlt, "%s ~ %s\n", UISTR("UIInfoStrs", 0), ((VIIDmg *)((char *)pData + 0x23a78))->sub_10159400());
+		}
+		else
+			szAlt[0] = 0;
+		if (bShow)
+		{
+			if (DATA_INT(0x2668) != -1 && !bAlt)
+			{
+				szAlt[0] = 0;
+				int v = GetStatRec(0xb)->sub_1014b3b0(pPlayer);
+				int bonus = v - DATA_INT(0x23cdc);
+				int base = DATA_INT(0x23a7c);
+				int total = (DATA_INT(0x23cd8) + bonus) * base;
+				sz774[0] = 0;
+				if (DATA_INT(0x23cdc) < 0)
+				{
+					sz674[0] = 0;
+					sz874[0] = 0;
+					sza74[0] = 0;
+					sz974[0] = 0;
+					sz574[0] = 0;
+					sz274[0] = 0;
+					sz374[0] = 0;
+					sz474[0] = 0;
+				}
+				else
+				{
+				sprintf(sz974, "%s ~ %d\n", UISTR("UIInfoStrs", 7), DATA_INT(0x23cdc));
+				sprintf(sz574, "%s ~ %d\n", UISTR("UIInfoStrs", 9), total);
+				sprintf(sz274, "%s ~ %d\n", UISTR("UIInfoStrs", 10), DATA_INT(0x23cd8));
+				sprintf(sz374, "%s ~ %d\n", UISTR("UIInfoStrs", 11), bonus);
+				sprintf(sz474, "%s ~ %d\n", UISTR("UIInfoStrs", 12), base);
+				if (!(g_105fb76c & 1))
+				{
+					g_105fb76c |= 1;
+					g_105fb770 = g_105f985c.sub_10160500("Item_FireRate_Str_Mapping");
+				}
+				if (!(g_105fb76c & 2))
+				{
+					g_105fb76c |= 2;
+					g_105fb774 = g_105f985c.sub_10160500("Item_Range_Str_Mapping");
+				}
+				if (!(g_105fb76c & 4))
+				{
+					g_105fb76c |= 4;
+					g_105fb7a8 = g_105f985c.sub_10160500("Item_Reload_Str_Mapping");
+				}
+				sprintf(sz674, "%s ~ %s\n", UISTR("UIInfoStrs", 1), UISTR("ItemFireRateStrs", g_105f985c.sub_10160590(g_105fb770)->sub_10160280(DATA_INT(0x23b40))));
+				sprintf(sz874, "%s ~ %s\n", UISTR("UIInfoStrs", 2), UISTR("ItemRangeStrs", g_105f985c.sub_10160590(g_105fb774)->sub_10160250(DATA_INT(0x23b50))));
+				int reload;
+				if (!(*((unsigned char *)pData + 0x242c) & 8))
+					reload = g_105f985c.sub_10160590(g_105fb7a8)->sub_10160280(DATA_INT(0x2678));
+				else
+					reload = g_105f985c.sub_10160590(g_105fb7a8)->sub_10160250(0);
+				sprintf(sza74, "%s ~ %s\n", UISTR("UIInfoStrs", 3), UISTR("ItemReloadStrs", reload));
+				}
+			}
+			else
+			{
+				szAlt[0] = 0;
+				sz674[0] = 0;
+				sz874[0] = 0;
+				sza74[0] = 0;
+				const char *pszItem = ((VIIEntityView *)pItem)->GetItemName();
+				bool bFists = _strcmpi(pszItem, "item_w_fists") == 0;
+				int v;
+				if (bFists)
+					v = GetStatRec(9)->sub_1014b3b0(pPlayer);
+				else
+					v = GetStatRec(10)->sub_1014b3b0(pPlayer);
+				int bonus = v - DATA_INT(0x23cdc);
+				int base = DATA_INT(0x23a7c);
+				int total = (DATA_INT(0x23cd8) + bonus) * base;
+				sz974[0] = 0;
+				if (bFists)
+					sprintf(sz774, "%s ~ %d\n", UISTR("UIInfoStrs", 0xe), DATA_INT(0x23cdc));
+				else
+					sprintf(sz774, "%s ~ %d\n", UISTR("UIInfoStrs", 8), DATA_INT(0x23cdc));
+				sprintf(sz574, "%s ~ %d\n", UISTR("UIInfoStrs", 9), total);
+				sprintf(sz274, "%s ~ %d\n", UISTR("UIInfoStrs", 10), DATA_INT(0x23cd8));
+				sprintf(sz374, "%s ~ %d\n", UISTR("UIInfoStrs", 11), bonus);
+				sprintf(sz474, "%s ~ %d\n", UISTR("UIInfoStrs", 12), base);
+			}
+		}
+		else
+		{
+			sz774[0] = 0;
+			sz674[0] = 0;
+			sz874[0] = 0;
+			sza74[0] = 0;
+			sz974[0] = 0;
+			sz574[0] = 0;
+			sz274[0] = 0;
+			sz374[0] = 0;
+			sz474[0] = 0;
+		}
+
+		sub_10186450((int)pszName);
+		sub_10186530(szCost, bCanAfford);
+		if (*(int *)((char *)pItem + 0x958) >= 0)
+		{
+			sprintf(szLine, "%s %s%d.\n\n", UISTR("UIInfoStrs", 0xd), UISTR("UIInfoStrs", 4), *(int *)((char *)pItem + 0x958));
+			((VIIEditView *)&m_desc)->InsertString(szLine);
+		}
+
+		if (bAlt)
+		{
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb768);
+			((VIIEditView *)&m_desc)->vfunc146(0x50);
+			((VIIEditView *)&m_desc)->InsertString(szAlt);
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+			((VIIEditView *)&m_desc)->vfunc146(0);
+			((VIIEditView *)&m_desc)->InsertString((char *)pData + 0x2800);
+			((VIIEditView *)&m_desc)->vfunc118();
+		}
+		else
+		{
+		C_ItemGKeyring *pKeyring = dynamic_cast<C_ItemGKeyring *>(pItem);
+		if (pKeyring)
+		{
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+			((VIIEditView *)&m_desc)->InsertString(UISTR("UIInfoStrs", 5));
+			sprintf(szTmp, g_102c9d34);
+			((VIIEditView *)&m_desc)->InsertString(szTmp);
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb768);
+			sprintf(szTmp, g_1027feac);
+			if (*(int *)((char *)pKeyring + 0x984))
+			{
+				for (int i = 0; i < *(int *)((char *)pKeyring + 0x984); i++)
+				{
+					((VIIEditView *)&m_desc)->InsertString(*(char **)((char *)pKeyring + 0x978) + i * 0xc0 + 0x60);
+					((VIIEditView *)&m_desc)->InsertString(szTmp);
+				}
+			}
+			else
+			{
+				((VIIEditView *)&m_desc)->InsertString(UISTR("UIInfoStrs", 6));
+			}
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+			((VIIEditView *)&m_desc)->vfunc118();
+		}
+		else if (DATA_INT(0x4fec0) > 0)
+		{
+			if (DATA_INT(0x4fec0) > 9999)
+			{
+				sub_10186450((int)UISTR("UIRequirementStrs", 5));
+				sub_10186530(szCost, bCanAfford);
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+				((VIIEditView *)&m_desc)->InsertString(UISTR("UIOccultStrs", g_105fb7e0));
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb768);
+				sprintf(szLine, "\n\n%s %d %s", UISTR("UIRequirementStrs", 4), DATA_INT(0x4fec0), UISTR("UIOccultStrs", 0));
+				((VIIEditView *)&m_desc)->InsertString(szLine);
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+			}
+			else
+			{
+			if (DATA_INT(0x4fed0) == 4)
+			{
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb7d8);
+				sprintf(szLine, "\n\n%s %d\n\n", UISTR("UIOccultStrs", 4), *(int *)((char *)pItem + 0x97c));
+				((VIIEditView *)&m_desc)->InsertString(szLine);
+			}
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+			((VIIEditView *)&m_desc)->vfunc146(0);
+			((VIIEditView *)&m_desc)->InsertString((char *)pData + 0x108);
+			((VIIEditView *)&m_desc)->vfunc118();
+			}
+		}
+		else
+		{
+			int reqLevel;
+			bool bFlag;
+			int bHasReq;
+			int reqStat;
+
+			reqLevel = DATA_INT(0x4feb4);
+			bFlag = false;
+			bHasReq = 0;
+			reqStat = 0;
+			if (DATA_INT(0x4feb8) && DATA_INT(0x4febc))
+			{
+				switch (DATA_INT(0x4feb8))
+				{
+				case 1:
+					if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) >= 2)
+						bFlag = true;
+					break;
+				case 2:
+					if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) != 2 &&
+						FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) != 3 &&
+						FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) >= 2)
+						bFlag = true;
+					break;
+				case 3:
+					if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) != 4 &&
+						FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) >= 4)
+						bFlag = true;
+					break;
+				}
+			}
+
+			bool bReqMet = false;
+			if (GetStatRec(4)->sub_1014b3b0(pPlayer) >= DATA_INT(0x4feb4))
+			{
+				if (!DATA_INT(0x4feb8) || !DATA_INT(0x4febc))
+					bReqMet = true;
+				else
+				{
+					switch (DATA_INT(0x4feb8))
+					{
+					case 1:
+						if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) >= 2)
+							bFlag = true;
+						bReqMet = true;
+						break;
+					case 2:
+						if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) == 2 || FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) == 3)
+							bReqMet = true;
+						else if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) < 2)
+						{
+							bHasReq = 1;
+							reqStat = DATA_INT(0x4febc);
+							reqLevel = 2;
+						}
+						else
+						{
+							bFlag = true;
+							bReqMet = true;
+						}
+						break;
+					case 3:
+						if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) == 4)
+							bReqMet = true;
+						else if (FindStatList(&pPlayer->m_StatListManager, 1)->sub_1015dbd0(DATA_INT(0x4febc)) < 4)
+						{
+							bHasReq = 1;
+							reqStat = DATA_INT(0x4febc);
+							reqLevel = 4;
+						}
+						else
+						{
+							bFlag = true;
+							bReqMet = true;
+						}
+						break;
+					}
+				}
+			}
+
+			if (!bReqMet)
+			{
+				sub_10186450((int)UISTR("UIRequirementStrs", 5));
+				sub_10186530(szCost, bCanAfford);
+				if (bFlag)
+				{
+					((VIIEditView *)&m_desc)->SetFgColor(g_105fb7d4);
+					((VIIEditView *)&m_desc)->InsertString(UISTR("UIRequirementStrs", 7));
+					((VIIEditView *)&m_desc)->InsertString(g_102c9d34);
+				}
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+				((VIIEditView *)&m_desc)->InsertString(UISTR("UIKnowledgeStrs", g_105fb7e0));
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb768);
+				if (bHasReq)
+				{
+					const char *const &rStatName = g_105f90b8.sub_1015cfe0(reqStat)->m_pszName;
+					const char *pszStat = rStatName ? rStatName : (const char *)g_102de300;
+					sprintf(szLine, "\n\n%s %s %s %d %s", UISTR("UIRequirementStrs", 1), pszStat, UISTR("UIRequirementStrs", 2), reqLevel, UISTR("UIRequirementStrs", 3));
+					((VIIEditView *)&m_desc)->InsertString(szLine);
+				}
+				else
+				{
+					sprintf(szLine, "\n\n%s %d %s", UISTR("UIRequirementStrs", 0), reqLevel, UISTR("UIRequirementStrs", 3));
+					((VIIEditView *)&m_desc)->InsertString(szLine);
+				}
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+			}
+			else
+			{
+			int nReq10 = DATA_INT(0x4fec8);
+			szLine[0] = 0;
+			if (nReq10 > 0)
+			{
+				const char *psz = GetStatRec(10)->m_pszName;
+				if (!psz)
+					psz = (const char *)g_102de300;
+				sprintf(szLine, "%s %s ~ %d\n", psz, UISTR("UIRequirementStrs", 6), DATA_INT(0x4fec8));
+			}
+			else if (DATA_INT(0x4fec4) > 0)
+			{
+				const char *psz = GetStatRec(0xb)->m_pszName;
+				if (!psz)
+					psz = (const char *)g_102de300;
+				sprintf(szLine, "%s %s ~ %d\n", psz, UISTR("UIRequirementStrs", 6), DATA_INT(0x4fec4));
+			}
+			if (bFlag)
+			{
+				((VIIEditView *)&m_desc)->SetFgColor(g_105fb7d4);
+				((VIIEditView *)&m_desc)->InsertString(UISTR("UIRequirementStrs", 7));
+				((VIIEditView *)&m_desc)->InsertString(g_102c9d34);
+			}
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb768);
+			((VIIEditView *)&m_desc)->vfunc146(0x32);
+			((VIIEditView *)&m_desc)->InsertString(szLine);
+			((VIIEditView *)&m_desc)->InsertString(szAlt);
+			((VIIEditView *)&m_desc)->InsertString(sz974);
+			((VIIEditView *)&m_desc)->InsertString(sz774);
+			((VIIEditView *)&m_desc)->InsertString(sz574);
+			((VIIEditView *)&m_desc)->InsertString(sz274);
+			((VIIEditView *)&m_desc)->InsertString(sz374);
+			((VIIEditView *)&m_desc)->InsertString(sz474);
+			((VIIEditView *)&m_desc)->InsertString(sz674);
+			((VIIEditView *)&m_desc)->InsertString(sz874);
+			((VIIEditView *)&m_desc)->InsertString(sza74);
+			((VIIEditView *)&m_desc)->SetFgColor(g_105fb764);
+			((VIIEditView *)&m_desc)->vfunc146(0);
+			((VIIEditView *)&m_desc)->InsertString((char *)pData + 0x108);
+			((VIIEditView *)&m_desc)->vfunc118();
+		}
+		}
+		}
+
+		((VIIEditView *)&m_desc)->vfunc101();
+		((VIIEditView *)&m_desc)->SetVisible(true);
+		int nVisible = ((VIIEditView *)&m_desc)->sub_101b1c70();
+		if (((VIIEditView *)&m_desc)->sub_101b16e0() > nVisible)
+		{
+			((VIIEditView *)&m_desc)->vfunc140(true);
+			((VIIEditView *)&m_help)->SetVisible(true);
+		}
+		else
+		{
+			((VIIEditView *)&m_desc)->vfunc140(false);
+			((VIIEditView *)&m_help)->SetVisible(false);
+		}
+	}
+	else
+	{
+		((VIIEditView *)&m_desc)->SetText((const char *)g_102de300);
+		((VIIEditView *)&m_desc)->vfunc101();
+		((VIIEditView *)&m_desc)->SetVisible(false);
+		((VIIModelView *)m_n184)->sub_1018b350(0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10186450 size=0xd7
 #include "VItemInfoUI.h"
 #include <string.h>
