@@ -30269,6 +30269,155 @@ void sub_100468f0(Vector &position, Vector &normal)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10046b50 size=0x457
+#include "engineclient.h"
+#include "Vector.h"
+
+struct TP_10046b50 {
+	char pad[0x18];
+	float m_flDieTime;	// 0x18
+	float m_flLifetime;	// 0x1c
+	Vector m_vecVelocity;	// 0x20
+	float m_flLength;	// 0x2c
+	float m_flWidth;	// 0x30
+	float m_flColor[4];	// 0x34
+};
+struct SP_10046b50
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char m_pad37;
+	float m_flRollDelta;	// 0x38
+};
+typedef unsigned char PMaterialHandle_10046b50;	// PMaterialHandle: VtMB GetPMaterial returns a byte handle
+struct Emit_10046b50 {
+	char m_pad[0xe0];
+	float m_flGravity;	// 0xe0
+	float m_flCollisionDampen;	// 0xe4
+	int m_pade8;
+	int m_nFlags;	// 0xec
+	float m_flVelocityDampen;	// 0xf0
+	void sub_10118080(const Vector &origin);
+	PMaterialHandle_10046b50 sub_101180b0(const char *name);
+	void *sub_101180c0(int size, PMaterialHandle_10046b50 mat, const Vector &offset);
+	void sub_10117fe0();
+	Emit_10046b50 *sub_10045eb0(const char *name);
+};
+struct Ptr_10046b50 {
+	Emit_10046b50 *m_p;
+	Ptr_10046b50(Emit_10046b50 *p) { m_p = 0; sub_10049000(p); }
+	~Ptr_10046b50() { if (m_p) m_p->sub_10117fe0(); }
+	void sub_10049000(Emit_10046b50 *p);
+	Emit_10046b50 *operator->() const { return m_p; }
+	operator Emit_10046b50 *() const { return m_p; }
+};
+struct SimplePtr_10046b50 {
+	Emit_10046b50 *m_p;
+	~SimplePtr_10046b50() { if (m_p) m_p->sub_10117fe0(); }
+	Emit_10046b50 *operator->() const { return m_p; }
+};
+extern void sub_10118160(SimplePtr_10046b50 *out, const char *name);
+bool sub_10045d60(const Vector &pos);
+void *__cdecl operator new(unsigned int);
+
+inline Emit_10046b50 *Create_10046b50(const char *pDebugName)
+{
+	Emit_10046b50 *pNew = (Emit_10046b50 *)operator new(0xf4);
+	return pNew ? pNew->sub_10045eb0(pDebugName) : 0;
+}
+
+// FX_MetalSpark (cl_dll/fx_sparks.cpp, VtMB: no iScale)
+// TARGET: sub_10046b50
+void sub_10046b50(const Vector &position, const Vector &normal)
+{
+	Vector offset = position + (normal * 1.0f);
+	Ptr_10046b50 sparkEmitter = Create_10046b50("FX_MetalSpark 1");
+	if (!sparkEmitter)
+		return;
+	sparkEmitter->sub_10118080(offset);
+	sparkEmitter->m_nFlags |= 1;
+	sparkEmitter->m_flVelocityDampen = 8.0f;
+	sparkEmitter->m_flGravity = 400.0f;
+	sparkEmitter->m_flCollisionDampen = 0.25f;
+
+	int numSparks = enginerandom->RandomInt(4, 8);
+	TP_10046b50 *pParticle;
+	PMaterialHandle_10046b50 hMaterial = sparkEmitter->sub_101180b0("effects/spark");
+	Vector dir;
+	float length = 0.1f;
+	for (int i = 0; i < numSparks; i++)
+	{
+		pParticle = (TP_10046b50 *)sparkEmitter->sub_101180c0(0x44, hMaterial, offset);
+		if (pParticle == 0)
+			return;
+		pParticle->m_flLifetime = 0.0f;
+		pParticle->m_flDieTime = enginerandom->RandomFloat(0.1f, 0.2f);
+		float spreadOfs = enginerandom->RandomFloat(0.0f, 2.0f);
+		dir[0] = normal[0] + enginerandom->RandomFloat(-(0.5f * spreadOfs), (0.5f * spreadOfs));
+		dir[1] = normal[1] + enginerandom->RandomFloat(-(0.5f * spreadOfs), (0.5f * spreadOfs));
+		dir[2] = normal[2] + enginerandom->RandomFloat(-(0.5f * spreadOfs), (0.5f * spreadOfs));
+		VectorNormalize(dir);
+		pParticle->m_flWidth = enginerandom->RandomFloat(1.0f, 4.0f);
+		pParticle->m_flLength = enginerandom->RandomFloat(length * 0.25f, length);
+		pParticle->m_vecVelocity = dir * enginerandom->RandomFloat((128.0f * (2.0f - spreadOfs)), (512.0f * (2.0f - spreadOfs)));
+		pParticle->m_flColor[0] = 1.0f;
+		pParticle->m_flColor[1] = 1.0f;
+		pParticle->m_flColor[2] = 1.0f;
+		pParticle->m_flColor[3] = 1.0f;
+	}
+
+	offset = position + (normal * 2.0f);
+
+	if (sub_10045d60(offset) == false)
+	{
+		SimplePtr_10046b50 pSimple;
+		sub_10118160(&pSimple, "FX_MetalSpark");
+		pSimple->sub_10118080(offset);
+
+		SP_10046b50 *sParticle = (SP_10046b50 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("sprites/rico1_noz"), offset);
+		if (sParticle == 0)
+			return;
+		sParticle->m_flLifetime = 0.0f;
+		sParticle->m_flDieTime = 0.1f;
+		sParticle->m_vecVelocity.Init();
+		sParticle->m_uchColor[0] = 255;
+		sParticle->m_uchColor[1] = 255;
+		sParticle->m_uchColor[2] = 255;
+		sParticle->m_uchStartAlpha = 255;
+		sParticle->m_uchEndAlpha = 0;
+		sParticle->m_uchStartSize = enginerandom->RandomInt(2, 4);
+		sParticle->m_uchEndSize = sParticle->m_uchStartSize * 2;
+		sParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		sParticle->m_flRollDelta = enginerandom->RandomFloat(-2.0f, 2.0f);
+
+		sParticle = (SP_10046b50 *)pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("effects/yellowflare"), offset);
+		if (sParticle == 0)
+			return;
+		sParticle->m_flLifetime = 0.0f;
+		sParticle->m_flDieTime = 0.1f;
+		sParticle->m_vecVelocity.Init();
+		float fColor = enginerandom->RandomInt(8, 16);
+		sParticle->m_uchColor[0] = fColor;
+		sParticle->m_uchColor[1] = fColor;
+		sParticle->m_uchColor[2] = fColor;
+		sParticle->m_uchStartAlpha = fColor;
+		sParticle->m_uchEndAlpha = 0;
+		sParticle->m_uchStartSize = enginerandom->RandomInt(4, 8);
+		sParticle->m_uchEndSize = sParticle->m_uchStartSize * 4;
+		sParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+		sParticle->m_flRollDelta = enginerandom->RandomFloat(-8.0f, 8.0f);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10046fb0 size=0x9ca
 #include "engineclient.h"
 #include "Vector.h"
