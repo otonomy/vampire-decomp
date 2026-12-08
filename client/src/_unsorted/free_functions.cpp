@@ -130646,6 +130646,97 @@ void __stdcall sub_10122930(int)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101229c0 size=0x10d
+#include "CPrediction.h"
+#include "C_BaseEntity.h"
+#include "CGlobalVarsBase.h"
+#include "C_BasePlayer.h"
+void sub_10092530();
+void sub_100923c0(char, char);
+// the game's IPredictionSystem list (g_pPredictionSystems, 0x104e17dc): next at +4, m_bSuppressEvent at +8
+struct PredSystemView
+{
+	virtual ~PredSystemView();
+	PredSystemView *m_pNextSystem;
+	bool m_bSuppressEvent;
+	PredSystemView *GetNext() { return m_pNextSystem; }
+	void SetSuppressEvent(bool state) { m_bSuppressEvent = state; }
+	static void SuppressEvents(bool state);
+};
+extern PredSystemView *g_104e17dc;
+inline void PredSystemView::SuppressEvents(bool state)
+{
+	PredSystemView *sys = g_104e17dc;
+	while (sys)
+	{
+		sys->SetSuppressEvent(state);
+		sys = sys->GetNext();
+	}
+}
+struct IPredictableListView { virtual C_BaseEntity *GetPredictable(int); virtual int GetPredictableCount(); };
+extern IPredictableListView *g_102af678;	// predictables
+extern void *g_104df784;	// the move helper
+struct PredCmd_10122440 { int m_unk[4]; float frametime; };
+struct PredPlayer_10122440;
+struct CUnknown1007dba0 { char sub_1007dba0(); };
+// stand-in for the header patch: CPrediction gains the member
+class CPredictionS : public CPrediction
+{
+public:
+	void sub_101229c0(int current_command, int a2, float curtime, PredCmd_10122440 *cmd, C_BasePlayer *localPlayer);
+};
+void CPredictionS::sub_101229c0(int current_command, int a2, float curtime, PredCmd_10122440 *cmd, C_BasePlayer *localPlayer)
+{
+	sub_10092530();
+	sub_100923c0(1, 0);
+
+	PredSystemView::SuppressEvents(!vfunc14());
+
+	int i;
+	for (i = 0; i < g_102af678->GetPredictableCount(); i++)
+	{
+		// Always reset
+		gpGlobals->curtime = curtime;
+		gpGlobals->frametime = cmd->frametime;
+
+		C_BaseEntity *entity = g_102af678->GetPredictable(i);
+		if (!entity)
+			continue;
+
+		bool islocal = (localPlayer == entity) ? true : false;
+
+		// Local player simulates first, if this assert fires then the predictables list isn't sorted
+		//  correctly (or we started predicting C_World???)
+		if (islocal)
+		{
+			Assert(i == 0);
+		}
+
+		bool predicted = entity->sub_100a2600();
+
+		if (!predicted && !vfunc14())
+			continue;
+
+		if (predicted && islocal)
+		{
+			vfunc18(g_104df784, (PredPlayer_10122440 *)localPlayer, cmd);
+			continue;
+		}
+
+		if (entity->sub_100a2450() & 0x40000)
+			continue;
+
+		if (((CUnknown1007dba0 *)entity)->sub_1007dba0())
+			continue;
+
+		entity->sub_1011d5b0();
+	}
+
+	PredSystemView::SuppressEvents(false);
+	sub_100923c0(0, 0);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10122ad0 size=0x42
 #include "C_BaseEntity.h"
 struct IPredictables { virtual C_BaseEntity *GetPredictable(int i); virtual int GetPredictableCount(); };
