@@ -356,3 +356,125 @@ void C_BaseCombatCharacter::vfunc130(const CBitVecWords *boneMask, Vector *pos, 
 	C_BaseAnimatingOverlay::vfunc130(boneMask, pos, q);
 }
 // END FUNCTION
+
+// FUNCTION: 0x1009a870 size=0x7c0
+#include "C_BaseCombatCharacter.h"
+#include "C_RecipientFilter.h"
+#include "CCollisionProperty.h"
+#include "ConVar.h"
+#include "QAngle.h"
+#include "matrix3x4_t.h"
+
+struct CViewRender_1009a870 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual bool vfunc41(); };
+extern CViewRender_1009a870 *g_102d43d8;
+
+#define EV_S(n) virtual void s##n();
+#define EV_S10(a) EV_S(a##0) EV_S(a##1) EV_S(a##2) EV_S(a##3) EV_S(a##4) EV_S(a##5) EV_S(a##6) EV_S(a##7) EV_S(a##8) EV_S(a##9)
+struct CEntityEyeView_1009a870
+{
+	EV_S(0) EV_S(1) EV_S(2) EV_S(3) EV_S(4) EV_S(5) EV_S(6) EV_S(7) EV_S(8) EV_S(9)
+	EV_S10(1) EV_S10(2) EV_S10(3) EV_S10(4) EV_S10(5) EV_S10(6) EV_S10(7) EV_S10(8) EV_S10(9)
+	EV_S(100) EV_S(101) EV_S(102) EV_S(103) EV_S(104) EV_S(105) EV_S(106)
+	virtual Vector vfunc107();
+};
+
+bool sub_10052ed0();
+const Vector &sub_1018f340();
+const QAngle &sub_1018f350();
+float sub_10004d50(const Vector &v);
+void sub_101094e0(const QAngle &angles, matrix3x4_t &matrix);
+void sub_101080e0(const Vector &in, const matrix3x4_t &matrix, Vector &out);
+void sub_1003f4e0(IRecipientFilter &filter, float delay, const Vector *pos, int modelIndex, float scale, int brightness, float size, const Vector *dir, bool b, int r, int g, int bl);
+
+extern ConVar g_1049d7b8, g_1049d758, g_1049d638, g_1049d5f0, g_1049d560, g_1049d518, g_1049d8a8, g_1049d800, g_1049d3b8, g_1049d370;
+extern ConVar g_1049d680, g_1049d710, g_1049d6c8, g_1049d4d0, g_1049d310, g_1049d2c8, g_1049d848;
+
+template <class T> __forceinline T Lerp(float flPercent, T const &A, T const &B)
+{
+	return A + (B - A) * flPercent;
+}
+
+void C_BaseCombatCharacter::vfunc146(int a, int b, int c, int d)
+{
+	if (g_102d43d8->vfunc41())
+		return;
+	if (sub_10052ed0())
+		return;
+
+	Vector origin;
+	origin = ((CEntityEyeView_1009a870 *)this)->vfunc107();
+	if (origin == GetAbsOrigin())
+	{
+		CCollisionProperty *coll = (CCollisionProperty *)((char *)this + 0x190);
+		origin.z += ((Vector *)coll->vfunc2())->z - coll->vfunc1().z;
+	}
+
+	CPASFilter filter(origin);
+
+	Vector delta = origin - sub_1018f340();
+	float dist = sub_10004d50(delta);
+
+	float frac = (dist - g_1049d7b8.GetFloat()) / (g_1049d758.GetFloat() - g_1049d7b8.GetFloat());
+	float size = Lerp(frac, g_1049d5f0.GetFloat(), g_1049d638.GetFloat()) * 0.5f;
+	float scale = Lerp(frac, g_1049d518.GetFloat(), g_1049d560.GetFloat());
+
+	Vector v1(0, 0, 0);
+	v1.y = Lerp(frac, g_1049d800.GetFloat(), g_1049d8a8.GetFloat());
+	Vector v2(0, 0, 0);
+	v2.z = Lerp(frac, g_1049d370.GetFloat(), g_1049d3b8.GetFloat());
+
+	QAngle ang;
+	ang.y = sub_1018f350().y + 3.141592653589793;
+	if (ang.y > 6.283185307179586)
+		ang.y -= 6.283185307179586;
+	ang.x = 0;
+	ang.z = 0;
+
+	matrix3x4_t matrix;
+	Vector out;
+	sub_101094e0(ang, matrix);
+	sub_101080e0(v1, matrix, out);
+
+	int r = g_1049d680.GetInt();
+	int g = g_1049d710.GetInt();
+	int bl = g_1049d6c8.GetInt();
+	if (d < g_1049d4d0.GetInt())
+	{
+		float f = d;
+		f *= 0.01f;
+		r = Lerp(f, g_1049d310.GetInt(), g_1049d680.GetInt());
+		g = Lerp(f, g_1049d2c8.GetInt(), g_1049d710.GetInt());
+		bl = Lerp(f, g_1049d848.GetInt(), g_1049d6c8.GetInt());
+	}
+
+	if (c)
+	{
+		sub_1003f4e0(filter, 0, &origin, b, scale, 255, size, &v2, true, r, g, bl);
+		origin -= out;
+		sub_1003f4e0(filter, 0, &origin, a, scale, 255, size, &v2, true, r, g, bl);
+		origin += out * 2;
+		sub_1003f4e0(filter, 0, &origin, c, scale, 255, size, &v2, true, r, g, bl);
+	}
+	else if (b)
+	{
+		origin -= out * 0.4f;
+		sub_1003f4e0(filter, 0, &origin, a, scale, 255, size, &v2, true, r, g, bl);
+		origin += 2 * (out * 0.4f);
+		sub_1003f4e0(filter, 0, &origin, b, scale, 255, size, &v2, true, r, g, bl);
+	}
+	else
+	{
+		sub_1003f4e0(filter, 0, &origin, a, scale, 255, size, &v2, true, r, g, bl);
+	}
+}
+
+/* judged with this header patch (not saved; 2003/2004 SDK vector.h has FORCEINLINE operator-=, as Vector.h already has for +=):
+ include/Vector.h:  "	Vector &operator-=(const Vector &v);"            -> "	__forceinline Vector &operator-=(const Vector &v);"
+ include/Vector.h:  "inline Vector &Vector::operator-=(const Vector &v)" -> "__forceinline Vector &Vector::operator-=(const Vector &v)"
+ score 0 with it (h45_inc_fs), 6 on today's headers (filter dtor RemoveAll out of line: the plain-inline -= is charged to the budget).
+*/
+// END FUNCTION
