@@ -133,3 +133,407 @@ void CNetGraphPanel::vfunc2()
 // TARGET: CNetGraphPanel::vfunc107
 bool CNetGraphPanel::vfunc107() { bool b = (sub_101698d0() != 0); return b; }
 // END FUNCTION
+
+// FUNCTION: 0x10169d40 size=0x802
+#include "CNetGraphPanel.h"
+#include "engineclient.h"
+#include "ConVar.h"
+#include "CInput.h"
+
+struct vrect_t { int x, y, width, height; vrect_t *pnext; };
+struct vrect_10168eb0 { int x, y, width, height; vrect_t *pnext; };
+struct packet_latency_t { int latency; int choked; };
+struct netbandwidthgraph_t { unsigned short msgbytes[9]; };
+struct ClientStats_100ad7a0 { int m_nCountedStats[16]; void IncrementCountedStat(int stat, int value) { m_nCountedStats[stat] += value; } };
+
+ClientStats_100ad7a0 *sub_100ad7a0();
+int sub_100cd100();
+int sub_100cd0f0();
+extern "C" __declspec(dllimport) int Q_snprintf(char *, int, const char *, ...);
+
+extern ConVar g_105fadb0;	// net_scale
+extern ConVar g_105fadf8;	// net_graphwidth
+extern ConVar g_105faed0;	// net_graphheight
+
+struct cmdinfo_t { float cmd_lerp; int size; char sent; char pad[3]; };
+struct NGData
+{
+	char m_pad0[0xac];
+	packet_latency_t m_PacketLatency[1024];	// +0xac
+	cmdinfo_t m_Cmdinfo[1024];		// +0x20ac
+	netbandwidthgraph_t m_Graph[1024];	// +0x50ac
+	float m_Framerate;			// +0x98ac
+	float m_flLoss;
+	float m_flChoke;
+	float m_flCmd;
+	unsigned char m_Colors[5][4];		// +0x98bc
+	int m_hFont;				// +0x98d0
+};
+#define m_PacketLatency (((NGData *)this)->m_PacketLatency)
+#define m_Cmdinfo (((NGData *)this)->m_Cmdinfo)
+#define m_Graph (((NGData *)this)->m_Graph)
+#define m_Framerate (((NGData *)this)->m_Framerate)
+#define m_flLoss (((NGData *)this)->m_flLoss)
+#define m_flChoke (((NGData *)this)->m_flChoke)
+#define m_flCmd (((NGData *)this)->m_flCmd)
+#define m_hFont (((NGData *)this)->m_hFont)
+
+#include <math.h>
+extern ConVar g_105fae88;
+namespace block_10169d40 {
+struct NGV : CNetGraphPanel
+{
+	void sub_10168ce0(int idx, unsigned char *rgb, unsigned char *a);
+	void sub_10168d20(NGEntry *e, unsigned char *a, int *flag, unsigned char *b);
+	void sub_10169140(packet_latency_t *packet_latency, netbandwidthgraph_t *graph,
+		int *choke_count, int *loss_count, int *biggest_message,
+		float *latency, int *latency_count,
+		float *avg_message, float *f95thpercentile);
+	void sub_10169900(vrect_t *rect, int width, int *x, int *y);
+	int sub_101698d0();
+	void sub_101694c0(void *cmdinfo);
+	int sub_10169c80(NGState *s, int a1, unsigned char r, unsigned char g, unsigned char b, int a5);
+};
+
+void NGV::sub_10168ce0(int idx, unsigned char *rgb, unsigned char *a)
+{
+	unsigned char *c = (unsigned char *)this + 0x98bc + idx * 4;
+	for (int i = 0; i < 3; i++)
+		rgb[i] = c[i];
+	*a = c[3];
+}
+
+void NGV::sub_10168d20(NGEntry *e, unsigned char *a, int *flag, unsigned char *b)
+{
+	int t = e->m_type;
+	*flag = 0;
+	switch (t)
+	{
+	case 0x270d:
+		sub_10168ce0(2, a, b);
+		break;
+	case 0x270e:
+		sub_10168ce0(1, a, b);
+		break;
+	case 0x270f:
+		sub_10168ce0(0, a, b);
+		break;
+	default:
+		*flag = 1;
+		sub_10168ce0(e->m_val ? 3 : 4, a, b);
+		break;
+	}
+}
+
+#define NG_MIN(a, b) (((a) < (b)) ? (a) : (b))
+void NGV::sub_10169140(packet_latency_t *packet_latency, netbandwidthgraph_t *graph,
+	int *choke_count, int *loss_count, int *biggest_message,
+	float *latency, int *latency_count,
+	float *avg_message, float *f95thpercentile)
+{
+	int i;
+	int frm;
+	float frame_received_time;
+	float frame_latency;
+
+	*choke_count = 0;
+	*loss_count = 0;
+	*biggest_message = 0;
+	*latency = 0.0;
+	*latency_count = 0;
+	*avg_message = 0.0f;
+	*f95thpercentile = 0.0f;
+
+	int msg_count = 0;
+
+	for (i = netgraph->vfunc1() - netgraph->vfunc2() + 1; i <= netgraph->vfunc1(); i++)
+	{
+		frm = i;
+
+		frame_received_time = netgraph->vfunc5(frm);
+
+		if (!netgraph->vfunc4(frm))
+		{
+			packet_latency[frm & (1024 - 1)].latency = 9998;
+		}
+		else if (frame_received_time == -1)
+		{
+			packet_latency[frm & (1024 - 1)].latency = 9999;
+			(*loss_count)++;
+		}
+		else if (frame_received_time == -3)
+		{
+			packet_latency[frm & (1024 - 1)].latency = 9997;
+		}
+		else
+		{
+			frame_latency = NG_MIN(1.0, netgraph->vfunc6(frm));
+
+			packet_latency[frm & (1024 - 1)].latency = ((frame_latency + 0.1) / 1.1) * (g_105faed0.GetFloat() - 24 - 2);
+
+			if (i > (netgraph->vfunc1() - 8))
+			{
+				*latency += 1000.0 * netgraph->vfunc6(frm);
+				(*latency_count)++;
+			}
+		}
+
+		graph[frm & (1024 - 1)].msgbytes[0] = netgraph->vfunc7(frm, "client");
+		graph[frm & (1024 - 1)].msgbytes[1] = netgraph->vfunc7(frm, "players");
+		graph[frm & (1024 - 1)].msgbytes[2] = netgraph->vfunc7(frm, "entities");
+		graph[frm & (1024 - 1)].msgbytes[3] = netgraph->vfunc7(frm, "tempentities");
+		graph[frm & (1024 - 1)].msgbytes[4] = netgraph->vfunc7(frm, "sounds");
+		graph[frm & (1024 - 1)].msgbytes[5] = netgraph->vfunc7(frm, "events");
+		graph[frm & (1024 - 1)].msgbytes[6] = netgraph->vfunc7(frm, "usermessages");
+		graph[frm & (1024 - 1)].msgbytes[8] = netgraph->vfunc7(frm, "voice");
+		graph[frm & (1024 - 1)].msgbytes[7] = netgraph->vfunc7(frm, "total");
+
+		if (graph[frm & (1024 - 1)].msgbytes[7] > *biggest_message)
+		{
+			*biggest_message = graph[frm & (1024 - 1)].msgbytes[7];
+		}
+
+		*avg_message += (float)(graph[frm & (1024 - 1)].msgbytes[7]);
+		msg_count++;
+	}
+
+	if (*biggest_message > 1000)
+	{
+		*biggest_message = 1000;
+	}
+
+	if (msg_count >= 1)
+	{
+		*avg_message /= msg_count;
+
+		int deviationsquared = 0;
+
+		for (i = netgraph->vfunc1() - netgraph->vfunc2() + 1; i <= netgraph->vfunc1(); i++)
+		{
+			frm = i;
+			int bytes = graph[frm & (1024 - 1)].msgbytes[7];
+			deviationsquared += (bytes * bytes);
+		}
+
+		float var = (float)(deviationsquared) / (float)(msg_count - 1);
+		float stddev = sqrt(var);
+
+		*f95thpercentile = *avg_message + 2.0f * stddev;
+	}
+}
+
+#define NG_CLAMP(val, min, max) (((val) > (max)) ? (max) : (((val) < (min)) ? (min) : (val)))
+void NGV::sub_10169900(vrect_t *rect, int width, int *x, int *y)
+{
+	*x = rect->x + 5;
+
+	switch (g_105fae88.GetInt())
+	{
+	case 0:
+		break;
+	case 1:
+		*x = rect->x + rect->width - 5 - width;
+		break;
+	case 2:
+		*x = rect->x + (rect->width - 10 - width) / 2;
+		break;
+	default:
+		*x = (int)(rect->x + NG_CLAMP(g_105fae88.GetInt() * ((double)sub_100cd100() / 640.0), 5.0, (double)(rect->width - width - 5)));
+		break;
+	}
+
+	*y = rect->y + rect->height - 29;
+}
+
+struct NObj_d40 { virtual void v0(); virtual bool v1(); char pad[0x2c - 4]; int m_n; };
+extern NObj_d40 *g_105fae44;
+extern int g_104d2de8;
+int NGV::sub_101698d0()
+{
+	int graphtype = g_105fae44->v1() ? 0 : g_105fae44->m_n;
+	if (!graphtype && !(g_104d2de8 & 1))
+		return 0;
+	if (!graphtype)
+		graphtype = 2;
+	return graphtype;
+}
+struct NetEntryV_d40 { float m_fl; int m_n; char m_c; char m_pad[3]; };
+void NGV::sub_101694c0(void *cmdinfo)
+{
+	NetEntryV_d40 *entries = (NetEntryV_d40 *)cmdinfo;
+	int i = 1 - netgraph->vfunc2() + netgraph->vfunc0();
+	for (; i <= netgraph->vfunc0(); i++) {
+		NetEntryV_d40 *e = &entries[i & 0x3ff];
+		e->m_fl = netgraph->vfunc9(i);
+		e->m_c = netgraph->vfunc10(i);
+		e->m_n = netgraph->vfunc11(i);
+	}
+}
+struct NGGlobals_d40 { virtual void v0(); virtual bool v1(); int m_4; int m_8; int m_c; int m_10; int m_14; int m_18; int m_1c; int m_20; int m_24; float m_f28; };
+extern NGGlobals_d40 *g_105fadb4;
+int NGV::sub_10169c80(NGState *s, int a1, unsigned char r, unsigned char g, unsigned char b, int a5)
+{
+	unsigned char col[3];
+	float f;
+	if (g_105fadb4->v1())
+		f = 0.0f;
+	else
+		f = g_105fadb4->m_f28;
+	int n = (int)(a1 / f);
+	col[0] = r;
+	col[1] = g;
+	col[2] = b;
+	s->m_c = n;
+	s->m_4 -= n;
+	if (s->m_4 < 2)
+		return 0;
+	sub_1016a550(s, col, a5);
+	return 1;
+}
+}
+
+#define NG_MAX(a, b) (((a) > (b)) ? (a) : (b))
+// TARGET: CNetGraphPanel::vfunc98
+void CNetGraphPanel::vfunc98()
+{
+	sub_100ad7a0()->IncrementCountedStat(6, 1);
+
+	int graphtype;
+
+	int x, y;
+	int w;
+	vrect_t vrect;
+
+	vrect_t rcFill = {0,0,0,0};
+	int biggest_message = 0;
+	int loss = 0;
+	int choke = 0;
+	float latency = 0.0f;
+	int latency_count = 0;
+	float avg_message = 0.0f;
+	float f95thpercentile = 0.0f;
+
+	if ((graphtype = ((block_10169d40::NGV *)this)->sub_101698d0()) == 0)
+		return;
+
+	if (g_105fadb0.GetFloat() <= 0.0f)
+		g_105fadb0.vfunc5(0.1f);
+
+	vrect.x = 0;
+	vrect.y = 0;
+	vrect.width = sub_100cd100();
+	vrect.height = sub_100cd0f0();
+
+	w = NG_MIN(1024, g_105fadf8.GetInt());
+	if (vrect.width < w + 10)
+		w = vrect.width - 10;
+
+	((block_10169d40::NGV *)this)->sub_10169140(m_PacketLatency, m_Graph, &choke, &loss, &biggest_message, &latency, &latency_count, &avg_message, &f95thpercentile);
+
+	m_flLoss = (loss * 100.0 / netgraph->vfunc2() + m_flLoss) * 0.5;
+	m_flChoke = (choke * 100.0 / netgraph->vfunc2() + m_flChoke) * 0.5;
+	m_flCmd = input->vfunc56() * 0.25 + m_flCmd * 0.75;
+
+	((block_10169d40::NGV *)this)->sub_101694c0(m_Cmdinfo);
+
+	((block_10169d40::NGV *)this)->sub_10169900(&vrect, w, &x, &y);
+
+	if (graphtype < 3)
+	{
+		int lastvalidh = 0;
+		int a;
+		for (a = 0; a < w; a++)
+		{
+			int i = (netgraph->vfunc1() - a) & 1023;
+			int h = m_PacketLatency[i].latency;
+			unsigned char color[3];
+			int ping;
+			unsigned char alpha;
+			((block_10169d40::NGV *)this)->sub_10168d20((NGEntry *)&m_PacketLatency[i], color, &ping, &alpha);
+			if (!ping)
+				h = lastvalidh;
+			else
+				lastvalidh = h;
+
+			if (h > g_105faed0.GetFloat() - 24 - 2)
+				h = g_105faed0.GetFloat() - 24 - 2;
+
+			rcFill.x = x + w - a - 1;
+			rcFill.y = y - h;
+			rcFill.width = 1;
+			rcFill.height = ping ? 1 : h;
+			sub_1016a550((NGState *)&rcFill, color, alpha);
+
+			rcFill.y = y;
+			rcFill.height = 1;
+			color[0] = 0;
+			color[1] = 255;
+			color[2] = 0;
+			sub_1016a550((NGState *)&rcFill, color, 160);
+
+			if (graphtype < 2)
+				continue;
+
+			rcFill.y = y - g_105faed0.GetFloat() - 1;
+			rcFill.height = 1;
+			color[0] = 255;
+			color[1] = 255;
+			color[2] = 255;
+			sub_1016a550((NGState *)&rcFill, color, 255);
+			rcFill.y -= 1;
+
+			if (m_PacketLatency[i].latency > 9995)
+				continue;
+
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[0], 255, 0, 0, 128))
+				continue;
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[1], 255, 255, 0, 128))
+				continue;
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[2], 255, 0, 255, 128))
+				continue;
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[3], 0, 0, 255, 128))
+				continue;
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[4], 0, 255, 0, 128))
+				continue;
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[5], 0, 255, 255, 128))
+				continue;
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[6], 200, 200, 200, 128))
+				continue;
+			if (!((block_10169d40::NGV *)this)->sub_10169c80((NGState *)&rcFill, m_Graph[i].msgbytes[8], 255, 255, 255, 255))
+				continue;
+
+			h = m_Graph[i].msgbytes[7] / g_105fadb0.GetFloat();
+			color[0] = color[1] = color[2] = 240;
+			rcFill.height = 1;
+			rcFill.y = y - g_105faed0.GetFloat() - 1 - h;
+			if (rcFill.y < 2)
+				continue;
+			sub_1016a550((NGState *)&rcFill, color, 128);
+
+			if (m_Graph[i].msgbytes[7] > 300 && f95thpercentile != 0.0f && m_Graph[i].msgbytes[7] >= f95thpercentile && rcFill.y >= 12)
+			{
+				char sz[32];
+				Q_snprintf(sz, sizeof(sz), "%i", m_Graph[i].msgbytes[7]);
+				int len = g_pMatSystemSurface->vfunc15(m_hFont, sz);
+
+				int textx, texty;
+
+				textx = rcFill.x - len / 2;
+				texty = rcFill.y - 11;
+
+				g_pMatSystemSurface->vfunc12(m_hFont, textx, texty, 255, 255, 255, 255, sz);
+			}
+		}
+
+		if (graphtype >= 2)
+			sub_10169ab0(x, y - g_105faed0.GetFloat() - 1, biggest_message);
+
+		sub_10169c20(NG_MAX(1, rcFill.x + w - 25), NG_MAX(1, y - g_105faed0.GetFloat() - 1));
+
+		sub_10168eb0(*(vrect_10168eb0 *)&vrect, (cmdinfo_10168eb0 *)m_Cmdinfo, x, w);
+	}
+
+	sub_10169550(graphtype, x, y, m_Graph, m_Cmdinfo, latency_count, latency, &m_Framerate,
+		m_flLoss, m_flChoke, m_flCmd);
+}
+// END FUNCTION

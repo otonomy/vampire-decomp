@@ -9860,6 +9860,7 @@
 0x10169c80 func   ?sub_10169c80@CNetGraphPanel@@QAEHPAUNGState@@HEEEH@Z CNetGraphPanel::sub_10169c80
 0x10169d10 func   ?vfunc2@CNetGraphPanel@@UAEXXZ CNetGraphPanel::vfunc2
 0x10169d30 func   ?vfunc107@CNetGraphPanel@@UAE_NXZ CNetGraphPanel::vfunc107
+0x10169d40 func   ?vfunc98@CNetGraphPanel@@UAEXXZ CNetGraphPanel::vfunc98
 0x1016a550 func   ?sub_1016a550@CNetGraphPanel@@QAEXPAUNGState@@PAEE@Z CNetGraphPanel::sub_1016a550
 0x1016a630 func   ?vfunc0@CNetGraphPanelInterface@@UAEHH@Z CNetGraphPanelInterface::vfunc0
 0x1016a660 func   ?vfunc1@CNetGraphPanelInterface@@UAEXXZ CNetGraphPanelInterface::vfunc1
