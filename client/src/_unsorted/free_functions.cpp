@@ -64549,6 +64549,271 @@ float __stdcall sub_10091020(float a, float b, float t, bool wrap)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10091110 size=0x524
+#include "C_BaseAnimating.h"
+#include "CUtlVector76.h"
+#include "Quaternion.h"
+#include "matrix3x4_t.h"
+#include "engineclient.h"
+#include "Vector.h"
+#include "QAngle.h"
+#include <string.h>
+#include <new.h>
+
+#define MAXSTUDIOBONES_LOCAL 350
+
+struct CBitVecWords;
+
+struct AnimLayer_local
+{
+	int m_nSequence;
+	float m_flCycle;
+	float m_flPlaybackRate;
+	float m_flWeight;
+	float m_flLayerAnimtime;
+	float m_flFadeOuttime;
+	bool m_bRebase;
+	char m_pad19[3];
+	matrix3x4_t m_mat;
+};
+
+template <class T>
+inline void Construct( T* pMemory )
+{
+	new( pMemory ) T;
+}
+
+template <class T>
+inline void Destruct( T* pMemory )
+{
+	pMemory->~T();
+}
+
+struct LayerMemory_local
+{
+	AnimLayer_local *m_pMemory;
+	int m_nAllocationCount;
+	int m_nGrowSize;
+	AnimLayer_local &operator[](int i) { return m_pMemory[i]; }
+	AnimLayer_local &Element(int i) { return m_pMemory[i]; }
+	AnimLayer_local *Base() { return m_pMemory; }
+};
+
+struct LayerVector_local
+{
+	LayerMemory_local m_Memory;
+	int m_Size;
+	AnimLayer_local *m_pElements;
+
+	AnimLayer_local &operator[](int i) { return Base()[i]; }
+	AnimLayer_local &Element(int i) { return Base()[i]; }
+	AnimLayer_local *Base() { return m_Memory.Base(); }
+	int Count() const { return m_Size; }
+	void GrowVector(int num = 1) { ((CUtlVector76 *)this)->sub_10096d80(num); }
+	void ShiftElementsRight(int elem, int num = 1) { ((CUtlVector76 *)this)->sub_10096e20(elem, num); }
+	void ShiftElementsLeft(int elem, int num = 1)
+	{
+		int numToMove = m_Size - elem - num;
+		if ((numToMove > 0) && (num > 0))
+		{
+			memmove( &Element(elem), &Element(elem+num), numToMove * sizeof(AnimLayer_local) );
+		}
+	}
+	int InsertBefore(int elem)
+	{
+		GrowVector();
+		ShiftElementsRight(elem);
+		Construct( &Element(elem) );
+		return elem;
+	}
+	int AddToTail() { return InsertBefore( m_Size ); }
+	void Remove(int elem)
+	{
+		Destruct( &Element(elem) );
+		ShiftElementsLeft(elem);
+		--m_Size;
+	}
+	void RemoveAll()
+	{
+		for (int i = m_Size; --i >= 0; )
+			Destruct(&Element(i));
+
+		m_Size = 0;
+	}
+};
+
+struct StudioBone_local
+{
+	int m_name;
+	int parent;
+	char m_pad8[0x88 - 8];
+	int flags;
+	char m_pad8c[0xa0 - 0x8c];
+};
+
+struct StudioHdr_local
+{
+	char m_pad0[0xf0];
+	int numbones;
+	int boneindex;
+	StudioBone_local *pBone(int i) { return (StudioBone_local *)(((char *)this) + boneindex) + i; }
+};
+
+float sub_1008de30(struct PoseDesc1008fa70 *pFrom, struct PoseDesc1008fa70 *pTo, float flCycle);
+void sub_101094b0(const QAngle &angles, const Vector &origin, matrix3x4_t &matrix);
+void sub_10108450(const matrix3x4_t &in, matrix3x4_t &out);
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);
+void sub_1010a540(const Quaternion &q, const Vector &pos, matrix3x4_t &matrix);
+void sub_10107eb0(const matrix3x4_t &matrix, float *angles);	// MatrixAngles
+void sub_10108510(const matrix3x4_t &in, int column, Vector &out);	// MatrixGetColumn
+
+inline void MatrixPosition(const matrix3x4_t &matrix, Vector &position)
+{
+	sub_10108510(matrix, 3, position);
+}
+
+inline void MatrixAngles(const matrix3x4_t &matrix, QAngle &angles)
+{
+	sub_10107eb0(matrix, &angles.x);
+}
+
+inline void MatrixAngles(const matrix3x4_t &matrix, QAngle &angles, Vector &position)
+{
+	MatrixAngles(matrix, angles);
+	MatrixPosition(matrix, position);
+}
+void sub_1010a650(const QAngle &angles, Quaternion &q);
+
+#define m_animationQueue (*(LayerVector_local *)((char *)this + 0x67c))
+#define m_nSequenceLocal (*(int *)((char *)this + 0x63c))
+#define ICYCLE(x) (*(int *)&(x))	// the header declares vfunc121's first parameter int; the game passes the float cycle
+#define m_pStudioHdrLocal (*(StudioHdr_local **)((char *)this + 0x6ac))
+
+// TARGET: C_BaseAnimating::sub_10091110
+void C_BaseAnimating::sub_10091110(const CBitVecWords *boneMask, float flCycle, float *poseParameter, Vector *pos, Quaternion *q)
+{
+	if (m_animationQueue.Count() == 0)
+	{
+		m_animationQueue.AddToTail();
+		m_animationQueue[0].m_nSequence = 0;
+		m_animationQueue[0].m_flLayerAnimtime = 0;
+		m_animationQueue[0].m_flCycle = 0;
+		m_animationQueue[0].m_flPlaybackRate = 0;
+		m_animationQueue[0].m_bRebase = false;
+	}
+
+	LayerVector_local &queue = m_animationQueue;
+	AnimLayer_local *currentblend = &queue[m_animationQueue.Count() - 1];
+
+	if (currentblend->m_flLayerAnimtime != 0.0f && (currentblend->m_nSequence != m_nSequenceLocal || sub_1009f140(0x100)))
+	{
+		sub_1009f160(0x100, 0);
+		struct PoseDesc1008fa70 *pNew = sub_10096830(m_nSequenceLocal);
+		if (pNew)
+		{
+			currentblend->m_flFadeOuttime = 0;
+			if (!sub_1009f140(0x10))
+			{
+				float dt = (engine->Time(0) - currentblend->m_flLayerAnimtime);
+				float cycle = vfunc121(ICYCLE(currentblend->m_flCycle), currentblend->m_nSequence, poseParameter, currentblend->m_flPlaybackRate, dt);
+				struct PoseDesc1008fa70 *pOld = sub_10096830(currentblend->m_nSequence);
+				currentblend->m_flFadeOuttime = sub_1008de30(pOld, pNew, cycle);
+			}
+
+			if (currentblend->m_flFadeOuttime > 0.0f)
+			{
+				if (sub_1009f140(0x800))
+				{
+					sub_1009f160(0x800, 0);
+					sub_101094b0(*(QAngle *)((char *)this + 0x69c), *(Vector *)((char *)this + 0x690), currentblend->m_mat);
+					currentblend->m_bRebase = true;
+				}
+			}
+			else
+			{
+				queue.RemoveAll();
+				sub_10096c30();
+			}
+
+			queue.AddToTail();
+			currentblend = &queue[m_animationQueue.Count() - 1];
+			currentblend->m_bRebase = false;
+		}
+	}
+
+	currentblend->m_nSequence = m_nSequenceLocal;
+	currentblend->m_flLayerAnimtime = engine->Time(0);
+	currentblend->m_flCycle = flCycle;
+	currentblend->m_flPlaybackRate = *(float *)((char *)this + 0x640);
+
+	for (int i = 0; i < m_animationQueue.Count() - 1;)
+	{
+		float s;
+		if (m_animationQueue[i].m_flFadeOuttime <= 0.0f)
+		{
+			s = 0;
+		}
+		else
+		{
+			s = 1.0 - (engine->Time(0) - m_animationQueue[i].m_flLayerAnimtime) / m_animationQueue[i].m_flFadeOuttime;
+			if (s > 0 && s <= 1.0)
+			{
+				s = 3 * s * s - 2 * s * s * s;
+			}
+		}
+		if (s > 0)
+		{
+			m_animationQueue[i].m_flWeight = s;
+			i++;
+		}
+		else
+		{
+			queue.Remove(i);
+		}
+	}
+
+	Vector pos2[MAXSTUDIOBONES_LOCAL];
+	Quaternion q2[MAXSTUDIOBONES_LOCAL];
+
+	for (int k = m_animationQueue.Count() - 2; k >= 0; k--)
+	{
+		float dt = (engine->Time(0) - queue[k].m_flLayerAnimtime);
+		float cycle = vfunc121(ICYCLE(queue[k].m_flCycle), queue[k].m_nSequence, poseParameter, queue[k].m_flPlaybackRate, dt);
+		sub_100968a0(pos2, q2, queue[k].m_nSequence, cycle, poseParameter, boneMask);
+
+		if (queue[k].m_bRebase)
+		{
+			matrix3x4_t rebase, temp, boneToWorld;
+			sub_101094b0(GetRenderAngles(), GetRenderOrigin(), rebase);
+			sub_10108450(rebase, temp);
+			sub_10108a50(temp, queue[k].m_mat, rebase);
+
+			StudioBone_local *pbone = m_pStudioHdrLocal->pBone(0);
+			for (int j = 0; j < m_pStudioHdrLocal->numbones; j++, pbone++)
+			{
+				if (pbone->parent < 0 || (pbone->flags & 2))
+				{
+					QAngle angles;
+					sub_1010a540(q2[j], pos2[j], temp);
+					sub_10108a50(rebase, temp, boneToWorld);
+					if (pbone->parent < 0)
+					{
+						MatrixAngles(boneToWorld, angles, pos2[j]);
+					}
+					else
+					{
+						MatrixAngles(boneToWorld, angles);
+					}
+					sub_1010a650(angles, q2[j]);
+				}
+			}
+		}
+
+		sub_10096b30(q, pos, queue[k].m_nSequence, q2, pos2, queue[k].m_flWeight, boneMask);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10091860 size=0xad
 #include "C_BaseAnimating.h"
 #include "matrix3x4_t.h"

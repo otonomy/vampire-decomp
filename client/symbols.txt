@@ -4198,6 +4198,7 @@
 0x10090f80 func   ?vfunc129@C_BaseAnimating@@UAEMHMMM@Z C_BaseAnimating::vfunc129
 0x10091020 func   ?sub_10091020@@YGMMMM_N@Z sub_10091020
 0x100910f0 func   ?vfunc66@C_BaseAnimating@@UAEHXZ C_BaseAnimating::vfunc66
+0x10091110 func   ?sub_10091110@C_BaseAnimating@@QAEXPBUCBitVecWords@@MPAMPAVVector@@PAVQuaternion@@@Z C_BaseAnimating::sub_10091110
 0x10091640 func   ?vfunc131@C_BaseAnimating@@UAEXHHHHHH@Z C_BaseAnimating::vfunc131
 0x10091650 func   ?vfunc130@C_BaseAnimating@@UAEXPBUCBitVecWords@@PAVVector@@PAVQuaternion@@@Z C_BaseAnimating::vfunc130
 0x100917a0 func   ?vfunc140@C_BaseAnimating@@UAE_NXZ C_BaseAnimating::vfunc140
