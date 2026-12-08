@@ -74767,6 +74767,75 @@ void C_EnvParticle::sub_100af150()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100af710 size=0xfc
+#include "CUtlVector40.h"
+#include "UtlVec40.h"
+#include "Vector.h"
+
+extern float g_10236cc0[];
+inline float WeightOf(int c) { return g_10236cc0[c]; }
+
+struct EPBoneWeight710 { unsigned char weight[3]; unsigned char numbones; short bone[4]; };
+struct EPVertex44_710 { EPBoneWeight710 m_BoneWeights; Vector pos; Vector normal; float tex[2]; };
+extern EPBoneWeight710 g_102367b0;
+struct EPModel710
+{
+	char pad00[0x94]; int vertexindex; int pad98; int vertextype;
+	EPVertex44_710 *Vertex(int i) { return (EPVertex44_710 *)(((unsigned char *)this) + vertexindex) + i; }
+	EPBoneWeight710 *BoneWeights(int i)
+	{
+		if (vertextype == 0)
+			return &Vertex(i)->m_BoneWeights;
+		return &g_102367b0;
+	}
+};
+struct EPMesh710
+{
+	int pad00; int modelindex; int pad08; int vertexoffset;
+	EPModel710 *pModel() { return (EPModel710 *)(((unsigned char *)this) + modelindex); }
+};
+struct EPVert710 { unsigned char bodypart; unsigned char model; unsigned short vertex; Vector pos; Vector normal; Vector color; };
+
+struct Vec40X : CUtlVector40
+{
+	EPVert710 &Element(int i) { return ((EPVert710 *)m_pMemory)[i]; }
+	int InsertBefore(int elem) { sub_100b4d30(1); ((UtlVec40 *)this)->sub_100b4dc0(elem, 1); return elem; }
+	int AddToTail() { return InsertBefore(m_size); }
+};
+
+struct EnvPX
+{
+	char pad0[0x42c];
+	Vector m_vColorMin;	// 0x42c
+	int pad438[2];
+	Vector m_vColorMax;	// 0x440
+	char pad44c[0x4a0 - 0x44c];
+	Vec40X m_Verts;	// 0x4a0
+	int sub_100af710(short *remap, int bodypart, int model, EPMesh710 *pMesh, int vertex);
+};
+
+// TARGET: EnvPX::sub_100af710
+int EnvPX::sub_100af710(short *remap, int bodypart, int model, EPMesh710 *pMesh, int vertex)
+{
+	vertex += pMesh->vertexoffset;
+	if (remap[vertex] >= 0)
+		return remap[vertex];
+
+	remap[vertex] = m_Verts.AddToTail();
+	EPVert710 &v = m_Verts.Element(remap[vertex]);
+	v.bodypart = bodypart;
+	v.model = model;
+	v.vertex = vertex;
+
+	float t = 0.5f;
+	EPModel710 *pModel = pMesh->pModel();
+	if (pModel->vertextype == 0)
+		t = 1.0f - WeightOf(pModel->BoneWeights(vertex)->numbones);
+	VectorLerp(m_vColorMin, m_vColorMax, t, v.color);
+	return remap[vertex];
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b02c0 size=0x19a
 #include "C_EnvParticle.h"
 #include "engineclient.h"
