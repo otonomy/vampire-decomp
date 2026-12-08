@@ -109684,6 +109684,177 @@ void sub_100f5ad0(const void *src, void *dst, int a2, int a3, float srcGamma, fl
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f5b90 size=0x815
+extern "C" double __cdecl fabs(double);
+extern "C" double __cdecl pow(double, double);
+#pragma intrinsic(fabs, pow)
+
+void sub_100f5ad0(unsigned char *pSrc, unsigned char *pDst, int width, int height, float srcGamma, float dstGamma);
+void sub_100f63b0(float *pTable, float srcGamma, float dstGamma);
+
+extern float g_102bccdc;
+extern float g_104d1118[256];
+
+static inline unsigned char ClampToByte(float f)
+{
+	int idx = (int)(f + 0.5f);
+	if (idx < 0) idx = 0;
+	else if (idx > 255) idx = 255;
+	return idx;
+}
+
+bool sub_100f5b90(unsigned char *pSrc, unsigned char *pDst, int srcW, int srcH, int dstW, int dstH,
+	float srcGamma, float dstGamma, bool bClampS, bool bClampT, bool bBox)
+{
+	if (srcW == dstW && srcH == dstH)
+	{
+		sub_100f5ad0(pSrc, pDst, srcW, srcH, srcGamma, dstGamma);
+		return true;
+	}
+
+	if ((srcW & (srcW - 1)) || (srcH & (srcH - 1)) || (dstW & (dstW - 1)) || (dstH & (dstH - 1)))
+		return false;
+	if (srcW < dstW || srcH < dstH)
+		return false;
+
+	if (g_102bccdc != srcGamma)
+	{
+		sub_100f63b0(g_104d1118, srcGamma, 1.0f);
+		g_102bccdc = srcGamma;
+	}
+
+	int xf = srcW / dstW;
+	int yf = srcH / dstH;
+	dstGamma = 1.0f / dstGamma;
+
+	if (bBox)
+	{
+		for (int by = 0; by < dstH; by++)
+		{
+			for (int bx = 0; bx < dstW; bx++)
+			{
+				float r = 0.0f;
+				float g = 0.0f;
+				float b = 0.0f;
+				float a = 0.0f;
+				for (int bj = 0; bj < yf; bj++)
+				{
+					int row = (by * yf + bj) * srcW;
+					for (int bi = 0; bi < xf; bi++)
+					{
+						unsigned char *p = &pSrc[(row + bx * xf + bi) * 4];
+						r += g_104d1118[p[0]];
+						g += g_104d1118[p[1]];
+						b += g_104d1118[p[2]];
+						a += p[3];
+					}
+				}
+				float flInv = 1.0f / ((float)yf * xf * 255.0f);
+				unsigned char *pd = &pDst[(by * dstW + bx) * 4];
+				pd[0] = ClampToByte(pow(r * flInv, dstGamma) * 255.0);
+				pd[1] = ClampToByte(pow(g * flInv, dstGamma) * 255.0);
+				pd[2] = ClampToByte(pow(b * flInv, dstGamma) * 255.0);
+				pd[3] = ClampToByte(a * flInv * 255.0f);
+			}
+		}
+	}
+	else
+	{
+		float flInvX = 1.0f / xf;
+		float flInvY = 1.0f / yf;
+		int y;
+		for (y = 0; y < dstH; y++)
+		{
+			int startY = 1 - yf;
+			int endY = yf - 1;
+			if (bClampT && dstH != 1)
+			{
+				if (y == 0)
+				{
+					startY = 0;
+					endY = 0;
+				}
+				else if (y == dstH - 1)
+					startY = endY;
+				else if (y == dstH - 2)
+					endY += yf;
+			}
+			int x;
+			for (x = 0; x < dstW; x++)
+			{
+				int startX = 1 - xf;
+				int endX = xf - 1;
+				if (bClampS && dstW != 1)
+				{
+					if (x == 0)
+					{
+						startX = 0;
+						endX = 0;
+					}
+					else if (x == dstW - 1)
+						startX = endX;
+					else if (x == dstW - 2)
+						endX += xf;
+				}
+
+				float total = 0.0f;
+				float r = 0.0f;
+				float g = 0.0f;
+				float b = 0.0f;
+				float a = 0.0f;
+				for (int j = startY; j <= endY; j++)
+				{
+					float wy = 1.0 - fabs(j * flInvY);
+					if (bClampT && dstH != 1)
+					{
+						if ((y == 1 && j < 0) || (y == dstH - 2 && j > 0))
+							wy = 1.0f;
+					}
+					int sy = y * yf + j;
+					int rowOff = sy * srcW * 4;
+					if (sy < 0)
+						rowOff = (sy + srcH) * srcW * 4;
+					else if (sy >= srcH)
+						rowOff = (sy - srcH) * srcW * 4;
+
+					for (int i = startX; i <= endX; i++)
+					{
+						float wx = 1.0 - fabs(i * flInvX);
+						if (bClampS && dstW != 1)
+						{
+							if ((x == 1 && i < 0) || (x == dstW - 2 && i > 0))
+								wx = 1.0f;
+						}
+						int sx = x * xf + i;
+						int colOff = sx * 4;
+						if (sx < 0)
+							colOff = (sx + srcW) * 4;
+						else if (sx >= srcW)
+							colOff = (sx - srcW) * 4;
+
+						float w = wx * wy;
+						int offs = colOff + rowOff;
+						total += w;
+						r += w * g_104d1118[pSrc[offs]];
+						g += w * g_104d1118[pSrc[offs + 1]];
+						b += w * g_104d1118[pSrc[offs + 2]];
+						a += pSrc[offs + 3] * w;
+					}
+				}
+
+				unsigned char *pd = &pDst[(y * dstW + x) * 4];
+				float flInv = 1.0f / (total * 255.0f);
+				pd[0] = ClampToByte(pow(r * flInv, dstGamma) * 255.0);
+				pd[1] = ClampToByte(pow(g * flInv, dstGamma) * 255.0);
+				pd[2] = ClampToByte(pow(b * flInv, dstGamma) * 255.0);
+				pd[3] = ClampToByte(a * flInv * 255.0f);
+			}
+		}
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f63b0 size=0x47
 #include <math.h>
 void sub_100f63b0(float *table, float a, float b)
