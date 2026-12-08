@@ -53,9 +53,9 @@ public:
 
 	const char *GetString() { const char *psz = ""; if (!m_pParent->vfunc1()) { if (m_nFlags & 0x1000) return "FCVAR_NEVER_AS_STRING"; if (m_pParent->m_pszString) psz = m_pParent->m_pszString; } return psz; }
 	int sub_10005de0();	// GetInt's out-of-line copy
-	int GetInt() { return m_pParent->vfunc1() ? 0 : m_pParent->m_nValue; }
+	int GetInt() { if (m_pParent->vfunc1()) { return 0; } ConVar *var = (ConVar *)m_pParent; return var->m_nValue; }
 	bool GetBool() { return GetInt() != 0; }
-	float GetFloat() { return m_pParent->vfunc1() ? 0.0f : m_pParent->m_fValue; }
+	float GetFloat() { if (m_pParent->vfunc1()) { return 0.0f; } ConVar *var = (ConVar *)m_pParent; return var->m_fValue; }
 };
 
 	// the "additionalequipment" convar object: ConVar::GetString() inlined at 0x10086380 / 0x10086910 reads its m_pParent (+0x4 = 0x106c8d3c), its m_nFlags (+0x18 = 0x106c8d50) and m_pszString (+0x20)

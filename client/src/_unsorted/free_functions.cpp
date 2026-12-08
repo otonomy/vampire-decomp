@@ -83494,12 +83494,12 @@ struct CMeshBuilderV
 	int m_Type;	// 0xa0
 	bool m_bGenerateIndices;	// 0xa4
 	char m_ca5[3];
-	unsigned char *m_pCurrPosition;	// 0xa8
-	unsigned char *m_pCurrNormal;	// 0xac
-	unsigned char *m_pCurrSpecular;	// 0xb0
-	unsigned char *m_pCurrTexCoord0;	// 0xb4
-	unsigned char *m_pCurrTexCoord1;	// 0xb8
-	unsigned char *m_pCurrTexCoord2;	// 0xbc
+	float *m_pCurrPosition;	// 0xa8
+	float *m_pCurrNormal;	// 0xac
+	float *m_pCurrSpecular;	// 0xb0
+	float *m_pCurrTexCoord0;	// 0xb4
+	float *m_pCurrTexCoord1;	// 0xb8
+	float *m_pCurrTexCoord2;	// 0xbc
 	unsigned char *m_pCurrColor;	// 0xc0
 
 	void sub_100421f0(int type, int numPrimitives);
@@ -83536,21 +83536,25 @@ struct CMeshBuilderV
 	}
 	void Position3f(float x, float y, float z)
 	{
-		float *pDst = (float *)m_pCurrPosition;
+		float *pDst = m_pCurrPosition;
 		*pDst++ = x;
 		*pDst++ = y;
 		*pDst = z;
+	}
+	void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+	{
+		pBufferPointer = reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(pBufferPointer) + vertexSize);
 	}
 	void AdvanceVertex()
 	{
 		if (++m_nCurrentVertex > m_nVertexCount)
 			m_nVertexCount = m_nCurrentVertex;
-		m_pCurrPosition += m_VertexSize_Position;
-		m_pCurrNormal += m_VertexSize_Normal;
-		m_pCurrSpecular += m_VertexSize_Specular;
-		m_pCurrTexCoord0 += m_VertexSize_TexCoord0;
-		m_pCurrTexCoord1 += m_VertexSize_TexCoord1;
-		m_pCurrTexCoord2 += m_VertexSize_TexCoord2;
+		IncrementFloatPointer(m_pCurrPosition, m_VertexSize_Position);
+		IncrementFloatPointer(m_pCurrNormal, m_VertexSize_Normal);
+		IncrementFloatPointer(m_pCurrSpecular, m_VertexSize_Specular);
+		IncrementFloatPointer(m_pCurrTexCoord0, m_VertexSize_TexCoord0);
+		IncrementFloatPointer(m_pCurrTexCoord1, m_VertexSize_TexCoord1);
+		IncrementFloatPointer(m_pCurrTexCoord2, m_VertexSize_TexCoord2);
 		m_pCurrColor += m_VertexSize_Color;
 	}
 	void End(bool bSpewData, bool bDraw)
@@ -83589,7 +83593,7 @@ void sub_1010a980(const Vector &p1, const Vector &p2, const Vector &p3, const Ve
 
 void C_RopeKeyframe::sub_100bfa80()
 {
-	if (!((CFoo1005f190 *)&g_104a3ce0)->sub_10005de0())
+	if (!g_104a3ce0.GetBool())
 		return;
 
 	CTimeAdderV adder;
@@ -83611,7 +83615,8 @@ void C_RopeKeyframe::sub_100bfa80()
 	int nSubdivs;
 	sub_100c0850(&pSubdivs, &nSubdivs);
 
-	beamDraw.sub_100813c0((m_RopePhysics.NumNodes() - 1) * (nSubdivs + 1) + 1, m_pMaterial);
+	int nSegs = (m_RopePhysics.NumNodes() - 1) * (nSubdivs + 1) + 1;
+	beamDraw.sub_100813c0(nSegs, m_pMaterial);
 
 	CBeamSegV seg;
 	seg.m_flAlpha = 1.0f;
@@ -83627,7 +83632,8 @@ void C_RopeKeyframe::sub_100bfa80()
 	int iPrev = 0;
 	for (int i = 0; i < m_RopePhysics.NumNodes(); i++)
 	{
-		seg.m_vPos = m_RopePhysics.m_pNodes[(unsigned)i].m_vPredicted;
+		Vector &vCur = m_RopePhysics.GetNode(i)->m_vPredicted;
+		seg.m_vPos = vCur;
 		seg.m_vColor = MulV(pLightValues[i], m_vColorMod);
 		beamDraw.sub_100814e0(&seg);
 		seg.m_flTexCoord += flActualInc;
@@ -83645,15 +83651,15 @@ void C_RopeKeyframe::sub_100bfa80()
 				iNextNext = m_RopePhysics.NumNodes() - 1;
 			}
 
-			Vector vColorInc = MulV(pLightValues[i + 1] - pLightValues[i], m_vColorMod) / (nSubdivs + 1);
+			Vector vColorInc = ((pLightValues[i + 1] - pLightValues[i]) * m_vColorMod) / (nSubdivs + 1);
 			for (int iSubdiv = 0; iSubdiv < nSubdivs; iSubdiv++)
 			{
 				seg.m_vColor += vColorInc;
 				sub_1010a980(
-					m_RopePhysics.m_pNodes[(unsigned)iPrev].m_vPredicted,
-					m_RopePhysics.m_pNodes[(unsigned)i].m_vPredicted,
-					m_RopePhysics.m_pNodes[(unsigned)iNext].m_vPredicted,
-					m_RopePhysics.m_pNodes[(unsigned)iNextNext].m_vPredicted,
+					m_RopePhysics.GetNode(iPrev)->m_vPredicted,
+					m_RopePhysics.GetNode(i)->m_vPredicted,
+					m_RopePhysics.GetNode(iNext)->m_vPredicted,
+					m_RopePhysics.GetNode(iNextNext)->m_vPredicted,
 					pSubdivs[iSubdiv],
 					seg.m_vPos);
 				beamDraw.sub_100814e0(&seg);
@@ -84823,9 +84829,7 @@ static inline void UTIL_TraceLine(const Vector &vecAbsStart, const Vector &vecAb
 // TARGET: sub_100c2270
 float sub_100c2270(const Vector &glowOrigin)
 {
-	Vector delta;
-	VectorSubtract(glowOrigin, sub_10198d30(), delta);
-	float dist = delta.Length();
+	float dist = (glowOrigin - sub_10198d30()).Length();
 	C_BasePlayer *local = C_BasePlayer::GetLocalPlayer();
 	if (local)
 	{
@@ -102665,7 +102669,8 @@ void CGameMovement::sub_100e8660()
 	point[2] = (*(const Vector *)&MOVE->m_vecViewOffset)[2] + PLAYER->m_vecOrigin[2];
 	point[2] -= (point[2] - (((*(const Vector *)vfunc2(MOVE->m_b16f9, MOVE->m_b16f8))[2] + (*(const Vector *)slot3(MOVE->m_b16f9, MOVE->m_b16f8))[2]) * 0.75 + PLAYER->m_vecOrigin[2])) * 0.5;
 
-	if (enginetrace->GetPointContents(point, 0) & 0x4030)
+	int cont = enginetrace->GetPointContents(point, 0);
+	if (cont & 0x4030)
 	{
 		point[2] += 3.0f;
 		bInWater = true;
@@ -102757,7 +102762,8 @@ void CGameMovement::sub_100e8660()
 
 	if (!pm.m_startsolid && !pm.m_allsolid)
 	{
-		PLAYER->m_fl007C += pm.m_endpos[2] - PLAYER->m_vecOrigin[2];
+		float stepDist = pm.m_endpos[2] - PLAYER->m_vecOrigin[2];
+		PLAYER->m_fl007C += stepDist;
 		PLAYER->m_vecOrigin = *(Vector *)pm.m_endpos;
 		return;
 	}
