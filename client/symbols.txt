@@ -10829,6 +10829,7 @@
 0x1019e530 func   ?sub_1019e530@CViewRender@@QAEXHHMMMHHH@Z CViewRender::sub_1019e530
 0x1019ef20 func   ?sub_1019ef20@CViewRender@@QAE_NH@Z CViewRender::sub_1019ef20
 0x1019f140 func   ?sub_1019f140@CViewRender@@QAE_NH@Z CViewRender::sub_1019f140
+0x1019f480 func   ?sub_1019f480@CViewRender@@QAE_NPAX@Z CViewRender::sub_1019f480
 0x1019f940 func   ?sub_1019f940@CViewRender_1019f940@@QAE_NPAX@Z CViewRender_1019f940::sub_1019f940
 0x1019fa30 func   ?sub_1019fa30@CViewRender@@QAE_NH@Z CViewRender::sub_1019fa30
 0x1019fb50 func   ?sub_1019fb50@CViewRender@@QAEXABUCViewSetup@@@Z CViewRender::sub_1019fb50

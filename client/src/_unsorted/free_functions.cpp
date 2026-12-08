@@ -202337,6 +202337,306 @@ bool CViewRender::sub_1019f140(int arg)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1019f480 size=0x4b7
+#include "CViewRender.h"
+#include "ScopeTrace.h"
+#include "engineclient.h"
+#include "C_BasePlayer.h"
+#include "CVStatList_t.h"
+#include "CVStatListManager_t.h"
+#include "ConVar.h"
+
+#define Assert(_exp) ((void)0)
+inline bool IsFinite_1019f480(float f) { return ((*reinterpret_cast<unsigned long const *>(&f) & 0x7F800000) != 0x7F800000); }
+#define IsFinite IsFinite_1019f480
+
+enum MaterialPrimitiveType_t
+{
+	MATERIAL_POINTS			= 0x0,
+	MATERIAL_LINES,
+	MATERIAL_TRIANGLES,
+	MATERIAL_TRIANGLE_STRIP,
+	MATERIAL_LINE_STRIP,
+	MATERIAL_LINE_LOOP,
+	MATERIAL_POLYGON,
+	MATERIAL_QUADS,
+	MATERIAL_HETEROGENOUS
+};
+
+struct MeshDesc_1019f480
+{
+	int m_VertexSize_Position;
+	int m_VertexSize_BoneWeight;
+	int m_VertexSize_BoneMatrixIndex;
+	int m_VertexSize_Normal;
+	int m_VertexSize_Color;
+	int m_VertexSize_Specular;
+	int m_VertexSize_TexCoord[4];
+	int m_VertexSize_TangentS;
+	int m_VertexSize_TangentT;
+	int m_VertexSize_TangentSxT;
+	int m_VertexSize_UserData;
+	int m_ActualVertexSize;
+	int m_FirstVertex;
+	int m_NumBoneWeights;
+	float *m_pPosition;
+	float *m_pBoneWeight;
+	unsigned char *m_pBoneMatrixIndex;
+	float *m_pNormal;
+	unsigned char *m_pColor;
+	unsigned char *m_pSpecular;
+	float *m_pTexCoord[4];
+	float *m_pTangentS;
+	float *m_pTangentT;
+	float *m_pTangentSxT;
+	float *m_pUserData;
+	unsigned short *m_pIndices;
+};
+
+struct IMesh_1019f480
+{
+	virtual void LockMesh(int numVerts, int numIndices, MeshDesc_1019f480 &desc) = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual void v6() = 0;
+	virtual void v7() = 0;
+	virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void SetPrimitiveType(MaterialPrimitiveType_t type) = 0;
+	virtual void v11() = 0;
+	virtual void Draw(int firstIndex = -1, int numIndices = 0) = 0;
+};
+
+class MeshBuilder_1019f480 : private MeshDesc_1019f480
+{
+public:
+	inline MeshBuilder_1019f480()
+		: m_pMesh(0), m_NumIndices(0), m_NumVertices(0),
+		  m_CurrentVertex(0), m_CurrentIndex(0), m_MaxVertices(0),
+		  m_MaxIndices(0), m_GenerateIndices(false)
+	{
+	}
+
+	inline void Begin(IMesh_1019f480 *pMesh, MaterialPrimitiveType_t type, int numPrimitives)
+	{
+		Assert( pMesh && (!m_pMesh) );
+		m_pMesh = pMesh;
+		m_bModify = false;
+
+		Assert( type != MATERIAL_HETEROGENOUS );
+
+		sub_100421f0( type, numPrimitives );
+		m_NumIndices = 0; m_NumVertices = 0;
+		m_GenerateIndices = true;
+		m_Type = type;
+
+		if ((type == MATERIAL_QUADS) || (type == MATERIAL_POLYGON))
+		{
+			m_pMesh->SetPrimitiveType( MATERIAL_TRIANGLES );
+		}
+		else if ((type == MATERIAL_LINE_STRIP) || (type == MATERIAL_LINE_LOOP))
+		{
+			m_pMesh->SetPrimitiveType( MATERIAL_LINES );
+		}
+		else
+		{
+			m_pMesh->SetPrimitiveType( type );
+		}
+
+		// Lock the mesh
+		m_pMesh->LockMesh( m_MaxVertices, m_MaxIndices, *this );
+
+		// Point to the start of the index and vertex buffers
+		sub_100422e0();
+	}
+
+	inline void sub_100421f0( MaterialPrimitiveType_t type, int numPrimitives )	// ComputeNumVertsAndIndices
+	{
+		switch(type)
+		{
+		case MATERIAL_POINTS:
+			m_MaxVertices = m_MaxIndices = numPrimitives;
+			break;
+
+		case MATERIAL_LINES:
+			m_MaxVertices = m_MaxIndices = numPrimitives * 2;
+			break;
+
+		case MATERIAL_LINE_STRIP:
+			m_MaxVertices = numPrimitives + 1;
+			m_MaxIndices = numPrimitives * 2;
+			break;
+
+		case MATERIAL_LINE_LOOP:
+			m_MaxVertices = numPrimitives;
+			m_MaxIndices = numPrimitives * 2;
+			break;
+
+		case MATERIAL_TRIANGLES:
+			m_MaxVertices = m_MaxIndices = numPrimitives * 3;
+			break;
+
+		case MATERIAL_TRIANGLE_STRIP:
+			m_MaxVertices = m_MaxIndices = numPrimitives + 2;
+			break;
+
+		case MATERIAL_QUADS:
+			m_MaxVertices = numPrimitives * 4;
+			m_MaxIndices = numPrimitives * 6;
+			break;
+
+		case MATERIAL_POLYGON:
+			m_MaxVertices = numPrimitives;
+			m_MaxIndices = (numPrimitives - 2) * 3;
+			break;
+
+		default:
+			Assert(0);
+		}
+	}
+
+	inline void sub_100422e0()	// Reset
+	{
+		m_CurrentVertex = 0;
+		m_CurrentIndex = 0;
+
+		m_pCurrPosition = m_pPosition;
+		m_pCurrNormal = m_pNormal;
+		m_pCurrTexCoord[0] = m_pTexCoord[0];
+		m_pCurrTexCoord[1] = m_pTexCoord[1];
+		m_pCurrTexCoord[2] = m_pTexCoord[2];
+		m_pCurrTexCoord[3] = m_pTexCoord[3];
+		m_pCurrColor = m_pColor;
+	}
+
+	void sub_10041c90(bool spewData = false, bool bDraw = false);	// End
+
+	inline void IncrementFloatPointer( float* &pBufferPointer, int vertexSize )
+	{
+		pBufferPointer = reinterpret_cast<float*>( reinterpret_cast<unsigned char*>(pBufferPointer) + vertexSize );
+	}
+
+	inline void sub_100319d0( float x, float y, float z )	// Position3f
+	{
+		Assert( m_pPosition && m_pCurrPosition );
+		Assert( IsFinite(x) && IsFinite(y) && IsFinite(z) );
+		float *pDst = m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+
+	inline void sub_10042960( unsigned char r, unsigned char g, unsigned char b, unsigned char a )	// Color4ub
+	{
+		Assert( m_pColor && m_pCurrColor );
+		int col = b | (g << 8) | (r << 16) | (a << 24);
+		*(int*)m_pCurrColor = col;
+	}
+
+	inline void sub_10005230()	// AdvanceVertex
+	{
+		if (++m_CurrentVertex > m_NumVertices)
+			m_NumVertices = m_CurrentVertex;
+
+		IncrementFloatPointer( m_pCurrPosition, m_VertexSize_Position );
+		IncrementFloatPointer( m_pCurrNormal, m_VertexSize_Normal );
+		IncrementFloatPointer( m_pCurrTexCoord[0], m_VertexSize_TexCoord[0] );
+		IncrementFloatPointer( m_pCurrTexCoord[1], m_VertexSize_TexCoord[1] );
+		IncrementFloatPointer( m_pCurrTexCoord[2], m_VertexSize_TexCoord[2] );
+		IncrementFloatPointer( m_pCurrTexCoord[3], m_VertexSize_TexCoord[3] );
+		m_pCurrColor += m_VertexSize_Color;
+	}
+
+private:
+	IMesh_1019f480 *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertices;
+	int m_MaxIndices;
+	int m_NumVertices;
+	int m_NumIndices;
+	mutable int m_CurrentVertex;
+	mutable int m_CurrentIndex;
+	MaterialPrimitiveType_t m_Type;
+	bool m_GenerateIndices;
+	mutable float *m_pCurrPosition;
+	mutable float *m_pCurrNormal;
+	mutable float *m_pCurrTexCoord[4];
+	mutable unsigned char *m_pCurrColor;
+};
+
+extern ConVar g_106191d0;
+extern ConVar g_10618b00;
+extern ConVar g_10618ef0;
+extern ConVar g_10618dd0;
+bool sub_10050f60();
+void *sub_10198380();
+
+
+inline void UpdateScreenEffectTexture( void )
+{
+	materials->vfunc65(0);
+	int pTexture = (int)sub_10198380();
+	materials->vfunc61( pTexture );
+	materials->vfunc62( pTexture, 0 );
+}
+
+// TARGET: CViewRender::sub_1019f480
+bool CViewRender::sub_1019f480(void *pViewArg)
+{
+	ScopeTrace st("CViewRender::DrawRedVision", g_102de300);
+
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return false;
+
+	if (pPlayer->m_StatListManager.Find(3)->sub_1015dbd0(0xb) < 1 && !sub_10050f60() && !*((bool *)pPlayer + 0x14ec))
+		return false;
+
+	UpdateScreenEffectTexture();
+
+	if (g_pMaterialSystemHardwareConfig->vfunc10())
+	{
+		float a = g_106191d0.GetFloat();
+		float b = g_10618b00.GetFloat();
+		float c = g_10618ef0.GetFloat();
+		sub_1019e530((int)pViewArg, *(int *)((char *)this + 0x430), a, b, c, 255, 255, 255);
+	}
+	else
+	{
+		materials->Bind(*(void **)((char *)this + 0x430), 0);
+		IMesh_1019f480 *pMesh = (IMesh_1019f480 *)materials->GetDynamicMesh(true, 0, 0, 0);
+
+		const CViewSetup *pView = (const CViewSetup *)pViewArg;
+		MeshBuilder_1019f480 meshBuilder;
+		meshBuilder.Begin(pMesh, MATERIAL_QUADS, 1);
+
+		meshBuilder.sub_100319d0(0, 0, 0);
+		meshBuilder.sub_10042960(g_10618dd0.GetInt(), 0, 0, 255);
+		meshBuilder.sub_10005230();
+
+		meshBuilder.sub_100319d0(pView->width, 0, 0);
+		meshBuilder.sub_10042960(g_10618dd0.GetInt(), 0, 0, 255);
+		meshBuilder.sub_10005230();
+
+		meshBuilder.sub_100319d0(pView->width, pView->height, 0);
+		meshBuilder.sub_10042960(g_10618dd0.GetInt(), 0, 0, 255);
+		meshBuilder.sub_10005230();
+
+		meshBuilder.sub_100319d0(0, pView->height, 0);
+		meshBuilder.sub_10042960(g_10618dd0.GetInt(), 0, 0, 255);
+		meshBuilder.sub_10005230();
+
+		meshBuilder.sub_10041c90(false, false);
+		pMesh->Draw();
+	}
+
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x1019f940 size=0xee
 #include "engineclient.h"
 #include "ScopeTrace.h"
