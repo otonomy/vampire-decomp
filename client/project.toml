@@ -11,6 +11,18 @@ prelude = "client.h"
 flags = ["/O2", "/GR"]
 timeout_s = 30
 
+[[compiler.ranges]]
+cl = "C:\\path\\to\\vc6\\VC98\\BIN\\CL.EXE"
+start = 0x10115270
+end = 0x10115600
+flags = ["/Od", "/GR"]
+
+[[compiler.ranges]]
+# the VC6 RTM compiler (CL/C1/C2 12.00.8168, Visual C++ 6.0 without a service pack) builds this range
+cl = "C:\\path\\to\\vc6-rtm\\VC98\\BIN\\CL.EXE"
+start = 0x101cb0b0
+end = 0x101d0d40
+
 [agents]
 claim_expiry_min = 30
 max_attempts_per_claim = 20

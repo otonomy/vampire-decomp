@@ -41,6 +41,69 @@ CFeedBar::~CFeedBar()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100503d0 size=0x125
+#include "CFeedBar.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+struct PlayerV5a80 { bool sub_100a5a80(); };
+extern int g_103ede94;
+extern int g_103ede90;
+extern "C" __declspec(dllimport) void DevMsg(int, const char *, ...);
+
+
+// TARGET: CFeedBar::vfunc114
+void CFeedBar::vfunc114(int a, bool b)
+{
+	m_fl1b0 = engine->Time(0);
+	m_unk1ac = 15;
+	int n;
+	C_BasePlayer *pl = C_BasePlayer::GetLocalPlayer();
+	if (pl)
+	{
+		if (((PlayerV5a80 *)pl)->sub_100a5a80())
+		{
+			m_fl1b4 = m_fl1b0 - 0.1;
+			n = 0;
+		}
+		else
+			n = a;
+		int v = *(int *)((char *)pl + 0x14cc);
+		if (v)
+			m_unk1ac = v;
+	}
+	else
+		n = a;
+	if (n > g_103ede94)
+		g_103ede90 = 0;
+	g_103ede94 = n;
+	DevMsg(2, "FeedBar: %d\n", n);
+	bool bValid = false;
+	if (n < 15)
+	{
+		if (n > 0)
+		{
+			m_unk1a8 = n * 100 / m_unk1ac;
+			bValid = true;
+		}
+		else
+		{
+			m_unk1a8 = 0;
+			vfunc5_hud(false);
+		}
+	}
+	else
+	{
+		m_unk1a8 = 0;
+		vfunc5_hud(false);
+	}
+	if (bValid && b)
+	{
+		vfunc5_hud(true);
+		m_fl1b4 = m_fl1b0 + 3.0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10050500 size=0x23
 #include "CFeedBar.h"
 bool sub_10163bf0();

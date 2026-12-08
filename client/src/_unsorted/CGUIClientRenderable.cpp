@@ -194,3 +194,93 @@ void CGUIClientRenderable::vfunc10(Vector *pos, Quaternion *q)
 	m_flLastCycle = cycle;
 }
 // END FUNCTION
+
+// FUNCTION: 0x1018aa60 size=0x350
+#include "CGUIClientRenderable.h"
+#include "C_ServerRagdoll.h"
+#include "StudioHdr.h"
+#include "matrix3x4_t.h"
+
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+bool sub_1008b180(StudioHdr *pHdr, int iBone, CGUIBoneAccessor &boneAccessor);	// CalcProceduralBone(hdr, iBone, CBoneAccessor &bonetoworld)
+void sub_1010a570(const Quaternion &q, matrix3x4_t &matrix);	// QuaternionMatrix
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);	// ConcatTransforms
+
+struct CBoneMergeNode
+{
+	CBoneMergeNode *m_pNext;
+	void sub_100ac880(int a, CBoneAccessor *pAccessor);
+};
+
+// the 2004 SDK public/bone_accessor.h inline accessors of the renderable's bone accessor at +0x44
+struct CGUIBoneAccessorSDK : CGUIBoneAccessor
+{
+	int GetReadableBones() { return m_ReadableBones; }
+	void SetReadableBones(int flags) { m_ReadableBones = flags; }
+	int GetWritableBones() { return m_WritableBones; }
+	void SetWritableBones(int flags) { m_WritableBones = flags; }
+	const matrix3x4_t &GetBone(int iBone) const { return m_pBones[iBone]; }
+	matrix3x4_t &GetBoneForWrite(int iBone) { return m_pBones[iBone]; }
+};
+#define BONES (*(CGUIBoneAccessorSDK *)&m_BoneAccessor)
+
+// TARGET: CGUIClientRenderable::vfunc11
+void CGUIClientRenderable::vfunc11(const Vector *pos, const Quaternion *q, const matrix3x4_t &cameraTransform)
+{
+	float boneWeight[350];
+	matrix3x4_t bonematrix;
+	memset(boneWeight, 0, sizeof(boneWeight));
+
+	StudioBone *pbones = ((StudioHdr *)m_pStudioHdr)->Bone(0);
+
+	int oldWritable = BONES.GetWritableBones();
+	BONES.SetWritableBones(0xfffc);
+	BONES.SetReadableBones(0xfffc);
+
+	for (int i = 0; i < ((StudioHdr *)m_pStudioHdr)->m_nBones; i++)
+	{
+		float flWeight = boneWeight[i];
+		if (flWeight != 0.0f || sub_1008b180((StudioHdr *)m_pStudioHdr, i, m_BoneAccessor))
+			continue;
+
+		sub_1010a570(q[i], bonematrix);
+		bonematrix[0][3] = pos[i].x;
+		bonematrix[1][3] = pos[i].y;
+		bonematrix[2][3] = pos[i].z;
+
+		if (pbones[i].m_iParent == -1)
+		{
+			sub_10108a50(cameraTransform, bonematrix, BONES.GetBoneForWrite(i));
+		}
+		else if (!(pbones[i].m_bFlags88 & 2))
+		{
+			sub_10108a50(BONES.GetBone(pbones[i].m_iParent), bonematrix, BONES.GetBoneForWrite(i));
+		}
+		else
+		{
+			// rotation from the camera transform, translation from the parent bone (ConcatTransforms text)
+			BONES.GetBoneForWrite(i)[0][0] = cameraTransform[0][0] * bonematrix[0][0] + cameraTransform[0][1] * bonematrix[1][0] + cameraTransform[0][2] * bonematrix[2][0];
+			BONES.GetBoneForWrite(i)[0][1] = cameraTransform[0][0] * bonematrix[0][1] + cameraTransform[0][1] * bonematrix[1][1] + cameraTransform[0][2] * bonematrix[2][1];
+			BONES.GetBoneForWrite(i)[0][2] = cameraTransform[0][0] * bonematrix[0][2] + cameraTransform[0][1] * bonematrix[1][2] + cameraTransform[0][2] * bonematrix[2][2];
+			BONES.GetBoneForWrite(i)[0][3] = BONES.GetBone(pbones[i].m_iParent)[0][0] * bonematrix[0][3] + BONES.GetBone(pbones[i].m_iParent)[0][1] * bonematrix[1][3] + BONES.GetBone(pbones[i].m_iParent)[0][2] * bonematrix[2][3] + BONES.GetBone(pbones[i].m_iParent)[0][3];
+			BONES.GetBoneForWrite(i)[1][0] = cameraTransform[1][0] * bonematrix[0][0] + cameraTransform[1][1] * bonematrix[1][0] + cameraTransform[1][2] * bonematrix[2][0];
+			BONES.GetBoneForWrite(i)[1][1] = cameraTransform[1][0] * bonematrix[0][1] + cameraTransform[1][1] * bonematrix[1][1] + cameraTransform[1][2] * bonematrix[2][1];
+			BONES.GetBoneForWrite(i)[1][2] = cameraTransform[1][0] * bonematrix[0][2] + cameraTransform[1][1] * bonematrix[1][2] + cameraTransform[1][2] * bonematrix[2][2];
+			BONES.GetBoneForWrite(i)[1][3] = BONES.GetBone(pbones[i].m_iParent)[1][0] * bonematrix[0][3] + BONES.GetBone(pbones[i].m_iParent)[1][1] * bonematrix[1][3] + BONES.GetBone(pbones[i].m_iParent)[1][2] * bonematrix[2][3] + BONES.GetBone(pbones[i].m_iParent)[1][3];
+			BONES.GetBoneForWrite(i)[2][0] = cameraTransform[2][0] * bonematrix[0][0] + cameraTransform[2][1] * bonematrix[1][0] + cameraTransform[2][2] * bonematrix[2][0];
+			BONES.GetBoneForWrite(i)[2][1] = cameraTransform[2][0] * bonematrix[0][1] + cameraTransform[2][1] * bonematrix[1][1] + cameraTransform[2][2] * bonematrix[2][1];
+			BONES.GetBoneForWrite(i)[2][2] = cameraTransform[2][0] * bonematrix[0][2] + cameraTransform[2][1] * bonematrix[1][2] + cameraTransform[2][2] * bonematrix[2][2];
+			BONES.GetBoneForWrite(i)[2][3] = BONES.GetBone(pbones[i].m_iParent)[2][0] * bonematrix[0][3] + BONES.GetBone(pbones[i].m_iParent)[2][1] * bonematrix[1][3] + BONES.GetBone(pbones[i].m_iParent)[2][2] * bonematrix[2][3] + BONES.GetBone(pbones[i].m_iParent)[2][3];
+		}
+	}
+
+	for (CBoneMergeNode *pNode = (CBoneMergeNode *)m_unk40; pNode; pNode = pNode->m_pNext)
+		pNode->sub_100ac880(0, (CBoneAccessor *)&m_BoneAccessor);
+
+	BONES.SetWritableBones(oldWritable);
+	BONES.SetReadableBones(0xfffc);
+}
+#undef BONES
+// END FUNCTION

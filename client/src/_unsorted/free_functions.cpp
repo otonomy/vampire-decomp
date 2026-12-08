@@ -17641,6 +17641,47 @@ void CUnknown10027860::sub_10027860(int updateType)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10027990 size=0xc6
+#include "C_WeaponRanged_FlameThrower.h"
+#include "Vector.h"
+#include "engineclient.h"
+// the flame particle record (0x3c bytes, same as sub_10029eb0's): state, age, pos, vel, hit entity, hit normal, surface
+struct FlameHit
+{
+	int state;		// 0x00
+	float age;		// 0x04
+	Vector pos;		// 0x08
+	Vector vel;		// 0x14
+	int m20, m24;
+	void *pEnt;		// 0x28
+	Vector normal;		// 0x2c
+	int surfaceProps;	// 0x38
+};
+struct FlameSurfaceData
+{
+	char m_pad[0x70];
+	unsigned short material;	// 0x70
+};
+bool sub_100b41d0(Vector origin, const char *name, Vector fwd, Vector up, float f1, float f2, float f3, int i);
+void C_WeaponRanged_FlameThrower::sub_10027990(FlameHit *p)
+{
+	const Vector &vecNormal = p->normal;
+	const char *pszName = "flamethrower_hit_none-emitter";
+	FlameSurfaceData *pData = (FlameSurfaceData *)physprops->vfunc5(p->surfaceProps);
+	switch (pData->material)
+	{
+	case 0x50:
+	case 0x57:
+		pszName = "flamethrower_hit_flame-emitter";
+		break;
+	case 0x53:
+		pszName = "flamethrower_hit_steam-emitter";
+		break;
+	}
+	sub_100b41d0(p->pos, pszName, vecNormal, Vector(0, 0, 1.0f), 1.0f, 1.0f, 1.0f, 1);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10027a60 size=0x187
 #include "engineclient.h"
 
@@ -19162,6 +19203,114 @@ char CUnknown1002a9c0::sub_1002a9c0(int a0, int a1, int a2, int a3, int a4)
         }
     }
     return 0;
+}
+// END FUNCTION
+
+// FUNCTION: 0x1002aa30 size=0x678
+#include "C_BatSwarm.h"
+#include "ConVar.h"
+#include "engineclient.h"
+#include <math.h>
+
+void sub_10109340(const Vector &forward, QAngle &angles);
+float sub_1010c410(float a, float b);
+
+struct BatPathNode
+{
+	float m_flTime;
+	Vector m_vecPos[32];
+	Vector m_vecVel[32];
+};
+
+inline void VectorLerpIdx(const Vector &src1, const Vector &src2, float t, Vector &dest)
+{
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
+}
+
+bool C_BatSwarm::sub_1002aa30()
+{
+	if (m_list.m_ElementCount < 1) {
+		m_vecMaxs = GetAbsOrigin();
+		m_vecMins = m_vecMaxs;
+		return false;
+	}
+	float now = engine->Time(0);
+	if (now > m_flLastTime) {
+		sub_1002b0c0(now);
+		int head = m_list.Head();
+		Vector pos[32];
+		Vector vel[32];
+		BatPathNode *node = (BatPathNode *)&m_list.InternalElement(head);
+		float dt = now - node->m_flTime;
+		int i;
+		for (i = 0; i < 32; i++) {
+			VectorMA(node->m_vecPos[i], dt, node->m_vecVel[i], pos[i]);
+			vel[i] = node->m_vecVel[i];
+		}
+		int idx = ((CUtlLinkedList776Node *)node)->m_Next;
+		float prevTime = node->m_flTime;
+		while (idx != m_list.InvalidIndex()) {
+			BatPathNode *next = (BatPathNode *)&m_list.InternalElement(idx);
+			float dtNext = now - next->m_flTime;
+			float interval = next->m_flTime - prevTime;
+			interval = (interval > 0.2) ? 0.2 : ((interval < 1e-5f) ? 1e-5f : interval);
+			float s = dtNext / interval;
+			s = (s > 1.0f) ? 1.0f : ((s < 0.0f) ? 0.0f : s);
+			float s2 = s * s;
+			float h = 3.0f * s2 - s2 * s * 2;
+			for (i = 0; i < 32; i++) {
+				Vector np;
+				VectorMA(next->m_vecPos[i], dtNext, next->m_vecVel[i], np);
+				VectorLerpIdx(pos[i], np, h, pos[i]);
+				VectorLerpIdx(vel[i], next->m_vecVel[i], h, vel[i]);
+			}
+			prevTime = next->m_flTime;
+			idx = ((CUtlLinkedList776Node *)next)->m_Next;
+		}
+
+		if (!(now - m_flLastTime > 0.5f) && m_flLastTime != 0.0f) {
+			for (i = 0; i < 32; i++) {
+				if (fabs(vel[i].y) + fabs(vel[i].x) > 0.0001f) {
+					QAngle ang;
+					sub_10109340(vel[i], ang);
+					float flDiff = sub_1010c410(ang.y, m_angBat[i].y);
+					float rate = flDiff / (now - m_flLastTime);
+					static ConVar bat_rollscale("bat_rollscale", "0", 0);
+					ang.z = bat_rollscale.GetFloat() * rate;
+					m_angBat[i] = ang;
+				}
+				m_vecBatPos[i] = pos[i];
+			}
+		} else {
+			for (i = 0; i < 32; i++) {
+				if (VectorNormalize(vel[i]) > 0.0f)
+					sub_10109340(vel[i], m_angBat[i]);
+				else
+					sub_10109340(Vector(0, 0, 1), m_angBat[i]);
+				m_vecBatPos[i] = pos[i];
+			}
+		}
+
+		m_vecMins.Init(100000.0f, 100000.0f, 100000.0f);
+		m_vecMaxs = -m_vecMins;
+		for (i = 0; i < 32; i++) {
+			if (m_nAliveMask & (1 << i)) {
+				VectorMin(m_vecBatPos[i], m_vecMins, m_vecMins);
+				VectorMax(m_vecBatPos[i], m_vecMaxs, m_vecMaxs);
+			}
+		}
+		if (m_vecMins.x > m_vecMaxs.x) {
+			m_vecMaxs = GetAbsOrigin();
+			m_vecMins = m_vecMaxs;
+		} else {
+			m_vecMins -= Vector(16.0f, 16.0f, 16.0f);
+			m_vecMaxs += Vector(16.0f, 16.0f, 16.0f);
+		}
+		m_flLastTime = now;
+	}
+	return true;
 }
 // END FUNCTION
 
@@ -31271,13 +31420,9 @@ void * CUnknown1004b050::sub_1004b050()
 // END FUNCTION
 
 // FUNCTION: 0x1004b0a0 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown1004b0a0 { void sub_1004b0a0(); };
-void CUnknown1004b0a0::sub_1004b0a0()
+#include "CThermalMaterialProxy.h"
+CThermalMaterialProxy::~CThermalMaterialProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 
@@ -33266,6 +33411,19 @@ char CUnknown10051d10::sub_10051d10()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10051da0 size=0x47
+#include "CHudAreaIcon.h"
+// view of the client world entity (sub_100ca9c0's result); the area type at +0x430 is read through an inline accessor
+struct World_430 { char pad[0x430]; int m_n430; int GetAreaType() const { return m_n430; } };
+World_430 *sub_100ca9c0();
+extern const char *g_102857e0[];
+// TARGET: ?sub_10051da0@CHudAreaIcon@@QAEPBDXZ
+const char *CHudAreaIcon::sub_10051da0()
+{
+	return g_102857e0[::sub_100ca9c0()->GetAreaType() > 2 ? 2 : (::sub_100ca9c0()->GetAreaType() < 0 ? 0 : ::sub_100ca9c0()->GetAreaType())];
+}
+// END FUNCTION
+
 // FUNCTION: 0x10051df0 size=0x51f
 #include "CHudAreaIcon.h"
 #include "CHUDSprite.h"
@@ -34505,6 +34663,48 @@ void CMem8b_t::sub_10055900(int num)
 CHudDialog *pcd_emit_10055970(const CHudDialog &other) { return new CHudDialog(other); }
 
 // TARGET: ??_ECHudDialog@@WBHA@AEPAXI@Z
+// END FUNCTION
+
+// FUNCTION: 0x10055c10 size=0x102
+#include "engineclient.h"
+#include "CHudInfo.h"
+extern int sub_100cd0f0();
+extern int sub_100cd100();
+// TARGET: CHudInfo::sub_10055c10
+void CHudInfo::sub_10055c10()
+{
+	int w = sub_100cd100();
+	int h = sub_100cd0f0();
+	int x = (int)(w * 0.79296875f);
+	m_unk184 = x;
+	int textWide = x;
+	if (m_unk178 == 0)
+		textWide -= 70;
+	else if (m_unk178 == 1)
+		textWide -= 70;
+	if (m_unk178 == 0)
+	{
+		m_unk190 = m_unk194 = m_unk18c = 200;
+	}
+	else if (m_unk178 == 1)
+	{
+		m_unk190 = m_unk194 = m_unk18c = 255;
+	}
+	g_pMatSystemSurface->vfunc14(m_nFont, textWide, &m_unk188, (const char *)m_arr198);
+	if (m_unk178 == 0)
+		m_unk188 += 70;
+	else if (m_unk178 == 1)
+		m_unk188 += 70;
+	int half = (w - m_unk184) / 2;
+	sub_101a98f0(m_unk184, m_unk188);
+	if (m_unk178 == 0)
+	{
+		int ty = (sub_100cd0f0() - m_unk188) / 2;
+		sub_101a9890(half, h - m_unk188 - ty);
+	}
+	else if (m_unk178 == 1)
+		sub_101a9890(half, sub_100cd0f0() - m_unk188);
+}
 // END FUNCTION
 
 // FUNCTION: 0x10055d30 size=0x1d4
@@ -40476,6 +40676,547 @@ void CHUDSprite::sub_1005c430(int x, int y, int w, int h, int rect, int alpha)
 	color[2] = 1.0f;
 	color[3] = alpha;
 	color[3] /= 255.0f;
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u1, v0);
+	meshBuilder.sub_100319d0((float)x, (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u0, v0);
+	meshBuilder.sub_100319d0((float)(x + w), (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u0, v1);
+	meshBuilder.sub_100319d0((float)(x + w), (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u1, v1);
+	meshBuilder.sub_100319d0((float)x, (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90();
+	pMesh->Draw();
+}
+// END FUNCTION
+
+// FUNCTION: 0x1005c8c0 size=0x4dd
+#include "CHUDSprite.h"
+#include "ScopeTrace.h"
+#include "Vector.h"
+
+#define Assert(_exp) ((void)0)
+
+struct MeshDesc_local
+{
+	int m_VertexSize_Position;
+	int m_VertexSize_BoneWeight;
+	int m_VertexSize_BoneMatrixIndex;
+	int m_VertexSize_Normal;
+	int m_VertexSize_Color;
+	int m_VertexSize_Specular;
+	int m_VertexSize_TexCoord[4];
+	int m_VertexSize_TangentS;
+	int m_VertexSize_TangentT;
+	int m_VertexSize_TangentSxT;
+	int m_VertexSize_UserData;
+	int m_ActualVertexSize;
+	int m_FirstVertex;
+	int m_NumBoneWeights;
+	float *m_pPosition;
+	float *m_pBoneWeight;
+	unsigned char *m_pBoneMatrixIndex;
+	float *m_pNormal;
+	unsigned char *m_pColor;
+	unsigned char *m_pSpecular;
+	float *m_pTexCoord[4];
+	float *m_pTangentS;
+	float *m_pTangentT;
+	float *m_pTangentSxT;
+	float *m_pUserData;
+	unsigned short *m_pIndices;
+};
+
+struct IMesh
+{
+	virtual void LockMesh(int numVerts, int numIndices, MeshDesc_local &desc) = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual void v6() = 0;
+	virtual void v7() = 0;
+	virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void SetPrimitiveType(int type) = 0;
+	virtual void v11() = 0;
+	virtual void Draw(int firstIndex = -1, int numIndices = 0) = 0;
+};
+
+struct IMaterialSystem
+{
+	virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0;
+	virtual void v4() = 0; virtual void v5() = 0; virtual void v6() = 0; virtual void v7() = 0;
+	virtual void v8() = 0; virtual void v9() = 0; virtual void v10() = 0; virtual void v11() = 0;
+	virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
+	virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
+	virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0;
+	virtual void v24() = 0; virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0;
+	virtual void v28() = 0; virtual void v29() = 0; virtual void v30() = 0; virtual void v31() = 0;
+	virtual void v32() = 0; virtual void v33() = 0; virtual void v34() = 0; virtual void v35() = 0;
+	virtual void v36() = 0; virtual void v37() = 0; virtual void v38() = 0; virtual void v39() = 0;
+	virtual void v40() = 0; virtual void v41() = 0; virtual void v42() = 0; virtual void v43() = 0;
+	virtual void v44() = 0; virtual void v45() = 0; virtual void v46() = 0; virtual void v47() = 0;
+	virtual void v48() = 0; virtual void v49() = 0; virtual void v50() = 0; virtual void v51() = 0;
+	virtual void v52() = 0;
+	virtual void Bind(void *material, void *proxyData = 0) = 0;
+	virtual void v54() = 0; virtual void v55() = 0; virtual void v56() = 0; virtual void v57() = 0;
+	virtual void v58() = 0; virtual void v59() = 0; virtual void v60() = 0; virtual void v61() = 0;
+	virtual void v62() = 0; virtual void v63() = 0; virtual void v64() = 0; virtual void v65() = 0;
+	virtual void v66() = 0; virtual void v67() = 0; virtual void v68() = 0; virtual void v69() = 0;
+	virtual void v70() = 0; virtual void v71() = 0; virtual void v72() = 0; virtual void v73() = 0;
+	virtual void v74() = 0; virtual void v75() = 0; virtual void v76() = 0; virtual void v77() = 0;
+	virtual void v78() = 0; virtual void v79() = 0; virtual void v80() = 0; virtual void v81() = 0;
+	virtual void v82() = 0; virtual void v83() = 0; virtual void v84() = 0; virtual void v85() = 0;
+	virtual void v86() = 0; virtual void v87() = 0; virtual void v88() = 0; virtual void v89() = 0;
+	virtual void v90() = 0; virtual void v91() = 0; virtual void v92() = 0; virtual void v93() = 0;
+	virtual void v94() = 0; virtual void v95() = 0; virtual void v96() = 0; virtual void v97() = 0;
+	virtual void v98() = 0; virtual void v99() = 0; virtual void v100() = 0; virtual void v101() = 0;
+	virtual void v102() = 0; virtual void v103() = 0; virtual void v104() = 0; virtual void v105() = 0;
+	virtual void v106() = 0; virtual void v107() = 0; virtual void v108() = 0; virtual void v109() = 0;
+	virtual void v110() = 0;
+	virtual IMesh *GetDynamicMesh(bool buffered = true, IMesh *pVertexOverride = 0, IMesh *pIndexOverride = 0, void *pAutoBind = 0) = 0;
+};
+
+extern IMaterialSystem *g_104a57ec;
+
+inline unsigned char FastFToC(float c)
+{
+	volatile float dc;
+	dc = (c * 255.0f) + (float)(1 << 23);
+	return *(unsigned char *)&dc;
+}
+
+class MeshBuilderLocal : private MeshDesc_local
+{
+public:
+	inline MeshBuilderLocal()
+		: m_pMesh(0), m_NumIndices(0), m_NumVertices(0),
+		  m_CurrentVertex(0), m_CurrentIndex(0), m_MaxVertices(0),
+		  m_MaxIndices(0), m_GenerateIndices(false)
+	{
+	}
+
+	inline void Begin(IMesh *pMesh, int type, int numPrimitives)
+	{
+		m_pMesh = pMesh;
+		m_bModify = false;
+		sub_100421f0(type, numPrimitives);
+		m_NumIndices = 0; m_NumVertices = 0;
+		m_GenerateIndices = true;
+		m_Type = type;
+		if ((type == 7) || (type == 6))
+			m_pMesh->SetPrimitiveType(2);
+		else if ((type == 4) || (type == 5))
+			m_pMesh->SetPrimitiveType(1);
+		else
+			m_pMesh->SetPrimitiveType(type);
+		m_pMesh->LockMesh(m_MaxVertices, m_MaxIndices, *this);
+		sub_100422e0();
+	}
+
+	inline void sub_100421f0(int type, int numPrimitives)
+	{
+		switch (type)
+		{
+		case 0: m_MaxVertices = m_MaxIndices = numPrimitives; break;
+		case 1: m_MaxVertices = m_MaxIndices = numPrimitives * 2; break;
+		case 4: m_MaxVertices = numPrimitives + 1; m_MaxIndices = numPrimitives * 2; break;
+		case 5: m_MaxVertices = numPrimitives; m_MaxIndices = numPrimitives * 2; break;
+		case 2: m_MaxVertices = m_MaxIndices = numPrimitives * 3; break;
+		case 3: m_MaxVertices = m_MaxIndices = numPrimitives + 2; break;
+		case 7: m_MaxVertices = numPrimitives * 4; m_MaxIndices = numPrimitives * 6; break;
+		case 6: m_MaxVertices = numPrimitives; m_MaxIndices = (numPrimitives - 2) * 3; break;
+		default: break;
+		}
+	}
+	inline void sub_100422e0()
+	{
+		m_CurrentVertex = 0;
+		m_CurrentIndex = 0;
+		m_pCurrPosition = m_pPosition;
+		m_pCurrNormal = m_pNormal;
+		m_pCurrTexCoord[0] = m_pTexCoord[0];
+		m_pCurrTexCoord[1] = m_pTexCoord[1];
+		m_pCurrTexCoord[2] = m_pTexCoord[2];
+		m_pCurrTexCoord[3] = m_pTexCoord[3];
+		m_pCurrColor = m_pColor;
+	}
+	void sub_10041c90(bool spewData = false, bool bDraw = false);
+
+	inline void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+	{
+		pBufferPointer = reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(pBufferPointer) + vertexSize);
+	}
+
+	inline void sub_100319d0(float x, float y, float z)
+	{
+		Assert(m_pPosition && m_pCurrPosition);
+		Assert(IsFinite(x) && IsFinite(y) && IsFinite(z));
+		float *pDst = m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+
+	inline void sub_10031a20(int stage, float s, float t)
+	{
+		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+		float *pDst = m_pCurrTexCoord[stage];
+		*pDst++ = s;
+		*pDst = t;
+	}
+
+	inline void sub_10059af0(const float *rgb)
+	{
+		Assert(rgb);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgb[0]) && IsFinite(rgb[1]) && IsFinite(rgb[2]));
+		Assert((rgb[0] >= 0.0) && (rgb[1] >= 0.0) && (rgb[2] >= 0.0));
+		Assert((rgb[0] <= 1.0) && (rgb[1] <= 1.0) && (rgb[2] <= 1.0));
+		int col = (FastFToC(rgb[2])) | (FastFToC(rgb[1]) << 8) | (FastFToC(rgb[0]) << 16) | 0xFF000000;
+		*(int *)m_pCurrColor = col;
+	}
+
+	inline void sub_100428d0(const float *rgba)
+	{
+		Assert(rgba);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgba[0]) && IsFinite(rgba[1]) && IsFinite(rgba[2]) && IsFinite(rgba[3]));
+		Assert((rgba[0] >= 0.0) && (rgba[1] >= 0.0) && (rgba[2] >= 0.0) && (rgba[3] >= 0.0));
+		Assert((rgba[0] <= 1.0) && (rgba[1] <= 1.0) && (rgba[2] <= 1.0) && (rgba[3] <= 1.0));
+		int col = (FastFToC(rgba[2]) | ((FastFToC(rgba[1]) << 8) | (FastFToC(rgba[0]) << 16))) | (FastFToC(rgba[3]) << 24);
+		*(int *)m_pCurrColor = col;
+	}
+
+	inline void sub_10005230()
+	{
+		if (++m_CurrentVertex > m_NumVertices)
+			m_NumVertices = m_CurrentVertex;
+		IncrementFloatPointer(m_pCurrPosition, m_VertexSize_Position);
+		IncrementFloatPointer(m_pCurrNormal, m_VertexSize_Normal);
+		IncrementFloatPointer(m_pCurrTexCoord[0], m_VertexSize_TexCoord[0]);
+		IncrementFloatPointer(m_pCurrTexCoord[1], m_VertexSize_TexCoord[1]);
+		IncrementFloatPointer(m_pCurrTexCoord[2], m_VertexSize_TexCoord[2]);
+		IncrementFloatPointer(m_pCurrTexCoord[3], m_VertexSize_TexCoord[3]);
+		m_pCurrColor += m_VertexSize_Color;
+	}
+
+private:
+	IMesh *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertices;
+	int m_MaxIndices;
+	int m_NumVertices;
+	int m_NumIndices;
+	mutable int m_CurrentVertex;
+	mutable int m_CurrentIndex;
+	int m_Type;
+	bool m_GenerateIndices;
+	mutable float *m_pCurrPosition;
+	mutable float *m_pCurrNormal;
+	mutable float *m_pCurrTexCoord[4];
+	mutable unsigned char *m_pCurrColor;
+};
+
+// same-unit copy of the matched callee 0x100594b0 (lever 48)
+struct wrect_100593e0
+{
+	int left, right, top, bottom;
+};
+
+struct IHudMatDim
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual int GetMappingWidth();
+	virtual int GetMappingHeight();
+};
+
+void CHUDSprite::sub_100594b0(float *pfLeft, float *pfRight, float *pfTop, float *pfBottom, int *pw, int *ph, void *rect)
+{
+	ScopeTrace st("CHUDSprite::AdjustSubRect", g_102de300);
+	wrect_100593e0 rc;
+	float f;
+
+	rc.left = m_unk08;
+	rc.top = m_unk0c;
+	rc.right = m_unk08 + *pw;
+	rc.bottom = m_unk0c + *ph;
+
+	wrect_100593e0 *prcSubRect = (wrect_100593e0 *)rect;
+	if (prcSubRect)
+	{
+		prcSubRect->left += m_unk08;
+		prcSubRect->right += m_unk08;
+		prcSubRect->top += m_unk0c;
+		prcSubRect->bottom += m_unk0c;
+		sub_100593e0(prcSubRect, &rc, &rc);
+	}
+
+	*pw = rc.right - rc.left;
+	*ph = rc.bottom - rc.top;
+
+	if (m_unk18 < 0)
+		m_unk18 = ((IHudMatDim *)m_unk04)->GetMappingWidth();
+	f = 1.0 / (float)m_unk18;
+	*pfLeft = ((float)rc.left + 0.5) * f;
+	*pfRight = ((float)rc.right - 0.5) * f;
+
+	if (m_unk1c < 0)
+		m_unk1c = ((IHudMatDim *)m_unk04)->GetMappingHeight();
+	f = 1.0 / (float)m_unk1c;
+	*pfTop = ((float)rc.top + 0.5) * f;
+	*pfBottom = ((float)rc.bottom - 0.5) * f;
+}
+
+void CHUDSprite::sub_10059620(int x, int y, int w, int h)
+{
+	ScopeTrace trace("CHUDSprite::draw", g_102de300, g_102de300);
+	if (!m_unk04)
+		return;
+
+	float color[3];
+	int subh, subw;
+	subw = m_unk10;
+	subh = m_unk14;
+	float v1, u1, u0, v0;
+	u0 = 0.0f; u1 = 1.0f; v0 = 0.0f; v1 = 1.0f;
+	sub_100594b0(&u0, &u1, &v0, &v1, &subw, &subh, 0);
+
+	g_104a57ec->Bind((void *)m_unk04);
+	IMesh *pMesh = g_104a57ec->GetDynamicMesh(true);
+
+	color[0] = 1.0f;
+	color[1] = 1.0f;
+	color[2] = 1.0f;
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u0, v0);
+	meshBuilder.sub_100319d0((float)x, (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u1, v0);
+	meshBuilder.sub_100319d0((float)(x + w), (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u1, v1);
+	meshBuilder.sub_100319d0((float)(x + w), (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10059af0(color);
+	meshBuilder.sub_10031a20(0, u0, v1);
+	meshBuilder.sub_100319d0((float)x, (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90();
+	pMesh->Draw();
+}
+
+void CHUDSprite::sub_10059b70(int x, int y, int w, int h, int alpha)
+{
+	ScopeTrace trace("CHUDSprite::drawAlpha", g_102de300, g_102de300);
+	if (!m_unk04)
+		return;
+
+	float s0 = 0.0f, s1 = 1.0f;
+	float t0 = 0.0f, t1 = 1.0f;
+	{
+		int subw = m_unk10;
+		int subh = m_unk14;
+		sub_100594b0(&s0, &s1, &t0, &t1, &subw, &subh, 0);
+	}
+
+	g_104a57ec->Bind((void *)m_unk04);
+	IMesh *pMesh = g_104a57ec->GetDynamicMesh(true);
+
+	float color[4];
+	color[0] = 1.0f;
+	color[1] = 1.0f;
+	color[2] = 1.0f;
+	color[3] = alpha / 255.0f;
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s0, t0);
+	meshBuilder.sub_100319d0((float)x, (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s1, t0);
+	meshBuilder.sub_100319d0((float)(x + w), (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s1, t1);
+	meshBuilder.sub_100319d0((float)(x + w), (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s0, t1);
+	meshBuilder.sub_100319d0((float)x, (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90();
+	pMesh->Draw();
+}
+
+void CHUDSprite::sub_1005a9e0(int x, int y, int w, int h, int r, int g, int b, int a)
+{
+	ScopeTrace trace("CHUDSprite::drawColorTint", g_102de300, g_102de300);
+	if (!m_unk04)
+		return;
+
+	float s0 = 0.0f, s1 = 1.0f;
+	float t0 = 0.0f, t1 = 1.0f;
+	{
+		int subw = m_unk10;
+		int subh = m_unk14;
+		sub_100594b0(&s0, &s1, &t0, &t1, &subw, &subh, 0);
+	}
+
+	g_104a57ec->Bind((void *)m_unk04);
+	IMesh *pMesh = g_104a57ec->GetDynamicMesh(true);
+
+	float color[4];
+	color[0] = r / 255.0f;
+	color[1] = g / 255.0f;
+	color[2] = b / 255.0f;
+	color[3] = a / 255.0f;
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s1, t0);
+	meshBuilder.sub_100319d0((float)x, (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s0, t0);
+	meshBuilder.sub_100319d0((float)(x + w), (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s0, t1);
+	meshBuilder.sub_100319d0((float)(x + w), (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, s1, t1);
+	meshBuilder.sub_100319d0((float)x, (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90();
+	pMesh->Draw();
+}
+
+// same-unit copy of the matched preceding sibling 0x1005c430 (drawClippedAlpha)
+void CHUDSprite::sub_1005c430(int x, int y, int w, int h, int rect, int alpha)
+{
+	ScopeTrace trace("CHUDSprite::drawClippedAlpha", g_102de300, g_102de300);
+	if (!m_unk04)
+		return;
+
+	int subh, subw;
+	subw = m_unk10;
+	subh = m_unk14;
+	float v1, u1, u0, v0;
+	u0 = 0.0f; u1 = 1.0f; v0 = 0.0f; v1 = 1.0f;
+	sub_100594b0(&u0, &u1, &v0, &v1, &subw, &subh, (void *)rect);
+
+	g_104a57ec->Bind((void *)m_unk04);
+	IMesh *pMesh = g_104a57ec->GetDynamicMesh(true);
+
+	float color[4];
+	color[0] = 1.0f;
+	color[1] = 1.0f;
+	color[2] = 1.0f;
+	color[3] = alpha;
+	color[3] /= 255.0f;
+
+	MeshBuilderLocal meshBuilder;
+	meshBuilder.Begin(pMesh, 7, 1);
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u1, v0);
+	meshBuilder.sub_100319d0((float)x, (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u0, v0);
+	meshBuilder.sub_100319d0((float)(x + w), (float)y, 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u0, v1);
+	meshBuilder.sub_100319d0((float)(x + w), (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_100428d0(color);
+	meshBuilder.sub_10031a20(0, u1, v1);
+	meshBuilder.sub_100319d0((float)x, (float)(y + h), 0.0f);
+	meshBuilder.sub_10005230();
+
+	meshBuilder.sub_10041c90();
+	pMesh->Draw();
+}
+inline void SetColor(float *color, int r, int g, int b)
+{
+	color[0] = ((float)r) / 255.0f;
+	color[1] = ((float)g) / 255.0f;
+	color[2] = ((float)b) / 255.0f;
+}
+
+// TARGET: CHUDSprite::sub_1005c8c0
+void CHUDSprite::sub_1005c8c0(int x, int y, int w, int h, void *rect, unsigned int tint)
+{
+	ScopeTrace trace("CHUDSprite::drawClippedAlphaColorTint", g_102de300, g_102de300);
+	if (!m_unk04)
+		return;
+
+	int subh, subw;
+	subw = m_unk10;
+	subh = m_unk14;
+	float v1, u1, u0, v0;
+	u0 = 0.0f; u1 = 1.0f; v0 = 0.0f; v1 = 1.0f;
+	sub_100594b0(&u0, &u1, &v0, &v1, &subw, &subh, rect);
+
+
+	g_104a57ec->Bind((void *)m_unk04);
+	IMesh *pMesh = g_104a57ec->GetDynamicMesh(true);
+
+	float color[4];
+	SetColor(color, (tint >> 16) & 0xff, (tint >> 8) & 0xff, tint & 0xff);
+
+
+	color[3] = 1.0f;
 
 	MeshBuilderLocal meshBuilder;
 	meshBuilder.Begin(pMesh, 7, 1);
@@ -62885,6 +63626,71 @@ void __cdecl sub_100907f0(BoneAccessor100907f0 *pBones, StudioHdr100907f0 *pHdr,
 }
 // END FUNCTION
 
+// FUNCTION: 0x10090950 size=0x210
+#include "StudioHdr.h"
+#include "matrix3x4_t.h"
+#include "C_ServerRagdoll.h"	// CBoneAccessor
+
+struct BlendBone	// 0x28 bytes: one bone of the two-skeleton blend (C_BaseAnimating::BuildTransformations 0x1008fd00 fills these)
+{
+	float m_flSize;
+	Vector m_pos;
+	Quaternion m_quat;
+	float m_flWeight;
+	int m_iOther;
+};
+
+void sub_1010a140(const Quaternion &p, const Quaternion &q, float t, Quaternion &qt);
+void sub_1010a540(const Quaternion &q, const Vector &pos, matrix3x4_t &matrix);
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);
+
+// TARGET: ?sub_10090950@@YAXPAUCBoneAccessor@@PAUStudioHdr@@MPAUBlendBone@@2@Z
+void sub_10090950(CBoneAccessor *pAcc, StudioHdr *pHdr, float t, BlendBone *pA, BlendBone *pB)
+{
+	int i;
+	for (i = 0; i < pHdr->m_nBones; i++)
+	{
+		Vector pos;
+		Quaternion q;
+		if (pA[i].m_iOther >= 0)
+		{
+			BlendBone *b = &pB[pA[i].m_iOther];
+			VectorLerp(pA[i].m_pos, b->m_pos, t, pos);
+			sub_1010a140(pA[i].m_quat, b->m_quat, t, q);
+		}
+		else
+		{
+			pos = pA[i].m_pos;
+			q = pA[i].m_quat;
+		}
+		int parent = pHdr->Bone(i)->m_iParent;
+		if (parent < 0)
+		{
+			sub_1010a540(q, pos, pAcc->m_pBones[i]);
+		}
+		else
+		{
+			matrix3x4_t tmp;
+			sub_1010a540(q, pos, tmp);
+			sub_10108a50(pAcc->m_pBones[parent], tmp, pAcc->m_pBones[i]);
+		}
+	}
+	for (i = 0; i < pHdr->m_nBones; i++)
+	{
+		float s = pA[i].m_flWeight;
+		pAcc->m_pBones[i].m_flMatVal[0][0] *= s;
+		pAcc->m_pBones[i].m_flMatVal[0][1] *= s;
+		pAcc->m_pBones[i].m_flMatVal[0][2] *= s;
+		pAcc->m_pBones[i].m_flMatVal[1][0] *= s;
+		pAcc->m_pBones[i].m_flMatVal[1][1] *= s;
+		pAcc->m_pBones[i].m_flMatVal[1][2] *= s;
+		pAcc->m_pBones[i].m_flMatVal[2][0] *= s;
+		pAcc->m_pBones[i].m_flMatVal[2][1] *= s;
+		pAcc->m_pBones[i].m_flMatVal[2][2] *= s;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10090b70 size=0x1b6
 #include "C_BaseAnimating.h"
 #include "CGlobalVarsBase.h"
@@ -63593,6 +64399,162 @@ void C_BaseAnimating::sub_10094250(int iBone, int arg2, int arg3)
         sub_10107eb0(pElem, arg3);
         sub_10108510(pElem, 3, arg2);
     }
+}
+// END FUNCTION
+
+// FUNCTION: 0x10094350 size=0x45b
+#include "ScopeTrace.h"
+#include "engineclient.h"
+#include "CGlobalVarsBase.h"
+#include "C_BaseAnimating.h"
+#ifndef FLT_MAX
+#define FLT_MAX 3.402823466e+38F
+#endif
+
+struct HitboxSet10094350 { int sznameindex; int numhitboxes; int hitboxindex; };
+struct Hitbox10094350 { int bone; int group; Vector bbmin; Vector bbmax; };
+struct SeqBox10094350 { char pad[0x1c]; Vector bbmin; Vector bbmax; };
+struct BoneMat10094350 { float m[3][4]; };
+
+void *sub_1008d9d0(void *hdr, int seq);
+void sub_1010b210(const BoneMat10094350 *matrix, const Vector *mins, const Vector *maxs, Vector *outMins, Vector *outMaxs);
+void sub_1010b400(const float *matrix, const Vector *mins, const Vector *maxs, Vector *outMins, Vector *outMaxs);
+void sub_101094b0(const QAngle *angles, const Vector *origin, float *matrix);
+extern int g_1049c4d4;
+
+struct ColView10094350
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual int GetSolid();
+};
+
+struct BoundsSrc10094350
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual void GetBounds(Vector &mins, Vector &maxs);
+};
+
+struct AnimEnt10094350
+{
+	bool sub_10094020();
+	char *sub_1008f900(int);
+	bool sub_100923a0();
+	SeqBox10094350 *sub_10096830(int);
+	void sub_1009e2d0(int);
+};
+
+struct RendAnim10094350
+{
+	virtual void v0();
+	virtual const Vector &GetRenderOrigin();
+	virtual const QAngle &GetRenderAngles();
+	virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual const void *GetModel();
+	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual bool SetupBones(void *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4);
+	void sub_10094350(Vector &mins, Vector &maxs);
+	AnimEnt10094350 *Ent() { return (AnimEnt10094350 *)((char *)this - 4); }
+
+	void *m_pNet;
+	ColView10094350 m_coll;
+	char m_pad0c[0x560 - 0x0c];
+	int m_nHitboxSet;
+	char m_pad564[0x638 - 0x564];
+	int m_nSequence;
+	char m_pad63c[0x6ac - 0x63c];
+	BoundsSrc10094350 *m_pBounds;
+	char m_pad6b0[0x6e4 - 0x6b0];
+	BoneMat10094350 *m_pBones;
+	char m_pad6e8[0x738 - 0x6e8];
+	int m_nBoundsStamp;
+	Vector m_vecRenderMins;
+	Vector m_vecRenderMaxs;
+	Vector m_vecCachedMins;
+	Vector m_vecCachedMaxs;
+};
+
+void RendAnim10094350::sub_10094350(Vector &mins, Vector &maxs)
+{
+	ScopeTrace st("C_BaseAnimating::GetLocalRenderBounds", g_102de300);
+	if (Ent()->sub_10094020() && m_coll.GetSolid() != 12)
+	{
+		m_pBounds->GetBounds(mins, maxs);
+		return;
+	}
+	char *hdr = Ent()->sub_1008f900(-1);
+	SeqBox10094350 *seq = (SeqBox10094350 *)sub_1008d9d0(hdr, m_nSequence);
+	if (seq)
+	{
+		mins = seq->bbmin;
+		maxs = seq->bbmax;
+	}
+	else
+	{
+		if (hdr)
+		{
+			int stamp = g_1049c4d4;
+			if (g_1049c4d4 != m_nBoundsStamp && Ent()->sub_100923a0())
+			{
+				SetupBones(0, -1, 4, gpGlobals->curtime, 0);
+				HitboxSet10094350 *set = (HitboxSet10094350 *)(hdr + *(int *)(hdr + 0x104)) + m_nHitboxSet;
+				if (set && set->numhitboxes)
+				{
+					Hitbox10094350 *pbox = (Hitbox10094350 *)((char *)set + set->hitboxindex);
+					Vector localMins(FLT_MAX, FLT_MAX, FLT_MAX);
+					Vector localMaxs(-FLT_MAX, -FLT_MAX, -FLT_MAX);
+					for (int i = 0; i < set->numhitboxes; i++, pbox++)
+					{
+						Vector boxMins, boxMaxs;
+						sub_1010b210(&m_pBones[pbox->bone], &pbox->bbmin, &pbox->bbmax, &boxMins, &boxMaxs);
+						if (boxMins.x < localMins.x) localMins.x = boxMins.x;
+						if (boxMins.y < localMins.y) localMins.y = boxMins.y;
+						if (boxMins.z < localMins.z) localMins.z = boxMins.z;
+						if (boxMaxs.x > localMaxs.x) localMaxs.x = boxMaxs.x;
+						if (boxMaxs.y > localMaxs.y) localMaxs.y = boxMaxs.y;
+						if (boxMaxs.z > localMaxs.z) localMaxs.z = boxMaxs.z;
+					}
+					if (localMins.x < localMaxs.x)
+					{
+						m_nBoundsStamp = stamp;
+						float matrix[12];
+						sub_101094b0(&GetRenderAngles(), &GetRenderOrigin(), matrix);
+						sub_1010b400(matrix, &localMins, &localMaxs, &m_vecRenderMins, &m_vecRenderMaxs);
+						if (m_vecCachedMins.x - 8.0f > localMins.x || m_vecCachedMins.y - 8.0f > localMins.y || m_vecCachedMins.z - 8.0f > localMins.z ||
+							m_vecCachedMaxs.x + 8.0f < localMaxs.x || m_vecCachedMaxs.y + 8.0f < localMaxs.y || m_vecCachedMaxs.z + 8.0f < localMaxs.z)
+						{
+							m_vecCachedMins = localMins;
+							m_vecCachedMaxs = localMaxs;
+							Ent()->sub_1009e2d0(1);
+						}
+					}
+				}
+			}
+			int cached = m_nBoundsStamp;
+			if (stamp != cached && stamp != cached + 1)
+			{
+				seq = Ent()->sub_10096830(m_nSequence);
+				if (seq)
+				{
+					mins = seq->bbmin;
+					maxs = seq->bbmax;
+				}
+				else
+				{
+					modelinfo->vfunc4((void *)GetModel(), 0, &mins, &maxs);
+				}
+			}
+			else
+			{
+				mins = m_vecRenderMins;
+				maxs = m_vecRenderMaxs;
+			}
+		}
+		else
+		{
+			modelinfo->vfunc4((void *)GetModel(), 0, &mins, &maxs);
+		}
+	}
 }
 // END FUNCTION
 
@@ -70996,6 +71958,74 @@ void CUnknown100a8dc0::sub_100a8fd0(C_BasePlayer *p)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a9000 size=0x18e
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+
+void __cdecl sub_10186e20(C_BasePlayer *, bool);
+
+struct CWeaponSel100a9000
+{
+	int m_type;
+	int m_val;
+	void sub_100a5280(int v);
+	void sub_100a5290(int v);
+};
+
+struct CPlayerView_100a9000
+{
+	char pad0[0x1614];
+	CWeaponSel100a9000 m_Pair[2];
+	int m_nPair;
+	CWeaponSel100a9000 &GetCur() { return m_Pair[m_nPair]; }
+};
+
+// TARGET: C_BasePlayer::sub_100a9000
+void *C_BasePlayer::sub_100a9000(int nSlot)
+{
+	CPlayerView_100a9000 *pv = (CPlayerView_100a9000 *)this;
+	if (nSlot == 0)
+	{
+		pv->GetCur().sub_100a5280(nSlot);
+		pv->GetCur().sub_100a5290(nSlot);
+	}
+	else if (nSlot == 7)
+	{
+		pv->GetCur().sub_100a5280(nSlot);
+		pv->GetCur().sub_100a5290(0);
+	}
+	else
+	{
+		C_BaseCombatWeapon *pWeapon = (C_BaseCombatWeapon *)vfunc148();
+		if (pWeapon && pWeapon->vfunc220() == nSlot - 1 && pWeapon->vfunc176())
+		{
+			pv->GetCur().sub_100a5280(nSlot);
+			pv->GetCur().sub_100a5290(pWeapon->vfunc221());
+			vfunc168((int)pWeapon);
+			sub_10186e20(this, false);
+		}
+		else
+		{
+			pWeapon = vfunc164(nSlot - 1);
+			if (!pWeapon)
+			{
+				pv->GetCur().sub_100a5280(nSlot);
+				pv->GetCur().sub_100a5290(-1);
+				vfunc168((int)pWeapon);
+			}
+			else
+			{
+				pv->GetCur().sub_100a5280(nSlot);
+				pv->GetCur().sub_100a5290(pWeapon->vfunc221());
+				vfunc168((int)pWeapon);
+				sub_10186e20(this, false);
+			}
+		}
+	}
+	return &pv->GetCur();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a9190 size=0x197
 #include "C_BasePlayer.h"
 #include "C_BaseCombatWeapon.h"
@@ -72874,6 +73904,68 @@ void CUnknown100ad130::sub_100ad130( BoneHolder_100ad130 *pBones, float flUnused
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ad1c0 size=0xf1
+#include "Vector.h"
+#include <math.h>
+
+struct matrix3x4_100ad2c0
+{
+	float m[3][4];
+};
+
+// one bone of the chain (0x64 bytes)
+struct BoneChainLink_100ad2c0
+{
+	int iBone;			// 0x00
+	int iParentBone;		// 0x04
+	float flGroundOffset;		// 0x08
+	matrix3x4_100ad2c0 local;	// 0x0c
+	Vector vecAxis;			// 0x3c
+	float flLength;			// 0x48
+	Vector vecEnd;			// 0x4c
+	Vector vecPrevEnd;		// 0x58
+};
+
+struct CUnknown100ad2c0
+{
+	int m_unk0[2];
+	float m_flMaxAngle;		// 0x08
+	float m_flDamping;		// 0x0c
+	float m_flFriction;		// 0x10
+	float m_flGravity;		// 0x14
+	int m_unk18;
+	float m_flLastTime;		// 0x1c
+	int m_unk20;
+	int m_nLinks;			// 0x24
+	BoneChainLink_100ad2c0 *m_pLinks;	// 0x28
+
+	void sub_100ad1c0(float flTime, float flGround);
+};
+
+// TARGET: CUnknown100ad2c0::sub_100ad1c0
+void CUnknown100ad2c0::sub_100ad1c0(float flTime, float flGround)
+{
+	if (m_flLastTime <= 0.0f)
+	{
+		m_flLastTime = flTime;
+		return;
+	}
+
+	float factor = m_flFriction * (flTime / m_flLastTime);
+	m_flLastTime = flTime;
+	for (int i = 0; i < m_nLinks; ++i)
+	{
+		Vector delta = m_pLinks[i].vecEnd - m_pLinks[i].vecPrevEnd;
+		m_pLinks[i].vecPrevEnd = m_pLinks[i].vecEnd;
+		m_pLinks[i].vecEnd += delta * factor;
+		m_pLinks[i].vecEnd.z -= flTime * m_flGravity;
+		float flFloor = flGround + m_pLinks[i].flGroundOffset;
+		if (flFloor > m_pLinks[i].vecEnd.z)
+			m_pLinks[i].vecEnd.z = flFloor;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ad2c0 size=0x442
 #include "Vector.h"
 #include <math.h>
@@ -73678,23 +74770,22 @@ void C_EnvParticle::sub_100af150()
 // FUNCTION: 0x100b02c0 size=0x19a
 #include "C_EnvParticle.h"
 #include "engineclient.h"
+#include "utlvector.h"
+#include "Vector.h"
+#include "matrix3x4_t.h"
+extern "C" void (*g_101e3120)(int, const char *, ...);
 
-struct Elem100_100b02c0
+// 100 bytes: one followed bone / hitbox box of C_EnvParticle
+struct FollowedElem_t
 {
-	int m_unk[25];
+	int m_n00;
+	Vector m_v04;	// 0x04
+	Vector mins;	// 0x10
+	Vector maxs;	// 0x1c
+	Vector m_v28;	// 0x28
+	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
 };
-void sub_100b4d10(Elem100_100b02c0 *dst, const Elem100_100b02c0 *src);
-struct Vec100_100b02c0
-{
-	Elem100_100b02c0 *m_pMemory;
-	int m_alloc;
-	int m_grow;
-	int m_size;
-	Elem100_100b02c0 *m_pElements;
-	void sub_100b4c20(int);
-	void sub_100b4cc0(int, int);
-	void sub_100b4e30(int);
-};
+
 struct ViewInfo_100b02c0 { char m_pad[0x38]; Vector m_origin; };
 struct ViewObj_100b02c0
 {
@@ -73703,40 +74794,26 @@ struct ViewObj_100b02c0
 	virtual ViewInfo_100b02c0 *vfunc14();
 };
 extern ViewObj_100b02c0 *g_102d43d8;
-extern "C" void (*g_101e3120)(int, const char *, ...);
 
 // TARGET: C_EnvParticle::sub_100b02c0
 void C_EnvParticle::sub_100b02c0()
 {
 	ViewInfo_100b02c0 *view = g_102d43d8->vfunc14();
-	Vec100_100b02c0 *vec = (Vec100_100b02c0 *)((char *)this + 0x470);
-	vec->m_size = 0;
-	if (!(view && (*(int *)((char *)this + 0x420) == 10 || *(int *)((char *)this + 0x420) == 11))) {
-		g_101e3120(1, "C_EnvParticle::UpdateFollowedPlayerBox ERROR\n");
+	CUtlVector<FollowedElem_t> *pVec = (CUtlVector<FollowedElem_t> *)&m_unk0470[0];
+	pVec->RemoveAll();
+	CUtlVector<FollowedElem_t> &followed = *(CUtlVector<FollowedElem_t> *)m_unk0470;
+	if (view && (m_nState418 == 10 || m_nState418 == 11)) {
+		Vector t(*(float *)&m_n444, *(float *)&m_n444, *(float *)&m_n444);
+		FollowedElem_t e;
+		e.mins = view->m_origin - t;
+		e.maxs = view->m_origin + t;
+		followed.AddToTail(e);
+		e.mins = view->m_origin - t;
+		followed.AddToTail(e);
+		if (m_nState418 == 11)
+			followed[0].mins.z = view->m_origin.z;
 	} else {
-		float *pf = (float *)((char *)this + 0x44c);
-		Vector t(*pf, *pf, *pf);
-		Elem100_100b02c0 e;
-		Vector *mins = (Vector *)&e.m_unk[4];
-		Vector *maxs = (Vector *)&e.m_unk[7];
-		*mins = view->m_origin - t;
-		int n = *(volatile int *)&vec->m_size;
-		*maxs = view->m_origin + t;
-		vec->sub_100b4c20(1);
-		vec->sub_100b4cc0(n, 1);
-		Elem100_100b02c0 *p = &vec->m_pMemory[n];
-		if (p)
-			*p = e;
-		*mins = view->m_origin - t;
-		n = vec->m_size;
-		if ((1 + n) > vec->m_alloc)
-			vec->sub_100b4e30((int)n + 1 - vec->m_alloc);
-		vec->m_size++;
-		vec->m_pElements = vec->m_pMemory;
-		vec->sub_100b4cc0(n, 1);
-		sub_100b4d10(&*(vec->m_pMemory + n), &e);
-		if (*(int *)((char *)this + 0x420) == 11)
-			*(float *)((char *)vec->m_pMemory + 0x18) = view->m_origin.z;
+		g_101e3120(1, "C_EnvParticle::UpdateFollowedPlayerBox ERROR\n");
 	}
 }
 // END FUNCTION
@@ -78372,28 +79449,19 @@ Vector Vector::sub_100b9b80(const Vector &v) const
 // END FUNCTION
 
 // FUNCTION: 0x100b9bf0 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown100b9bf0 { void sub_100b9bf0(); };
-void CUnknown100b9bf0::sub_100b9bf0()
+#include "CBreakableSurfaceProxy.h"
+CBreakableSurfaceProxy::~CBreakableSurfaceProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 
 // FUNCTION: 0x100b9cd0 size=0x18
-namespace lifted {
-struct C100b9b70 { int sub_100b9b70(); };
-int sub_101d12a1(int);
-}
+#include "CBreakableSurfaceProxy.h"
+
+// the "BreakableSurface_IMaterialProxy003" factory (SDK EXPOSE_INTERFACE: new CBreakableSurfaceProxy)
 int sub_100b9cd0()
 {
-    int t0 = lifted::sub_101d12a1(0xc);
-    if (t0 != 0) {
-        return ((lifted::C100b9b70 *)t0)->sub_100b9b70();
-    }
-    return 0;
+    return (int)new CBreakableSurfaceProxy;
 }
 // END FUNCTION
 
@@ -84455,15 +85523,9 @@ void * CUnknown100c8a40::sub_100c8a40()
 // END FUNCTION
 
 // FUNCTION: 0x100c8a80 size=0xb
-namespace lifted {
-extern char g_10233730;
-int sub_100bbbc0();
-}
-struct CUnknown100c8a80 { int sub_100c8a80(); };
-int CUnknown100c8a80::sub_100c8a80()
+#include "C_VampSP_GameRules.h"
+C_VampSP_GameRules::~C_VampSP_GameRules()
 {
-    *(int *)this = (int)&lifted::g_10233730;
-    return lifted::sub_100bbbc0();
 }
 // END FUNCTION
 
@@ -84482,15 +85544,9 @@ void * CUnknown100c8ad0::sub_100c8ad0()
 // END FUNCTION
 
 // FUNCTION: 0x100c8b10 size=0xb
-namespace lifted {
-extern char g_10233778;
-int sub_100bbbc0();
-}
-struct CUnknown100c8b10 { int sub_100c8b10(); };
-int CUnknown100c8b10::sub_100c8b10()
+#include "C_VampMP_GameRules.h"
+C_VampMP_GameRules::~C_VampMP_GameRules()
 {
-    *(int *)this = (int)&lifted::g_10233778;
-    return lifted::sub_100bbbc0();
 }
 // END FUNCTION
 
@@ -90694,13 +91750,9 @@ void * CUnknown100d3f40::sub_100d3f40()
 // END FUNCTION
 
 // FUNCTION: 0x100d3f70 size=0x7
-namespace lifted {
-extern char g_102346cc;
-}
-struct CUnknown100d3f70 { void sub_100d3f70(); };
-void CUnknown100d3f70::sub_100d3f70()
+#include "ClientModeShared.h"
+ClientModeShared::~ClientModeShared()
 {
-    *(int *)this = (int)&lifted::g_102346cc;
 }
 // END FUNCTION
 
@@ -91537,9 +92589,9 @@ int __stdcall sub_100d5150(int a0, int a1)
 #include "TexAlloc_100d5050.h"
 void TexAlloc_100d5050::sub_100d5170(unsigned short idx, int *px, int *py, int *pw, int *ph)
 {
-	unsigned short *r = (unsigned short *)(m_pRects + (*(unsigned short *)(m_pEntries + idx * 10) << 4));
+	unsigned short *r = (unsigned short *)(m_Fragments.m_Memory.m_pMemory + (*(unsigned short *)(m_Textures.m_Memory.m_pMemory + idx * 10) << 4));
 	unsigned int w0 = r[0];
-	int scale = 1 << ((unsigned char *)this)[0x6a + w0 * 2];
+	int scale = 1 << m_Shift[w0 * 2];
 	unsigned int col = w0 >> 2;
 	int t = 0x100 / scale;
 	int w1 = r[1];
@@ -92450,6 +93502,95 @@ bool sub_100d7910(IClientRenderable *p1, IClientRenderable *p2, const Vector &ou
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d7990 size=0x2c6
+#include "CClientShadowMgr.h"
+#include "IClientLeafShadowEnum.h"
+#include "CClientEntityList.h"
+#include "IClientEntity.h"
+#include "engineclient.h"
+#include "TexAlloc_100d5050.h"
+
+class IMaterialVar
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+	virtual void v12();
+	virtual void SetVecValue(const float *val, int numcomps);
+};
+
+class IMaterial
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9(); virtual void v10();
+	virtual IMaterialVar *FindVar(const char *varName, bool *found, bool complain);
+};
+
+CClientEntityList &sub_1009e230();
+
+bool IClientLeafShadowEnum::sub_100d7990(unsigned short clientShadowHandle)
+{
+	CClientShadowMgr *pMgr = (CClientShadowMgr *)((char *)this - 4);
+	ClientShadow_t &shadow = *(ClientShadow_t *)&pMgr->m_Shadows.InternalElement(clientShadowHandle);
+	if (!(shadow.m_Flags & 1))
+		return true;
+
+	bool bDirty = pMgr->m_ShadowAllocator.sub_100d5050(shadow.m_ShadowTexture);
+	if (!pMgr->m_bRenderTargetNeedsClear && !bDirty && !(shadow.m_Flags & 4))
+		return true;
+
+	IClientEntity *pEnt = sub_1009e230().vfunc4(*(CBaseHandle *)&shadow.m_unk00);
+
+	int x, y, w, h;
+	pMgr->m_ShadowAllocator.sub_100d5170(shadow.m_ShadowTexture, &x, &y, &w, &h);
+	materials->vfunc89(x, y, w, h);
+	materials->vfunc56(true, true, false);
+	materials->vfunc70(0);
+	materials->vfunc74(*(const VMatrix *)shadowmgr->vfunc3(shadow.m_ShadowHandle));
+
+	bool found;
+	{
+		Vector mins, maxs;
+		pEnt->GetRenderBounds(mins, maxs);
+		Vector bottom = pEnt->GetRenderOrigin();
+		bottom.z += mins.z;
+		Vector top = bottom;
+		top.z = shadow.m_MaxDist + top.z;
+
+		IMaterialVar *pVar = pMgr->m_pRenderShadow->FindVar("$bottomcolor", &found, true);
+		pVar->SetVecValue(shadow.m_BottomColor.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$topcolor", &found, true);
+		pVar->SetVecValue(shadow.m_TopColor.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$bottompoint", &found, true);
+		pVar->SetVecValue(bottom.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$toppoint", &found, true);
+		pVar->SetVecValue(top.Base(), 3);
+		pVar = pMgr->m_pRenderShadow->FindVar("$shadowdir", &found, true);
+		pVar->SetVecValue(shadow.m_ShadowDir.Base(), 3);
+	}
+
+	if (shadow.m_Flags & 8)
+		render->vfunc46(*pEnt);
+	else
+		modelrender->vfunc17(*pEnt, 0, 0, shadow.m_ShadowHandle);
+
+	if (!(shadow.m_Flags & 2))
+		shadow.m_Flags &= ~4;
+
+	{
+		int tw, th;
+		pMgr->m_ShadowAllocator.sub_100d5150(tw, th);
+		shadowmgr->vfunc6(shadow.m_ShadowHandle,
+			(x + 1.5f) / tw, (y + 1.5f) / th,
+			(w - 3.0f) / tw, (h - 3.0f) / th);
+	}
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d7fc0 size=0x260
 #include "ConVar.h"
 #include "engineclient.h"
@@ -92568,13 +93709,9 @@ void * CUnknown100d8330::sub_100d8330()
 // END FUNCTION
 
 // FUNCTION: 0x100d8380 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown100d8380 { void sub_100d8380(); };
-void CUnknown100d8380::sub_100d8380()
+#include "CShadowModelProxy.h"
+CShadowModelProxy::~CShadowModelProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 
@@ -93332,13 +94469,9 @@ void * CUnknown100d91e0::sub_100d91e0()
 // END FUNCTION
 
 // FUNCTION: 0x100d9210 size=0x7
-namespace lifted {
-extern char g_1023486c;
-}
-struct CUnknown100d9210 { void sub_100d9210(); };
-void CUnknown100d9210::sub_100d9210()
+#include "CEffectsList.h"
+CEffectsList::~CEffectsList()
 {
-    *(int *)this = (int)&lifted::g_1023486c;
 }
 // END FUNCTION
 
@@ -95125,6 +96258,264 @@ void sub_100dc9b0(double tPlus, double tMinus,
 		s = sPlus;
 		t = tPlus;
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x100dcca0 size=0x6fe
+#define inline __forceinline
+#include "Vector.h"
+#undef inline
+#include <math.h>
+
+struct Vector2D
+{
+	float x, y;
+	float &operator[](int i) { return ((float *)this)[i]; }
+	float operator[](int i) const { return ((float *)this)[i]; }
+};
+struct SegT2 { float x, y; float &operator[](int i) { return ((float *)this)[i]; } };
+
+int sub_100dc800(Vector *p1, Vector *d1, float s1, Vector *p2, float s2, Vector *o2, SegT2 &out);
+namespace block_100dcca0 {
+#pragma auto_inline(off)
+void sub_10045630(Vector *a, Vector *b, Vector *out)
+{
+    CrossProduct(*a, *b, *out);
+}
+static inline float FloatMakePositive_local(float f)
+{
+	int i = *(int *)&f;
+	i &= 0x7fffffff;
+	return *(float *)&i;
+}
+void sub_100dc730(const float *v, float *out)
+{
+	out[0] = 0.0f;
+	out[1] = 1.0f;
+
+	if (FloatMakePositive_local(v[0]) > FloatMakePositive_local(v[1]))
+	{
+		if (FloatMakePositive_local(v[0]) > FloatMakePositive_local(v[2]))
+		{
+			out[0] = 1.0f;
+			out[1] = 2.0f;
+		}
+	}
+	else
+	{
+		if (FloatMakePositive_local(v[1]) > FloatMakePositive_local(v[2]))
+		{
+			out[0] = 0.0f;
+			out[1] = 2.0f;
+		}
+	}
+}
+#define UNINIT -99999.0
+inline float FloatMakePositive(vec_t f)
+{
+	int i = *(int *)&f & 0x7fffffff;
+	return *(float *)&i;
+}
+void sub_100dc9b0(double tPlus, double tMinus,
+	const Vector axisU0, const Vector axisU1,
+	const Vector axisV0, const Vector axisV1,
+	const Vector axisOrigin, const Vector pt,
+	int projU, double &s, double &t)
+{
+	// calculate the sPlus, sMinus pair(s)
+	double sDenomPlus = (axisU0[projU] * (1 - tPlus)) + (axisU1[projU] * tPlus);
+	double sDenomMinus = (axisU0[projU] * (1 - tMinus)) + (axisU1[projU] * tMinus);
+
+	double sPlus = UNINIT, sMinus = UNINIT;
+	if (FloatMakePositive(sDenomPlus) >= 1e-5)
+	{
+		sPlus = ((pt[projU] - axisOrigin[projU]) - (axisV0[projU] * tPlus)) / sDenomPlus;
+	}
+	if (FloatMakePositive(sDenomMinus) >= 1e-5)
+	{
+		sMinus = ((pt[projU] - axisOrigin[projU]) - (axisV0[projU] * tMinus)) / sDenomMinus;
+	}
+
+	if ((tPlus >= 0.0) && (tPlus <= 1.0) && (sPlus >= 0.0) && (sPlus <= 1.0))
+	{
+		s = sPlus;
+		t = tPlus;
+		return;
+	}
+
+	if ((tMinus >= 0.0) && (tMinus <= 1.0) && (sMinus >= 0.0) && (sMinus <= 1.0))
+	{
+		s = sMinus;
+		t = tMinus;
+		return;
+	}
+
+	double s0, t0, s1, t1;
+
+	s0 = sPlus;
+	t0 = tPlus;
+	if (s0 >= 1.0) { s0 -= 1.0; }
+	if (t0 >= 1.0) { t0 -= 1.0; }
+
+	s1 = sMinus;
+	t1 = tMinus;
+	if (s1 >= 1.0) { s1 -= 1.0; }
+	if (t1 >= 1.0) { t1 -= 1.0; }
+
+	s0 = FloatMakePositive(s0);
+	t0 = FloatMakePositive(t0);
+	s1 = FloatMakePositive(s1);
+	t1 = FloatMakePositive(t1);
+
+	double max0, max1;
+	max0 = s0;
+	if (t0 > max0) { max0 = t0; }
+	max1 = s1;
+	if (t1 > max1) { max1 = t1; }
+
+	if (max0 > max1)
+	{
+		s = sMinus;
+		t = tMinus;
+	}
+	else
+	{
+		s = sPlus;
+		t = tPlus;
+	}
+}
+#pragma auto_inline(on)
+}
+__forceinline Vector CrossV(const Vector &a, const Vector &b) { Vector res; block_100dcca0::sub_10045630((Vector *)&a, (Vector *)&b, &res); return res; }
+
+#define QuadWithParallelEdges(a,b,c,d,e,f,g) sub_100dc800((Vector *)&(a), (Vector *)&(b), c, (Vector *)&(d), e, (Vector *)&(f), (SegT2 &)(g))
+inline unsigned long& FloatBits( vec_t& f )
+{
+	return *reinterpret_cast<unsigned long*>(&f);
+}
+inline vec_t BitsToFloat( unsigned long i )
+{
+	return *reinterpret_cast<vec_t*>(&i);
+}
+inline float FloatMakePositive( vec_t f )
+{
+	return BitsToFloat( FloatBits(f) & 0x7FFFFFFF );
+}
+
+// TARGET: sub_100dcca0
+int __cdecl sub_100dcca0(const Vector &v1, const Vector &v2, const Vector &v3, const Vector &v4, const Vector &point, Vector2D &uv)
+{
+#define PIQ_TEXTURE_EPSILON		0.001
+#define PIQ_PLANE_EPSILON		0.1
+#define PIQ_DOT_EPSILON			0.99f
+
+	Vector axisU[2], axisV[2];
+	Vector axisUNorm[2], axisVNorm[2];
+	axisU[0] = axisUNorm[0] = v2 - v1;
+	axisU[1] = axisUNorm[1] = v3 - v4;
+	axisV[0] = axisVNorm[0] = v4 - v1;
+	axisV[1] = axisVNorm[1] = v3 - v2;
+
+	float lengthU[2], lengthV[2];
+	lengthU[0] = VectorNormalize( axisUNorm[0] );
+	lengthU[1] = VectorNormalize( axisUNorm[1] );
+	lengthV[0] = VectorNormalize( axisVNorm[0] );
+	lengthV[1] = VectorNormalize( axisVNorm[1] );
+
+	if( axisUNorm[0].Dot( axisUNorm[1] ) > PIQ_DOT_EPSILON )
+	{
+		if( FloatMakePositive( lengthU[0] - lengthU[1] ) < PIQ_PLANE_EPSILON )
+		{
+			return QuadWithParallelEdges( v1, axisUNorm[0], lengthU[0], axisVNorm[0], lengthV[0], point, uv );
+		}
+	}
+
+	bool bFlipped = false;
+	if( axisVNorm[0].Dot( axisVNorm[1] ) > PIQ_DOT_EPSILON )
+	{
+		Vector tmp[2];
+		tmp[0] = axisV[0];
+		tmp[1] = axisV[1];
+		axisV[0] = axisU[0];
+		axisV[1] = axisU[1];
+		axisU[0] = tmp[0];
+		axisU[1] = tmp[1];
+		bFlipped = true;
+	}
+
+	Vector2D projAxes;
+	Vector vNormal = CrossV( axisU[0], axisV[0] );
+	block_100dcca0::sub_100dc730( (const float *)&vNormal, (float *)&projAxes );
+
+	if( FloatMakePositive( axisU[0][projAxes[0]] ) < FloatMakePositive( axisU[0][projAxes[1]] ) )
+	{
+		int tmp = projAxes[0];
+		projAxes[0] = projAxes[1];
+		projAxes[1] = tmp;
+	}
+
+	double s = 0.0, t = 0.0;
+	double A, negB, C;
+
+	A = ( axisU[0][projAxes[1]] * axisV[0][projAxes[0]] ) -
+		( axisU[0][projAxes[0]] * axisV[0][projAxes[1]] ) -
+		( axisU[1][projAxes[1]] * axisV[0][projAxes[0]] ) +
+		( axisU[1][projAxes[0]] * axisV[0][projAxes[1]] );
+	C = ( v1[projAxes[1]] * axisU[0][projAxes[0]] ) -
+		( point[projAxes[1]] * axisU[0][projAxes[0]] ) -
+		( v1[projAxes[0]] * axisU[0][projAxes[1]] ) +
+		( point[projAxes[0]] * axisU[0][projAxes[1]] );
+	negB = C -
+		  ( v1[projAxes[1]] * axisU[1][projAxes[0]] ) +
+		  ( point[projAxes[1]] * axisU[1][projAxes[0]] ) +
+		  ( v1[projAxes[0]] * axisU[1][projAxes[1]] ) -
+		  ( point[projAxes[0]] * axisU[1][projAxes[1]] ) +
+		  ( axisU[0][projAxes[1]] * axisV[0][projAxes[0]] ) -
+		  ( axisU[0][projAxes[0]] * axisV[0][projAxes[1]] );
+
+	if( ( A > -PIQ_PLANE_EPSILON ) && ( A < PIQ_PLANE_EPSILON ) )
+	{
+		Vector vecUAvg, vecVAvg;
+		vecUAvg = ( axisUNorm[0] + axisUNorm[1] ) * 0.5f;
+		vecVAvg = ( axisVNorm[0] + axisVNorm[1] ) * 0.5f;
+
+		float fLengthUAvg = ( lengthU[0] + lengthU[1] ) * 0.5f;
+		float fLengthVAvg = ( lengthV[0] + lengthV[1] ) * 0.5f;
+
+		return QuadWithParallelEdges( v1, vecUAvg, fLengthUAvg, vecVAvg, fLengthVAvg, point, uv );
+	}
+	else
+	{
+		double discriminant = (negB*negB) - (4.0f * A * C);
+		if( discriminant < 0.0f )
+		{
+			uv[0] = -99999.0f;
+			uv[1] = -99999.0f;
+			return 2;
+		}
+
+		double quad = sqrt( discriminant );
+		double QPlus = ( negB + quad ) / ( 2.0f * A );
+		double QMinus = ( negB - quad ) / ( 2.0f * A );
+
+		block_100dcca0::sub_100dc9b0( QPlus, QMinus, axisU[0], axisU[1], axisV[0], axisV[1], v1, point, projAxes[0], s, t );
+	}
+
+	if( !bFlipped )
+	{
+		uv[0] = ( float )s;
+		uv[1] = ( float )t;
+	}
+	else
+	{
+		uv[0] = ( float )t;
+		uv[1] = ( float )s;
+	}
+
+	if( ( uv[0] < 0.0f ) || ( uv[0] > 1.0f ) || ( uv[1] < 0.0f ) || ( uv[1] > 1.0f ) )
+		return 0;
+
+	return 1;
 }
 // END FUNCTION
 
@@ -96968,7 +98359,7 @@ struct LeafSystem_100e0a40
 };
 extern LeafSystem_100e0a40 *g_102b9060;
 
-#define m_DetailObjects (*(DetailList_100e0a40 *)&m_data.m_unk1c)
+#define m_DetailObjects (*(DetailList_100e0a40 *)&this->m_DetailObjects)
 
 void CDetailObjectSystem::sub_100e0a40(Buf_100e0900 &buf)
 {
@@ -96988,12 +98379,12 @@ void CDetailObjectSystem::sub_100e0a40(Buf_100e0900 &buf)
 				g_102b9060->SetDetailObjectsInLeaf(detailObjectLeaf, firstDetailObject, detailObjectCount);
 
 			detailObjectLeaf = lump.m_Leaf;
-			firstDetailObject = m_data.m_w2e;
+			firstDetailObject = m_DetailObjects.m_ElementCount;
 			detailObjectCount = 0;
 		}
 
 		int i = m_DetailObjects.AddToTail();
-		m_DetailObjects.Element(i).sub_100e02c0(i, lump.m_Origin, lump.m_Angles, ((void **)m_data.m_unk8)[lump.m_DetailModel], lump.m_Lighting, lump.m_LightStyles, lump.m_LightStyleCount);
+		m_DetailObjects.Element(i).sub_100e02c0(i, lump.m_Origin, lump.m_Angles, m_DetailObjectDict[lump.m_DetailModel].m_pModel, lump.m_Lighting, lump.m_LightStyles, lump.m_LightStyleCount);
 		++detailObjectCount;
 	}
 
@@ -97691,13 +99082,9 @@ void * CUnknown100e1ab0::sub_100e1ab0()
 // END FUNCTION
 
 // FUNCTION: 0x100e1b00 size=0x7
-namespace lifted {
-extern char g_10232134;
-}
-struct CUnknown100e1b00 { void sub_100e1b00(); };
-void CUnknown100e1b00::sub_100e1b00()
+#include "CEffectsClient.h"
+CEffectsClient::~CEffectsClient()
 {
-    *(int *)this = (int)&lifted::g_10232134;
 }
 // END FUNCTION
 
@@ -98468,13 +99855,9 @@ void * CUnknown100e32d0::sub_100e32d0()
 // END FUNCTION
 
 // FUNCTION: 0x100e3300 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown100e3300 { void sub_100e3300(); };
-void CUnknown100e3300::sub_100e3300()
+#include "CResultProxy.h"
+CResultProxy::~CResultProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 
@@ -98597,6 +99980,291 @@ void __stdcall sub_100e3b10(float *p, int i, int j, int k, float a, float b, flo
 	p[i] = a;
 	p[j] = b;
 	p[k] = c;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100e3b40 size=0x3c3
+#include "engineclient.h"
+#include "FX_Cube.h"
+
+#define Assert(_exp) ((void)0)
+inline bool IsFinite_e3b40(float f) { return ((*reinterpret_cast<unsigned long const *>(&f) & 0x7F800000) != 0x7F800000); }
+#define IsFinite IsFinite_e3b40
+
+inline unsigned char FastFToC(float c)
+{
+	volatile float dc;
+	dc = c * 255.0f + (float)(1 << 23);
+	return *(unsigned char *)&dc;
+}
+
+enum MaterialPrimitiveType_t
+{
+	MATERIAL_POINTS			= 0x0,
+	MATERIAL_LINES,
+	MATERIAL_TRIANGLES,
+	MATERIAL_TRIANGLE_STRIP,
+	MATERIAL_LINE_STRIP,
+	MATERIAL_LINE_LOOP,
+	MATERIAL_POLYGON,
+	MATERIAL_QUADS,
+	MATERIAL_HETEROGENOUS
+};
+
+struct MeshDesc_100e3b40
+{
+	int m_VertexSize_Position;
+	int m_VertexSize_BoneWeight;
+	int m_VertexSize_BoneMatrixIndex;
+	int m_VertexSize_Normal;
+	int m_VertexSize_Color;
+	int m_VertexSize_Specular;
+	int m_VertexSize_TexCoord[4];
+	int m_VertexSize_TangentS;
+	int m_VertexSize_TangentT;
+	int m_VertexSize_TangentSxT;
+	int m_VertexSize_UserData;
+	int m_ActualVertexSize;
+	int m_FirstVertex;
+	int m_NumBoneWeights;
+	float *m_pPosition;
+	float *m_pBoneWeight;
+	unsigned char *m_pBoneMatrixIndex;
+	float *m_pNormal;
+	unsigned char *m_pColor;
+	unsigned char *m_pSpecular;
+	float *m_pTexCoord[4];
+	float *m_pTangentS;
+	float *m_pTangentT;
+	float *m_pTangentSxT;
+	float *m_pUserData;
+	unsigned short *m_pIndices;
+};
+
+struct IMesh_100e3b40
+{
+	virtual void LockMesh(int numVerts, int numIndices, MeshDesc_100e3b40 &desc) = 0;
+	virtual void v1() = 0;
+	virtual void v2() = 0;
+	virtual void v3() = 0;
+	virtual void v4() = 0;
+	virtual void v5() = 0;
+	virtual void v6() = 0;
+	virtual void v7() = 0;
+	virtual void v8() = 0;
+	virtual void v9() = 0;
+	virtual void SetPrimitiveType(MaterialPrimitiveType_t type) = 0;
+	virtual void v11() = 0;
+	virtual void Draw(int firstIndex = -1, int numIndices = 0) = 0;
+};
+
+inline void IncrementFloatPointer_100e3b40(float *&pBufferPointer, int vertexSize)
+{
+	pBufferPointer = (float *)((unsigned char *)pBufferPointer + vertexSize);
+}
+
+class MeshBuilderL_e3b40 : private MeshDesc_100e3b40
+{
+public:
+	inline MeshBuilderL_e3b40()
+		: m_pMesh(0), m_NumIndices(0), m_NumVertices(0),
+		  m_CurrentVertex(0), m_CurrentIndex(0), m_MaxVertices(0),
+		  m_MaxIndices(0), m_GenerateIndices(false)
+	{
+	}
+
+	inline void sub_10041b10(IMesh_100e3b40 *pMesh, MaterialPrimitiveType_t type, int numPrimitives)
+	{
+		Assert(pMesh && (!m_pMesh));
+		m_pMesh = pMesh;
+		m_bModify = false;
+
+		Assert( type != MATERIAL_HETEROGENOUS );
+
+		sub_100421f0(type, numPrimitives);
+		m_NumIndices = 0; m_NumVertices = 0;
+		m_GenerateIndices = true;
+		m_Type = type;
+		if ((type == MATERIAL_QUADS) || (type == MATERIAL_POLYGON))
+			m_pMesh->SetPrimitiveType( MATERIAL_TRIANGLES );
+		else if ((type == MATERIAL_LINE_STRIP) || (type == MATERIAL_LINE_LOOP))
+			m_pMesh->SetPrimitiveType( MATERIAL_LINES );
+		else
+			m_pMesh->SetPrimitiveType(type);
+		m_pMesh->LockMesh(m_MaxVertices, m_MaxIndices, *this);
+		sub_100422e0();
+	}
+
+	inline void sub_100421f0(MaterialPrimitiveType_t type, int numPrimitives)
+	{
+		switch (type)
+		{
+		case MATERIAL_POINTS: m_MaxVertices = m_MaxIndices = numPrimitives; break;
+		case MATERIAL_LINES: m_MaxVertices = m_MaxIndices = numPrimitives * 2; break;
+		case MATERIAL_LINE_STRIP: m_MaxVertices = numPrimitives + 1; m_MaxIndices = numPrimitives * 2; break;
+		case MATERIAL_LINE_LOOP: m_MaxVertices = numPrimitives; m_MaxIndices = numPrimitives * 2; break;
+		case MATERIAL_TRIANGLES: m_MaxVertices = m_MaxIndices = numPrimitives * 3; break;
+		case MATERIAL_TRIANGLE_STRIP: m_MaxVertices = m_MaxIndices = numPrimitives + 2; break;
+		case MATERIAL_QUADS: m_MaxVertices = numPrimitives * 4; m_MaxIndices = numPrimitives * 6; break;
+		case MATERIAL_POLYGON: m_MaxVertices = numPrimitives; m_MaxIndices = (numPrimitives - 2) * 3; break;
+		default: break;
+		}
+	}
+	inline void sub_100422e0()
+	{
+		m_CurrentVertex = 0;
+		m_CurrentIndex = 0;
+		m_pCurrPosition = m_pPosition;
+		m_pCurrNormal = m_pNormal;
+		m_pCurrTexCoord[0] = m_pTexCoord[0];
+		m_pCurrTexCoord[1] = m_pTexCoord[1];
+		m_pCurrTexCoord[2] = m_pTexCoord[2];
+		m_pCurrTexCoord[3] = m_pTexCoord[3];
+		m_pCurrColor = m_pColor;
+	}
+	void sub_10041c90(bool spewData = false, bool bDraw = false);
+
+	inline void IncrementFloatPointer(float *&pBufferPointer, int vertexSize)
+	{
+		pBufferPointer = reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(pBufferPointer) + vertexSize);
+	}
+
+	inline void sub_100319d0(float x, float y, float z)
+	{
+		Assert(m_pPosition && m_pCurrPosition);
+		Assert(IsFinite(x) && IsFinite(y) && IsFinite(z));
+		float *pDst = m_pCurrPosition;
+		*pDst++ = x;
+		*pDst++ = y;
+		*pDst = z;
+	}
+
+	inline void sub_10041e00(const float *v)
+	{
+		Assert(v);
+		Assert(m_pPosition && m_pCurrPosition);
+		float *pDst = m_pCurrPosition;
+		*pDst++ = *v++;
+		*pDst++ = *v++;
+		*pDst = *v;
+	}
+
+	inline void sub_10031a20(int stage, float s, float t)
+	{
+		Assert(m_pTexCoord[stage] && m_pCurrTexCoord[stage]);
+		Assert(IsFinite(s) && IsFinite(t));
+		float *pDst = m_pCurrTexCoord[stage];
+		*pDst++ = s;
+		*pDst = t;
+	}
+
+	inline void sub_10059af0(const float *rgb)
+	{
+		Assert(rgb);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgb[0]) && IsFinite(rgb[1]) && IsFinite(rgb[2]));
+		Assert((rgb[0] >= 0.0) && (rgb[1] >= 0.0) && (rgb[2] >= 0.0));
+		Assert((rgb[0] <= 1.0) && (rgb[1] <= 1.0) && (rgb[2] <= 1.0));
+		int col = (FastFToC(rgb[2])) | (FastFToC(rgb[1]) << 8) | (FastFToC(rgb[0]) << 16) | 0xFF000000;
+		*(int *)m_pCurrColor = col;
+	}
+
+	inline void sub_100428d0(const float *rgba)
+	{
+		Assert(rgba);
+		Assert(m_pColor && m_pCurrColor);
+		Assert(IsFinite(rgba[0]) && IsFinite(rgba[1]) && IsFinite(rgba[2]) && IsFinite(rgba[3]));
+		Assert((rgba[0] >= 0.0) && (rgba[1] >= 0.0) && (rgba[2] >= 0.0) && (rgba[3] >= 0.0));
+		Assert((rgba[0] <= 1.0) && (rgba[1] <= 1.0) && (rgba[2] <= 1.0) && (rgba[3] <= 1.0));
+		int col = (FastFToC(rgba[2]) | ((FastFToC(rgba[1]) << 8) | (FastFToC(rgba[0]) << 16))) | (FastFToC(rgba[3]) << 24);
+		*(int *)m_pCurrColor = col;
+	}
+
+	inline void sub_10005230()
+	{
+		if (++m_CurrentVertex > m_NumVertices)
+			m_NumVertices = m_CurrentVertex;
+		IncrementFloatPointer(m_pCurrPosition, m_VertexSize_Position);
+		IncrementFloatPointer(m_pCurrNormal, m_VertexSize_Normal);
+		IncrementFloatPointer(m_pCurrTexCoord[0], m_VertexSize_TexCoord[0]);
+		IncrementFloatPointer(m_pCurrTexCoord[1], m_VertexSize_TexCoord[1]);
+		IncrementFloatPointer(m_pCurrTexCoord[2], m_VertexSize_TexCoord[2]);
+		IncrementFloatPointer(m_pCurrTexCoord[3], m_VertexSize_TexCoord[3]);
+		m_pCurrColor += m_VertexSize_Color;
+	}
+
+private:
+	IMesh_100e3b40 *m_pMesh;
+	bool m_bModify;
+	int m_MaxVertices;
+	int m_MaxIndices;
+	int m_NumVertices;
+	int m_NumIndices;
+	mutable int m_CurrentVertex;
+	mutable int m_CurrentIndex;
+	MaterialPrimitiveType_t m_Type;
+	bool m_GenerateIndices;
+	mutable float *m_pCurrPosition;
+	mutable float *m_pCurrNormal;
+	mutable float *m_pCurrTexCoord[4];
+	mutable unsigned char *m_pCurrColor;
+};
+
+inline void FX_Cube::sub_100e3b40(int dim1, int dim2, int fixedDim, float minX, float minY, float maxX, float maxY, float fixedDimVal, bool bFlip, float shade)
+{
+	Vector v;
+	Vector color;
+	VectorScale(m_vecColor, shade, color);
+
+	IMesh_100e3b40 *pMesh = (IMesh_100e3b40 *)materials->GetDynamicMesh(true, 0, 0, 0);
+
+	MeshBuilderL_e3b40 builder;
+	builder.sub_10041b10(pMesh, MATERIAL_TRIANGLE_STRIP, 2);
+
+		SetupVec(v, dim1, dim2, fixedDim, minX, maxY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+		SetupVec(v, dim1, dim2, fixedDim, bFlip ? maxX : minX, bFlip ? maxY : minY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+		SetupVec(v, dim1, dim2, fixedDim, bFlip ? minX : maxX, bFlip ? minY : maxY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+		SetupVec(v, dim1, dim2, fixedDim, maxX, minY, fixedDimVal);
+		builder.sub_10041e00(v.Base());
+		builder.sub_10059af0(color.Base());
+		builder.sub_10005230();
+
+	builder.sub_10041c90(false, false);
+	pMesh->Draw();
+}
+
+// TARGET: FX_Cube::sub_100e3b40
+void FX_Cube::vfunc1(double frametime)
+{
+	// Draw it.
+	materials->Bind( m_pMaterial, 0 );
+
+	Vector vLightDir(-1,-2,-3);
+	VectorNormalize( vLightDir );
+
+	sub_100e3b40(1, 2, 0, m_vecMins[1], m_vecMins[2], m_vecMaxs[1], m_vecMaxs[2], m_vecMins[0], false,  vLightDir.x * 0.5f + 0.5f);
+	sub_100e3b40(1, 2, 0, m_vecMins[1], m_vecMins[2], m_vecMaxs[1], m_vecMaxs[2], m_vecMaxs[0], true, -vLightDir.x * 0.5f + 0.5f);
+
+	sub_100e3b40(0, 2, 1, m_vecMins[0], m_vecMins[2], m_vecMaxs[0], m_vecMaxs[2], m_vecMins[1], true,   vLightDir.y * 0.5f + 0.5f);
+	sub_100e3b40(0, 2, 1, m_vecMins[0], m_vecMins[2], m_vecMaxs[0], m_vecMaxs[2], m_vecMaxs[1], false, -vLightDir.y * 0.5f + 0.5f);
+
+	sub_100e3b40(0, 1, 2, m_vecMins[0], m_vecMins[1], m_vecMaxs[0], m_vecMaxs[1], m_vecMins[2], false,  vLightDir.z * 0.5f + 0.5f);
+	sub_100e3b40(0, 1, 2, m_vecMins[0], m_vecMins[1], m_vecMaxs[0], m_vecMaxs[1], m_vecMaxs[2], true, -vLightDir.z * 0.5f + 0.5f);
+
+	// Decrease lifetime.
+	m_flUnk30 -= frametime;
 }
 // END FUNCTION
 
@@ -112885,13 +114553,9 @@ void * CUnknown101070e0::sub_101070e0()
 // END FUNCTION
 
 // FUNCTION: 0x10107120 size=0x7
-namespace lifted {
-extern char g_10227c5c;
-}
-struct CUnknown10107120 { void sub_10107120(); };
-void CUnknown10107120::sub_10107120()
+#include "CLampBeamProxy.h"
+CLampBeamProxy::~CLampBeamProxy()
 {
-    *(int *)this = (int)&lifted::g_10227c5c;
 }
 // END FUNCTION
 
@@ -122394,6 +124058,135 @@ void __stdcall sub_101197b0(C_BaseEntity *a, C_BaseEntity *b)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101197d0 size=0x5bd
+// 0x101197d0: PhysicsSplash (2003 SDK cl_dll/physics.cpp), VtMB's client copy with the FX_GunshotSplash calls removed.
+// The out-of-line Vector ctor / operator*(float) / loop operator= are VC6 declining those inlines (the function's
+// inline budget, 2 * its IL size, runs out), as in the vampire.dll twin 0x10151150.
+#include "C_BaseEntity.h"
+#include "engineclient.h"
+#include "matrix3x4_t.h"
+
+#define FVPHYSICS_PART_OF_RAGDOLL	0x0008	// game_shared/physics_shared.h
+
+struct IPhysicsFluidController_101197d0
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void GetSurfacePlane(Vector *pNormal, float *pDist);
+};
+
+struct IPhysicsObject_101197d0
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7();
+	virtual unsigned short GetGameFlags() const;
+	virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
+	virtual const void *GetCollide() const;
+};
+
+// the SDK's C_BaseEntity::EntityToWorldTransform (2003 c_baseentity.h): CalcAbsolutePosition() + m_rgflCoordinateFrame
+struct C_BaseEntity_101197d0 : public C_BaseEntity
+{
+	matrix3x4_t &EntityToWorldTransform()
+	{
+		sub_1009f8a0();
+		return *(matrix3x4_t *)((char *)this + 0x26c);
+	}
+};
+
+int sub_10119d90(const matrix3x4_t &matrix, const Vector &normal);	// BestAxisMatchingNormal
+void sub_10108510(const matrix3x4_t &matrix, int column, Vector &out);	// MatrixGetColumn
+
+// 2003 SDK public/vector.h
+inline Vector CrossProduct(const Vector &a, const Vector &b)
+{
+	return Vector(a.y*b.z - a.z*b.y, a.z*b.x - a.x*b.z, a.x*b.y - a.y*b.x);
+}
+
+inline Vector RandomVector(vec_t minVal, vec_t maxVal)
+{
+	Vector random;
+	random.sub_10004ce0(minVal, maxVal);	// Vector::Random
+	return random;
+}
+
+void sub_101197d0(IPhysicsFluidController_101197d0 *pFluid, IPhysicsObject_101197d0 *pObject, C_BaseEntity_101197d0 *pEntity)
+{
+	//FIXME: For now just allow ragdolls for E3 - jdw
+	if ((pObject->GetGameFlags() & FVPHYSICS_PART_OF_RAGDOLL) == false)
+		return;
+
+	Vector normal;
+	float dist;
+	pFluid->GetSurfacePlane(&normal, &dist);
+
+	matrix3x4_t &matrix = pEntity->EntityToWorldTransform();
+
+	// Find the local axis that best matches the water surface normal
+	int bestAxis = sub_10119d90(matrix, normal);
+
+	Vector tangent, binormal;
+	sub_10108510(matrix, (bestAxis + 1) % 3, tangent);
+	binormal = CrossProduct(normal, tangent);
+	VectorNormalize(binormal);
+	tangent = CrossProduct(binormal, normal);
+	VectorNormalize(tangent);
+
+	// Get object extents in basis
+	Vector tanPts[2], binPts[2];
+	tanPts[0] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), -tangent);
+	tanPts[1] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), tangent);
+	binPts[0] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), -binormal);
+	binPts[1] = physcollision->vfunc17(pObject->GetCollide(), pEntity->GetAbsOrigin(), pEntity->GetAbsAngles(), binormal);
+
+	// now compute the centered bbox
+	float mins[2], maxs[2], center[2], extents[2];
+	mins[0] = DotProduct(tanPts[0], tangent);
+	maxs[0] = DotProduct(tanPts[1], tangent);
+
+	mins[1] = DotProduct(binPts[0], binormal);
+	maxs[1] = DotProduct(binPts[1], binormal);
+
+	center[0] = 0.5 * (mins[0] + maxs[0]);
+	center[1] = 0.5 * (mins[1] + maxs[1]);
+
+	extents[0] = maxs[0] - center[0];
+	extents[1] = maxs[1] - center[1];
+
+	Vector centerPoint = center[0] * tangent + center[1] * binormal + dist * normal;
+
+	Vector axes[2];
+	axes[0] = (maxs[0] - center[0]) * tangent;
+	axes[1] = (maxs[1] - center[1]) * binormal;
+
+	Vector corner[4];
+
+	corner[0] = centerPoint - axes[0] - axes[1];
+	corner[1] = centerPoint + axes[0] - axes[1];
+	corner[2] = centerPoint + axes[0] + axes[1];
+	corner[3] = centerPoint - axes[0] + axes[1];
+
+	int splashes = 4;
+	Vector point;
+
+	for (int i = 0; i < splashes; i++)
+	{
+		point = RandomVector(-32.0f, 32.0f);
+		point[2] = 0.0f;
+
+		point += corner[i];
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10119d90 size=0x6b
 #include "matrix3x4_t.h"
 #include <math.h>
@@ -123829,16 +125622,9 @@ int C_BaseEntity::sub_1011cac0(Vector &in, const Vector &normal, Vector &out, fl
 #include "Vector.h"
 #include "QAngle.h"
 
-struct FlyTraceEntry
-{
-	const char *name;
-	const void *file;
-	const void *line;
-};
-extern int *g_101e3128;
-extern FlyTraceEntry *g_101e3124;
-extern char g_102de300[];
+#include "ScopeTrace.h"
 
+extern ConVar g_104dfce0;	// sv_gravity
 extern Vector g_104d4970;
 extern QAngle g_104d5190;
 void sub_10108fd0(const float *start, float scale, const float *direction, float *dest);
@@ -123894,10 +125680,10 @@ struct CFlyEntView
 void C_BaseEntity::sub_1011cbd0(CGameTrace &trace, Vector &move)
 {
 	const char *ename = this ? "clientside entity" : "NULL CLIENT ENTITY";
-	g_101e3124[*g_101e3128].name = "CBaseEntity::PerformFlyCollisionResolution";
-	g_101e3124[*g_101e3128].file = ename;
-	g_101e3124[*g_101e3128].line = g_102de300;
-	(*g_101e3128)++;
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].name = "CBaseEntity::PerformFlyCollisionResolution";
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].entity = ename;
+	g_ScopeTraceStack[g_ScopeTraceStackDepth].extra = g_102de300;
+	g_ScopeTraceStackDepth++;
 
 	int moveCollide = GetSolidFlags();
 	if (moveCollide >= 0 && moveCollide <= 1) {
@@ -123913,7 +125699,7 @@ void C_BaseEntity::sub_1011cbd0(CGameTrace &trace, Vector &move)
 		VectorAdd(FLY->m_vecVelocity, FLY->m_vecBaseVelocity, move);
 		float speed = DotProduct(move, move);
 		C_BaseEntity *pEntity = (C_BaseEntity *)trace.m_pEnt;
-		if (move.z < (g_104dfce4->vfunc1() ? 0.0f : g_104dfce4->m_fValue) * gpGlobals->frametime) {
+		if (move.z < g_104dfce0.GetFloat() * gpGlobals->frametime) {
 			if (!(pEntity->sub_100a2450() & 0x8002080)) {
 				sub_100a23f0(1);
 				vfunc103((int)pEntity);
@@ -123935,7 +125721,7 @@ void C_BaseEntity::sub_1011cbd0(CGameTrace &trace, Vector &move)
 			}
 		}
 	}
-	(*g_101e3128)--;
+	g_ScopeTraceStackDepth--;
 }
 // END FUNCTION
 
@@ -126624,13 +128410,9 @@ void * CUnknown10120e00::sub_10120e00()
 // END FUNCTION
 
 // FUNCTION: 0x10120e60 size=0x7
-namespace lifted {
-extern char g_10235c04;
-}
-struct CUnknown10120e60 { void sub_10120e60(); };
-void CUnknown10120e60::sub_10120e60()
+#include "CPrediction.h"
+CPrediction::~CPrediction()
 {
-    *(int *)this = (int)&lifted::g_10235c04;
 }
 // END FUNCTION
 
@@ -126706,6 +128488,231 @@ void CPrediction::sub_10120ee0(int commands_acknowledged)
 	{
 		*(float *)((char *)this + 0x20) = ConVarGetFloat(g_104e1624);
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x10121150 size=0x60f
+#include "C_BaseEntity.h"
+#include "CPrediction.h"
+#include "utlvector.h"
+#include "Tier1.h"
+#include "type_info.h"
+#include <string.h>
+extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+
+// the dump records (sub_10121760 fills them): SDK DumpInfo
+struct PEntry {
+    char m_szName[0x80];
+    bool m_b80;
+    char m_szDesc[0x80];
+    bool m_b101;
+    bool m_b102;
+    bool m_b103;
+};
+extern CUtlVector<PEntry> g_104e160c;	// m_DumpEntityInfo
+extern int g_104cfefc;	// the big font
+
+void sub_10121760(const char *a1, const char *a2, int a3, bool a4, unsigned char a5, unsigned char a6, unsigned char a7, const char *a8);
+void sub_10121850(bool a0, bool a1, bool a2, bool a3, int &r, int &g, int &b, int &a);
+int sub_100cd100();	// ScreenWidth
+int sub_100cd0f0();	// ScreenHeight
+
+struct Ent_10121150 {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15();
+	virtual const char *v16();	// GetClassname
+	virtual int *v17();	// GetPredDescMap
+	int sub_100a2fa0(int);
+	int sub_100a2fc0();
+	char sub_100a2600();
+};
+struct Data_100a2610 {
+	int m[13];
+	Data_100a2610 *sub_10123290(int, void *, bool, const void *, bool, bool, bool, bool, void (*)(const char *, const char *, int, bool, unsigned char, unsigned char, unsigned char, const char *));
+	void sub_10124440(int *, int, int);
+};
+
+#define SV(n) virtual void s##n();
+#define SV10(p) SV(p##0) SV(p##1) SV(p##2) SV(p##3) SV(p##4) SV(p##5) SV(p##6) SV(p##7) SV(p##8) SV(p##9)
+struct ISurfaceView_10121150
+{
+	SV10(0) SV10(1) SV10(2) SV10(3) SV10(4) SV10(5)
+	SV(60) SV(61) SV(62)
+	virtual int GetFontTall(int font);	// slot 63
+};
+struct ISchemeView_10121150
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual int GetFont(const char *fontName);	// slot 4
+};
+struct ISchemeManagerView_10121150
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual int GetDefaultScheme();	// slot 3
+	virtual ISchemeView_10121150 *GetIScheme(int scheme);	// slot 4
+};
+ISchemeManagerView_10121150 *sub_101ac8c0();	// vgui2::scheme()
+ISurfaceView_10121150 *sub_101ac8d0();	// vgui2::surface()
+
+// g_102cef78: the screen text overlay (slot 5: a __cdecl text call with a lifetime)
+struct ITextOverlay_10121150
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void DrawText(float duration, int font, int x, int y, int r, int g, int b, int a, const char *fmt, ...);
+};
+extern ITextOverlay_10121150 *g_102cef78;
+
+// TARGET: sub_10121150
+void CPrediction::sub_10121150(void *pEnt, int commands_acknowledged)
+{
+	C_BaseEntity *pEntity = (C_BaseEntity *)pEnt;
+	Ent_10121150 *ent = (Ent_10121150 *)pEntity;
+
+	void *original_state_data = 0;
+	const void *predicted_state_data = 0;
+
+	bool data_type_original = true;
+	bool data_type_predicted = true;
+
+	if (ent->sub_100a2600())
+	{
+		original_state_data = (void *)ent->sub_100a2fc0();
+		predicted_state_data = (const void *)ent->sub_100a2fa0(commands_acknowledged);
+	}
+	else
+	{
+		original_state_data = (void *)ent;
+		data_type_original = false;
+		predicted_state_data = original_state_data;
+		data_type_predicted = data_type_original;
+	}
+
+	g_104e160c.RemoveAll();
+
+	Data_100a2610 datacompare;
+	datacompare.sub_10123290(0, original_state_data, data_type_original, predicted_state_data, data_type_predicted, true, false, true, sub_10121760);
+	int *p = ent->v17();
+	datacompare.sub_10124440(ent->v17(), p[0], ent->v17()[1]);
+
+	ISchemeView_10121150 *pScheme = sub_101ac8c0()->GetIScheme(sub_101ac8c0()->GetDefaultScheme());
+	int fontSmall = pScheme->GetFont("DefaultVerySmall");
+	int fontMedium = pScheme->GetFont("DefaultSmall");
+	int fontBig = g_104cfefc;
+
+	int x[5];
+	x[0] = 20;
+	int columnwidth = 375;
+	int numcols = sub_100cd100() / columnwidth;
+	int i;
+
+	if (numcols > 5)
+		numcols = 5;
+	else if (numcols < 1)
+		numcols = 1;
+
+	for (i = 0; i < numcols; i++)
+	{
+		if (i == 0)
+		{
+			x[i] = 20;
+		}
+		else
+		{
+			x[i] = x[i - 1] + columnwidth - 20;
+		}
+	}
+
+	int c = g_104e160c.Size();
+	int fonttall = sub_101ac8d0()->GetFontTall(fontSmall) - 3;
+	int fonttallMedium = sub_101ac8d0()->GetFontTall(fontMedium);
+	int fonttallBig = sub_101ac8d0()->GetFontTall(fontBig);
+
+	char currentclass[128];
+	currentclass[0] = 0;
+
+	int starty = 60;
+	int y = starty;
+
+	int col = 0;
+
+	int r = 255;
+	int g = 255;
+	int b = 255;
+	int a = 255;
+
+	char classextra[32];
+	classextra[0] = 0;
+	char classprefix[32];
+	Q_strncpy(classprefix, "class ", sizeof(classprefix));
+	const char *classname = ent->v16();
+	if (!classname[0])
+	{
+		classname = typeid(*pEntity).name();
+		Q_strncpy(classextra, " (classmap missing)", sizeof(classextra));
+		classprefix[0] = 0;
+	}
+
+	g_102cef78->DrawText(0.2f, fontBig, x[col] - 10, y - fonttallBig - 2, 255, 255, 255, 255, "entity # %i: %s%s%s", pEntity->entindex(), classprefix, classname, classextra, 0);
+
+	for (i = 0; i < c; i++)
+	{
+		PEntry *slot = &g_104e160c[i];
+
+		if (_strcmpi(slot->m_szName, currentclass))
+		{
+			y += 2;
+
+			g_102cef78->DrawText(0.2f, fontMedium, x[col] - 10, y, 0, 255, 100, 255, slot->m_szName, 0);
+
+			y += fonttallMedium - 1;
+			strcpy(currentclass, slot->m_szName);
+		}
+
+		sub_10121850(slot->m_b80, !slot->m_b103, slot->m_b101, slot->m_b102, r, g, b, a);
+
+		g_102cef78->DrawText(0.2f, fontSmall, x[col], y, r, g, b, a, slot->m_szDesc, 0);
+
+		y += fonttall;
+
+		if (y >= sub_100cd0f0() - fonttall - 60)
+		{
+			y = starty;
+			col++;
+			if (col >= numcols)
+				break;
+		}
+	}
+
+	// Draw a legend now
+	int xpos = sub_100cd100() - 140;
+	y = sub_100cd0f0() - 7 * fonttall - 80;
+
+	sub_10121850(false, false, false, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Not networked, no differences", 0);
+	y += fonttall;
+
+	sub_10121850(true, false, false, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Networked, not checked", 0);
+	y += fonttall;
+
+	sub_10121850(true, true, false, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Networked, error checked", 0);
+	y += fonttall;
+
+	sub_10121850(true, true, true, true, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Differs, but within tolerance", 0);
+	y += fonttall;
+
+	sub_10121850(false, true, true, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Differs, but not networked", 0);
+	y += fonttall;
+
+	sub_10121850(true, true, true, false, r, g, b, a);
+	g_102cef78->DrawText(0.2f, fontSmall, xpos, y, r, g, b, a, "Differs, networked", 0);
+
+	g_104e160c.RemoveAll();
 }
 // END FUNCTION
 
@@ -174676,7 +176683,6 @@ int CUnknown1016b1a0::sub_1016b1a0()
 #include "VBarterUI.h"
 #include "VBarterButton.h"
 #include "VBarterLabel.h"
-#include "CUnknown1016b120.h"
 #include "CHUDSprite.h"
 #include "CVStatInfo_t.h"
 #include "CHud.h"
@@ -174886,9 +176892,9 @@ void VBarterUI::sub_1016b790()
 	{
 		VBarterSlot &slot = m_Slots1[i];
 		sprintf(name, "LeftBarterItm%d", i);
-		void *mem = vgui2::Panel::operator new(0xc8);
-		vgui2::Label *item = mem ? (vgui2::Label *)((CUnknown1016b120 *)mem)->sub_1016b120((int)parent, (int)name, (int)name, 0) : 0;
+		vgui2::Label *item = new VBarterLabel(parent, name, name, false);
 		slot.a = item;
+		void *mem;
 		item->vfunc108(g_102de300);
 		item->vfunc63(0);
 		item->vfunc62(0);
@@ -174919,9 +176925,9 @@ void VBarterUI::sub_1016b790()
 	{
 		VBarterSlot &slot = m_Slots2[i];
 		sprintf(name, "RightBarterItm%d", i);
-		void *mem = vgui2::Panel::operator new(0xc8);
-		vgui2::Label *item = mem ? (vgui2::Label *)((CUnknown1016b120 *)mem)->sub_1016b120((int)parent, (int)name, (int)name, 0) : 0;
+		vgui2::Label *item = new VBarterLabel(parent, name, name, false);
 		slot.a = item;
+		void *mem;
 		item->vfunc108(g_102de300);
 		item->vfunc63(0);
 		item->vfunc62(0);
@@ -175808,19 +177814,12 @@ void BarterView::sub_1016f540(int bUp)
 #include "CClientEntityList.h"
 #include "CVStatList_t.h"
 #include "StatOwner2.h"
+#include "CUnknown1014ada0.h"
 #include "vgui2__Button.h"
 #include <stdio.h>
+#include <new.h>
 
 #define F(type, p, off) (*(type *)((char *)(p) + (off)))
-
-inline void *operator new(unsigned int, void *p) { return p; }
-
-struct Feat_1016f5f0
-{
-    int m_type;
-    void sub_1014ada0(int a);
-    int sub_1014b3b0(C_BasePlayer *pPlayer);
-};
 
 struct PlayerView_1016f5f0
 {
@@ -175842,9 +177841,9 @@ struct BarterView_1016f5f0
 };
 
 extern int g_105e8138;
-extern Feat_1016f5f0 **g_105e813c;
+extern CUnknown1014ada0 **g_105e813c;
 extern unsigned char g_10680f34;
-extern Feat_1016f5f0 g_10680f40;
+extern CUnknown1014ada0 g_10680f40;
 extern unsigned char g_10680f94;
 extern CVStatList_t g_10680fa0;
 void __cdecl sub_1007db20();
@@ -175854,17 +177853,17 @@ int sub_10186830();
 
 extern unsigned int g_105faf6c, g_105faf98, g_105faf9c, g_105fafc8, g_105fafd0, g_105fafd4;
 
-static inline Feat_1016f5f0 *FindFeat_1016f5f0(int type)
+static inline CUnknown1014ada0 *FindFeat_1016f5f0(int type)
 {
     for (int i = 0; i < g_105e8138; i++)
     {
-        if (g_105e813c[i]->m_type == type)
+        if (g_105e813c[i]->m_unk00 == type)
             return g_105e813c[i];
     }
     if (!(g_10680f34 & 1))
     {
         g_10680f34 |= 1;
-        g_10680f40.sub_1014ada0(-1);
+        new (&g_10680f40) CUnknown1014ada0(-1);
         atexit(sub_1007db20);
     }
     return &g_10680f40;
@@ -179110,6 +181109,274 @@ int CUnknown10175050::sub_10175050(int a0)
         return ((lifted::C10174d10 *)this)->sub_10174d10();
     }
     return ((lifted::C101750a0 *)this)->sub_101750a0(t0);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101750a0 size=0xa83
+// h28 (zero-constants branch): needs header patch vgui2__TextEntry.h: declare `int sub_101b16e0();` before `int sub_101b1c70();` (address order; readers 10177b20 10186620 10060d70 101b16f0 101be9f0 stay 0)
+#include "VCharWizardUI.h"
+#include "vgui2__Button.h"
+#include "vgui2__TextEntry.h"
+#include "CHUDSprite.h"
+
+__declspec(dllimport) void DevMsg(int level, const char *pMsg, ...);
+extern "C" int sprintf(char *, const char *, ...);
+extern char g_102de300[];
+int sub_100cd0f0();
+int sub_100cd100();
+const char *sub_1018c870(const char *name);
+
+#define XRES(x) ((int)((x) * (sub_100cd100() * 0.0009765625)))
+#define YRES(y) ((int)((y) * (sub_100cd0f0() * 0.0013020833333333333)))
+
+struct SchemeColor
+{
+	SchemeColor() {}
+	unsigned int raw;
+};
+
+struct SchemeView
+{
+	virtual void v0();
+	virtual int vfunc1(const char *name, int);
+	virtual void v2();
+	virtual void v3();
+	virtual int vfunc4(const char *name);
+	virtual void v5();
+	virtual SchemeColor vfunc6(const char *name);
+};
+
+#define VF10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
+	virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct View180
+{
+	VF10(a) VF10(b) VF10(c) VF10(d) VF10(e) VF10(f) VF10(g) VF10(h) VF10(i) VF10(j) VF10(k) VF10(l)
+	virtual void m0(); virtual void m1(); virtual void m2();
+	virtual void vfunc123(int, int);
+};
+
+struct PopUpRect
+{
+	int x, y, w, h;
+	bool sub_10141790();
+};
+
+struct PopUpAction
+{
+	bool sub_10141ac0();
+	const char *sub_10141b80();
+	PopUpRect *sub_10141bc0();
+	const char *sub_10141b90();
+	int sub_10141b00();
+	const char *sub_10141b10();
+	int sub_10141bd0();
+	const char *sub_10141be0();
+	char m_pad0[0x17];
+	bool m_b17;
+	bool m_b18;
+	bool m_b19;
+	bool m_b1a;
+	bool m_b1b;
+	bool m_b1c;
+	char m_pad1d[0x48 - 0x1d];
+};
+
+struct PopUpInfo
+{
+	int m_n0;
+	const char *m_psz4;
+	int m_n8;
+	int m_nc;
+	const char *m_psz10;
+	int m_unk14[(0x44 - 0x14) / 4];
+	int m_x, m_y, m_w, m_h;
+	PopUpAction m_actions[4];
+	const char *sub_101425f0();
+	const char *sub_10142610();
+};
+
+struct PopUpMgr
+{
+	void sub_10142e30(void *pInfo);
+};
+extern PopUpMgr g_105e77d0;
+
+struct Button_101b3630 { Button_101b3630 *sub_101b3630(vgui2::Panel *parent, const char *name, const char *text); };
+struct CheckButton_101ba810 { CheckButton_101ba810 *sub_101ba810(vgui2::Panel *parent, const char *name, const char *text); };
+struct TextEntry_101acaa0 { TextEntry_101acaa0 *sub_101acaa0(vgui2::Panel *parent, const char *name); };
+struct CUnknown10170e70 { void *sub_10170e70(vgui2::Panel *, int, int, int); };
+struct SpriteLabelData_101750a0 { int m_n0b8; int m_n0bc; CHUDSprite *m_pSprite; };
+#define SPRITEDATA(p) ((SpriteLabelData_101750a0 *)((char *)(p) + 0xb8))
+
+void VCharWizardUI::sub_101750a0(void *pData)
+{
+	PopUpInfo *pInfo = (PopUpInfo *)pData;
+	if (!pInfo)
+		return;
+
+	SchemeView *pScheme = (SchemeView *)sub_101ac830();
+	sub_10175b30();
+	m_n3b0 = pInfo->m_n0;
+	DevMsg(4, "CharGenWizard: DisplayPopUp: %s!\n", pInfo->m_psz4 ? pInfo->m_psz4 : g_102de300);
+	g_105e77d0.sub_10142e30(pInfo);
+	if (pInfo->m_psz10)
+		((View180 *)&m_bkg)->vfunc123(0, pScheme->vfunc1(pInfo->m_psz10, 0));
+
+	vgui2::TextEntry *pText = (vgui2::TextEntry *)&m_txt;
+	pText->vfunc107(pInfo->sub_101425f0());
+	pText->sub_101a9950(XRES(pInfo->m_x), YRES(pInfo->m_y), XRES(pInfo->m_w), YRES(pInfo->m_h));
+	pText->vfunc101();
+	pText->vfunc21(1);
+	if (pText->sub_101b16e0() > pText->sub_101b1c70())
+		pText->vfunc140(true);
+	else
+		pText->vfunc140(false);
+
+	int hFont = pScheme->vfunc4(sub_1018c870("ParagraphText"));
+	const char *pszFont = pInfo->sub_10142610();
+	pText->vfunc132((pszFont && *pszFont) ? pScheme->vfunc4(sub_1018c870(pszFont)) : hFont);
+
+	for (int i = 0; i < 4; i++)
+	{
+		PopUpAction *pAction = &pInfo->m_actions[i];
+		PanelGroup *pGroup = &m_groups[i];
+		if (pAction->sub_10141ac0())
+		{
+			char name[32];
+			sprintf(name, "%s%d", "CharWizBtn", i);
+
+			vgui2::Button *pButton;
+			if (!pAction->m_b17)
+			{
+				void *pMem = vgui2::Panel::operator new(0xf0);
+				pButton = pMem ? (vgui2::Button *)((Button_101b3630 *)pMem)->sub_101b3630(this, name, name) : NULL;
+				m_groups[i].m_b8 = false;
+			}
+			else
+			{
+				void *pMem = vgui2::Panel::operator new(0xfc);
+				pButton = pMem ? (vgui2::Button *)((CheckButton_101ba810 *)pMem)->sub_101ba810(this, name, name) : NULL;
+				m_groups[i].m_b8 = true;
+			}
+			if (!pButton)
+				continue;
+			pGroup->m_p0 = pButton;
+
+			const char *pszActionFont = pAction->sub_10141b80();
+			int hActionFont = (pszActionFont && *pszActionFont) ? pScheme->vfunc4(sub_1018c870(pszActionFont)) : hFont;
+			pButton->vfunc118(hActionFont);
+			pButton->vfunc63(false);
+			pButton->vfunc51(pScheme->vfunc6("TitleText").raw);
+			pButton->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+			if (pAction->m_b1a)
+				pButton->vfunc111(4);
+			else
+				pButton->vfunc111(3);
+			pButton->vfunc41((int)(vgui2::Panel *)this);
+
+			PopUpRect *pRect = pAction->sub_10141bc0();
+			if (pRect->sub_10141790())
+			{
+				pButton->sub_101a9950(XRES(pRect->x), YRES(pRect->y), XRES(pRect->w), YRES(pRect->h));
+				int maxY = YRES(pRect->y);
+				int x, y, w, h;
+				pText->sub_101a9980(&x, &y, &w, &h);
+				if (y + h > maxY)
+				{
+					h = maxY - y;
+					pText->sub_101a9950(x, y, w, h);
+				}
+			}
+			else
+			{
+				DevMsg(1, "ERROR: Action Region is invalid: %s!\n", name);
+				pButton->sub_101a9950(XRES(0), YRES(0), XRES(50), YRES(50));
+			}
+			pButton->vfunc162((int)name);
+
+			const char *pszText = pAction->sub_10141b90();
+			if (!pszText || !*pszText)
+			{
+				if (pAction->sub_10141b00() != -1)
+					pszText = pAction->sub_10141b10();
+				else if (pAction->sub_10141bd0() != -1)
+					pszText = pAction->sub_10141be0();
+			}
+
+			if (!pAction->m_b1b)
+			{
+				pButton->vfunc108(pszText);
+			}
+			else
+			{
+				pButton->vfunc108(g_102de300);
+				void *pMem = vgui2::Panel::operator new(0x128);
+				vgui2::TextEntry *pEntry = pMem ? (vgui2::TextEntry *)((TextEntry_101acaa0 *)pMem)->sub_101acaa0(this, name) : NULL;
+				pGroup->m_p4 = pEntry;
+				pEntry->vfunc132(hActionFont);
+				pEntry->vfunc107(pszText);
+				pEntry->vfunc51(pScheme->vfunc6("TitleText").raw);
+				pEntry->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+				if (pRect->sub_10141790())
+					pEntry->sub_101a9950(XRES(pRect->x), YRES(pRect->y), XRES(pRect->w), YRES(pRect->h));
+				else
+					pEntry->sub_101a9950(XRES(0), YRES(0), XRES(50), YRES(50));
+				pEntry->vfunc138(true);
+				pEntry->vfunc140(false);
+				pEntry->vfunc134(false);
+				pEntry->vfunc62(false);
+			}
+
+			if (pAction->m_b1c)
+			{
+				int x, y, w, h;
+				pButton->sub_101a9980(&x, &y, &w, &h);
+				y += h;
+				void *pMem = vgui2::Panel::operator new(0xc4);
+				vgui2::Label *pSep = pMem ? (vgui2::Label *)((CUnknown10170e70 *)pMem)->sub_10170e70((vgui2::Panel *)this, (int)"Separator", (int)"Separator", 0) : NULL;
+				pGroup->m_p10 = pSep;
+				pSep->vfunc108(g_102de300);
+				pSep->vfunc63(false);
+				pSep->vfunc51(pScheme->vfunc6("TitleText").raw);
+				pSep->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+				pSep->vfunc111(4);
+				pSep->sub_101a9950(XRES(0), y, XRES(1024), YRES(2));
+				pSep->vfunc60(0);
+				SPRITEDATA(pSep)->m_n0b8 = XRES(1024);
+				SPRITEDATA(pSep)->m_n0bc = YRES(2);
+				SPRITEDATA(pSep)->m_pSprite = new CHUDSprite("interface/Pop_Ups/Pop_up_line", 0, 6, 0x400, 2, 0x400, 0x10);
+			}
+
+			if (pAction->m_b19)
+			{
+				pButton->vfunc62(false);
+				int x, y, w, h;
+				pButton->sub_101a9980(&x, &y, &w, &h);
+				void *pMem = vgui2::Panel::operator new(0xc4);
+				vgui2::Label *pBorder = pMem ? (vgui2::Label *)((CUnknown10170e70 *)pMem)->sub_10170e70((vgui2::Panel *)this, (int)"Border", (int)"Border", 0) : NULL;
+				pGroup->m_pC = pBorder;
+				pBorder->vfunc108(g_102de300);
+				pBorder->vfunc63(false);
+				pBorder->vfunc51(pScheme->vfunc6("TitleText").raw);
+				pBorder->vfunc50(pScheme->vfunc6("GhostControlBG").raw);
+				pBorder->vfunc111(4);
+				pBorder->sub_101a9950(x, y, w, h);
+				pBorder->vfunc60(0);
+				SPRITEDATA(pBorder)->m_n0b8 = XRES(160);
+				SPRITEDATA(pBorder)->m_n0bc = YRES(49);
+				SPRITEDATA(pBorder)->m_pSprite = new CHUDSprite("interface/Pop_Ups/Pop_up_button", 0x2f, 7, 0xa0, 0x31, 0x100, 0x40);
+			}
+			else
+			{
+				pButton->vfunc62(false);
+			}
+			pButton->vfunc49();
+		}
+		else
+		{
+			pGroup->m_p0 = NULL;
+		}
+	}
 }
 // END FUNCTION
 
@@ -185057,6 +187324,109 @@ void CHotkeyWindow::sub_10183b90()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10183e90 size=0x240
+#include "CHotkeyWindow.h"
+#include "C_BasePlayer.h"
+extern "C" unsigned int strlen(const char *);
+#pragma intrinsic(strlen)
+extern "C" void *memcpy(void *, const void *, unsigned int);
+#pragma intrinsic(memcpy)
+#define V(n) virtual void v##n();
+#define V10(p) V(p##0) V(p##1) V(p##2) V(p##3) V(p##4) V(p##5) V(p##6) V(p##7) V(p##8) V(p##9)
+struct SPanelV_10183e90
+{
+	V10(0) V10(1) V10(2) V10(3) V10(4) V10(5) V10(6) V10(7) V10(8) V10(9)
+	V(100) V(101) V(102) V(103) V(104) V(105) V(106) V(107)
+	virtual void SetText(const char *psz);
+	virtual void GetText(char *pBuf, int nMax);
+};
+// VtMB's two hotkey arrays at the end of CPlayerLocalData (client DT_Local: m_iHotkeyTypes 476, m_iHotkeyData 516)
+struct CPlayerLocalHotkeys_10183e90
+{
+	char m_pad[0x1dc];
+	int m_iHotkeyTypes[10];
+	int m_iHotkeyData[10];
+};
+struct SPair_10183e90 { unsigned short lo, hi; };
+void sub_100cdb40(int *pCRC);
+void sub_100cdb50(int *pCRC);
+void sub_100cdb90(int *pCRC, const char *pBuffer, int len);
+
+// TARGET: CHotkeyWindow::sub_10183e90
+void CHotkeyWindow::sub_10183e90()
+{
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return;
+	CPlayerLocalHotkeys_10183e90 *pLocal = (CPlayerLocalHotkeys_10183e90 *)&pPlayer->m_Local;
+	int *pData = pLocal->m_iHotkeyData;
+	int *pTypes = pLocal->m_iHotkeyTypes;
+	int values[10];
+	int types[10];
+	memcpy(values, pData, sizeof(values));
+	memcpy(types, pTypes, sizeof(types));
+	for (int i = 0; i < 10; i++)
+	{
+		if (!m_Rows[i].m_pLabel)
+			continue;
+		char szLabel[0x40];
+		((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->GetText(szLabel, 0x40);
+		for (int j = 0; j < m_nItems; j++)
+		{
+			if (types[i] != m_Items[j].m_nType)
+				continue;
+			switch (types[i])
+			{
+			case 1:
+			{
+				int *pv = &values[i];
+				int hi = ((SPair_10183e90 *)pv)->hi - 1;
+				if ((*pv & 0xffff) == m_Items[j].m_nRecord)
+				{
+					((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->SetText(m_Items[j].m_szText);
+					if (hi >= 0)
+					{
+						sub_10183690(i, j);
+						((SPanelV_10183e90 *)m_Rows[i].m_pValue)->SetText(m_Records[m_Items[j].m_nFirst + hi].m_szName);
+					}
+				}
+				break;
+			}
+			case 2:
+			case 3:
+			{
+				((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->SetText(m_Items[j].m_szText);
+				if (m_Items[j].m_nCount)
+				{
+					for (int k = m_Items[j].m_nFirst; k < m_Items[j].m_nFirst + m_Items[j].m_nCount; k++)
+					{
+						const char *pszCommand = m_Records[k].m_szCommand;
+						int crc;
+						int len = strlen(pszCommand);
+						sub_100cdb40(&crc);
+						sub_100cdb90(&crc, pszCommand, len);
+						sub_100cdb50(&crc);
+						if (crc == values[i])
+						{
+							sub_10183690(i, j);
+							((SPanelV_10183e90 *)m_Rows[i].m_pValue)->SetText(m_Records[k].m_szName);
+						}
+					}
+				}
+				break;
+			}
+			case 0:
+			case 4:
+			case 5:
+			case 6:
+				((SPanelV_10183e90 *)m_Rows[i].m_pLabel)->SetText(m_Items[j].m_szText);
+				break;
+			}
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10184360 size=0x70
 #include "CHud.h"
 #include "VHotkeysUI.h"
@@ -189379,6 +191749,271 @@ void CVProfPanel::sub_1018dda0(void *kvp, void *nodep, int parent)
 		sub_1018dda0(kvp, node->m_pSibling, parent);
 	if (node->m_pChild)
 		sub_1018dda0(kvp, node->m_pChild, id);
+}
+// END FUNCTION
+
+// FUNCTION: 0x1018dfc0 size=0x291
+#include "CVProfPanel.h"
+
+struct IV {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual bool IsVisible();
+};
+struct IKV {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual void SetString(const char *k, const char *v);
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void deleteThis();
+	IKV *sub_101b5670(const char *name);
+};
+struct IT {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+	virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+	virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+	virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+	virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+	virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+	virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+	virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+	virtual void v105(); virtual void v106(); virtual int AddItem(IKV *kv, int parent);
+	virtual int GetItemCount();
+	virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113();
+	virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118();
+	virtual void v119(); virtual void ExpandItem(int item, bool b);
+};
+struct ITitle {
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+	virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+	virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+	virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+	virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+	virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+	virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+	virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+	virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+	virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94();
+	virtual void v95(); virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99();
+	virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104();
+	virtual void v105(); virtual void v106(); virtual void v107();
+	virtual void SetTitle(const char *t);
+};
+__declspec(dllimport) void vtune( bool resume );
+
+class CCycleCount
+{
+public:
+	__int64 m_Int64;
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov ecx, pSample
+			rdtsc
+			mov [ecx], eax
+			mov [ecx+4], edx
+		}
+	}
+};
+
+class CFastTimer
+{
+public:
+	CCycleCount m_Duration;
+	void Start()
+	{
+		m_Duration.Sample();
+	}
+	void End()
+	{
+		CCycleCount cnt;
+		cnt.m_Int64 = 0;
+		cnt.Sample();
+		m_Duration.m_Int64 = cnt.m_Int64 - m_Duration.m_Int64;
+	}
+	const CCycleCount &GetDuration() const
+	{
+		return m_Duration;
+	}
+};
+
+class CVProfNode;
+
+class CVProfile
+{
+public:
+	bool m_bVTuneGroupEnabled;	// 0x0
+	int m_nVTuneGroupID;	// 0x4
+	int m_BudgetGroupStack[1024];	// 0x8
+	int m_nBudgetGroupStackPtr;	// 0x1008
+	int m_enabled;	// 0x100c
+	bool m_fAtRoot;	// 0x1010
+	CVProfNode *m_pCurNode;	// 0x1014
+	CVProfNode *m_pRoot;	// 0x1018
+	int m_nFrames;	// 0x101c
+	int m_unk1020;
+	int m_pausedEnabledDepth;	// 0x1024
+
+	bool IsEnabled() const { return ( m_enabled != 0 ); }
+	bool AtRoot() const { return m_fAtRoot; }
+	int NumFramesSampled() { return m_nFrames; }
+	inline void Pause();
+	inline void Resume();
+	inline void MarkFrame();
+	inline void PushBudgetGroup( int id )
+	{
+		m_BudgetGroupStack[m_nBudgetGroupStackPtr] = id;
+		m_nBudgetGroupStackPtr++;
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr - 2] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( true );
+	}
+	inline void PopBudgetGroup()
+	{
+		m_nBudgetGroupStackPtr--;
+		int id = m_BudgetGroupStack[m_nBudgetGroupStackPtr + 1];
+		if ( m_BudgetGroupStack[m_nBudgetGroupStackPtr] != id && m_bVTuneGroupEnabled && id == m_nVTuneGroupID )
+			vtune( false );
+	}
+};
+
+extern "C" __declspec(dllimport) CVProfile g_VProfCurrentProfile;
+
+class CVProfNode
+{
+public:
+	const char *m_pszName;	// 0x00
+	int m_unk04;
+	CFastTimer m_Timer;	// 0x08
+	int m_nRecursions;	// 0x10
+	int m_nCalls;	// 0x14
+	__int64 m_CurFrameTime;	// 0x18
+	char m_pad[0x48 - 0x20];
+	CVProfNode *m_pParent;	// 0x48
+	char m_pad2[0x54 - 0x4c];
+	int m_BudgetGroupID;	// 0x54
+
+	__declspec(dllimport) void Pause();
+	__declspec(dllimport) void Resume();
+	__declspec(dllimport) void MarkFrame();
+
+	inline void EnterScope()
+	{
+		m_nCalls++;
+		if ( m_nRecursions++ == 0 )
+		{
+			m_Timer.Start();
+			g_VProfCurrentProfile.PushBudgetGroup( m_BudgetGroupID );
+		}
+	}
+	inline bool ExitScope()
+	{
+		if ( --m_nRecursions == 0 && m_nCalls != 0 )
+		{
+			m_Timer.End();
+			m_CurFrameTime += m_Timer.GetDuration().m_Int64;
+			g_VProfCurrentProfile.PopBudgetGroup();
+		}
+		return m_nRecursions == 0;
+	}
+};
+
+inline void CVProfile::Pause()
+{
+	m_pausedEnabledDepth = m_enabled;
+	m_enabled = 0;
+	if ( !AtRoot() )
+		m_pRoot->Pause();
+}
+
+inline void CVProfile::Resume()
+{
+	m_enabled = m_pausedEnabledDepth;
+	if ( !AtRoot() )
+		m_pRoot->Resume();
+}
+
+inline void CVProfile::MarkFrame()
+{
+	if ( m_enabled )
+	{
+		++m_nFrames;
+		m_pRoot->ExitScope();
+		m_pRoot->MarkFrame();
+		m_pRoot->EnterScope();
+	}
+}
+
+void sub_1018e260();
+char *sub_1018e330(char *pBuffer, const char *pszFormat, ...);
+void *sub_101b6840(int n);
+
+// TARGET: CVProfPanel::sub_1018dfc0
+void CVProfPanel::sub_1018dfc0()
+{
+	sub_1018e260();
+	if ( ((IV *)((char *)this + 0x10))->IsVisible() )
+	{
+		char buf[256];
+		const char *pTitle = sub_1018e330( buf, "VProf (%s) --  %d frames sampled",
+			g_VProfCurrentProfile.IsEnabled() ? "running" : "not running",
+			g_VProfCurrentProfile.NumFramesSampled() );
+		((ITitle *)((char *)this + 0x6c))->SetTitle( pTitle );
+
+		// It's important to cache bEnabled since calling pause can disable.
+		bool bEnabled = g_VProfCurrentProfile.IsEnabled();
+		if ( bEnabled )
+		{
+			g_VProfCurrentProfile.Pause();
+
+			IKV *pMem = (IKV *)sub_101b6840( 0x1c );
+			IKV *pVal = pMem ? pMem->sub_101b5670( "" ) : 0;
+
+			IT *pHierarchy = (IT *)((char *)this + 0x124);
+			if ( !pHierarchy->GetItemCount() )
+			{
+				pVal->SetString( "Text", "Call tree" );
+				pHierarchy->AddItem( pVal, -1 );
+				pHierarchy->ExpandItem( 0, true );
+			}
+
+			sub_1018dda0( pVal, g_VProfCurrentProfile.m_pRoot, 0 );
+
+			pVal->deleteThis();
+
+			g_VProfCurrentProfile.Resume();
+		}
+	}
+	if ( g_VProfCurrentProfile.IsEnabled() )
+	{
+		g_VProfCurrentProfile.MarkFrame();
+	}
 }
 // END FUNCTION
 
@@ -207840,6 +210475,187 @@ struct S { int a, b, w, h; };
 int sub_101cbdf0(S *p) { return p->h * p->w * 4; }
 // END FUNCTION
 
+// FUNCTION: 0x101cbe00 size=0x289
+extern "C" double __cdecl floor(double);
+
+struct DXTSourceImage
+{
+	int m_unk00;
+	int m_unk04;
+	int m_nHeight;	// 0x08
+	int m_nWidth;	// 0x0c
+	int m_unk10[5];
+	unsigned char *m_pData;	// 0x24
+	int m_unk28[11];
+	unsigned int m_nFormat;	// 0x54
+};
+
+struct DXTDestSurface
+{
+	int dwSize;
+	int dwFlags;	// 0x04
+	int dwHeight;	// 0x08
+	int dwWidth;	// 0x0c
+	int lPitch;	// 0x10
+	int m_unk14[4];
+	unsigned int *lpSurface;	// 0x24
+	int m_unk28[8];
+	int pfSize;	// 0x48
+	int pfFlags;	// 0x4c
+	int pfFourCC;	// 0x50
+	int pfRGBBitCount;	// 0x54
+	unsigned int pfRBitMask;	// 0x58
+	unsigned int pfGBitMask;	// 0x5c
+	unsigned int pfBBitMask;	// 0x60
+	unsigned int pfABitMask;	// 0x64
+};
+
+void sub_101cc1d0(const unsigned char *pBlock, unsigned int *pAlpha);
+void sub_101cc090(const unsigned char *pBlock, unsigned int *pColors);
+
+void sub_101cbe00(DXTSourceImage *pSrc, DXTDestSurface *pDest, unsigned int *pPixels)
+{
+	unsigned int colors[8];
+	int x, y, i, j, h, w;
+	unsigned int *p;
+	unsigned int bits;
+
+	pDest->dwFlags = 0x180e;
+	pDest->dwWidth = pSrc->m_nWidth;
+	pDest->dwHeight = pSrc->m_nHeight;
+	pDest->lpSurface = pPixels;
+	pDest->lPitch = pSrc->m_nWidth * 4;
+	pDest->pfSize = 0x20;
+	pDest->pfFlags = 0x41;
+	pDest->pfRGBBitCount = 0x20;
+	pDest->pfRBitMask = 0xff0000;
+	pDest->pfGBitMask = 0xff00;
+	pDest->pfBBitMask = 0xff;
+	pDest->pfABitMask = 0xff000000;
+
+	const unsigned char *pBlock = pSrc->m_pData;
+	unsigned int *pRow = pPixels;
+
+	for (y = 0; y < pSrc->m_nHeight; y += 4, pRow += pDest->lPitch)
+	{
+		h = pSrc->m_nHeight - y;
+		if ((unsigned int)h >= 4)
+			h = 4;
+
+		unsigned int *pBlockDest = pRow;
+		for (x = 0; x < pSrc->m_nWidth; x += 4, pBlockDest += 4)
+		{
+		w = pSrc->m_nWidth - x;
+		if ((unsigned int)w >= 4)
+			w = 4;
+
+		switch (pSrc->m_nFormat & 0xff00)
+		{
+		case 0x100:
+			p = pBlockDest;
+			for (j = 0; j < 4; j++)
+			{
+				unsigned short alpha = *(const unsigned short *)pBlock;
+				pBlock += 2;
+				if (j < h)
+				{
+					for (i = 0; i < 4; i++, p++)
+					{
+						if (i < w)
+						{
+							float a = (alpha & 0xf) / 15.0f;
+							*p = ((int)floor(a * 255.0f) << 24) | 0xffffff;
+						}
+						alpha >>= 4;
+					}
+				}
+				p += pDest->dwWidth - 4;
+			}
+			break;
+
+		case 0x200:
+			sub_101cc1d0(pBlock, colors);
+			p = pBlockDest;
+			pBlock += 2;
+			bits = *(const unsigned int *)pBlock;
+			for (j = 0; j < 4; j++)
+			{
+				if (j == 2)
+					bits = *(const unsigned int *)(pBlock + 3);
+				if (j < h)
+				{
+					for (i = 0; i < 4; i++, p++, bits >>= 3)
+					{
+						if (i < w)
+							*p = colors[bits & 7];
+					}
+				}
+				p += pDest->dwWidth - 4;
+			}
+			pBlock += 6;
+			break;
+		}
+
+		sub_101cc090(pBlock, colors);
+		p = pBlockDest;
+		pBlock += 4;
+		for (j = 0; j < 4; j++)
+		{
+			unsigned char cbits = *pBlock++;
+			if (j < h)
+			{
+				for (i = 0; i < 4; i++, p++, cbits >>= 2)
+				{
+					if (i < w)
+					{
+						*p &= 0xff000000;
+						unsigned int c = colors[cbits & 3] & 0xffffff;
+						colors[cbits & 3] = c;
+						*p |= colors[cbits & 3];
+					}
+				}
+			}
+			p += pDest->dwWidth - 4;
+		}
+	}
+		}
+}
+// END FUNCTION
+
+// FUNCTION: 0x101cc090 size=0x13a
+// TARGET: sub_101cc090
+void sub_101cc090(const unsigned short *src, unsigned int *out)
+{
+	unsigned int rgb[2][3];
+	int i, shift;
+
+	for (i = 0; i < 2; i++)
+	{
+		rgb[i][0] = ((src[i] >> 11) << 3) | (src[i] >> 13);
+		rgb[i][1] = (((src[i] >> 6) & 0x18) | (src[i] & 0x7e0)) >> 3;
+		rgb[i][2] = ((src[i] & 0x1f) << 3) | ((src[i] >> 3) & 3);
+		out[i] = 0xff000000 | (rgb[i][0] << 16) | (rgb[i][1] << 8) | rgb[i][2];
+	}
+
+	if (src[0] > src[1])
+	{
+		out[2] = out[3] = 0xff000000;
+		for (shift = 0, i = 0; shift < 24; i++, shift += 8)
+		{
+			out[2] |= ((2 * rgb[0][i] + rgb[1][i] + 1) / 3) << (16 - shift);
+			out[3] |= ((rgb[0][i] + 2 * rgb[1][i] + 1) / 3) << (16 - shift);
+		}
+	}
+	else
+	{
+		out[2] = 0xff000000;
+		out[3] = 0xff00ff;
+		for (shift = 0, i = 0; shift < 24; i++, shift += 8)
+			out[2] |= ((rgb[0][i] + rgb[1][i]) >> 1) << (16 - shift);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101cc1d0 size=0xe3
 // TARGET: sub_101cc1d0
 void sub_101cc1d0(const unsigned char *src, unsigned int *out)
@@ -207867,31 +210683,901 @@ void sub_101cc1d0(const unsigned char *src, unsigned int *out)
 }
 // END FUNCTION
 
-// FUNCTION: 0x101cd2a0 size=0x64
-// TARGET: sub_101cd2a0
-int sub_101cd2a0(int count, const int *a, const int *b)
+// FUNCTION: 0x101cc2c0 size=0x939
+#include <math.h>
+
+struct ColorBlock
 {
-	int i = 0;
-	if (count > 0)
+    int n;
+    int pad4;
+    double pts[16][3];
+    double w[3];
+    int mode;
+    int nEnd;
+    int ends[2][3];
+    int idx[16];
+};
+
+extern double g_1067c230;
+extern double g_1067c240[2][3];
+extern double g_1067c0b0[16][3];
+extern double g_1067c570[16][3];
+extern double g_1067c6f8[16][3];
+extern double g_1067e5d8[3];
+extern double g_10680158[16][3];
+extern double g_106800f8[2][2][3];
+extern double g_10680460[16];
+extern double g_10680540[12];
+extern double g_106805a8[2];
+extern double g_10680640[3];
+
+float sub_101ce430(int *pMode, int n, double (*pts)[3], double *w, int (*ends)[3], int *idx);
+float sub_101ce980(int *pn, int mode, int nu, double (*u)[3], double *cnt, double *w, double (*e)[3], int (*outEnds)[3], int *remap);
+void sub_101ccc00(int n, double (*pts)[3], double *axis);
+void sub_101cd010(int nu, double (*u)[3], double *axis);
+void sub_101cd120(int nu, double (*u)[3], double *axis, int *tour, int r);
+int sub_101cd2a0(int n, const int *a, const int *b);
+float sub_101cd310(int *pMode, int nu, double (*us)[3], double *cnt, int *tour, double (*ends)[3], double *axis);
+float sub_101cda00(int *pMode, int nu, double (*us)[3], double *cnt, int *tour, double (*box)[3], double (*ends)[3], double *axis);
+
+void sub_101cc2c0(ColorBlock *b)
+{
+    int allSame = 1;
+    int n, nu;
+    int i, j, k, t, r;
+    int cur, wrapped, found, iter, sel, out;
+    double dn;
+    int map[16];
+    int remap[16];
+    int tours[16][16];
+    int best[2][16];
+    int lastMode[2];
+
+    if (!b)
+        return;
+    n = b->n;
+    if (!n)
+        return;
+
+    dn = n;
+    g_1067c230 = 1.0 / dn;
+    for (k = 0; k < 3; k++)
+        g_10680640[k] = b->w[k] < 0.0 ? 0.0 : b->w[k];
+
+    for (k = 0; k < 3; k++)
+    {
+        g_1067e5d8[k] = 0.0;
+        for (i = 0; i < n; i++)
+        {
+            allSame &= fabs(b->pts[i][k] - b->pts[0][k]) < 0.00048828125;
+            g_1067e5d8[k] += g_1067c570[i][k] = b->pts[i][k] * g_10680640[k];
+        }
+    }
+
+    if (allSame)
+    {
+        lastMode[0] = b->mode;
+        sub_101ce430(lastMode, n, g_1067c570, g_10680640, b->ends, b->idx);
+        b->nEnd = lastMode[0];
+        return;
+    }
+
+    for (k = 0; k < 3; k++)
+    {
+        g_1067e5d8[k] /= dn;
+        for (i = 0; i < n; i++)
+            g_10680158[i][k] = g_1067c570[i][k] - g_1067e5d8[k];
+        g_1067c240[0][k] = -g_1067e5d8[k];
+        g_1067c240[1][k] = g_10680640[k] - g_1067e5d8[k];
+    }
+
+    nu = 0;
+    for (i = 0; i < n; i++)
+    {
+        for (j = 0; j < nu; j++)
+        {
+            if (g_1067c0b0[j][0] == g_1067c570[i][0] &&
+                g_1067c0b0[j][1] == g_1067c570[i][1] &&
+                g_1067c0b0[j][2] == g_1067c570[i][2])
+                break;
+        }
+        if (j == nu)
+        {
+            g_1067c0b0[j][0] = g_1067c570[i][0];
+            g_1067c0b0[j][1] = g_1067c570[i][1];
+            g_1067c0b0[j][2] = g_1067c570[i][2];
+            g_1067c6f8[j][0] = g_10680158[i][0];
+            g_1067c6f8[j][1] = g_10680158[i][1];
+            g_1067c6f8[j][2] = g_10680158[i][2];
+            g_10680460[j] = 1.0;
+            nu++;
+        }
+        else
+        {
+            g_1067c6f8[j][0] += g_10680158[i][0];
+            g_1067c6f8[j][1] += g_10680158[i][1];
+            g_1067c6f8[j][2] += g_10680158[i][2];
+            g_10680460[j] += 1.0;
+        }
+        map[i] = j;
+    }
+
+    for (j = 0; j < nu; j++)
+    {
+        g_10680460[j] *= g_1067c230;
+        g_1067c6f8[j][0] *= g_1067c230;
+        g_1067c6f8[j][1] *= g_1067c230;
+        g_1067c6f8[j][2] *= g_1067c230;
+    }
+
+    if (nu == 2)
+    {
+        b->nEnd = nu;
+        sub_101ce980(&b->nEnd, b->mode, nu, g_1067c0b0, g_10680460, g_10680640, g_1067c0b0, b->ends, remap);
+        for (i = 0; i < n; i++)
+            b->idx[i] = remap[map[i]];
+        return;
+    }
+
+    cur = 0;
+    wrapped = 0;
+    sub_101ccc00(n, g_10680158, g_10680540);
+    sub_101cd120(nu, g_1067c0b0, g_10680540, tours[0], 0);
+
+    for (t = 0; t < 2; t++)
+    {
+        iter = 16;
+        do
+        {
+            lastMode[t] = b->mode - 1;
+            if (t + iter - 1 != 16)
+            {
+                g_106805a8[t] = sub_101cd310(&lastMode[t], nu, g_1067c6f8, g_10680460, tours[cur], g_106800f8[t], g_10680540);
+                sel = t;
+            }
+            else
+                sub_101cd010(nu, g_1067c0b0, g_10680540);
+            cur = (cur + 1) % 16;
+            wrapped |= cur == 0;
+            for (r = 0; r < 2; r++)
+            {
+                sub_101cd120(nu, g_1067c0b0, g_10680540, tours[cur], r);
+                for (j = cur - 1; j >= 0; j--)
+                {
+                    found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                    if (found)
+                        break;
+                }
+                if (!found && wrapped)
+                {
+                    for (j = cur + 1; j < 16; j++)
+                    {
+                        found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                        if (found)
+                            break;
+                    }
+                }
+                if (!found || !iter)
+                    break;
+            }
+        } while (iter-- && !found);
+
+        for (j = 0; j < nu; j++)
+            best[t][j] = tours[cur][j];
+    }
+
+    if (sel == 1)
+        sel = g_106805a8[0] < g_106805a8[1] ? 0 : 1;
+
+    out = 0;
+    for (t = 0; t < 2; t++)
+        for (j = 0; j < 3; j++)
+            out = out || g_106800f8[sel][t][j] < g_1067c240[0][j] || g_106800f8[sel][t][j] > g_1067c240[1][j];
+
+    if (out)
+    {
+        for (j = 0; j < nu; j++)
+            tours[0][j] = best[sel][j];
+        iter = 8;
+        cur = 0;
+        wrapped = 0;
+        do
+        {
+            lastMode[sel] = b->mode - 1;
+            g_106805a8[sel] = sub_101cda00(&lastMode[sel], nu, g_1067c6f8, g_10680460, tours[cur], g_1067c240, g_106800f8[sel], g_10680540);
+            cur = (cur + 1) % 16;
+            wrapped |= cur == 0;
+            for (r = 0; r < 2; r++)
+            {
+                sub_101cd120(nu, g_1067c0b0, g_10680540, tours[cur], r);
+                for (j = cur - 1; j >= 0; j--)
+                {
+                    found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                    if (found)
+                        break;
+                }
+                if (!found && wrapped)
+                {
+                    for (j = cur + 1; j < 16; j++)
+                    {
+                        found = sub_101cd2a0(nu, tours[j], tours[cur]);
+                        if (found)
+                            break;
+                    }
+                }
+                if (!found)
+                    break;
+            }
+        } while (iter-- && !found);
+    }
+
+    for (j = 0; j < 2; j++)
+        for (k = 0; k < 3; k++)
+            g_106800f8[1 - sel][j][k] = g_106800f8[sel][j][k] + g_1067e5d8[k];
+
+    b->nEnd = lastMode[sel] + 1;
+    sub_101ce980(&b->nEnd, b->mode, nu, g_1067c0b0, g_10680460, g_10680640, g_106800f8[1 - sel], b->ends, remap);
+    for (i = 0; i < n; i++)
+        b->idx[i] = remap[map[i]];
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ccc00 size=0x40c
+#include <math.h>
+
+extern double g_10680658[3][3];
+extern double g_1067c2a0[3][3];
+extern double g_106804f8;
+extern double g_1067e5d0;
+
+void sub_101ccc00(int n, double (*p)[3], double *v)
+{
+	int i, j, k;
+	double s;
+
+	g_10680658[0][0] = g_10680658[0][1] = g_10680658[0][2] = g_10680658[1][1] = g_10680658[1][2] = g_10680658[2][2] = 0;
+
+	for (i = 0; i < n; i++)
 	{
-		while (i < count) { if (*(a + i) != b[i])
-				break; i++; }
-		if (i < count)
+		g_10680658[0][0] += p[i][0] * p[i][0];
+		g_10680658[0][1] += p[i][0] * p[i][1];
+		g_10680658[0][2] += p[i][0] * p[i][2];
+		g_10680658[1][1] += p[i][1] * p[i][1];
+		g_10680658[1][2] += p[i][1] * p[i][2];
+		g_10680658[2][2] += p[i][2] * p[i][2];
+	}
+
+	for (k = 0; k < 3; k++)
+	{
+		g_106804f8 = g_10680658[0][0] + g_10680658[1][1] + g_10680658[2][2];
+		s = 3.5 / g_106804f8;
+		for (i = 0; i < 3; i++)
+			for (j = i; j < 3; j++)
+				g_10680658[i][j] *= s;
+
+		for (j = 0; j < 4; j++)
 		{
-			i = 0;
-			const int *pa = a;
-			const int *pb = b + count - 1;
-			do
-			{
-				if (*pa != *pb)
-					break;
-				i += 1;
-				pb--;
-				pa++;
-			} while (i < count);
+			g_1067c2a0[0][0] = g_10680658[0][0] * g_10680658[0][0] + g_10680658[0][1] * g_10680658[0][1] + g_10680658[0][2] * g_10680658[0][2];
+			g_1067c2a0[0][1] = g_10680658[0][0] * g_10680658[0][1] + g_10680658[0][1] * g_10680658[1][1] + g_10680658[0][2] * g_10680658[1][2];
+			g_1067c2a0[0][2] = g_10680658[0][0] * g_10680658[0][2] + g_10680658[0][1] * g_10680658[1][2] + g_10680658[0][2] * g_10680658[2][2];
+			g_1067c2a0[1][1] = g_10680658[1][1] * g_10680658[1][1] + g_10680658[1][2] * g_10680658[1][2] + g_10680658[0][1] * g_10680658[0][1];
+			g_1067c2a0[1][2] = g_10680658[0][1] * g_10680658[0][2] + g_10680658[1][1] * g_10680658[1][2] + g_10680658[1][2] * g_10680658[2][2];
+			g_1067c2a0[2][2] = g_10680658[2][2] * g_10680658[2][2] + g_10680658[1][2] * g_10680658[1][2] + g_10680658[0][2] * g_10680658[0][2];
+
+			g_10680658[0][0] = g_1067c2a0[0][0] * g_1067c2a0[0][0] + g_1067c2a0[0][1] * g_1067c2a0[0][1] + g_1067c2a0[0][2] * g_1067c2a0[0][2];
+			g_10680658[0][1] = g_1067c2a0[0][0] * g_1067c2a0[0][1] + g_1067c2a0[0][1] * g_1067c2a0[1][1] + g_1067c2a0[0][2] * g_1067c2a0[1][2];
+			g_10680658[0][2] = g_1067c2a0[0][0] * g_1067c2a0[0][2] + g_1067c2a0[0][1] * g_1067c2a0[1][2] + g_1067c2a0[0][2] * g_1067c2a0[2][2];
+			g_10680658[1][1] = g_1067c2a0[1][1] * g_1067c2a0[1][1] + g_1067c2a0[1][2] * g_1067c2a0[1][2] + g_1067c2a0[0][1] * g_1067c2a0[0][1];
+			g_10680658[1][2] = g_1067c2a0[0][1] * g_1067c2a0[0][2] + g_1067c2a0[1][1] * g_1067c2a0[1][2] + g_1067c2a0[1][2] * g_1067c2a0[2][2];
+			g_10680658[2][2] = g_1067c2a0[2][2] * g_1067c2a0[2][2] + g_1067c2a0[1][2] * g_1067c2a0[1][2] + g_1067c2a0[0][2] * g_1067c2a0[0][2];
 		}
 	}
+
+	if (g_10680658[0][0] > g_10680658[1][1])
+	{
+		if (g_10680658[0][0] > g_10680658[2][2])
+			i = 0;
+		else
+			i = 2;
+	}
+	else if (g_10680658[1][1] > g_10680658[2][2])
+		i = 1;
+	else
+		i = 2;
+
+	g_1067e5d0 = 1.0 / sqrt(g_10680658[i][i]);
+	for (j = 0; j < i; j++)
+		v[j] = g_1067e5d0 * g_1067c2a0[j][i];
+	for (; j < 3; j++)
+		v[j] = g_1067e5d0 * g_1067c2a0[i][j];
+}
+// END FUNCTION
+
+// FUNCTION: 0x101cd010 size=0x106
+#include <math.h>
+static double g_1067c298;
+static double g_106805b8;
+void sub_101cd010(int n, double (*p)[3], double *out)
+{
+	int i, j;
+	int bi, bj;
+	g_1067c298 = 0;
+	for (i = 0; i < n; i++)
+	{
+		for (j = i; j < n; j++)
+		{
+			double dx = p[i][0] - p[j][0];
+			double dy = p[i][1] - p[j][1];
+			double dz = p[i][2] - p[j][2];
+			g_106805b8 = dx * dx + dy * dy + dz * dz;
+			if (g_106805b8 > g_1067c298)
+			{
+				g_1067c298 = g_106805b8;
+				bi = i;
+				bj = j;
+			}
+		}
+	}
+	g_1067c298 = 1.0 / sqrt(g_1067c298);
+	out[0] = (p[bi][0] - p[bj][0]) * g_1067c298;
+	out[1] = (p[bi][1] - p[bj][1]) * g_1067c298;
+	out[2] = (p[bi][2] - p[bj][2]) * g_1067c298;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101cd120 size=0x179
+extern double g_1067c4f0[];
+void sub_101cd120(int n, double (*p)[3], double *v, int *out, int bFlag)
+{
+	int used[16];
+	int i, k, best;
+	for (k = 0; k < n; k++)
+	{
+		used[k] = 1;
+		g_1067c4f0[k] = p[k][0] * v[0] + p[k][1] * v[1] + p[k][2] * v[2];
+	}
+	if (bFlag)
+	{
+		for (k = 0; k < n; k++)
+		{
+			for (i = 0; i < n; i++)
+				if (used[i])
+					break;
+			best = i;
+			for (i++; i < n; i++)
+				if (used[i] && g_1067c4f0[i] <= g_1067c4f0[best])
+					best = i;
+			used[best] = 0;
+			out[k] = best;
+		}
+	}
+	else
+	{
+		for (k = 0; k < n; k++)
+		{
+			for (i = 0; i < n; i++)
+				if (used[i])
+					break;
+			best = i;
+			for (i++; i < n; i++)
+				if (used[i] && g_1067c4f0[i] < g_1067c4f0[best])
+					best = i;
+			used[best] = 0;
+			out[k] = best;
+		}
+	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x101cd2a0 size=0x64
+int sub_101cd2a0(int count, const int *a, const int *b)
+{
+	int i;
+	for (i = 0; i < count; i++)
+		if (a[i] != b[i])
+			break;
+	if (i < count)
+	{
+		for (i = 0; i < count; i++)
+			if (a[i] != b[count - 1 - i])
+				break;
+	}
 	return i == count;
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ce430 size=0x550
+extern "C" int abs(int);
+#pragma intrinsic(abs)
+extern "C" double floor(double);
+
+struct OptEntry_101ce430
+{
+	unsigned char valid;
+	unsigned char lohi[2];
+};
+
+extern int g_10680708;
+extern int g_102daf70[3];
+extern int g_102daf7c[3][4];
+extern OptEntry_101ce430 g_1067e5f0[256][3][3];
+extern double g_1067c270[3];
+extern double g_1067e1c0[2];
+
+double sub_101ce430(int *pMode, int count, double *colors, double *scale, int *pOut, int *pIndices)
+{
+	int i, j, k, c, n, v, tv, sign;
+	int ei, ej;
+	unsigned char valid;
+	int best[3][3];
+	int t[2];
+	double d;
+
+	if (!g_10680708)
+	{
+		g_10680708++;
+		for (c = 0; c < 3; c++)
+		{
+			for (i = (1 << g_102daf70[c]) - 1; i >= 0; i--)
+			{
+				for (j = (1 << g_102daf70[c]) - 1; j >= 0; j--)
+				{
+					ei = (i >> (2 * g_102daf70[c] - 8)) | (i << (8 - g_102daf70[c]));
+					ej = (j >> (2 * g_102daf70[c] - 8)) | (j << (8 - g_102daf70[c]));
+					for (tv = 0; tv < 3; tv++)
+					{
+						v = (ei * g_102daf7c[tv][0] + ej * g_102daf7c[tv][1] + g_102daf7c[tv][2]) / g_102daf7c[tv][3];
+						if (!g_1067e5f0[v][c][tv].valid || abs(g_1067e5f0[v][c][tv].lohi[1] - g_1067e5f0[v][c][tv].lohi[0]) > abs(ej - ei))
+						{
+							g_1067e5f0[v][c][tv].valid = 1;
+							g_1067e5f0[v][c][tv].lohi[0] = i << (8 - g_102daf70[c]);
+							g_1067e5f0[v][c][tv].lohi[1] = j << (8 - g_102daf70[c]);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	for (j = 0; j < *pMode - 1; j++)
+	{
+		g_1067c270[j] = 0;
+		for (i = 0; i < 3; i++)
+		{
+			v = (int)floor(colors[i] * 255.0 / scale[i] + 0.5);
+			if (v < 0)
+				v = 0;
+			else if (v >= 256)
+				v = 255;
+			valid = g_1067e5f0[v][i][j].valid;
+			for (k = 0, sign = 1; k < 2; k++, sign = -sign)
+			{
+				tv = v;
+				if (!valid || (colors[i] * 255.0 / scale[i] - v) * sign > 0)
+				{
+					tv = v + sign;
+					if (tv < 0)
+						tv = 0;
+					else if (tv >= 256)
+						tv = 255;
+					while (!g_1067e5f0[tv][i][j].valid)
+						tv += sign;
+				}
+				g_1067e1c0[k] = 0;
+				for (n = 0; n < count; n++)
+				{
+					d = tv * scale[i] - colors[n * 3 + i] * 255.0;
+					g_1067e1c0[k] += d * d;
+				}
+				t[k] = tv;
+			}
+			if (g_1067e1c0[0] < g_1067e1c0[1])
+			{
+				g_1067c270[j] += g_1067e1c0[0];
+				best[i][j] = t[0];
+			}
+			else if (g_1067e1c0[0] > g_1067e1c0[1])
+			{
+				g_1067c270[j] += g_1067e1c0[1];
+				best[i][j] = t[1];
+			}
+			else
+			{
+				g_1067c270[j] += g_1067e1c0[1];
+				best[i][j] = (v & 1) ? t[0] : t[1];
+			}
+		}
+	}
+
+	if (*pMode == 4)
+	{
+		if (g_1067c270[0] <= g_1067c270[1])
+			j = (g_1067c270[0] <= g_1067c270[2]) ? 0 : 2;
+		else
+			j = (g_1067c270[1] <= g_1067c270[2]) ? 1 : 2;
+	}
+	else if (*pMode == 3)
+	{
+		if (g_1067c270[0] <= g_1067c270[1])
+			j = 0;
+		else
+			j = 1;
+	}
+
+	for (i = 0; i < 3; i++)
+	{
+		for (k = 0; k < 2; k++)
+			pOut[k * 3 + i] = g_1067e5f0[best[i][j]][i][j].lohi[k] >> (8 - g_102daf70[i]);
+	}
+	for (n = 0; n < count; n++)
+		pIndices[n] = j + 1;
+	if (j)
+		*pMode = j + 2;
+	return g_1067c270[j];
+}
+// END FUNCTION
+
+// FUNCTION: 0x101ce980 size=0x1d6
+extern int g_102dafac[];
+extern double g_102dafc8[][6][2][2];
+extern double g_1067c4b8[2][3];
+extern double g_106804e0[2];
+double sub_101ceb60(int mode, int n, double *pixels, double *weights, double *scale, double (*endpoints)[3], int (*outEndpoints)[3], int *outIndices);
+
+double sub_101ce980(int *pState, int nModes, int n, double *pixels, double *weights, double *scale, double (*endpoints)[3], int (*outEndpoints)[3], int *outIndices)
+{
+	int ends[2][2][3];
+	int idx[2][16];
+	int which[2];
+	int cur, i, j, e, k;
+
+	cur = (*pState == 4);
+	which[0] = cur;
+	g_106804e0[0] = sub_101ceb60(cur + 3, n, pixels, weights, scale, endpoints, ends[0], idx[0]);
+	cur = 1;
+	nModes -= 2;
+	*pState -= 2;
+	for (i = 0; i < nModes; i++)
+	{
+		for (j = 0; j < g_102dafac[*pState + i * 3]; j++)
+		{
+			for (e = 0; e < 2; e++)
+				for (k = 0; k < 3; k++)
+					g_1067c4b8[e][k] = g_102dafc8[2 * i + *pState][j][e][0] * endpoints[0][k]
+						+ g_102dafc8[2 * i + *pState][j][e][1] * endpoints[1][k];
+			which[cur] = i;
+			g_106804e0[cur] = sub_101ceb60(i + 3, n, pixels, weights, scale, g_1067c4b8, ends[cur], idx[cur]);
+			if (g_106804e0[cur] < g_106804e0[1 - cur])
+				cur = 1 - cur;
+		}
+	}
+	cur = 1 - cur;
+	for (i = 0; i < n; i++)
+		outIndices[i] = idx[cur][i];
+	for (e = 0; e < 2; e++)
+		for (k = 0; k < 3; k++)
+			outEndpoints[e][k] = ends[cur][e][k];
+	*pState = which[cur] + 3;
+	return g_106804e0[cur];
+}
+// END FUNCTION
+
+// FUNCTION: 0x101cfe30 size=0x33a
+struct QuantBlock_101cfe30
+{
+	int m_nValues;	// 0x00
+	float m_flValues[16];	// 0x04
+	int m_bExact0;	// 0x44
+	int m_bExact1;	// 0x48
+	int m_nBits;	// 0x4c
+	int m_nParam0;	// 0x50
+	int m_nParam1;	// 0x54
+	int m_nCodes[16];	// 0x58
+};
+
+extern double g_1067e1d0[5][16];
+extern double g_1067c2f8[5];
+
+double sub_101d0170(int nBits, int nValues, double *pValues, int *pParams, int *pCodes);
+
+void sub_101cfe30(QuantBlock_101cfe30 *pBlock)
+{
+	int nBits[5] = { 8, 6, 6, 6, 6 };
+	int bSkips0[5] = { 0, 0, 1, 0, 1 };
+	int bSkips1[5] = { 0, 0, 0, 1, 1 };
+	int count[5];
+	int bCheck0, bCheck1;
+	int bUse[5];
+	int params[5][2];
+	int codes[5][16];
+	int i, best, n;
+
+	for (i = 0; i < 5; i++)
+		count[i] = 0;
+
+	for (i = 0; i < pBlock->m_nValues; i++)
+	{
+		g_1067e1d0[0][count[0]++] = pBlock->m_flValues[i];
+		g_1067e1d0[1][count[1]++] = pBlock->m_flValues[i];
+		if (pBlock->m_flValues[i] != 0.0)
+			g_1067e1d0[2][count[2]++] = pBlock->m_flValues[i];
+		if (pBlock->m_flValues[i] != 1.0)
+			g_1067e1d0[3][count[3]++] = pBlock->m_flValues[i];
+		if (pBlock->m_flValues[i] != 0.0 && pBlock->m_flValues[i] != 1.0)
+			g_1067e1d0[4][count[4]++] = pBlock->m_flValues[i];
+	}
+
+	bCheck0 = pBlock->m_bExact0 && count[0] != count[2];
+	bCheck1 = pBlock->m_bExact1 && count[0] != count[3];
+
+	bUse[0] = 1;
+	bUse[1] = 1;
+	bUse[2] = count[2] != count[1];
+	bUse[3] = count[3] != count[1];
+	bUse[4] = count[4] != count[1];
+
+	for (i = 0; i < 5; i++)
+	{
+		if (bUse[i])
+		{
+			g_1067c2f8[i] = sub_101d0170(nBits[i], count[i], g_1067e1d0[i], params[i], codes[i]);
+			bUse[i] = 1;
+			if (bCheck0 && !bSkips0[i])
+				bUse[i] &= params[i][0] == 0 || params[i][1] == 0;
+			if (bCheck1 && !bSkips1[i])
+				bUse[i] &= params[i][0] == 1 || params[i][1] == 1;
+		}
+	}
+
+	for (i = 0; i < 5; i++)
+		if (bUse[i])
+			break;
+	best = i;
+	for (i++; i < 5; i++)
+		if (bUse[i] && g_1067c2f8[i] < g_1067c2f8[best])
+			best = i;
+
+	pBlock->m_nBits = nBits[best];
+	pBlock->m_nParam0 = params[best][0];
+	pBlock->m_nParam1 = params[best][1];
+
+	n = 0;
+	for (i = 0; i < pBlock->m_nValues; i++)
+	{
+		if (pBlock->m_flValues[i] == 0.0 && bSkips0[best])
+			pBlock->m_nCodes[i] = 6;
+		else if (pBlock->m_flValues[i] == 1.0 && bSkips1[best])
+			pBlock->m_nCodes[i] = 7;
+		else
+			pBlock->m_nCodes[i] = codes[best][n++];
+	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x101d0170 size=0xa7a
+#include <math.h>
+
+extern double g_1067c2e8;
+extern double g_106802d8;
+extern double g_1067c288;
+extern double g_10680500[2];
+extern double g_106806e8[2];
+extern double g_1067e140[16];
+extern double g_10680570[8];
+extern double g_106804f0;
+extern double g_1067c0a8;
+extern double g_106800f0;
+extern double g_1067c6f0;
+extern double g_1067c238;
+extern double g_1067c2f0;
+
+double sub_101d0170(int nLevels, int n, double *v, int *ends, int *codes)
+{
+	int iter, same, i, j, k, used, side, best;
+	int counts[8];
+	int ext[2][8];
+	double kk1, sgn, km, kk, kx, skk;
+	double x;
+
+	iter = 64;
+	if (n == 0)
+		return 0.0;
+
+	g_1067c2e8 = n;
+	g_106802d8 = 1.0 / g_1067c2e8;
+	g_1067c288 = g_10680500[0] = g_10680500[1] = v[0];
+	codes[0] = 0;
+	for (i = 1; i < n; i++)
+	{
+		if (g_10680500[0] > v[i])
+			g_10680500[0] = v[i];
+		if (g_10680500[1] < v[i])
+			g_10680500[1] = v[i];
+		g_1067c288 += v[i];
+		codes[0] = 0;
+	}
+	g_1067c288 *= g_106802d8;
+	for (i = 0; i < n; i++)
+		g_1067e140[i] = v[i] - g_1067c288;
+	g_10680500[0] -= g_1067c288;
+	g_10680500[1] -= g_1067c288;
+
+	while (1)
+	{
+		same = 1;
+		for (k = 0; k < (nLevels - 1); k++)
+		{
+			counts[k] = 0;
+			g_10680570[k] = (k + 0.5) * ((g_10680500[1] - g_10680500[0]) / (nLevels - 1)) + g_10680500[0];
+		}
+		counts[nLevels - 1] = 0;
+		for (i = 0; i < n; i++)
+		{
+			for (j = 0; j < (nLevels - 1); j++)
+				if (g_1067e140[i] < g_10680570[j])
+					break;
+			counts[j]++;
+			same &= codes[i] == j;
+			codes[i] = j;
+		}
+		used = 0;
+		for (j = 0; j < nLevels; j++)
+			used += counts[j] != 0;
+		if (used == 1)
+			break;
+
+		g_106804f0 = 0;
+		g_1067c0a8 = 0;
+		g_106800f0 = 0;
+		for (i = 0; i < n; i++)
+		{
+			g_106800f0 += codes[i] * g_1067e140[i];
+			g_1067c0a8 += codes[i];
+			g_106804f0 += (double)codes[i] * codes[i];
+		}
+		g_1067c0a8 *= g_106802d8;
+		g_106804f0 -= g_1067c0a8 * g_1067c0a8 * g_1067c2e8;
+
+		{
+			double a, b, c, d, e, ec, f, g, h, ta, t, lo, hi, p, s;
+
+		a = -g_1067c0a8;
+		b = nLevels - 1.0 - g_1067c0a8;
+		c = g_1067c2e8 * a * a + g_106804f0;
+		d = g_1067c2e8 * b * a + g_106804f0;
+		e = g_1067c2e8 * b * b + g_106804f0;
+		ec = e * c;
+		f = (nLevels - 1.0) * (nLevels - 1.0) * g_106804f0 * ec * ec;
+		g = -(g_106804f0 * g_1067c288);
+		h = (1.0 - g_1067c288) * g_106804f0;
+		ta = g_106800f0 * a;
+		t = g_106800f0 * b;
+		lo = g - ta;
+		hi = h - ta;
+		g = (g - t) * c;
+		h = (h - t) * c;
+		p = d * (((hi - fabs(hi)) + (fabs(lo) + lo)) * 0.5);
+		lo *= ec;
+		hi *= ec;
+		g_106806e8[0] = g_10680500[0];
+		g_106806e8[1] = g_10680500[1];
+		p = ((h - fabs(h - p)) + (fabs(g - p) + g)) * 0.5;
+		s = p * d;
+		t = p * e;
+		s = ((hi - fabs(hi - s)) + (fabs(lo - s) + lo)) * 0.5;
+		lo = s - t;
+		hi = a * t - s * b;
+		g_1067c6f0 = (g_106804f0 * lo * lo) + (g_1067c2e8 * hi * hi) - (g_106800f0 * g_106800f0 * f);
+		g_1067c238 = g_106804f0 * f;
+		g_10680500[0] = (s / ec + g_106800f0 * a) / g_106804f0;
+		g_10680500[1] = (t / ec + g_106800f0 * b) / g_106804f0;
+		}
+		if (iter-- == 0)
+			break;
+		if (!same)
+			continue;
+
+		for (j = 0; j < nLevels; j++)
+			ext[0][j] = -1;
+		for (i = 0; i < n; i++)
+		{
+			j = codes[i];
+			if (ext[0][j] == -1)
+			{
+				ext[1][j] = i;
+				ext[0][j] = i;
+			}
+			else
+			{
+				if (g_1067e140[ext[0][j]] > g_1067e140[i])
+					ext[0][j] = i;
+				if (g_1067e140[ext[1][j]] < g_1067e140[i])
+					ext[1][j] = i;
+			}
+		}
+
+		kk1 = g_106804f0 + 1.0;
+		side = 0;
+		for (;;)
+		{
+			sgn = side == 0 ? 1.0 : -1.0;
+			km = g_106802d8 * sgn + g_1067c0a8;
+			kk = kk1 - (g_1067c0a8 * sgn + g_1067c0a8 * sgn) - g_106802d8;
+			for (j = side; j < nLevels - 1 + side; j++)
+			{
+				if (counts[j] == 0)
+					continue;
+				if (counts[j] <= 1 && used <= 2)
+					continue;
+				double a, b, c, d, e, ec, f, g, h, ta, t, lo, hi, p, s, err;
+
+				kx = sgn * g_1067e140[ext[1 - side][j]] + g_106800f0;
+				skk = j * sgn * 2 + kk;
+				a = -km;
+				b = nLevels - 1.0 - km;
+				c = g_1067c2e8 * (a * a) + skk;
+				d = g_1067c2e8 * (b * a) + skk;
+				e = g_1067c2e8 * (b * b) + skk;
+				ec = e * c;
+				f = (nLevels - 1.0) * (nLevels - 1.0) * ec * ec * skk;
+				g = -(skk * g_1067c288);
+				h = (1.0 - g_1067c288) * skk;
+				ta = a * kx;
+				t = b * kx;
+				lo = g - ta;
+				hi = h - ta;
+				g = (g - t) * c;
+				h = (h - t) * c;
+				p = d * (((hi - fabs(hi)) + (fabs(lo) + lo)) * 0.5);
+				lo *= ec;
+				hi *= ec;
+				p = ((h - fabs(h - p)) + (fabs(g - p) + g)) * 0.5;
+				s = p * d;
+				t = p * e;
+				s = ((hi - fabs(hi - s)) + (fabs(lo - s) + lo)) * 0.5;
+				lo = s - t;
+				hi = t * a - s * b;
+				err = (g_1067c2e8 * hi * hi) + (skk * lo * lo) - (f * kx * kx);
+				f *= skk;
+				if (f * g_1067c6f0 > err * g_1067c238)
+				{
+					g_10680500[0] = (s / ec + a * kx) / skk;
+					g_10680500[1] = (t / ec + b * kx) / skk;
+					g_1067c6f0 = err;
+					g_1067c238 = f;
+					goto next;
+				}
+			}
+			if (++side >= 2)
+				break;
+		}
+		break;
+next:
+		;
+	}
+
+	for (i = 0; i < 2; i++)
+	{
+		counts[i] = (int)floor((g_1067c288 + g_10680500[i]) * 255.0 + 0.5);
+		counts[i] = counts[i] < 0 ? 0 : (counts[i] > 255 ? 255 : counts[i]);
+	}
+	for (i = 2; i < nLevels; i++)
+		counts[i] = ((nLevels - i) * counts[0] + (i - 1) * counts[1] + (nLevels - 2) / 2) / (nLevels - 1);
+	ends[0] = counts[0];
+	ends[1] = counts[1];
+
+	g_1067c2f0 = 0;
+	for (i = 0; i < n; i++)
+	{
+		best = 0;
+		for (j = 1; j < nLevels; j++)
+			if (fabs(counts[j] - v[i] * 255.0) < fabs(counts[best] - v[i] * 255.0))
+				best = j;
+		codes[i] = best;
+		x = counts[best] - v[i] * 255.0;
+		g_1067c2f0 += x * x;
+	}
+	return g_1067c2f0;
 }
 // END FUNCTION
 

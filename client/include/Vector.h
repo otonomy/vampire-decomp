@@ -5,6 +5,9 @@
 
 typedef float vec_t;
 
+// mathlib/vector.h: without VECTOR_PARANOIA the validity check is a bare 0 statement
+#define CHECK_VALID( _v)	0
+
 class Vector;
 
 // mathlib's function pointers (set by the engine to the x87 / 3DNow! / SSE versions)
@@ -153,15 +156,19 @@ inline void VectorMA(const Vector &start, float scale, const Vector &direction, 
 	dest.z = start.z + scale * direction.z;
 }
 
-inline void VectorLerp(const Vector &src1, const Vector &src2, vec_t t, Vector &dest)
+inline void VectorLerp(const Vector& src1, const Vector& src2, vec_t t, Vector& dest )
 {
-	dest.x = src1.x + (src2.x - src1.x) * t;
-	dest.y = src1.y + (src2.y - src1.y) * t;
-	dest.z = src1.z + (src2.z - src1.z) * t;
+	CHECK_VALID(src1);
+	CHECK_VALID(src2);
+	dest[0] = src1[0] + (src2[0] - src1[0]) * t;
+	dest[1] = src1[1] + (src2[1] - src1[1]) * t;
+	dest[2] = src1[2] + (src2[2] - src1[2]) * t;
 }
 
-inline vec_t DotProduct(const Vector &a, const Vector &b)
+__forceinline vec_t DotProduct(const Vector &a, const Vector &b)
 {
+	CHECK_VALID(a);
+	CHECK_VALID(b);
 	return (a.x * b.x + a.y * b.y + a.z * b.z);
 }
 
@@ -205,6 +212,7 @@ inline void Vector::Init(vec_t ix, vec_t iy, vec_t iz)
 
 inline Vector &Vector::operator=(const Vector &vOther)
 {
+	CHECK_VALID(vOther);
 	x = vOther.x; y = vOther.y; z = vOther.z;
 	return *this;
 }

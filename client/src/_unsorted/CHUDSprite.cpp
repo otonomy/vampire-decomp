@@ -100,6 +100,66 @@ int CHudSprite::vfunc17(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f36b0 size=0x18b
+#include "Vector.h"
+#include "QAngle.h"
+#include "IHudSprite.h"
+
+int sub_100cd100();
+int sub_100cd0f0();
+const QAngle *sub_1018f350();
+const Vector *sub_10198d30();
+void sub_101090a0(const QAngle &ang, Vector *fwd, Vector *right, Vector *up);
+int sub_1019e2a0(const Vector &in, Vector &out);
+
+struct G_104d0fbc
+{
+	virtual void s0();
+	virtual bool vfunc1();
+	int m_pad[10];
+	void *m_p2c;
+};
+extern G_104d0fbc *g_104d0fbc;
+
+struct wrect_t { int left, right, top, bottom; };
+struct HudSpriteFields
+{
+	void *vtable;
+	int m_hSprite;
+	wrect_t m_rc;
+	int m_r, m_g, m_b;
+	QAngle m_ang;
+	inline int *RectPtr() { return &m_rc.left; }
+};
+
+// TARGET: CHudSprite::vfunc19
+void CHudSprite::vfunc19()
+{
+	if (g_104d0fbc->vfunc1())
+		return;
+	if (!g_104d0fbc->m_p2c)
+		return;
+	HudSpriteFields *f = (HudSpriteFields *)this;
+	if (!f->m_hSprite)
+		return;
+	float x, y;
+	QAngle angles;
+	Vector forward;
+	Vector point, screen;
+	x = sub_100cd100() / 2;
+	y = sub_100cd0f0() / 2;
+	angles = *sub_1018f350() + f->m_ang;
+	sub_101090a0(angles, &forward, 0, 0);
+	VectorAdd(*sub_10198d30(), forward, point);
+	sub_1019e2a0(point, screen);
+	x += 0.5 * screen[0] * sub_100cd100() + 0.5;
+	y += 0.5 * screen[1] * sub_100cd0f0() + 0.5;
+	vfunc6(f->m_hSprite, f->m_r, f->m_g, f->m_b);
+	int *p = &f->m_rc.left;
+	vfunc8(0, (int)(x - (f->m_rc.right - *p) / 2), (int)(y - (f->m_rc.bottom - f->m_rc.top) / 2), (int)p);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3840 size=0xf0
 #include "IHudSprite.h"
 

@@ -151,6 +151,38 @@ int C_BasePlayer::vfunc17()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a52a0 size=0x161
+#include "C_BasePlayer.h"
+#include "ehandle.h"
+
+extern int g_104a0d4c;
+
+// TARGET: C_BasePlayer::C_BasePlayer
+C_BasePlayer::C_BasePlayer()
+{
+	m_vec19f8.Init();
+	m_h19f4.Set(0);
+	m_n18c8 = 0;
+	m_h1a0c.Set(0);
+	m_h1a08.Set(0);
+	m_fl15f0 = 0;
+	g_104a0d4c = 0;
+	m_n1624 = 0;
+	m_n1638 = 0;
+	m_Local.m_n16dc = 0;
+	m_n15e8 = 0;
+	m_n15ec = 0;
+	m_unk14e4 = 0;
+	m_n1628 = 1;
+	*(C_BasePlayer **)((char *)this + 0x3f8) = this;
+	*(C_BasePlayer **)((char *)this + 0x3f4) = this;
+	m_fl1648 = 1.0f;
+	m_h14e8.Set(0);
+	for (int i = 0; i < 0x3c; i++)
+		m_a14f0[i] = 0;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a54a0 size=0x1e
 #include "C_BasePlayer.h"
 
@@ -1200,6 +1232,129 @@ int C_BasePlayer::vfunc173()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a8070 size=0x3a3
+#define PCD_LPF_CTOR
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+#include "CHud.h"
+#include "ehandle.h"
+
+bool sub_1018c770();
+bool sub_10170bf0();
+void sub_10186e20(C_BasePlayer *pPlayer, int n);
+
+struct CView { int slot; int pos; int GetSlot() { return slot; } int GetPos() { return pos; } char sub_100a8dc0(); void sub_100a5290(int); };
+struct CUnk100aa4a0 { void sub_100aa4a0(void *p); };
+struct CUnknown101a79f0 { void sub_101a79f0(); };
+struct HudSelView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual bool IsActive();	// 10
+	virtual void SetActive(int);	// 11
+};
+struct NetView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8();
+	virtual int entindex();	// 9
+};
+struct PlayerSelView
+{
+	char pad0[0x1614];
+	CView m_sel[2];	// 0x1614
+	int m_iSel;	// 0x1624
+	CView *GetSel() { return &m_sel[m_iSel]; }
+	void *sub_100a9190(int slot, int pos);
+};
+#define SELF ((PlayerSelView *)this)
+
+void C_BasePlayer::vfunc161()
+{
+	if (sub_1018c770())
+		return;
+	if (sub_10170bf0())
+		return;
+	HudSelView *pHud = (HudSelView *)gHUD.sub_100f0ed0("CHudWeaponSelection");
+	if (!pHud->IsActive())
+	{
+		sub_100aa720();
+		return;
+	}
+	CLocalPlayerFilter filter;
+	enginesound->EmitSound(filter, entindex(), 3, "player/UI/SelectionFrame.wav", 0.5f, 0, 0, 100, 0, 0, 1, 0);
+	if (SELF->GetSel()->GetSlot() == 0)
+	{
+		((CUnk100aa4a0 *)this)->sub_100aa4a0(SELF->sub_100a9190(0, SELF->GetSel()->GetPos() + 1));
+		if (!SELF->GetSel()->sub_100a8dc0())
+		{
+			pHud->SetActive(1);
+			return;
+		}
+	}
+	else if (SELF->GetSel()->GetSlot() == 7)
+	{
+		((CUnk100aa4a0 *)this)->sub_100aa4a0(SELF->sub_100a9190(SELF->GetSel()->GetSlot(), SELF->GetSel()->GetPos() + 1));
+		if (!SELF->GetSel()->sub_100a8dc0())
+		{
+			pHud->SetActive(1);
+			return;
+		}
+	}
+	else if (SELF->GetSel()->sub_100a8dc0())
+	{
+		if (!vfunc167())
+		{
+			if (vfunc171())
+			{
+				if (((C_BaseCombatWeapon *)vfunc171())->vfunc176())
+					vfunc168((int)vfunc171());
+				else
+					vfunc168((int)vfunc192());
+			}
+			else
+				vfunc168((int)vfunc192());
+		}
+		int iCur = 0;
+		int iPos = 0;
+		if (vfunc167())
+		{
+			if (!pHud->IsActive())
+			{
+				pHud->SetActive(1);
+				sub_10186e20(this, 0);
+				((CUnknown101a79f0 *)pHud)->sub_101a79f0();
+				return;
+			}
+			iCur = vfunc167()->vfunc220();
+			iPos = vfunc167()->vfunc221() + 1;
+		}
+		for (; iPos < 7; iPos++)
+		{
+			C_BaseCombatWeapon *w = vfunc166(iCur, iPos, 0);
+			if (w && w->vfunc176())
+			{
+				pHud->SetActive(1);
+				vfunc168((int)w);
+				sub_10186e20(this, 0);
+				return;
+			}
+		}
+		SELF->GetSel()->sub_100a5290(0);
+		vfunc168((int)vfunc165(SELF->GetSel()->GetSlot() - 1, 0));
+		if (((CBaseHandle *)((char *)this + 0x1a08))->Get())
+		{
+			sub_10186e20(this, 0);
+			pHud->SetActive(1);
+		}
+		else
+			pHud->SetActive(0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a87e0 size=0x2a
 #include "C_BasePlayer.h"
 namespace lifted {
@@ -1647,12 +1802,12 @@ char * C_BasePlayer::vfunc195()
 
 // FUNCTION: 0x100aa250 size=0x21
 #include "C_BasePlayer.h"
-int C_BasePlayer::vfunc196(int a0, int a1, int a2)
+#include "QAngle.h"
+// slot 196: the local view angles (SDK SetLocalViewAngles; here the QAngle comes by value), the QAngle at +0x1888
+// that slot 195 returns
+void C_BasePlayer::vfunc196(QAngle angles)
 {
-    *(int *)((char *)this + 0x1888) = a0;
-    *(int *)((char *)this + 0x188c) = a1;
-    *(int *)((char *)this + 0x1890) = a2;
-    return a2;
+    *(QAngle *)((char *)this + 0x1888) = angles;
 }
 // END FUNCTION
 

@@ -31,6 +31,10 @@
 
 #include "utlmemory.h"
 
+#ifndef Assert
+#define Assert( _exp ) ((void)0)
+#endif
+
 template <class T, class A = CUtlMemory<T> >
 class CUtlVector
 {
@@ -285,6 +289,9 @@ inline int CUtlVector<T, A>::AddMultipleToHead(int num)
 template <class T, class A>
 inline int CUtlVector<T, A>::AddMultipleToTail(int num, const T *pToCopy)
 {
+	// Can't insert something that's in the list... reallocation may hose us
+	Assert( !pToCopy || (pToCopy + num < Base()) || (pToCopy > (Base() + Count()) ) );
+
 	return InsertMultipleBefore(m_Size, num, pToCopy);
 }
 
@@ -310,9 +317,14 @@ inline void CUtlVector<T, A>::SetSize(int size)
 template <class T, class A>
 inline void CUtlVector<T, A>::CopyArray(T const *pArray, int size)
 {
+	// Can't insert something that's in the list... reallocation may hose us
+	Assert( !pArray || (pArray + size < Base()) || (pArray > (Base() + Count()) ) );
+
 	SetSize(size);
 	for (int i = 0; i < size; i++)
+	{
 		(*this)[i] = pArray[i];
+	}
 }
 
 template <class T, class A>

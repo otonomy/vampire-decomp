@@ -56,7 +56,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	Panel *sub_101c2770(KeyValues *, int, int);
 	void sub_101c2860(char *, Panel *);
 	void sub_101c2310(Panel *);
-	int m_unk4; int m_unk8; int m_unkc;
+	union { int m_unk4; bool m_bEnabled; }; int m_unk8; int m_unkc;
 	int m_n10; int m_n14; int m_n18; int m_unk1c; int m_n20;
 	union { int m_unk24; bool m_bDragging; }; int m_unk28; int m_unk2c; int m_unk30; int m_unk34; int m_unk38; union { int m_unk3c; Panel *m_pCurrentPanel; };
 	CUtlVector<PHandle> m_Panels;	// 0x40: the game constructs it with CUtlMemory<PHandle>'s ctor 0x101c2bd0 (SDK _panelDar)

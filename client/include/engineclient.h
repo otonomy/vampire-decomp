@@ -59,7 +59,7 @@ public:
 	virtual void vfunc32();
 	virtual bool vfunc33();
 	virtual int vfunc34();	// slot 34
-	virtual void vfunc35();
+	virtual void *vfunc35(int);	// slot 35: a {count, items} list for a model index (C_BaseAnimating::vfunc125)
 	virtual void *vfunc36(const char *);	// slot 36; seen as LoadModel 1
 	virtual void vfunc37();
 	virtual float vfunc38();	// slot 38; seen as Time 1
@@ -98,7 +98,7 @@ public:
 	virtual void vfunc71();
 	virtual bool vfunc72(const Vector &, const Vector &);	// slot 72; seen as IsBoxVisible 1
 	virtual bool vfunc73();
-	virtual void vfunc74();
+	virtual void *vfunc74(int slot);	// slot 74: the command-ack record of a command slot (CPrediction::Update)
 	virtual void vfunc75();
 	virtual void vfunc76();
 	virtual void vfunc77();
@@ -150,7 +150,7 @@ class IVModelRender
 {
 public:
 	virtual StudioHdr *GetStudiomodel(void *);	// slot 0; shapes differ
-	virtual void vfunc1();
+	virtual void *vfunc1(const void *pModel);	// slot 1: the model's hardware (LOD / mesh) data (C_EnvParticle::sub_100af810)
 	virtual int vfunc2(int flags, IClientRenderable *pRenderable, unsigned short instance, const void *model, const Vector &origin, const QAngle &angles, int skin, int body, const Vector *pLightingOrigin);	// slot 2: DrawModel (C_BaseAnimating's trail draw 0x10096060)
 	virtual void vfunc3(void *pMaterial);	// slot 3: ForcedMaterialOverride (DrawInsightModel)
 	virtual void vfunc4(void *);
@@ -169,12 +169,13 @@ public:
 	virtual void vfunc17(class IClientRenderable &, int, int, unsigned short);
 	virtual void vfunc18();
 	virtual void vfunc19();
-	virtual void vfunc20();
-	virtual void vfunc21();
+	virtual void vfunc20(IClientRenderable *pRenderable, const void *model, void *ppLights, int *pNumLights, int maxLights, Vector &ambient);	// slot 20: the lights on a renderable (C_BaseEntity::UpdateShadows 0x1009e2d0)
+	virtual void vfunc21(float, float, float);	// slot 21: a height clip (bottom z, top z, level) (C_BaseCombatCharacter::DrawModel)
 	virtual void vfunc22();
-	virtual void vfunc23();
+	virtual void vfunc23(int);	// slot 23: C_BaseAnimating::vfunc125 sets 1 for the fade pass, 0 to restore
 	virtual void vfunc24(unsigned short);	// slot 24
 	virtual void vfunc25(unsigned short);	// slot 25 (FireEvent 5103 passes the model instance handle +0x164)
+	virtual void vfunc26(const Vector &offset, int n, void *pInfo);	// slot 26: a model offset and the local player's {start, end, 18.0f, 1} record (or 0, 0) (C_BaseAnimating::vfunc125)
 };
 extern IVModelRender *g_104a57d8;
 
@@ -483,13 +484,13 @@ public:
 	virtual void vfunc132();
 	virtual void vfunc133();
 	virtual void vfunc134();
-	virtual void vfunc135();
+	virtual void vfunc135(const Vector &, float);	// slot 135: occlusion query depth position (GlowBlend)
 	virtual void vfunc136(void *);	// slot 136
-	virtual void vfunc137();
+	virtual unsigned short vfunc137();	// slot 137: CreateOcclusionQueryObject
 	virtual void vfunc138(unsigned short);	// slot 138: frees a handle (C_SpriteRenderer::~C_SpriteRenderer)
-	virtual void vfunc139();
-	virtual void vfunc140();
-	virtual void vfunc141();
+	virtual void vfunc139(unsigned short);	// slot 139: BeginOcclusionQueryDrawing
+	virtual void vfunc140(unsigned short);	// slot 140: EndOcclusionQueryDrawing
+	virtual int vfunc141(unsigned short);	// slot 141: OcclusionQuery_GetNumPixelsRendered
 	virtual void vfunc142();	// slot 142: the last call of CViewRender::ViewDrawScene
 };
 extern IMaterialSystem *g_104a57ec;
@@ -570,7 +571,7 @@ public:
 	virtual void vfunc11(void *);	// slot 11; seen as RecomputeTranslucency 1
 	virtual int GetModelIndex(const char *);	// slot 12
 	virtual void vfunc13();
-	virtual void vfunc14();
+	virtual void vfunc14(const void *, int, void **);	// slot 14: GetModelMaterials(model, count, materials) (C_EnvParticle::vfunc120)
 	virtual void vfunc15(const void *model, const Vector &origin, const QAngle &angles, int, CGameTrace *pTrace, Vector &lighting, Vector &matColor);	// slot 15: GetModelMaterialColorAndLighting (GetColorForSurface 0x1002d8f0)
 	virtual bool vfunc16(void *);	// slot 16; seen as IsModelVertexLit 1
 	virtual void vfunc17();

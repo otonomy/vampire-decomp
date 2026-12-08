@@ -49,6 +49,95 @@ int C_BaseGrenade::vfunc153(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1007e720 size=0x23e
+#include "C_BaseGrenade.h"
+#include "C_RecipientFilter.h"
+#include "CGameTrace.h"
+#include "CTraceFilterSimple.h"
+#include "ConVar.h"
+#include "engineclient.h"
+
+void sub_101659b0(const Vector &start, const Vector &end, int r, int g, int b, bool noDepthTest, float duration);
+void sub_100cd530(const Vector &origin, float a, float b, float c, float d, int e, bool f);
+extern ConVar g_103edd98;	// r_visualizetraces
+
+#define S(n) virtual void s##n();
+#define S10(p) S(p##0) S(p##1) S(p##2) S(p##3) S(p##4) S(p##5) S(p##6) S(p##7) S(p##8) S(p##9)
+struct SEnt_1007e720 { S(0) S(1) S(2) S(3) S(4) S(5) S(6) S(7) S(8) virtual const Vector &vfunc9(); S(10) S(11) S(12) S(13) S(14) S(15) S(16) S(17) S(18) S(19) S10(2) S10(3) S(40) S(41) S(42) virtual const Vector &vfunc43(); };
+struct SNet_1007e720 { S(0) S(1) S(2) S(3) S(4) S(5) S(6) S(7) S(8) virtual int entindex(); };
+
+// 2003 SDK public/cmodel.h Ray_t (VtMB adds three fields after m_IsSwept)
+__forceinline void VectorCopyF( const Vector& src, Vector& dst )
+{
+	dst.x = src.x;
+	dst.y = src.y;
+	dst.z = src.z;
+}
+__forceinline float LengthSqrF( const Vector &v )
+{
+	return (v.x*v.x + v.y*v.y + v.z*v.z);
+}
+
+struct SRay_1007e720
+{
+	Vector  m_Start;
+	Vector  m_Delta;
+	Vector  m_StartOffset;
+	Vector  m_Extents;
+	bool	m_IsRay;
+	bool	m_IsSwept;
+	char	m_b32;
+	char	m_b33;
+	float	m_n34;
+
+	void Init( Vector const& start, Vector const& end )
+	{
+		Assert( &end );
+		VectorSubtract( end, start, m_Delta );
+
+		m_IsSwept = (LengthSqrF(m_Delta) != 0);
+
+		VectorClear( m_Extents );
+		m_IsRay = true;
+
+		// Offset m_Start to be in the center of the box...
+		VectorClear( m_StartOffset );
+		VectorCopyF( start, m_Start );
+		m_b32 = 0;
+		m_n34 = 0;
+		m_b33 = 0;
+	}
+};
+
+static inline void UTIL_TraceLine( const Vector& vecAbsStart, const Vector& vecAbsEnd, unsigned int mask, const void *ignore, int collisionGroup, CGameTrace *ptr )
+{
+	SRay_1007e720 ray;
+	ray.Init( vecAbsStart, vecAbsEnd );
+	CTraceFilterSimple traceFilter;
+	traceFilter.sub_1004b5c0( ignore, collisionGroup );
+	enginetrace->vfunc4( (int)&ray, mask, &traceFilter, (int)ptr );
+	if ( g_103edd98.sub_10005de0() )
+		sub_101659b0( *(Vector *)ptr->m_startpos, *(Vector *)ptr->m_endpos, 255, 0, 0, true, -1.0f );
+}
+
+void C_BaseGrenade::vfunc150()
+{
+	CGameTrace tr;
+	Vector vecSpot;
+
+	vecSpot = ((SEnt_1007e720 *)this)->vfunc43() + Vector( 0, 0, 8 );
+	UTIL_TraceLine( vecSpot, vecSpot - Vector( 0, 0, 40 ), 0x400b, this, 0, &tr );
+
+	vfunc149( (int)&tr, 0x40 );
+
+	if ( vfunc154() )
+		sub_100cd530( ((SEnt_1007e720 *)this)->vfunc43(), vfunc154(), 150.0, 1.0, vfunc155(), 0, false );
+
+	CPASAttenuationFilter filter( ((SEnt_1007e720 *)this)->vfunc9() );
+	enginesound->EmitSound( filter, ((SNet_1007e720 *)((char *)this + 8))->entindex(), 1, "common/null.wav", 1.0f, 0x3f4ccccd, 0, 100, 0, 0, 1, 0 );
+}
+// END FUNCTION
+
 // FUNCTION: 0x1007eec0 size=0xe9
 #include "C_BaseGrenade.h"
 #include "C_RecipientFilter.h"

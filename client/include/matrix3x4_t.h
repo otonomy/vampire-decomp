@@ -7,6 +7,7 @@ class QAngle;
 
 struct matrix3x4_t
 {
+	matrix3x4_t() {}	// the 2003 SDK's (public/mathlib.h)
 	float m_flMatVal[3][4];
 
 	float *operator[](int i) { return m_flMatVal[i]; }

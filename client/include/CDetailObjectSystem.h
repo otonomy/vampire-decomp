@@ -3,6 +3,17 @@
 #pragma once
 #include "IDetailObjectSystem.h"
 #include "ISpatialLeafEnumerator.h"
+#include "utlvector.h"
+#include "utllinkedlist.h"
+#include "CDetailModel.h"
+
+struct model_t;
+
+struct DetailPropLightstylesLump_t	// bspfile.h: one light style of a detail prop (5 bytes)
+{
+	colorRGBExp32 m_Lighting;
+	unsigned char m_Style;
+};
 
 class CDetailObjectSystem : public IDetailObjectSystem, public ISpatialLeafEnumerator
 {
@@ -12,16 +23,14 @@ public:
     void sub_100e0bc0(struct Buf_100e0900 &buf);
     void sub_100e0a40(struct Buf_100e0900 &buf);
     bool sub_100e0c90(int a1, void *pInfo);
-    struct Data {
-        int m_unk8, m_unkc, m_unk10, m_unk14, m_unk18, m_unk1c, m_unk20, m_unk24;
-        unsigned short m_w28, m_w2a, m_w2c, m_w2e, m_w30;
-        int m_unk34, m_unk38, m_unk3c, m_unk40, m_unk44, m_unk48;
-        Data() {
-            m_unk8 = 0; m_unkc = 0; m_unk10 = 0; m_unk14 = 0; m_unk18 = 0; m_unk1c = 0; m_unk20 = 0; m_unk24 = 0;
-            m_w28 = -1; m_w2a = -1; m_w2c = -1; m_w30 = 0; m_w2e = 0;
-            m_unk34 = 0; m_unk38 = 0; m_unk3c = 0; m_unk40 = 0; m_unk44 = 0; m_unk48 = 0;
-        }
-    } m_data;
+    // the SDK's members (cl_dll/detailobjectsystem.cpp), offsets from the game's code
+    struct DetailModelDict_t
+    {
+        model_t *m_pModel;
+    };
+    CUtlVector<DetailModelDict_t> m_DetailObjectDict;	// 0x08
+    CUtlLinkedList<CDetailModel, unsigned short> m_DetailObjects;	// 0x1c
+    CUtlVector<DetailPropLightstylesLump_t> m_DetailLighting;	// 0x38
 public:
     virtual bool vfunc0();
     virtual void vfunc1();

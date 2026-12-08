@@ -2,14 +2,18 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22)
 #pragma once
 #include "IPrediction.h"
+#include "Vector.h"
+#include "CBaseHandle.h"
 
 class CPrediction : public IPrediction
 {
+public:
+	virtual ~CPrediction();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the base slots the game's vtable fills with CPrediction's own function
     virtual void vfunc1();
     virtual void vfunc2();
-    virtual void vfunc3();
+    virtual void vfunc3(bool received_new_world_update, int startframe, bool validframe, int incoming_acknowledged, int outgoing_command);	// slot 3: Update (PerformPrediction inlined)
     virtual void vfunc4(int, int, int);
     virtual void vfunc5();
     virtual void vfunc6(bool error_check, int commands_acknowledged);
@@ -27,7 +31,21 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc17(void *player, void *ucmd, void *move);
     virtual void vfunc18(void *pHelper, struct PredPlayer_10122440 *player, struct PredCmd_10122440 *ucmd);
     virtual void vfunc19(const class Vector &origin, const class QAngle &angles, const class Vector &viewofs);
-	int m_unk04[(0x34 - 4) / 4];
+	int m_unk04;
+	int m_unk08;
+	int m_unk0c;
+	Vector m_vecSmoothOrigin;	// 0x10
+	CBaseHandle m_hGroundEntity;	// 0x1c
+	float m_flSmooth;	// 0x20
+	bool m_bInPrediction;	// 0x24
+	int m_nCommandsPredicted;	// 0x28
+	bool m_bFirstTimePredicted;	// 0x2c
+	int m_unk30;	// 0x30
+	void sub_10122840(int incoming_acknowledged);
+	void sub_10122930(bool received_new_world_update);
+	void sub_101229c0(int current_command, bool received_new_world_update, float frametime, void *cmd, class C_BasePlayer *player);
+	void sub_10122ad0();
+	void sub_10122b20(int commands_predicted);
 	bool m_bOldCLPredictValue;
 	void sub_10120ee0(int commands_acknowledged);
 	void sub_10121920();

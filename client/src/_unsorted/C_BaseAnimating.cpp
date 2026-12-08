@@ -330,6 +330,375 @@ float C_BaseAnimating::sub_1008fa70(float a1, int idx, float a3, float a4, float
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008fd00 size=0xa87
+#include "C_BaseAnimating.h"
+#include "CVProfile.h"
+#include "CGlobalVarsBase.h"
+#include "ehandle.h"
+#include "engineclient.h"
+#include "matrix3x4_t.h"
+#include "Quaternion.h"
+#include "utlvector.h"
+
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+extern "C" int _strcmpi(const char *, const char *);
+extern "C" double sin(double);
+#pragma intrinsic(sin)
+
+extern CVProfile *g_101e3138;	// g_VProfCurrentProfile
+__declspec(dllimport) void vtune(bool);
+
+#define FIELD(type, p, off) (*(type *)((char *)(p) + (off)))
+
+struct CCycleCount_1008fd00
+{
+	unsigned __int64 m_Int64;
+	CCycleCount_1008fd00() { m_Int64 = 0; }
+	void Sample()
+	{
+		unsigned long *pSample = (unsigned long *)&m_Int64;
+		__asm
+		{
+			mov		ecx, pSample
+			rdtsc
+			mov		[ecx],     eax
+			mov		[ecx+4],   edx
+		}
+	}
+};
+
+static inline void VProfExitScope_1008fd00()
+{
+	CVProfile *p = g_101e3138;
+	if (!p->m_fAtRoot || p->m_nPause != 0)
+	{
+		CVProfNode *node = p->m_pCurNode;
+		if (--node->m_nRecursions == 0 && node->m_nCurFrameCalls != 0)
+		{
+			CCycleCount_1008fd00 cnt;
+			cnt.Sample();
+			node->m_CurFrameTime.v = cnt.m_Int64 - node->m_CurFrameTime.v;
+			node->m_TotalTime += node->m_CurFrameTime;
+			CVProfile *g = g_101e3138;
+			g->m_nDepth--;
+			if (g->m_Stack[g->m_nDepth] != g->m_Stack[g->m_nDepth + 1])
+			{
+				if (g->m_bEnabled && g->m_Stack[g->m_nDepth + 1] == g->m_nCurBudget)
+					vtune(false);
+			}
+		}
+		if (node->m_nRecursions == 0)
+			p->m_pCurNode = p->m_pCurNode->m_pParent;
+		p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+	}
+}
+
+struct studiohdr_1008fd00
+{
+	char m_pad[0xf0];
+	int numbones;
+	int boneindex;
+	inline struct mstudiobone_1008fd00 *pBone(int i) const;
+};
+
+struct mstudiobone_1008fd00
+{
+	int sznameindex;
+	int parent;
+	int m_unk8[(0x88 - 8) / 4];
+	int flags;
+	int m_unk8c[(0xa0 - 0x8c) / 4];
+	const char *pszName() const { return (const char *)this + sznameindex; }
+};
+
+inline mstudiobone_1008fd00 *studiohdr_1008fd00::pBone(int i) const { return (mstudiobone_1008fd00 *)(((char *)this) + boneindex) + i; }
+
+struct BlendRec_1008fd00
+{
+	float m_flSize;
+	float m_unk4[7];
+	float m_flWeight;
+	int m_iOther;
+};
+
+struct BoneJiggle_1008fd00
+{
+	float m_flFreq;
+	float m_Matrix[3][4];
+};
+
+struct StudioBoneMask
+{
+	int m_unk0;
+	int m_ints[1];
+};
+
+struct IRagdoll_1008fd00
+{
+	virtual void v0();
+	virtual void RagdollBone(C_BaseAnimating *pEnt, mstudiobone_1008fd00 *pbones, int numbones, bool *boneSimulated, void *pBoneAccessor);
+};
+
+struct IFollow_1008fd00
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual int vfunc8();
+};
+
+struct BoneNode_1008fd00
+{
+	BoneNode_1008fd00 *m_pNext;
+	void sub_100ac880(C_BaseAnimating *pEnt, void *pBoneAccessor);
+};
+
+struct Ent_100921d0 { C_BaseAnimating *sub_100921d0(); };
+
+void sub_10108430(const matrix3x4_t &in, matrix3x4_t &out);
+bool sub_1008b180(studiohdr_1008fd00 *hdr, int iBone, void *pBoneAccessor);
+void sub_1010a570(const Quaternion &q, matrix3x4_t &matrix);
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);
+void sub_100907f0(void *pBones, studiohdr_1008fd00 *hdr, BlendRec_1008fd00 *pRecs);
+int sub_10090790(const char *pszName, studiohdr_1008fd00 *hdr);
+void sub_10090950(void *pBoneAccessor, studiohdr_1008fd00 *hdr, float t, BlendRec_1008fd00 *pRecs, BlendRec_1008fd00 *pOtherRecs);
+void sub_10109420(matrix3x4_t &m);
+
+struct CBoneAccessor_1008fd00
+{
+	void *m_pAnimating;
+	matrix3x4_t *m_pBones;
+	int m_ReadableBones;
+	int m_WritableBones;
+	int GetReadableBones() { return m_ReadableBones; }
+	void SetReadableBones(int flags) { m_ReadableBones = flags; }
+	int GetWritableBones() { return m_WritableBones; }
+	void SetWritableBones(int flags) { m_WritableBones = flags; }
+	const matrix3x4_t &GetBone(int iBone) const { return m_pBones[iBone]; }
+	matrix3x4_t &GetBoneForWrite(int iBone) { return m_pBones[iBone]; }
+};
+#define ACC FIELD(CBoneAccessor_1008fd00, this, 0x6e4)
+struct AnimBones_1008fd00 : public C_BaseAnimating
+{
+	const matrix3x4_t &GetBone(int iBone) const { return FIELD(CBoneAccessor_1008fd00, this, 0x6e4).GetBone(iBone); }
+	matrix3x4_t &GetBoneForWrite(int iBone) { return FIELD(CBoneAccessor_1008fd00, this, 0x6e4).GetBoneForWrite(iBone); }
+};
+#define BONE(n) ((AnimBones_1008fd00 *)this)->GetBoneForWrite(n)
+#define PBONE(n) ((AnimBones_1008fd00 *)this)->GetBone(n)
+#define JIGGLE FIELD(CUtlVector<BoneJiggle_1008fd00>, this, 0x6f4)
+
+
+struct Anim_1008fb30 { void sub_1008fb30(); };
+
+void C_BaseAnimating::vfunc123(const Vector *pos, const Quaternion *q, const matrix3x4_t &cameraTransform, const StudioBoneMask *pBoneComputed)
+{
+	g_101e3138->EnterScope("C_BaseAnimating::BuildTransformations", 0, "Client Animation", false);
+
+	studiohdr_1008fd00 *hdr = (studiohdr_1008fd00 *)sub_1008f900(-1);
+	if (!hdr)
+	{
+		g_101e3138->ExitScope();
+		return;
+	}
+
+	int numbones = hdr->numbones;
+	if (numbones <= 0)
+	{
+		g_101e3138->ExitScope();
+		return;
+	}
+
+	matrix3x4_t bonematrix;
+	bool boneSimulated[350];
+
+	memset(boneSimulated, 0, sizeof(boneSimulated));
+	mstudiobone_1008fd00 *pbones = hdr->pBone(0);
+
+	IRagdoll_1008fd00 *pRagdoll = FIELD(IRagdoll_1008fd00 *, this, 0x6b0);
+	if (pRagdoll)
+	{
+		int oldWritableBones = ACC.GetWritableBones();
+		int oldReadableBones = ACC.GetReadableBones();
+		ACC.SetWritableBones(0xfffc);
+		ACC.SetReadableBones(0xfffc);
+		pRagdoll->RagdollBone(this, pbones, numbones, boneSimulated, (char *)this + 0x6e4);
+		ACC.SetReadableBones(oldReadableBones);
+		ACC.SetWritableBones(oldWritableBones);
+	}
+
+	C_BaseAnimating *follow = 0;
+	studiohdr_1008fd00 *fhdr = 0;
+	if (((IFollow_1008fd00 *)((char *)this + 0xc))->vfunc8() == 11)
+	{
+		follow = ((Ent_100921d0 *)this)->sub_100921d0();
+		if (follow)
+		{
+			follow->SetupBones(0, -1, 0xfffc, gpGlobals->curtime, 0);
+			fhdr = (studiohdr_1008fd00 *)follow->sub_1008f900(-1);
+		}
+	}
+
+	for (int i = 0; i < numbones; i++)
+	{
+		if (!(pBoneComputed->m_ints[i >> 5] & (1 << (i & 31))))
+			continue;
+
+		if (follow)
+		{
+			int j;
+			mstudiobone_1008fd00 *pfbones = fhdr->pBone(0);
+			for (j = 0; j < fhdr->numbones; j++)
+			{
+				if (_strcmpi(pbones[i].pszName(), pfbones[j].pszName()) == 0)
+				{
+					sub_10108430(((AnimBones_1008fd00 *)follow)->GetBone(j), BONE(i));
+					break;
+				}
+			}
+			if (j < fhdr->numbones)
+				continue;
+		}
+
+		if (boneSimulated[i])
+			continue;
+
+		if (sub_1008b180(hdr, i, (char *)this + 0x6e4))
+			continue;
+
+		sub_1010a570(q[i], bonematrix);
+		bonematrix[0][3] = pos[i].x;
+		bonematrix[1][3] = pos[i].y;
+		bonematrix[2][3] = pos[i].z;
+
+		if (pbones[i].parent == -1)
+		{
+			sub_10108a50(cameraTransform, bonematrix, BONE(i));
+		}
+		else if (!(pbones[i].flags & 2))
+		{
+			sub_10108a50(PBONE(pbones[i].parent), bonematrix, BONE(i));
+		}
+		else
+		{
+			BONE(i)[0][0] = cameraTransform[0][0] * bonematrix[0][0] + cameraTransform[0][1] * bonematrix[1][0] + cameraTransform[0][2] * bonematrix[2][0];
+			BONE(i)[0][1] = cameraTransform[0][0] * bonematrix[0][1] + cameraTransform[0][1] * bonematrix[1][1] + cameraTransform[0][2] * bonematrix[2][1];
+			BONE(i)[0][2] = cameraTransform[0][0] * bonematrix[0][2] + cameraTransform[0][1] * bonematrix[1][2] + cameraTransform[0][2] * bonematrix[2][2];
+			BONE(i)[0][3] = (PBONE(pbones[i].parent)[0][1] * bonematrix[1][3]) + PBONE(pbones[i].parent)[0][2] * bonematrix[2][3] + PBONE(pbones[i].parent)[0][0] * bonematrix[0][3] + PBONE(pbones[i].parent)[0][3];
+			BONE(i)[1][0] = cameraTransform[1][0] * bonematrix[0][0] + cameraTransform[1][1] * bonematrix[1][0] + cameraTransform[1][2] * bonematrix[2][0];
+			BONE(i)[1][1] = cameraTransform[1][0] * bonematrix[0][1] + cameraTransform[1][1] * bonematrix[1][1] + cameraTransform[1][2] * bonematrix[2][1];
+			BONE(i)[1][2] = cameraTransform[1][0] * bonematrix[0][2] + cameraTransform[1][1] * bonematrix[1][2] + cameraTransform[1][2] * bonematrix[2][2];
+			BONE(i)[1][3] = (PBONE(pbones[i].parent)[1][2] * bonematrix[2][3]) + (PBONE(pbones[i].parent)[1][0] * bonematrix[0][3] + PBONE(pbones[i].parent)[1][1] * bonematrix[1][3]) + PBONE(pbones[i].parent)[1][3];
+			BONE(i)[2][0] = cameraTransform[2][0] * bonematrix[0][0] + cameraTransform[2][1] * bonematrix[1][0] + cameraTransform[2][2] * bonematrix[2][0];
+			BONE(i)[2][1] = ((cameraTransform[2][0] * bonematrix[0][1]) + cameraTransform[2][1] * bonematrix[1][1]) + (cameraTransform[2][2] * bonematrix[2][1]);
+			BONE(i)[2][2] = ((cameraTransform[2][0] * bonematrix[0][2]) + cameraTransform[2][1] * bonematrix[1][2]) + (cameraTransform[2][2] * bonematrix[2][2]);
+			BONE(i)[2][3] = (PBONE(pbones[i].parent)[2][1] * bonematrix[1][3]) + (PBONE(pbones[i].parent)[2][0] * bonematrix[0][3]) + PBONE(pbones[i].parent)[2][2] * bonematrix[2][3] + PBONE(pbones[i].parent)[2][3];
+		}
+	}
+
+	{
+		int oldWritableBones = ACC.GetWritableBones();
+		int oldReadableBones = ACC.GetReadableBones();
+		ACC.SetWritableBones(0xfffc);
+		ACC.SetReadableBones(0xfffc);
+		for (BoneNode_1008fd00 *pNode = FIELD(BoneNode_1008fd00 *, this, 0x724); pNode; pNode = pNode->m_pNext)
+			pNode->sub_100ac880(this, (char *)this + 0x6e4);
+		ACC.SetWritableBones(oldWritableBones);
+		ACC.SetReadableBones(oldReadableBones);
+	}
+
+	if (FIELD(int, this, 0x4c) == 30)
+	{
+		C_BaseEntity *pOther = FIELD(C_BaseEntity *, this, 0x3f0);
+		if (pOther && FIELD(CBaseHandle, pOther, 0x10a0).Get())
+		{
+			C_BaseAnimating *pOtherAnim = FIELD(C_BaseAnimating *, FIELD(CBaseHandle, pOther, 0x10a0).Get(), 0x3f0);
+			if (pOtherAnim && (C_BaseEntity *)FIELD(CBaseHandle, pOtherAnim, 0x10a0).Get() == pOther && FIELD(int, pOtherAnim, 0x4c) == 31)
+			{
+				float flDelta = engine->Time(0) - FIELD(float, pOther, 0x10a4);
+				float t = flDelta * 0.5;
+				if (t > 0.9999f)
+					t = 0.9999f;
+				else if (t < 0.0001f)
+					t = 0.0001f;
+
+				pOtherAnim->SetupBones(0, 0, 0xfffc, gpGlobals->curtime, 0);
+
+				BlendRec_1008fd00 recsThis[350];
+				BlendRec_1008fd00 recsOther[350];
+				sub_100907f0((char *)this + 0x728, FIELD(studiohdr_1008fd00 *, this, 0x6ac), recsThis);
+				sub_100907f0((char *)pOtherAnim + 0x728, FIELD(studiohdr_1008fd00 *, pOtherAnim, 0x6ac), recsOther);
+
+				for (int j = 0; j < FIELD(studiohdr_1008fd00 *, pOtherAnim, 0x6ac)->numbones; j++)
+				{
+					recsOther[j].m_iOther = -1;
+					recsOther[j].m_flWeight = t;
+				}
+
+				for (int k = 0; k < FIELD(studiohdr_1008fd00 *, this, 0x6ac)->numbones; k++)
+				{
+					studiohdr_1008fd00 *pHdr = FIELD(studiohdr_1008fd00 *, this, 0x6ac);
+					mstudiobone_1008fd00 *pBone = pHdr->pBone(k);
+					int idx = sub_10090790(pBone->pszName(), FIELD(studiohdr_1008fd00 *, pOtherAnim, 0x6ac));
+					if (idx < 0)
+					{
+						recsThis[k].m_iOther = -1;
+						recsThis[k].m_flWeight = 1.0f - t;
+					}
+					else
+					{
+						recsThis[k].m_iOther = idx;
+						recsOther[idx].m_iOther = k;
+						if (recsThis[k].m_flSize > 0.0f && recsOther[idx].m_flSize > 0.0f)
+						{
+							recsThis[k].m_flWeight = (recsOther[idx].m_flSize / recsThis[k].m_flSize - 1.0f) * t + 1.0f;
+							recsOther[idx].m_flWeight = (recsThis[k].m_flSize / recsOther[idx].m_flSize - 1.0f) * (1.0f - t) + 1.0f;
+						}
+						else
+						{
+							recsOther[idx].m_flWeight = recsThis[k].m_flWeight = 1.0f;
+						}
+					}
+				}
+
+				sub_10090950((char *)this + 0x6e4, FIELD(studiohdr_1008fd00 *, this, 0x6ac), t, recsThis, recsOther);
+				sub_10090950((char *)pOtherAnim + 0x6e4, FIELD(studiohdr_1008fd00 *, pOtherAnim, 0x6ac), 1.0f - t, recsOther, recsThis);
+			}
+		}
+	}
+	else if (FIELD(int, this, 0x4c) == 29)
+	{
+		if (JIGGLE.Count() != FIELD(studiohdr_1008fd00 *, this, 0x6ac)->numbones)
+			((Anim_1008fb30 *)this)->sub_1008fb30();
+
+		float flTime = engine->Time(0) - FIELD(float, this, 0x64c);
+		if (JIGGLE.Count() == FIELD(studiohdr_1008fd00 *, this, 0x6ac)->numbones)
+		{
+			int oldWritableBones = ACC.GetWritableBones();
+			int oldReadableBones = ACC.GetReadableBones();
+			ACC.SetWritableBones(0xfffc);
+			ACC.SetReadableBones(0xfffc);
+			for (int b = 0; b < numbones; b++)
+			{
+				BoneJiggle_1008fd00 *pJiggle = &JIGGLE[b];
+				float s = (float)sin(flTime * pJiggle->m_flFreq);
+				if (!(s > 0.0f))
+					s = 0.0f;
+				matrix3x4_t m;
+				sub_10109420(m);
+				for (int r = 0; r < 3; r++)
+					for (int c = 0; c < 4; c++)
+						m[r][c] += (pJiggle->m_Matrix[r][c] - m[r][c]) * s;
+				sub_10108a50(PBONE(b), m, BONE(b));
+			}
+			ACC.SetWritableBones(oldWritableBones);
+			ACC.SetReadableBones(oldReadableBones);
+		}
+	}
+
+	VProfExitScope_1008fd00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10090b60 size=0x3
 #include "C_BaseAnimating.h"
 void C_BaseAnimating::vfunc124(int a0, int a1)

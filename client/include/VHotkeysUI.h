@@ -15,6 +15,8 @@ public:
 	void sub_10183280(HotkeyRow_10183280 *row, int y, const char *title, int unused, int index, bool bLeft);
 	void sub_10183aa0();
 	void sub_10183a20();
+	void sub_10182750();
+	void sub_10183e90();
 	char m_pad0000[0x1c88 - 0x170 - sizeof(CHudElement)];
 	vgui2::Label m_Label;
 	VHotkeysUI(int a);

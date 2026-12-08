@@ -64,3 +64,10 @@ void *ParticleSphereProxy::sub_10115470(unsigned int flags)
 	return this;
 }
 // END FUNCTION
+
+// FUNCTION: 0x101154a0 size=0x1c
+#include "ParticleSphereProxy.h"
+ParticleSphereProxy::~ParticleSphereProxy()
+{
+}
+// END FUNCTION

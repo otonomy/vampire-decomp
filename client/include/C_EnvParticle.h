@@ -22,6 +22,7 @@ public:
 	void sub_100b0460();
 	void sub_100b02c0();
 	void sub_100af810();
+	int sub_100af710(short *remap, int bodypart, int model, void *pMesh, int vertex);
 	virtual ~C_EnvParticle();
 	virtual void PostDataUpdate(int updateType);
 public:	// vtable-slot layer (2026-11-22), from the game's vtables

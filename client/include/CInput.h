@@ -46,7 +46,13 @@ public:
     int m_unke0; int m_unke4; int m_unke8; int m_unkec; int m_unkf0; int m_unkf4; int m_unkf8;
     float m_f0fc;
     float m_f100;
-    int m_unk104[(0x138 - 0x104) / 4];
+    int m_unk104;
+    float m_f108;	// 0x108: camera blend (sub_100fdfa0 eases m_vec164 / m_ang170 with it)
+    Vector m_vec10c;	// 0x10c: vehicle eye offset
+    Vector m_vec118;	// 0x118: lerp from (pitch, yaw offset, distance scale)
+    Vector m_vec124;	// 0x124: lerp to
+    float m_f130;	// 0x130: time of the last update
+    float m_f134;	// 0x134: lerp t
     float m_f138;
     float m_f13c;	// 0x13c: camera path start time (engine->Time() - m_f13c)
     float m_f140;	// 0x140: camera path base yaw
@@ -88,6 +94,7 @@ public:
     void sub_100fcca0(class Vector *pOut, int);
     void sub_100fd350(class Vector *pOrigin, class QAngle *pAngles, class Vector *pOut);
     void sub_100fdfa0(class Vector *pOrigin);
+    void sub_100fdd80(const Vector *pCenter, float yaw, float len, float a, bool b);	// 0x100fdd80
     void sub_100fe7f0();
     // vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CInput adds to its base's vtable: 0-56, vfuncK at slot K

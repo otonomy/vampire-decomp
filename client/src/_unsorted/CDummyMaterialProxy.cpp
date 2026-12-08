@@ -35,7 +35,6 @@ CDummyMaterialProxy *pcd_emit_100e1930(const CDummyMaterialProxy &other) { retur
 // END FUNCTION
 
 // FUNCTION: 0x100e1950 size=0x21
-#define PCDECOMP_CTEXTCONSOLE_PROXY
 #include "CDummyMaterialProxy.h"
 extern "C++" __declspec(dllimport) void DevMsg(int, const char *, ...);
 CDummyMaterialProxy::~CDummyMaterialProxy()

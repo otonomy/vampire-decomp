@@ -13,6 +13,7 @@ public:
 	virtual ~C_BaseViewModel();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_BaseViewModel's own function
+	virtual int DrawModel(int flags, int a1);	// IClientRenderable slot 9 (0x100aba00)
 	virtual int vfunc15();
 	virtual int vfunc16();
 	virtual int vfunc17();

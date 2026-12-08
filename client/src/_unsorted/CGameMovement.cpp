@@ -747,6 +747,173 @@ void CGameMovement::vfunc12()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ea670 size=0x3fd
+#include "CGameMovement.h"
+#include "CGameMovementViews.h"
+#include "CGameTrace.h"
+#include "Ray_t.h"
+#include "CVProfile.h"
+#include "CUnknown100290c0.h"
+#include "CUnknown10739d08.h"
+#include "CBaseEntityList.h"
+#include "CGlobalVarsBase.h"
+#include "ConVar.h"
+#include "engineclient.h"
+
+extern "C" __declspec(dllimport) CVProfile g_VProfCurrentProfile;
+extern CUnknown10739d08 g_105e8120;
+extern ConVar g_104df938;
+extern ConVar g_104dfa10;
+
+struct CUnknown1004b5c0
+{
+    void *m_vt;
+    int m_a;
+    int m_b;
+    void *sub_1004b5c0(int, int);
+};
+
+struct CGMEntSubView
+{
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual unsigned int vfunc7();
+    virtual int vfunc8();
+};
+
+#define CGV(n) virtual void c##n();
+#define CGV10(p) CGV(p##0) CGV(p##1) CGV(p##2) CGV(p##3) CGV(p##4) CGV(p##5) CGV(p##6) CGV(p##7) CGV(p##8) CGV(p##9)
+struct CGMEntView
+{
+    CGV10(0) CGV10(1) CGV10(2) CGV10(3) CGV10(4) CGV10(5) CGV10(6) CGV10(7) CGV10(8) CGV10(9)
+    CGV(100) CGV(101) CGV(102) CGV(103)
+    virtual C_BaseEntity *GetGroundEntity();	// slot 104
+    int m_unk4;
+    int m_unk8;
+    CGMEntSubView m_sub;	// 0x0c
+};
+#define PLAYERV ((CGMEntView *)m_pMove)
+#define PL(type, off) (*(type *)((char *)m_pMove + (off)))
+#define MV ((CMovePlayerView *)m_pPlayer)
+
+static inline void VProfExitScopeInl(CVProfile *p)
+{
+    if (!p->m_fAtRoot || p->m_nPause != 0)
+    {
+        if (p->m_pCurNode->ExitScope())
+            p->m_pCurNode = p->m_pCurNode->m_pParent;
+        p->m_fAtRoot = (p->m_pCurNode == p->m_pRoot);
+    }
+}
+
+void CGameMovement::vfunc17()
+{
+    if (PL(char, 0x160d))
+        return;
+    if (PL(unsigned char, 0x16f4) & 8)
+        return;
+
+    if (PL(int, 0x1884) == 0)
+    {
+        if (PL(float, 0x199c) != 0.0f)
+        {
+            PL(float, 0x199c) -= gpGlobals->frametime;
+            if (PL(float, 0x199c) < 0.0f)
+                PL(float, 0x199c) = 0.0f;
+            return;
+        }
+
+        if (PL(int, 0x90) >= 2 && PLAYERV->GetGroundEntity() == 0)
+        {
+            sub_100ec660(0);
+            MV->m_n00c0 = 3;
+            int t = PL(int, 0x94);
+            if (t == 0x20)
+                MV->m_vecVelocity[2] = m_fieldA8;
+            else if (t == 0x10)
+                MV->m_vecVelocity[2] = m_fieldA8 * 0.8;
+
+            if (PL(float, 0x1998) <= 0.0f)
+            {
+                PL(float, 0x1998) = 1000.0f;
+                sub_100ea590();
+            }
+            return;
+        }
+
+        float startz = MV->m_vecVelocity[2];
+        void *ground = PLAYERV->GetGroundEntity();
+        if (!ground)
+        {
+            char *p = (char *)m_pPlayer;
+            unsigned int fl = *(unsigned int *)(p + 0x28);
+            if (fl & 2)
+            {
+                if (gpGlobals->curtime - *(float *)(p + 0xb8) <= *(float *)(p + 0xb4))
+                    *(float *)(p + 0x48) = m_fieldA8;
+            }
+            else
+            {
+                *(unsigned int *)(p + 0x28) = fl | 2;
+            }
+        }
+
+        if (MV->m_n0028 & 2)
+            return;
+
+        sub_100ec660(0);
+        slot16(m_pSurface9c, 0.5f, 1);
+
+        float flGroundFactor = 1.0f;
+        if (m_pSurface9c)
+            flGroundFactor = *(float *)((char *)m_pSurface9c + 0x6c);
+
+        MV->m_vecVelocity[2] += g_105e8120.sub_1014cfb0() * flGroundFactor;
+        m_fieldA8 = MV->m_vecVelocity[2];
+
+        if (g_104df938.GetInt())
+        {
+            const Vector &origin = MV->m_vecOrigin;
+            Ray_t ray;
+            {
+                Vector start = origin;
+                {
+                    Vector end;
+                    end = origin;
+                    end[2] += g_104dfa10.GetFloat();
+                    g_VProfCurrentProfile.EnterScope("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
+                    ray.sub_100e91e0(start, (const float *)&end, sub_100e6ef0(), (const float *)sub_100e6f20(), (char)((PLAYERV->m_sub.vfunc7() >> 6) & 1), 0);
+                }
+                {
+                    CUnknown1004b5c0 filter;
+                    filter.sub_1004b5c0(((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&MV->m_hRef), 6);
+                    CGameTrace trace;
+                    enginetrace->vfunc4((int)&ray, 0x201400b, &filter, (int)&trace);
+                    VProfExitScopeInl(&g_VProfCurrentProfile);
+                    MV->m_vecOrigin[2] = g_104dfa10.GetFloat() * trace.m_fraction * 0.99 + start[2];
+                }
+            }
+        }
+
+        MV->m_flB8 = gpGlobals->curtime;
+
+        if (MV->m_vecVelocity.Length2D() > 10.0f)
+            MV->m_n00c0 = 1;
+        else
+            MV->m_n00c0 = 3;
+
+        MV->m_vec80[2] += MV->m_vecVelocity[2] - startz;
+        MV->m_fl007C += 0.1f;
+    }
+    MV->m_n0028 |= 2;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100eaa70 size=0x77
 #include "CGameMovement.h"
 

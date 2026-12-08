@@ -26,6 +26,32 @@ CBaseStaticModel::~CBaseStaticModel()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100dfe80 size=0x81
+#include "CBaseStaticModel.h"
+#include "engineclient.h"
+struct matrix3x4_100dfe80 { float m[3][4]; };
+void sub_101094b0(const Vector &angles, const Vector &origin, matrix3x4_100dfe80 &matrix);	// AngleMatrix
+void sub_1010b210(const matrix3x4_100dfe80 &matrix, const Vector &mins, const Vector &maxs, Vector &outMins, Vector &outMaxs);	// TransformAABB
+// box given as a Vector[2] (mins, maxs): in-place capable overload of TransformAABB
+inline void TransformAABB(const matrix3x4_100dfe80 &matrix, const Vector *pBoxIn, Vector *pBoxOut)
+{
+	sub_1010b210(matrix, pBoxIn[0], pBoxIn[1], pBoxOut[0], pBoxOut[1]);
+}
+// CBaseStaticModel::Init (2003 SDK detailobjectsystem.cpp) + VtMB's world-space bounds
+bool CBaseStaticModel::vfunc9(int index, const Vector &org, const Vector &angles, int model)
+{
+	m_vecOrigin = org;
+	*(Vector *)&m_unk14 = angles;
+	m_unk38 = model;
+	m_unk3e = 0xff;
+	modelinfo->vfunc3(model, (float *)&m_vecMins, (float *)&m_vecMaxs);
+	matrix3x4_100dfe80 transform;
+	sub_101094b0(angles, org, transform);
+	TransformAABB(transform, &m_vecMins, &m_vecMins);
+	return true;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100dff30 size=0x23
 #include "engineclient.h"
 #include "CBaseStaticModel.h"

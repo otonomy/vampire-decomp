@@ -63,13 +63,21 @@ int *V0570::sub_100e0570(unsigned int h) { El0570 *e = &arr[h & 0xffff]; return 
 // TARGET: CDetailObjectSystem::vfunc11
 char *CDetailObjectSystem::vfunc11(unsigned int i)
 {
-	return (char *)m_data.m_unk1c + (i & 0xffff) * 80 + 0x20;
+	return (char *)&m_DetailObjects[i] + 0x20;
 }
 // END FUNCTION
 
 // FUNCTION: 0x100e05c0 size=0x1e
 #include "CDetailObjectSystem.h"
 CDetailObjectSystem::CDetailObjectSystem() {}
+// END FUNCTION
+
+// FUNCTION: 0x100e05e0 size=0x117
+#include "CDetailObjectSystem.h"
+
+CDetailObjectSystem::~CDetailObjectSystem()
+{
+}
 // END FUNCTION
 
 // FUNCTION: 0x100e0700 size=0x158
@@ -130,31 +138,13 @@ void CDetailObjectSystem::vfunc2()
 
 // FUNCTION: 0x100e0860 size=0x86
 #include "CDetailObjectSystem.h"
-struct DetailElem { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual ~DetailElem(); int m_unk[18]; };
-struct DetailNode { DetailElem m_Element; unsigned short m_Previous; unsigned short m_Next; };
-struct DetailMem { DetailNode *m_pMemory; DetailNode &operator[](int i) { return m_pMemory[i]; } };
 
-void CDetailObjectSystem::vfunc4()
+// TARGET: CDetailObjectSystem::vfunc4
+void CDetailObjectSystem::vfunc4()	// LevelShutdownPreEntity (the 2003 tree's, without the UnloadModel loop)
 {
-	DetailMem &mem = *(DetailMem *)&m_data.m_unk1c;
-	if (m_data.m_w30 != 0)
-	{
-		unsigned short prev = 0xffff;
-		for (int i = (int)m_data.m_w30; --i >= 0; )
-		{
-			if ((unsigned short)i < m_data.m_w30 && (mem[(unsigned short)i].m_Previous != (unsigned short)i || mem[(unsigned short)i].m_Next == (unsigned short)i))
-				(&mem[(unsigned short)i].m_Element)->~DetailElem();
-			mem[(unsigned short)i].m_Next = prev;
-			mem[(unsigned short)i].m_Previous = (unsigned short)i;
-			prev = (unsigned short)i;
-		}
-		m_data.m_w2c = 0;
-		m_data.m_w28 = 0xffff;
-		m_data.m_w2a = 0xffff;
-		m_data.m_w2e = 0;
-	}
-	m_data.m_unk14 = 0;
-	m_data.m_unk44 = 0;
+	m_DetailObjects.RemoveAll();
+	m_DetailObjectDict.RemoveAll();
+	m_DetailLighting.RemoveAll();
 }
 // END FUNCTION
 
@@ -191,10 +181,10 @@ void CDetailObjectSystem::vfunc10()
 {
 	if (!g_105f99d8->ShouldDrawDetailObjects() || g_10619018.GetInt() == 0)
 		return;
-	for (int i = m_data.m_unk14; --i >= 0; )
+	for (int i = m_DetailObjectDict.Size(); --i >= 0; )
 	{
-		if (g_104a57f8->ModelHasMaterialProxy(((void **)m_data.m_unk8)[i]))
-			g_104a57f8->RecomputeTranslucency(((void **)m_data.m_unk8)[i]);
+		if (g_104a57f8->ModelHasMaterialProxy(m_DetailObjectDict[i].m_pModel))
+			g_104a57f8->RecomputeTranslucency(m_DetailObjectDict[i].m_pModel);
 	}
 	StatV *stat = sub_100ad7a0();
 	if (stat->m_pTimer)

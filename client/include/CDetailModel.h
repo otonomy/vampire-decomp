@@ -17,4 +17,5 @@ public:
 	CDetailModel();
 	unsigned char m_LightStyleCount;	// 0x40
 	colorRGBExp32 m_Color;	// 0x41 (r, g, b, exponent at 0x44)
+	unsigned int m_LightStyle;	// 0x48 (the SDK's first light style index; sizeof(CDetailModel) = 0x4c, list node 0x50)
 };

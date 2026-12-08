@@ -6,10 +6,11 @@ class CSpriteRendererSub
 {
 public:
 	CSpriteRendererSub();
-	int m_unk0;
-	int m_unk4;
-	int m_unk8;
-	int m_unkc;
-	int m_unk10;
-	int m_unk14;
+	float m_flBrightness;	// 0x00: GlowBlend eases it towards the visible brightness
+	float m_flTime;	// 0x04: time of the last blend
+	float m_flVisible;	// 0x08: visible fraction (pixels rendered / area)
+	int m_nFrame;	// 0x0c: frame of the last occlusion query
+	float m_flArea;	// 0x10: the query's screen area (1.0f from the constructor)
+	unsigned short m_hQuery;	// 0x14: occlusion query handle (0xffff = none)
+	unsigned short m_pad16;
 };

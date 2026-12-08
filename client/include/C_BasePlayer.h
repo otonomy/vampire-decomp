@@ -67,7 +67,11 @@ public:
 	char m_pad16a0[0x16b0 - 0x16a0];
 	int m_unk16b0;
 	int m_n16b4;
-	char m_pad16b8[0x16ec - 0x16b8];
+	char m_pad16b8[0x16c8 - 0x16b8];
+	int m_n16c8;	// 0x16c8: the player's +0x16c8: vehicle entity index (CInput::sub_100fdfa0)
+	char m_pad16cc[0x16dc - 0x16cc];
+	int m_n16dc;
+	char m_pad16e0[0x16ec - 0x16e0];
 	int m_h16ec;	// entity index of the area icon's target (CClientEntityList::sub_100d0cf0)
 	char m_pad16f0[0x17f8 - 0x16f0];
 	audioparams_t m_audio;	// 0x1a0
@@ -124,6 +128,7 @@ public:
 	C_BaseEntity *sub_100a7890();
 	void sub_100a5fc0();
 	void *sub_100a9000(int nSlot);
+	void sub_100aa4a0(void *);
 	void sub_100a6450();	// sound / stat tick: two convar overrides (else +0x17a0 / +0x179c) for engine sound slots 9 / 8 on a static local player filter, slot 13 with +0x16f0, then eases +0x1648 towards 1 - level(stat list 3) * 0.07
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with C_BasePlayer's own function
@@ -192,7 +197,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual C_BaseCombatWeapon *vfunc193();
 	virtual C_BaseEntity *vfunc194(const char *pName);
 	virtual char * vfunc195();
-	virtual int vfunc196(int, int, int);
+	virtual void vfunc196(QAngle angles);	// slot 196: local view angles (+0x1888)
 	float m_fl1438[17];	// 0x1438: per stat id, the time the discipline cooldown started
 	float m_fl147c[17];	// 0x147c: per stat id, the cooldown duration
 	char m_pad14c0[0x14d0 - 0x14c0];
@@ -207,7 +212,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_unk14ec;
 	int m_a14f0[0x3c];	// 0x14f0..0x15e0, cleared by the constructor
 	bool m_b15e0;	// discipline id 8 drawn at half alpha when false
-	char m_pad15e1[0x15f0 - 0x15e1];
+	char m_pad15e1[0x15e8 - 0x15e1];
+	int m_n15e8;
+	int m_n15ec;
 	float m_fl15f0;
 	unsigned char m_c15f4;
 	char m_c15f5;
@@ -220,19 +227,25 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	float m_fl1608;
 	char m_pad160c[0x1614 - 0x160c];
 	CPlayerPair1614 m_a1614[2];
-	char m_pad1624[0x162c - 0x1624];
+	int m_n1624;
+	int m_n1628;
 	int m_unk162c;
 	int m_unk1630;
 	float m_fl1634;
-	char m_pad1638[0x1640 - 0x1638];
+	int m_n1638;
+	char m_pad163c[0x1640 - 0x163c];
 	CBaseHandle m_h1640;
-	char m_pad1644[0x1658 - 0x1644];
+	char m_pad1644[0x1648 - 0x1644];
+	float m_fl1648;
+	char m_pad164c[0x1658 - 0x164c];
 	CPlayerLocalData m_Local;	// 0x1658
 	Vector m_vec1834;
 	Vector m_vec1840;
 	Vector m_vec184c;
 	Vector m_vec1858;
-	char m_pad1864[0x19c4 - 0x1864];
+	char m_pad1864[0x18c8 - 0x1864];
+	int m_n18c8;
+	char m_pad18cc[0x19c4 - 0x18cc];
 	CBaseHandle m_h19c4;
 	char m_pad19c8[0x19d0 - 0x19c8];
 	CBaseHandle m_h19d0;

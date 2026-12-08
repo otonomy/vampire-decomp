@@ -6,7 +6,7 @@
 class IPredictionSystem
 {
 public:
-	virtual ~IPredictionSystem();
+	virtual ~IPredictionSystem() {}
 	int m_pNextSystem;
 	char m_bSuppressEvent;
 	int m_pSuppressHost;

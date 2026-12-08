@@ -252,6 +252,28 @@ void CSignUI::vfunc98()
 */
 // END FUNCTION
 
+// FUNCTION: 0x10061260 size=0x25
+#include "CSignUI.h"
+
+extern char g_103eee48;
+extern int g_103eee44;
+
+// CSignUI's override of IManagedHudElement slot 5 (secondary vtable at +0x170)
+void CSignUI::vfunc5_hud(bool on)
+{
+	g_103eee48 = on;
+	if (on)
+	{
+		*(float *)&m_unk17c = 255.0f;
+	}
+	else
+	{
+		g_103eee44 = 0;
+		m_unk17c = 0;
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100612a0 size=0xca
 #include "CSignUI.h"
 #include "engineclient.h"

@@ -1,5 +1,6 @@
 // CUtlLinkedList240: a CUtlLinkedList<T, unsigned short> whose nodes are 0xf0 bytes (0xec of data, previous, next).
 #pragma once
+#include "utlmemory.h"
 
 struct CUtlLinkedList240Node
 {
@@ -67,6 +68,36 @@ public:
 		m_Head = InvalidIndex();
 		m_Tail = InvalidIndex();
 		m_ElementCount = 0;
+	}
+	bool sub_100d88c0(unsigned short i);	// IsValidIndex, out of line (0x100d88c0)
+	// the SDK's ~CUtlLinkedList: RemoveAll (IsValidIndex out of line here), then the memory's Purge
+	~CUtlLinkedList240()
+	{
+		if (m_TotalElements != 0)
+		{
+			unsigned short prev = InvalidIndex();
+			for (int i = (int)m_TotalElements; --i >= 0; )
+			{
+				if (sub_100d88c0((unsigned short)i))
+					Destruct(&InternalElement((unsigned short)i));
+				InternalElement((unsigned short)i).m_Next = prev;
+				InternalElement((unsigned short)i).m_Previous = (unsigned short)i;
+				prev = (unsigned short)i;
+			}
+			m_FirstFree = 0;
+			m_Head = InvalidIndex();
+			m_Tail = InvalidIndex();
+			m_ElementCount = 0;
+		}
+		if (m_growSize != -1)
+		{
+			if (m_pMemory)
+			{
+				Plat_Free(m_pMemory);
+				m_pMemory = 0;
+			}
+			m_allocationCount = 0;
+		}
 	}
 	void Remove(unsigned short elem)
 	{

@@ -79,6 +79,8 @@ public:
 	int sub_10095990(int a, int b, int *p);
 	virtual ~C_BaseAnimating();
 	virtual void DoAnimationEvents();	// IClientRenderable slot 17
+	virtual int DrawModel(int flags, int a1);	// IClientRenderable slot 9 (0x10092540)
+	int GetSequence() { return *(int *)((char *)this + 0x55c); }	// m_nSequence (private in the SDK, read through GetSequence)
 	virtual int Renderable_vfunc10(int flags, int a1);	// IClientRenderable slot 10: InternalDrawModel-like (modelrender DrawModel between two ForcedMaterialOverride calls)
 	virtual bool SetupBones(matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime, int a4);	// IClientRenderable slot 15
 	bool sub_100923a0();	// IsBoneAccessAllowed
