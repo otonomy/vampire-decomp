@@ -50,6 +50,7 @@ int C_BaseGrenade::vfunc153(int a0)
 // END FUNCTION
 
 // FUNCTION: 0x1007e720 size=0x23e
+// FUNCTION: 0x1007e720 size=0x23e
 #include "C_BaseGrenade.h"
 #include "C_RecipientFilter.h"
 #include "CGameTrace.h"
@@ -116,7 +117,7 @@ static inline void UTIL_TraceLine( const Vector& vecAbsStart, const Vector& vecA
 	CTraceFilterSimple traceFilter;
 	traceFilter.sub_1004b5c0( ignore, collisionGroup );
 	enginetrace->vfunc4( (int)&ray, mask, &traceFilter, (int)ptr );
-	if ( g_103edd98.sub_10005de0() )
+	if ( g_103edd98.GetInt() )
 		sub_101659b0( *(Vector *)ptr->m_startpos, *(Vector *)ptr->m_endpos, 255, 0, 0, true, -1.0f );
 }
 
@@ -136,6 +137,7 @@ void C_BaseGrenade::vfunc150()
 	CPASAttenuationFilter filter( ((SEnt_1007e720 *)this)->vfunc9() );
 	enginesound->EmitSound( filter, ((SNet_1007e720 *)((char *)this + 8))->entindex(), 1, "common/null.wav", 1.0f, 0x3f4ccccd, 0, 100, 0, 0, 1, 0 );
 }
+// END FUNCTION
 // END FUNCTION
 
 // FUNCTION: 0x1007eec0 size=0xe9

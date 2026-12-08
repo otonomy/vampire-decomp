@@ -614,6 +614,158 @@ int vgui2::Menu::vfunc126(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101bfa60 size=0x177
+#include "vgui2__Menu.h"
+#include "vgui2__MenuItem.h"
+
+// vgui's Dar<MenuItem *> m_MenuItems at +0x64 (2003 public/vgui/Dar.h text)
+template<class ELEMTYPE> class Dar_101bfa60
+{
+public:
+	int GetCount()
+	{
+		return _count;
+	}
+	ELEMTYPE operator[](int index)
+	{
+		if((index<0)||(index>=_count))
+		{
+			return 0;
+		}
+		return _data[index];
+	}
+	int       _count;
+	int       _capacity;
+	ELEMTYPE *_data;
+};
+
+// Panel::IsVisible (slot 22) with its real bool return
+struct PanelV_101bfa60
+{
+	virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+	virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+	virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+	virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+	virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+	virtual void f20(); virtual void f21();
+	virtual bool IsVisible();
+};
+
+// Menu members (view): +0x58 m_iFixedWidth, +0x60 m_iNumVisibleLines, +0x64 m_MenuItems,
+// +0x70 m_pScroller, +0x74 _sizedForScrollBar, +0x78 _menuWide, +0x88 m_iCheckImageWidth
+struct MenuFields_101bfa60 {
+	char m_pad[0x58];
+	int m_iFixedWidth;
+	int m_i5c;
+	int m_iNumVisibleLines;
+	Dar_101bfa60<vgui2::MenuItem *> m_MenuItems;
+	PanelV_101bfa60 *m_pScroller;
+	bool _sizedForScrollBar;
+	char m_pad75[3];
+	int _menuWide;
+	char m_pad7c[0x88 - 0x7c];
+	int m_iCheckImageWidth;
+	void sub_101bfbe0();	// CalculateWidth
+};
+
+// TARGET: vgui2::Menu::vfunc101
+void vgui2::Menu::vfunc101()	// PerformLayout
+{
+	MenuFields_101bfa60 *f = (MenuFields_101bfa60 *)this;
+	// if we have a scroll bar
+	if (f->m_MenuItems.GetCount() > f->m_iNumVisibleLines)
+	{
+		// add it to the display
+		vfunc133();	// AddScrollBar
+		vfunc137();	// MakeItemsVisibleInScrollRange
+	}
+	else
+	{
+		vfunc134();	// RemoveScrollBar
+	}
+
+	// get the appropriate menu border
+	vfunc136();	// LayoutMenuBorder
+
+	// make sure we factor in insets
+	int ileft, iright, itop, ibottom;
+	vfunc8((int)&ileft, (int)&iright, (int)&itop, (int)&ibottom);	// GetInset
+
+	// add up the size of all the child panels
+	// move the child panels to the correct place in the menu
+	int menuTall = 0;
+	int i;
+	for ( i = 0 ; i < f->m_MenuItems.GetCount() ; i++ )
+	{
+		vgui2::MenuItem *child = f->m_MenuItems[i];
+		if ( child && ((PanelV_101bfa60 *)child)->IsVisible() )
+		{
+			// take into account inset
+			child->sub_101a9890(0, menuTall);	// SetPos
+
+			// this will make all the menuitems line up in a column with space for the checks to the left.
+			if ( ( !child->sub_101c74f0() ) && ( f->m_iCheckImageWidth > 0 ) )	// IsCheckable
+			{
+				// Non checkable items have to move over
+				child->vfunc112(f->m_iCheckImageWidth, 0);	// SetTextInset
+			}
+			else if ( child->sub_101c74f0() )
+			{
+				child->vfunc112(0, 0);
+			}
+			menuTall += 22;
+		}
+	}
+
+	if (!f->m_iFixedWidth)
+	{
+		f->sub_101bfbe0();	// CalculateWidth
+	}
+	else if (f->m_iFixedWidth)
+	{
+		f->_menuWide = f->m_iFixedWidth;
+
+		// fixed width menus include the scroll bar in their width.
+		if (f->_sizedForScrollBar)
+		{
+			f->_menuWide -= 18;
+		}
+	}
+
+	sub_101bfe20();	// SizeMenuItems
+
+	int extraWidth = 0;
+	if (f->_sizedForScrollBar)
+	{
+		extraWidth = 18;
+	}
+
+	// set the new size of the menu
+	sub_101a98f0(f->_menuWide + extraWidth, menuTall + itop + ibottom);	// SetSize
+
+	// move the menu to the correct position if it is a cascading menu.
+	vgui2::Panel *check = (vgui2::Panel *)vfunc31();	// GetParent
+
+	if ( check )
+	{
+		// move the menu to the correct position if it is a cascading menu.
+		vgui2::MenuItem *parent = dynamic_cast<vgui2::MenuItem *>( check );
+		if (parent)
+		{
+			sub_101bfd10();	// PositionCascadingMenu
+		}
+	}
+
+	// set up scroll bar as appropriate
+	if (f->m_pScroller->IsVisible())
+	{
+		sub_101bfc60();	// LayoutScrollBar
+	}
+
+	vfunc6();	// Repaint
+}
+// END FUNCTION
+
 // FUNCTION: 0x101bfea0 size=0xab
 #include "vgui2__Menu.h"
 #include "vgui2__Slider.h"

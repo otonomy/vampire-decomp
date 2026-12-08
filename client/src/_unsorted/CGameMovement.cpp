@@ -818,98 +818,100 @@ void CGameMovement::vfunc17()
     if (PL(unsigned char, 0x16f4) & 8)
         return;
 
-    if (PL(int, 0x1884) == 0)
+    if (PL(int, 0x1884))
     {
-        if (PL(float, 0x199c) != 0.0f)
-        {
-            PL(float, 0x199c) -= gpGlobals->frametime;
-            if (PL(float, 0x199c) < 0.0f)
-                PL(float, 0x199c) = 0.0f;
-            return;
-        }
-
-        if (PL(int, 0x90) >= 2 && PLAYERV->GetGroundEntity() == 0)
-        {
-            sub_100ec660(0);
-            MV->m_n00c0 = 3;
-            int t = PL(int, 0x94);
-            if (t == 0x20)
-                MV->m_vecVelocity[2] = m_fieldA8;
-            else if (t == 0x10)
-                MV->m_vecVelocity[2] = m_fieldA8 * 0.8;
-
-            if (PL(float, 0x1998) <= 0.0f)
-            {
-                PL(float, 0x1998) = 1000.0f;
-                sub_100ea590();
-            }
-            return;
-        }
-
-        float startz = MV->m_vecVelocity[2];
-        void *ground = PLAYERV->GetGroundEntity();
-        if (!ground)
-        {
-            char *p = (char *)m_pPlayer;
-            unsigned int fl = *(unsigned int *)(p + 0x28);
-            if (fl & 2)
-            {
-                if (gpGlobals->curtime - *(float *)(p + 0xb8) <= *(float *)(p + 0xb4))
-                    *(float *)(p + 0x48) = m_fieldA8;
-            }
-            else
-            {
-                *(unsigned int *)(p + 0x28) = fl | 2;
-            }
-        }
-
-        if (MV->m_n0028 & 2)
-            return;
-
-        sub_100ec660(0);
-        slot16(m_pSurface9c, 0.5f, 1);
-
-        float flGroundFactor = 1.0f;
-        if (m_pSurface9c)
-            flGroundFactor = *(float *)((char *)m_pSurface9c + 0x6c);
-
-        MV->m_vecVelocity[2] += g_105e8120.sub_1014cfb0() * flGroundFactor;
-        m_fieldA8 = MV->m_vecVelocity[2];
-
-        if (g_104df938.GetInt())
-        {
-            const Vector &origin = MV->m_vecOrigin;
-            Ray_t ray;
-            {
-                Vector start = origin;
-                {
-                    Vector end;
-                    end = origin;
-                    end[2] += g_104dfa10.GetFloat();
-                    g_VProfCurrentProfile.EnterScope("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
-                    ray.sub_100e91e0(start, (const float *)&end, sub_100e6ef0(), (const float *)sub_100e6f20(), (char)((PLAYERV->m_sub.vfunc7() >> 6) & 1), 0);
-                }
-                {
-                    CUnknown1004b5c0 filter;
-                    filter.sub_1004b5c0(((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&MV->m_hRef), 6);
-                    CGameTrace trace;
-                    enginetrace->vfunc4((int)&ray, 0x201400b, &filter, (int)&trace);
-                    VProfExitScopeInl(&g_VProfCurrentProfile);
-                    MV->m_vecOrigin[2] = g_104dfa10.GetFloat() * trace.m_fraction * 0.99 + start[2];
-                }
-            }
-        }
-
-        MV->m_flB8 = gpGlobals->curtime;
-
-        if (MV->m_vecVelocity.Length2D() > 10.0f)
-            MV->m_n00c0 = 1;
-        else
-            MV->m_n00c0 = 3;
-
-        MV->m_vec80[2] += MV->m_vecVelocity[2] - startz;
-        MV->m_fl007C += 0.1f;
+        MV->m_n0028 |= 2;
+        return;
     }
+
+    if (PL(float, 0x199c) != 0.0f)
+    {
+        PL(float, 0x199c) -= gpGlobals->frametime;
+        if (PL(float, 0x199c) < 0.0f)
+            PL(float, 0x199c) = 0.0f;
+        return;
+    }
+
+    if (PL(int, 0x90) >= 2 && PLAYERV->GetGroundEntity() == 0)
+    {
+        sub_100ec660(0);
+        MV->m_n00c0 = 3;
+        int t = PL(int, 0x94);
+        if (t == 0x20)
+            MV->m_vecVelocity[2] = m_fieldA8;
+        else if (t == 0x10)
+            MV->m_vecVelocity[2] = m_fieldA8 * 0.8;
+
+        if (PL(float, 0x1998) <= 0.0f)
+        {
+            PL(float, 0x1998) = 1000.0f;
+            sub_100ea590();
+        }
+        return;
+    }
+
+    float startz = MV->m_vecVelocity[2];
+    if (!PLAYERV->GetGroundEntity())
+    {
+        char *p = (char *)m_pPlayer;
+        unsigned int fl = *(unsigned int *)(p + 0x28);
+        if (fl & 2)
+        {
+            if (gpGlobals->curtime - *(float *)(p + 0xb8) <= *(float *)(p + 0xb4))
+                *(float *)(p + 0x48) = m_fieldA8;
+        }
+        else
+        {
+            *(unsigned int *)(p + 0x28) = fl | 2;
+        }
+    }
+
+    if (MV->m_n0028 & 2)
+        return;
+
+    sub_100ec660(0);
+    slot16(m_pSurface9c, 0.5f, 1);
+
+    float flGroundFactor = 1.0f;
+    if (m_pSurface9c)
+        flGroundFactor = *(float *)((char *)m_pSurface9c + 0x6c);
+
+    MV->m_vecVelocity[2] += g_105e8120.sub_1014cfb0() * flGroundFactor;
+    m_fieldA8 = MV->m_vecVelocity[2];
+
+    if (g_104df938.GetInt())
+    {
+        const Vector &origin = MV->m_vecOrigin;
+        Ray_t ray;
+        {
+            Vector start = origin;
+            {
+                Vector end;
+                end = origin;
+                end.z += g_104dfa10.GetFloat();
+                g_VProfCurrentProfile.EnterScope("CGameMovement::TracePlayerBBox", 0, "Unaccounted", false);
+                ray.sub_100e91e0(start, (const float *)&end, sub_100e6ef0(), (const float *)sub_100e6f20(), (char)((PLAYERV->m_sub.vfunc7() >> 6) & 1), 0);
+            }
+            {
+                CUnknown1004b5c0 filter;
+                filter.sub_1004b5c0(((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0(&MV->m_hRef), 6);
+                CGameTrace trace;
+                enginetrace->vfunc4((int)&ray, 0x201400b, &filter, (int)&trace);
+                VProfExitScopeInl(&g_VProfCurrentProfile);
+                MV->m_vecOrigin[2] = g_104dfa10.GetFloat() * trace.m_fraction * 0.99 + start[2];
+            }
+        }
+    }
+
+    MV->m_flB8 = gpGlobals->curtime;
+
+    if (MV->m_vecVelocity.Length2D() > 10.0f)
+        MV->m_n00c0 = 1;
+    else
+        MV->m_n00c0 = 3;
+
+    MV->m_vec80[2] += MV->m_vecVelocity[2] - startz;
+    MV->m_fl007C += 0.1f;
     MV->m_n0028 |= 2;
 }
 // END FUNCTION
@@ -1108,7 +1110,8 @@ int CGameMovement::vfunc19(Vector *pFirstDest, CGameTrace *pFirstTrace)
 				for (j = 0; j < numplanes; j++)
 					if (j != i)
 					{
-						if (DotProduct(PLAYER->m_vecVelocity, planes[j]) < 0)
+						float dot = DotProduct(PLAYER->m_vecVelocity, planes[j]);
+						if (dot < 0)
 							break;
 					}
 				if (j == numplanes)

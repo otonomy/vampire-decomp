@@ -171,6 +171,238 @@ void CTargeted::vfunc112()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10063d70 size=0x938
+#include "CTargeted.h"
+#include "CHUDSprite.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include "ehandle.h"
+#include <stdio.h>
+#include <string.h>
+
+int sub_100cd0f0();
+int sub_100cd100();
+int sub_1009b210();
+void sub_100650c0();
+
+#define TGT_XRES(x) ((x) * ((float)sub_100cd100() / 1024.0))
+#define TGT_YRES(y) ((y) * ((float)sub_100cd0f0() / 768.0))
+
+#define TGT_V10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct TgtNetView { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int vfunc9(); };
+struct TgtWeaponView
+{
+	TGT_V10(a0) TGT_V10(a1) TGT_V10(a2) TGT_V10(a3) TGT_V10(a4) TGT_V10(a5) TGT_V10(a6)
+	TGT_V10(a7) TGT_V10(a8) TGT_V10(a9) TGT_V10(b0) TGT_V10(b1) TGT_V10(b2) TGT_V10(b3)
+	virtual void c140(); virtual void c141(); virtual void c142(); virtual void c143(); virtual void c144(); virtual void c145(); virtual void c146(); virtual void c147();
+	virtual int vfunc148(int);
+	virtual void c149(); virtual void c150(); virtual void c151(); virtual void c152(); virtual void c153(); virtual void c154(); virtual void c155(); virtual void c156();
+	virtual int vfunc157();
+	int m_4; TgtNetView m_net;
+	bool sub_1007cd80();
+};
+struct TgtPlayerView
+{
+	bool sub_100a5a80();
+	char sub_1008eb70();
+	int sub_10097f80(int);
+};
+
+extern char g_103eef68;
+extern char g_103eef04;
+extern int g_103eef48;
+extern float g_103eefec;
+extern CHUDSprite *g_103eef38;
+extern CBaseHandle g_103eef34;
+extern CHUDSprite *g_103eef98;
+extern int g_10288098;
+extern unsigned int g_1028809c;
+extern unsigned char g_1028809d;
+extern unsigned char g_1028809e;
+extern unsigned char g_1028809f;
+extern CHUDSprite *g_103eee5c;
+extern CHUDSprite *g_103eef00;
+extern CHUDSprite *g_103eef4c[4];
+extern char g_103eef9c;
+extern float g_103eefa0;
+extern float g_103eef60;
+
+struct TgtRect { int a, b, c, d; };
+
+// TARGET: CTargeted::vfunc98
+void CTargeted::vfunc98()
+{
+	if (!vfunc107())
+		return;
+	TgtPlayerView *pPlayer = (TgtPlayerView *)C_BasePlayer::GetLocalPlayer();
+	if (pPlayer && pPlayer->sub_100a5a80())
+	{
+		static_cast<IManagedHudElement *>(this)->vfunc5_hud(false);
+		return;
+	}
+	if (m_p220 == NULL)
+		m_p220 = (CTgtObj *)new CHUDSprite("hud/new_ui/leftselecthighlight", 0, 0, 0x80, 0x100, 0x80, 0x100);
+	if (m_p1b4 == NULL)
+	{
+		m_p1b4 = (CTgtObj *)new CHUDSprite("hud/AmmoDis_Frame_Top", 0, 0, 0x100, 0x40, 0x100, 0x40);
+		m_p1b8 = (CTgtObj *)new CHUDSprite("hud/AmmoDis_Frame_Bottom_Dis", 0, 0, 0x100, 0x40, 0x100, 0x40);
+		m_p1bc = (CTgtObj *)new CHUDSprite("hud/AmmoDis_Frame_Bottom_Ammo", 0, 0, 0x100, 0x40, 0x100, 0x40);
+		m_p1c0 = (CTgtObj *)new CHUDSprite("hud/BloodDrop", 0, 0, 0x10, 0x10, 0x10, 0x10);
+		m_p1c4 = (CTgtObj *)new CHUDSprite("hud/FaithDrop", 0, 0, 0x10, 0x10, 0x10, 0x10);
+		m_p1c8 = (CTgtObj *)new CHUDSprite("hud/TargetedAttack_ProgressBar", 0, 0, m_n19c, m_n1a0, m_n19c, m_n1a0);
+		m_p1cc = (CTgtObj *)new CHUDSprite("hud/TargetedAttack_ProgressLiquid", 0, 0, m_n19c, m_n1a0, m_n19c, m_n1a0);
+	}
+	if (pPlayer)
+		pPlayer->sub_1008eb70();
+	int wide, tall;
+	sub_101a98c0(&wide, &tall);
+
+	if (g_103eef68 && g_103eef48 < 255)
+	{
+		int a = g_103eef48 + 5;
+		if (a > 255)
+			g_103eef48 = 255;
+		else
+			g_103eef48 = a;
+	}
+	else if (g_103eef04 && g_103eef48 > 0)
+	{
+		int a = g_103eef48 - 5;
+		g_103eef48 = a < 0 ? 0 : a;
+	}
+	if (!g_103eef68)
+		return;
+
+	TgtRect rc;
+	rc.a = 0;
+	rc.c = 0;
+	rc.b = m_n180;
+	rc.d = m_n184;
+	TgtWeaponView *pWeapon = (TgtWeaponView *)sub_1009b210();
+	if (pWeapon)
+	{
+		if (pWeapon->m_net.vfunc9() != m_pad1d4)
+		{
+			delete (CHUDSprite *)m_n1d0;
+			m_pad1d4 = pWeapon->m_net.vfunc9();
+			const char *pName = sub_10065230(m_pad1d4);
+			if (pName && strlen(pName))
+				m_n1d0 = (int)new CHUDSprite(pName, 0, 0, 0x80, 0x40, 0x80, 0x40);
+			else
+				m_n1d0 = 0;
+		}
+		if (m_n1d0)
+		{
+			((CHUDSprite *)m_n1d0)->sub_10059b70(m_n1d8, m_n1dc,
+				(int)TGT_XRES(128),
+				(int)TGT_YRES(64),
+				g_103eef48);
+			if (*(int *)((char *)pWeapon + 0x7a4) > 0 && pWeapon->sub_1007cd80())
+			{
+				int y1 = (int)(m_n17c - (sub_100cd0f0() - TGT_YRES(87)));
+				int y2 = (int)(m_n17c - (sub_100cd0f0() - TGT_YRES(140)));
+				int clip = *(int *)((char *)pWeapon + 0x7ac);
+				if (clip < 0)
+					clip = 0;
+				char buf[32];
+				int x;
+				sprintf(buf, "%d/%d", clip, pWeapon->vfunc148(0));
+				sub_10064c70(m_nFont1ac, buf, &x);
+				g_pMatSystemSurface->vfunc12(m_nFont1b0, x, y1, 0xcc, 0xcc, 0x99, g_103eef48, buf);
+				if (pPlayer)
+				{
+					sprintf(buf, "%d", pPlayer->sub_10097f80(*(int *)((char *)pWeapon + 0x7a4)));
+					sub_10064c70(m_nFont1b0, buf, &x);
+					g_pMatSystemSurface->vfunc12(m_nFont1b0, x, y2, 0xcc, 0xcc, 0x99, g_103eef48, buf);
+				}
+			}
+		}
+	}
+
+	if (g_103eefec > 0.0)
+	{
+		float dt = engine->Time(0) - g_103eefec;
+		int alpha;
+		if (dt < 3.0)
+			alpha = 255;
+		else if (dt < 4.0)
+			alpha = (int)((1.0 - (dt - 3.0)) * 255.0);
+		else
+			alpha = 0;
+		if (alpha > 0)
+		{
+			TgtRect r2;
+			r2.a = 0x78;
+			r2.b = 4;
+			r2.d = 0xbe;
+			r2.c = 0x3b;
+			((CHUDSprite *)m_p220)->sub_1005c430(0,
+				(int)(sub_100cd0f0() - TGT_YRES(141)),
+				(int)TGT_XRES(116),
+				(int)TGT_YRES(131),
+				(int)&r2, alpha);
+		}
+	}
+
+	if (g_103eef38)
+	{
+		CHUDSprite *pSprite = g_103eef38;
+		if (!g_103eef34.Get() && g_103eef98)
+		{
+			sub_10064960(g_103eef98, 0x5a);
+		}
+		else
+		{
+			if (g_10288098 > -1 && pWeapon && pWeapon->vfunc157())
+				pSprite = g_103eee5c;
+			sub_10064a00(pSprite, g_1028809c & 0xff, g_1028809d, g_1028809e, g_1028809f);
+			sub_10064a00(g_103eef00, g_1028809c & 0xff, g_1028809d, g_1028809e, g_1028809f);
+		}
+	}
+
+	float f = *(int *)((char *)pPlayer + 0x15e4) * 0.01010101f;
+	for (int i = 0; i < 4; i++)
+	{
+		if (g_103eef4c[i])
+			sub_10064700(g_103eef4c[i], i, f);
+	}
+
+	if (!g_103eef9c || !m_p1c8 || !m_p1cc)
+		return;
+
+	int x = sub_100cd100() / 2 - m_n190;
+	int y = (int)TGT_YRES(525);
+	float frac = engine->Time(0) - g_103eefa0;
+	frac /= g_103eef60;
+	int w = m_n190;
+	int fill = (int)(w * frac);
+	if (fill > w)
+		fill = w;
+	else if (fill < 0)
+		fill = 0;
+	int h = m_n19c;
+	int fill2 = (int)(h * frac);
+	if (fill2 >= h)
+		fill2 = h - 1;
+	else if (fill2 < 0)
+		fill2 = 0;
+	((CHUDSprite *)m_p1c8)->sub_10059b70(x, y, w, m_n194, g_103eef48);
+	rc.a = m_n19c;
+	rc.b = m_n19c - fill2;
+	rc.c = 0;
+	rc.d = m_n1a0;
+	((CHUDSprite *)m_p1cc)->sub_1005c430(x + m_n190 - fill, y, fill, m_n194, (int)&rc, g_103eef48);
+	x += m_n190;
+	((CHUDSprite *)m_p1c8)->sub_1005d280(x, y, m_n190, m_n194);
+	rc.a = m_n19c - fill2;
+	rc.b = m_n19c;
+	rc.c = 0;
+	rc.d = m_n1a0;
+	((CHUDSprite *)m_p1cc)->sub_1005c430(x, y, fill, m_n194, (int)&rc, g_103eef48);
+	sub_100650c0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10064ab0 size=0x1
 #include "CTargeted.h"
 void CTargeted::vfunc97()

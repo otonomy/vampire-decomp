@@ -1355,6 +1355,126 @@ void C_BasePlayer::vfunc161()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a8420 size=0x3be
+#define PCD_LPF_CTOR
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "C_RecipientFilter.h"
+#include "engineclient.h"
+#include "CHud.h"
+#include "ehandle.h"
+
+bool sub_1018c770();
+bool sub_10170bf0();
+void sub_10186e20(C_BasePlayer *pPlayer, int n);
+
+struct CView { int slot; int pos; int GetSlot() { return slot; } int GetPos() { return pos; } char sub_100a8dc0(); void sub_100a5290(int); };
+struct CUnknown101a79f0 { void sub_101a79f0(); };
+struct HudSelView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+	virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual bool IsActive();	// 10
+	virtual void SetActive(int);	// 11
+};
+struct PlayerSelView
+{
+	char pad0[0x1614];
+	CView m_sel[2];	// 0x1614
+	int m_iSel;	// 0x1624
+	CView *GetSel() { return &m_sel[m_iSel]; }
+	void *sub_100a9330(int slot, int pos);
+};
+#define SELF ((PlayerSelView *)this)
+
+void C_BasePlayer::vfunc162()
+{
+	if (sub_1018c770())
+		return;
+	if (sub_10170bf0())
+		return;
+	HudSelView *pHud = (HudSelView *)gHUD.sub_100f0ed0("CHudWeaponSelection");
+	if (!pHud->IsActive())
+	{
+		sub_100aa8d0();
+		return;
+	}
+	CLocalPlayerFilter filter;
+	enginesound->EmitSound(filter, entindex(), 3, "player/UI/SelectionFrame.wav", 0.5f, 0, 0x2801, 100, 0, 0, 1, 0);
+	if (SELF->GetSel()->GetSlot() == 0)
+	{
+		sub_100aa4a0(SELF->sub_100a9330(0, SELF->GetSel()->GetPos() + 1));
+		if (!SELF->GetSel()->sub_100a8dc0())
+		{
+			pHud->SetActive(1);
+			return;
+		}
+	}
+	else if (SELF->GetSel()->GetSlot() == 7)
+	{
+		sub_100aa4a0(SELF->sub_100a9330(7, SELF->GetSel()->GetPos() + 1));
+		if (!SELF->GetSel()->sub_100a8dc0())
+		{
+			pHud->SetActive(1);
+			return;
+		}
+	}
+	else if (SELF->GetSel()->sub_100a8dc0())
+	{
+		if (!vfunc167())
+		{
+			if (vfunc171())
+			{
+				if (((C_BaseCombatWeapon *)vfunc171())->vfunc176())
+					vfunc168((int)vfunc171());
+				else
+					vfunc168((int)vfunc192());
+			}
+			else
+				vfunc168((int)vfunc192());
+		}
+		int iPos = 6;
+		int iCur = 5;
+		if (vfunc167())
+		{
+			if (!pHud->IsActive())
+			{
+				pHud->SetActive(1);
+				sub_10186e20(this, 0);
+				((CUnknown101a79f0 *)pHud)->sub_101a79f0();
+				return;
+			}
+			iCur = vfunc167()->vfunc220();
+			iPos = vfunc167()->vfunc221() - 1;
+		}
+		for (int i = 0; i <= 1; i++)
+		{
+			for (; iPos >= 0; iPos--)
+			{
+				C_BaseCombatWeapon *w = vfunc166(iCur, iPos, 0);
+				if (w && w->vfunc176())
+				{
+					pHud->SetActive(1);
+					vfunc168((int)w);
+					sub_10186e20(this, 0);
+					return;
+				}
+			}
+			iPos = 6;
+		}
+		SELF->GetSel()->sub_100a5290(0);
+		vfunc168((int)vfunc165(SELF->GetSel()->GetSlot() - 1, 0));
+		if (m_h1a08.Get())
+		{
+			pHud->SetActive(1);
+			sub_10186e20(this, 0);
+		}
+		else
+			pHud->SetActive(0);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a87e0 size=0x2a
 #include "C_BasePlayer.h"
 namespace lifted {
@@ -1466,6 +1586,160 @@ C_BaseCombatWeapon *C_BasePlayer::vfunc165(int slot, int pos)
 
 	sub_10186e20(this, 0);
 	return pBest;
+}
+// END FUNCTION
+
+// FUNCTION: 0x100a8a20 size=0x178
+#include "C_BasePlayer.h"
+#include "CBaseEntityList.h"
+#include "C_BaseCombatWeapon.h"
+#include "utlvector.h"
+
+// 2003 SDK basehandle.h / ehandle.h / entitylist_base.h text (stand-ins: the project's CBaseHandle::Get is hand-expanded)
+class CBaseHandle_s;
+
+class CEntityList_s : public CBaseEntityList
+{
+public:
+	IHandleEntity *sub_1007aca0(const CBaseHandle_s &handle) const;	// LookupEntity
+};
+
+class CBaseHandle_s
+{
+public:
+	bool IsValid() const;
+	int GetEntryIndex() const;
+	int GetSerialNumber() const;
+	IHandleEntity *Get() const;
+
+	unsigned long m_Index;
+};
+
+inline bool CBaseHandle_s::IsValid() const
+{
+	return m_Index != 0xffffffff;
+}
+
+inline int CBaseHandle_s::GetEntryIndex() const
+{
+	return m_Index & 0x1fff;
+}
+
+inline int CBaseHandle_s::GetSerialNumber() const
+{
+	return m_Index >> 13;
+}
+
+inline IHandleEntity *CEntityList_s::sub_1007aca0(const CBaseHandle_s &handle) const
+{
+	if (handle.m_Index == 0xffffffff)
+		return 0;
+
+	const CBaseEntityListEntry *pInfo = &m_EntPtrArray[handle.GetEntryIndex()];
+	if (pInfo->m_SerialNumber == handle.GetSerialNumber())
+		return (IHandleEntity *)pInfo->m_pEntity;
+	else
+		return 0;
+}
+
+inline IHandleEntity *CBaseHandle_s::Get() const
+{
+	return ((CEntityList_s *)g_pEntityList)->sub_1007aca0(*this);
+}
+
+typedef IHandleEntity *(CEntityList_s::*LookupFn_t)(const CBaseHandle_s &) const;
+LookupFn_t g_force_emit = &CEntityList_s::sub_1007aca0;
+
+template <class T>
+class CHandle_s : public CBaseHandle_s
+{
+public:
+	T *Get() const;
+	operator T *();
+	operator T *() const;
+	bool operator==(T *val) const;
+};
+
+template <class T>
+inline T *CHandle_s<T>::Get() const
+{
+	return (T *)CBaseHandle_s::Get();
+}
+
+template <class T>
+inline CHandle_s<T>::operator T *()
+{
+	return Get();
+}
+
+template <class T>
+inline CHandle_s<T>::operator T *() const
+{
+	return Get();
+}
+
+template <class T>
+inline bool CHandle_s<T>::operator==(T *val) const
+{
+	return Get() == val;
+}
+
+// CUtlVector<CHandle<C_BaseCombatWeapon> > with its out-of-line ShiftElementsLeft copy (game 0x1007db30) named
+class CWeaponList_s : public CUtlVector<CHandle_s<C_BaseCombatWeapon> >
+{
+public:
+	void sub_1007db30(int elem, int num = 1);	// ShiftElementsLeft
+	void Remove(int elem);
+	void FindAndRemove(CHandle_s<C_BaseCombatWeapon> const &src);
+};
+
+inline void CWeaponList_s::Remove(int elem)
+{
+	Destruct(&Element(elem));
+	sub_1007db30(elem);
+	--m_Size;
+}
+
+inline void CWeaponList_s::FindAndRemove(CHandle_s<C_BaseCombatWeapon> const &src)
+{
+	int elem = Find(src);
+	if (elem != -1)
+		Remove(elem);
+}
+
+extern CWeaponList_s g_1049d978;
+extern CWeaponList_s g_1049d8f8;
+
+// TARGET: C_BasePlayer::vfunc166
+C_BaseCombatWeapon *C_BasePlayer::vfunc166(int slot, int pos, bool bAll)
+{
+	CWeaponList_s &list = (!bAll && *(int *)((char *)this + 0x1624)) ? g_1049d978 : g_1049d8f8;
+	int i = 0;
+	while (i < list.Count())
+	{
+		C_BaseCombatWeapon *pWeapon = list[i];
+		if (*(int *)((char *)pWeapon + 0x79c) == 0xff)
+		{
+			list.FindAndRemove(list[i]);
+		}
+		else
+		{
+			i++;
+		}
+	}
+
+	for (int j = 0; j < list.Count(); j++)
+	{
+		C_BaseCombatWeapon *pWeapon = list[j];
+		char *pOwner = (char *)pWeapon->sub_1007b160();
+		if (pWeapon->vfunc220() == slot && pWeapon->vfunc221() == pos)
+		{
+			if (*(int *)(pOwner + 0x2444) != 0)
+				return pWeapon;
+		}
+	}
+
+	return 0;
 }
 // END FUNCTION
 

@@ -25,7 +25,7 @@ public:
 	virtual void Think();	// slot 6 of CHudElement and slot 3 of vgui2::Panel: one function
 	virtual bool vfunc9();
 	void sub_10184ba0();
-	void sub_10184bc0(int a, char b, int c);
+	void sub_10184bc0(int a, char b, bool c);
 	void sub_10186860();
 	void sub_10186890();
 	void sub_10186450(int arg);

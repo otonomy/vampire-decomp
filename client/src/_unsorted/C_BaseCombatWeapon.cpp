@@ -2189,3 +2189,145 @@ bool C_BaseCombatWeapon::vfunc242()
     return 1;
 }
 // END FUNCTION
+
+// FUNCTION: 0x1009c970 size=0x39e
+#include "C_BaseCombatWeapon.h"
+#include "C_BasePlayer.h"
+#include "CInput.h"
+#include "engineclient.h"
+
+extern "C" int __cdecl atoi(const char *);
+extern "C" int __cdecl sscanf(const char *, const char *, ...);
+__declspec(dllimport) void Msg(const char *pMsg, ...);
+
+#define WEV(n) virtual void v##n();
+#define WEV10(p) WEV(p##0) WEV(p##1) WEV(p##2) WEV(p##3) WEV(p##4) WEV(p##5) WEV(p##6) WEV(p##7) WEV(p##8) WEV(p##9)
+struct WeaponEntityView_1009c970	// the weapon's primary vtable slots this function calls
+{
+	WEV(0) WEV(1) WEV(2) WEV(3) WEV(4) WEV(5) WEV(6) WEV(7) WEV(8) WEV(9)
+	virtual const QAngle &vfunc10();
+	WEV(11) WEV(12) WEV(13) WEV(14) WEV(15) WEV(16) WEV(17) WEV(18) WEV(19)
+	WEV10(2) WEV10(3)
+	WEV(40) WEV(41) WEV(42)
+	virtual const Vector &vfunc43();	// GetAbsOrigin
+	WEV(44)
+	virtual const QAngle &vfunc45();	// GetAbsAngles
+	WEV(46) WEV(47) WEV(48) WEV(49) WEV(50) WEV(51) WEV(52) WEV(53) WEV(54) WEV(55) WEV(56)
+	virtual bool vfunc57(int iAttachment, Vector &origin, QAngle &angles);	// GetAttachment
+	void sub_1009cd90(Vector *pOrigin, QAngle *pAngles, int time, int iAttachment, bool bFirstPerson);	// the muzzle flash at an attachment
+};
+
+struct TempEntsView_1009c970
+{
+	WEV(0) WEV(1) WEV(2) WEV(3) WEV(4) WEV(5) WEV(6) WEV(7) WEV(8) WEV(9)
+	WEV(10) WEV(11) WEV(12) WEV(13) WEV(14) WEV(15) WEV(16) WEV(17) WEV(18)
+	virtual void vfunc19(const Vector &pos, const QAngle &angles, const QAngle &gunAngles, int type, const void *pVelocity);	// EjectBrass
+};
+extern TempEntsView_1009c970 *g_1028073c;
+
+struct WeaponOwner_1009c970 { char m_pad[0x3f8]; void *m_p3f8; };
+
+bool C_BaseCombatWeapon::vfunc234(C_BaseAnimating *pViewModel, const Vector &origin, const QAngle &angles, int event, const char *options)
+{
+	WeaponEntityView_1009c970 *pThis = (WeaponEntityView_1009c970 *)this;
+	int time = render->vfunc39();
+	bool bFirstPerson = true;
+	int iAttachment;
+	Vector attachOrigin;
+	QAngle attachAngles;
+
+	switch (event)
+	{
+	case 5001: iAttachment = 0; goto muzzle;
+	case 5011: iAttachment = 1; goto muzzle;
+	case 5021: iAttachment = 2; goto muzzle;
+	case 5003: iAttachment = 0; bFirstPerson = false; goto muzzle;
+	case 5013: iAttachment = 1; bFirstPerson = false; goto muzzle;
+	case 5023: iAttachment = 2; bFirstPerson = false; goto muzzle;
+	case 5033: bFirstPerson = false;
+	case 5031: iAttachment = 3;
+	muzzle:
+		if (*(int *)((char *)this + 0x77c) > iAttachment)
+		{
+			WeaponOwner_1009c970 *p = (WeaponOwner_1009c970 *)sub_1007bab0();
+			void *pOwner = !p ? 0 : p->m_p3f8;
+			if (sub_1007bab0() && ((WeaponOwner_1009c970 *)sub_1007bab0())->m_p3f8)
+			{
+				bool bOk = false;
+				if (pOwner == C_BasePlayer::GetLocalPlayer())
+				{
+					if (input->vfunc29())
+						bOk = pThis->vfunc57(iAttachment + 1, attachOrigin, attachAngles);
+				}
+				else
+					bOk = pThis->vfunc57(iAttachment + 1, attachOrigin, attachAngles);
+				if (bOk)
+				{
+					pThis->sub_1009cd90(&attachOrigin, &attachAngles, time, iAttachment + 1, bFirstPerson);
+					return true;
+				}
+			}
+		}
+		break;
+	}
+
+	bool bRet = false;
+	switch (event)
+	{
+	case 6001:
+	case 6002:
+	case 6003:
+	case 6004:
+		{
+			int iShell = event - 6001;
+			if (iShell > -1 && iShell < 4)
+			{
+				int nCount = 1;
+				int nType = 1;
+				sscanf(options, "%d %d", &nType, &nCount);
+				C_BasePlayer *pPlayer = (C_BasePlayer *)sub_1009cd10();
+				if (!pPlayer || !pPlayer->sub_100a5910())
+					break;
+				iShell++;
+				if (!pThis->vfunc57(iShell, attachOrigin, attachAngles))
+				{
+					Msg("weapon does not have attachment for shell ejection!\n");
+					attachOrigin = pThis->vfunc43();
+					attachAngles = pThis->vfunc45();
+				}
+				for (int i = 0; i < nCount; i++)
+					g_1028073c->vfunc19(attachOrigin, attachAngles, pThis->vfunc10(), nType, (char *)this + 0xa8);
+				bRet = true;
+			}
+		}
+		break;
+	case 6011:
+	case 6012:
+	case 6013:
+	case 6014:
+		{
+			int iClip = event - 6011;
+			if (iClip > -1 && iClip < 4)
+			{
+				int nType = atoi(options);
+				C_BasePlayer *pPlayer = (C_BasePlayer *)sub_1009cd10();
+				if (!pPlayer || !pPlayer->sub_100a5910())
+					break;
+				if (!pThis->vfunc57(iClip + 1, attachOrigin, attachAngles))
+				{
+					Msg("weapon does not have attachment for clip ejection!\n");
+					attachOrigin = pThis->vfunc43();
+					attachAngles = pThis->vfunc45();
+				}
+				g_1028073c->vfunc19(attachOrigin, attachAngles, pThis->vfunc10(), nType, (char *)this + 0xa8);
+				bRet = true;
+			}
+		}
+		break;
+	default:
+		bRet = false;
+		break;
+	}
+	return bRet;
+}
+// END FUNCTION
