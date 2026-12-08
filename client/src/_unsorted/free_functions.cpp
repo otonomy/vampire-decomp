@@ -75772,6 +75772,201 @@ void sub_100b1b40( Vector *pOut, int a2, int a3, Particle_100b1b40 *pParticle, b
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b1ca0 size=0x2db
+#include "Vector.h"
+extern "C" void *memset(void *, int, unsigned int);
+#pragma intrinsic(memset)
+
+typedef unsigned char byte;
+
+class Vector2D
+{
+public:
+	float x, y;
+	Vector2D() {}
+	Vector2D(float X, float Y) : x(X), y(Y) {}
+	Vector2D(const Vector2D &v) { x = v.x; y = v.y; }
+	float operator[](int i) const { return ((float *)this)[i]; }
+	float &operator[](int i) { return ((float *)this)[i]; }
+};
+
+class IMaterial
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void GetLowResColorSample(float s, float t, float *color) const = 0;
+};
+
+// VtMB 44-byte studio vertex: 3 weight bytes, a packed byte (bone count / weight index), 4 bone shorts
+struct mstudioboneweight_t
+{
+	byte	weight[3];
+	byte	numbones;
+	short	bone[4];
+};
+
+struct mstudiovertex_t
+{
+	mstudioboneweight_t	m_BoneWeights;
+	Vector		m_vecPosition;
+	Vector		m_vecNormal;
+	Vector2D	m_vecTexCoord;
+};
+
+extern byte g_10236bc0[];
+extern mstudioboneweight_t g_102367b0;	// the 1-bone record of the compressed vertex formats
+
+struct mstudiomodel_t;
+
+struct mstudiomesh_t
+{
+	int					material;
+
+	int					modelindex;
+	mstudiomodel_t *pModel() const;
+
+	int					numvertices;
+	int					vertexoffset;
+
+	Vector2D			Texcoord( int i ) const;
+	mstudioboneweight_t *BoneWeights( int i ) const;
+	mstudiovertex_t		*Vertex( int i ) const;
+
+	int					unused[11];
+};
+
+struct mstudiomodel_t
+{
+	char				name[128];
+
+	int					type;
+
+	float				boundingradius;
+
+	int					nummeshes;
+	int					meshindex;
+	inline mstudiomesh_t *pMesh( int i ) const { return (mstudiomesh_t *)(((byte *)this) + meshindex) + i; };
+
+	int					numvertices;
+	int					vertexindex;
+	int					tangentsindex;
+	int					vertextype;
+
+	Vector2D			sub_100b4ea0( int i ) const;	// Texcoord: out of line in VtMB (three vertex formats)
+	mstudioboneweight_t *BoneWeights( int i ) const;
+	mstudiovertex_t		*Vertex( int i ) const;
+
+	int					unused[16];
+};
+
+inline mstudiovertex_t *mstudiomodel_t::Vertex( int i ) const
+{
+	return (mstudiovertex_t *)(((byte *)this) + vertexindex) + i;
+}
+
+inline mstudioboneweight_t *mstudiomodel_t::BoneWeights( int i ) const
+{
+	if (vertextype != 0)
+		return &g_102367b0;
+	return &Vertex(i)->m_BoneWeights;
+}
+
+inline mstudiomodel_t *mstudiomesh_t::pModel() const
+{
+	return (mstudiomodel_t *)(((byte *)this) + modelindex);
+}
+
+inline Vector2D mstudiomesh_t::Texcoord( int i ) const
+{
+	return pModel()->sub_100b4ea0( vertexoffset + i );
+};
+
+inline mstudioboneweight_t *mstudiomesh_t::BoneWeights( int i ) const
+{
+	return pModel()->BoneWeights( vertexoffset + i );
+};
+
+inline mstudiovertex_t *mstudiomesh_t::Vertex( int i ) const
+{
+	return pModel()->Vertex( vertexoffset + i );
+}
+
+struct mstudiobodyparts_t
+{
+	int					sznameindex;
+	int					nummodels;
+	int					base;
+	int					modelindex; // index into models array
+	inline mstudiomodel_t *pModel( int i ) const { return (mstudiomodel_t *)(((byte *)this) + modelindex) + i; };
+};
+
+struct studiohdr_t
+{
+	char pad[0x134];
+	int					numskinref;
+	int					numskinfamilies;
+	int					skinindex;
+	inline short		*pSkinref( int i ) const { return (short *)(((byte *)this) + skinindex) + i; };
+
+	int					numbodyparts;
+	int					bodypartindex;
+	inline mstudiobodyparts_t	*pBodypart( int i ) const { return (mstudiobodyparts_t *)(((byte *)this) + bodypartindex) + i; };
+};
+
+#define MAXSTUDIOBONES 350
+
+void sub_100b1ca0(Vector *out, studiohdr_t *hdr, IMaterial **materials, int body, int skin)
+{
+	memset(out, 0, sizeof(Vector) * MAXSTUDIOBONES);
+	float counts[MAXSTUDIOBONES];
+	memset(counts, 0, sizeof(counts));
+
+	short *pskinref = hdr->pSkinref(0);
+	if (skin > 0 && skin < hdr->numskinfamilies)
+		pskinref += hdr->numskinref * skin;
+
+	for (int i = 0; i < hdr->numbodyparts; i++)
+	{
+		int index = body / hdr->pBodypart(i)->base;
+		index = index % hdr->pBodypart(i)->nummodels;
+		mstudiomodel_t *pmodel = hdr->pBodypart(i)->pModel(index);
+		for (int j = 0; j < pmodel->nummeshes; j++)
+		{
+			mstudiomesh_t *pmesh = pmodel->pMesh(j);
+			IMaterial *pMaterial = materials[pskinref[pmesh->material]];
+			if (!pMaterial)
+				continue;
+			for (int k = 0; k < pmesh->numvertices; k++)
+			{
+				Vector2D tc = pmesh->Texcoord(k);
+				Vector color;
+				pMaterial->GetLowResColorSample(tc.x, tc.y, color.Base());
+				mstudioboneweight_t *pw = pmesh->BoneWeights(k);
+				for (int l = 0; l < g_10236bc0[pw->numbones]; l++)
+				{
+					short bone = pw->bone[l];
+					if (bone < 0)
+						break;
+					float w;
+					if (l == 3)
+						w = 1.0f - (255 - pw->weight[2] - pw->weight[1] - pw->weight[0]) * (1.0f / 255.0f);
+					else
+						w = pw->weight[l] * (1.0f / 255.0f);
+					counts[bone] += w;
+					out[bone] += color * w;
+				}
+			}
+		}
+	}
+
+	for (int n = 0; n < MAXSTUDIOBONES; n++)
+	{
+		if (counts[n] > 0.0f)
+			out[n] /= counts[n];
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b1f80 size=0x4b
 struct V3 { float x, y, z; };
 struct EPInner { char pad[0x10]; V3 m_pos; };
