@@ -113759,6 +113759,110 @@ void __fastcall sub_100fdd80(CamV *self, int edx, const Vector *start, float a2,
 }
 // END FUNCTION
 
+// FUNCTION: 0x100fdfa0 size=0x557
+#include "CInput.h"
+#include "C_BasePlayer.h"
+#include "CClientEntityList.h"
+#include "engineclient.h"
+#include "CGameTrace.h"
+#include "Vector.h"
+#include "QAngle.h"
+
+extern "C" double atan2(double, double);
+#pragma intrinsic(atan2)
+
+float sub_10004d50(const Vector *v);
+namespace block_100fdfa0 {
+#pragma auto_inline(off)
+float sub_100fdb30(float value)
+{
+	return (3.0 - 2.0 * value) * (value * value);
+}
+#pragma auto_inline(on)
+}
+using namespace block_100fdfa0;
+float sub_100fdb50(const Vector *start, const Vector *dir, float dist, CGameTrace *tr);
+void sub_10109010(const QAngle &angles, Vector *forward);
+void sub_10109340(const Vector &forward, QAngle &angles);
+void sub_1010c500(const QAngle &start, const QAngle &end, float frac, QAngle &out);
+
+void CInput::sub_100fdfa0(Vector *pOrigin)
+{
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return;
+	Vector eyePos = pPlayer->vfunc23();
+	int iEnt = pPlayer->m_Local.m_n16c8;
+	if (iEnt)
+	{
+		C_BaseEntity *pEnt = cl_entitylist->sub_100d0cf0(iEnt);
+		if (pEnt && *(int *)((char *)pEnt + 0x3f0))
+			m_vec10c = pEnt->vfunc23() - eyePos;
+	}
+	Vector a;
+	VectorAdd(eyePos, m_vec10c, a);
+	Vector mid = (a + eyePos) * 0.5f;
+	float len = sub_10004d50(&m_vec10c);
+	len = len > 90.0f ? len : 90.0f;
+	float yaw = 0.0f;
+	if (m_vec10c.x != 0.0f || m_vec10c.y != 0.0f)
+		yaw = (float)atan2(m_vec10c.y, m_vec10c.x) * 57.29578f;
+	float now = engine->Time(0);
+	if (m_f130 < 0.0f || now - m_f130 > 4.0f)
+	{
+		sub_100fdd80(&mid, yaw, len, 0.0f, 1);
+	}
+	else
+	{
+		Vector fwd;
+		sub_10109010(QAngle(m_vec124.x, yaw + m_vec124.y, 0.0f), &fwd);
+		float dist = len * m_vec124.z;
+		CGameTrace tr;
+		float frac = sub_100fdb50(&mid, &(-fwd), dist, &tr) / dist;
+		if (frac < 0.5f)
+			sub_100fdd80(&mid, yaw, len, frac * 1.5f, 0);
+	}
+
+	float t;
+	m_f134 = t = m_f134 + engine->vfunc41(0);
+	CamParams_t cur;
+	if (t > 1.0f)
+	{
+		m_f134 = 1.0f;
+		cur = m_vec124;
+	}
+	else
+	{
+		float s = sub_100fdb30(t);
+		cur.x = m_vec118.x + (m_vec124.x - m_vec118.x) * s;
+		cur.y = m_vec118.y + (m_vec124.y - m_vec118.y) * s;
+		cur.z = m_vec118.z + (m_vec124.z - m_vec118.z) * s;
+	}
+
+	QAngle ang2;
+	ang2.x = cur.x;
+	ang2.y = cur.y + yaw;
+	ang2.z = 0.0f;
+	Vector fwd2;
+	sub_10109010(ang2, &fwd2);
+	CGameTrace tr2;
+	float d = sub_100fdb50(&mid, &(-fwd2), cur.z * len, &tr2);
+	Vector pos = mid - fwd2 * d;
+	{
+		Vector dirA = eyePos - pos;
+		Vector dirB = a - pos;
+		VectorNormalize(dirA);
+		VectorNormalize(dirB);
+		fwd2 = dirA + dirB;
+		VectorNormalize(fwd2);
+	}
+	sub_10109340(fwd2, ang2);
+	VectorLerp(m_vecCamOffset, pos - *pOrigin, sub_100fdb30(m_f108), m_vecCamOffset);
+	sub_1010c500(m_angCam, ang2, sub_100fdb30(m_f108), m_angCam);
+	m_f130 = now;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100fe500 size=0xf2
 #include "QAngle.h"
 
