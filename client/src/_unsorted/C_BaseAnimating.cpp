@@ -1237,6 +1237,341 @@ int C_BaseAnimating::sub_10092810()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10092970 size=0x9f2
+#include "C_BaseAnimating.h"
+#include "C_BasePlayer.h"
+#include "engineclient.h"
+#include "ConVar.h"
+#include "matrix3x4_t.h"
+
+#define MEMBER(type, off) (*(type *)((char *)this + (off)))
+#define PMEMBER(p, type, off) (*(type *)((char *)(p) + (off)))
+
+struct ViewV_10092970
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+	virtual void *vfunc19(int);
+	virtual void v20();
+	virtual void *vfunc21();
+	virtual void v22();
+	virtual void *vfunc23();
+	virtual void *vfunc24();
+	virtual void *vfunc25();
+	virtual void *vfunc26();
+	virtual void *vfunc27();
+	virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
+	virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+	virtual bool vfunc39(C_BaseEntity *pEnt, bool *pSkip);
+};
+extern ViewV_10092970 *g_102d43d8;
+
+struct Obj6ac_10092970
+{
+	char pad[0xe4];
+	int m_nFlags;	// 0xe4
+};
+
+struct Obj6b0_10092970
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void vfunc5();
+};
+
+extern float g_101e34f0;
+struct TraceInfo_10092970
+{
+	Vector start;	// 0x00
+	Vector end;	// 0x0c
+	float radius;	// 0x18
+	int flag;	// 0x1c
+};
+
+struct HitboxList_10092970
+{
+	int count;
+	void **items;
+};
+
+extern ConVar g_1049bf70;
+extern ConVar g_1049c448;
+extern float g_1049c048[256];
+extern float (*g_101e31a0)(float, float);
+void sub_101094b0(int, int, int);
+void sub_101267c0(const void *p, void *a, const matrix3x4_t &mat);
+
+
+struct AnimV_10093e90 { double sub_10093e90(bool); };
+
+struct MatView;
+MatView *sub_10192bf0(MatView *);
+
+#ifndef M_PI
+#define M_PI		3.14159265358979323846
+#endif
+#define M_PI_F		((float)(M_PI))
+#define DEG2RAD( x  )  ( (float)(x) * (float)(M_PI_F / 180.f) )
+
+inline void SinCos(float radians, float *sine, float *cosine)
+{
+	_asm
+	{
+		fld		DWORD PTR [radians]
+		fsincos
+
+		mov edx, DWORD PTR [cosine]
+		mov eax, DWORD PTR [sine]
+
+		fstp DWORD PTR [edx]
+		fstp DWORD PTR [eax]
+	}
+}
+
+inline int Floor2Int(float a)
+{
+	int CtrlwdHolder;
+	int CtrlwdSetter;
+	int RetVal;
+	__asm
+	{
+		fld    a
+		fnstcw CtrlwdHolder
+		movzx  eax, CtrlwdHolder
+		and    eax, 0xFFFFF3FF
+		or     eax, 0x00000400
+		mov    CtrlwdSetter, eax
+		fldcw  CtrlwdSetter
+		fistp  RetVal
+		fldcw  CtrlwdHolder
+	}
+	return RetVal;
+}
+
+#define DRAWPASS() modelrender->vfunc2(flags, this, MEMBER(unsigned short, 0x164), MEMBER(void *, 0x40), GetAbsOrigin(), GetAbsAngles(), skin, MEMBER(int, 0x560), (const Vector *)a1)
+
+int C_BaseAnimating::vfunc125(int flags, int a1)
+{
+	if (!MEMBER(void *, 0x40))
+		return 0;
+
+	if (modelinfo->GetModelType(MEMBER(void *, 0x40)) != 3)
+		return C_BaseEntity::DrawModel(flags, a1);
+
+	if (!vfunc71())
+		return 0;
+
+	C_BasePlayer *pLocal = C_BasePlayer::GetLocalPlayer();
+
+	if (flags & 8)
+	{
+		switch (vfunc126())
+		{
+		case 0:
+			return 0;
+		case 1:
+			flags &= ~8;
+			break;
+		}
+	}
+
+	float blend = render->vfunc7();
+	bool bTranslucent = blend < 1.0f;
+	int fx = MEMBER(int, 0x4c);
+	if (fx == 30 || fx == 31 || fx == 27)
+		bTranslucent = false;
+	if (bTranslucent)
+		flags |= 0x40;
+
+	int bDraw = flags & 1;
+	if (flags & 1)
+	{
+		if (MEMBER(Obj6ac_10092970 *, 0x6ac)->m_nFlags & 0x400)
+		{
+			materials->vfunc29(vfunc26() != 0);
+
+			Vector vecOffset(0, 0, 0);
+			if (MEMBER(float, 0x504) > g_101e34f0)
+			{
+				float s, c;
+				SinCos(MEMBER(float, 0x4f8) * 0.017453292f, &s, &c);
+				float scale = 2.0f / (MEMBER(float, 0x500) + MEMBER(float, 0x504));
+				const Vector &org = GetRenderOrigin();
+				float t = engine->Time(0) * MEMBER(float, 0x4fc) - (c * org.x + s * org.y) * scale;
+
+				if (g_1049c048[0] == g_101e34f0)
+				{
+					for (int j = 0; j < 256; j++)
+						g_1049c048[j] = g_101e31a0(0, 1.0f);
+				}
+
+				int i = Floor2Int(t);
+				float *pA = &g_1049c048[i & 0xff];
+				float noise = (g_1049c048[(i + 1) & 0xff] - *pA) * (t - i) + *pA;
+				float r = (MEMBER(float, 0x504) - MEMBER(float, 0x500)) * noise + MEMBER(float, 0x500);
+				vecOffset.x = c * r;
+				vecOffset.y = s * r;
+			}
+
+			C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+			if (pPlayer && pPlayer != (C_BaseEntity *)this && !MEMBER(int, 0x3f0))
+			{
+				Vector eye = pPlayer->GetAbsOrigin();
+				QAngle ang = pPlayer->GetAbsAngles();
+				float s, c;
+				SinCos(DEG2RAD(ang.y), &s, &c);
+				TraceInfo_10092970 info;
+				info.radius = 18.0f;
+				info.flag = 1;
+				Vector p;
+				p.x = c * 10.0f + eye.x;
+				p.y = s * 10.0f + eye.y;
+				p.z = eye.z;
+				info.start = p;
+				info.end = p + Vector(0, 0, 72.0f);
+				modelrender->vfunc26(vecOffset, 1, &info);
+			}
+			else
+			{
+				modelrender->vfunc26(vecOffset, 0, 0);
+			}
+		}
+	}
+
+	int skin;
+	if (bDraw && bTranslucent)
+	{
+		modelrender->vfunc3(g_102d43d8->vfunc21());
+		render->vfunc6(1.0f);
+		skin = MEMBER(int, 0x55c);
+		modelrender->vfunc2(flags & 0x7fffffff, this, MEMBER(unsigned short, 0x164), MEMBER(void *, 0x40), GetRenderOrigin(), GetRenderAngles(), skin, MEMBER(int, 0x560), (const Vector *)a1);
+		render->vfunc6(blend);
+		modelrender->vfunc3(0);
+	}
+
+	bool bSkip;
+	bool bOverride = g_102d43d8->vfunc39(this, &bSkip);
+	int ret = 0;
+	if (!bSkip)
+	{
+		if (MEMBER(int, 0x4c) == 27)
+		{
+			float f = (engine->Time(0) - MEMBER(float, 0x64c)) * 0.5;
+			if (f > 1.0f)
+				f = 1.0f;
+			else if (f < g_101e34f0)
+				f = g_101e34f0;
+			render->vfunc6(1.0f - f);
+			modelrender->vfunc23(1);
+			modelrender->vfunc4((void *)sub_10192bf0);
+			bOverride = true;
+		}
+
+		if (sub_10093e40() && !bOverride)
+		{
+			float old = render->vfunc7();
+			render->vfunc6(((AnimV_10093e90 *)this)->sub_10093e90(true) * old);
+			skin = MEMBER(int, 0x410);
+			modelrender->vfunc2(flags, this, MEMBER(unsigned short, 0x164), MEMBER(void *, 0x40), GetAbsOrigin(), GetAbsAngles(), skin, MEMBER(int, 0x560), (const Vector *)a1);
+			render->vfunc6(old);
+		}
+
+		skin = MEMBER(int, 0x55c);
+		ret = DRAWPASS();
+		if (ret && !bOverride && bDraw)
+		{
+			fx = MEMBER(int, 0x4c);
+			if (fx == 24)
+			{
+				float fade = 1.0 - (engine->Time(0) - MEMBER(float, 0x64c));
+				if (fade > 0.01f)
+				{
+					float old = render->vfunc7();
+					render->vfunc6(old * fade);
+					modelrender->vfunc3(g_102d43d8->vfunc27());
+					bOverride = true;
+					skin = MEMBER(int, 0x55c);
+					DRAWPASS();
+					render->vfunc6(old);
+				}
+			}
+			else if (fx == 26)
+			{
+				modelrender->vfunc3(g_102d43d8->vfunc24());
+				bOverride = true;
+				skin = MEMBER(int, 0x55c);
+				DRAWPASS();
+			}
+
+			if (MEMBER(int, 0x4c) == 25)
+			{
+				modelrender->vfunc3(g_102d43d8->vfunc23());
+				bOverride = true;
+				skin = MEMBER(int, 0x55c);
+				DRAWPASS();
+			}
+
+			fx = MEMBER(int, 0x4c);
+			if (fx == 36)
+			{
+				modelrender->vfunc3(g_102d43d8->vfunc25());
+				bOverride = true;
+				skin = MEMBER(int, 0x55c);
+				DRAWPASS();
+			}
+			else if (fx == 37)
+			{
+				modelrender->vfunc3(g_102d43d8->vfunc26());
+				bOverride = true;
+				skin = MEMBER(int, 0x55c);
+				DRAWPASS();
+			}
+
+			if (!g_1049bf70.GetInt() && pLocal && PMEMBER(pLocal, int, 0x16ac) == entindex())
+			{
+				int n = PMEMBER(pLocal, int, 0x16bc);
+				if (n > 0 && n < 8)
+				{
+					modelrender->vfunc3(g_102d43d8->vfunc19(n));
+					bOverride = true;
+					skin = MEMBER(int, 0x55c);
+					DRAWPASS();
+				}
+			}
+		}
+	}
+
+	if (bOverride)
+	{
+		modelrender->vfunc3(0);
+		modelrender->vfunc23(0);
+		render->vfunc6(blend);
+	}
+
+	if (g_1049c448.GetInt() && bDraw)
+	{
+		Obj6b0_10092970 *p6b0 = MEMBER(Obj6b0_10092970 *, 0x6b0);
+		if (p6b0)
+		{
+			p6b0->vfunc5();
+		}
+		else
+		{
+		HitboxList_10092970 *pList = (HitboxList_10092970 *)engine->vfunc35(vfunc51());
+		if (pList && pList->count >= 1)
+		{
+			matrix3x4_t mat;
+			sub_101094b0((int)&GetAbsAngles(), (int)&GetAbsOrigin(), (int)&mat);
+			for (int i = 0; i < pList->count; i++)
+				sub_101267c0(pList->items[i], 0, mat);
+		}
+		}
+	}
+	return ret;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10093370 size=0x22f
 #include "C_BaseAnimating.h"
 #include "ConVar.h"
