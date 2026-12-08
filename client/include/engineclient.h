@@ -484,7 +484,7 @@ public:
 	virtual void vfunc132();
 	virtual void vfunc133();
 	virtual void vfunc134();
-	virtual void vfunc135(const Vector &, float);	// slot 135: occlusion query depth position (GlowBlend)
+	virtual float vfunc135(const Vector &, float);	// slot 135: occlusion query depth position (GlowBlend)
 	virtual void vfunc136(void *);	// slot 136
 	virtual unsigned short vfunc137();	// slot 137: CreateOcclusionQueryObject
 	virtual void vfunc138(unsigned short);	// slot 138: frees a handle (C_SpriteRenderer::~C_SpriteRenderer)
