@@ -4371,6 +4371,7 @@
 0x1009c7e0 func   ?sub_1009c7e0@@YAXXZ sub_1009c7e0
 0x1009c7f0 func   ?sub_1009c7f0@@YAPAVC_BaseCombatWeapon@@HH@Z sub_1009c7f0
 0x1009c950 func   ?sub_1009c950@@YAHXZ sub_1009c950
+0x1009c970 func   ?vfunc234@C_BaseCombatWeapon@@UAE_NPAVC_BaseAnimating@@ABVVector@@ABVQAngle@@HPBD@Z C_BaseCombatWeapon::vfunc234
 0x1009cd10 func   ?sub_1009cd10@C_BaseCombatWeapon@@QAEHXZ C_BaseCombatWeapon::sub_1009cd10
 0x1009cd90 func   ?sub_1009cd90@CUnknown1009cd90@@QAEHHHHHD@Z CUnknown1009cd90::sub_1009cd90
 0x1009ce00 func   ?sub_1009ce00@@YGHH@Z sub_1009ce00
