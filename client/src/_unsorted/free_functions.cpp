@@ -74848,6 +74848,247 @@ void CUnknown100ac780::sub_100ac780()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ac880 size=0x853
+#include "engineclient.h"
+#include "ConVar.h"
+#include "matrix3x4_t.h"
+#include "Quaternion.h"
+#include <math.h>
+
+
+extern ConVar g_104a0dc8;
+extern ConVar g_104a0e58;
+extern ConVar g_104a0f30;
+
+struct BoneArray_100ad2c0
+{
+	int m_unk0;
+	matrix3x4_t *m_pBones;	// 0x04
+};
+
+struct BoneCtrlElem
+{
+	int iBone;	// 0x00
+	int iParent;	// 0x04
+	float m_flOffset;	// 0x08
+	matrix3x4_t local;	// 0x0c
+	Vector axis;	// 0x3c
+	float length;	// 0x48
+	Vector endPos;	// 0x4c
+	Vector prevEndPos;	// 0x58
+};
+
+struct BCCollide
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+	virtual void WorldSpaceSurroundingBounds(Vector *pMins, Vector *pMaxs);
+};
+
+struct BCOwner
+{
+	bool sub_100967e0(int);
+};
+
+// 2003 SDK public/vector.h
+class RadianEuler
+{
+public:
+	inline RadianEuler(void)							{ }
+	inline RadianEuler(vec_t X, vec_t Y, vec_t Z)		{ x = X; y = Y; z = Z; }
+
+	// Initialization
+	inline void Init(vec_t ix=0.0f, vec_t iy=0.0f, vec_t iz=0.0f)	{ x = ix; y = iy; z = iz; }
+
+	vec_t x, y, z;
+};
+
+void sub_10108450(const matrix3x4_t &in, matrix3x4_t &out);	// MatrixInvert
+void sub_10108a50(const matrix3x4_t &in1, const matrix3x4_t &in2, matrix3x4_t &out);	// ConcatTransforms
+void sub_10107e40(const matrix3x4_t &mat, Quaternion &q, Vector &pos);	// MatrixAngles
+void sub_1010a140(const Quaternion &p, const Quaternion &q, float t, Quaternion &qt);	// QuaternionSlerp
+void sub_1010a540(const Quaternion &q, const Vector &pos, matrix3x4_t &mat);	// QuaternionMatrix
+void sub_1010a930(const Quaternion &q, RadianEuler &angles);	// QuaternionAngles
+void sub_10109440(const RadianEuler &angles, const Vector &position, matrix3x4_t &mat);	// AngleMatrix
+
+class CUnknown100ad2c0
+{
+public:
+	int m_unk0;
+	int m_n4;	// 0x04
+	float m_flMaxAngle;	// 0x08
+	float m_flSpring;	// 0x0c
+	float m_flDamp;	// 0x10
+	float m_flGravity;	// 0x14
+	float m_flLastTime;	// 0x18
+	float m_unk1c;
+	float m_flBlend;	// 0x20
+	int m_nCount;	// 0x24
+	BoneCtrlElem *m_pElems;	// 0x28
+	int m_iBone;	// 0x2c
+	Quaternion m_q;	// 0x30
+	Vector m_pos;	// 0x40
+	bool m_bFirst;	// 0x4c
+	bool m_b4d;	// 0x4d
+
+	void sub_100ac880(BCOwner *pEnt, BoneArray_100ad2c0 *bones);
+	void sub_100ad130(BoneArray_100ad2c0 *bones, float floorZ);
+	void sub_100ad1c0(float dt, float floorZ);
+	void sub_100ad2c0(float dt, BoneArray_100ad2c0 *bones, float floorZ);
+};
+
+void CUnknown100ad2c0::sub_100ac880(BCOwner *pEnt, BoneArray_100ad2c0 *bones)
+{
+	float curtime = engine->Time(m_b4d);
+	float dt = curtime - m_flLastTime;
+	if (dt < 0.001f)
+	{
+		dt = 0;
+		curtime = m_flLastTime;
+	}
+
+	bool bReverse = pEnt && !pEnt->sub_100967e0(m_n4);
+	float delta = dt / g_104a0dc8.GetFloat();
+	if (bReverse)
+		delta = -delta;
+	m_flBlend += delta;
+
+	float floorZ = -32000.0f;
+	if (pEnt && g_104a0e58.GetInt())
+	{
+		Vector mins, maxs;
+		((BCCollide *)((char *)pEnt + 0x190))->WorldSpaceSurroundingBounds(&mins, &maxs);
+		floorZ = mins[2];
+	}
+
+	if (!(m_flLastTime < 0.0f) && !(curtime - m_flLastTime > 0.15) && !(m_flBlend <= 0.0f))
+	{
+		Vector pos1[350];
+		Vector pos2[350];
+		Quaternion q1[350];
+		Quaternion q2[350];
+
+		if (m_pElems && m_flBlend < 1.0f)
+		{
+			for (int i = 0; i < m_nCount; i++)
+			{
+				matrix3x4_t inv, local;
+				sub_10108450(bones->m_pBones[m_pElems[i].iParent], inv);
+				sub_10108a50(inv, bones->m_pBones[m_pElems[i].iBone], local);
+				sub_10107e40(local, q1[i], pos1[i]);
+			}
+		}
+		else
+		{
+			m_flBlend = 1.0f;
+		}
+
+		if (dt <= 0.0f)
+		{
+			sub_100ad2c0(0, bones, floorZ);
+		}
+		else
+		{
+			static ConVar bc_override("bc_override", "0", 0);
+			if (bc_override.GetInt())
+			{
+				static ConVar bc_maxangle("bc_maxangle", "15.0", 0);
+				static ConVar bc_spring("bc_spring", "1.0", 0);
+				static ConVar bc_damp("bc_damp", "0.8", 0);
+				static ConVar bc_gravity("bc_gravity", "3.0", 0);
+				m_flMaxAngle = bc_maxangle.GetFloat() * 0.017453292f;
+				m_flSpring = pow(10.0, -bc_spring.GetFloat());
+				m_flDamp = bc_damp.GetFloat();
+				m_flGravity = bc_gravity.GetFloat();
+			}
+
+			m_flLastTime = curtime;
+			int steps = (int)ceil(dt * 300.0f);
+			if (steps > 10)
+				steps = 10;
+			float stepDt = dt / steps;
+
+			Vector vTarget;
+			Quaternion qTarget;
+			sub_10107e40(bones->m_pBones[m_iBone], qTarget, vTarget);
+
+			if (m_bFirst)
+			{
+				sub_100ad2c0(0, bones, floorZ);
+				for (int j = 0; j < m_nCount; j++)
+					m_pElems[j].prevEndPos = m_pElems[j].endPos;
+
+				steps = steps * 2 + 20;
+				for (int k = 0; k < steps; k++)
+				{
+					float t = (k + 1) * stepDt / steps;
+					sub_100ad1c0(t, floorZ);
+					sub_100ad2c0(t, bones, floorZ);
+				}
+			}
+			else
+			{
+				for (int k = 0; k < steps; k++)
+				{
+					sub_100ad1c0(stepDt, floorZ);
+					float frac = (float)(k + 1) / steps;
+					Quaternion qOut;
+					sub_1010a140(m_q, qTarget, frac, qOut);
+					Vector posOut;
+					VectorLerp(m_pos, vTarget, frac, posOut);
+					sub_1010a540(qOut, posOut, bones->m_pBones[m_iBone]);
+					sub_100ad2c0(stepDt, bones, floorZ);
+				}
+			}
+
+			m_q = qTarget;
+			m_pos = vTarget;
+			m_flLastTime = curtime;
+			m_bFirst = false;
+		}
+
+		if (m_pElems && m_flBlend < 1.0f)
+		{
+			for (int i = 0; i < m_nCount; i++)
+			{
+				Vector v;
+				Quaternion q;
+				matrix3x4_t inv, local;
+				sub_10108450(bones->m_pBones[m_pElems[i].iParent], inv);
+				sub_10108a50(inv, bones->m_pBones[m_pElems[i].iBone], local);
+				sub_10107e40(local, q, v);
+				sub_1010a140(q1[i], q, m_flBlend, q2[i]);
+				VectorLerp(pos1[i], v, m_flBlend, pos2[i]);
+			}
+			for (i = 0; i < m_nCount; i++)
+			{
+				RadianEuler angles;
+				matrix3x4_t local;
+				sub_1010a930(q2[i], angles);
+				sub_10109440(angles, pos2[i], local);
+				sub_10108a50(bones->m_pBones[m_pElems[i].iParent], local, bones->m_pBones[m_pElems[i].iBone]);
+			}
+		}
+
+		if (m_nCount == 1 && m_pElems)
+		{
+			for (int j = 0; j < 3; j++)
+			{
+				for (int k = 0; k < 3; k++)
+					bones->m_pBones[m_pElems->iBone][j][k] *= g_104a0f30.GetFloat();
+			}
+		}
+	}
+	else
+	{
+		m_flLastTime = curtime;
+		m_flBlend = 0;
+		sub_100ad130(bones, floorZ);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ad130 size=0x81
 #include "Vector.h"
 #include "matrix3x4_t.h"

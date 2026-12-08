@@ -4884,6 +4884,7 @@
 0x100ac740 func   ?sub_100ac740@CUnknown100ac740@@QAEHXZ CUnknown100ac740::sub_100ac740
 0x100ac760 func   ?sub_100ac760@CUnknown100ac760@@QAEXXZ CUnknown100ac760::sub_100ac760
 0x100ac780 func   ?sub_100ac780@CUnknown100ac780@@QAEXXZ CUnknown100ac780::sub_100ac780
+0x100ac880 func   ?sub_100ac880@CUnknown100ad2c0@@QAEXPAUBCOwner@@PAUBoneArray_100ad2c0@@@Z CUnknown100ad2c0::sub_100ac880
 0x100ad130 func   ?sub_100ad130@CUnknown100ad130@@QAEXPAUBoneHolder_100ad130@@M@Z CUnknown100ad130::sub_100ad130
 0x100ad1c0 func   ?sub_100ad1c0@CUnknown100ad2c0@@QAEXMM@Z CUnknown100ad2c0::sub_100ad1c0
 0x100ad2c0 func   ?sub_100ad2c0@CUnknown100ad2c0@@QAEXMPAUBoneArray_100ad2c0@@M@Z CUnknown100ad2c0::sub_100ad2c0
