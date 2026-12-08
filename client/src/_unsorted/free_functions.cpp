@@ -186832,6 +186832,418 @@ struct V1017 { char pad[0x80]; E1017 e[7]; int sub_1017dc00(); };
 int V1017::sub_1017dc00() { int s = 0; for (int i = 0; i < 7; i++) s += e[i].a; return s; }
 // END FUNCTION
 
+// FUNCTION: 0x1017dc20 size=0x14a5
+#include "CharEditStatsPanel.h"
+#include "vgui2__TextEntry.h"
+#include "CHUDSprite.h"
+#include "StatOwner2.h"
+#include "C_BasePlayer.h"
+#include "CHud.h"
+#include "CStatDefault3List.h"
+#include "CVStatInfoList_t.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Color_1017dc20
+{
+	Color_1017dc20() {}
+	unsigned char c[4];
+};
+
+struct Scheme_1017dc20
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	virtual int GetFont(const char *name);
+	virtual void v5();
+	virtual Color_1017dc20 GetColor(const char *name);
+};
+
+struct Obj_101ac830 { Scheme_1017dc20 *sub_101ac830(); };
+
+#define V(n) virtual void f##n();
+#define V5(a) V(a##0) V(a##1) V(a##2) V(a##3) V(a##4)
+#define V10(a) V5(a) V(a##5) V(a##6) V(a##7) V(a##8) V(a##9)
+struct W_1017dc20
+{
+	V10(a) V10(b)						// 0..19
+	V(c0)							// 20
+	virtual int vfunc21(int);				// 21
+	V10(d) V10(e) V5(f) V(g0) V(g1) V(g2)			// 22..49
+	virtual void vfunc50(int);				// 50
+	virtual void vfunc51(int);				// 51
+	V5(h) V(i0) V(i1) V(i2)				// 52..59
+	virtual void vfunc60(void *);				// 60
+	V(j0)							// 61
+	virtual void vfunc62(char);				// 62
+	virtual void vfunc63(char);				// 63
+	V10(k) V10(l) V10(m) V10(n) V(o0) V(o1) V(o2)		// 64..106
+	virtual void vfunc107(const char *);			// 107
+	virtual void vfunc108(const char *);			// 108
+	V(p0) V(p1)						// 109..110
+	virtual void vfunc111(int);				// 111
+	V5(q) V(r0)					// 112..117
+	virtual void vfunc118(int);				// 118
+	V10(s) V(t0) V(t1) V(t2)				// 119..131
+	virtual void vfunc132(int);				// 132
+	V(u0)							// 133
+	virtual void vfunc134(char);				// 134
+	V(u1) V(u2) V(u3)					// 135..137
+	virtual void vfunc138(char);				// 138
+	V10(w) V10(x) V(y0) V(y1) V(y2)				// 139..161
+	virtual void vfunc162(char *);				// 162
+	void sub_101a9950(int x, int y, int wide, int tall);
+	char m_pad04[0xb8 - 4];
+	int m_nb8;
+	int m_nbc;
+	CHUDSprite *m_pc0;
+	char m_padc4[0xf4 - 0xc4];
+	int m_nf4;
+};
+#undef V
+#undef V5
+#undef V10
+
+struct Ctor_1017dc20
+{
+	W_1017dc20 *sub_10170e70(void *parent, const char *name, const char *text, int flags);
+	W_1017dc20 *sub_1018ca20(void *parent, const char *name, const char *text);
+	W_1017dc20 *sub_1017d1d0(void *parent, const char *name, const char *text);
+	W_1017dc20 *sub_1017c900(void *parent, const char *name, const char *text);
+};
+
+struct FeatBtn_1017dc20 { void sub_1017d370(int); };
+struct Button_1017dc20 { int sub_1017b270(int); };
+
+struct StatGroup_1017dc20
+{
+	void sub_1017f910(void *panel, CVStatInfoList_t *list, int index, void *a, void *b, void *c, void *d, int *e, int title,
+		int f, int g, int h, int i, int j, int k, int l, int m, int n, const char *o);
+	void sub_10180840(bool bVisible);
+};
+
+struct StatsHelpers_1017dc20
+{
+	void sub_1017f1a0();
+	void sub_1017f340();
+	void sub_1017dba0();
+};
+
+struct VPlayer_1017dc20
+{
+	int sub_1008ebb0();
+	char sub_1008eb70();
+};
+
+struct FeatRec_1017dc20
+{
+	int m_nID;
+	const char *m_pszName;
+	int m_unk08;
+	int m_unk0c;
+	void sub_1014ada0(int id);
+};
+
+struct FeatTable_1017dc20
+{
+	int nCount;
+	int nType;
+	int nY;
+	int nFeat[5];
+};
+
+extern CStatDefault3List g_105e74fc;
+extern CVStatInfoList_t g_105f9220;
+extern CVStatInfoList_t g_105f90b8;
+extern CVStatInfoList_t g_105f8c60;
+extern void *g_105fb6e8;
+extern void *g_105fb6ec;
+extern void *g_105fb6f0;
+extern void *g_105fb6f4;
+extern void *g_105fb6f8;
+extern const char *g_105e8130;
+extern char g_102de300[];
+extern FeatTable_1017dc20 g_102d1668[5];
+extern int g_105fb600[16];
+extern int g_105fb640[23];
+extern int g_105e8138;
+extern FeatRec_1017dc20 **g_105e813c;
+extern unsigned char g_10680f34;
+extern FeatRec_1017dc20 g_10680f40;
+void sub_1007db20();
+
+const char *sub_1018c870(const char *name);
+int sub_100cd0f0();
+int sub_100cd100();
+char sub_101713e0();
+bool sub_1017f0d0(int a, int b);
+void sub_1018c2a0(void *panel, void *ppOut, const char *text, int x, int y, int w, int h, const char *font);
+void sub_1018cac0(void *panel, void *ppOut, const char *name, int x, int y, int w, int h, const char *font);
+void sub_1018c3e0(void *panel, void *ppOut, const char *name, int x, int y, int w, int h, const char *text);
+void sub_1018c560(void *panel, void *ppOut, void *ref, const char *name, int x, int y, int h);
+void sub_1018c710(void *panel, void *ppOut, void *ref, const char *name, int x, int y, int h);
+void sub_1018c8f0(void *panel, void *ppOut, const char *name, const char *text, int x, int y, int w, int h);
+void sub_1017c7c0(void *panel, void *ppOut, const char *name, const char *text, int x, int y, int w, int h);
+
+#define XRES(x) ((int)((x) * (sub_100cd100() * (1.0 / 1024))))
+#define YRES(y) ((int)((y) * (sub_100cd0f0() * (1.0 / 768))))
+#define CM(type, off) (*(type *)((char *)this + (off)))
+
+static inline FeatRec_1017dc20 *FindFeat_1017dc20(int id)
+{
+	for (int i = 0; i < g_105e8138; i++)
+	{
+		if (g_105e813c[i]->m_nID == id)
+			return g_105e813c[i];
+	}
+	if (!(g_10680f34 & 1))
+	{
+		g_10680f34 |= 1;
+		g_10680f40.sub_1014ada0(-1);
+		atexit(sub_1007db20);
+	}
+	return &g_10680f40;
+}
+
+// TARGET: CharEditStatsPanel::sub_1017dc20
+void CharEditStatsPanel::sub_1017dc20()
+{
+	Scheme_1017dc20 *scheme = ((Obj_101ac830 *)this)->sub_101ac830();
+	int fontSmall = scheme->GetFont(sub_1018c870("PercolatorSmall"));
+	int fontPara = scheme->GetFont(sub_1018c870("ParagraphText"));
+	int fontCop = scheme->GetFont(sub_1018c870("Copperplate"));
+	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return;
+
+	char *pPanel = (char *)gHUD.FindElement("CharEditPanel");
+	StatDefault3 *pClan = g_105e74fc.sub_10140000(((VPlayer_1017dc20 *)pPlayer)->sub_1008ebb0());
+	g_105fb6e8 = (char *)this + 0xc0;
+	g_105fb6ec = (char *)this + 0x10c;
+	g_105fb6f0 = (char *)this + 0x158;
+	g_105fb6f4 = (char *)this + 0x1a4;
+
+	((StatGroup_1017dc20 *)((char *)this + 0xc0))->sub_1017f910(this, &g_105f9220, 0, (char *)pPlayer + 0x1214, (char *)pPlayer + 0x1188,
+		pPanel + 0xd84, (char *)this + 0x2ec, pClan->m_d0[0], g_105f93c0.sub_1015f160("AttributeGroup"), 3, 9, 1, 0x16, 0x65, 3, 1, 0, 0, 0);
+	((StatGroup_1017dc20 *)((char *)this + 0x10c))->sub_1017f910(this, &g_105f90b8, 1, (char *)pPlayer + 0x12dc, (char *)pPlayer + 0x12a8,
+		pPanel + 0xe10, (char *)this + 0x378, pClan->m_d0[1], g_105f93c0.sub_1015f160("AbilityGroup"), 3, 0xc, 1, 0x16, 0xfb, 4, 1, 0, 3, 0);
+	((StatGroup_1017dc20 *)((char *)this + 0x158))->sub_1017f910(this, &g_105f8c60, 2, (char *)pPlayer + 0x135c, (char *)pPlayer + 0x1318,
+		pPanel + 0xe44, (char *)this + 0x3ac, pClan->m_pd8, -1, 0, 0xd, 0, 0x16, 0x1ac, 3, 0, 1, 6, 0);
+	((StatGroup_1017dc20 *)((char *)this + 0x158))->sub_10180840(0);
+	((StatGroup_1017dc20 *)((char *)this + 0x1a4))->sub_1017f910(this, &g_105f8c60, 2, (char *)pPlayer + 0x135c, (char *)pPlayer + 0x1318,
+		pPanel + 0xe44, (char *)this + 0x3ac, pClan->m_pd8, -1, 0, 4, 0xd, 0x16, 0x1ac, 3, 0, 1, 6, g_105f93c0.sub_1015f2f0("NuminaGroup")->sub_1015ecd0(0));
+
+	CM(int, 0x208) = 0;
+	int font = scheme->GetFont(sub_1018c870("PercolatorMedium"));
+	void *mem = vgui2::Panel::operator new(0xc4);
+	W_1017dc20 *info = mem ? ((Ctor_1017dc20 *)mem)->sub_10170e70(this, "InfoF", "InfoF", 0) : NULL;
+	CM(W_1017dc20 *, 0x204) = info;
+	info->vfunc118(font);
+	info->vfunc108(g_102de300);
+	info->vfunc63(false);
+	info->vfunc51(*(int *)&scheme->GetColor("TitleText"));
+	info->vfunc50(*(int *)&scheme->GetColor("GhostControlBG"));
+	info->vfunc111(4);
+	info->sub_101a9950(XRES(768), YRES(101), XRES(256), YRES(512));
+	info->vfunc60(NULL);
+	info->m_nb8 = XRES(256);
+	info->m_nbc = YRES(512);
+	info->m_pc0 = new CHUDSprite("interface/charactermaintenance/featwindow", 0, 0, 0x100, 0x200, 0x100, 0x200);
+	sub_1018c2a0(this, &CM(void *, 0x208), g_105e8130 ? g_105e8130 : g_102de300, 0x332, 6, 0xa4, 0x18, "PercolatorMedium");
+
+	int featGroup = g_105f93c0.sub_1015f160("FeatGroup");
+	int nLabel = 0;
+	int nRow = 0;
+	for (int r = 0; r < 5; r++)
+	{
+		FeatTable_1017dc20 *rec = &g_102d1668[r];
+		int nY = rec->nY;
+		switch (rec->nType)
+		{
+		case 1:
+			if (((VPlayer_1017dc20 *)pPlayer)->sub_1008eb70())
+				continue;
+			break;
+		case 2:
+			if (!((VPlayer_1017dc20 *)pPlayer)->sub_1008eb70())
+				continue;
+			break;
+		}
+
+		const char *name = g_105f93c0.sub_1015f270(featGroup)->sub_1015ecd0(nRow);
+		mem = vgui2::Panel::operator new(0xb8);
+		W_1017dc20 *lbl = mem ? ((Ctor_1017dc20 *)mem)->sub_1018ca20(this, name, name) : NULL;
+		((W_1017dc20 **)((char *)this + 0x28c))[nRow] = lbl;
+		lbl->vfunc118(fontSmall);
+		lbl->vfunc63(0);
+		lbl->vfunc62(0);
+		lbl->vfunc111(4);
+		lbl->sub_101a9950(XRES(790), YRES(nY + 41), XRES(210), YRES(24));
+		nRow++;
+
+		for (int k = 0; k < rec->nCount; k++)
+		{
+			int id = rec->nFeat[k];
+			g_105fb600[nLabel] = id;
+			const char *nm = FindFeat_1017dc20(id)->m_pszName;
+			if (!nm)
+				nm = g_102de300;
+			mem = vgui2::Panel::operator new(0xc4);
+			W_1017dc20 *pB = mem ? ((Ctor_1017dc20 *)mem)->sub_1017d1d0(this, nm, nm) : NULL;
+			((W_1017dc20 **)((char *)this + 0x20c))[nLabel] = pB;
+			pB->vfunc118(fontCop);
+			pB->vfunc63(0);
+			pB->vfunc62(0);
+			pB->vfunc111(4);
+			pB->sub_101a9950(XRES(790), YRES(nY + 64), XRES(210), YRES(24));
+			int nReq = FindFeat_1017dc20(id)->m_unk0c;
+			if (sub_1017f0d0(nReq, 1))
+				((FeatBtn_1017dc20 *)pB)->sub_1017d370(1);
+
+			char buf[64];
+			sprintf(buf, "f %d", nLabel);
+			mem = vgui2::Panel::operator new(0x100);
+			W_1017dc20 *pC = mem ? ((Ctor_1017dc20 *)mem)->sub_1017c900(this, buf, buf) : NULL;
+			((W_1017dc20 **)((char *)this + 0x24c))[nLabel] = pC;
+			pC->vfunc108(g_102de300);
+			pC->m_nf4 = 0;
+			pC->vfunc63(0);
+			pC->vfunc62(0);
+			pC->vfunc111(4);
+			pC->sub_101a9950(XRES(790), YRES(nY + 64), XRES(210), YRES(24));
+			sprintf(buf, "f %d", nLabel);
+			pC->vfunc162(buf);
+			nY += 21;
+			nLabel++;
+		}
+	}
+
+	memset(g_105fb640, -1, sizeof(g_105fb640));
+	for (int i = 0; i < 16; i++)
+		g_105fb640[g_105fb600[i]] = i;
+	g_105fb6f8 = (char *)this + 0x20c;
+
+	font = scheme->GetFont(sub_1018c870("PercolatorMedium"));
+	mem = vgui2::Panel::operator new(0xc4);
+	info = mem ? ((Ctor_1017dc20 *)mem)->sub_10170e70(this, "InfoL", "InfoL", 0) : NULL;
+	CM(W_1017dc20 *, 0x29c) = info;
+	info->vfunc118(font);
+	info->vfunc108(g_102de300);
+	info->vfunc63(false);
+	info->vfunc51(*(int *)&scheme->GetColor("TitleText"));
+	info->vfunc50(*(int *)&scheme->GetColor("GhostControlBG"));
+	info->vfunc111(4);
+	info->sub_101a9950(XRES(15), YRES(524), XRES(4), YRES(230));
+	info->vfunc60(NULL);
+	info->m_nb8 = XRES(754);
+	info->m_nbc = YRES(230);
+	info->m_pc0 = new CHUDSprite("interface/charactermaintenance/infowindow", 0x86, 0x1f, 0x2f4, 0xc2, 0x400, 0x100);
+
+	sub_1018cac0(this, &CM(void *, 0x2ac), "CatTitle", 0x25, 0x1b1, 0x2de, 0x1e, "PercolatorMedium");
+	sub_1018cac0(this, &CM(void *, 0x2a0), "InfoTitle", 0x25, 0x207, 0x2de, 0x1e, "PercolatorMedium");
+	sub_1018cac0(this, &CM(void *, 0x2a4), "InfoXP", 0x1c9, 0x1b1, 0x12c, 0x1e, "PercolatorMedium");
+	CM(W_1017dc20 *, 0x2a4)->vfunc111(5);
+
+	W_1017dc20 *pText = (W_1017dc20 *)new vgui2::TextEntry(this, "InfoWin");
+	CM(W_1017dc20 *, 0x2a8) = pText;
+	pText->vfunc132(fontPara);
+	CM(W_1017dc20 *, 0x2a8)->vfunc107(g_102de300);
+	CM(W_1017dc20 *, 0x2a8)->vfunc51(*(int *)&scheme->GetColor("VUnselectedText"));
+	CM(W_1017dc20 *, 0x2a8)->sub_101a9950(XRES(37), YRES(549), XRES(734), YRES(185));
+	CM(W_1017dc20 *, 0x2a8)->vfunc134(0);
+	CM(W_1017dc20 *, 0x2a8)->vfunc138(1);
+	CM(W_1017dc20 *, 0x2a8)->vfunc62(0);
+
+	pText = (W_1017dc20 *)new vgui2::TextEntry(this, "CatText1");
+	CM(W_1017dc20 *, 0x2b0) = pText;
+	pText->vfunc132(fontPara);
+	CM(W_1017dc20 *, 0x2b0)->vfunc107(g_102de300);
+	CM(W_1017dc20 *, 0x2b0)->vfunc51(*(int *)&scheme->GetColor("VUnselectedText"));
+	CM(W_1017dc20 *, 0x2b0)->sub_101a9950(XRES(37), YRES(463), XRES(734), YRES(96));
+	CM(W_1017dc20 *, 0x2b0)->vfunc134(0);
+	CM(W_1017dc20 *, 0x2b0)->vfunc138(1);
+	CM(W_1017dc20 *, 0x2b0)->vfunc62(0);
+
+	pText = (W_1017dc20 *)new vgui2::TextEntry(this, "CatText2");
+	CM(W_1017dc20 *, 0x2b4) = pText;
+	pText->vfunc132(fontPara);
+	CM(W_1017dc20 *, 0x2b4)->vfunc107(g_102de300);
+	CM(W_1017dc20 *, 0x2b4)->vfunc51(*(int *)&scheme->GetColor("VUnselectedText"));
+	CM(W_1017dc20 *, 0x2b4)->sub_101a9950(XRES(37), YRES(483), XRES(734), YRES(24));
+	CM(W_1017dc20 *, 0x2b4)->vfunc134(0);
+	CM(W_1017dc20 *, 0x2b4)->vfunc138(1);
+	CM(W_1017dc20 *, 0x2b4)->vfunc62(0);
+
+	pText = (W_1017dc20 *)new vgui2::TextEntry(this, "StatText2");
+	CM(W_1017dc20 *, 0x2b8) = pText;
+	pText->vfunc132(fontPara);
+	CM(W_1017dc20 *, 0x2b8)->vfunc107(g_102de300);
+	CM(W_1017dc20 *, 0x2b8)->vfunc51(*(int *)&scheme->GetColor("VUnselectedText"));
+	CM(W_1017dc20 *, 0x2b8)->sub_101a9950(XRES(37), YRES(584), XRES(734), YRES(24));
+	CM(W_1017dc20 *, 0x2b8)->vfunc134(0);
+	CM(W_1017dc20 *, 0x2b8)->vfunc138(0);
+	CM(W_1017dc20 *, 0x2b8)->vfunc62(0);
+
+	font = scheme->GetFont(sub_1018c870("PercolatorMedium"));
+	mem = vgui2::Panel::operator new(0xc4);
+	info = mem ? ((Ctor_1017dc20 *)mem)->sub_10170e70(this, "Exp", "Exp", 0) : NULL;
+	CM(W_1017dc20 *, 0x2bc) = info;
+	info->vfunc118(font);
+	info->vfunc108(g_102de300);
+	info->vfunc63(false);
+	info->vfunc51(*(int *)&scheme->GetColor("TitleText"));
+	info->vfunc50(*(int *)&scheme->GetColor("GhostControlBG"));
+	info->vfunc111(4);
+	info->sub_101a9950(XRES(800), YRES(640), XRES(208), YRES(41));
+	info->vfunc60(NULL);
+	info->m_nb8 = XRES(208);
+	info->m_nbc = YRES(40);
+	info->m_pc0 = new CHUDSprite("interface/charactermaintenance/experience", 0x17, 0xb, 0xd0, 0x28, 0x100, 0x40);
+
+	const char *const &title = g_105f9220.sub_1015cfe0(0x22)->m_pszTitle;
+	sub_1018c2a0(this, &CM(void *, 0x2c0), title ? title : g_102de300, 0x332, 0x200, 0xa4, 0x18, "PercolatorSmall");
+	sub_1018c3e0(this, &CM(void *, 0x2c4), "Exp", 0x320, 0x223, 0xd0, 0x18, "0");
+	sub_1018c560(this, &CM(void *, 0x2c8), CM(void *, 0x2c0), "Exp", 0x319, 0x204, 0x10);
+	sub_1018c710(this, &CM(void *, 0x2cc), CM(void *, 0x2c0), "Exp2", 0x3f0, 0x204, 0x10);
+
+	CM(void *, 0x2d0) = NULL;
+	sub_1018c8f0(this, &CM(void *, 0x2d0), "Cancel", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(5), 0x38d, 0x273, 0x63, 0x1b);
+	if (!sub_101713e0())
+		CM(Button_1017dc20 *, 0x2d0)->sub_1017b270(0x1b);
+	else
+		CM(Button_1017dc20 *, 0x2d0)->sub_1017b270(0x1c);
+	sub_1017c7c0(this, &CM(void *, 0x2d4), "Accept", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(6), 0x320, 0x273, 0x63, 0x1b);
+	CM(Button_1017dc20 *, 0x2d4)->sub_1017b270(0x1d);
+	sub_1018c8f0(this, &CM(void *, 0x2d8), "Reset", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(0x10), 0x320, 0x253, 0xd0, 0x1b);
+	CM(Button_1017dc20 *, 0x2d8)->sub_1017b270(0x1a);
+	sub_1018c8f0(this, &CM(void *, 0x2dc), "AutoSpendPoints", g_105f93c0.sub_1015f2f0("UIMiscStrs")->sub_1015ecd0(0x16), 0x320, 0x253, 0xd0, 0x1b);
+	CM(Button_1017dc20 *, 0x2dc)->sub_1017b270(0x19);
+
+	((StatsHelpers_1017dc20 *)this)->sub_1017f1a0();
+	((StatsHelpers_1017dc20 *)this)->sub_1017f340();
+	((StatsHelpers_1017dc20 *)this)->sub_1017dba0();
+	if (sub_101713e0())
+	{
+		CM(W_1017dc20 *, 0x2d8)->vfunc21(1);
+		CM(W_1017dc20 *, 0x2dc)->vfunc21(0);
+		CM(W_1017dc20 *, 0x2bc)->vfunc21(0);
+		CM(W_1017dc20 *, 0x2c0)->vfunc21(0);
+		CM(W_1017dc20 *, 0x2c4)->vfunc21(0);
+		CM(W_1017dc20 *, 0x2c8)->vfunc21(0);
+	}
+	else
+	{
+		CM(W_1017dc20 *, 0x2d8)->vfunc21(0);
+		CM(W_1017dc20 *, 0x2dc)->vfunc21(0);
+		CM(W_1017dc20 *, 0x2bc)->vfunc21(1);
+		CM(W_1017dc20 *, 0x2c0)->vfunc21(1);
+		CM(W_1017dc20 *, 0x2c4)->vfunc21(1);
+		CM(W_1017dc20 *, 0x2c8)->vfunc21(1);
+	}
+	sub_1017f290();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017f0d0 size=0x1b
 char sub_1018c840();
 bool sub_1017f0d0(int a, int b)
