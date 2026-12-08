@@ -84752,6 +84752,106 @@ int CUnknown100c18e0::sub_100c18e0(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c1900 size=0x1cb
+#define PCD_LPF_CTOR
+#include "Vector.h"
+#include "utlvector.h"
+#include "C_RecipientFilter.h"
+
+extern "C" __declspec(dllimport) int Q_strcasecmp(const char *s1, const char *s2);
+
+#define PITCH_NORM		100
+#define SOUND_FROM_WORLD	0
+#define CHAN_STATIC		6
+
+// enginesound (g_104a5818, "IEngineSoundClient003"). VtMB's slot 3 is the float-attenuation EmitSound
+// (C_BaseAnimating 0x100935a0 and CTempEnts pass 0.8f there); slot 10 is EmitAmbientSound.
+struct IEngineSound_104a5818
+{
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual void EmitSound( IRecipientFilter& filter, int iEntIndex, int iChannel, const char *pSample,
+		float flVolume, float flAttenuation, int iFlags = 0, int iPitch = PITCH_NORM,
+		const Vector *pOrigin = 0, const Vector *pDirection = 0, bool bUpdatePositions = true, float soundtime = 0.0f );
+	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+	virtual void v8(); virtual void v9();
+	virtual void EmitAmbientSound( const char *pSample, float flVolume, int iPitch = PITCH_NORM, int flags = 0, float soundtime = 0.0f );
+};
+
+extern IEngineSound_104a5818 *g_104a5818;
+
+// VtMB keeps the older float attenuation where the 2003 SDK has soundlevel_t: its caller
+// ProcessPlayLooping (0x100c1310) reads an "attenuation" key (default 0.8f) and passes it here.
+struct loopingsound_t
+{
+	Vector		position;		// position (if !isAmbient)
+	const char	*pWaveName;		// name of the wave file
+	float		volumeTarget;	// target volume level (fading towards this)
+	float		volumeCurrent;	// current volume level
+	float		attenuation;	// attenuation of the sound (if !isAmbient)
+	int			pitch;			// pitch shift
+	int			id;				// Used to fade out sounds that don't belong to the most current setting
+	bool		isAmbient;		// Ambient sounds have no spatialization - they play from everywhere
+};
+
+struct Soundscape_100c1900
+{
+	char pad0[0x58];
+	CUtlVector<loopingsound_t> m_loopingSounds;	// list of currently playing sounds
+	char pad6c[0x84 - 0x6c];
+	int m_loopingSoundId;						// marks when the sound was issued
+
+	int sub_100c1900(const char *pSoundName, bool isAmbient, float volume, float attenuation, int pitch, const Vector &position);
+};
+
+// TARGET: Soundscape_100c1900::sub_100c1900
+// C_SoundscapeSystem::AddLoopingSound, 2003 SDK c_soundscape.cpp text with VtMB's float attenuation
+int Soundscape_100c1900::sub_100c1900(const char *pSoundName, bool isAmbient, float volume, float attenuation, int pitch, const Vector &position)
+{
+	int soundSlot = m_loopingSounds.Count() - 1;
+	while ( soundSlot >= 0 )
+	{
+		loopingsound_t &sound = m_loopingSounds[soundSlot];
+		if ( sound.id != m_loopingSoundId && sound.isAmbient == isAmbient && sound.pitch == pitch &&
+			!Q_strcasecmp( pSoundName, sound.pWaveName ) && sound.position == position )
+		{
+			// reuse this sound
+			break;
+		}
+		soundSlot--;
+	}
+
+	if ( soundSlot < 0 )
+	{
+		// can't find the sound in the list, make a new one
+		soundSlot = m_loopingSounds.AddToTail();
+		if ( isAmbient )
+		{
+			// start at 0 and fade in
+			g_104a5818->EmitAmbientSound( pSoundName, 0, pitch );
+			m_loopingSounds[soundSlot].volumeCurrent = 0.0;
+		}
+		else
+		{
+			// non-ambients at 0 volume are culled, so start at 0.05
+			CLocalPlayerFilter filter;
+			g_104a5818->EmitSound( filter, SOUND_FROM_WORLD, CHAN_STATIC, pSoundName, 0.05, attenuation, 0, pitch, &position );
+			m_loopingSounds[soundSlot].volumeCurrent = 0.05;
+		}
+	}
+	loopingsound_t &sound = m_loopingSounds[soundSlot];
+	// fill out the slot
+	sound.pWaveName = pSoundName;
+	sound.volumeTarget = volume;
+	sound.pitch = pitch;
+	sound.id = m_loopingSoundId;
+	sound.isAmbient = isAmbient;
+	sound.position = position;
+	sound.attenuation = attenuation;
+
+	return soundSlot;
+}
+// END FUNCTION
+
 // FUNCTION: 0x100c1ad0 size=0x30
 namespace lifted {
 extern int g_104a5818;
