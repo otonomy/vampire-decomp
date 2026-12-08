@@ -49,8 +49,9 @@ public:
     int m_unk104;
     float m_f108;	// 0x108: camera blend (sub_100fdfa0 eases m_vec164 / m_ang170 with it)
     Vector m_vec10c;	// 0x10c: vehicle eye offset
-    Vector m_vec118;	// 0x118: lerp from (pitch, yaw offset, distance scale)
-    Vector m_vec124;	// 0x124: lerp to
+    struct CamParams_t { float x, y, z; };	// pitch, yaw offset, distance scale (sub_100fdd80 copies them from the 3-entry table 0x102bcf50)
+    CamParams_t m_vec118;	// 0x118: lerp from
+    CamParams_t m_vec124;	// 0x124: lerp to
     float m_f130;	// 0x130: time of the last update
     float m_f134;	// 0x134: lerp t
     float m_f138;
