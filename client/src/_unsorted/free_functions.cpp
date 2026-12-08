@@ -80828,6 +80828,102 @@ void C_Func_Dust::sub_100babb0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bae90 size=0x2be
+typedef unsigned char PMaterialHandle_100bae90;	// PMaterialHandle: VtMB GetPMaterial returns a byte handle
+#include "engineclient.h"
+#include "Vector.h"
+
+extern "C" int rand(void);
+
+struct SP_100bae90
+{
+	char pad[0x18];
+	Vector m_vecVelocity;	// 0x18
+	float m_flRoll;	// 0x24
+	float m_flDieTime;	// 0x28
+	float m_flLifetime;	// 0x2c
+	unsigned char m_uchColor[3];	// 0x30
+	unsigned char m_uchStartAlpha;	// 0x33
+	unsigned char m_uchEndAlpha;	// 0x34
+	unsigned char m_uchStartSize;	// 0x35
+	unsigned char m_uchEndSize;	// 0x36
+	char pad37;
+	float m_flRollDelta;	// 0x38
+};
+struct Emit_100bae90
+{
+	void sub_10118080(const Vector &origin);
+	void sub_101181b0(float nearClip, float farClip);
+	PMaterialHandle_100bae90 sub_101180b0(const char *name);
+	SP_100bae90 *sub_101180c0(int size, PMaterialHandle_100bae90 mat, const Vector &offset);
+	void sub_10117fe0();
+};
+struct Ptr_100bae90
+{
+	Emit_100bae90 *m_p;
+	Emit_100bae90 *operator->() const { return m_p; }
+	~Ptr_100bae90() { if (m_p) m_p->sub_10117fe0(); }
+};
+extern void sub_10118160(Ptr_100bae90 *out, const char *name);
+
+inline void Vector::sub_10004ce0(float minVal, float maxVal)
+{
+	float scale = (maxVal - minVal) * 3.051851e-5f;
+	x = rand() * scale + minVal;
+	y = rand() * scale + minVal;
+	z = rand() * scale + minVal;
+}
+
+// TARGET: sub_100bae90
+void sub_100bae90(const Vector &vecOrigin, const Vector &vecDirection, float flSize, float flSpeed)
+{
+	Ptr_100bae90 pSimple;
+	sub_10118160(&pSimple, "dust");
+	pSimple->sub_10118080(vecOrigin);
+	pSimple->sub_101181b0(32, 64);
+
+	int numPuffs = (int)(flSize * 0.5f);
+	if (numPuffs < 1)
+		numPuffs = 1;
+	else if (numPuffs > 32)
+		numPuffs = 32;
+
+	float speed = flSpeed * 0.1f;
+	if (speed < 0)
+		speed = 1.0f;
+	if (speed > 48.0f)
+		speed = 48.0f;
+
+	Vector offset;
+	for (int i = 0; i < numPuffs; i++)
+	{
+		offset.sub_10004ce0(-flSize, flSize);
+		offset.z = enginerandom->RandomFloat(4.0f, 8.0f);
+		offset += vecOrigin;
+
+		SP_100bae90 *pParticle = pSimple->sub_101180c0(0x3c, pSimple->sub_101180b0("particle/particle_smokegrenade"), offset);
+		if (pParticle != 0)
+		{
+			pParticle->m_flLifetime = 0.0f;
+			pParticle->m_flDieTime = enginerandom->RandomFloat(0.4f, 1.5f);
+			pParticle->m_vecVelocity = vecDirection * enginerandom->RandomFloat(speed * 0.5f, speed) * i;
+			pParticle->m_vecVelocity.z = 0.0f;
+
+			int color = enginerandom->RandomInt(64, 128);
+			pParticle->m_uchColor[0] = color + 16;
+			pParticle->m_uchColor[1] = color + 8;
+			pParticle->m_uchColor[2] = color;
+			pParticle->m_uchStartAlpha = enginerandom->RandomInt(32, 128);
+			pParticle->m_uchEndAlpha = 0;
+			pParticle->m_uchStartSize = enginerandom->RandomInt(2, 8);
+			pParticle->m_uchEndSize = enginerandom->RandomInt(24, 48);
+			pParticle->m_flRoll = enginerandom->RandomInt(0, 360);
+			pParticle->m_flRollDelta = enginerandom->RandomFloat(-1.0f, 1.0f);
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x100bb170 size=0x6
 namespace lifted {
 extern char g_104a26a0;
