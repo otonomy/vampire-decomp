@@ -65369,6 +65369,11 @@ void UtlMem::sub_100ca0b0(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ca120 size=0xa
+#include "utllinkedlist.h"
+CUtlLinkedList<void *, int> g_104a56cc;
+// END FUNCTION
+
 // FUNCTION: 0x100ca9c0 size=0x1e
 struct E_100ca9c0 { int a, b, c; };
 extern int g_104a56e4;
