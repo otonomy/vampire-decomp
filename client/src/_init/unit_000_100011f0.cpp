@@ -9028,6 +9028,21 @@ template <> int ClientClassInit<DT_BaseGrenade::ignored>(DT_BaseGrenade::ignored
 int g_104865b8 = ClientClassInit((DT_BaseGrenade::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1007e480 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1007e4b0();
+class CLinkEntity_1007e490
+{
+public:
+	CLinkEntity_1007e490()
+	{
+		sub_100cde00()->vfunc0("grenade", "CBaseGrenade", 4344, (void *(*)(void))sub_1007e4b0);
+	}
+};
+CLinkEntity_1007e490 g_CLinkEntity_1007e490;
+// END FUNCTION
+
 // FUNCTION: 0x1007f3a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104867b4;
