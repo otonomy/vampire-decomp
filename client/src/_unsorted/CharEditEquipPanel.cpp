@@ -217,6 +217,17 @@ int CharEditEquipPanel::vfunc21(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1017abf0 size=0x5
+#include "CharEditEquipPanel.h"
+namespace lifted {
+int sub_101a9f00();
+}
+void CharEditEquipPanel::vfunc98()
+{
+    lifted::sub_101a9f00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017ac00 size=0x28
 #include "engineclient.h"
 #include "CharEditEquipPanel.h"

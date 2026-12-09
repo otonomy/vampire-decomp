@@ -10216,6 +10216,7 @@
 0x1017a7f0 func   ?sub_1017a7f0@CharEditEquipPanel@@QAEXXZ CharEditEquipPanel::sub_1017a7f0
 0x1017ab90 func   ?vfunc123@CharEditEquipPanel@@UAEXXZ CharEditEquipPanel::vfunc123
 0x1017abc0 func   ?vfunc21@CharEditEquipPanel@@UAEHH@Z CharEditEquipPanel::vfunc21
+0x1017abf0 func   ?vfunc98@CharEditEquipPanel@@UAEXXZ CharEditEquipPanel::vfunc98
 0x1017ac00 func   ?Think@CharEditEquipPanel@@UAEXXZ CharEditEquipPanel::Think
 0x1017ac30 func   ?sub_1017ac30@@YAXXZ sub_1017ac30
 0x1017ac40 func   ?sub_1017ac40@CUnknown1017ac40@@QAEHXZ CUnknown1017ac40::sub_1017ac40
