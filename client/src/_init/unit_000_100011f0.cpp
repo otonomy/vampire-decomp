@@ -6926,6 +6926,21 @@ template <> int ClientClassInit<DT_ItemKTutorialChopshopStairsKey::ignored>(DT_I
 int g_102e4758 = ClientClassInit((DT_ItemKTutorialChopshopStairsKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10024890 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100248c0();
+class CLinkEntity_100248a0
+{
+public:
+	CLinkEntity_100248a0()
+	{
+		sub_100cde00()->vfunc0("item_k_tawni_apartment_key", "C_ItemKTawniApartmentKey", 2424, (void *(*)(void))sub_100248c0);
+	}
+};
+CLinkEntity_100248a0 g_CLinkEntity_100248a0;
+// END FUNCTION
+
 // FUNCTION: 0x10024a10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e52c8;
