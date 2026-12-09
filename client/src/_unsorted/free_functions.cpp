@@ -141425,6 +141425,35 @@ struct CToggleView10178790 { char pad[0x20]; bool m_b20; void sub_10178790(bool)
 void CToggleView10178790::sub_10178820() { sub_10178790(!m_b20); }
 // END FUNCTION
 
+// FUNCTION: 0x10178870 size=0xa
+struct CUnknown10178030 { void * sub_10178030(); };
+void * CUnknown10178030::sub_10178030()
+{
+    *(int *)this = 0;
+    *(int *)((char *)this + 4) = 0;
+    *(int *)((char *)this + 8) = 0;
+    *(int *)((char *)this + 0xc) = 0;
+    *(int *)((char *)this + 0x10) = 0;
+    *(int *)((char *)this + 0x14) = 0;
+    *(int *)((char *)this + 0x18) = 0;
+    *(int *)((char *)this + 0x1c) = 0;
+    *(char *)((char *)this + 0x20) = 0;
+    return this;
+}
+struct C10178050 { void sub_10178050(); };
+struct T_105fb458
+{
+	T_105fb458() { ((CUnknown10178030 *)this)->sub_10178030(); }
+	~T_105fb458() { ((C10178050 *)this)->sub_10178050(); }
+	char m_data[0x24];
+};
+struct SM_105fb458
+{
+	static T_105fb458 g_105fb458[11];
+};
+T_105fb458 SM_105fb458::g_105fb458[11];
+// END FUNCTION
+
 // FUNCTION: 0x10178a50 size=0xde3
 #include "CharEditEquipPanel.h"
 #include "vgui2__TextEntry.h"
