@@ -8437,6 +8437,14 @@ ClientClassReg g_103eaf54("CTEParticleSystem", (void *)sub_1003ddc0, 0, &g_103ea
 C_TEPlayerDecal g_103eaf88;
 // END FUNCTION
 
+// FUNCTION: 0x1003e8b0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003e900();
+extern RecvTable g_103eafb8;
+ClientClassReg g_103eb108("CTEPlayerDecal", 0, (void *)sub_1003e900, &g_103eafb8);
+// END FUNCTION
+
 // FUNCTION: 0x1003e910 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eafb8;
