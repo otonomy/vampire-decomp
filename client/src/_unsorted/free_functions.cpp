@@ -67656,6 +67656,22 @@ void CMem8b_t::sub_100d1240(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d1350 size=0xa
+struct C100d13e0 { void *sub_100d13e0(); };
+struct C100d1630 { void sub_100d1630(); };
+struct T_104cee10	// constructed by 0x100d13e0, destroyed by 0x100d1630
+{
+	T_104cee10() { ((C100d13e0 *)this)->sub_100d13e0(); }
+	~T_104cee10() { ((C100d1630 *)((char *)this + 4))->sub_100d1630(); }
+	char m_data[0x17c];
+};
+struct SM_104cee10
+{
+	static T_104cee10 g_104cee10;
+};
+T_104cee10 SM_104cee10::g_104cee10;
+// END FUNCTION
+
 // FUNCTION: 0x100d13d0 size=0x6
 namespace lifted {
 extern char g_104cee10;
