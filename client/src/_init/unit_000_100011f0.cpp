@@ -6346,6 +6346,14 @@ public:
 CLinkEntity_10021e20 g_CLinkEntity_10021e20;
 // END FUNCTION
 
+// FUNCTION: 0x10021ee0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10021f30();
+extern RecvTable g_102e518c;
+ClientClassReg g_102e6bec("CItemKClinicStairsKey", (void *)sub_10021f30, 0, &g_102e518c);
+// END FUNCTION
+
 // FUNCTION: 0x10021f90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e518c;
