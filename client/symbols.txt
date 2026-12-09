@@ -17314,6 +17314,7 @@
 0x1026351c data   ??_R2CAmmoCounter@@8 ??_R2CAmmoCounter@@8
 0x10263538 data   ??_R3CAmmoCounter@@8 ??_R3CAmmoCounter@@8
 0x10263548 data   ??_R4CAmmoCounter@@6BIManagedHudElement@@@ ??_R4CAmmoCounter@@6BIManagedHudElement@@@
+0x1026355c data   ??_R4CBloodBar@@6BCBasePanel@@@ ??_R4CBloodBar@@6BCBasePanel@@@
 0x1026355c data   ??_R4CBloodBar@@6BCManagedHudElement@@@ ??_R4CBloodBar@@6BCManagedHudElement@@@
 0x10263570 data   ??_R1A@?0A@A@CBloodBar@@8 ??_R1A@?0A@A@CBloodBar@@8
 0x10263588 data   ??_R2CBloodBar@@8 ??_R2CBloodBar@@8
