@@ -8685,6 +8685,14 @@ int g_103ec3e4 = ClientClassInit((DT_TETracer::ignored *)0);
 C_TEUserTracer g_103ec448;
 // END FUNCTION
 
+// FUNCTION: 0x10040ee0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10040f30();
+extern RecvTable g_103ec484;
+ClientClassReg g_103ec604("CTEUserTracer", 0, (void *)sub_10040f30, &g_103ec484);
+// END FUNCTION
+
 // FUNCTION: 0x10040f40 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec484;
