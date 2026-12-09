@@ -9945,6 +9945,11 @@ InterfaceReg g_104cf0cc(sub_100d8530, "ShadowModel_IMaterialProxy003");
 ConVar g_104cf3e0("mat_fullbright", "0", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100dfdb0 size=0xa
+#include "CDetailObjectSystem.h"
+CDetailObjectSystem g_104cf470;
+// END FUNCTION
+
 // FUNCTION: 0x100e19e0 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
