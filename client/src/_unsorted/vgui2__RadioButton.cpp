@@ -1,0 +1,13 @@
+// Matched functions only. Written by pcdecomp; change it through pcdecomp.
+#include "client.h"
+
+// FUNCTION: 0x101c6210 size=0x5
+#include "vgui2__RadioButton.h"
+namespace lifted {
+int sub_101b3900();
+}
+void vgui2::RadioButton::vfunc98()
+{
+    lifted::sub_101b3900();
+}
+// END FUNCTION
