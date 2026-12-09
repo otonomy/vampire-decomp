@@ -12643,6 +12643,14 @@ struct E_1018e460	// an empty inline constructor
 E_1018e460 g_init_1018e460;
 // END FUNCTION
 
+// FUNCTION: 0x1018e480 size=0x5
+struct E_1018e480	// an empty inline constructor
+{
+	E_1018e480() {}
+};
+E_1018e480 g_init_1018e480;
+// END FUNCTION
+
 // FUNCTION: 0x1018e4a0 size=0x5
 #include "Vector.h"
 Vector g_105fc4d4(0.0f, 0.0f, 0.0f);
