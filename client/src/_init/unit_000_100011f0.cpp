@@ -8660,6 +8660,14 @@ int g_103ec2ac = ClientClassInit((DT_TETParticleHUD::ignored *)0);
 C_TETracer g_103ec418;
 // END FUNCTION
 
+// FUNCTION: 0x10040b60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10040bb0();
+extern RecvTable g_103ec3e8;
+ClientClassReg g_103ec400("CTETracer", 0, (void *)sub_10040bb0, &g_103ec3e8);
+// END FUNCTION
+
 // FUNCTION: 0x10040bc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec3e8;
