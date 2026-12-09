@@ -17073,6 +17073,7 @@
 0x10262488 data   ??_R3CRagdollBulletEnumerator@@8 ??_R3CRagdollBulletEnumerator@@8
 0x10262498 data   ??_R4CRagdollBulletEnumerator@@6B@ ??_R4CRagdollBulletEnumerator@@6B@
 0x102624ac data   ??_R4C_TEExplosiveGunshotDecal@@6BC_TEGunshotDecal@@@ ??_R4C_TEExplosiveGunshotDecal@@6BC_TEGunshotDecal@@@
+0x102624ac data   ??_R4C_TEExplosiveGunshotDecal@@6BIClientUnknown@@@ ??_R4C_TEExplosiveGunshotDecal@@6BIClientUnknown@@@
 0x102624c0 data   ??_R1A@?0A@A@C_TEExplosiveGunshotDecal@@8 ??_R1A@?0A@A@C_TEExplosiveGunshotDecal@@8
 0x102624d8 data   ??_R2C_TEExplosiveGunshotDecal@@8 ??_R2C_TEExplosiveGunshotDecal@@8
 0x102624f4 data   ??_R3C_TEExplosiveGunshotDecal@@8 ??_R3C_TEExplosiveGunshotDecal@@8
