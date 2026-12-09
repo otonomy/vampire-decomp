@@ -473,6 +473,15 @@ int CHudSprite::vfunc15(int a0, int a1, int a2, int a3)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f3d00 size=0x5
+#include "IHudSprite.h"
+int sub_10136d70();
+int CHudSprite::vfunc16()
+{
+	return sub_10136d70();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100f3d10 size=0x3d
 #include "IHudSprite.h"
 struct SpriteRect4
