@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 80e59ac6efb0; do not edit by hand
+# written by pcdecomp standalone from copy bc3ad1b52d03; do not edit by hand
 rename bss_bss 7 .bss$104d27441 .bss$z04d27441
 rename bss_bss 9 .bss$104a3a5c1 .bss$z04a3a5c1
 rename bss_bss 12 .bss$1049d5ac1 .bss$z049d5ac1
@@ -431,6 +431,7 @@ rename bss_bss 820 .bss$105faed41 .bss$z05faed41
 rename bss_bss 824 .bss$105e75001 .bss$z05e75001
 rename bss_bss 825 .bss$105e81001 .bss$z05e81001
 rename bss_bss 826 .bss$105fbae41 .bss$z05fbae41
+rename bss_bss 827 .bss$104cfd500 .bss$z04cfd500
 rename bss_bss 831 .bss$105fadb41 .bss$z05fadb41
 rename bss_bss 834 .bss$105faacc1 .bss$z05faacc1
 rename bss_bss 836 .bss$102ee2f41 .bss$z02ee2f41
@@ -762,6 +763,7 @@ rename i10006830 4 .bss .bss$102df49c0
 rename i10006a30 4 .bss .bss$102df87c0
 rename i10006ac0 4 .bss .bss$102dfab80
 rename i10006b00 4 .bss .bss$102dfab40
+rename i10007230 25 .bss .bss$102dfcf00
 rename i10007350 4 .bss .bss$102dfd280
 rename i100073b0 4 .bss .bss$102dfcdc0
 rename i100073f0 4 .bss .bss$102dfcd80
@@ -1394,6 +1396,7 @@ rename i10029af0 4 .bss .bss$102ea5900
 rename i10029b40 4 .bss .bss$102ea4280
 rename i1002a130 4 .bss .bss$102ea5e80
 rename i1002a170 4 .bss .bss$102ea5d80
+rename i1002a1b0 17 .bss .bss$102ea6c80
 rename i1002a250 4 .bss .bss$102ea8ac0
 rename i1002a270 4 .bss .bss$102ea97c0
 rename i1002a2b0 4 .bss .bss$102ea8980
@@ -1418,6 +1421,7 @@ rename i100322c0 4 .bss .bss$102eb5800
 rename i10032300 4 .bss .bss$102eb5e00
 rename i10032360 4 .bss .bss$102eb6140
 rename i100323a0 4 .bss .bss$102eb6100
+rename i10032490 25 .bss .bss$102eb5b00
 rename i10032500 4 .bss .bss$102eb5f80
 rename i10032560 4 .bss .bss$102eb62c0
 rename i100325a0 4 .bss .bss$102eb6280
@@ -2296,6 +2300,7 @@ rename i1016ad50 4 .bss .bss$105faf9c0
 rename i1016ad80 4 .bss .bss$105faf980
 rename i1016adb0 4 .bss .bss$105faf6c0
 rename i1016ade0 4 .bss .bss$105fafc80
+rename i10170050 4 .bss .bss$102cf7600
 rename i101701b0 4 .bss .bss$105faf700
 rename i10170230 4 .bss .bss$105fafd80
 rename i10170310 4 .bss .bss$105fafa00
@@ -2306,6 +2311,7 @@ rename i10173660 4 .bss .bss$105fb0940
 rename i101736b0 4 .bss .bss$105fb0c80
 rename i10173700 4 .bss .bss$105fb0400
 rename i10173770 4 .bss .bss$105fb06c0
+rename i10174570 4 .bss .bss$102cfdc00
 rename i10174710 4 .bss .bss$105fb0f80
 rename i10174770 4 .bss .bss$105fb1780
 rename i10174de0 4 .bss .bss$105fb1800
@@ -2320,10 +2326,15 @@ rename i10176220 4 .bss .bss$105fb2080
 rename i10176270 4 .bss .bss$105fb2980
 rename i101762c0 4 .bss .bss$105fb3700
 rename i10176310 4 .bss .bss$105fb2e00
+rename i10177810 4 .bss .bss$102d08380
+rename i1017a6a0 4 .bss .bss$102d0dd00
+rename i1017c3b0 4 .bss .bss$102d12500
 rename i1017f2f0 4 .bss .bss$105fb6a00
+rename i10182480 4 .bss .bss$102d17200
 rename i10182500 4 .bss .bss$105fb7040
 rename i10182530 4 .bss .bss$105fb7000
 rename i10182560 4 .bss .bss$105fb7580
+rename i10184260 4 .bss .bss$102d1e500
 rename i101843d0 4 .bss .bss$105fb7300
 rename i10184450 4 .bss .bss$105fb7080
 rename i10184580 4 .bss .bss$105fb7680
@@ -2331,14 +2342,17 @@ rename i101845b0 4 .bss .bss$105fb7640
 rename i101845e0 4 .bss .bss$105fb7d40
 rename i10184610 4 .bss .bss$105fb7d80
 rename i10184640 4 .bss .bss$105fb7a00
+rename i10186af0 4 .bss .bss$102d21300
 rename i10186bf0 4 .bss .bss$105fb7780
 rename i10186c60 4 .bss .bss$105fb7ac0
 rename i10186eb0 4 .bss .bss$105fb7f00
 rename i10186ee0 4 .bss .bss$105fb7ec0
 rename i10186f10 4 .bss .bss$105fb8440
+rename i10187cc0 4 .bss .bss$102d28900
 rename i10187e60 4 .bss .bss$105fb81c0
 rename i10187eb0 4 .bss .bss$105fb7f40
 rename i10187f20 4 .bss .bss$105fb84c0
+rename i10189430 4 .bss .bss$102d37180
 rename i10189a80 4 .bss .bss$105fb90c0
 rename i10189e90 4 .bss .bss$105fbb280
 rename i10189ee0 4 .bss .bss$105fba980
@@ -2461,10 +2475,64 @@ rename i101a75f0 4 .bss .bss$10678cc80
 rename i101a8b50 4 .bss .bss$10678ca00
 rename i101a8bd0 4 .bss .bss$10678cf40
 rename i101a8c20 4 .bss .bss$10678dd40
+rename i101ab890 4 .bss .bss$102d7bf80
+rename i101b1a40 4 .bss .bss$102d84a00
+rename i101b33c0 4 .bss .bss$102d88800
+rename i101b44c0 4 .bss .bss$102d8a380
+rename i101b55e0 4 .bss .bss$102d8c580
+rename i101b9980 4 .bss .bss$102d8df80
+rename i101bad60 4 .bss .bss$102d92580
+rename i101bb510 4 .bss .bss$102d93d00
+rename i101be100 4 .bss .bss$102d95900
+rename i101bf3a0 4 .bss .bss$102d97580
+rename i101c0cc0 4 .bss .bss$102d98800
+rename i101c5000 4 .bss .bss$102d9bd80
+rename i101c58c0 4 .bss .bss$102da6d80
+rename i101c5b10 4 .bss .bss$102da7780
+rename i101c6470 4 .bss .bss$102da7d80
+rename i101c66f0 4 .bss .bss$102da8a00
+rename i101c6ba0 4 .bss .bss$102da9300
+rename i101c7530 4 .bss .bss$102da9b80
+rename i101c80c0 4 .bss .bss$102dab400
+rename i101c9470 4 .bss .bss$102dac800
+rename i101c9aa0 4 .bss .bss$102dad980
+rename i101cb020 4 .bss .bss$102daea00
 gap 101e3120 0xd2b64
 gap 102b5c8c 0x16d28
-gap 102cc9b8 0x3f7c
-gap 102d093c 0xd9c0
+gap 102cc9b8 0x2da0
+gap 102cf760 0x570
+gap 102cfdc0 0xa48
+gap 102d0838 0x14
+gap 102d093c 0x488
+gap 102d0dd0 0x3d0
+gap 102d1250 0x3e0
+gap 102d1720 0x700
+gap 102d1e50 0x230
+gap 102d2130 0x6f0
+gap 102d2890 0xe18
+gap 102d3718 0x43f0
+gap 102d7bf8 0x378
+gap 102d84a0 0x230
+gap 102d8880 0x148
+gap 102d8a38 0x130
+gap 102d8c58 0x170
+gap 102d8df8 0x370
+gap 102d9258 0x148
+gap 102d93d0 0x90
+gap 102d9590 0x198
+gap 102d9758 0xf8
+gap 102d9880 0x228
+gap 102d9bd8 0x710
+gap 102da6d8 0x70
+gap 102da778 0x30
+gap 102da7d8 0x98
+gap 102da8a0 0x60
+gap 102da930 0x58
+gap 102da9b8 0x98
+gap 102dab40 0x90
+gap 102dac80 0xa8
+gap 102dad98 0xd8
+gap 102daea0 0x3438
 gap 102de368 0x208
 gap 102de588 0xd0
 gap 102de670 0x8
@@ -2488,7 +2556,6 @@ gap 102df68c 0x1d4
 gap 102df8ac 0x1d4
 gap 102dfab8 0x4
 gap 102dfad0 0x1f0
-gap 102dfcdc 0x4
 gap 102dfcf4 0x30
 gap 102dfd28 0xd4
 gap 102dfe14 0x6c
@@ -2733,7 +2800,6 @@ gap 102ea500 0x4
 gap 102ea548 0x4
 gap 102ea590 0x4
 gap 102ea5d8 0x4
-gap 102ea5e8 0x1d0
 gap 102ea898 0x8
 gap 102ea8ac 0xcc
 gap 102ea97c 0x1b4
@@ -2746,7 +2812,7 @@ gap 102eada4 0xd0
 gap 102eae94 0x4
 gap 102eaeb0 0x684
 gap 102eb550 0x4
-gap 102eb580 0x8
+gap 102eb580 0x4
 gap 102eb5b4 0x28
 gap 102eb62c 0x108
 gap 102eb748 0x30c
@@ -3050,6 +3116,7 @@ gap 104cf7c8 0x4
 gap 104cf810 0x280
 gap 104cfbb8 0x4
 gap 104cfc00 0x4
+gap 104cfd4c 0x18
 gap 104cfd68 0x4
 gap 104cfdcc 0xc
 gap 104cfddc 0x4

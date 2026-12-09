@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 80e59ac6efb0; do not edit by hand
+# written by pcdecomp standalone from copy bc3ad1b52d03; do not edit by hand
 [target]
 name = "client.dll"
 sha1 = "39a2d2556f08090542f2d186320b9012a83ffb6b"
@@ -44,3 +44,4 @@ debug_timestamp = 1102032739
 pdb = "E:\\Vampire\\main\\cl_dll\\cl_dll___Win32_Release\\client.pdb"
 pdb_signature = 1101258421
 pdb_age = 5
+code_fill = 144

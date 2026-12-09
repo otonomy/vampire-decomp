@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 80e59ac6efb0; do not edit by hand
+# written by pcdecomp standalone from copy bc3ad1b52d03; do not edit by hand
 b100010f0 localize ?sub_100010b0@@YAMMM@Z
 b100010f0 localize ?sub_100010d0@@YAMMMM@Z
 b100010f0 localize ?sub_100010e0@@YAMMM@Z
@@ -51,6 +51,7 @@ b101ab750 localize ?sub_101ab480@CUnknown101ab480@@QAEHXZ
 b101b08c0 localize ?sub_101b0650@TextEntry@vgui2@@QAEXXZ
 b1002bde0 promote _g_102eacb4
 b101988f0 promote _g_10619918
+i100ee7e0 promote _g_104cfd4c
 i10198080 inner ?g_106198ac@@3PAVConVar@@A 4 .bss 0x4
 bss_bss localize ?g_106198ac@@3PAVConVar@@A
 i100c76d0 inner ?g_104a5214@@3PAUEngineView@@A 4 .bss 0x4
@@ -353,6 +354,8 @@ i1014e8d0 inner ?g_105e856c@@3HA 4 .bss 0x14
 bss_bss localize ?g_105e856c@@3HA
 i1018e5c0 inner ?g_105fc430@@3PADA 4 .bss 0x58
 bss_bss localize ?g_105fc430@@3PADA
+i100ee7e0 inner ?g_104cfd50@@3PADA 19 .bss 0x4
+bss_bss localize ?g_104cfd50@@3PADA
 i100322c0 inner ?g_102eb584@lifted@@3DA 4 .bss 0x4
 bss_bss localize ?g_102eb584@lifted@@3DA
 i10040160 inner ?g_103ec0dc@lifted@@3DA 4 .bss 0x4

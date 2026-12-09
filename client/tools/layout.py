@@ -87,6 +87,7 @@ from .verify import (CODE, DIR32, DIR32NB, MASK, NOT_DATA, NOT_LOADED, REL32, UN
 
 ABSOLUTE = -1  # IMAGE_SYM_ABSOLUTE: the symbol's value is its address
 CODE_FILL = 0xCC  # unset bytes of a code section (the incremental link's padding); zeros elsewhere
+# ([identical] code_fill: 0x90 where the link was not incremental, the client's)
 ALIGNMENT_FILL = b"\x90\xcc"  # the bytes an object pads a function's section with to its alignment
 STUBS_OWNER = "stubs"  # the owner of every incremental-link stub
 EXPORTS_OWNER = "exports"  # the owner of the export directory
@@ -119,11 +120,12 @@ class Image:
     """The sections' bytes as the layout writes them, with one owner per byte written. A second write of the same
     bytes and the same relocated words is fine (the first writer keeps the bytes); anything else is a Conflict."""
 
-    def __init__(self, sections: Sequence[SectionRecord]):
+    def __init__(self, sections: Sequence[SectionRecord], code_fill: int = CODE_FILL):
         self.sections = sorted(sections, key=lambda s: s.addr)
+        self.code_fill = code_fill
         self._starts = [s.addr for s in self.sections]
         self._sizes = [s.vsize or s.raw_size for s in self.sections]
-        self._bytes = [bytearray([CODE_FILL if s.characteristics & CODE else 0]) * n
+        self._bytes = [bytearray([code_fill if s.characteristics & CODE else 0]) * n
                        for s, n in zip(self.sections, self._sizes)]
         self._owner = [array("I", bytes(4 * n)) for n in self._sizes]  # owner id per byte, 0: none
         self._flags = [bytearray(n) for n in self._sizes]  # 1 where a base-relocated word starts
@@ -353,7 +355,8 @@ class Layout:
         self._thunk_at: dict[tuple[str, str], int] = {}  # (DLL, import name) -> its thunk
         for t in self.thunks:
             self._thunk_at.setdefault((t.dll, t.name), t.addr)
-        self.image = Image(self.sections)
+        self.code_fill = self.header.get("code_fill", CODE_FILL)
+        self.image = Image(self.sections, self.code_fill)
         self.problems: list[str] = []
         self.directories: dict[int, tuple[int, int]] = {}  # data directory index -> (RVA, size), as generate() writes
         self._said: set[str] = set()
@@ -1050,7 +1053,7 @@ class Layout:
             if s.raw_size:
                 out += bytes(pointer - len(out)) + self.image.read(s.addr, n) + bytes(s.raw_size - n)
             past = self.image.read(s.addr + n, size - n) if size > n else b""  # virtual space only (bss)
-            rest = past.lstrip(bytes([CODE_FILL if s.characteristics & CODE else 0]))
+            rest = past.lstrip(bytes([self.code_fill if s.characteristics & CODE else 0]))
             if rest:
                 va = s.addr + n + len(past) - len(rest)
                 problems.append(f"{s.name}: 0x{va:08x} ({self.image.owner_at(va)}) is past the section's 0x"

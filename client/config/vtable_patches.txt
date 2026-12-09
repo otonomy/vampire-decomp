@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 80e59ac6efb0; do not edit by hand
+# written by pcdecomp standalone from copy bc3ad1b52d03; do not edit by hand
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 2 ?sub_1009d400@@YAHXZ ?sub_100011e0@@YAHXZ
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 5 ?OnDataChanged@C_BaseEntity@@UAEXH@Z ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 ??_7C_BaseCineCamera@@6BIClientRenderable@@@ 3 ?ShouldDraw@C_BaseEntity@@UAE_NXZ ?sub_100018f0@@YADXZ
@@ -4361,4 +4361,5 @@
 ??_7ComboBox@vgui2@@6B@ 183 ?vfunc182@ComboBox@vgui2@@UAEXXZ ?vfunc183@ComboBox@vgui2@@UAEHXZ
 ??_7ComboBox@vgui2@@6B@ 184 ?vfunc183@ComboBox@vgui2@@UAEHXZ ?vfunc184@ComboBox@vgui2@@UAEXXZ
 ??_7ComboBox@vgui2@@6B@ 185 ?vfunc184@ComboBox@vgui2@@UAEXXZ ??_R4PropertySheet@vgui2@@6B@
+??_7CGameStringPool@@6B@ 8 ??_GCGameStringPool@@UAEPAXI@Z ?vfunc8@CGameStringPool@@QAEPAV1@I@Z
 ??_7CPhysicsGameTrace@@6B@ 0 ?vfunc2@CPhysicsGameTrace@@UAE_NH@Z ?sub_10120530@@YGXHHH@Z

@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 80e59ac6efb0; do not edit by hand
+# written by pcdecomp standalone from copy bc3ad1b52d03; do not edit by hand
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:2 patched after the link: the build's ?sub_1009d400@@YAHXZ is not the game's ?sub_100011e0@@YAHXZ
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:5 patched after the link: the build's ?OnDataChanged@C_BaseEntity@@UAEXH@Z is not the game's ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 slot ??_7C_BaseCineCamera@@6BIClientRenderable@@@:3 patched after the link: the build's ?ShouldDraw@C_BaseEntity@@UAE_NXZ is not the game's ?sub_100018f0@@YADXZ
@@ -4361,6 +4361,7 @@ slot ??_7ComboBox@vgui2@@6B@:182 patched after the link: the build's ?vfunc181@C
 slot ??_7ComboBox@vgui2@@6B@:183 patched after the link: the build's ?vfunc182@ComboBox@vgui2@@UAEXXZ is not the game's ?vfunc183@ComboBox@vgui2@@UAEHXZ
 slot ??_7ComboBox@vgui2@@6B@:184 patched after the link: the build's ?vfunc183@ComboBox@vgui2@@UAEHXZ is not the game's ?vfunc184@ComboBox@vgui2@@UAEXXZ
 slot ??_7ComboBox@vgui2@@6B@:185 patched after the link: the build's ?vfunc184@ComboBox@vgui2@@UAEXXZ is not the game's ??_R4PropertySheet@vgui2@@6B@
+slot ??_7CGameStringPool@@6B@:8 patched after the link: the build's ??_GCGameStringPool@@UAEPAXI@Z is not the game's ?vfunc8@CGameStringPool@@QAEPAV1@I@Z
 slot ??_7CPhysicsGameTrace@@6B@:0 patched after the link: the build's ?vfunc2@CPhysicsGameTrace@@UAE_NH@Z is not the game's ?sub_10120530@@YGXHHH@Z
 slot ??_7C_ParticleStorm@@6BIPrototypeAppEffect@@@:0 the game's word leads to 0x10004cd0, no function the project knows; the build's runs ??_EC_ParticleStorm@@WEGI@AEPAXI@Z
 slot ??_7C_SmokeStack@@6BIPrototypeAppEffect@@@:0 the game's word leads to 0x10030c20, no function the project knows; the build's runs ??_EC_SmokeStack@@WEGI@AEPAXI@Z
@@ -5300,6 +5301,7 @@ function 0x101c9e50 data the block's object defines differs from the game's ther
 function 0x101ca6a0 data the block's object defines differs from the game's there: 0x1026c2f0+0x8: ??_R2PanelListPanel@vgui2@@8: ??_R13?0A@A@IClientPanel@vgui2@@8: the game's word points at 0x10261094, which does not hold its bytes
 function 0x101ca820 data the block's object defines differs from the game's there: 0x1026b520+0x4: ??_R2Panel@vgui2@@8: ??_R13?0A@A@IClientPanel@vgui2@@8: the game's word points at 0x10261094, which does not hold its bytes; 0x1026c2f0+0x8: ??_R2PanelListPanel@vgui2@@8: ??_R13?0A@A@IClientPanel@vgui2@@8: the game's word points at 0x10261094, which does not hold its bytes
 function 0x101ca840 data the block's object defines differs from the game's there: 0x1026c2f0+0x8: ??_R2PanelListPanel@vgui2@@8: ??_R13?0A@A@IClientPanel@vgui2@@8: the game's word points at 0x10261094, which does not hold its bytes
+initializer 0x1002a1b0 data the block's object defines differs from the game's there: 0x10261234+0x8: ??_R2CHLInput@@8: ??_R13?0A@A@IInput@@8: the game's word points at 0x102611ec, which does not hold its bytes
 initializer 0x1002d770 data the block's object defines differs from the game's there: 0x102614c4+0x4: ??_R2CClientEffect@@8: ??_R13?0A@A@IClientEffect@@8: the game's word points at 0x102614f4, which does not hold its bytes; 0x1026153c+0x8: ??_R2ClientEffectRegister@PrecacheEffectImpacts@@8: ??_R13?0A@A@IClientEffect@@8: the game's word points at 0x102614f4, which does not hold its bytes
 initializer 0x10037c70 data the block's object defines differs from the game's there: 0x102614c4+0x4: ??_R2CClientEffect@@8: ??_R13?0A@A@IClientEffect@@8: the game's word points at 0x102614f4, which does not hold its bytes; 0x102622f8+0x8: ??_R2ClientEffectRegister@PrecacheEffectGlassShatter@@8: ??_R13?0A@A@IClientEffect@@8: the game's word points at 0x102614f4, which does not hold its bytes
 initializer 0x1003a670 data the block's object defines differs from the game's there: 0x102614c4+0x4: ??_R2CClientEffect@@8: ??_R13?0A@A@IClientEffect@@8: the game's word points at 0x102614f4, which does not hold its bytes; 0x1026266c+0x8: ??_R2ClientEffectRegister@PrecacheEffectMuzzleFlash@@8: ??_R13?0A@A@IClientEffect@@8: the game's word points at 0x102614f4, which does not hold its bytes
