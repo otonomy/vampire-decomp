@@ -2,6 +2,9 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "IViewEffects.h"
+#ifdef PCD_INITIALIZERS
+#include "utlvector.h"
+#endif
 #include "Vector.h"
 #include "QAngle.h"
 
