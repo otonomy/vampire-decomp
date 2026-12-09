@@ -98553,6 +98553,12 @@ struct SM_105e5a7c
 PoolT_105e5a7c SM_105e5a7c::g_105e5a7c;
 // END FUNCTION
 
+// FUNCTION: 0x10134f00 size=0xa
+#define PCD_INITIALIZERS
+#include "CSoundControllerImp.h"
+static CSoundControllerImp g_105e5a40;	// g_Controller
+// END FUNCTION
+
 // FUNCTION: 0x10134f80 size=0xc
 struct IV { virtual void v0(); virtual void v1(); };
 struct CView { void sub_10134f80(int); };
