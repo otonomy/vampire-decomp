@@ -17186,6 +17186,7 @@
 0x10262c28 data   ??_R3C_TETParticle@@8 ??_R3C_TETParticle@@8
 0x10262c38 data   ??_R4C_TETParticle@@6BIClientNetworkable@@@ ??_R4C_TETParticle@@6BIClientNetworkable@@@
 0x10262c4c data   ??_R4C_TETParticleAttached@@6BC_BaseTempEntity@@@ ??_R4C_TETParticleAttached@@6BC_BaseTempEntity@@@
+0x10262c4c data   ??_R4C_TETParticleAttached@@6BIClientUnknown@@@ ??_R4C_TETParticleAttached@@6BIClientUnknown@@@
 0x10262c60 data   ??_R1A@?0A@A@C_TETParticleAttached@@8 ??_R1A@?0A@A@C_TETParticleAttached@@8
 0x10262c78 data   ??_R2C_TETParticleAttached@@8 ??_R2C_TETParticleAttached@@8
 0x10262c90 data   ??_R3C_TETParticleAttached@@8 ??_R3C_TETParticleAttached@@8
