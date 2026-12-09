@@ -62249,6 +62249,12 @@ void C_BaseAnimating::sub_100bdcb0(Vector &mins, Vector &maxs)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100bdd20 size=0xa
+#define PCD_INITIALIZERS
+#include "IPredictionSystem.h"
+static IPredictionSystem g_104a3a3c;
+// END FUNCTION
+
 // FUNCTION: 0x100bdd80 size=0x23
 namespace lifted {
 extern char g_1023213c;
