@@ -8370,6 +8370,7 @@
 0x10137850 func   ?sub_10137850@CUnknown10136f80@@QAEXHHHHHPBUwrect_10137850@@@Z CUnknown10136f80::sub_10137850
 0x10137ce0 func   ?sub_10137ce0@@YA_NPAPBD0@Z sub_10137ce0
 0x10137d40 func   ??0CStringPool@@QAE@XZ CStringPool::CStringPool
+0x10137d90 func   ??1CStringPool@@QAE@XZ CStringPool::~CStringPool
 0x10137d90 func   ?sub_10137d90@CStringPool@@QAEXXZ CStringPool::sub_10137d90
 0x10137dc0 func   ?sub_10137dc0@@YIHPAUCSelf10137dc0@@@Z sub_10137dc0
 0x10137dd0 func   ?sub_10137dd0@CUtlRBTree12@@QAEHH@Z CUtlRBTree12::sub_10137dd0
