@@ -15054,6 +15054,7 @@
 0x10258294 data   ??_R3C_WeaponMelee_Stake@@8 ??_R3C_WeaponMelee_Stake@@8
 0x102582a4 data   ??_R4C_WeaponMelee_Stake@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_Stake@@6BIClientThinkable@@@
 0x102582b8 data   ??_R4C_WeaponMelee_Sledgehammer@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Sledgehammer@@6BC_BaseCombatWeapon@@@
+0x102582b8 data   ??_R4C_WeaponMelee_Sledgehammer@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Sledgehammer@@6BIClientUnknown@@@
 0x102582cc data   ??_R4C_WeaponMelee_Sledgehammer@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Sledgehammer@@6BIClientRenderable@@@
 0x102582e0 data   ??_R4C_WeaponMelee_Sledgehammer@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Sledgehammer@@6BIClientNetworkable@@@
 0x102582f4 data   ??_R4C_WeaponMelee_Sledgehammer@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Sledgehammer@@6BIClientCollideable@@@
