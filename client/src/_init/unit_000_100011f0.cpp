@@ -7692,6 +7692,14 @@ template <> int ClientClassInit<DT_SmokeStackLightInfo::ignored>(DT_SmokeStackLi
 int g_102eaeac = ClientClassInit((DT_SmokeStackLightInfo::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1002f7b0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1002f800();
+extern RecvTable g_102eae94;
+ClientClassReg g_102eae78("CSmokeStack", (void *)sub_1002f800, 0, &g_102eae94);
+// END FUNCTION
+
 // FUNCTION: 0x10032560 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eb62c;
