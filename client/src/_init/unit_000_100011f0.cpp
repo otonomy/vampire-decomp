@@ -4771,6 +4771,14 @@ public:
 CLinkEntity_1001ada0 g_CLinkEntity_1001ada0;
 // END FUNCTION
 
+// FUNCTION: 0x1001ae60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001aeb0();
+extern RecvTable g_102e3344;
+ClientClassReg g_102e4a18("CItemGPishaFetish", (void *)sub_1001aeb0, 0, &g_102e3344);
+// END FUNCTION
+
 // FUNCTION: 0x1001af10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3344;
