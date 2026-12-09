@@ -15009,6 +15009,7 @@
 0x10257ee8 data   ??_R3C_WeaponMelee_Fists@@8 ??_R3C_WeaponMelee_Fists@@8
 0x10257ef8 data   ??_R4C_WeaponMelee_Fists@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_Fists@@6BIClientThinkable@@@
 0x10257f0c data   ??_R4C_WeaponMelee_FireAxe@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_FireAxe@@6BC_BaseCombatWeapon@@@
+0x10257f0c data   ??_R4C_WeaponMelee_FireAxe@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_FireAxe@@6BIClientUnknown@@@
 0x10257f20 data   ??_R4C_WeaponMelee_FireAxe@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_FireAxe@@6BIClientRenderable@@@
 0x10257f34 data   ??_R4C_WeaponMelee_FireAxe@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_FireAxe@@6BIClientNetworkable@@@
 0x10257f48 data   ??_R4C_WeaponMelee_FireAxe@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_FireAxe@@6BIClientCollideable@@@
