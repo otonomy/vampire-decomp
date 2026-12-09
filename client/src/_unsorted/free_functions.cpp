@@ -134081,6 +134081,12 @@ CDownloadSlider g_105fab30;
 CFPS g_105fab7c;
 // END FUNCTION
 
+// FUNCTION: 0x101665c0 size=0xa
+#define PCD_INITIALIZERS
+#include "CViewportClientSystem.h"
+static CViewportClientSystem g_105facd0;
+// END FUNCTION
+
 // FUNCTION: 0x101666a0 size=0x6
 namespace lifted {
 extern char g_105facd0;
