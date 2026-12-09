@@ -9812,6 +9812,21 @@ template <> int ClientClassInit<DT_VampireProjectile_MingXiaoSpit::ignored>(DT_V
 int g_104a4f9c = ClientClassInit((DT_VampireProjectile_MingXiaoSpit::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100c6790 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100c67c0();
+class CLinkEntity_100c67a0
+{
+public:
+	CLinkEntity_100c67a0()
+	{
+		sub_100cde00()->vfunc0("vampireprojectile_mingxiaospit", "C_VampireProjectile_MingXiaoSpit", 2048, (void *(*)(void))sub_100c67c0);
+	}
+};
+CLinkEntity_100c67a0 g_CLinkEntity_100c67a0;
+// END FUNCTION
+
 // FUNCTION: 0x100c6950 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a5258;
