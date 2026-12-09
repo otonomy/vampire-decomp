@@ -17965,6 +17965,7 @@
 0x1026645c data   ??_R3CLocalPlayerTraceFilter@@8 ??_R3CLocalPlayerTraceFilter@@8
 0x1026646c data   ??_R4CLocalPlayerTraceFilter@@6B@ ??_R4CLocalPlayerTraceFilter@@6B@
 0x10266480 data   ??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@ ??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@
+0x10266480 data   ??_R4C_BaseFlex@@6BIClientUnknown@@@ ??_R4C_BaseFlex@@6BIClientUnknown@@@
 0x10266494 data   ??_R4C_BaseFlex@@6BIClientRenderable@@@ ??_R4C_BaseFlex@@6BIClientRenderable@@@
 0x102664a8 data   ??_R4C_BaseFlex@@6BIClientNetworkable@@@ ??_R4C_BaseFlex@@6BIClientNetworkable@@@
 0x102664bc data   ??_R4C_BaseFlex@@6BIClientCollideable@@@ ??_R4C_BaseFlex@@6BIClientCollideable@@@
