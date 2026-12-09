@@ -7031,6 +7031,21 @@ template <> int ClientClassInit<DT_ItemKShrekHubThreeKey::ignored>(DT_ItemKShrek
 int g_102e52ac = ClientClassInit((DT_ItemKShrekHubThreeKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10025010 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10025040();
+class CLinkEntity_10025020
+{
+public:
+	CLinkEntity_10025020()
+	{
+		sub_100cde00()->vfunc0("item_k_shrekhub_four_key", "C_ItemKShrekHubFourKey", 2424, (void *(*)(void))sub_10025040);
+	}
+};
+CLinkEntity_10025020 g_CLinkEntity_10025020;
+// END FUNCTION
+
 // FUNCTION: 0x10025190 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3c28;
