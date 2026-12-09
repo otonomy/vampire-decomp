@@ -4056,6 +4056,21 @@ template <> int ClientClassInit<DT_ItemGCashBox::ignored>(DT_ItemGCashBox::ignor
 int g_102e1170 = ClientClassInit((DT_ItemGCashBox::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10017b90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10017bc0();
+class CLinkEntity_10017ba0
+{
+public:
+	CLinkEntity_10017ba0()
+	{
+		sub_100cde00()->vfunc0("item_g_car_stereo", "C_ItemGCarStereo", 2424, (void *(*)(void))sub_10017bc0);
+	}
+};
+CLinkEntity_10017ba0 g_CLinkEntity_10017ba0;
+// END FUNCTION
+
 // FUNCTION: 0x10017d10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3b54;
