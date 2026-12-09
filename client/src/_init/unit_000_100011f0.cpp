@@ -7046,6 +7046,14 @@ public:
 CLinkEntity_10025020 g_CLinkEntity_10025020;
 // END FUNCTION
 
+// FUNCTION: 0x100250e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10025130();
+extern RecvTable g_102e3c28;
+ClientClassReg g_102e0bcc("CItemKShrekHubFourKey", (void *)sub_10025130, 0, &g_102e3c28);
+// END FUNCTION
+
 // FUNCTION: 0x10025190 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3c28;
