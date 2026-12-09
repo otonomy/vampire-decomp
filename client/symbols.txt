@@ -17079,6 +17079,7 @@
 0x102624f4 data   ??_R3C_TEExplosiveGunshotDecal@@8 ??_R3C_TEExplosiveGunshotDecal@@8
 0x10262504 data   ??_R4C_TEExplosiveGunshotDecal@@6BIClientNetworkable@@@ ??_R4C_TEExplosiveGunshotDecal@@6BIClientNetworkable@@@
 0x10262518 data   ??_R4C_TEImpact@@6BC_BaseTempEntity@@@ ??_R4C_TEImpact@@6BC_BaseTempEntity@@@
+0x10262518 data   ??_R4C_TEImpact@@6BIClientUnknown@@@ ??_R4C_TEImpact@@6BIClientUnknown@@@
 0x1026252c data   ??_R1A@?0A@A@C_TEImpact@@8 ??_R1A@?0A@A@C_TEImpact@@8
 0x10262544 data   ??_R2C_TEImpact@@8 ??_R2C_TEImpact@@8
 0x1026255c data   ??_R3C_TEImpact@@8 ??_R3C_TEImpact@@8
