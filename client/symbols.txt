@@ -14991,6 +14991,7 @@
 0x10257d70 data   ??_R3C_WeaponMelee_BushHook@@8 ??_R3C_WeaponMelee_BushHook@@8
 0x10257d80 data   ??_R4C_WeaponMelee_BushHook@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_BushHook@@6BIClientThinkable@@@
 0x10257d94 data   ??_R4C_WeaponMelee_Claws@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Claws@@6BC_BaseCombatWeapon@@@
+0x10257d94 data   ??_R4C_WeaponMelee_Claws@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Claws@@6BIClientUnknown@@@
 0x10257da8 data   ??_R4C_WeaponMelee_Claws@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Claws@@6BIClientRenderable@@@
 0x10257dbc data   ??_R4C_WeaponMelee_Claws@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Claws@@6BIClientNetworkable@@@
 0x10257dd0 data   ??_R4C_WeaponMelee_Claws@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Claws@@6BIClientCollideable@@@
