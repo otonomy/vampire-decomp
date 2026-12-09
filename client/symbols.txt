@@ -16270,6 +16270,7 @@
 0x1025e5d0 data   ??_R3C_ItemGHannahsApptBook@@8 ??_R3C_ItemGHannahsApptBook@@8
 0x1025e5e0 data   ??_R4C_ItemGHannahsApptBook@@6BIClientThinkable@@@ ??_R4C_ItemGHannahsApptBook@@6BIClientThinkable@@@
 0x1025e5f4 data   ??_R4C_ItemGJunkyardBusinesscard@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGJunkyardBusinesscard@@6BC_BaseCombatWeapon@@@
+0x1025e5f4 data   ??_R4C_ItemGJunkyardBusinesscard@@6BIClientUnknown@@@ ??_R4C_ItemGJunkyardBusinesscard@@6BIClientUnknown@@@
 0x1025e608 data   ??_R4C_ItemGJunkyardBusinesscard@@6BIClientRenderable@@@ ??_R4C_ItemGJunkyardBusinesscard@@6BIClientRenderable@@@
 0x1025e61c data   ??_R4C_ItemGJunkyardBusinesscard@@6BIClientNetworkable@@@ ??_R4C_ItemGJunkyardBusinesscard@@6BIClientNetworkable@@@
 0x1025e630 data   ??_R4C_ItemGJunkyardBusinesscard@@6BIClientCollideable@@@ ??_R4C_ItemGJunkyardBusinesscard@@6BIClientCollideable@@@
