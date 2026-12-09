@@ -15558,6 +15558,7 @@
 0x1025abb4 data   ??_R3C_ResearchBook_MG_MELEE@@8 ??_R3C_ResearchBook_MG_MELEE@@8
 0x1025abc4 data   ??_R4C_ResearchBook_MG_MELEE@@6BIClientThinkable@@@ ??_R4C_ResearchBook_MG_MELEE@@6BIClientThinkable@@@
 0x1025abd8 data   ??_R4C_ResearchBook_LG_STEALTH@@6BC_BaseCombatWeapon@@@ ??_R4C_ResearchBook_LG_STEALTH@@6BC_BaseCombatWeapon@@@
+0x1025abd8 data   ??_R4C_ResearchBook_LG_STEALTH@@6BIClientUnknown@@@ ??_R4C_ResearchBook_LG_STEALTH@@6BIClientUnknown@@@
 0x1025abec data   ??_R4C_ResearchBook_LG_STEALTH@@6BIClientRenderable@@@ ??_R4C_ResearchBook_LG_STEALTH@@6BIClientRenderable@@@
 0x1025ac00 data   ??_R4C_ResearchBook_LG_STEALTH@@6BIClientNetworkable@@@ ??_R4C_ResearchBook_LG_STEALTH@@6BIClientNetworkable@@@
 0x1025ac14 data   ??_R4C_ResearchBook_LG_STEALTH@@6BIClientCollideable@@@ ??_R4C_ResearchBook_LG_STEALTH@@6BIClientCollideable@@@
