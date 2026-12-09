@@ -16486,6 +16486,7 @@
 0x1025f770 data   ??_R3C_ItemKClinicCSKey@@8 ??_R3C_ItemKClinicCSKey@@8
 0x1025f780 data   ??_R4C_ItemKClinicCSKey@@6BIClientThinkable@@@ ??_R4C_ItemKClinicCSKey@@6BIClientThinkable@@@
 0x1025f794 data   ??_R4C_ItemKMalcomOfficeKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKMalcomOfficeKey@@6BC_BaseCombatWeapon@@@
+0x1025f794 data   ??_R4C_ItemKMalcomOfficeKey@@6BIClientUnknown@@@ ??_R4C_ItemKMalcomOfficeKey@@6BIClientUnknown@@@
 0x1025f7a8 data   ??_R4C_ItemKMalcomOfficeKey@@6BIClientRenderable@@@ ??_R4C_ItemKMalcomOfficeKey@@6BIClientRenderable@@@
 0x1025f7bc data   ??_R4C_ItemKMalcomOfficeKey@@6BIClientNetworkable@@@ ??_R4C_ItemKMalcomOfficeKey@@6BIClientNetworkable@@@
 0x1025f7d0 data   ??_R4C_ItemKMalcomOfficeKey@@6BIClientCollideable@@@ ??_R4C_ItemKMalcomOfficeKey@@6BIClientCollideable@@@
