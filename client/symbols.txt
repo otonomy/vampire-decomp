@@ -15135,6 +15135,7 @@
 0x10258930 data   ??_R3C_WeaponMelee_SabbatLeaderAttack@@8 ??_R3C_WeaponMelee_SabbatLeaderAttack@@8
 0x10258940 data   ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientThinkable@@@
 0x10258954 data   ??_R4C_WeaponMelee_ChangClaw@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_ChangClaw@@6BC_BaseCombatWeapon@@@
+0x10258954 data   ??_R4C_WeaponMelee_ChangClaw@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_ChangClaw@@6BIClientUnknown@@@
 0x10258968 data   ??_R4C_WeaponMelee_ChangClaw@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_ChangClaw@@6BIClientRenderable@@@
 0x1025897c data   ??_R4C_WeaponMelee_ChangClaw@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_ChangClaw@@6BIClientNetworkable@@@
 0x10258990 data   ??_R4C_WeaponMelee_ChangClaw@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_ChangClaw@@6BIClientCollideable@@@
