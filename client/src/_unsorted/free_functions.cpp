@@ -158471,6 +158471,73 @@ void *vgui2::Panel::sub_101a93d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ab890 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPanel_102d7bf8;
+typedef void (CPanel_102d7bf8::*MessageFunc_102d7bf8)(void);
+extern char g_102cd588[];
+extern char g_102cd590[];
+extern char g_102cd598[];
+extern char g_102cd5a8[];
+extern char g_102cd5b0[];
+extern char g_102cd5c4[];
+extern char g_102cd5d4[];
+extern char g_102cd5e4[];
+extern char g_102d0be0[];
+extern char g_102d829c[];
+extern char g_102d82a4[];
+extern char g_102d82ac[];
+extern char g_102d82b4[];
+extern char g_102d82c8[];
+extern char g_102d82d4[];
+extern char g_102d82e0[];
+extern char g_102d82ec[];
+extern char g_102d82fc[];
+extern char g_102d830c[];
+extern char g_102d8314[];
+extern char g_102d8320[];
+extern char g_102d8330[];
+extern char g_102d8340[];
+extern char g_102d834c[];
+extern char g_102d8360[];
+extern char g_102d8370[];
+extern char g_102d8380[];
+class CPanel_102d7bf8 { public: int m_0; };
+class CDerived0_102d7bf8 : public CPanel_102d7bf8 { public: void sub_100f42e0(); void sub_101aa260(); void sub_101aa2d0(); void sub_101aa310(); void sub_101aa350(); void sub_101aa3a0(); void sub_101aa3f0(); void sub_101aa440(); void sub_101aa470(); void sub_101aa490(); void sub_101aa520(); void sub_101aa550(); void sub_101aa570(); void sub_101aa590(); void sub_101ab870(); void sub_101ac850(); void sub_101ac860(); void sub_101ac870(); void sub_101ac880(); void sub_101ac890(); void sub_101ac8a0(); };
+struct MessageMapTail_102d7bf8	// MessageMapItem_t from func on
+{
+	MessageFunc_102d7bf8 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMapItem_102d7bf8
+{
+	const char *name;
+	int id;
+	MessageFunc_102d7bf8 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMap_102d7bf8
+{
+	MessageMapTail_102d7bf8 first;
+	MessageMapItem_102d7bf8 rest[20];
+};
+MessageMap_102d7bf8 g_102d7bf8 = { { (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa260, 2, 2, g_102cd588, 2, g_102cd590 }, { { g_102d8380, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa2d0, 0 }, { g_102d8370, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa310, 0 }, { g_102d8360, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa570, 0 }, { g_102d834c, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa590, 0 }, { g_102d8340, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101ab870, 0 }, { g_102cd598, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa350, 1, 2, g_102cd5a8 }, { g_102cd5b0, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa3a0, 1, 2, g_102cd5a8 }, { g_102cd5c4, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa3f0, 1, 2, g_102cd5a8 }, { g_102cd5d4, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa440, 1, 2, g_102cd5e4 }, { g_102d8330, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa470, 1, 2, g_102cd5a8 }, { g_102d8320, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa490, 1, 2, g_102cd5a8 }, { g_102d8314, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa520, 1, 2, g_102d830c }, { g_102d82fc, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101aa550, 1, 2, g_102cd5a8 }, { g_102d82ec, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101ac860, 1, 2, g_102d82e0 }, { g_102d82d4, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101ac870, 0 }, { g_102d82c8, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101ac880, 0 }, { g_102d82b4, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101ac850, 0 }, { g_102d82ac, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101ac8a0, 1, 1, g_102d0be0 }, { g_102d82a4, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_101ac890, 0 }, { g_102d829c, 0, (MessageFunc_102d7bf8)&CDerived0_102d7bf8::sub_100f42e0, 0 } } };
+// END FUNCTION
+
 // FUNCTION: 0x101ac650 size=0x5
 #include "vgui2__Panel.h"
 void *vgui2::Panel::operator new(unsigned int size)
