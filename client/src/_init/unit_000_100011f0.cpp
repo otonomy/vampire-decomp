@@ -8424,6 +8424,14 @@ template <> int ClientClassInit<DT_TEMuzzleFlash::ignored>(DT_TEMuzzleFlash::ign
 int g_103eae9c = ClientClassInit((DT_TEMuzzleFlash::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003dd70 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003ddc0();
+extern RecvTable g_103eaf70;
+ClientClassReg g_103eaf54("CTEParticleSystem", (void *)sub_1003ddc0, 0, &g_103eaf70);
+// END FUNCTION
+
 // FUNCTION: 0x1003e910 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eafb8;
