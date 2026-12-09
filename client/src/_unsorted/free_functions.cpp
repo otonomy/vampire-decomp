@@ -90669,6 +90669,12 @@ int __stdcall sub_10118f90(int a0, int a1, int a2, int a3, int a4)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10118fa0 size=0xa
+#define PCD_INITIALIZERS
+#include "CPhysicsSystem.h"
+static CPhysicsSystem g_104e0a74;
+// END FUNCTION
+
 // FUNCTION: 0x10119f60 size=0x6
 namespace lifted {
 extern int g_104e0c88;
