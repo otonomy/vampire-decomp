@@ -16108,6 +16108,7 @@
 0x1025d898 data   ??_R3C_ItemGGiovanniInvitationMaria@@8 ??_R3C_ItemGGiovanniInvitationMaria@@8
 0x1025d8a8 data   ??_R4C_ItemGGiovanniInvitationMaria@@6BIClientThinkable@@@ ??_R4C_ItemGGiovanniInvitationMaria@@6BIClientThinkable@@@
 0x1025d8bc data   ??_R4C_ItemGGuyMagazine@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGGuyMagazine@@6BC_BaseCombatWeapon@@@
+0x1025d8bc data   ??_R4C_ItemGGuyMagazine@@6BIClientUnknown@@@ ??_R4C_ItemGGuyMagazine@@6BIClientUnknown@@@
 0x1025d8d0 data   ??_R4C_ItemGGuyMagazine@@6BIClientRenderable@@@ ??_R4C_ItemGGuyMagazine@@6BIClientRenderable@@@
 0x1025d8e4 data   ??_R4C_ItemGGuyMagazine@@6BIClientNetworkable@@@ ??_R4C_ItemGGuyMagazine@@6BIClientNetworkable@@@
 0x1025d8f8 data   ??_R4C_ItemGGuyMagazine@@6BIClientCollideable@@@ ??_R4C_ItemGGuyMagazine@@6BIClientCollideable@@@
