@@ -8615,6 +8615,14 @@ template <> int ClientClassInit<DT_TETParticle::ignored>(DT_TETParticle::ignored
 int g_103ec0c0 = ClientClassInit((DT_TETParticle::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10040480 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100404d0();
+extern RecvTable g_103ec27c;
+ClientClassReg g_103ec290("CTETParticleAttached", 0, (void *)sub_100404d0, &g_103ec27c);
+// END FUNCTION
+
 // FUNCTION: 0x100404e0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec27c;
