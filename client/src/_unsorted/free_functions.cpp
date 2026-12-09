@@ -74662,6 +74662,13 @@ int sub_100eea30()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100eead0 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+#include "PrecacheEffectGlow.h"
+PrecacheEffectGlow::ClientEffectRegister g_104cfdbc;
+// END FUNCTION
+
 // FUNCTION: 0x100eec90 size=0x7c
 inline void SinCos(float radians, float *sine, float *cosine)
 {
