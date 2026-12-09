@@ -15216,6 +15216,7 @@
 0x10258fcc data   ??_R3C_WeaponMelee_ManBatClaw@@8 ??_R3C_WeaponMelee_ManBatClaw@@8
 0x10258fdc data   ??_R4C_WeaponMelee_ManBatClaw@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_ManBatClaw@@6BIClientThinkable@@@
 0x10258ff0 data   ??_R4C_WeaponMelee_MingXiaoMelee@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_MingXiaoMelee@@6BC_BaseCombatWeapon@@@
+0x10258ff0 data   ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientUnknown@@@
 0x10259004 data   ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientRenderable@@@
 0x10259018 data   ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientNetworkable@@@
 0x1025902c data   ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientCollideable@@@
