@@ -1971,6 +1971,14 @@ public:
 CLinkEntity_1000e5a0 g_CLinkEntity_1000e5a0;
 // END FUNCTION
 
+// FUNCTION: 0x1000e660 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1000e6b0();
+extern RecvTable g_102e6648;
+ClientClassReg g_102e7090("CWeaponRanged_Smg_Mac10", (void *)sub_1000e6b0, 0, &g_102e6648);
+// END FUNCTION
+
 // FUNCTION: 0x1000e710 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6648;
