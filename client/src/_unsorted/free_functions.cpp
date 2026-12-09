@@ -95937,6 +95937,12 @@ void CUnknown101a59f0::sub_1012c640(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012c6b0 size=0x5
+#define PCD_INITIALIZERS
+#include "CSharedGameRules.h"
+static CSharedGameRules g_105e54c8;
+// END FUNCTION
+
 // FUNCTION: 0x1012c6d0 size=0x6
 namespace lifted {
 extern char g_105e54c8;
