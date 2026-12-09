@@ -8354,6 +8354,7 @@
 0x10134ed0 func   ?vfunc18@CSoundControllerImp@@UAEXXZ CSoundControllerImp::vfunc18
 0x10134f80 func   ?sub_10134f80@CView@@QAEXH@Z CView::sub_10134f80
 0x10134f90 func   ?sub_10134f90@@YIXPADH@Z sub_10134f90
+0x10134f90 func   ?vfunc4@CSoundControllerImp@@UAEXXZ CSoundControllerImp::vfunc4
 0x10134fa0 func   ?sub_10134fa0@CAutoGameSystem@@QAEPAXI@Z CAutoGameSystem::sub_10134fa0
 0x10135100 func   ?sub_10135100@@YAHXZ sub_10135100
 0x10135120 func   ?vfunc0@?$CUtlVectorDataOps@V?$CUtlVector@HV?$CUtlMemory@H@@@@$03@@UAEXPAUSaveRestoreFieldInfo_t@@PAVISave@@@Z CUtlVectorDataOps<CUtlVector<int,CUtlMemory<int> >,4>::vfunc0
