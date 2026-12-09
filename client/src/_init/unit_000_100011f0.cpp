@@ -8304,6 +8304,14 @@ template <> int ClientClassInit<DT_TEGunshotDecal::ignored>(DT_TEGunshotDecal::i
 int g_102ee608 = ClientClassInit((DT_TEGunshotDecal::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10039c90 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10039ce0();
+extern RecvTable g_102ee588;
+ClientClassReg g_102ee56c("CTEExplosiveGunshotDecal", 0, (void *)sub_10039ce0, &g_102ee588);
+// END FUNCTION
+
 // FUNCTION: 0x10039cf0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ee588;
