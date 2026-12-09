@@ -9573,6 +9573,14 @@ extern RecvTable g_104a2554;
 ClientClassReg g_104a26d4("CFunc_Dust", (void *)sub_100ba140, 0, &g_104a2554);
 // END FUNCTION
 
+// FUNCTION: 0x100bb1c0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bb210();
+extern RecvTable g_104a26c0;
+ClientClassReg g_104a26a0("CTEDust", 0, (void *)sub_100bb210, &g_104a26c0);
+// END FUNCTION
+
 // FUNCTION: 0x100bb430 size=0xa
 #include "ConVar.h"
 ConVar g_104a2a30("lod_TransitionDist", "400", 0);
