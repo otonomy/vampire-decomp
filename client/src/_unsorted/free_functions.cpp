@@ -22053,6 +22053,13 @@ void sub_10037b90(void *filter, float delay, const Vector *pos, const Vector *st
 }
 // END FUNCTION
 
+// FUNCTION: 0x10037c70 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+#include "PrecacheEffectGlassShatter.h"
+PrecacheEffectGlassShatter::ClientEffectRegister g_102edf94;
+// END FUNCTION
+
 // FUNCTION: 0x10038230 size=0x6
 namespace lifted {
 extern char g_102edf98;
