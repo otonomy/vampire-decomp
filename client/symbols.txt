@@ -2510,6 +2510,7 @@
 0x10039080 func   ??4Vector@@QAEAAV0@ABV0@@Z ??4Vector@@QAEAAV0@ABV0@@Z
 0x10039080 func   ?sub_10039080@Vector@@QAEAAV1@ABV1@@Z Vector::sub_10039080
 0x100390a0 func   ?vfunc0@CRagdollBulletEnumerator@@UAEHPAVCBaseEntity@@@Z CRagdollBulletEnumerator::vfunc0
+0x100390a0 func   ?vfunc0@CRagdollBulletEnumerator@@UAEHPAVIHandleEntity@@@Z CRagdollBulletEnumerator::vfunc0
 0x10039190 func   ?PostDataUpdate@C_TEGunshotDecal@@UAEXH@Z C_TEGunshotDecal::PostDataUpdate
 0x10039460 func   ?sub_10039460@@YGXH@Z sub_10039460
 0x10039470 func   ?vfunc17@C_TEGunshotDecal@@UAEXPAUCGameTrace@@PAVVector@@_N@Z C_TEGunshotDecal::vfunc17
