@@ -7761,6 +7761,11 @@ template <> int ClientClassInit<DT_BaseBeam::ignored>(DT_BaseBeam::ignored *);
 int g_102eba6c = ClientClassInit((DT_BaseBeam::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10032bb0 size=0xa
+#include "C_TEBeamEntPoint.h"
+C_TEBeamEntPoint g_102ebbf8;
+// END FUNCTION
+
 // FUNCTION: 0x10032c50 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eba8c;
