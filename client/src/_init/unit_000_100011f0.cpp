@@ -10142,6 +10142,17 @@ void * sub_100e1a10(void);
 InterfaceReg g_104cf518(sub_100e1a10, "Dummy_IMaterialProxy003");
 // END FUNCTION
 
+// FUNCTION: 0x100e1a30 size=0xa
+struct C100e1ab0 { void * sub_100e1ab0(); };
+struct C100e1b00 { void sub_100e1b00(); };
+struct G_104cf524	// constructed by 0x100e1ab0, destroyed by 0x100e1b00
+{
+	G_104cf524() { ((C100e1ab0 *)this)->sub_100e1ab0(); }
+	~G_104cf524() { ((C100e1b00 *)this)->sub_100e1b00(); }
+};
+G_104cf524 g_104cf524;
+// END FUNCTION
+
 // FUNCTION: 0x100e1a70 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
