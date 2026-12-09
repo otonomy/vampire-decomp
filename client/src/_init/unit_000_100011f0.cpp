@@ -9076,6 +9076,18 @@ void sub_100656a0(void);
 ConCommand g_103ef08c("mm_resetparticles", sub_100656a0, 0, 0, 0);
 // END FUNCTION
 
+// FUNCTION: 0x100656d0 size=0x5
+struct N_103ef034	// numbers set by an inline constructor
+{
+	unsigned char m_0;
+	unsigned char m_1;
+	unsigned char m_2;
+	unsigned char m_3;
+	N_103ef034() { m_0 = 0x0; m_1 = 0x0; m_2 = 0x0; m_3 = 0x0; }
+};
+N_103ef034 g_103ef034;
+// END FUNCTION
+
 // FUNCTION: 0x10067b30 size=0xa
 #include "utlvector.h"
 CUtlVector<int> g_104770f8;
