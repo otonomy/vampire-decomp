@@ -133978,6 +133978,12 @@ void sub_101670a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10167930 size=0x5
+#define PCD_INITIALIZERS
+#include "CLoadingDisc.h"
+CLoadingDisc g_105facfc;
+// END FUNCTION
+
 // FUNCTION: 0x10167af0 size=0x1f
 struct LoadPanel_ {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
