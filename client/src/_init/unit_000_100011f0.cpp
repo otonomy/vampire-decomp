@@ -7971,6 +7971,11 @@ template <> int ClientClassInit<DT_TEBloodStream::ignored>(DT_TEBloodStream::ign
 int g_102eca30 = ClientClassInit((DT_TEBloodStream::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10034fd0 size=0xa
+#include "C_TEBreakModel.h"
+C_TEBreakModel g_102ecc68;
+// END FUNCTION
+
 // FUNCTION: 0x10035070 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eccb8;
