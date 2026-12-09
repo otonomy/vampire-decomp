@@ -3076,6 +3076,21 @@ template <> int ClientClassInit<DT_OccultDexterity::ignored>(DT_OccultDexterity:
 int g_102e44e8 = ClientClassInit((DT_OccultDexterity::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10013590 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100135c0();
+class CLinkEntity_100135a0
+{
+public:
+	CLinkEntity_100135a0()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_strength", "C_OccultStrength", 2424, (void *(*)(void))sub_100135c0);
+	}
+};
+CLinkEntity_100135a0 g_CLinkEntity_100135a0;
+// END FUNCTION
+
 // FUNCTION: 0x10013710 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0ae4;
