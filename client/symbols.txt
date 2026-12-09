@@ -10361,6 +10361,7 @@
 0x10182230 func   ?sub_10182230@CharEditStats_10182230@@QAEXHH@Z CharEditStats_10182230::sub_10182230
 0x10182330 func   ?vfunc123@CharEditStatsPanel@@UAEXXZ CharEditStatsPanel::vfunc123
 0x10182360 func   ?vfunc21@CharEditStatsPanel@@UAEHH@Z CharEditStatsPanel::vfunc21
+0x10182430 func   ?vfunc98@CharEditStatsPanel@@UAEXXZ CharEditStatsPanel::vfunc98
 0x10182440 func   ?Think@CharEditStatsPanel@@UAEXXZ CharEditStatsPanel::Think
 0x10182450 func   ?sub_10182450@@YAXXZ sub_10182450
 0x10182460 func   ?sub_10182460@CUnknown10182460@@QAEHXZ CUnknown10182460::sub_10182460
