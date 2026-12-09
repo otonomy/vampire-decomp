@@ -18199,6 +18199,7 @@
 0x10267588 data   ??_R3CBaseStaticModel@@8 ??_R3CBaseStaticModel@@8
 0x10267598 data   ??_R4CBaseStaticModel@@6BIClientRenderable@@@ ??_R4CBaseStaticModel@@6BIClientRenderable@@@
 0x102675ac data   ??_R4CDetailModel@@6BCBaseStaticModel@@@ ??_R4CDetailModel@@6BCBaseStaticModel@@@
+0x102675ac data   ??_R4CDetailModel@@6BIClientUnknown@@@ ??_R4CDetailModel@@6BIClientUnknown@@@
 0x102675c0 data   ??_R1A@?0A@A@CDetailModel@@8 ??_R1A@?0A@A@CDetailModel@@8
 0x102675d8 data   ??_R2CDetailModel@@8 ??_R2CDetailModel@@8
 0x102675f0 data   ??_R3CDetailModel@@8 ??_R3CDetailModel@@8
