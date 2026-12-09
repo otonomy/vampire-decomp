@@ -15630,6 +15630,7 @@
 0x1025b194 data   ??_R3C_OccultDexterity@@8 ??_R3C_OccultDexterity@@8
 0x1025b1a4 data   ??_R4C_OccultDexterity@@6BIClientThinkable@@@ ??_R4C_OccultDexterity@@6BIClientThinkable@@@
 0x1025b1b8 data   ??_R4C_OccultStrength@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultStrength@@6BC_BaseCombatWeapon@@@
+0x1025b1b8 data   ??_R4C_OccultStrength@@6BIClientUnknown@@@ ??_R4C_OccultStrength@@6BIClientUnknown@@@
 0x1025b1cc data   ??_R4C_OccultStrength@@6BIClientRenderable@@@ ??_R4C_OccultStrength@@6BIClientRenderable@@@
 0x1025b1e0 data   ??_R4C_OccultStrength@@6BIClientNetworkable@@@ ??_R4C_OccultStrength@@6BIClientNetworkable@@@
 0x1025b1f4 data   ??_R4C_OccultStrength@@6BIClientCollideable@@@ ??_R4C_OccultStrength@@6BIClientCollideable@@@
