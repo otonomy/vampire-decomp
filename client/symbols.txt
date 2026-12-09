@@ -17000,6 +17000,7 @@
 0x10261f6c data   ??_R3C_TEDecal@@8 ??_R3C_TEDecal@@8
 0x10261f7c data   ??_R4C_TEDecal@@6BIClientNetworkable@@@ ??_R4C_TEDecal@@6BIClientNetworkable@@@
 0x10261f90 data   ??_R4C_TEDynamicLight@@6BC_BaseTempEntity@@@ ??_R4C_TEDynamicLight@@6BC_BaseTempEntity@@@
+0x10261f90 data   ??_R4C_TEDynamicLight@@6BIClientUnknown@@@ ??_R4C_TEDynamicLight@@6BIClientUnknown@@@
 0x10261fa4 data   ??_R1A@?0A@A@C_TEDynamicLight@@8 ??_R1A@?0A@A@C_TEDynamicLight@@8
 0x10261fbc data   ??_R2C_TEDynamicLight@@8 ??_R2C_TEDynamicLight@@8
 0x10261fd4 data   ??_R3C_TEDynamicLight@@8 ??_R3C_TEDynamicLight@@8
