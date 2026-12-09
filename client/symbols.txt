@@ -2189,6 +2189,7 @@
 0x10030890 func   ?vfunc1@CLitSmokeEmitter@@UAEXH@Z CLitSmokeEmitter::vfunc1
 0x100308b0 func   ?vfunc3@CLitSmokeEmitter@@QAE_NPAUParticle@@PAUParticleDraw@@AAM@Z CLitSmokeEmitter::vfunc3
 0x10030c10 func   ??_EC_SmokeStack@@WEBA@AEPAXI@Z ??_EC_SmokeStack@@WEBA@AEPAXI@Z
+0x10030c20 func   ??_EC_SmokeStack@@WEGI@AEPAXI@Z ??_EC_SmokeStack@@WEGI@AEPAXI@Z
 0x10030c30 func   ?vfunc16@C_SteamJet@@UAEHXZ C_SteamJet::vfunc16
 0x10030c40 func   ?vfunc15@C_SteamJet@@UAEHXZ C_SteamJet::vfunc15
 0x10030c50 func   ?sub_10030c50@@YAHXZ sub_10030c50
