@@ -98054,6 +98054,23 @@ int *sub_10133680()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10133700 size=0xa
+#define PCD_INITIALIZERS
+#include "Pool.h"
+struct CUnknown1010e2d0 { int sub_1010e2d0(); };
+struct PoolT_105e5aac	// a class's fixed-size allocator (DEFINE_FIXEDSIZE_ALLOCATOR): the pool's constructor and destructor bodies
+{
+	PoolT_105e5aac() { ((Pool *)this)->sub_1010e290(0x6c, 0x40, 1); }
+	~PoolT_105e5aac() { ((CUnknown1010e2d0 *)this)->sub_1010e2d0(); }
+	char m_data[sizeof(Pool)];
+};
+struct SM_105e5aac
+{
+	static PoolT_105e5aac g_105e5aac;
+};
+PoolT_105e5aac SM_105e5aac::g_105e5aac;
+// END FUNCTION
+
 // FUNCTION: 0x10133780 size=0x1a
 namespace lifted {
 extern int g_102c50d4;
