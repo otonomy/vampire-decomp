@@ -181,6 +181,14 @@ extern RecvTable g_102ded3c;
 ClientClassReg g_102ded50("CParticleStorm", (void *)sub_10004020, 0, &g_102ded3c);
 // END FUNCTION
 
+// FUNCTION: 0x10005c30 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10005c80();
+extern RecvTable g_102df168;
+ClientClassReg g_102df14c("CPlasmaBeamNode", (void *)sub_10005c80, 0, &g_102df168);
+// END FUNCTION
+
 // FUNCTION: 0x10005cc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102df168;
