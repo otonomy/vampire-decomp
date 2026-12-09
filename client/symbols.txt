@@ -15874,6 +15874,7 @@
 0x1025c580 data   ??_R3C_ItemGAstrolite@@8 ??_R3C_ItemGAstrolite@@8
 0x1025c590 data   ??_R4C_ItemGAstrolite@@6BIClientThinkable@@@ ??_R4C_ItemGAstrolite@@6BIClientThinkable@@@
 0x1025c5a4 data   ??_R4C_ItemGCashBox@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGCashBox@@6BC_BaseCombatWeapon@@@
+0x1025c5a4 data   ??_R4C_ItemGCashBox@@6BIClientUnknown@@@ ??_R4C_ItemGCashBox@@6BIClientUnknown@@@
 0x1025c5b8 data   ??_R4C_ItemGCashBox@@6BIClientRenderable@@@ ??_R4C_ItemGCashBox@@6BIClientRenderable@@@
 0x1025c5cc data   ??_R4C_ItemGCashBox@@6BIClientNetworkable@@@ ??_R4C_ItemGCashBox@@6BIClientNetworkable@@@
 0x1025c5e0 data   ??_R4C_ItemGCashBox@@6BIClientCollideable@@@ ??_R4C_ItemGCashBox@@6BIClientCollideable@@@
