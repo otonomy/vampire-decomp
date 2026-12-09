@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy b723258dee2e; do not edit by hand
+# written by pcdecomp standalone from copy a659077e6e38; do not edit by hand
 ??0BigV_10142340@@QAE@H@Z ?sub_10142340@BigV_10142340@@QAEPAU1@H@Z
 ??0Button@vgui2@@QAE@HHH@Z ?sub_101b3630@Button_101b3630@@QAEPAU1@PAXPBD1@Z
 ??0CAutoGameSystem@@QAE@XZ ?sub_100f3f40@CUnknown100f3f40@@QAEPAXXZ
@@ -28,7 +28,6 @@
 ??0CUnknown10142e50@@QAE@H@Z ?sub_10142e50@CUnknown10142e50@@QAEPAXH@Z
 ??0CUnknown101439f0@@QAE@H@Z ?sub_101439f0@CUnknown101439f0@@QAEPAXH@Z
 ??0CUnknown10144490@@QAE@H@Z ?sub_10144490@CUnknown10144490@@QAEPAXH@Z
-??0CUnknown1014ada0@@QAE@H@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
 ??0CUnknown1014f1d0@@QAE@H@Z ?sub_1014f1d0@CUnknown1014f1d0@@QAEPAXH@Z
 ??0CUnknown10150220@@QAE@H@Z ?sub_10150220@CUnknown10150220@@QAEPAXH@Z
 ??0CUnknown10150700@@QAE@H@Z ?sub_10150700@CUnknown10150700@@QAEPAXH@Z
@@ -40,6 +39,7 @@
 ??0CUnknown10206400@@QAE@H@Z ?sub_10161db0@CUnknown10206400@@QAEPAXH@Z
 ??0CUnknown102496a0@@QAE@XZ ?sub_1012c720@CUnknown1012c720@@QAEPAXXZ
 ??0CUtlSymbolTable@@QAE@HH_N@Z ?sub_1013d2b0@CUnknown1024b2d0@@QAEPAV1@HHD@Z
+??0CVFeat@@QAE@H@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
 ??0CVStatInfo_t@@QAE@XZ ?sub_1015b050@CVStatInfo_t@@QAEPAV1@XZ
 ??0CViewRender@@QAE@XZ ?sub_10198a90@CViewRender@@QAEPAV1@XZ
 ??0C_AI_BaseNPCTroika@@QAE@XZ ?sub_1008e730@CUnknown1008e730@@QAEPAXXZ
@@ -100,7 +100,6 @@
 ??1CTextMessagePanel@@UAE@XZ ?sub_1016a790@CUnknown1016a790@@QAEHXZ
 ??1CTextureScrollMaterialProxy@@UAE@XZ ?sub_1013a1d0@CUnknown1013a1d0@@QAEXXZ
 ??1CUnknown10141210@@QAE@XZ ?sub_10141240@CUnknown10141240@@QAEHXZ
-??1CUnknown1014ada0@@QAE@XZ ?sub_1014add0@CUnknown1014add0@@QAEXXZ
 ??1CUnknown1014f1d0@@QAE@XZ ?sub_1014f1f0@@YAXXZ
 ??1CUnknown10150220@@QAE@XZ ?sub_10150240@CUnknown10150240@@QAEXXZ
 ??1CUnknown10150700@@QAE@XZ ?sub_10150720@@YAXXZ
@@ -109,6 +108,7 @@
 ??1CUnknown10206400@@QAE@XZ ?sub_10161dd0@CPtrArray10206430@@QAEXXZ
 ??1CUtlSymbolTable@@QAE@XZ ?sub_1013d330@CUnknown1024b370@@QAEXXZ
 ??1CVDmg_t@@QAE@XZ ?sub_10158790@@YAXXZ
+??1CVFeat@@QAE@XZ ?sub_1014add0@CUnknown1014add0@@QAEXXZ
 ??1CVampModeManager@@UAE@XZ ?sub_10162340@CUnknown10162340@@QAEXXZ
 ??1CViewRenderBeams@@UAE@XZ ?sub_10193340@CUnknown10193340@@QAEXXZ
 ??1C_BaseTempEntity@@UAE@XZ ?sub_1002c390@CUnknown1002c390@@QAEXXZ
@@ -159,6 +159,7 @@
 ??1FuckYouValveTextEntry@@UAE@XZ ?sub_10170e20@CUnknown10170e20@@QAEHXZ
 ??1Image@vgui2@@UAE@XZ ?sub_101b6900@CUnknown101b6900@@QAEXXZ
 ??1ItemRec@@QAE@XZ ?sub_1014f6f0@CUnknown1014f6f0@@QAEHXZ
+??1ItemV_1014fd00@@QAE@XZ ?sub_1014f6f0@CUnknown1014f6f0@@QAEHXZ
 ??1MenuButton@vgui2@@UAE@XZ ?sub_101c95d0@CUnknown101c95d0@@QAEHXZ
 ??1PropertyDialog@vgui2@@UAE@XZ ?sub_101b6e30@CUnknown101b6e30@@QAEHXZ
 ??1PropertyPage@vgui2@@UAE@XZ ?sub_101bb3f0@CUnknown101bb3f0@@QAEHXZ
@@ -2513,7 +2514,7 @@
 ?g_105e813c@@3PAPAUVBStatRec@@A ?g_105e813c@@3PAPAUCVFeat_1017c9e0@@A
 ?g_105e813c@@3PAPAUVFeatRec_10180e20@@A ?g_105e813c@@3PAPAUCVFeat_1017c9e0@@A
 ?g_105e813c@@3PAPAUVIIStatRec@@A ?g_105e813c@@3PAPAUCVFeat_1017c9e0@@A
-?g_105e813c@@3PAPAVCUnknown1014ada0@@A ?g_105e813c@@3PAPAUCVFeat_1017c9e0@@A
+?g_105e813c@@3PAPAVCVFeat@@A ?g_105e813c@@3PAPAUCVFeat_1017c9e0@@A
 ?g_105e8514@@3P6AXHHHH@ZA ?g_105e8514@@3PADA
 ?g_105e8514@lifted@@3HA ?g_105e8514@@3PADA
 ?g_105e8544@@3UCHudPanel@@A ?g_105e8544@@3UG_105e8544@@A
@@ -2848,7 +2849,7 @@
 ?g_10680f40@@3UVBStatRec@@A ?g_10680f40@@3PADA
 ?g_10680f40@@3UVFeatRec_10180e20@@A ?g_10680f40@@3PADA
 ?g_10680f40@@3UVIIStatRec@@A ?g_10680f40@@3PADA
-?g_10680f40@@3VCUnknown1014ada0@@A ?g_10680f40@@3PADA
+?g_10680f40@@3VCVFeat@@A ?g_10680f40@@3PADA
 ?g_10680f80@@3UVIIItemTypeRec@@A ?g_10680f80@@3PADA
 ?g_10680fa0@@3VCVStatList_t@@A ?g_10680fa0@@3PADA
 ?kv0@IKeyValues@@UAEXXZ __purecall
@@ -4097,7 +4098,7 @@
 ?sub_1007d900@CharB@@QAE_NXZ ?sub_1007d900@CUnk1007d900@@QAE_NXZ
 ?sub_1007d9b0@CharB@@QAE_NPAUEntV@@@Z ?sub_1007d9b0@@YI_NPAUCharV@@HPAUPlayerV@@@Z
 ?sub_1007daf0@@YAXXZ ?s_default@?5??FindSection@@YAPAVCUnknown1014f1d0@@H@Z@$AV1@A
-?sub_1007db20@@YAXXZ ?s@?5??FindFeatList@@YAPAVCUnknown1014ada0@@H@Z@$AV1@A
+?sub_1007db20@@YAXXZ ?s@?5??FindFeatList@@YAPAVCVFeat@@H@Z@$AV1@A
 ?sub_1007db30@CWeaponList_s@@QAEXHH@Z ?sub_1007db30@IntVec@@QAEXHH@Z
 ?sub_1007db30@HV_1007ab40@@QAEXHH@Z ?sub_1007db30@IntVec@@QAEXHH@Z
 ?sub_1007db30@WeaponVec_1009c7f0@@QAEXHH@Z ?sub_1007db30@IntVec@@QAEXHH@Z
@@ -6803,19 +6804,19 @@
 ?sub_1014a170@CDiscTable_101e1770@@QAEHH@Z ?sub_1014a170@S_1014a170@@QAEHH@Z
 ?sub_1014a7d0@lifted@@YGHH@Z ?sub_1014a7d0@@YGPAVC_BaseEntity@@PAX@Z
 ?sub_1014a9c0@CUnknown101e0f00@@QAEPAXPAX@Z ?sub_1014a9c0@@YGHH@Z
-?sub_1014ada0@CVFeat_10145660@@QAEPAXH@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
-?sub_1014ada0@CVFeat_1017c9e0@@QAEPAXH@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
-?sub_1014ada0@CVFeat_1017ce20@@QAEPAXH@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
-?sub_1014ada0@FeatRec_1017dc20@@QAEXH@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
-?sub_1014ada0@VBStatRec@@QAEXH@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
-?sub_1014ada0@VFeatRec_10180e20@@QAEXH@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
-?sub_1014ada0@VIIStatRec@@QAEXH@Z ?sub_1014ada0@CUnknown1014ada0@@QAEPAXH@Z
+?sub_1014ada0@CVFeat_10145660@@QAEPAXH@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
+?sub_1014ada0@CVFeat_1017c9e0@@QAEPAXH@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
+?sub_1014ada0@CVFeat_1017ce20@@QAEPAXH@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
+?sub_1014ada0@FeatRec_1017dc20@@QAEXH@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
+?sub_1014ada0@VBStatRec@@QAEXH@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
+?sub_1014ada0@VFeatRec_10180e20@@QAEXH@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
+?sub_1014ada0@VIIStatRec@@QAEXH@Z ?sub_1014ada0@CVFeat@@QAEPAXH@Z
 ?sub_1014ae20@SVFeat@@QAEXPAVIKeyValues@@@Z ?sub_1014ae20@VFeat1014ae20@@QAEXPAUCVStatKV@@@Z
-?sub_1014b200@CUnknown1014ada0@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b200@S1014b200@@QAEHPAUCharStatView_1014b200@@@Z
+?sub_1014b200@CVFeat@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b200@S1014b200@@QAEHPAUCharStatView_1014b200@@@Z
 ?sub_1014b3b0@CFeatCost_1014b6f0@@QAEHPAUCharStatView_1014b6f0@@@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
 ?sub_1014b3b0@CUnk101e8210Inner@@QAEHH@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
 ?sub_1014b3b0@CUnkInner_1014d060@@QAEHH@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
-?sub_1014b3b0@CUnknown1014ada0@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
+?sub_1014b3b0@CVFeat@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
 ?sub_1014b3b0@CVFeat_1017c9e0@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
 ?sub_1014b3b0@CWorker101e80c0@@QAEHH@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
 ?sub_1014b3b0@CWorker101e8270@@QAEHH@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
@@ -6825,7 +6826,7 @@
 ?sub_1014b3b0@VBStatRec@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
 ?sub_1014b3b0@VIIStatRec@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b3b0@S1014b3b0@@QAEHPAUCharStatView@@@Z
 ?sub_1014b580@TGT@@QAEHH@Z ?sub_1014b580@@YGHH@Z
-?sub_1014b590@CUnknown1014ada0@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b590@S1014b590@@QAEHPAUCharStatView@@@Z
+?sub_1014b590@CVFeat@@QAEHPAVC_BasePlayer@@@Z ?sub_1014b590@S1014b590@@QAEHPAUCharStatView@@@Z
 ?sub_1014b6b0@CVFeat_10145660@@QAEHPAVC_BaseEntity@@@Z ?sub_1014b6b0@CFeatWeight1014b@@QAEHPAUCFeatChar1014b@@@Z
 ?sub_1014b870@C1014b870@lifted@@QAEHXZ ?sub_1014b870@CFeatList@@QAEXXZ
 ?sub_1014bab0@C1014bab0@lifted@@QAEHXZ ?sub_1014bab0@CFeatList@@QAEXXZ
@@ -8943,7 +8944,6 @@
 ?vfunc10@IClientMode@@UAE_NXZ __purecall
 ?vfunc10@IPrediction@@UAEXPAVVector@@@Z __purecall
 ?vfunc10@ITempEnts@@UAEXXZ __purecall
-?vfunc10@IViewRender@@UAEXXZ ?vfunc10@CViewRender@@UAEHPAVC_BaseEntity@@@Z
 ?vfunc10@IViewRenderBeams@@UAEXXZ __purecall
 ?vfunc110@CVGuiScreenPanel@@UAEXXZ ?sub_100c8d60@CVGuiScreenPanel@@QAEPAVPanel@vgui2@@PAV23@PBD@Z
 ?vfunc110@EditablePanel@vgui2@@UAEXXZ ?sub_101b5230@EditablePanel@vgui2@@QAEPAVPanel@2@PAV32@PBD@Z
@@ -8982,7 +8982,7 @@
 ?vfunc13@ITempEnts@@UAEXXZ __purecall
 ?vfunc13@IViewRenderBeams@@UAEXHHHHMMMMMMMMHMMMM@Z __purecall
 ?vfunc145@TextEntry@vgui2@@UAEXXZ ?sub_101ae490@TextEntry@vgui2@@QAEXH@Z
-?vfunc147@BuildModeDialog@vgui2@@UAEHXZ ?vfunc148@BuildModeDialog@vgui2@@UAEPAVKeyValues@2@XZ
+?vfunc147@BuildModeDialog@vgui2@@UAEHXZ ?sub_101c4a20@BuildModeDialog@vgui2@@QAEXXZ
 ?vfunc148@C_BaseCombatWeapon@@UAEHH@Z ?sub_1007b650@@YGHH@Z
 ?vfunc149@C_BaseCombatWeapon@@UAEHH@Z ?sub_1007b680@@YGHH@Z
 ?vfunc14@CSoundControllerImp@@UAEXXZ ?sub_10134d40@@YGXPAX@Z
@@ -8999,7 +8999,6 @@
 ?vfunc15@IClientMode@@UAEXH@Z __purecall
 ?vfunc15@IPrediction@@UAEHXZ __purecall
 ?vfunc15@ITempEnts@@UAEXXZ __purecall
-?vfunc15@IViewRender@@UAEXXZ ?vfunc15@CViewRender@@UAEXABVVector@@@Z
 ?vfunc15@IViewRenderBeams@@UAEXXZ __purecall
 ?vfunc16@C_TempEntsSystem@@UAEXHHHHH@Z ?vfunc16@C_TempEntsSystem@@QAEXHHHHH@Z
 ?vfunc16@IClientMode@@UAEHHHPBD@Z __purecall
@@ -9109,7 +9108,6 @@
 ?vfunc37@C_TempEntsSystem@@UAEXHHHHHHHH@Z ?vfunc37@C_TempEntsSystem@@QAEXHHHHHHHH@Z
 ?vfunc38@C_TempEntsSystem@@UAEXHHHH@Z ?vfunc38@C_TempEntsSystem@@QAEXHHHH@Z
 ?vfunc39@C_TempEntsSystem@@UAEXHHHHH@Z ?vfunc39@C_TempEntsSystem@@QAEXHHHHH@Z
-?vfunc39@IViewRender@@UAEXXZ ?vfunc39@CViewRender@@UAE_NPAVC_BaseEntity@@PA_N@Z
 ?vfunc3@?$CUtlVectorDataOps@V?$CUtlVector@USaveRestoreBlockHeader_t@@V?$CUtlMemory@USaveRestoreBlockHeader_t@@@@@@$08@@UAEXPAUSaveRestoreFieldInfo_t@@@Z ?sub_1012c3a0@@YGPAUS12c@@PAPAU1@@Z
 ?vfunc3@CBaseGameSystem@@UAEXXZ ?vfunc3@CAutoGameSystem@@UAEXXZ
 ?vfunc3@CDataObjectAccessSystem@@UAEXXZ ?vfunc3@CAutoGameSystem@@UAEXXZ
@@ -9129,9 +9127,7 @@
 ?vfunc3@IViewRenderBeams@@UAEXXZ __purecall
 ?vfunc3@KeyValues@vgui2@@UAEXXZ ?sub_101b5e60@KVv@@QAE_NPAXPBD1@Z
 ?vfunc40@C_BaseEntity@@UAEXPAD@Z ?sub_100a2480@C_BaseEntity@@QAEXABVVector@@@Z
-?vfunc40@IViewRender@@UAEXXZ ?vfunc40@CViewRender@@UAE_NPAVVector@@0PAM@Z
 ?vfunc41@CViewRender@@UAEXXZ ?sub_10192850@V2850@@QAEHXZ
-?vfunc42@IViewRender@@UAEXXZ ?vfunc42@CViewRender@@UAEXPAUEntView_1019a3f0@@@Z
 ?vfunc42@Panel@vgui2@@UAEXPAV12@@Z ?sub_101aae60@PanelV42@@QAEXPAUP42Target@@@Z
 ?vfunc44@CViewRender@@UAEXXZ ?sub_1018e9b0@CViewRender@@QAEPAV1@I@Z
 ?vfunc46@Label@vgui2@@UAEHH@Z ?sub_101b24a0@Label@vgui2@@QAEX_N@Z
@@ -9188,17 +9184,15 @@
 ?vfunc76@Label@vgui2@@UAEHH@Z ?sub_101b2f70@Label@vgui2@@QAEXH@Z
 ?vfunc76@TextEntry@vgui2@@UAEHH@Z ?sub_101b1650@TextEntry@vgui2@@QAEXH@Z
 ?vfunc79@CStudiomodelPanel@@UAEXXZ ?sub_1018be40@CUnknown1018be40@@QAEXXZ
-?vfunc7@CAutoGameSystem@@UAEXXZ ?sub_10044620@@YGXH@Z
-?vfunc7@CBaseGameSystem@@UAEXXZ ?sub_10044620@@YGXH@Z
-?vfunc7@CClientEffectPrecacheSystem@@UAEXXZ ?sub_100d08b0@@YGXH@Z
-?vfunc7@CDataObjectAccessSystem@@UAEXXZ ?sub_10044620@@YGXH@Z
-?vfunc7@CDetailObjectSystem@@UAEXXZ ?sub_100e0560@@YGXH@Z
+?vfunc7@CAutoGameSystem@@UAEXH@Z ?sub_10044620@@YGXH@Z
+?vfunc7@CBaseGameSystem@@UAEXH@Z ?sub_10044620@@YGXH@Z
+?vfunc7@CClientEffectPrecacheSystem@@UAEXH@Z ?sub_100d08b0@@YGXH@Z
+?vfunc7@CDataObjectAccessSystem@@UAEXH@Z ?sub_10044620@@YGXH@Z
+?vfunc7@CDetailObjectSystem@@UAEXH@Z ?sub_100e0560@@YGXH@Z
 ?vfunc7@CFireSmokeEffect@@UAEXXZ ?vfunc11@CFireSmokeEffect@@UAEXHH@Z
 ?vfunc7@CHudHistoryResource@@UAEXXZ ?sub_100f0160@@YIXPAUS_100f0160@@@Z
 ?vfunc7@CRestore@@UAEXPAG@Z ?sub_1012a6d0@CRestore@@QAEXPAG@Z
-?vfunc7@CSoundControllerImp@@UAEXXZ ?sub_10134f80@CView@@QAEXH@Z
-?vfunc7@CViewportClientSystem@@UAEXXZ ?vfunc7@CViewportClientSystem@@UAEXH@Z
-?vfunc7@C_SoundscapeSystem@@UAEXXZ ?vfunc7@C_SoundscapeSystem@@UAEXH@Z
+?vfunc7@CSoundControllerImp@@UAEXH@Z ?sub_10134f80@CView@@QAEXH@Z
 ?vfunc7@C_TempEntsSystem@@UAEXHHHHHHHHHHHHHHHHHH@Z ?vfunc7@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z
 ?vfunc7@IClientEntityList@@UAEXXZ __purecall
 ?vfunc7@IClientMode@@UAEPADXZ __purecall

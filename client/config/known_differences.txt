@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy b723258dee2e; do not edit by hand
+# written by pcdecomp standalone from copy a659077e6e38; do not edit by hand
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:2 patched after the link: the build's ?sub_1009d400@@YAHXZ is not the game's ?sub_100011e0@@YAHXZ
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:5 patched after the link: the build's ?OnDataChanged@C_BaseEntity@@UAEXH@Z is not the game's ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 slot ??_7C_BaseCineCamera@@6BIClientRenderable@@@:3 patched after the link: the build's ?ShouldDraw@C_BaseEntity@@UAE_NXZ is not the game's ?sub_100018f0@@YADXZ
@@ -4114,9 +4114,7 @@ slot ??_7C_World@@6BIClientNetworkable@@@:5 patched after the link: the build's 
 slot ??_7C_World@@6BIClientNetworkable@@@:6 patched after the link: the build's ?PreDataUpdate@C_BaseEntity@@UAEXH@Z is not the game's ?sub_100ca7f0@@YAHXZ
 slot ??_7CClassMap@@6B@:2 patched after the link: the build's __purecall is not the game's ?vfunc2@CClassMap@@UAEPAXPBD@Z
 slot ??_7CClassMap@@6B@:4 patched after the link: the build's ?vfunc2@CClassMap@@UAEPAXPBD@Z is not the game's ??_R4IClassMap@@6B@
-slot ??_7CClientThinkList@@6B@:7 patched after the link: the build's __purecall is not the game's ?vfunc7@CClientThinkList@@UAEXH@Z
 slot ??_7CClientThinkList@@6B@:8 patched after the link: the build's ??_GCClientThinkList@@UAEPAXI@Z is not the game's ?vfunc8@CClientThinkList@@QAEPAXD@Z
-slot ??_7CClientThinkList@@6B@:9 patched after the link: the build's ?vfunc7@CClientThinkList@@UAEXH@Z is not the game's ??_R4CClientEffectPrecacheSystem@@6B@
 slot ??_7CClientEntityList@@6BIClientEntityList@@@:0 patched after the link: the build's __purecall is not the game's ?sub_100d0c40@CView@@QAEHH@Z
 slot ??_7CClientEntityList@@6BIClientEntityList@@@:1 patched after the link: the build's __purecall is not the game's ?sub_100d0d30@List_100d0d30@@QAEHVCBaseHandle@@@Z
 slot ??_7CClientEntityList@@6BIClientEntityList@@@:2 patched after the link: the build's __purecall is not the game's ?sub_100d0a40@CEntListView@@QAEPAXI@Z
@@ -4282,8 +4280,6 @@ slot ??_7CharEditPanel@@6BPropertyDialog@vgui2@@@:101 patched after the link: th
 slot ??_7CharEditPanel@@6BPropertyDialog@vgui2@@@:102 patched after the link: the build's ?vfunc102@Frame@vgui2@@UAEHXZ is not the game's ?sub_101745c0@@YAHXZ
 slot ??_7CharEditPanel@@6BPropertyDialog@vgui2@@@:124 patched after the link: the build's ?vfunc124@Frame@vgui2@@UAEHXZ is not the game's ?sub_10173270@Panel@vgui2@@QAEXXZ
 slot ??_7CharEditPanel@@6BCHudElement@@@:1 patched after the link: the build's ?vfunc1@CHudElement@@UAEXXZ is not the game's ?sub_10172ae0@CharEditPanel@@QAEXXZ
-slot ??_7CTextImage2@@6B@:2 patched after the link: the build's ?vfunc2@Image@vgui2@@UAEHHH@Z is not the game's ?vfunc2@CTextImage2@@UAEHPAH0@Z
-slot ??_7CTextImage2@@6B@:3 patched after the link: the build's ?vfunc3@Image@vgui2@@UAEXUColor4b@@@Z is not the game's ?vfunc3@CTextImage2@@UAEXXZ
 slot ??_7VCharWizardUI@@6BCBasePanel@@@:2 patched after the link: the build's ?vfunc2@VCharWizardUI@@WBA@AEXXZ is not the game's ?vfunc2@CBasePanel@@UAEXXZ
 slot ??_7VCharWizardUI@@6BCBasePanel@@@:21 patched after the link: the build's ?vfunc21@Panel@vgui2@@UAEHH@Z is not the game's ?sub_10174c00@CUnknown10174c00@@QAEHH@Z
 slot ??_7VCharWizardUI@@6BCBasePanel@@@:78 patched after the link: the build's ?vfunc78@Panel@vgui2@@UAEXH@Z is not the game's ?sub_10175da0@CBasePanel@@QAEXPBD@Z
@@ -4316,7 +4312,6 @@ slot ??_7CGUIClientRenderable@@6BIClientRenderable@@@:15 patched after the link:
 slot ??_7CGUIClientRenderable@@6BIClientRenderable@@@:16 patched after the link: the build's ?sub_10028630@@YAXXZ is not the game's ?sub_10189f80@@YAXXZ
 slot ??_7CGUIClientRenderable@@6BIClientRenderable@@@:18 patched after the link: the build's __purecall is not the game's ?sub_1018ae80@CFoo@@QAEXPAVVector@@0@Z
 slot ??_7CGUIClientRenderable@@6BIClientRenderable@@@:19 patched after the link: the build's __purecall is not the game's ?sub_1018aef0@VRend@@QAEXAAVVector@@0@Z
-slot ??_7CStudiomodelPanel@@6B@:88 patched after the link: the build's ?vfunc88@Panel@vgui2@@UAEXH@Z is not the game's ?vfunc88@CStudiomodelPanel@@UAEXXZ
 slot ??_7CVProfPanel@@6BPanel@vgui2@@@:21 patched after the link: the build's ?vfunc21@Panel@vgui2@@UAEHH@Z is not the game's ?sub_1018dd40@CUnknown1018dd40@@QAEHH@Z
 slot ??_7CVProfPanel@@6BPanel@vgui2@@@:78 patched after the link: the build's ?vfunc78@Panel@vgui2@@UAEXH@Z is not the game's ?sub_1018db60@CUnknown1018db60@@QAEHH@Z
 slot ??_7CVProfPanel@@6BPanel@vgui2@@@:87 patched after the link: the build's ?vfunc87@Panel@vgui2@@UAEXH@Z is not the game's ?sub_1018e2a0@@YIXPAVPanel@vgui2@@HH@Z
@@ -4343,10 +4338,6 @@ slot ??_7CViewRenderBeams@@6B@:25 patched after the link: the build's ?vfunc10@C
 slot ??_7CViewRenderBeams@@6B@:26 patched after the link: the build's ?vfunc20@CViewRenderBeams@@UAEPAVBeam_t@@PAUInfoView101942b0@@@Z is not the game's __purecall
 slot ??_7CViewRenderBeams@@6B@:27 patched after the link: the build's ?vfunc22@CViewRenderBeams@@UAEXPAUBeamV@@PAUBeamInfoV@@@Z is not the game's __purecall
 slot ??_7CViewRenderBeams@@6B@:28 patched after the link: the build's ??_GCViewRenderBeams@@UAEPAXI@Z is not the game's __purecall
-slot ??_7BuildModeDialog@vgui2@@6B@:78 patched after the link: the build's ?vfunc78@Frame@vgui2@@UAEXH@Z is not the game's ?vfunc78@BuildModeDialog@vgui2@@UAEXPBD@Z
-slot ??_7BuildModeDialog@vgui2@@6B@:145 patched after the link: the build's ?vfunc78@BuildModeDialog@vgui2@@UAEXPBD@Z is not the game's ?vfunc145@BuildModeDialog@vgui2@@UAEXPAVPanel@2@@Z
-slot ??_7BuildModeDialog@vgui2@@6B@:146 patched after the link: the build's ?vfunc145@BuildModeDialog@vgui2@@UAEXPAVPanel@2@@Z is not the game's ?vfunc146@BuildModeDialog@vgui2@@UAEXH@Z
-slot ??_7BuildModeDialog@vgui2@@6B@:147 patched after the link: the build's ?vfunc146@BuildModeDialog@vgui2@@UAEXH@Z is not the game's ?sub_101c4a20@BuildModeDialog@vgui2@@QAEXXZ
 slot ??_7ComboBox@vgui2@@6B@:167 patched after the link: the build's ?vfunc167@TextEntry@vgui2@@UAEXXZ is not the game's ?vfunc167@ComboBox@vgui2@@UAEXPBD@Z
 slot ??_7ComboBox@vgui2@@6B@:173 patched after the link: the build's ?vfunc167@ComboBox@vgui2@@UAEXPBD@Z is not the game's ?vfunc173@ComboBox@vgui2@@UAEXH@Z
 slot ??_7ComboBox@vgui2@@6B@:174 patched after the link: the build's ?vfunc173@ComboBox@vgui2@@UAEXH@Z is not the game's ?vfunc174@ComboBox@vgui2@@UAEXH@Z
@@ -4363,49 +4354,23 @@ slot ??_7ComboBox@vgui2@@6B@:184 patched after the link: the build's ?vfunc183@C
 slot ??_7ComboBox@vgui2@@6B@:185 patched after the link: the build's ?vfunc184@ComboBox@vgui2@@UAEXXZ is not the game's ??_R4PropertySheet@vgui2@@6B@
 slot ??_7CDirtySpatialPartitionEntityList@@6BCAutoGameSystem@@@:8 patched after the link: the build's ??_GCDirtySpatialPartitionEntityList@@UAEPAXI@Z is not the game's ?vfunc8@CDirtySpatialPartitionEntityList@@UAEPAVCAutoGameSystem@@I@Z
 slot ??_7C_SoundscapeSystem@@6B@:8 patched after the link: the build's ??_GC_SoundscapeSystem@@UAEPAXI@Z is not the game's ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z
-slot ??_7C_SoundscapeSystem@@6B@:9 patched after the link: the build's ?vfunc7@C_SoundscapeSystem@@UAEXH@Z is not the game's ?vfunc9@C_SoundscapeSystem@@UAEXXZ
 slot ??_7CBulletWhizTimer@@6B@:8 patched after the link: the build's ??_GCBulletWhizTimer@@UAEPAXI@Z is not the game's ?vfunc8@CBulletWhizTimer@@QAEPAV1@I@Z
 slot ??_7CGameStringPool@@6B@:8 patched after the link: the build's ??_GCGameStringPool@@UAEPAXI@Z is not the game's ?vfunc8@CGameStringPool@@QAEPAV1@I@Z
 slot ??_7CPhysicsSystem@@6B@:0 patched after the link: the build's ?vfunc0@CAutoGameSystem@@UAE_NXZ is not the game's ?sub_101190e0@@YA_NXZ
 slot ??_7CPhysicsSystem@@6B@:5 patched after the link: the build's ?vfunc5@CAutoGameSystem@@UAEXXZ is not the game's ?sub_10119140@CPhysicsSystem@@QAEXXZ
 slot ??_7CPhysicsSystem@@6B@:6 patched after the link: the build's ?vfunc6@CAutoGameSystem@@UAEXXZ is not the game's ?sub_10119190@@YAXXZ
-slot ??_7CPhysicsSystem@@6B@:7 patched after the link: the build's ?sub_10044620@@YGXH@Z is not the game's ?vfunc7@CPhysicsSystem@@UAEXH@Z
 slot ??_7CPhysicsSystem@@6B@:8 patched after the link: the build's ??_GCPhysicsSystem@@UAEPAXI@Z is not the game's ?vfunc8@CPhysicsSystem@@UAEPAVCAutoGameSystem@@I@Z
-slot ??_7CPhysicsSystem@@6B@:9 patched after the link: the build's ?vfunc7@CPhysicsSystem@@UAEXH@Z is not the game's ??_R4CCollisionEvent@@6BIPhysicsCollisionSolver@@@
 slot ??_7CDataObjectAccessSystem@@6B@:8 patched after the link: the build's ??_GCDataObjectAccessSystem@@UAEPAXI@Z is not the game's ?vfunc8@CDataObjectAccessSystem@@UAEPAVCAutoGameSystem@@I@Z
 slot ??_7CSoundControllerImp@@6BCAutoGameSystem@@@:8 patched after the link: the build's ??_GCSoundControllerImp@@UAEPAXI@Z is not the game's ?sub_10134fa0@CAutoGameSystem@@QAEPAXI@Z
 slot ??_7CViewportClientSystem@@6B@:8 patched after the link: the build's ??_GCViewportClientSystem@@UAEPAXI@Z is not the game's ?vfunc8@CViewportClientSystem@@QAEPAV1@I@Z
-slot ??_7CViewRender@@6B@:44 patched after the link: the build's ?vfunc10@CViewRender@@UAEHPAVC_BaseEntity@@@Z is not the game's ?sub_1018e9b0@CViewRender@@QAEPAV1@I@Z
-slot ??_7CViewRender@@6B@:45 patched after the link: the build's ?vfunc15@CViewRender@@UAEXABVVector@@@Z is not the game's ?vfunc45@CViewRender@@UAEMXZ
-slot ??_7C_ParticleStorm@@6BIPrototypeAppEffect@@@:0 the game's word leads to 0x10004cd0, no function the project knows; the build's runs ??_EC_ParticleStorm@@WEGI@AEPAXI@Z
-slot ??_7C_SmokeStack@@6BIPrototypeAppEffect@@@:0 the game's word leads to 0x10030c20, no function the project knows; the build's runs ??_EC_SmokeStack@@WEGI@AEPAXI@Z
-slot ??_7C_SteamJet@@6BIPrototypeAppEffect@@@:0 the game's word leads to 0x10032180, no function the project knows; the build's runs ??_EC_SteamJet@@WEGI@AEPAXI@Z
 slot ??_7ClientModeShared@@6B@:36 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc8@ClientModeShared@@UAEX_N@Z
-slot ??_7CHudChat@@6BPanel@vgui2@@@:20 the game's word leads to 0x100f2710, no function the project knows; the build's runs ??_ECHudChat@@WBA@AEPAXI@Z
 slot ??_7CHudMessage@@6B@:13 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc5@CHudMessage@@UAEXM@Z
-slot ??_7VKeyValues@@6BIKeyCacheable@@@:2 the game's word leads to 0x10154770, no function the project knows; the build's runs ??_EVKeyValues@@$4PPPPPPPM@A@AEPAXI@Z
-slot ??_7VBarterUI@@6BCBasePanel@@@:20 the game's word leads to 0x10170c70, no function the project knows; the build's runs ??_EVBarterUI@@WBA@AEPAXI@Z
 slot ??_7VBarterUI@@6BCBasePanel@@@:107 the game's word leads to 0x10170c80, no function the project knows; the build's runs ?vfunc107@CBasePanel@@UAE_NXZ
-slot ??_7CTextImage2@@6B@:26 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc2@CTextImage2@@UAEHPAH0@Z
-slot ??_7CTextImage2@@6B@:27 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc3@CTextImage2@@UAEXXZ
-slot ??_7VCharWizardUI@@6BCBasePanel@@@:20 the game's word leads to 0x101760c0, no function the project knows; the build's runs ??_EVCharWizardUI@@WBA@AEPAXI@Z
 slot ??_7VCharWizardUI@@6BCBasePanel@@@:107 the game's word leads to 0x101760d0, no function the project knows; the build's runs ?vfunc107@CBasePanel@@UAE_NXZ
-slot ??_7VHotkeysUI@@6BCHudElement@@@:0 the game's word leads to 0x10184550, no function the project knows; the build's runs ??_EVHotkeysUI@@WBHA@AEPAXI@Z
 slot ??_7VHotkeysUI@@6BCHudElement@@@:9 the game's word leads to 0x10184570, no function the project knows; the build's runs ?vfunc9@CHudElement@@UAE_NXZ
-slot ??_7VItemInfoUI@@6BCBasePanel@@@:20 the game's word leads to 0x10186e90, no function the project knows; the build's runs ??_EVItemInfoUI@@WBA@AEPAXI@Z
 slot ??_7VItemInfoUI@@6BCBasePanel@@@:107 the game's word leads to 0x10186ea0, no function the project knows; the build's runs ?vfunc107@CBasePanel@@UAE_NXZ
-slot ??_7VMapScreenUI@@6BCBasePanel@@@:20 the game's word leads to 0x10188010, no function the project knows; the build's runs ??_EVMapScreenUI@@WBA@AEPAXI@Z
 slot ??_7VMapScreenUI@@6BCBasePanel@@@:107 the game's word leads to 0x10188020, no function the project knows; the build's runs ?vfunc107@CBasePanel@@UAE_NXZ
-slot ??_7CStudiomodelPanel@@6B@:107 the game's word leads to 0x48000000, no function the project knows; the build's runs ?vfunc88@CStudiomodelPanel@@UAEXXZ
 slot ??_7CViewRenderBeams@@6B@:24 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc8@CViewRenderBeams@@UAEPAVBeam_t@@PAUBeamInfoV@@@Z
-slot ??_7BuildModeDialog@vgui2@@6B@:149 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc148@BuildModeDialog@vgui2@@UAEPAVKeyValues@2@XZ
-slot ??_7C_SoundscapeSystem@@6B@:10 the game's word leads to 0x45610000, no function the project knows; the build's runs ?vfunc9@C_SoundscapeSystem@@UAEXXZ
-slot ??_7CViewportClientSystem@@6B@:9 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc7@CViewportClientSystem@@UAEXH@Z
-slot ??_7CViewRender@@6B@:46 the game's word leads to 0x41b00000, no function the project knows; the build's runs ?vfunc39@CViewRender@@UAE_NPAVC_BaseEntity@@PA_N@Z
-slot ??_7CViewRender@@6B@:47 the game's word leads to 0x41600000, no function the project knows; the build's runs ?vfunc40@CViewRender@@UAE_NPAVVector@@0PAM@Z
-slot ??_7CViewRender@@6B@:48 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc42@CViewRender@@UAEXPAUEntView_1019a3f0@@@Z
-slot ??_7CViewRender@@6B@:49 the game's word leads to 0x00000000, no function the project knows; the build's runs ?vfunc44@CViewRender@@UAEXXZ
-slot ??_7CViewRender@@6B@:50 the game's word leads to 0xc01c0000, no function the project knows; the build's runs ?vfunc45@CViewRender@@UAEMXZ
 xcu-extra b1002bde0 the block defines a global with a dynamic initializer (a scaffold); the game's initializer table has no entry for it
 vtable ??_7CBaseGameSystem@@6B@ a class of the source the game has no name or RTTI for (a helper) emits it; the game has no such table
 vtable ??_7C_BaseParticleEntity@@6BIClientUnknown@@@ a class of the source the game has no name or RTTI for (a helper) emits it; the game has no such table
@@ -4438,9 +4403,7 @@ vtable ??_7X_100028d0@@6BIClientRenderable@@@ a class of the source the game has
 vtable ??_7X_100028d0@@6BIClientThinkable@@@ a class of the source the game has no name or RTTI for (a helper) emits it; the game has no such table
 vtable ??_7X_100028d0@@6BIClientUnknown@@@ a class of the source the game has no name or RTTI for (a helper) emits it; the game has no such table
 function 0x1007b180 the judge matched the function; the destroy of its local static differs from the game's: 0x1007b240+0x0: byte 0xc3, the game's 0xb9
-function 0x100cde00 the judge matched the function; the destroy of its local static differs from the game's: 0x100cde90+0x10: its call of ?sub_1013d330@CUnknown1024b370@@QAEXXZ reaches 0xb13453a3, not 0x1013d330
 function 0x1014e6d0 the judge matched the function; the destroy of its local static differs from the game's: 0x1014e720+0x0: byte 0xc3, the game's 0xb9
-function 0x1014fd00 the judge matched the function; the destroy of its local static differs from the game's: 0x101515a0+0x0: byte 0xc3, the game's 0xb9
 function 0x10157c20 the judge matched the function; the destroy of its local static differs from the game's: 0x10157c70+0x0: byte 0xc3, the game's 0xb9
 function 0x10004400 data the block's object defines differs from the game's there: 0x102645b4+0x4: ??_R4C_BaseParticleEntity@@6B@: byte 0x10, the game's 0x00
 function 0x10004cc0 data the block's object defines differs from the game's there: 0x102645b4+0x4: ??_R4C_BaseParticleEntity@@6B@: byte 0x10, the game's 0x00
@@ -4453,4 +4416,3 @@ function 0x1007f5f0 data the block's object defines differs from the game's ther
 initializer 0x100c5090 data the block's object defines differs from the game's there: 0x102665f0+0x4: ??_R1A@?0A@A@C_TempEntsSystem@@8: byte 0x01, the game's 0x02; 0x10266608+0x4: ??_R2C_TempEntsSystem@@8: ??_R1A@?0A@A@IPredictionSystem@@8: the game's word is 0x102665d8, not 0x102661d0; 0x10266608+0x8: ??_R2C_TempEntsSystem@@8: byte 0x00, the game's 0xd0 (and 1 more)
 initializer 0x1012b5d0 data the block's object defines differs from the game's there: 0x10269258+0x4: ??_R1A@?0A@A@CEntitySaveRestoreBlockHandler@@8: byte 0x00, the game's 0x01; 0x10269270+0x4: ??_R2CEntitySaveRestoreBlockHandler@@8: byte 0x00, the game's 0x40; 0x1026927c+0x8: ??_R3CEntitySaveRestoreBlockHandler@@8: byte 0x01, the game's 0x02
 initializer 0x1012b960 data the block's object defines differs from the game's there: 0x102692b8+0x4: ??_R1A@?0A@A@CSaveRestoreBlockSet@@8: byte 0x00, the game's 0x02; 0x102692d0+0x4: ??_R2CSaveRestoreBlockSet@@8: byte 0x00, the game's 0xa0; 0x102692e0+0x8: ??_R3CSaveRestoreBlockSet@@8: byte 0x01, the game's 0x03
-initializer 0x1014ac60 data the block's object defines differs from the game's there: 0x1026980c+0x4: ??_R2CVFeatList_t@@8: ??_R13?0A@A@?$VSupportList_t@VCUnknown1014ada0@@@@8: the game's word points at 0x102697dc, which does not hold its bytes
