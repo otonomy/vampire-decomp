@@ -112847,6 +112847,16 @@ void * CUnknown10148fd0::sub_10148fd0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10148fe0 size=0x5
+namespace lifted {
+int sub_101491f0();
+}
+int sub_10148fe0()
+{
+    return lifted::sub_101491f0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10148ff0 size=0x105
 #include "CUnknown101e01e0.h"
 #include "S101df260.h"
