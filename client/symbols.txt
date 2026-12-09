@@ -17551,6 +17551,7 @@
 0x102644cc data   ??_R3CPVSFilter@@8 ??_R3CPVSFilter@@8
 0x102644dc data   ??_R4CPVSFilter@@6B@ ??_R4CPVSFilter@@6B@
 0x102644f0 data   ??_R4C_BaseGrenade@@6BC_BaseCombatCharacter@@@ ??_R4C_BaseGrenade@@6BC_BaseCombatCharacter@@@
+0x102644f0 data   ??_R4C_BaseGrenade@@6BIClientUnknown@@@ ??_R4C_BaseGrenade@@6BIClientUnknown@@@
 0x10264504 data   ??_R4C_BaseGrenade@@6BIClientRenderable@@@ ??_R4C_BaseGrenade@@6BIClientRenderable@@@
 0x10264518 data   ??_R4C_BaseGrenade@@6BIClientNetworkable@@@ ??_R4C_BaseGrenade@@6BIClientNetworkable@@@
 0x1026452c data   ??_R4C_BaseGrenade@@6BIClientCollideable@@@ ??_R4C_BaseGrenade@@6BIClientCollideable@@@
