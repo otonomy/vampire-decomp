@@ -18045,6 +18045,7 @@
 0x10266a88 data   ??_R3?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8 ??_R3?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
 0x10266a98 data   ??_R4?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@6B@ ??_R4?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@6B@
 0x10266aac data   ??_R4C_VGuiScreen@@6BC_BaseEntity@@@ ??_R4C_VGuiScreen@@6BC_BaseEntity@@@
+0x10266aac data   ??_R4C_VGuiScreen@@6BIClientUnknown@@@ ??_R4C_VGuiScreen@@6BIClientUnknown@@@
 0x10266ac0 data   ??_R4C_VGuiScreen@@6BIClientRenderable@@@ ??_R4C_VGuiScreen@@6BIClientRenderable@@@
 0x10266ad4 data   ??_R4C_VGuiScreen@@6BIClientNetworkable@@@ ??_R4C_VGuiScreen@@6BIClientNetworkable@@@
 0x10266ae8 data   ??_R4C_VGuiScreen@@6BIClientCollideable@@@ ??_R4C_VGuiScreen@@6BIClientCollideable@@@
