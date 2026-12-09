@@ -8051,6 +8051,14 @@ int g_102ed030 = ClientClassInit((DT_TEBubbles::ignored *)0);
 C_TEBubbleTrail g_102ed048;
 // END FUNCTION
 
+// FUNCTION: 0x10035aa0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10035af0();
+extern RecvTable g_102ed084;
+ClientClassReg g_102ed238("CTEBubbleTrail", 0, (void *)sub_10035af0, &g_102ed084);
+// END FUNCTION
+
 // FUNCTION: 0x10035b00 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ed084;
