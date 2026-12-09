@@ -15937,6 +15937,7 @@
 0x1025caa4 data   ??_R3C_ItemGWatchNormal@@8 ??_R3C_ItemGWatchNormal@@8
 0x1025cab4 data   ??_R4C_ItemGWatchNormal@@6BIClientThinkable@@@ ??_R4C_ItemGWatchNormal@@6BIClientThinkable@@@
 0x1025cac8 data   ??_R4C_ItemGWatchFancy@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGWatchFancy@@6BC_BaseCombatWeapon@@@
+0x1025cac8 data   ??_R4C_ItemGWatchFancy@@6BIClientUnknown@@@ ??_R4C_ItemGWatchFancy@@6BIClientUnknown@@@
 0x1025cadc data   ??_R4C_ItemGWatchFancy@@6BIClientRenderable@@@ ??_R4C_ItemGWatchFancy@@6BIClientRenderable@@@
 0x1025caf0 data   ??_R4C_ItemGWatchFancy@@6BIClientNetworkable@@@ ??_R4C_ItemGWatchFancy@@6BIClientNetworkable@@@
 0x1025cb04 data   ??_R4C_ItemGWatchFancy@@6BIClientCollideable@@@ ??_R4C_ItemGWatchFancy@@6BIClientCollideable@@@
