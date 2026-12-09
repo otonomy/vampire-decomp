@@ -90462,6 +90462,11 @@ void CMem8b_t::sub_10117d70(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10117de0 size=0xa
+#include "utllinkedlist.h"
+CUtlLinkedList<void *, int> g_104e09d4;
+// END FUNCTION
+
 // FUNCTION: 0x10118c80 size=0x66
 #include "FileSystemViews.h"
 
