@@ -8875,6 +8875,14 @@ ConVar g_103eeb10("cl_hud_bloodbar", "", 0);
 ConVar g_103eeaa0("cl_hud_health", "", 0);
 // END FUNCTION
 
+// FUNCTION: 0x1005d880 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1005d8d0();
+extern RecvTable g_103eecbc;
+ClientClassReg g_103eeca0("CHudTimer", (void *)sub_1005d8d0, 0, &g_103eecbc);
+// END FUNCTION
+
 // FUNCTION: 0x1005d950 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eecbc;
