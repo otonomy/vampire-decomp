@@ -15919,6 +15919,7 @@
 0x1025c92c data   ??_R3C_ItemGRingGold@@8 ??_R3C_ItemGRingGold@@8
 0x1025c93c data   ??_R4C_ItemGRingGold@@6BIClientThinkable@@@ ??_R4C_ItemGRingGold@@6BIClientThinkable@@@
 0x1025c950 data   ??_R4C_ItemGRingSilver@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGRingSilver@@6BC_BaseCombatWeapon@@@
+0x1025c950 data   ??_R4C_ItemGRingSilver@@6BIClientUnknown@@@ ??_R4C_ItemGRingSilver@@6BIClientUnknown@@@
 0x1025c964 data   ??_R4C_ItemGRingSilver@@6BIClientRenderable@@@ ??_R4C_ItemGRingSilver@@6BIClientRenderable@@@
 0x1025c978 data   ??_R4C_ItemGRingSilver@@6BIClientNetworkable@@@ ??_R4C_ItemGRingSilver@@6BIClientNetworkable@@@
 0x1025c98c data   ??_R4C_ItemGRingSilver@@6BIClientCollideable@@@ ??_R4C_ItemGRingSilver@@6BIClientCollideable@@@
