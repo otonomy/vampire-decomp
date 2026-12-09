@@ -14891,6 +14891,7 @@
 0x10257534 data   ??_R3C_PointCamera@@8 ??_R3C_PointCamera@@8
 0x10257544 data   ??_R4C_PointCamera@@6BIClientThinkable@@@ ??_R4C_PointCamera@@6BIClientThinkable@@@
 0x10257558 data   ??_R4C_WeaponRanged_Animalism@@6BC_WeaponRanged_Targeted@@@ ??_R4C_WeaponRanged_Animalism@@6BC_WeaponRanged_Targeted@@@
+0x10257558 data   ??_R4C_WeaponRanged_Animalism@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Animalism@@6BIClientUnknown@@@
 0x1025756c data   ??_R4C_WeaponRanged_Animalism@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Animalism@@6BIClientRenderable@@@
 0x10257580 data   ??_R4C_WeaponRanged_Animalism@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Animalism@@6BIClientNetworkable@@@
 0x10257594 data   ??_R4C_WeaponRanged_Animalism@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Animalism@@6BIClientCollideable@@@
