@@ -15856,6 +15856,7 @@
 0x1025c408 data   ??_R3C_ItemGDrugsPillBottle@@8 ??_R3C_ItemGDrugsPillBottle@@8
 0x1025c418 data   ??_R4C_ItemGDrugsPillBottle@@6BIClientThinkable@@@ ??_R4C_ItemGDrugsPillBottle@@6BIClientThinkable@@@
 0x1025c42c data   ??_R4C_ItemGDrugsDrugBox@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGDrugsDrugBox@@6BC_BaseCombatWeapon@@@
+0x1025c42c data   ??_R4C_ItemGDrugsDrugBox@@6BIClientUnknown@@@ ??_R4C_ItemGDrugsDrugBox@@6BIClientUnknown@@@
 0x1025c440 data   ??_R4C_ItemGDrugsDrugBox@@6BIClientRenderable@@@ ??_R4C_ItemGDrugsDrugBox@@6BIClientRenderable@@@
 0x1025c454 data   ??_R4C_ItemGDrugsDrugBox@@6BIClientNetworkable@@@ ??_R4C_ItemGDrugsDrugBox@@6BIClientNetworkable@@@
 0x1025c468 data   ??_R4C_ItemGDrugsDrugBox@@6BIClientCollideable@@@ ??_R4C_ItemGDrugsDrugBox@@6BIClientCollideable@@@
