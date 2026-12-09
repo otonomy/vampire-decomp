@@ -17620,6 +17620,7 @@
 0x102649f0 data   ??_R3C_BaseVCombatCharacter@@8 ??_R3C_BaseVCombatCharacter@@8
 0x10264a00 data   ??_R4C_BaseVCombatCharacter@@6BIClientThinkable@@@ ??_R4C_BaseVCombatCharacter@@6BIClientThinkable@@@
 0x10264a14 data   ??_R4C_BaseAnimating@@6BC_BaseEntity@@@ ??_R4C_BaseAnimating@@6BC_BaseEntity@@@
+0x10264a14 data   ??_R4C_BaseAnimating@@6BIClientUnknown@@@ ??_R4C_BaseAnimating@@6BIClientUnknown@@@
 0x10264a28 data   ??_R4C_BaseAnimating@@6BIClientRenderable@@@ ??_R4C_BaseAnimating@@6BIClientRenderable@@@
 0x10264a3c data   ??_R4C_BaseAnimating@@6BIClientNetworkable@@@ ??_R4C_BaseAnimating@@6BIClientNetworkable@@@
 0x10264a50 data   ??_R4C_BaseAnimating@@6BIClientCollideable@@@ ??_R4C_BaseAnimating@@6BIClientCollideable@@@
