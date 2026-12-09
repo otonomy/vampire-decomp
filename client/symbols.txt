@@ -11756,6 +11756,7 @@
 0x101b9ec0 func   ?vfunc31@TextImage@vgui2@@UAEHXZ vgui2::TextImage::vfunc31
 0x101b9ed0 func   ?vfunc9@TextImage@vgui2@@UAEHHH@Z vgui2::TextImage::vfunc9
 0x101b9ef0 func   ?vfunc0@TextImage@vgui2@@UAEHXZ vgui2::TextImage::vfunc0
+0x101b9ef0 func   ?vfunc0@TextImage@vgui2@@UAEXXZ vgui2::TextImage::vfunc0
 0x101ba270 func   ?sub_101ba270@TextImage@vgui2@@QAEXPAGH@Z vgui2::TextImage::sub_101ba270
 0x101ba420 func   ?vfunc34@TextImage@vgui2@@UAEXPAH0PBG@Z vgui2::TextImage::vfunc34
 0x101ba700 func   ?vfunc33@TextImage@vgui2@@UAEXPAH0H@Z vgui2::TextImage::vfunc33
