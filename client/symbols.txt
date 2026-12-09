@@ -14919,6 +14919,7 @@
 0x1025778c data   ??_R3C_WeaponRanged_Domination@@8 ??_R3C_WeaponRanged_Domination@@8
 0x1025779c data   ??_R4C_WeaponRanged_Domination@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Domination@@6BIClientThinkable@@@
 0x102577b0 data   ??_R4C_WeaponRanged_Thaumaturgy@@6BC_WeaponRanged_Targeted@@@ ??_R4C_WeaponRanged_Thaumaturgy@@6BC_WeaponRanged_Targeted@@@
+0x102577b0 data   ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientUnknown@@@
 0x102577c4 data   ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientRenderable@@@
 0x102577d8 data   ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientNetworkable@@@
 0x102577ec data   ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientCollideable@@@
