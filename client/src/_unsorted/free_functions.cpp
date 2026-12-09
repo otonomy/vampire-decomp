@@ -65300,6 +65300,13 @@ void * CUnknown100c8c50::sub_100c8c50(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c8dd0 size=0x5
+#include "CPanelFactory.h"
+class CVGuiScreenPanel;
+struct VGuiScreenInitData_t;
+CPanelFactory<CVGuiScreenPanel, VGuiScreenInitData_t> g_104a5278("vgui_screen_panel");	// DECLARE_VGUI_SCREEN_FACTORY(CVGuiScreenPanel, "vgui_screen_panel")
+// END FUNCTION
+
 // FUNCTION: 0x100c9d40 size=0x4
 struct CUnknown100c9d40 { int sub_100c9d40(); };
 int CUnknown100c9d40::sub_100c9d40()
