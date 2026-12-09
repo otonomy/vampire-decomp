@@ -17843,6 +17843,7 @@
 0x10265b14 data   ??_R3C_Func_LOD@@8 ??_R3C_Func_LOD@@8
 0x10265b24 data   ??_R4C_Func_LOD@@6BIClientThinkable@@@ ??_R4C_Func_LOD@@6BIClientThinkable@@@
 0x10265b38 data   ??_R4C_FuncMonitor@@6BC_BaseEntity@@@ ??_R4C_FuncMonitor@@6BC_BaseEntity@@@
+0x10265b38 data   ??_R4C_FuncMonitor@@6BIClientUnknown@@@ ??_R4C_FuncMonitor@@6BIClientUnknown@@@
 0x10265b4c data   ??_R4C_FuncMonitor@@6BIClientRenderable@@@ ??_R4C_FuncMonitor@@6BIClientRenderable@@@
 0x10265b60 data   ??_R4C_FuncMonitor@@6BIClientCollideable@@@ ??_R4C_FuncMonitor@@6BIClientCollideable@@@
 0x10265b74 data   ??_R4C_FuncMonitor@@6BIClientNetworkable@@@ ??_R4C_FuncMonitor@@6BIClientNetworkable@@@
