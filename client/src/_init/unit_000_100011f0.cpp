@@ -8487,6 +8487,14 @@ int g_103eb138 = ClientClassInit((DT_TEShowLine::ignored *)0);
 C_TESmoke g_103eb378;
 // END FUNCTION
 
+// FUNCTION: 0x1003ef50 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003efa0();
+extern RecvTable g_103eb3a4;
+ClientClassReg g_103eb360("CTESmoke", 0, (void *)sub_1003efa0, &g_103eb3a4);
+// END FUNCTION
+
 // FUNCTION: 0x1003efb0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eb3a4;
