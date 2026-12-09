@@ -8394,6 +8394,11 @@ int g_102eeb84 = ClientClassInit((DT_TEKillPlayerAttachments::ignored *)0);
 ConVar g_102eec58("cl_ejectbrass", "1", 0);
 // END FUNCTION
 
+// FUNCTION: 0x1003a700 size=0xa
+#include "CTempEnts.h"
+CTempEnts g_102eeca0;
+// END FUNCTION
+
 // FUNCTION: 0x1003dbe0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eaea0;
