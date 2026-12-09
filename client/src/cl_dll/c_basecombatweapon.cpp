@@ -3066,15 +3066,15 @@ struct CNamedList1006cf30 { int sub_10160500(const char *); };
 struct StatOwner { int m_unk0; int m_n4; int m_unk8; StatDefault *sub_10160590(int); int sub_10160500(const char *); };
 extern StatOwner g_105f985c;
 extern int g_105e8138;
-extern CUnknown1014ada0 **g_105e813c;
-inline CUnknown1014ada0 *FindFeatList(int type)
+extern CVFeat **g_105e813c;
+inline CVFeat *FindFeatList(int type)
 {
 	for (int i = 0; i < g_105e8138; i++)
 	{
 		if (g_105e813c[i]->m_unk00 == type)
 			return g_105e813c[i];
 	}
-	static CUnknown1014ada0 s(-1);
+	static CVFeat s(-1);
 	return &s;
 }
 // TARGET: C_BaseCombatWeapon::sub_1007d520
@@ -3100,17 +3100,17 @@ struct SCurve6caa0 { float sub_101601a0(int level); };
 struct StatOwner { int sub_10160500(const char *name); SCurve6caa0 *sub_10160590(int id); };
 struct PlayerLevelX { int sub_1008ebb0(); };
 extern int g_105e8138;
-extern CUnknown1014ada0 **g_105e813c;
+extern CVFeat **g_105e813c;
 extern StatOwner g_105f985c;
 
-inline CUnknown1014ada0 *FindFeat(int nType)
+inline CVFeat *FindFeat(int nType)
 {
 	for (int i = 0; i < g_105e8138; i++)
 	{
 		if (g_105e813c[i]->m_unk00 == nType)
 			return g_105e813c[i];
 	}
-	static CUnknown1014ada0 s_Default(-1);
+	static CVFeat s_Default(-1);
 	return &s_Default;
 }
 

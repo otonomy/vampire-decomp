@@ -1,5 +1,5 @@
 // CFeatList: the feats data loader (global 0x105e8120, loaded from vdata\system\feats.txt by 0x1014b870).
-// A hand-rolled pointer array of CUnknown1014ada0 records: +0x14 allocated, +0x18 used, +0x1c the array.
+// A hand-rolled pointer array of CVFeat records: +0x14 allocated, +0x18 used, +0x1c the array.
 #pragma once
 
 // one record of the rules' Npc_Follower_Info section (44 bytes)

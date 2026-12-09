@@ -114752,8 +114752,8 @@ static CVFeatList_t g_105e8120;
 // END FUNCTION
 
 // FUNCTION: 0x1014ada0 size=0x2c
-struct CUnknown1014ada0 { void * sub_1014ada0(int); };
-void * CUnknown1014ada0::sub_1014ada0(int a0)
+struct CVFeat { void * sub_1014ada0(int); };
+void * CVFeat::sub_1014ada0(int a0)
 {
     *(int *)this = a0;
     *(int *)((char *)this + 0x10) = a0;
@@ -115212,7 +115212,7 @@ void CFeatList::sub_1014b870()
 	char path[0x80];
 	if (m_ppData) {
 		for (int i = 0; i < m_nCount; i++) {
-			CUnknown1014ada0 *p = (CUnknown1014ada0 *)m_ppData[i];
+			CVFeat *p = (CVFeat *)m_ppData[i];
 			if (p)
 				delete p;
 			m_ppData[i] = 0;
@@ -115252,7 +115252,7 @@ void CFeatList::sub_1014b870()
 				m_nCount++;
 			}
 			if (!m_ppData[m_nCount - 1])
-				m_ppData[m_nCount - 1] = new CUnknown1014ada0(m_nNextId++);
+				m_ppData[m_nCount - 1] = new CVFeat(m_nNextId++);
 			((SVFeat *)m_ppData[m_nCount - 1])->sub_1014ae20(feat);
 		}
 		kv->vfunc1();
@@ -131374,7 +131374,7 @@ extern CVStatInfoList_t g_105f90b8;
 extern CVStatInfoList_t g_105f8c60;
 extern CVStatInfoList_t g_105f91c8;
 extern int g_105e8138;
-extern CUnknown1014ada0 **g_105e813c;
+extern CVFeat **g_105e813c;
 extern CUnknown101f0e50 g_105e8a58;
 
 struct NameRec_10160740 {
@@ -131405,7 +131405,7 @@ const char *CVDmgBlock16_t::sub_10160740()
 		return name ? name : "";
 	}
 	case 4: {
-		CUnknown1014ada0 *rec;
+		CVFeat *rec;
 		int i;
 		for (i = 0; i < g_105e8138; i++) {
 			if (g_105e813c[i]->m_unk00 == m_b) {
@@ -131414,7 +131414,7 @@ const char *CVDmgBlock16_t::sub_10160740()
 			}
 		}
 		{
-			static CUnknown1014ada0 s_default(-1);
+			static CVFeat s_default(-1);
 			rec = &s_default;
 		}
 	found:
@@ -131577,7 +131577,7 @@ void CUnknown102047d0::sub_10160a50(const char *pszName, int *pGender, int *pVal
 #include "CVStatList_t.h"
 #include "CUnknown1014ada0.h"
 extern int g_105e8138;
-extern CUnknown1014ada0 **g_105e813c;
+extern CVFeat **g_105e813c;
 int __cdecl sub_1015eb10(int);
 
 struct CharStatView {
@@ -131605,14 +131605,14 @@ public:
     int sub_10160b40(CharStatView *pEnt);
 };
 
-inline CUnknown1014ada0 *FindFeatList(int type)
+inline CVFeat *FindFeatList(int type)
 {
 	for (int i = 0; i < g_105e8138; i++)
 	{
 		if (g_105e813c[i]->m_unk00 == type)
 			return g_105e813c[i];
 	}
-	static CUnknown1014ada0 s(-1);
+	static CVFeat s(-1);
 	return &s;
 }
 
@@ -131657,7 +131657,7 @@ inline TGT *Find_10160cb0(int id)
 		if (g_105e813c[i]->m_id == id)
 			return (TGT *)g_105e813c[i];
 	}
-	static CUnknown1014ada0 s(-1);
+	static CVFeat s(-1);
 	return (TGT *)&s;
 }
 
@@ -136545,9 +136545,9 @@ struct BarterView_1016f5f0
 };
 
 extern int g_105e8138;
-extern CUnknown1014ada0 **g_105e813c;
+extern CVFeat **g_105e813c;
 extern unsigned char g_10680f34;
-extern CUnknown1014ada0 g_10680f40;
+extern CVFeat g_10680f40;
 extern unsigned char g_10680f94;
 extern CVStatList_t g_10680fa0;
 void __cdecl sub_1007db20();
@@ -136557,7 +136557,7 @@ int sub_10186830();
 
 extern unsigned int g_105faf6c, g_105faf98, g_105faf9c, g_105fafc8, g_105fafd0, g_105fafd4;
 
-static inline CUnknown1014ada0 *FindFeat_1016f5f0(int type)
+static inline CVFeat *FindFeat_1016f5f0(int type)
 {
     for (int i = 0; i < g_105e8138; i++)
     {
@@ -136567,7 +136567,7 @@ static inline CUnknown1014ada0 *FindFeat_1016f5f0(int type)
     if (!(g_10680f34 & 1))
     {
         g_10680f34 |= 1;
-        new (&g_10680f40) CUnknown1014ada0(-1);
+        new (&g_10680f40) CVFeat(-1);
         atexit(sub_1007db20);
     }
     return &g_10680f40;
@@ -146155,7 +146155,7 @@ void CharEditStatsPanel::sub_10181bf0()
 extern int g_102d1708;
 extern int g_105fb600[16];
 extern int g_105e8138;
-extern CUnknown1014ada0 **g_105e813c;
+extern CVFeat **g_105e813c;
 bool sub_101746b0();
 void sub_10179840();
 bool sub_101713e0();
@@ -146171,14 +146171,14 @@ struct StatLabelL
 	void sub_1017d3a0(bool bChanged);
 };
 
-inline CUnknown1014ada0 *FindFeatL(int id)
+inline CVFeat *FindFeatL(int id)
 {
 	for (int i = 0; i < g_105e8138; i++)
 	{
 		if (g_105e813c[i]->m_unk00 == id)
 			return g_105e813c[i];
 	}
-	static CUnknown1014ada0 s_default(-1);
+	static CVFeat s_default(-1);
 	return &s_default;
 }
 
@@ -146217,7 +146217,7 @@ void CharEditStatsPanel::sub_10181cc0()
 	char buf[64];
 	for (int i = 0; i < 16; i++)
 	{
-		CUnknown1014ada0 *pFeat = FindFeatL(g_105fb600[i]);
+		CVFeat *pFeat = FindFeatL(g_105fb600[i]);
 		int bonus = pFeat->sub_1014b590(pPlayer);
 		int value = pFeat->sub_1014b3b0(pPlayer);
 		int base = pFeat->sub_1014b200(pPlayer);
@@ -158057,16 +158057,16 @@ void * CUnknown101a7640::sub_101a7640(int a0)
 struct VWeaponInfoX { char m_pad[0x4fec4]; int m_n4fec4; int m_n4fec8; };
 struct VWeaponX { VWeaponInfoX *sub_1007b160(); };
 extern int g_105e8138;
-extern CUnknown1014ada0 **g_105e813c;
+extern CVFeat **g_105e813c;
 
-inline CUnknown1014ada0 *FindFeat(int nType)
+inline CVFeat *FindFeat(int nType)
 {
 	for (int i = 0; i < g_105e8138; i++)
 	{
 		if (g_105e813c[i]->m_unk00 == nType)
 			return g_105e813c[i];
 	}
-	static CUnknown1014ada0 s_Default(-1);
+	static CVFeat s_Default(-1);
 	return &s_Default;
 }
 
