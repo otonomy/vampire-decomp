@@ -7700,6 +7700,14 @@ extern RecvTable g_102eae94;
 ClientClassReg g_102eae78("CSmokeStack", (void *)sub_1002f800, 0, &g_102eae94);
 // END FUNCTION
 
+// FUNCTION: 0x10030c60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10030cb0();
+extern RecvTable g_102eb550;
+ClientClassReg g_102eb568("CSteamJet", (void *)sub_10030cb0, 0, &g_102eb550);
+// END FUNCTION
+
 // FUNCTION: 0x10032560 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eb62c;
