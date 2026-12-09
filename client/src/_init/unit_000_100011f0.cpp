@@ -6751,6 +6751,21 @@ template <> int ClientClassInit<DT_ItemKEmpireMafiaKey::ignored>(DT_ItemKEmpireM
 int g_102e7608 = ClientClassInit((DT_ItemKEmpireMafiaKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10023c10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10023c40();
+class CLinkEntity_10023c20
+{
+public:
+	CLinkEntity_10023c20()
+	{
+		sub_100cde00()->vfunc0("item_k_empire_jezebel_key", "C_ItemKEmpireJezebelKey", 2424, (void *(*)(void))sub_10023c40);
+	}
+};
+CLinkEntity_10023c20 g_CLinkEntity_10023c20;
+// END FUNCTION
+
 // FUNCTION: 0x10023d90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6100;
