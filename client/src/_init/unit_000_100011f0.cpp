@@ -3706,6 +3706,21 @@ template <> int ClientClassInit<DT_WeaponIThrown::ignored>(DT_WeaponIThrown::ign
 int g_102e5c04 = ClientClassInit((DT_WeaponIThrown::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10016290 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100162c0();
+class CLinkEntity_100162a0
+{
+public:
+	CLinkEntity_100162a0()
+	{
+		sub_100cde00()->vfunc0("weaponithrowngrenade", "C_WeaponIThrownGrenade", 2424, (void *(*)(void))sub_100162c0);
+	}
+};
+CLinkEntity_100162a0 g_CLinkEntity_100162a0;
+// END FUNCTION
+
 // FUNCTION: 0x10016410 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0204;
