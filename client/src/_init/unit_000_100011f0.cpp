@@ -2586,6 +2586,21 @@ template <> int ClientClassInit<DT_ResearchBook_MG_FIN::ignored>(DT_ResearchBook
 int g_102e6ff4 = ClientClassInit((DT_ResearchBook_MG_FIN::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10011290 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100112c0();
+class CLinkEntity_100112a0
+{
+public:
+	CLinkEntity_100112a0()
+	{
+		sub_100cde00()->vfunc0("item_p_research_hg_firearms", "C_ResearchBook_HG_FIRE", 2424, (void *(*)(void))sub_100112c0);
+	}
+};
+CLinkEntity_100112a0 g_CLinkEntity_100112a0;
+// END FUNCTION
+
 // FUNCTION: 0x10011410 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4fa0;
