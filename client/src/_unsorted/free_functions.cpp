@@ -94626,6 +94626,16 @@ void * CUnknown10127c40::sub_10127c40(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10127c60 size=0x5
+namespace lifted {
+int sub_10127a20();
+}
+int sub_10127c60()
+{
+    return lifted::sub_10127a20();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10127c70 size=0x3
 struct CUnknown10127c70 { int sub_10127c70(); };
 int CUnknown10127c70::sub_10127c70()
