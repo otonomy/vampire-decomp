@@ -24,3 +24,12 @@ void VHCheckButton::vfunc85()
     }
 }
 // END FUNCTION
+
+// FUNCTION: 0x1017d1c0 size=0x5
+#include "VHCheckButton.h"
+#include "vgui2__CheckButton.h"
+int VHCheckButton::vfunc74(int a)
+{
+	return CheckButton::vfunc74(a);
+}
+// END FUNCTION
