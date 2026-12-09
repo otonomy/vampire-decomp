@@ -17125,6 +17125,7 @@
 0x10262844 data   ??_R3C_TEMuzzleFlash@@8 ??_R3C_TEMuzzleFlash@@8
 0x10262854 data   ??_R4C_TEMuzzleFlash@@6BIClientNetworkable@@@ ??_R4C_TEMuzzleFlash@@6BIClientNetworkable@@@
 0x10262868 data   ??_R4C_TEParticleSystem@@6BC_BaseTempEntity@@@ ??_R4C_TEParticleSystem@@6BC_BaseTempEntity@@@
+0x10262868 data   ??_R4C_TEParticleSystem@@6BIClientUnknown@@@ ??_R4C_TEParticleSystem@@6BIClientUnknown@@@
 0x1026287c data   ??_R2C_TEParticleSystem@@8 ??_R2C_TEParticleSystem@@8
 0x10262894 data   ??_R3C_TEParticleSystem@@8 ??_R3C_TEParticleSystem@@8
 0x102628a4 data   ??_R4C_TEParticleSystem@@6BIClientNetworkable@@@ ??_R4C_TEParticleSystem@@6BIClientNetworkable@@@
