@@ -16225,6 +16225,7 @@
 0x1025e224 data   ??_R3C_ItemGStake@@8 ??_R3C_ItemGStake@@8
 0x1025e234 data   ??_R4C_ItemGStake@@6BIClientThinkable@@@ ??_R4C_ItemGStake@@6BIClientThinkable@@@
 0x1025e248 data   ??_R4C_ItemGWarrClipboard@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGWarrClipboard@@6BC_BaseCombatWeapon@@@
+0x1025e248 data   ??_R4C_ItemGWarrClipboard@@6BIClientUnknown@@@ ??_R4C_ItemGWarrClipboard@@6BIClientUnknown@@@
 0x1025e25c data   ??_R4C_ItemGWarrClipboard@@6BIClientRenderable@@@ ??_R4C_ItemGWarrClipboard@@6BIClientRenderable@@@
 0x1025e270 data   ??_R4C_ItemGWarrClipboard@@6BIClientNetworkable@@@ ??_R4C_ItemGWarrClipboard@@6BIClientNetworkable@@@
 0x1025e284 data   ??_R4C_ItemGWarrClipboard@@6BIClientCollideable@@@ ??_R4C_ItemGWarrClipboard@@6BIClientCollideable@@@
