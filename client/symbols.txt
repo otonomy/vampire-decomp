@@ -17834,6 +17834,7 @@
 0x10265a60 data   ??_R3C_TEDust@@8 ??_R3C_TEDust@@8
 0x10265a70 data   ??_R4C_TEDust@@6BIClientNetworkable@@@ ??_R4C_TEDust@@6BIClientNetworkable@@@
 0x10265a84 data   ??_R4C_Func_LOD@@6BC_BaseEntity@@@ ??_R4C_Func_LOD@@6BC_BaseEntity@@@
+0x10265a84 data   ??_R4C_Func_LOD@@6BIClientUnknown@@@ ??_R4C_Func_LOD@@6BIClientUnknown@@@
 0x10265a98 data   ??_R4C_Func_LOD@@6BIClientRenderable@@@ ??_R4C_Func_LOD@@6BIClientRenderable@@@
 0x10265aac data   ??_R4C_Func_LOD@@6BIClientNetworkable@@@ ??_R4C_Func_LOD@@6BIClientNetworkable@@@
 0x10265ac0 data   ??_R4C_Func_LOD@@6BIClientCollideable@@@ ??_R4C_Func_LOD@@6BIClientCollideable@@@
