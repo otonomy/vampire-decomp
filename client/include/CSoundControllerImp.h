@@ -42,7 +42,8 @@ struct SoundCommand_t;
 int sub_10134030(char **pLeft, char **pRight);	// SoundCommandLessFunc
 struct SoundCommandQueue_t	// CUtlPriorityQueue<SoundCommand_t *>
 {
-	SoundCommandQueue_t() : m_heap(0, 0), m_IsLessFunc(sub_10134030) {}
+	SoundCommandQueue_t() : m_heap(0, 0), m_IsLessFunc(0) {}
+	void SetLessFunc(int (*func)(char **, char **)) { m_IsLessFunc = func; }
 	CUtlVector<SoundCommand_t *> m_heap;
 	int (*m_IsLessFunc)(char **, char **);
 };
