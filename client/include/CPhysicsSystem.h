@@ -16,5 +16,6 @@ public:
 	virtual void vfunc7(int);
 	CAutoGameSystem *vfunc8(unsigned int flags);	// as in CDirtySpatialPartitionEntityList (transplant)
 public:
+    virtual void vfunc3();
     virtual void vfunc4();
 };
