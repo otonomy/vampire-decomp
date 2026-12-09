@@ -5051,6 +5051,14 @@ public:
 CLinkEntity_1001c1a0 g_CLinkEntity_1001c1a0;
 // END FUNCTION
 
+// FUNCTION: 0x1001c260 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001c2b0();
+extern RecvTable g_102e634c;
+ClientClassReg g_102e699c("CItemGPishaBook", (void *)sub_1001c2b0, 0, &g_102e634c);
+// END FUNCTION
+
 // FUNCTION: 0x1001c310 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e634c;
