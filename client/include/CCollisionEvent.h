@@ -15,6 +15,7 @@ public:
  virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
 #ifdef PCD_INITIALIZERS	// the initializer unit: the global 0x104e09f8 (built by 0x10119420); its implicit destructor purges
 				// these two vectors (+0x1c, then +0x08)
+ virtual void vfunc2(); virtual void vfunc3(); virtual void vfunc4();	// IPhysicsCollisionEvent slots 2-4 as it declares them (the class is abstract otherwise)
  CUtlVector<int> m_vec08;
  CUtlVector<int> m_vec1c;
 #else
