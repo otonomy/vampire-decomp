@@ -16748,6 +16748,7 @@
 0x10260cbc data   ??_R3C_ItemKMuseumOfficeKey@@8 ??_R3C_ItemKMuseumOfficeKey@@8
 0x10260ccc data   ??_R4C_ItemKMuseumOfficeKey@@6BIClientThinkable@@@ ??_R4C_ItemKMuseumOfficeKey@@6BIClientThinkable@@@
 0x10260ce0 data   ??_R4C_ItemKAshCellKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKAshCellKey@@6BC_BaseCombatWeapon@@@
+0x10260ce0 data   ??_R4C_ItemKAshCellKey@@6BIClientUnknown@@@ ??_R4C_ItemKAshCellKey@@6BIClientUnknown@@@
 0x10260cf4 data   ??_R4C_ItemKAshCellKey@@6BIClientRenderable@@@ ??_R4C_ItemKAshCellKey@@6BIClientRenderable@@@
 0x10260d08 data   ??_R4C_ItemKAshCellKey@@6BIClientNetworkable@@@ ??_R4C_ItemKAshCellKey@@6BIClientNetworkable@@@
 0x10260d1c data   ??_R4C_ItemKAshCellKey@@6BIClientCollideable@@@ ??_R4C_ItemKAshCellKey@@6BIClientCollideable@@@
