@@ -2321,6 +2321,14 @@ public:
 CLinkEntity_1000fea0 g_CLinkEntity_1000fea0;
 // END FUNCTION
 
+// FUNCTION: 0x1000ff60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1000ffb0();
+extern RecvTable g_102e4618;
+ClientClassReg g_102e7c74("CWeaponWallet", (void *)sub_1000ffb0, 0, &g_102e4618);
+// END FUNCTION
+
 // FUNCTION: 0x10010010 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4618;
