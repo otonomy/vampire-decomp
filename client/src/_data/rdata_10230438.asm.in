@@ -12,6 +12,7 @@ EXTERN ??_GC_PhysBox@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_Sun@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_TEDust@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_VampireProjectile_MingXiaoSpit@@UAEPAXI@Z:BYTE
+EXTERN ??_R4?$CEntityDataInstantiator@UModelWidthScale@@@@6B@:BYTE
 EXTERN ??_R4?$CEntityDataInstantiator@UStepSimulationData@@@@6B@:BYTE
 EXTERN ??_R4?$CEntityDataInstantiator@Ugroundlink_t@@@@6B@:BYTE
 EXTERN ??_R4?$CEntityDataInstantiator@Utouchlink_t@@@@6B@:BYTE
@@ -1953,8 +1954,9 @@ PUBLIC ?vt_10235714@@3DA
 PUBLIC ?g_10235a3c@@3MA
 ?g_10235a3c@@3MA LABEL BYTE
 ORIGBYTES 0x10235a3c, 4
-  DB 12 DUP (0)
-; 0x10235afc +20: ?vt_10235afc@@3PADA
+  DB 8 DUP (0)
+; 0x10235afc +20 prefix 4: ?vt_10235afc@@3PADA
+  DD OFFSET ??_R4?$CEntityDataInstantiator@UModelWidthScale@@@@6B@
 PUBLIC ?vt_10235afc@@3PADA
 ?vt_10235afc@@3PADA LABEL BYTE
   DD OFFSET ?sub_1011e720@@YIPAXPAUInstV@@HH@Z

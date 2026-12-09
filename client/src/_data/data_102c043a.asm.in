@@ -3660,12 +3660,7 @@ ORIGBYTES 0x102c8820, 136
 PUBLIC ?g_102c89f0@@3PAHA
 ?g_102c89f0@@3PAHA LABEL BYTE
 ORIGBYTES 0x102c89f0, 12
-; 0x102c89fc +44: ??_R0?AV?$VSupportList_t@VCVFeat@@@@@8
-PUBLIC ??_R0?AV?$VSupportList_t@VCVFeat@@@@@8
-??_R0?AV?$VSupportList_t@VCVFeat@@@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102c8a00, 40
-  DB 11 DUP (0)
+  DB 7 DUP (0)
 ; 0x102c8a43 +3397: $rtti_tail_102c8a43
 PUBLIC $rtti_tail_102c8a43
 $rtti_tail_102c8a43 LABEL BYTE

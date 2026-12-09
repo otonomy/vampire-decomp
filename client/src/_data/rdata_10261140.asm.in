@@ -7,7 +7,6 @@ EXTERN ??_R0?AV?$CEntityDataInstantiator@UModelWidthScale@@@@@8:BYTE
 EXTERN ??_R0?AV?$CEntityDataInstantiator@UStepSimulationData@@@@@8:BYTE
 EXTERN ??_R0?AV?$CEntityDataInstantiator@Ugroundlink_t@@@@@8:BYTE
 EXTERN ??_R0?AV?$CEntityDataInstantiator@Utouchlink_t@@@@@8:BYTE
-EXTERN ??_R0?AV?$VSupportList_t@VCVFeat@@@@@8:BYTE
 EXTERN ??_R0?AVCCenterPrint@@@8:BYTE
 EXTERN ??_R0?AVCClientModeDialog@@@8:BYTE
 EXTERN ??_R0?AVCClientShadowMgr@@@8:BYTE
@@ -739,13 +738,6 @@ PUBLIC ??_R4CCopyRecipientFilter@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCCopyRecipientFilter@@@8
   DD OFFSET ??_R3CCopyRecipientFilter@@8
-  DB 4 DUP (0)
-; 0x102697dc +24: ??_R13?0A@A@?$VSupportList_t@VCVFeat@@@@8
-PUBLIC ??_R13?0A@A@?$VSupportList_t@VCVFeat@@@@8
-??_R13?0A@A@?$VSupportList_t@VCVFeat@@@@8 LABEL BYTE
-  DD OFFSET ??_R0?AV?$VSupportList_t@VCVFeat@@@@@8
-ORIGBYTES 0x102697e0, 20
-  DB 4 DUP (0)
 ; 0x10269a68 +24: ??_R13?0A@A@CVTraitSubDependency_t@@8
 PUBLIC ??_R13?0A@A@CVTraitSubDependency_t@@8
 ??_R13?0A@A@CVTraitSubDependency_t@@8 LABEL BYTE
