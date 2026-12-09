@@ -6031,6 +6031,14 @@ public:
 CLinkEntity_100207a0 g_CLinkEntity_100207a0;
 // END FUNCTION
 
+// FUNCTION: 0x10020860 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100208b0();
+extern RecvTable g_102e3b08;
+ClientClassReg g_102e3410("CItemGVVPhoto", (void *)sub_100208b0, 0, &g_102e3b08);
+// END FUNCTION
+
 // FUNCTION: 0x10020910 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3b08;
