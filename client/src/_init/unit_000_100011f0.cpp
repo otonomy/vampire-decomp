@@ -9065,6 +9065,17 @@ ConCommand g_103ef08c("mm_resetparticles", sub_100656a0, 0, 0, 0);
 CUtlVector<int> g_104770f8;
 // END FUNCTION
 
+// FUNCTION: 0x10067bd0 size=0xa
+struct C101392a0 { void * sub_101392a0(); };
+struct C10139260 { void sub_10139260(); };
+struct G_103ef0c8	// constructed by 0x101392a0, destroyed by 0x10139260
+{
+	G_103ef0c8() { ((C101392a0 *)this)->sub_101392a0(); }
+	~G_103ef0c8() { ((C10139260 *)this)->sub_10139260(); }
+};
+G_103ef0c8 g_103ef0c8;
+// END FUNCTION
+
 // FUNCTION: 0x10067c10 size=0xa
 #include "utlvector.h"
 CUtlVector<int> g_10477154;
