@@ -1711,6 +1711,21 @@ template <> int ClientClassInit<DT_WeaponMelee_Sheriff_Sword::ignored>(DT_Weapon
 int g_102e55e0 = ClientClassInit((DT_WeaponMelee_Sheriff_Sword::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000d410 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000d440();
+class CLinkEntity_1000d420
+{
+public:
+	CLinkEntity_1000d420()
+	{
+		sub_100cde00()->vfunc0("weapon_ranged", "C_WeaponRanged", 2424, (void *(*)(void))sub_1000d440);
+	}
+};
+CLinkEntity_1000d420 g_CLinkEntity_1000d420;
+// END FUNCTION
+
 // FUNCTION: 0x1000d590 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e079c;
