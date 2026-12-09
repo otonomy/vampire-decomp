@@ -15207,6 +15207,7 @@
 0x10258f10 data   ??_R3C_WeaponMelee_HengeyokaiFist@@8 ??_R3C_WeaponMelee_HengeyokaiFist@@8
 0x10258f20 data   ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientThinkable@@@
 0x10258f34 data   ??_R4C_WeaponMelee_ManBatClaw@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_ManBatClaw@@6BC_BaseCombatWeapon@@@
+0x10258f34 data   ??_R4C_WeaponMelee_ManBatClaw@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_ManBatClaw@@6BIClientUnknown@@@
 0x10258f48 data   ??_R4C_WeaponMelee_ManBatClaw@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_ManBatClaw@@6BIClientRenderable@@@
 0x10258f5c data   ??_R4C_WeaponMelee_ManBatClaw@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_ManBatClaw@@6BIClientNetworkable@@@
 0x10258f70 data   ??_R4C_WeaponMelee_ManBatClaw@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_ManBatClaw@@6BIClientCollideable@@@
