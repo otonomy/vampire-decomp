@@ -10620,6 +10620,12 @@ ConVar g_104d20a0("cdamp_maxdist", "50.0", 0);
 ConVar g_104d2208("cam_trace_radius", "9.0", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100fbf10 size=0x5
+#define PCD_INITIALIZERS
+#include "CCamTraceFilter.h"
+static CCamTraceFilter g_104d2644;
+// END FUNCTION
+
 // FUNCTION: 0x100fbfb0 size=0xa
 #include "ConVar.h"
 ConVar g_104d17b0("cam_collide", "1", 0);
