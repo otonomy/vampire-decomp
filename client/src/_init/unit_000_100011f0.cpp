@@ -12402,6 +12402,16 @@ void sub_10184420(void);
 ConCommand g_105fb708("hidehotkeys", sub_10184420, 0, 0, 0);
 // END FUNCTION
 
+// FUNCTION: 0x10184640 size=0x5
+int sub_10184660(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105fb7a0	// constructed by 0x100f2720
+{
+	G_105fb7a0() { ((C100f2720 *)this)->sub_100f2720(sub_10184660); }
+};
+G_105fb7a0 g_105fb7a0;
+// END FUNCTION
+
 // FUNCTION: 0x10186bf0 size=0xa
 #include "ConCommand.h"
 void sub_10186bd0(void);
