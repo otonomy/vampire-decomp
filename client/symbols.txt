@@ -18553,6 +18553,7 @@
 0x10268f34 data   ??_R3IRagdoll@@8 ??_R3IRagdoll@@8
 0x10268f44 data   ??_R4IRagdoll@@6B@ ??_R4IRagdoll@@6B@
 0x10268f58 data   ??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@ ??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@
+0x10268f58 data   ??_R4C_ServerRagdoll@@6BIClientUnknown@@@ ??_R4C_ServerRagdoll@@6BIClientUnknown@@@
 0x10268f6c data   ??_R4C_ServerRagdoll@@6BIClientRenderable@@@ ??_R4C_ServerRagdoll@@6BIClientRenderable@@@
 0x10268f80 data   ??_R4C_ServerRagdoll@@6BIClientNetworkable@@@ ??_R4C_ServerRagdoll@@6BIClientNetworkable@@@
 0x10268f94 data   ??_R4C_ServerRagdoll@@6BIClientCollideable@@@ ??_R4C_ServerRagdoll@@6BIClientCollideable@@@
