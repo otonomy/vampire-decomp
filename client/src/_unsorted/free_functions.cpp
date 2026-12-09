@@ -132278,6 +132278,44 @@ void CUnknown10206190::sub_10161bf0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10161c30 size=0xa
+struct V10161dd0 { void sub_10161dd0(); };
+struct E10161dd0
+{
+	~E10161dd0() { ((V10161dd0 *)this)->sub_10161dd0(); }
+};
+struct L105f9970	// an owning list of pointers: deletes its elements, then the array
+{
+	int m_n0;
+	int m_n4;
+	int m_n8;
+	int m_nC;
+	int m_n10;
+	int m_nCount;	// 0x14
+	E10161dd0 **m_pData;	// 0x18
+	L105f9970() { m_n0 = 1; m_n4 = 0; m_n10 = 0; m_nCount = 0; m_pData = 0; }
+	~L105f9970()
+	{
+		if (m_pData)
+		{
+			for (int i = 0; i < m_nCount; i++)
+			{
+				E10161dd0 *p = m_pData[i];
+				if (p)
+					delete p;
+				m_pData[i] = 0;
+			}
+			::operator delete(m_pData);
+			m_pData = 0;
+		}
+		m_n4 = 0;
+		m_nCount = 0;
+		m_n10 = 0;
+	}
+};
+L105f9970 g_105f9970;
+// END FUNCTION
+
 // FUNCTION: 0x10161d00 size=0xb
 struct CUnknown10161d00 { void * sub_10161d00(int); };
 void * CUnknown10161d00::sub_10161d00(int a0)
