@@ -4546,6 +4546,21 @@ template <> int ClientClassInit<DT_ItemGJumblesFlyer::ignored>(DT_ItemGJumblesFl
 int g_102e0af8 = ClientClassInit((DT_ItemGJumblesFlyer::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10019e90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10019ec0();
+class CLinkEntity_10019ea0
+{
+public:
+	CLinkEntity_10019ea0()
+	{
+		sub_100cde00()->vfunc0("item_g_larry_briefcase", "C_ItemGLarryBriefcase", 2424, (void *(*)(void))sub_10019ec0);
+	}
+};
+CLinkEntity_10019ea0 g_CLinkEntity_10019ea0;
+// END FUNCTION
+
 // FUNCTION: 0x1001a010 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5920;
