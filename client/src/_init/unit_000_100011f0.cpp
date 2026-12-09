@@ -8577,6 +8577,11 @@ template <> int ClientClassInit<DT_TESpriteSpray::ignored>(DT_TESpriteSpray::ign
 int g_103eb920 = ClientClassInit((DT_TESpriteSpray::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003fd10 size=0xa
+#include "C_TETextMessage.h"
+C_TETextMessage g_103eb978;
+// END FUNCTION
+
 // FUNCTION: 0x10040200 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec0c4;
