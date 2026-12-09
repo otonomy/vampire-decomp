@@ -8329,6 +8329,14 @@ int g_102ee584 = ClientClassInit((DT_TEExplosiveGunshotDecal::ignored *)0);
 C_TEImpact g_102ee91c;
 // END FUNCTION
 
+// FUNCTION: 0x10039fc0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003a010();
+extern RecvTable g_102eeaa4;
+ClientClassReg g_102ee94c("CTEImpact", 0, (void *)sub_1003a010, &g_102eeaa4);
+// END FUNCTION
+
 // FUNCTION: 0x1003a020 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eeaa4;
