@@ -15901,6 +15901,7 @@
 0x1025c7b4 data   ??_R3C_ItemGGhostPendant@@8 ??_R3C_ItemGGhostPendant@@8
 0x1025c7c4 data   ??_R4C_ItemGGhostPendant@@6BIClientThinkable@@@ ??_R4C_ItemGGhostPendant@@6BIClientThinkable@@@
 0x1025c7d8 data   ??_R4C_ItemGRing03@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGRing03@@6BC_BaseCombatWeapon@@@
+0x1025c7d8 data   ??_R4C_ItemGRing03@@6BIClientUnknown@@@ ??_R4C_ItemGRing03@@6BIClientUnknown@@@
 0x1025c7ec data   ??_R4C_ItemGRing03@@6BIClientRenderable@@@ ??_R4C_ItemGRing03@@6BIClientRenderable@@@
 0x1025c800 data   ??_R4C_ItemGRing03@@6BIClientNetworkable@@@ ??_R4C_ItemGRing03@@6BIClientNetworkable@@@
 0x1025c814 data   ??_R4C_ItemGRing03@@6BIClientCollideable@@@ ??_R4C_ItemGRing03@@6BIClientCollideable@@@
