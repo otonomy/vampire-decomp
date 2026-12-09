@@ -11837,6 +11837,17 @@ public:
 CLinkEntity_10151f50 g_CLinkEntity_10151f50;
 // END FUNCTION
 
+// FUNCTION: 0x10152970 size=0xa
+struct C10152e00 { void * sub_10152e00(); };
+struct C10152e20 { void sub_10152e20(); };
+struct G_105e8a58	// constructed by 0x10152e00, destroyed by 0x10152e20
+{
+	G_105e8a58() { ((C10152e00 *)this)->sub_10152e00(); }
+	~G_105e8a58() { ((C10152e20 *)this)->sub_10152e20(); }
+};
+G_105e8a58 g_105e8a58;
+// END FUNCTION
+
 // FUNCTION: 0x1015bc70 size=0xa
 #include "ConVar.h"
 ConVar g_105f9280("vdiscipline_use_new", "1", 8448);
