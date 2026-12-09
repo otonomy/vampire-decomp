@@ -10,3 +10,14 @@ VLabel *pcd_emit_1018c270(const VLabel &other) { return new VLabel(other); }
 
 // TARGET: ??_GVLabel@@UAEPAXI@Z
 // END FUNCTION
+
+// FUNCTION: 0x1018c290 size=0x5
+#include "VLabel.h"
+namespace lifted {
+int sub_101a9e80();
+}
+int VLabel::vfunc99()
+{
+    return lifted::sub_101a9e80();
+}
+// END FUNCTION
