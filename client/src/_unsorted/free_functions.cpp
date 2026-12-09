@@ -160740,6 +160740,25 @@ void * CUnknown101c9560::sub_101c9560(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c9aa0 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPmf_101b1fa0;
+typedef void (CPmf_101b1fa0::*Pmf_101b1fa0)();
+class CPmf_101b1fa0 { public: void sub_101b1fa0(); };
+struct P_102dad98	// a general member-function pointer, a zeroed int and seven
+{
+	Pmf_101b1fa0 m_pfn;
+	int m_10;
+	int m_a14[7];
+	P_102dad98(Pmf_101b1fa0 f) : m_pfn(f), m_10(0)
+	{
+		for (int i = 0; i < 7; i++)
+			m_a14[i] = 0;
+	}
+};
+P_102dad98 g_102dad98(&CPmf_101b1fa0::sub_101b1fa0);
+// END FUNCTION
+
 // FUNCTION: 0x101c9b00 size=0x4f
 #include "BlankImage.h"
 struct CVec
