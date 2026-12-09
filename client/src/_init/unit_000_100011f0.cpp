@@ -9990,6 +9990,17 @@ public:
 CLinkEntity_100c67a0 g_CLinkEntity_100c67a0;
 // END FUNCTION
 
+// FUNCTION: 0x100c6810 size=0x5
+int sub_101206d0(void);
+extern char g_102b6e60[];
+struct C10120690 { void * sub_10120690(int (*)(void), void *); };
+struct G_104a4fcc	// constructed by 0x10120690
+{
+	G_104a4fcc() { ((C10120690 *)this)->sub_10120690(sub_101206d0, (void *)g_102b6e60); }
+};
+G_104a4fcc g_104a4fcc;
+// END FUNCTION
+
 // FUNCTION: 0x100c68c0 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
