@@ -16942,6 +16942,7 @@
 0x10261b80 data   ??_R3C_TEBeamRingPoint@@8 ??_R3C_TEBeamRingPoint@@8
 0x10261b90 data   ??_R4C_TEBeamRingPoint@@6BIClientNetworkable@@@ ??_R4C_TEBeamRingPoint@@6BIClientNetworkable@@@
 0x10261ba4 data   ??_R4C_TEBeamSpline@@6BC_BaseTempEntity@@@ ??_R4C_TEBeamSpline@@6BC_BaseTempEntity@@@
+0x10261ba4 data   ??_R4C_TEBeamSpline@@6BIClientUnknown@@@ ??_R4C_TEBeamSpline@@6BIClientUnknown@@@
 0x10261bb8 data   ??_R1A@?0A@A@C_TEBeamSpline@@8 ??_R1A@?0A@A@C_TEBeamSpline@@8
 0x10261bd0 data   ??_R2C_TEBeamSpline@@8 ??_R2C_TEBeamSpline@@8
 0x10261be8 data   ??_R3C_TEBeamSpline@@8 ??_R3C_TEBeamSpline@@8
