@@ -326,6 +326,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Domination::ignored>(DT_WeaponRa
 int g_102df49c = ClientClassInit((DT_WeaponRanged_Domination::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100069b0 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100069e0();
+class CLinkEntity_100069c0
+{
+public:
+	CLinkEntity_100069c0()
+	{
+		sub_100cde00()->vfunc0("item_d_thaumaturgy", "C_WeaponRanged_Thaumaturgy", 2472, (void *(*)(void))sub_100069e0);
+	}
+};
+CLinkEntity_100069c0 g_CLinkEntity_100069c0;
+// END FUNCTION
+
 // FUNCTION: 0x10006ac0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dfab8;
