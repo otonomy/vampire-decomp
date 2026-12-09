@@ -17093,6 +17093,12 @@ int __stdcall sub_10028850(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10028890 size=0xa
+#define PCD_INITIALIZERS
+#include "CCameraShotTable.h"
+static CCameraShotTable g_102ea298;
+// END FUNCTION
+
 // FUNCTION: 0x10028920 size=0xe1
 extern char *(*g_101e3188)(char *, const char *, int);
 extern char g_1027aedc[];
