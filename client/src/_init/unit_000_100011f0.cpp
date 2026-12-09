@@ -3671,6 +3671,21 @@ template <> int ClientClassInit<DT_WeaponIArmor_Body_Armor::ignored>(DT_WeaponIA
 int g_102e19e4 = ClientClassInit((DT_WeaponIArmor_Body_Armor::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10016010 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10016040();
+class CLinkEntity_10016020
+{
+public:
+	CLinkEntity_10016020()
+	{
+		sub_100cde00()->vfunc0("weaponithrown", "C_WeaponIThrown", 2424, (void *(*)(void))sub_10016040);
+	}
+};
+CLinkEntity_10016020 g_CLinkEntity_10016020;
+// END FUNCTION
+
 // FUNCTION: 0x10016190 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5c08;
