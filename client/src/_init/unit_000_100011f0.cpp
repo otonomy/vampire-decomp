@@ -11340,6 +11340,11 @@ int sub_10133540(void);
 int g_105e5aa8 = ((int (*)(int))sub_10133540)(0);
 // END FUNCTION
 
+// FUNCTION: 0x10133660 size=0x5
+int * sub_10133680(void);
+int * g_105e5ae4 = ((int * (*)(int))sub_10133680)(0);
+// END FUNCTION
+
 // FUNCTION: 0x10133760 size=0x5
 int sub_10133780(void);
 int g_105e5adc = ((int (*)(int))sub_10133780)(0);
