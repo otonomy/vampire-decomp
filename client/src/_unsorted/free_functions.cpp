@@ -74186,6 +74186,12 @@ void sub_100e3f70(Vector *pos, float f, Vector *p3, int a4, void *a5)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e4060 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+PrecacheEffectExplosion::ClientEffectRegister g_104cf758;
+// END FUNCTION
+
 // FUNCTION: 0x100e40f0 size=0x6
 namespace lifted {
 extern char g_104cf75c;
