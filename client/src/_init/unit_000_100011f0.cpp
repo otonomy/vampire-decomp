@@ -11305,6 +11305,16 @@ ConVar g_104df6b8("measure_resort", "1.0", 0, "How often to re-sort profiling se
 ConVar g_104df670("game_speeds", "0", 0);
 // END FUNCTION
 
+// FUNCTION: 0x1010e470 size=0x5
+int sub_1010e490(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_104df714	// constructed by 0x100f2720
+{
+	G_104df714() { ((C100f2720 *)this)->sub_100f2720(sub_1010e490); }
+};
+G_104df714 g_104df714;
+// END FUNCTION
+
 // FUNCTION: 0x1010f0d0 size=0xa
 #include "ConVar.h"
 ConVar g_104df740("cl_solid_players", "1", 0, "When predicting movements, determines whether the local player collides on the client with other player objects");
