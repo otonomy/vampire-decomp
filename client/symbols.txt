@@ -16369,6 +16369,7 @@
 0x1025ede4 data   ??_R3C_ItemGRingSerialKiller1@@8 ??_R3C_ItemGRingSerialKiller1@@8
 0x1025edf4 data   ??_R4C_ItemGRingSerialKiller1@@6BIClientThinkable@@@ ??_R4C_ItemGRingSerialKiller1@@6BIClientThinkable@@@
 0x1025ee08 data   ??_R4C_ItemGRingSerialKiller2@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGRingSerialKiller2@@6BC_BaseCombatWeapon@@@
+0x1025ee08 data   ??_R4C_ItemGRingSerialKiller2@@6BIClientUnknown@@@ ??_R4C_ItemGRingSerialKiller2@@6BIClientUnknown@@@
 0x1025ee1c data   ??_R4C_ItemGRingSerialKiller2@@6BIClientRenderable@@@ ??_R4C_ItemGRingSerialKiller2@@6BIClientRenderable@@@
 0x1025ee30 data   ??_R4C_ItemGRingSerialKiller2@@6BIClientNetworkable@@@ ??_R4C_ItemGRingSerialKiller2@@6BIClientNetworkable@@@
 0x1025ee44 data   ??_R4C_ItemGRingSerialKiller2@@6BIClientCollideable@@@ ??_R4C_ItemGRingSerialKiller2@@6BIClientCollideable@@@
