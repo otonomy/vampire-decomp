@@ -3651,6 +3651,14 @@ public:
 CLinkEntity_10015da0 g_CLinkEntity_10015da0;
 // END FUNCTION
 
+// FUNCTION: 0x10015e60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10015eb0();
+extern RecvTable g_102e19e8;
+ClientClassReg g_102e435c("CWeaponIArmor_Body_Armor", (void *)sub_10015eb0, 0, &g_102e19e8);
+// END FUNCTION
+
 // FUNCTION: 0x10015f10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e19e8;
