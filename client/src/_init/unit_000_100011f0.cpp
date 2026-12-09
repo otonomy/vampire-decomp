@@ -3426,6 +3426,21 @@ template <> int ClientClassInit<DT_BlueBloodPack::ignored>(DT_BlueBloodPack::ign
 int g_102e1458 = ClientClassInit((DT_BlueBloodPack::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10014e90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10014ec0();
+class CLinkEntity_10014ea0
+{
+public:
+	CLinkEntity_10014ea0()
+	{
+		sub_100cde00()->vfunc0("item_g_eldervitaepack", "C_ElderVitaePack", 2424, (void *(*)(void))sub_10014ec0);
+	}
+};
+CLinkEntity_10014ea0 g_CLinkEntity_10014ea0;
+// END FUNCTION
+
 // FUNCTION: 0x10015010 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5a20;
