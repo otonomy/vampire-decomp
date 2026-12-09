@@ -152483,6 +152483,12 @@ CVProfPanel *pcd_emit_1018e360(const CVProfPanel &other) { return new CVProfPane
 // TARGET: ??_ECVProfPanel@@WBA@AEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x1018e650 size=0xa
+#define PCD_INITIALIZERS
+#include "CViewRender.h"
+static CViewRender g_105fbf38;
+// END FUNCTION
+
 // FUNCTION: 0x1018f340 size=0x6
 namespace lifted {
 extern char g_105fc464;
