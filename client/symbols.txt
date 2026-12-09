@@ -15675,6 +15675,7 @@
 0x1025b540 data   ??_R3C_OccultThaumDamage@@8 ??_R3C_OccultThaumDamage@@8
 0x1025b550 data   ??_R4C_OccultThaumDamage@@6BIClientThinkable@@@ ??_R4C_OccultThaumDamage@@6BIClientThinkable@@@
 0x1025b564 data   ??_R4C_OccultPassiveDurations@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultPassiveDurations@@6BC_BaseCombatWeapon@@@
+0x1025b564 data   ??_R4C_OccultPassiveDurations@@6BIClientUnknown@@@ ??_R4C_OccultPassiveDurations@@6BIClientUnknown@@@
 0x1025b578 data   ??_R4C_OccultPassiveDurations@@6BIClientRenderable@@@ ??_R4C_OccultPassiveDurations@@6BIClientRenderable@@@
 0x1025b58c data   ??_R4C_OccultPassiveDurations@@6BIClientNetworkable@@@ ??_R4C_OccultPassiveDurations@@6BIClientNetworkable@@@
 0x1025b5a0 data   ??_R4C_OccultPassiveDurations@@6BIClientCollideable@@@ ??_R4C_OccultPassiveDurations@@6BIClientCollideable@@@
