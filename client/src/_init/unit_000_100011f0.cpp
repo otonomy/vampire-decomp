@@ -3266,6 +3266,14 @@ public:
 CLinkEntity_10014220 g_CLinkEntity_10014220;
 // END FUNCTION
 
+// FUNCTION: 0x100142e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10014330();
+extern RecvTable g_102e5a38;
+ClientClassReg g_102e1f10("COccultPassiveDurations", (void *)sub_10014330, 0, &g_102e5a38);
+// END FUNCTION
+
 // FUNCTION: 0x10014390 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5a38;
