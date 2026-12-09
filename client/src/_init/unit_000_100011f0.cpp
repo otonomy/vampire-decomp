@@ -4126,6 +4126,21 @@ template <> int ClientClassInit<DT_ItemGGhostPendant::ignored>(DT_ItemGGhostPend
 int g_102e55ac = ClientClassInit((DT_ItemGGhostPendant::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10018090 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100180c0();
+class CLinkEntity_100180a0
+{
+public:
+	CLinkEntity_100180a0()
+	{
+		sub_100cde00()->vfunc0("item_g_ring03", "C_ItemGRing03", 2424, (void *(*)(void))sub_100180c0);
+	}
+};
+CLinkEntity_100180a0 g_CLinkEntity_100180a0;
+// END FUNCTION
+
 // FUNCTION: 0x10018210 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6eb4;
