@@ -17459,21 +17459,18 @@ CCameraShot_t *CCameraShotTable::sub_10029450(int index)
 // END FUNCTION
 
 // FUNCTION: 0x10029490 size=0x33
-namespace lifted {
-extern char g_100294d0;
-extern char g_102ea3b8;
-extern char g_102ea3c0;
-struct C100295b0 { int sub_100295b0(); };
-int sub_101d0df5(int);
-}
+struct C100295b0 { void *sub_100295b0(); };
+struct C101a9780 { void sub_101a9780(); };	// vgui2::Panel::~Panel
+struct C100d3f70 { void sub_100d3f70(); };	// ClientModeShared::~ClientModeShared
+struct S_102ea3c0	// constructed by 0x100295b0; its member at +8 is a Panel
+{
+	S_102ea3c0() { ((C100295b0 *)this)->sub_100295b0(); }
+	~S_102ea3c0() { ((C101a9780 *)((char *)this + 8))->sub_101a9780(); ((C100d3f70 *)this)->sub_100d3f70(); }
+};
 int sub_10029490()
 {
-    if ((1 & lifted::g_102ea3b8) == 0) {
-        lifted::g_102ea3b8 = (char)(lifted::g_102ea3b8 | 1);
-        ((lifted::C100295b0 *)((int)&lifted::g_102ea3c0))->sub_100295b0();
-        lifted::sub_101d0df5((int)&lifted::g_100294d0);
-    }
-    return (int)&lifted::g_102ea3c0;
+	static S_102ea3c0 s;
+	return (int)&s;
 }
 // END FUNCTION
 
