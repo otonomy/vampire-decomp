@@ -9063,6 +9063,21 @@ template <> int ClientClassInit<DT_BaseParticleEntity::ignored>(DT_BaseParticleE
 int g_104867b0 = ClientClassInit((DT_BaseParticleEntity::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1007f8f0 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1007f920();
+class CLinkEntity_1007f900
+{
+public:
+	CLinkEntity_1007f900()
+	{
+		sub_100cde00()->vfunc0("viewmodel", "CBaseViewModel", 2040, (void *(*)(void))sub_1007f920);
+	}
+};
+CLinkEntity_1007f900 g_CLinkEntity_1007f900;
+// END FUNCTION
+
 // FUNCTION: 0x10081370 size=0xa
 #include "ConVar.h"
 ConVar g_104870e0("r_DrawBeams", "1", 0);
