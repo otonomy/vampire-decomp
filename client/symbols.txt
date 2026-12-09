@@ -15099,6 +15099,7 @@
 0x10258640 data   ??_R3C_WeaponMelee_Claws_Protean4@@8 ??_R3C_WeaponMelee_Claws_Protean4@@8
 0x10258650 data   ??_R4C_WeaponMelee_Claws_Protean4@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_Claws_Protean4@@6BIClientThinkable@@@
 0x10258664 data   ??_R4C_WeaponMelee_Claws_Protean5@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Claws_Protean5@@6BC_BaseCombatWeapon@@@
+0x10258664 data   ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientUnknown@@@
 0x10258678 data   ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientRenderable@@@
 0x1025868c data   ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientNetworkable@@@
 0x102586a0 data   ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Claws_Protean5@@6BIClientCollideable@@@
