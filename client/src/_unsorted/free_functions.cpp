@@ -111105,6 +111105,16 @@ void * CUnknown10146c90::sub_10146c90()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10146ca0 size=0x5
+namespace lifted {
+int sub_10146e00();
+}
+int sub_10146ca0()
+{
+    return lifted::sub_10146e00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10146cb0 size=0x55
 #include "CStatDefault60List.h"
 

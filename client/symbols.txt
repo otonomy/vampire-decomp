@@ -8789,6 +8789,7 @@
 0x10146b90 func   ?sub_10146b90@ListV@@QAEXXZ ListV::sub_10146b90
 0x10146c20 func   ?sub_10146c20@CUnknown101db210@@QAEXXZ CUnknown101db210::sub_10146c20
 0x10146c90 func   ?sub_10146c90@CUnknown10146c90@@QAEPAXXZ CUnknown10146c90::sub_10146c90
+0x10146ca0 func   ?sub_10146ca0@@YAHXZ sub_10146ca0
 0x10146cb0 func   ?sub_10146cb0@CStatDefault60List@@QAEDPAVIKVNodeView@@PAX@Z CStatDefault60List::sub_10146cb0
 0x10146d10 func   ?sub_10146d10@CStatDefault60List@@QAEPAUStatDefault60@@XZ CStatDefault60List::sub_10146d10
 0x10146e00 func   ?sub_10146e00@S1006cd00@@QAEXXZ S1006cd00::sub_10146e00
