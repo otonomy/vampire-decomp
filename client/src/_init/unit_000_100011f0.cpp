@@ -9611,6 +9611,15 @@ public:
 CLinkEntity_100a5240 g_CLinkEntity_100a5240;
 // END FUNCTION
 
+// FUNCTION: 0x100aadf0 size=0xa
+#include "utlvector.h"
+struct SM_104a0d64
+{
+	static CUtlVector<int> g_104a0d64;
+};
+CUtlVector<int> SM_104a0d64::g_104a0d64;
+// END FUNCTION
+
 // FUNCTION: 0x100ac790 size=0xa
 #include "ConVar.h"
 ConVar g_104a0f30("money", "1", 0);
