@@ -4001,6 +4001,14 @@ public:
 CLinkEntity_100176a0 g_CLinkEntity_100176a0;
 // END FUNCTION
 
+// FUNCTION: 0x10017760 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100177b0();
+extern RecvTable g_102e6d60;
+ClientClassReg g_102e053c("CItemGAstrolite", (void *)sub_100177b0, 0, &g_102e6d60);
+// END FUNCTION
+
 // FUNCTION: 0x10017810 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6d60;
