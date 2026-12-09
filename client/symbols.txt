@@ -17591,6 +17591,7 @@
 0x102647b0 data   ??_R3C_Beam@@8 ??_R3C_Beam@@8
 0x102647c0 data   ??_R4C_Beam@@6BIClientThinkable@@@ ??_R4C_Beam@@6BIClientThinkable@@@
 0x102647d4 data   ??_R4C_AI_BaseNPC@@6BC_BaseVCombatCharacter@@@ ??_R4C_AI_BaseNPC@@6BC_BaseVCombatCharacter@@@
+0x102647d4 data   ??_R4C_AI_BaseNPC@@6BIClientUnknown@@@ ??_R4C_AI_BaseNPC@@6BIClientUnknown@@@
 0x102647e8 data   ??_R4C_AI_BaseNPC@@6BIClientRenderable@@@ ??_R4C_AI_BaseNPC@@6BIClientRenderable@@@
 0x102647fc data   ??_R4C_AI_BaseNPC@@6BIClientNetworkable@@@ ??_R4C_AI_BaseNPC@@6BIClientNetworkable@@@
 0x10264810 data   ??_R4C_AI_BaseNPC@@6BIClientCollideable@@@ ??_R4C_AI_BaseNPC@@6BIClientCollideable@@@
