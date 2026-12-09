@@ -10224,6 +10224,17 @@ ConVar g_104d0f70("_fov", "0", 0, "Automates fov command to server.", sub_100f28
 ConVar g_104d0fb8("crosshair", "1", 128);
 // END FUNCTION
 
+// FUNCTION: 0x100f3e40 size=0xa
+struct C100f3640 { void * sub_100f3640(); };
+struct C100f3680 { void sub_100f3680(); };
+struct G_104d0ffc	// constructed by 0x100f3640, destroyed by 0x100f3680
+{
+	G_104d0ffc() { ((C100f3640 *)this)->sub_100f3640(); }
+	~G_104d0ffc() { ((C100f3680 *)this)->sub_100f3680(); }
+};
+G_104d0ffc g_104d0ffc;
+// END FUNCTION
+
 // FUNCTION: 0x100fae20 size=0xa
 #include "ConVar.h"
 ConVar g_104d2700("cam_command", "0", 0);
