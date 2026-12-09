@@ -6576,6 +6576,21 @@ template <> int ClientClassInit<DT_ItemKMuseumBasementKey::ignored>(DT_ItemKMuse
 int g_102e0678 = ClientClassInit((DT_ItemKMuseumBasementKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10022f90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10022fc0();
+class CLinkEntity_10022fa0
+{
+public:
+	CLinkEntity_10022fa0()
+	{
+		sub_100cde00()->vfunc0("item_k_museum_storeroom_key", "C_ItemKMuseumStoreroomKey", 2424, (void *(*)(void))sub_10022fc0);
+	}
+};
+CLinkEntity_10022fa0 g_CLinkEntity_10022fa0;
+// END FUNCTION
+
 // FUNCTION: 0x10023110 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e71a4;
