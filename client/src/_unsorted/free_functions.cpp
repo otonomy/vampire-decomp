@@ -73637,6 +73637,16 @@ void sub_100e30f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e3130 size=0x5
+namespace lifted {
+int sub_100e2fe0();
+}
+int sub_100e3130()
+{
+    return lifted::sub_100e2fe0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100e3140 size=0x121
 #include "CClampProxy.h"
 #include "CKeyValuesX.h"
