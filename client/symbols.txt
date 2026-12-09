@@ -17687,6 +17687,7 @@
 0x10264f04 data   ??_R3CUserCmd@@8 ??_R3CUserCmd@@8
 0x10264f14 data   ??_R4CUserCmd@@6B@ ??_R4CUserCmd@@6B@
 0x10264f28 data   ??_R4C_BasePlayer@@6BC_BaseVCombatCharacter@@@ ??_R4C_BasePlayer@@6BC_BaseVCombatCharacter@@@
+0x10264f28 data   ??_R4C_BasePlayer@@6BIClientUnknown@@@ ??_R4C_BasePlayer@@6BIClientUnknown@@@
 0x10264f3c data   ??_R4C_BasePlayer@@6BIClientRenderable@@@ ??_R4C_BasePlayer@@6BIClientRenderable@@@
 0x10264f50 data   ??_R4C_BasePlayer@@6BIClientNetworkable@@@ ??_R4C_BasePlayer@@6BIClientNetworkable@@@
 0x10264f64 data   ??_R4C_BasePlayer@@6BIClientCollideable@@@ ??_R4C_BasePlayer@@6BIClientCollideable@@@
