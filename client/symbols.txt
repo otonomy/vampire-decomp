@@ -16540,6 +16540,7 @@
 0x1025fbd8 data   ??_R3C_ItemKMuseumStoreroomKey@@8 ??_R3C_ItemKMuseumStoreroomKey@@8
 0x1025fbe8 data   ??_R4C_ItemKMuseumStoreroomKey@@6BIClientThinkable@@@ ??_R4C_ItemKMuseumStoreroomKey@@6BIClientThinkable@@@
 0x1025fbfc data   ??_R4C_ItemKMuseumStorageKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKMuseumStorageKey@@6BC_BaseCombatWeapon@@@
+0x1025fbfc data   ??_R4C_ItemKMuseumStorageKey@@6BIClientUnknown@@@ ??_R4C_ItemKMuseumStorageKey@@6BIClientUnknown@@@
 0x1025fc10 data   ??_R4C_ItemKMuseumStorageKey@@6BIClientRenderable@@@ ??_R4C_ItemKMuseumStorageKey@@6BIClientRenderable@@@
 0x1025fc24 data   ??_R4C_ItemKMuseumStorageKey@@6BIClientNetworkable@@@ ??_R4C_ItemKMuseumStorageKey@@6BIClientNetworkable@@@
 0x1025fc38 data   ??_R4C_ItemKMuseumStorageKey@@6BIClientCollideable@@@ ??_R4C_ItemKMuseumStorageKey@@6BIClientCollideable@@@
