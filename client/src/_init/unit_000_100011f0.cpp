@@ -10234,6 +10234,16 @@ G_104cfe38 g_104cfe38;
 ConVar g_104cff00("hud_saytext_time", "12", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100f18a0 size=0x5
+int sub_100f18c0(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_104d0f48	// constructed by 0x100f2720
+{
+	G_104d0f48() { ((C100f2720 *)this)->sub_100f2720(sub_100f18c0); }
+};
+G_104d0f48 g_104d0f48;
+// END FUNCTION
+
 // FUNCTION: 0x100f2810 size=0xa
 #include "ConVar.h"
 void sub_100f2850(ConVar *, const char *);
