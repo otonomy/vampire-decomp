@@ -9926,6 +9926,14 @@ extern RecvTable g_104a3d40;
 ClientClassReg g_104a3d24("CRopeKeyframe", (void *)sub_100be330, 0, &g_104a3d40);
 // END FUNCTION
 
+// FUNCTION: 0x100be880 size=0x5
+struct E_100be880	// an empty inline constructor
+{
+	E_100be880() {}
+};
+E_100be880 g_init_100be880;
+// END FUNCTION
+
 // FUNCTION: 0x100c0970 size=0xa
 #include "ConVar.h"
 ConVar g_104a4210("soundscape_fadetime", "3.0", 0, "Time to crossfade sound effects between soundscapes");
