@@ -25709,6 +25709,16 @@ char *sub_1004e3d0(const char *s)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1004e410 size=0x5
+namespace lifted {
+int sub_101d1727();
+}
+int sub_1004e410()
+{
+    return lifted::sub_101d1727();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1004e420 size=0x3d3
 void sub_1004e800(const char **p);
 extern "C" int __cdecl isdigit(int);
