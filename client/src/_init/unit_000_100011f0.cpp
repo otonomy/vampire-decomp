@@ -2951,6 +2951,14 @@ public:
 CLinkEntity_10012ba0 g_CLinkEntity_10012ba0;
 // END FUNCTION
 
+// FUNCTION: 0x10012c60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10012cb0();
+extern RecvTable g_102e5e50;
+ClientClassReg g_102e2abc("COccultLockpicking", (void *)sub_10012cb0, 0, &g_102e5e50);
+// END FUNCTION
+
 // FUNCTION: 0x10012d10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5e50;
