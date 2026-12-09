@@ -1081,6 +1081,21 @@ template <> int ClientClassInit<DT_WeaponMelee_TzimisceMelee::ignored>(DT_Weapon
 int g_102e21b8 = ClientClassInit((DT_WeaponMelee_TzimisceMelee::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000a710 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000a740();
+class CLinkEntity_1000a720
+{
+public:
+	CLinkEntity_1000a720()
+	{
+		sub_100cde00()->vfunc0("item_w_werewolf_attacks", "C_WeaponMelee_WerewolfAttacks", 2424, (void *(*)(void))sub_1000a740);
+	}
+};
+CLinkEntity_1000a720 g_CLinkEntity_1000a720;
+// END FUNCTION
+
 // FUNCTION: 0x1000a890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e56d0;
