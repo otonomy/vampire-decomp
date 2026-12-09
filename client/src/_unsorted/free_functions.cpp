@@ -96307,6 +96307,16 @@ int sub_101307e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101307f0 size=0x5
+namespace lifted {
+int sub_1012dbf0();
+}
+int sub_101307f0()
+{
+    return lifted::sub_1012dbf0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10130800 size=0x59
 struct CUnknown101a5290 {
     void *m_pMemory;
