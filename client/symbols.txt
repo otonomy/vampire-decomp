@@ -15802,6 +15802,7 @@
 0x1025bf9c data   ??_R3C_WeaponIThrownGrenade@@8 ??_R3C_WeaponIThrownGrenade@@8
 0x1025bfac data   ??_R4C_WeaponIThrownGrenade@@6BIClientThinkable@@@ ??_R4C_WeaponIThrownGrenade@@6BIClientThinkable@@@
 0x1025bfc0 data   ??_R4C_WeaponThrown_Grenade_Frag@@6BC_WeaponIThrown@@@ ??_R4C_WeaponThrown_Grenade_Frag@@6BC_WeaponIThrown@@@
+0x1025bfc0 data   ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientUnknown@@@ ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientUnknown@@@
 0x1025bfd4 data   ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientRenderable@@@ ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientRenderable@@@
 0x1025bfe8 data   ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientNetworkable@@@ ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientNetworkable@@@
 0x1025bffc data   ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientCollideable@@@ ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientCollideable@@@
