@@ -15270,6 +15270,7 @@
 0x10259434 data   ??_R3C_WeaponRanged_Rifle_RemingtonBach@@8 ??_R3C_WeaponRanged_Rifle_RemingtonBach@@8
 0x10259444 data   ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientThinkable@@@
 0x10259458 data   ??_R4C_WeaponMelee_Sheriff_Sword@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Sheriff_Sword@@6BC_BaseCombatWeapon@@@
+0x10259458 data   ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientUnknown@@@
 0x1025946c data   ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientRenderable@@@
 0x10259480 data   ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientNetworkable@@@
 0x10259494 data   ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientCollideable@@@
