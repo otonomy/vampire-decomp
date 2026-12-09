@@ -15405,6 +15405,7 @@
 0x10259f38 data   ??_R3C_WeaponIWritten@@8 ??_R3C_WeaponIWritten@@8
 0x10259f48 data   ??_R4C_WeaponIWritten@@6BIClientThinkable@@@ ??_R4C_WeaponIWritten@@6BIClientThinkable@@@
 0x10259f5c data   ??_R4C_WeaponIGeneric@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponIGeneric@@6BC_BaseCombatWeapon@@@
+0x10259f5c data   ??_R4C_WeaponIGeneric@@6BIClientUnknown@@@ ??_R4C_WeaponIGeneric@@6BIClientUnknown@@@
 0x10259f70 data   ??_R4C_WeaponIGeneric@@6BIClientRenderable@@@ ??_R4C_WeaponIGeneric@@6BIClientRenderable@@@
 0x10259f84 data   ??_R4C_WeaponIGeneric@@6BIClientNetworkable@@@ ??_R4C_WeaponIGeneric@@6BIClientNetworkable@@@
 0x10259f98 data   ??_R4C_WeaponIGeneric@@6BIClientCollideable@@@ ??_R4C_WeaponIGeneric@@6BIClientCollideable@@@
