@@ -8505,6 +8505,7 @@
 0x1013d100 func   ?sub_1013d100@CVNameId@@QAE_NPBD@Z CVNameId::sub_1013d100
 0x1013d180 func   ?sub_1013d180@@YA_NPBUSym@@0@Z sub_1013d180
 0x1013d230 func   ?sub_1013d230@@YA_NPBUStrRef@@0@Z sub_1013d230
+0x1013d2b0 func   ??0CUtlSymbolTable@@QAE@HH_N@Z CUtlSymbolTable::CUtlSymbolTable
 0x1013d2b0 func   ?sub_1013d2b0@CUnknown1024b2d0@@QAEPAV1@HHD@Z CUnknown1024b2d0::sub_1013d2b0
 0x1013d330 func   ??1CUtlSymbolTable@@QAE@XZ CUtlSymbolTable::~CUtlSymbolTable
 0x1013d330 func   ?sub_1013d330@CUnknown1024b370@@QAEXXZ CUnknown1024b370::sub_1013d330
