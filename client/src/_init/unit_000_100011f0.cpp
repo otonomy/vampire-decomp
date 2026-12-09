@@ -9086,6 +9086,21 @@ extern RecvTable g_10486a60;
 ClientClassReg g_10486a78("CBaseViewModel", (void *)sub_1007f9c0, 0, &g_10486a60);
 // END FUNCTION
 
+// FUNCTION: 0x1007fc90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1007fcc0();
+class CLinkEntity_1007fca0
+{
+public:
+	CLinkEntity_1007fca0()
+	{
+		sub_100cde00()->vfunc0("beam", "CBeam", 1208, (void *(*)(void))sub_1007fcc0);
+	}
+};
+CLinkEntity_1007fca0 g_CLinkEntity_1007fca0;
+// END FUNCTION
+
 // FUNCTION: 0x10081370 size=0xa
 #include "ConVar.h"
 ConVar g_104870e0("r_DrawBeams", "1", 0);
