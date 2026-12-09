@@ -10,3 +10,15 @@ VCTextEntry *pcd_emit_10176380(const VCTextEntry &other) { return new VCTextEntr
 
 // TARGET: ??_GVCTextEntry@@UAEPAXI@Z
 // END FUNCTION
+
+// FUNCTION: 0x101763b0 size=0x5
+#include "VCTextEntry.h"
+struct TEV
+{
+	int sub_101ace00(int a);	// TextEntry's ApplySchemeSettings (TextEntry.cpp's TEV view)
+};
+int VCTextEntry::vfunc74(int a)
+{
+	return ((TEV *)this)->sub_101ace00(a);
+}
+// END FUNCTION
