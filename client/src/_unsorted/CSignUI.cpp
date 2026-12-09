@@ -274,6 +274,17 @@ void CSignUI::vfunc5_hud(bool on)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10061290 size=0x5
+#include "CSignUI.h"
+namespace lifted {
+bool sub_10163bf0();
+}
+bool CSignUI::vfunc107()
+{
+    return lifted::sub_10163bf0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100612a0 size=0xca
 #include "CSignUI.h"
 #include "engineclient.h"
