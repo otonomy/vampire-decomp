@@ -15261,6 +15261,7 @@
 0x10259378 data   ??_R3C_WeaponMelee_Claws_Ghoul@@8 ??_R3C_WeaponMelee_Claws_Ghoul@@8
 0x10259388 data   ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientThinkable@@@
 0x1025939c data   ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BC_BaseCombatWeapon@@@
+0x1025939c data   ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientUnknown@@@
 0x102593b0 data   ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientRenderable@@@
 0x102593c4 data   ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientNetworkable@@@
 0x102593d8 data   ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientCollideable@@@
