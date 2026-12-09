@@ -2061,6 +2061,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Rifle_SteyrAug::ignored>(DT_Weap
 int g_102e2790 = ClientClassInit((DT_WeaponRanged_Rifle_SteyrAug::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000ed10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000ed40();
+class CLinkEntity_1000ed20
+{
+public:
+	CLinkEntity_1000ed20()
+	{
+		sub_100cde00()->vfunc0("item_w_supershotgun", "C_WeaponRanged_Rifle_SuperShotgun", 2424, (void *(*)(void))sub_1000ed40);
+	}
+};
+CLinkEntity_1000ed20 g_CLinkEntity_1000ed20;
+// END FUNCTION
+
 // FUNCTION: 0x1000ee90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6970;
