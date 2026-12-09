@@ -15892,6 +15892,7 @@
 0x1025c6f8 data   ??_R3C_ItemGCarStereo@@8 ??_R3C_ItemGCarStereo@@8
 0x1025c708 data   ??_R4C_ItemGCarStereo@@6BIClientThinkable@@@ ??_R4C_ItemGCarStereo@@6BIClientThinkable@@@
 0x1025c71c data   ??_R4C_ItemGGhostPendant@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGGhostPendant@@6BC_BaseCombatWeapon@@@
+0x1025c71c data   ??_R4C_ItemGGhostPendant@@6BIClientUnknown@@@ ??_R4C_ItemGGhostPendant@@6BIClientUnknown@@@
 0x1025c730 data   ??_R4C_ItemGGhostPendant@@6BIClientRenderable@@@ ??_R4C_ItemGGhostPendant@@6BIClientRenderable@@@
 0x1025c744 data   ??_R4C_ItemGGhostPendant@@6BIClientNetworkable@@@ ??_R4C_ItemGGhostPendant@@6BIClientNetworkable@@@
 0x1025c758 data   ??_R4C_ItemGGhostPendant@@6BIClientCollideable@@@ ??_R4C_ItemGGhostPendant@@6BIClientCollideable@@@
