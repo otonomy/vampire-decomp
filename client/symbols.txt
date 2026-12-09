@@ -15513,6 +15513,7 @@
 0x1025a808 data   ??_R3C_ResearchBook_HG_FIRE@@8 ??_R3C_ResearchBook_HG_FIRE@@8
 0x1025a818 data   ??_R4C_ResearchBook_HG_FIRE@@6BIClientThinkable@@@ ??_R4C_ResearchBook_HG_FIRE@@6BIClientThinkable@@@
 0x1025a82c data   ??_R4C_ResearchBook_MG_BRAWL@@6BC_BaseCombatWeapon@@@ ??_R4C_ResearchBook_MG_BRAWL@@6BC_BaseCombatWeapon@@@
+0x1025a82c data   ??_R4C_ResearchBook_MG_BRAWL@@6BIClientUnknown@@@ ??_R4C_ResearchBook_MG_BRAWL@@6BIClientUnknown@@@
 0x1025a840 data   ??_R4C_ResearchBook_MG_BRAWL@@6BIClientRenderable@@@ ??_R4C_ResearchBook_MG_BRAWL@@6BIClientRenderable@@@
 0x1025a854 data   ??_R4C_ResearchBook_MG_BRAWL@@6BIClientNetworkable@@@ ??_R4C_ResearchBook_MG_BRAWL@@6BIClientNetworkable@@@
 0x1025a868 data   ??_R4C_ResearchBook_MG_BRAWL@@6BIClientCollideable@@@ ??_R4C_ResearchBook_MG_BRAWL@@6BIClientCollideable@@@
