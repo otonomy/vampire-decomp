@@ -2,6 +2,9 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "IGameSystem.h"
+#ifdef PCD_INITIALIZERS
+#include "utlvector.h"
+#endif
 
 struct SSEntry { char pad0[0xc]; float m_time; float m_data[1]; char pad1[0x2c]; };
 class C_SoundscapeSystem : public IGameSystem
