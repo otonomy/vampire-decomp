@@ -486,6 +486,21 @@ template <> int ClientClassInit<DT_BaseBludgeonWeapon::ignored>(DT_BaseBludgeonW
 int g_102e3b34 = ClientClassInit((DT_BaseBludgeonWeapon::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10007c90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10007cc0();
+class CLinkEntity_10007ca0
+{
+public:
+	CLinkEntity_10007ca0()
+	{
+		sub_100cde00()->vfunc0("weaponmelee", "C_WeaponMelee", 2424, (void *(*)(void))sub_10007cc0);
+	}
+};
+CLinkEntity_10007ca0 g_CLinkEntity_10007ca0;
+// END FUNCTION
+
 // FUNCTION: 0x10007e10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e52f8;
