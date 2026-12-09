@@ -7206,6 +7206,21 @@ template <> int ClientClassInit<DT_ItemKFUOfficeKey::ignored>(DT_ItemKFUOfficeKe
 int g_102e4ae4 = ClientClassInit((DT_ItemKFUOfficeKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10025c90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10025cc0();
+class CLinkEntity_10025ca0
+{
+public:
+	CLinkEntity_10025ca0()
+	{
+		sub_100cde00()->vfunc0("item_k_chinese_theatre_key", "C_ItemKChineseTheatreKey", 2424, (void *(*)(void))sub_10025cc0);
+	}
+};
+CLinkEntity_10025ca0 g_CLinkEntity_10025ca0;
+// END FUNCTION
+
 // FUNCTION: 0x10025e10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e27b0;
