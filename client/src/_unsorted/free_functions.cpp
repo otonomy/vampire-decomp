@@ -147582,6 +147582,16 @@ int sub_10186d30()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10186d40 size=0x5
+namespace lifted {
+int sub_10186cb0();
+}
+int sub_10186d40()
+{
+    return lifted::sub_10186cb0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10186d70 size=0x2e
 #include "CHud.h"
 #include "VItemInfoUI.h"
