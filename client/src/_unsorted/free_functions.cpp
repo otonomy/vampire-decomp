@@ -134037,6 +134037,12 @@ int sub_10167ca0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101680c0 size=0x5
+#define PCD_INITIALIZERS
+#include "CProfiling.h"
+CProfiling g_105fad9c;
+// END FUNCTION
+
 // FUNCTION: 0x10168570 size=0x3f
 #include "engineclient.h"
 struct CTimedNode { CTimedNode *m_pNext; char m_pad[0x410]; float m_flTime; int m_nKey; };
