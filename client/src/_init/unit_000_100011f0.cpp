@@ -12681,6 +12681,14 @@ Vector g_105fc470(0.0f, 0.0f, 0.0f);
 Vector g_105fc5a0(0.0f, 0.0f, 0.0f);
 // END FUNCTION
 
+// FUNCTION: 0x1018e630 size=0x5
+struct E_1018e630	// an empty inline constructor
+{
+	E_1018e630() {}
+};
+E_1018e630 g_init_1018e630;
+// END FUNCTION
+
 // FUNCTION: 0x1018ebc0 size=0xa
 #include "ConVar.h"
 ConVar g_105fc9a0("scr_ofsx", "0", 0, "Offset the render origin along the x axis");
