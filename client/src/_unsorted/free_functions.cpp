@@ -56478,6 +56478,11 @@ void C_BasePlayer::sub_100aa8d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100aaa80 size=0x5
+#include "CVDmg_t.h"
+CVDmgBlock16_t g_1049e3f0[16];
+// END FUNCTION
+
 // FUNCTION: 0x100aaab0 size=0xf1
 #include "CGlobalVarsBase.h"
 #include "CVDmg_t.h"
