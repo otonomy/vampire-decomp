@@ -2006,6 +2006,14 @@ public:
 CLinkEntity_1000e820 g_CLinkEntity_1000e820;
 // END FUNCTION
 
+// FUNCTION: 0x1000e8e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1000e930();
+extern RecvTable g_102e0c04;
+ClientClassReg g_102e0380("CWeaponRanged_Rifle_Remington", (void *)sub_1000e930, 0, &g_102e0c04);
+// END FUNCTION
+
 // FUNCTION: 0x1000e990 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0c04;
