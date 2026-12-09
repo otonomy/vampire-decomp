@@ -16988,6 +16988,7 @@
 0x10261e9c data   ??_R3C_TEBubbles@@8 ??_R3C_TEBubbles@@8
 0x10261eac data   ??_R4C_TEBubbles@@6BIClientNetworkable@@@ ??_R4C_TEBubbles@@6BIClientNetworkable@@@
 0x10261ec0 data   ??_R4C_TEBubbleTrail@@6BC_BaseTempEntity@@@ ??_R4C_TEBubbleTrail@@6BC_BaseTempEntity@@@
+0x10261ec0 data   ??_R4C_TEBubbleTrail@@6BIClientUnknown@@@ ??_R4C_TEBubbleTrail@@6BIClientUnknown@@@
 0x10261ed4 data   ??_R1A@?0A@A@C_TEBubbleTrail@@8 ??_R1A@?0A@A@C_TEBubbleTrail@@8
 0x10261eec data   ??_R2C_TEBubbleTrail@@8 ??_R2C_TEBubbleTrail@@8
 0x10261f04 data   ??_R3C_TEBubbleTrail@@8 ??_R3C_TEBubbleTrail@@8
