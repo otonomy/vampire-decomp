@@ -49,6 +49,14 @@ template <> int ClientClassInit<DT_HL2_Player::ignored>(DT_HL2_Player::ignored *
 int g_102de690 = ClientClassInit((DT_HL2_Player::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10002bf0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10002c40();
+extern RecvTable g_102de784;
+ClientClassReg g_102de768("CCorpse", (void *)sub_10002c40, 0, &g_102de784);
+// END FUNCTION
+
 // FUNCTION: 0x10002e80 size=0xa
 #include "RecvTable.h"
 RecvTable g_102de840;
