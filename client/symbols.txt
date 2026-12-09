@@ -17457,6 +17457,7 @@
 0x10263e18 data   ??_R2CPhysicsHand@@8 ??_R2CPhysicsHand@@8
 0x10263e34 data   ??_R3CPhysicsHand@@8 ??_R3CPhysicsHand@@8
 0x10263e44 data   ??_R4CPhysicsHand@@6BIManagedHudElement@@@ ??_R4CPhysicsHand@@6BIManagedHudElement@@@
+0x10263e58 data   ??_R4CProgBar@@6BCBasePanel@@@ ??_R4CProgBar@@6BCBasePanel@@@
 0x10263e58 data   ??_R4CProgBar@@6BCManagedHudElement@@@ ??_R4CProgBar@@6BCManagedHudElement@@@
 0x10263e6c data   ??_R1A@?0A@A@CProgBar@@8 ??_R1A@?0A@A@CProgBar@@8
 0x10263e84 data   ??_R2CProgBar@@8 ??_R2CProgBar@@8
