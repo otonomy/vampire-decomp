@@ -159659,6 +159659,25 @@ void *vgui2::Slider::sub_101bb6e0(void *parent, const char *name)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101be100 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPmf_101bb6c0;
+typedef void (CPmf_101bb6c0::*Pmf_101bb6c0)();
+class CPmf_101bb6c0 { public: void sub_101bb6c0(); };
+struct P_102d9590	// a general member-function pointer, a zeroed int and seven
+{
+	Pmf_101bb6c0 m_pfn;
+	int m_10;
+	int m_a14[7];
+	P_102d9590(Pmf_101bb6c0 f) : m_pfn(f), m_10(0)
+	{
+		for (int i = 0; i < 7; i++)
+			m_a14[i] = 0;
+	}
+};
+P_102d9590 g_102d9590(&CPmf_101bb6c0::sub_101bb6c0);
+// END FUNCTION
+
 // FUNCTION: 0x101be160 size=0xaa
 #include "CUtlVector4.h"
 
