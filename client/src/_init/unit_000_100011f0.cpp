@@ -5841,6 +5841,21 @@ template <> int ClientClassInit<DT_ItemGGarysPhoto::ignored>(DT_ItemGGarysPhoto:
 int g_102e5a04 = ClientClassInit((DT_ItemGGarysPhoto::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001fb10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001fb40();
+class CLinkEntity_1001fb20
+{
+public:
+	CLinkEntity_1001fb20()
+	{
+		sub_100cde00()->vfunc0("item_g_garys_tape", "C_ItemGGarysTape", 2424, (void *(*)(void))sub_1001fb40);
+	}
+};
+CLinkEntity_1001fb20 g_CLinkEntity_1001fb20;
+// END FUNCTION
+
 // FUNCTION: 0x1001fc90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e69d4;
