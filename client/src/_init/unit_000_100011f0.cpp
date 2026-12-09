@@ -21,6 +21,14 @@ template <> int ClientClassInit<DT_BaseCineCam::ignored>(DT_BaseCineCam::ignored
 int g_102de364 = ClientClassInit((DT_BaseCineCam::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100025d0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10002620();
+extern RecvTable g_102de350;
+ClientClassReg g_102de588("CCameraAnimated", (void *)sub_10002620, 0, &g_102de350);
+// END FUNCTION
+
 // FUNCTION: 0x100029a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102de694;
