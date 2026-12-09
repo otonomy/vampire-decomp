@@ -2936,6 +2936,21 @@ template <> int ClientClassInit<DT_OccultFrenzy::ignored>(DT_OccultFrenzy::ignor
 int g_102e27e4 = ClientClassInit((DT_OccultFrenzy::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10012b90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10012bc0();
+class CLinkEntity_10012ba0
+{
+public:
+	CLinkEntity_10012ba0()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_lockpicking", "C_OccultLockpicking", 2424, (void *(*)(void))sub_10012bc0);
+	}
+};
+CLinkEntity_10012ba0 g_CLinkEntity_10012ba0;
+// END FUNCTION
+
 // FUNCTION: 0x10012d10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5e50;
