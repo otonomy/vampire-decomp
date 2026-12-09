@@ -9156,6 +9156,14 @@ template <> int ClientClassInit<DT_ServerAnimationData::ignored>(DT_ServerAnimat
 int g_1049bfb4 = ClientClassInit((DT_ServerAnimationData::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1008edf0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1008ee40();
+extern RecvTable g_10498f90;
+ClientClassReg g_10498fa4("CBaseAnimating", (void *)sub_1008ee40, 0, &g_10498f90);
+// END FUNCTION
+
 // FUNCTION: 0x10098290 size=0xa
 #include "RecvTable.h"
 RecvTable g_1049d890;
