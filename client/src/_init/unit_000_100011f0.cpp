@@ -8926,6 +8926,17 @@ ConVar g_103edf30("ic_yaw", "0", 0);
 ConVar g_103ee0f0("v_hidedlg", "0", 1);
 // END FUNCTION
 
+// FUNCTION: 0x10058040 size=0xa
+struct C100586d0 { void * sub_100586d0(); };
+struct C10058700 { void sub_10058700(); };
+struct G_103eec94	// constructed by 0x100586d0, destroyed by 0x10058700
+{
+	G_103eec94() { ((C100586d0 *)this)->sub_100586d0(); }
+	~G_103eec94() { ((C10058700 *)this)->sub_10058700(); }
+};
+G_103eec94 g_103eec94;
+// END FUNCTION
+
 // FUNCTION: 0x100583b0 size=0xa
 #include "ConCommand.h"
 void sub_10058310(void);
