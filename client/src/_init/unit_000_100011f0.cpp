@@ -11810,6 +11810,16 @@ void * sub_1013a3d0(void);
 InterfaceReg g_105e6ea0(sub_1013a3d0, "TextureScroll_IMaterialProxy003");
 // END FUNCTION
 
+// FUNCTION: 0x1013d160 size=0x5
+struct N_105e74d0	// numbers set by an inline constructor
+{
+	int m_0;
+	int m_4;
+	N_105e74d0() { m_0 = 0x0; m_4 = 0x0; }
+};
+N_105e74d0 g_105e74d0;
+// END FUNCTION
+
 // FUNCTION: 0x1013e200 size=0xa
 struct C1013f8a0 { void * sub_1013f8a0(); };
 struct C1013f8b0 { void sub_1013f8b0(); };
