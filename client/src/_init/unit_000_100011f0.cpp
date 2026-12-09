@@ -4686,6 +4686,21 @@ template <> int ClientClassInit<DT_ItemGOHDiary::ignored>(DT_ItemGOHDiary::ignor
 int g_102e1564 = ClientClassInit((DT_ItemGOHDiary::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001a890 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001a8c0();
+class CLinkEntity_1001a8a0
+{
+public:
+	CLinkEntity_1001a8a0()
+	{
+		sub_100cde00()->vfunc0("item_g_bach_journal", "C_ItemGBachJournal", 2424, (void *(*)(void))sub_1001a8c0);
+	}
+};
+CLinkEntity_1001a8a0 g_CLinkEntity_1001a8a0;
+// END FUNCTION
+
 // FUNCTION: 0x1001aa10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dffc8;
