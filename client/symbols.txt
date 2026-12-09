@@ -11579,6 +11579,7 @@
 0x101b6e80 func   ?vfunc148@PropertyDialog@vgui2@@UAEHXZ vgui2::PropertyDialog::vfunc148
 0x101b6e90 func   ?vfunc101@PropertyDialog@vgui2@@UAEXXZ vgui2::PropertyDialog::vfunc101
 0x101b7040 func   ?vfunc78@PropertyDialog@vgui2@@UAEXH@Z vgui2::PropertyDialog::vfunc78
+0x101b70b0 func   ?vfunc92@PropertyDialog@vgui2@@UAEXH@Z vgui2::PropertyDialog::vfunc92
 0x101b70c0 func   ?vfunc155@PropertyDialog@vgui2@@UAEHXZ vgui2::PropertyDialog::vfunc155
 0x101b7100 func   ?vfunc108@PropertyDialog@vgui2@@UAEHXZ vgui2::PropertyDialog::vfunc108
 0x101b7130 func   ?sub_101b7130@CUnknown101b7130@@QAEHXZ CUnknown101b7130::sub_101b7130
