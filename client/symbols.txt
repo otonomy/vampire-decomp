@@ -16315,6 +16315,7 @@
 0x1025e97c data   ??_R3C_ItemGIdolElephant@@8 ??_R3C_ItemGIdolElephant@@8
 0x1025e98c data   ??_R4C_ItemGIdolElephant@@6BIClientThinkable@@@ ??_R4C_ItemGIdolElephant@@6BIClientThinkable@@@
 0x1025e9a0 data   ??_R4C_ItemGGarysCD@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGGarysCD@@6BC_BaseCombatWeapon@@@
+0x1025e9a0 data   ??_R4C_ItemGGarysCD@@6BIClientUnknown@@@ ??_R4C_ItemGGarysCD@@6BIClientUnknown@@@
 0x1025e9b4 data   ??_R4C_ItemGGarysCD@@6BIClientRenderable@@@ ??_R4C_ItemGGarysCD@@6BIClientRenderable@@@
 0x1025e9c8 data   ??_R4C_ItemGGarysCD@@6BIClientNetworkable@@@ ??_R4C_ItemGGarysCD@@6BIClientNetworkable@@@
 0x1025e9dc data   ??_R4C_ItemGGarysCD@@6BIClientCollideable@@@ ??_R4C_ItemGGarysCD@@6BIClientCollideable@@@
