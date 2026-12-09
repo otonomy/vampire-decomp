@@ -316,3 +316,14 @@ void *CViewRender::vfunc6(int i)
 	return 0;
 }
 // END FUNCTION
+
+// FUNCTION: 0x1019e220 size=0x5
+#include "CViewRender.h"
+namespace lifted {
+int sub_100aaf30();
+}
+void CViewRender::vfunc7()
+{
+    lifted::sub_100aaf30();
+}
+// END FUNCTION
