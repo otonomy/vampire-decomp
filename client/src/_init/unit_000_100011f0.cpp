@@ -1956,6 +1956,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Rifle_M37::ignored>(DT_WeaponRan
 int g_102e2404 = ClientClassInit((DT_WeaponRanged_Rifle_M37::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000e590 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000e5c0();
+class CLinkEntity_1000e5a0
+{
+public:
+	CLinkEntity_1000e5a0()
+	{
+		sub_100cde00()->vfunc0("item_w_mac_10", "C_WeaponRanged_Smg_Mac10", 2424, (void *(*)(void))sub_1000e5c0);
+	}
+};
+CLinkEntity_1000e5a0 g_CLinkEntity_1000e5a0;
+// END FUNCTION
+
 // FUNCTION: 0x1000e710 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6648;
