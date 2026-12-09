@@ -6166,6 +6166,7 @@
 0x100df6c0 func   ??1ConVar@@QAE@XZ ConVar::~ConVar
 0x100df6f0 func   ?sub_100df6f0@CUnk10245c80@@QAEXP6AXPAXH@Z@Z CUnk10245c80::sub_100df6f0
 0x100df710 func   ?vfunc1@ConVar@@UAEDXZ ConVar::vfunc1
+0x100df720 func   ?vfunc3@ConVar@@UAEXXZ ConVar::vfunc3
 0x100df730 func   ?vfunc7@ConVar@@UAEXPBD@Z ConVar::vfunc7
 0x100df7a0 func   ?vfunc11@ConVar@@UAEXPBD@Z ConVar::vfunc11
 0x100df850 func   ?vfunc10@ConVar@@UAE_NPAM@Z ConVar::vfunc10
