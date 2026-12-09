@@ -6506,6 +6506,21 @@ template <> int ClientClassInit<DT_ItemKLuckyStarMurderKey::ignored>(DT_ItemKLuc
 int g_102e3f30 = ClientClassInit((DT_ItemKLuckyStarMurderKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10022a90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10022ac0();
+class CLinkEntity_10022aa0
+{
+public:
+	CLinkEntity_10022aa0()
+	{
+		sub_100cde00()->vfunc0("item_k_leopold_int_key", "C_ItemKLeopoldIntKey", 2424, (void *(*)(void))sub_10022ac0);
+	}
+};
+CLinkEntity_10022aa0 g_CLinkEntity_10022aa0;
+// END FUNCTION
+
 // FUNCTION: 0x10022c10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5d14;
