@@ -5471,6 +5471,14 @@ public:
 CLinkEntity_1001dfa0 g_CLinkEntity_1001dfa0;
 // END FUNCTION
 
+// FUNCTION: 0x1001e060 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001e0b0();
+extern RecvTable g_102e1008;
+ClientClassReg g_102e3f00("CItemGWarrLedger2", (void *)sub_1001e0b0, 0, &g_102e1008);
+// END FUNCTION
+
 // FUNCTION: 0x1001e110 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1008;
