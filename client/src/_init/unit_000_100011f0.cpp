@@ -5491,6 +5491,21 @@ template <> int ClientClassInit<DT_ItemGWarrLedger2::ignored>(DT_ItemGWarrLedger
 int g_102e1004 = ClientClassInit((DT_ItemGWarrLedger2::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001e210 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001e240();
+class CLinkEntity_1001e220
+{
+public:
+	CLinkEntity_1001e220()
+	{
+		sub_100cde00()->vfunc0("item_g_mercurio_journal", "C_ItemGMercurioJournal", 2424, (void *(*)(void))sub_1001e240);
+	}
+};
+CLinkEntity_1001e220 g_CLinkEntity_1001e220;
+// END FUNCTION
+
 // FUNCTION: 0x1001e390 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e335c;
