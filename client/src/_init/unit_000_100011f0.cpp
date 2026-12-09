@@ -9391,6 +9391,14 @@ template <> int ClientClassInit<DT_LocalPlayerExclusive::ignored>(DT_LocalPlayer
 int g_1049e4f8 = ClientClassInit((DT_LocalPlayerExclusive::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100a4a20 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100a4a70();
+extern RecvTable g_1049fd54;
+ClientClassReg g_1049fdac("CBasePlayer", (void *)sub_100a4a70, 0, &g_1049fd54);
+// END FUNCTION
+
 // FUNCTION: 0x100ac790 size=0xa
 #include "ConVar.h"
 ConVar g_104a0f30("money", "1", 0);
