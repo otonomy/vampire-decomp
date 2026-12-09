@@ -92,6 +92,21 @@ extern RecvTable g_102de8e0;
 ClientClassReg g_102de8c0("CItemPhysicsHand", (void *)sub_100032d0, 0, &g_102de8e0);
 // END FUNCTION
 
+// FUNCTION: 0x10003510 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10003540();
+class CLinkEntity_10003520
+{
+public:
+	CLinkEntity_10003520()
+	{
+		sub_100cde00()->vfunc0("item_g_keyring", "C_ItemGKeyring", 2448, (void *(*)(void))sub_10003540);
+	}
+};
+CLinkEntity_10003520 g_CLinkEntity_10003520;
+// END FUNCTION
+
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
