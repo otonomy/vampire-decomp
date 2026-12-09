@@ -118603,7 +118603,7 @@ struct ItemV_1014fd00 {
 	ItemV_1014fd00 *sub_1014f6c0(int);
 	void sub_1014f800(int);
 	ItemV_1014fd00(int id) { sub_1014f6c0(id); }
-	~ItemV_1014fd00() {}
+	~ItemV_1014fd00();	// out of line (0x1014f6f0, ItemRec's): the static's destroy jumps to it
 };
 extern ItemV_1014fd00 **g_105e8570;
 struct OwnerV_1014fd00 {
