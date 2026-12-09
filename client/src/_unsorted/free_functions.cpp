@@ -103278,6 +103278,24 @@ void sub_1013cfe0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1013d030 size=0xa
+#define PCD_INITIALIZERS
+#include "CUtlSymbolTable.h"
+
+CUtlSymbolTable *g_105e74d8;	// CUtlSymbol::s_pSymbolTable (utlsymbol.cpp)
+
+class CCleanupUtlSymbolTable	// singleton to delete the table on exit from the module
+{
+public:
+	~CCleanupUtlSymbolTable()
+	{
+		delete g_105e74d8;
+		g_105e74d8 = 0;
+	}
+};
+static CCleanupUtlSymbolTable g_CleanupSymbolTable;
+// END FUNCTION
+
 // FUNCTION: 0x1013d090 size=0xb
 namespace lifted {
 extern int g_105e74d8;
