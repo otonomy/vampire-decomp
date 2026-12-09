@@ -8399,6 +8399,11 @@ ConVar g_102eec58("cl_ejectbrass", "1", 0);
 CTempEnts g_102eeca0;
 // END FUNCTION
 
+// FUNCTION: 0x1003db40 size=0xa
+#include "C_TEMuzzleFlash.h"
+C_TEMuzzleFlash g_103eae6c;
+// END FUNCTION
+
 // FUNCTION: 0x1003dbe0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eaea0;
