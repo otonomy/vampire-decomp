@@ -8126,6 +8126,14 @@ int g_102ed6c0 = ClientClassInit((DT_TEDynamicLight::ignored *)0);
 C_TEEnergySplash g_102ed7d0;
 // END FUNCTION
 
+// FUNCTION: 0x10036640 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10036690();
+extern RecvTable g_102ed6e4;
+ClientClassReg g_102ed800("CTEEnergySplash", 0, (void *)sub_10036690, &g_102ed6e4);
+// END FUNCTION
+
 // FUNCTION: 0x100366a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ed6e4;
