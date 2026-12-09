@@ -15360,6 +15360,7 @@
 0x10259b8c data   ??_R3C_WeaponRanged_Rifle_Remington@@8 ??_R3C_WeaponRanged_Rifle_Remington@@8
 0x10259b9c data   ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientThinkable@@@
 0x10259bb0 data   ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BC_BaseCombatWeapon@@@
+0x10259bb0 data   ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientUnknown@@@
 0x10259bc4 data   ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientRenderable@@@
 0x10259bd8 data   ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientNetworkable@@@
 0x10259bec data   ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientCollideable@@@
