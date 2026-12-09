@@ -14785,6 +14785,7 @@
 0x10256c90 data   ??_R3C_CameraAnimated@@8 ??_R3C_CameraAnimated@@8
 0x10256ca0 data   ??_R4C_CameraAnimated@@6BIClientThinkable@@@ ??_R4C_CameraAnimated@@6BIClientThinkable@@@
 0x10256cb4 data   ??_R4C_BaseHLPlayer@@6BC_BasePlayer@@@ ??_R4C_BaseHLPlayer@@6BC_BasePlayer@@@
+0x10256cb4 data   ??_R4C_BaseHLPlayer@@6BIClientUnknown@@@ ??_R4C_BaseHLPlayer@@6BIClientUnknown@@@
 0x10256cc8 data   ??_R4C_BaseHLPlayer@@6BIClientRenderable@@@ ??_R4C_BaseHLPlayer@@6BIClientRenderable@@@
 0x10256cdc data   ??_R4C_BaseHLPlayer@@6BIClientNetworkable@@@ ??_R4C_BaseHLPlayer@@6BIClientNetworkable@@@
 0x10256cf0 data   ??_R4C_BaseHLPlayer@@6BIClientCollideable@@@ ??_R4C_BaseHLPlayer@@6BIClientCollideable@@@
