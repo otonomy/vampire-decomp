@@ -2271,6 +2271,21 @@ template <> int ClientClassInit<DT_WeaponLockpick::ignored>(DT_WeaponLockpick::i
 int g_102e5d94 = ClientClassInit((DT_WeaponLockpick::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000fc10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000fc40();
+class CLinkEntity_1000fc20
+{
+public:
+	CLinkEntity_1000fc20()
+	{
+		sub_100cde00()->vfunc0("item_w_unarmed", "C_WeaponUnarmed", 2424, (void *(*)(void))sub_1000fc40);
+	}
+};
+CLinkEntity_1000fc20 g_CLinkEntity_1000fc20;
+// END FUNCTION
+
 // FUNCTION: 0x1000fd90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5048;
