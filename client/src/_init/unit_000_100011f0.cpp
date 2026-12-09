@@ -6801,6 +6801,14 @@ public:
 CLinkEntity_10023ea0 g_CLinkEntity_10023ea0;
 // END FUNCTION
 
+// FUNCTION: 0x10023f60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10023fb0();
+extern RecvTable g_102e0cbc;
+ClientClassReg g_102e71bc("CItemKCarsonApartmentKey", (void *)sub_10023fb0, 0, &g_102e0cbc);
+// END FUNCTION
+
 // FUNCTION: 0x10024010 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0cbc;
