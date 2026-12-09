@@ -5401,6 +5401,14 @@ public:
 CLinkEntity_1001daa0 g_CLinkEntity_1001daa0;
 // END FUNCTION
 
+// FUNCTION: 0x1001db60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001dbb0();
+extern RecvTable g_102e1bd4;
+ClientClassReg g_102e253c("CItemGWarrClipboard", (void *)sub_1001dbb0, 0, &g_102e1bd4);
+// END FUNCTION
+
 // FUNCTION: 0x1001dc10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1bd4;
