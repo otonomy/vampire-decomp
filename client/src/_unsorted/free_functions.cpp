@@ -143673,6 +143673,16 @@ void * CUnknown1017f850::sub_1017f850()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1017f860 size=0x5
+namespace lifted {
+int sub_101805e0();
+}
+int sub_1017f860()
+{
+    return lifted::sub_101805e0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017f870 size=0x9c
 #include "CVStatInfoList_t.h"
 struct CStatPageX {
