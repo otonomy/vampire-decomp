@@ -11675,6 +11675,16 @@ template <> int ClientClassInit<DT_Sprite::ignored>(DT_Sprite::ignored *);
 int g_105e5d58 = ClientClassInit((DT_Sprite::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10139c90 size=0x5
+int sub_10139cb0(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105e6998	// constructed by 0x100f2720
+{
+	G_105e6998() { ((C100f2720 *)this)->sub_100f2720(sub_10139cb0); }
+};
+G_105e6998 g_105e6998;
+// END FUNCTION
+
 // FUNCTION: 0x1013a3a0 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
