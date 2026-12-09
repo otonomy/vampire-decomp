@@ -17085,6 +17085,7 @@
 0x1026255c data   ??_R3C_TEImpact@@8 ??_R3C_TEImpact@@8
 0x1026256c data   ??_R4C_TEImpact@@6BIClientNetworkable@@@ ??_R4C_TEImpact@@6BIClientNetworkable@@@
 0x10262580 data   ??_R4C_TEInspectionFX@@6BC_TEParticleSystem@@@ ??_R4C_TEInspectionFX@@6BC_TEParticleSystem@@@
+0x10262580 data   ??_R4C_TEInspectionFX@@6BIClientUnknown@@@ ??_R4C_TEInspectionFX@@6BIClientUnknown@@@
 0x10262594 data   ??_R1A@?0A@A@C_TEInspectionFX@@8 ??_R1A@?0A@A@C_TEInspectionFX@@8
 0x102625ac data   ??_R2C_TEInspectionFX@@8 ??_R2C_TEInspectionFX@@8
 0x102625c8 data   ??_R3C_TEInspectionFX@@8 ??_R3C_TEInspectionFX@@8
