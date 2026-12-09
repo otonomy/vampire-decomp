@@ -9281,6 +9281,14 @@ struct E_1008b4f0	// an empty inline constructor
 E_1008b4f0 g_init_1008b4f0;
 // END FUNCTION
 
+// FUNCTION: 0x1008b510 size=0x5
+struct E_1008b510	// an empty inline constructor
+{
+	E_1008b510() {}
+};
+E_1008b510 g_init_1008b510;
+// END FUNCTION
+
 // FUNCTION: 0x1008e7f0 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
