@@ -1,4 +1,7 @@
 #pragma once
+#ifdef PCD_INITIALIZERS
+#include "utlvector.h"
+#endif
 class IPhysicsCollisionEvent { public: virtual void vfunc0()=0; virtual void vfunc1(struct CCollisionImpact *)=0; virtual void vfunc2()=0; virtual void vfunc3()=0; virtual void vfunc4()=0; virtual void vfunc5(struct IObjA *, struct IObjA *)=0; virtual void vfunc6(int, int)=0; virtual void vfunc7()=0; virtual void vfunc8()=0; virtual void vfunc9(int, int)=0; };
 class IPhysicsCollisionSolver { public: virtual void s0()=0; virtual void s1()=0; virtual void s2()=0; virtual void s3()=0; virtual void s4()=0; };
 struct CCollisionEventData {
