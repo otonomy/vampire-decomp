@@ -17806,6 +17806,7 @@
 0x1026584c data   ??_R1A@?0A@A@C_BreakableSurface@@8 ??_R1A@?0A@A@C_BreakableSurface@@8
 0x10265864 data   ??_R2C_BreakableSurface@@8 ??_R2C_BreakableSurface@@8
 0x10265890 data   ??_R3C_BreakableSurface@@8 ??_R3C_BreakableSurface@@8
+0x102658a0 data   ??_R4C_BreakableSurface@@6B@ ??_R4C_BreakableSurface@@6B@
 0x102658a0 data   ??_R4C_BreakableSurface@@6BIBrushRenderer@@@ ??_R4C_BreakableSurface@@6BIBrushRenderer@@@
 0x102658b4 data   ??_R1A@?0A@A@CEntityMaterialProxy@@8 ??_R1A@?0A@A@CEntityMaterialProxy@@8
 0x102658cc data   ??_R1A@?0A@A@CBreakableSurfaceProxy@@8 ??_R1A@?0A@A@CBreakableSurfaceProxy@@8
