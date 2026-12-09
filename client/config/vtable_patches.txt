@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy bc3ad1b52d03; do not edit by hand
+# written by pcdecomp standalone from copy 67e480b0ceaa; do not edit by hand
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 2 ?sub_1009d400@@YAHXZ ?sub_100011e0@@YAHXZ
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 5 ?OnDataChanged@C_BaseEntity@@UAEXH@Z ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 ??_7C_BaseCineCamera@@6BIClientRenderable@@@ 3 ?ShouldDraw@C_BaseEntity@@UAE_NXZ ?sub_100018f0@@YADXZ
@@ -4361,5 +4361,19 @@
 ??_7ComboBox@vgui2@@6B@ 183 ?vfunc182@ComboBox@vgui2@@UAEXXZ ?vfunc183@ComboBox@vgui2@@UAEHXZ
 ??_7ComboBox@vgui2@@6B@ 184 ?vfunc183@ComboBox@vgui2@@UAEHXZ ?vfunc184@ComboBox@vgui2@@UAEXXZ
 ??_7ComboBox@vgui2@@6B@ 185 ?vfunc184@ComboBox@vgui2@@UAEXXZ ??_R4PropertySheet@vgui2@@6B@
+??_7CDirtySpatialPartitionEntityList@@6BCAutoGameSystem@@@ 8 ??_GCDirtySpatialPartitionEntityList@@UAEPAXI@Z ?vfunc8@CDirtySpatialPartitionEntityList@@UAEPAVCAutoGameSystem@@I@Z
+??_7C_SoundscapeSystem@@6B@ 8 ??_GC_SoundscapeSystem@@UAEPAXI@Z ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z
+??_7C_SoundscapeSystem@@6B@ 9 ?vfunc7@C_SoundscapeSystem@@UAEXH@Z ?vfunc9@C_SoundscapeSystem@@UAEXXZ
+??_7CBulletWhizTimer@@6B@ 8 ??_GCBulletWhizTimer@@UAEPAXI@Z ?vfunc8@CBulletWhizTimer@@QAEPAV1@I@Z
 ??_7CGameStringPool@@6B@ 8 ??_GCGameStringPool@@UAEPAXI@Z ?vfunc8@CGameStringPool@@QAEPAV1@I@Z
-??_7CPhysicsGameTrace@@6B@ 0 ?vfunc2@CPhysicsGameTrace@@UAE_NH@Z ?sub_10120530@@YGXHHH@Z
+??_7CPhysicsSystem@@6B@ 0 ?vfunc0@CAutoGameSystem@@UAE_NXZ ?sub_101190e0@@YA_NXZ
+??_7CPhysicsSystem@@6B@ 5 ?vfunc5@CAutoGameSystem@@UAEXXZ ?sub_10119140@CPhysicsSystem@@QAEXXZ
+??_7CPhysicsSystem@@6B@ 6 ?vfunc6@CAutoGameSystem@@UAEXXZ ?sub_10119190@@YAXXZ
+??_7CPhysicsSystem@@6B@ 7 ?sub_10044620@@YGXH@Z ?vfunc7@CPhysicsSystem@@UAEXH@Z
+??_7CPhysicsSystem@@6B@ 8 ??_GCPhysicsSystem@@UAEPAXI@Z ?vfunc8@CPhysicsSystem@@UAEPAVCAutoGameSystem@@I@Z
+??_7CPhysicsSystem@@6B@ 9 ?vfunc7@CPhysicsSystem@@UAEXH@Z ??_R4CCollisionEvent@@6BIPhysicsCollisionSolver@@@
+??_7CDataObjectAccessSystem@@6B@ 8 ??_GCDataObjectAccessSystem@@UAEPAXI@Z ?vfunc8@CDataObjectAccessSystem@@UAEPAVCAutoGameSystem@@I@Z
+??_7CSoundControllerImp@@6BCAutoGameSystem@@@ 8 ??_GCSoundControllerImp@@UAEPAXI@Z ?sub_10134fa0@CAutoGameSystem@@QAEPAXI@Z
+??_7CViewportClientSystem@@6B@ 8 ??_GCViewportClientSystem@@UAEPAXI@Z ?vfunc8@CViewportClientSystem@@QAEPAV1@I@Z
+??_7CViewRender@@6B@ 44 ?vfunc10@CViewRender@@UAEHPAVC_BaseEntity@@@Z ?sub_1018e9b0@CViewRender@@QAEPAV1@I@Z
+??_7CViewRender@@6B@ 45 ?vfunc15@CViewRender@@UAEXABVVector@@@Z ?vfunc45@CViewRender@@UAEMXZ

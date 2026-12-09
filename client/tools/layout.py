@@ -727,13 +727,20 @@ class Layout:
         return out
 
     def _vtables_of(self, obj: _Obj, plan: list[tuple[Section, Symbol]]) -> list[tuple[Symbol, int]]:
-        """(symbol, address) of each vtable the object is the first to emit, and the code its slots run planned."""
+        """(symbol, address) of each vtable the object is the first to emit, and the code its slots run planned. A
+        vtable without an address that no planned code names is left out: the game has no such vtable, it belongs to a
+        helper class a block's source defines only to make the compiler emit something of a base (its constructor,
+        the only code naming the vtable, is placed nowhere either)."""
         out = []
+        named = {t.name for section, _ in plan for r in section.relocations
+                 if (t := obj.symbols.get(r.symbol_index)) is not None}
         for sym in obj.coff.symbols:
             if not (sym.is_defined and sym.name.startswith("??_7")) or sym.name in self._vtables:
                 continue
-            self._vtables.add(sym.name)
             addr = self.address_of(sym.name)
+            if addr is None and sym.name not in named:
+                continue  # another object may still emit it where planned code names it
+            self._vtables.add(sym.name)
             if addr is None:
                 self._problem(f"{obj.name}: the vtable {sym.name} has no address (config/addresses.txt)")
                 continue
