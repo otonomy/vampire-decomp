@@ -7311,6 +7311,21 @@ template <> int ClientClassInit<DT_ItemKHitmanJiKey::ignored>(DT_ItemKHitmanJiKe
 int g_102e3fb4 = ClientClassInit((DT_ItemKHitmanJiKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10026410 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10026440();
+class CLinkEntity_10026420
+{
+public:
+	CLinkEntity_10026420()
+	{
+		sub_100cde00()->vfunc0("item_k_hannahs_safe_key", "C_ItemKHannahsSafeKey", 2424, (void *(*)(void))sub_10026440);
+	}
+};
+CLinkEntity_10026420 g_CLinkEntity_10026420;
+// END FUNCTION
+
 // FUNCTION: 0x10026590 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1b88;
