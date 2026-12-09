@@ -8404,6 +8404,14 @@ CTempEnts g_102eeca0;
 C_TEMuzzleFlash g_103eae6c;
 // END FUNCTION
 
+// FUNCTION: 0x1003db80 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003dbd0();
+extern RecvTable g_103eaea0;
+ClientClassReg g_103eae50("CTEMuzzleFlash", 0, (void *)sub_1003dbd0, &g_103eaea0);
+// END FUNCTION
+
 // FUNCTION: 0x1003dbe0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eaea0;
