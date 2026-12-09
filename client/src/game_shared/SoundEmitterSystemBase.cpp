@@ -777,11 +777,10 @@ int SndEmitter_1012e580::sub_1012e580(CUtlVector<SndE_1012e580> *pVec, int filte
 #include "CSoundEmitterSystemBase.h"
 #include "CUnknown1024b370.h"
 #include "engineclient.h"
-// the warned-sounds table: CUnknown1024b370 with the destructor its static needs (like CSESTable1b0200 in this unit)
+// the warned-sounds table (the symbol table destroys itself)
 struct CSoundWarnTable : public CUnknown1024b370
 {
 	CSoundWarnTable(int arg, int count, char flag) : CUnknown1024b370(arg, count, flag) {}
-	~CSoundWarnTable() { sub_1013d330(); }
 };
 __declspec(dllimport) void DevMsg(const char *pMsg, ...);
 __declspec(dllimport) char *Q_strncpy(char *pDest, const char *pSrc, int nSize);

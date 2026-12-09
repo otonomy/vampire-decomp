@@ -24,7 +24,6 @@ struct CPanelDict
 	// sub_10110f90 / sub_101111f0
 	CPanelDict(typename Tree_t::LessFunc_t lessfunc, bool caseInsensitive = true, int growSize = 0, int initSize = 0)
 		: m_Elements(growSize, initSize, lessfunc), m_SymbolTable(growSize, initSize, caseInsensitive) {}
-	~CPanelDict() { m_SymbolTable.sub_1013d330(); }
 
 	T &operator[](unsigned short i) { return m_Elements.Element(i).m_Data; }
 	static unsigned short InvalidIndex() { return CUtlRBTree<Elem_t, unsigned short>::InvalidIndex(); }
