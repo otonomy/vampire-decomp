@@ -8595,6 +8595,17 @@ template <> int ClientClassInit<DT_TESmoke::ignored>(DT_TESmoke::ignored *);
 int g_103eb3a0 = ClientClassInit((DT_TESmoke::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003f1f0 size=0xa
+struct C1003f100 { void * sub_1003f100(); };
+struct C1003f140 { void sub_1003f140(); };
+struct G_103eb3b8	// constructed by 0x1003f100, destroyed by 0x1003f140
+{
+	G_103eb3b8() { ((C1003f100 *)this)->sub_1003f100(); }
+	~G_103eb3b8() { ((C1003f140 *)this)->sub_1003f140(); }
+};
+G_103eb3b8 g_103eb3b8;
+// END FUNCTION
+
 // FUNCTION: 0x1003f230 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
