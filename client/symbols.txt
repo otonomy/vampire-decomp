@@ -10131,6 +10131,7 @@
 0x101721c0 func   ?vfunc2@CTextImage2@@UAEHPAH0@Z CTextImage2::vfunc2
 0x10172230 func   ?vfunc0@CTextImage2@@UAEXXZ CTextImage2::vfunc0
 0x10172250 func   ?vfunc1@CTextImage2@@UAEHHH@Z CTextImage2::vfunc1
+0x101722c0 func   ?vfunc3@CTextImage2@@UAEXUColor4b@@@Z CTextImage2::vfunc3
 0x101722c0 func   ?vfunc3@CTextImage2@@UAEXXZ CTextImage2::vfunc3
 0x101722d0 func   ??_GCTextImage2@@UAEPAXI@Z ??_GCTextImage2@@UAEPAXI@Z
 0x10172320 func   ?sub_10172320@ScoreVt_10172320@@QAEHH@Z ScoreVt_10172320::sub_10172320
