@@ -15243,6 +15243,7 @@
 0x10259200 data   ??_R3C_WeaponMelee_ZombieFists@@8 ??_R3C_WeaponMelee_ZombieFists@@8
 0x10259210 data   ??_R4C_WeaponMelee_ZombieFists@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_ZombieFists@@6BIClientThinkable@@@
 0x10259224 data   ??_R4C_WeaponRanged_MingXiao_Spit@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_MingXiao_Spit@@6BC_BaseCombatWeapon@@@
+0x10259224 data   ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientUnknown@@@
 0x10259238 data   ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientRenderable@@@
 0x1025924c data   ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientNetworkable@@@
 0x10259260 data   ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientCollideable@@@
