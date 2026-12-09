@@ -16522,6 +16522,7 @@
 0x1025fa60 data   ??_R3C_ItemKLeopoldIntKey@@8 ??_R3C_ItemKLeopoldIntKey@@8
 0x1025fa70 data   ??_R4C_ItemKLeopoldIntKey@@6BIClientThinkable@@@ ??_R4C_ItemKLeopoldIntKey@@6BIClientThinkable@@@
 0x1025fa84 data   ??_R4C_ItemKMuseumBasementKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKMuseumBasementKey@@6BC_BaseCombatWeapon@@@
+0x1025fa84 data   ??_R4C_ItemKMuseumBasementKey@@6BIClientUnknown@@@ ??_R4C_ItemKMuseumBasementKey@@6BIClientUnknown@@@
 0x1025fa98 data   ??_R4C_ItemKMuseumBasementKey@@6BIClientRenderable@@@ ??_R4C_ItemKMuseumBasementKey@@6BIClientRenderable@@@
 0x1025faac data   ??_R4C_ItemKMuseumBasementKey@@6BIClientNetworkable@@@ ??_R4C_ItemKMuseumBasementKey@@6BIClientNetworkable@@@
 0x1025fac0 data   ??_R4C_ItemKMuseumBasementKey@@6BIClientCollideable@@@ ??_R4C_ItemKMuseumBasementKey@@6BIClientCollideable@@@
