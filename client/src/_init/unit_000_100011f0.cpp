@@ -69,6 +69,21 @@ template <> int ClientClassInit<DT_HL2Local::ignored>(DT_HL2Local::ignored *);
 int g_102de83c = ClientClassInit((DT_HL2Local::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10002f80 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10002fb0();
+class CLinkEntity_10002f90
+{
+public:
+	CLinkEntity_10002f90()
+	{
+		sub_100cde00()->vfunc0("item_s_physicshand", "C_ItemPhysicsHand", 2440, (void *(*)(void))sub_10002fb0);
+	}
+};
+CLinkEntity_10002f90 g_CLinkEntity_10002f90;
+// END FUNCTION
+
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
