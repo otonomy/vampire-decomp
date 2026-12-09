@@ -7901,6 +7901,14 @@ int g_102ec2d4 = ClientClassInit((DT_TEBeamRingPoint::ignored *)0);
 C_TEBeamSpline g_102ec388;
 // END FUNCTION
 
+// FUNCTION: 0x10034020 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10034070();
+extern RecvTable g_102ec460;
+ClientClassReg g_102ec36c("CTEBeamSpline", 0, (void *)sub_10034070, &g_102ec460);
+// END FUNCTION
+
 // FUNCTION: 0x10034080 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ec460;
