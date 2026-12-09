@@ -157439,6 +157439,16 @@ struct CUnknown101a8c70 { void *p; void sub_101a8c70(); };
 void CUnknown101a8c70::sub_101a8c70() { free(p); }
 // END FUNCTION
 
+// FUNCTION: 0x101a8c80 size=0x5
+namespace lifted {
+int sub_101a8c90();
+}
+int sub_101a8c80()
+{
+    return lifted::sub_101a8c90();
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a8c90 size=0x1
 void sub_101a8c90()
 {
