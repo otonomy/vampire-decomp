@@ -6051,6 +6051,21 @@ template <> int ClientClassInit<DT_ItemGVVPhoto::ignored>(DT_ItemGVVPhoto::ignor
 int g_102e3b04 = ClientClassInit((DT_ItemGVVPhoto::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10020a10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10020a40();
+class CLinkEntity_10020a20
+{
+public:
+	CLinkEntity_10020a20()
+	{
+		sub_100cde00()->vfunc0("item_g_sewerbook_1", "C_ItemGSewerBook1", 2424, (void *(*)(void))sub_10020a40);
+	}
+};
+CLinkEntity_10020a20 g_CLinkEntity_10020a20;
+// END FUNCTION
+
 // FUNCTION: 0x10020b90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5bd0;
