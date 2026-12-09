@@ -5681,6 +5681,14 @@ public:
 CLinkEntity_1001eea0 g_CLinkEntity_1001eea0;
 // END FUNCTION
 
+// FUNCTION: 0x1001ef60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001efb0();
+extern RecvTable g_102e1e90;
+ClientClassReg g_102e4978("CItemGIdolDragon", (void *)sub_1001efb0, 0, &g_102e1e90);
+// END FUNCTION
+
 // FUNCTION: 0x1001f010 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1e90;
