@@ -8680,6 +8680,11 @@ template <> int ClientClassInit<DT_TETracer::ignored>(DT_TETracer::ignored *);
 int g_103ec3e4 = ClientClassInit((DT_TETracer::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10040ea0 size=0xa
+#include "C_TEUserTracer.h"
+C_TEUserTracer g_103ec448;
+// END FUNCTION
+
 // FUNCTION: 0x10040f40 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec484;
