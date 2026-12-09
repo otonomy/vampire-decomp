@@ -24419,6 +24419,12 @@ void * CUnknown100456d0::sub_100456d0(int a0, int a1, int a2, int a3, int a4, in
 }
 // END FUNCTION
 
+// FUNCTION: 0x10045d20 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+PrecacheEffectSparks::ClientEffectRegister g_103ecd58;
+// END FUNCTION
+
 // FUNCTION: 0x10045d60 size=0x14a
 #include "Ray_t.h"
 #include "CGameTrace.h"
