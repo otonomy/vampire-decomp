@@ -15234,6 +15234,7 @@
 0x10259144 data   ??_R3C_WeaponMelee_MingXiaoTentacle@@8 ??_R3C_WeaponMelee_MingXiaoTentacle@@8
 0x10259154 data   ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientThinkable@@@
 0x10259168 data   ??_R4C_WeaponMelee_ZombieFists@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_ZombieFists@@6BC_BaseCombatWeapon@@@
+0x10259168 data   ??_R4C_WeaponMelee_ZombieFists@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_ZombieFists@@6BIClientUnknown@@@
 0x1025917c data   ??_R4C_WeaponMelee_ZombieFists@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_ZombieFists@@6BIClientRenderable@@@
 0x10259190 data   ??_R4C_WeaponMelee_ZombieFists@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_ZombieFists@@6BIClientNetworkable@@@
 0x102591a4 data   ??_R4C_WeaponMelee_ZombieFists@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_ZombieFists@@6BIClientCollideable@@@
