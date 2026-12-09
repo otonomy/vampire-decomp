@@ -4581,6 +4581,21 @@ template <> int ClientClassInit<DT_ItemGLarryBriefcase::ignored>(DT_ItemGLarryBr
 int g_102e591c = ClientClassInit((DT_ItemGLarryBriefcase::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001a110 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001a140();
+class CLinkEntity_1001a120
+{
+public:
+	CLinkEntity_1001a120()
+	{
+		sub_100cde00()->vfunc0("item_g_HorrorTape_1", "C_ItemGHorrorTape_1", 2424, (void *(*)(void))sub_1001a140);
+	}
+};
+CLinkEntity_1001a120 g_CLinkEntity_1001a120;
+// END FUNCTION
+
 // FUNCTION: 0x1001a290 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e140c;
