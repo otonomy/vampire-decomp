@@ -3791,6 +3791,14 @@ public:
 CLinkEntity_100167a0 g_CLinkEntity_100167a0;
 // END FUNCTION
 
+// FUNCTION: 0x10016860 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100168b0();
+extern RecvTable g_102e1a18;
+ClientClassReg g_102e4994("CWeaponThrown_Chang_Energy_Ball", (void *)sub_100168b0, 0, &g_102e1a18);
+// END FUNCTION
+
 // FUNCTION: 0x10016910 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1a18;
