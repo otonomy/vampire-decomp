@@ -146881,6 +146881,49 @@ void CHotkeyWindow::sub_10183e90()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10184260 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPanel_102d1e50;
+typedef void (CPanel_102d1e50::*MessageFunc_102d1e50)(void);
+extern char g_102d0b5c[];
+extern char g_102d1f48[];
+extern char g_102d1f68[];
+class CPanel_102d1e50 { public: int m_0; };
+class CDerived0_102d1e50 : public CPanel_102d1e50 { public: void sub_10183b60(); void sub_10183b90(); void sub_10184540(); };
+struct MessageMapTail_102d1e50	// MessageMapItem_t from func on
+{
+	MessageFunc_102d1e50 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMapItem_102d1e50
+{
+	const char *name;
+	int id;
+	MessageFunc_102d1e50 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMap_102d1e50
+{
+	MessageMapTail_102d1e50 first;
+	MessageMapItem_102d1e50 rest[2];
+};
+MessageMap_102d1e50 g_102d1e50 = { { (MessageFunc_102d1e50)&CDerived0_102d1e50::sub_10184540, 1, 1, g_102d0b5c }, { { g_102d1f48, 0, (MessageFunc_102d1e50)&CDerived0_102d1e50::sub_10183b60, 0 }, { g_102d1f68, 0, (MessageFunc_102d1e50)&CDerived0_102d1e50::sub_10183b90, 0 } } };
+// END FUNCTION
+
 // FUNCTION: 0x10184360 size=0x70
 #include "CHud.h"
 #include "VHotkeysUI.h"
