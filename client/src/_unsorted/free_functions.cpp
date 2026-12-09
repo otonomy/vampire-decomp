@@ -152531,6 +152531,12 @@ bool sub_10192d00(C_BaseEntity *ent, int index, Vector *out)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10196250 size=0xa
+#define PCD_INITIALIZERS
+#include "CViewEffects.h"
+static CViewEffects g_10618750;
+// END FUNCTION
+
 // FUNCTION: 0x101979e0 size=0x35
 #include <string.h>
 struct IntVec {
