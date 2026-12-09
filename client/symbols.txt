@@ -15721,6 +15721,7 @@
 0x1025b8ec data   ??_R3C_BlueBloodPack@@8 ??_R3C_BlueBloodPack@@8
 0x1025b8fc data   ??_R4C_BlueBloodPack@@6BIClientThinkable@@@ ??_R4C_BlueBloodPack@@6BIClientThinkable@@@
 0x1025b910 data   ??_R4C_ElderVitaePack@@6BC_BaseCombatWeapon@@@ ??_R4C_ElderVitaePack@@6BC_BaseCombatWeapon@@@
+0x1025b910 data   ??_R4C_ElderVitaePack@@6BIClientUnknown@@@ ??_R4C_ElderVitaePack@@6BIClientUnknown@@@
 0x1025b924 data   ??_R4C_ElderVitaePack@@6BIClientRenderable@@@ ??_R4C_ElderVitaePack@@6BIClientRenderable@@@
 0x1025b938 data   ??_R4C_ElderVitaePack@@6BIClientNetworkable@@@ ??_R4C_ElderVitaePack@@6BIClientNetworkable@@@
 0x1025b94c data   ??_R4C_ElderVitaePack@@6BIClientCollideable@@@ ??_R4C_ElderVitaePack@@6BIClientCollideable@@@
