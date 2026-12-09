@@ -15612,6 +15612,7 @@
 0x1025b01c data   ??_R3C_OccultPresence@@8 ??_R3C_OccultPresence@@8
 0x1025b02c data   ??_R4C_OccultPresence@@6BIClientThinkable@@@ ??_R4C_OccultPresence@@6BIClientThinkable@@@
 0x1025b040 data   ??_R4C_OccultObfuscate@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultObfuscate@@6BC_BaseCombatWeapon@@@
+0x1025b040 data   ??_R4C_OccultObfuscate@@6BIClientUnknown@@@ ??_R4C_OccultObfuscate@@6BIClientUnknown@@@
 0x1025b054 data   ??_R4C_OccultObfuscate@@6BIClientRenderable@@@ ??_R4C_OccultObfuscate@@6BIClientRenderable@@@
 0x1025b068 data   ??_R4C_OccultObfuscate@@6BIClientNetworkable@@@ ??_R4C_OccultObfuscate@@6BIClientNetworkable@@@
 0x1025b07c data   ??_R4C_OccultObfuscate@@6BIClientCollideable@@@ ??_R4C_OccultObfuscate@@6BIClientCollideable@@@
