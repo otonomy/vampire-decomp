@@ -16126,6 +16126,7 @@
 0x1025da10 data   ??_R3C_ItemGBrotherhoodFlyer@@8 ??_R3C_ItemGBrotherhoodFlyer@@8
 0x1025da20 data   ??_R4C_ItemGBrotherhoodFlyer@@6BIClientThinkable@@@ ??_R4C_ItemGBrotherhoodFlyer@@6BIClientThinkable@@@
 0x1025da34 data   ??_R4C_ItemGMilligansBuisnesscard@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGMilligansBuisnesscard@@6BC_BaseCombatWeapon@@@
+0x1025da34 data   ??_R4C_ItemGMilligansBuisnesscard@@6BIClientUnknown@@@ ??_R4C_ItemGMilligansBuisnesscard@@6BIClientUnknown@@@
 0x1025da48 data   ??_R4C_ItemGMilligansBuisnesscard@@6BIClientRenderable@@@ ??_R4C_ItemGMilligansBuisnesscard@@6BIClientRenderable@@@
 0x1025da5c data   ??_R4C_ItemGMilligansBuisnesscard@@6BIClientNetworkable@@@ ??_R4C_ItemGMilligansBuisnesscard@@6BIClientNetworkable@@@
 0x1025da70 data   ??_R4C_ItemGMilligansBuisnesscard@@6BIClientCollideable@@@ ??_R4C_ItemGMilligansBuisnesscard@@6BIClientCollideable@@@
