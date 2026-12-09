@@ -6086,6 +6086,21 @@ template <> int ClientClassInit<DT_ItemGSewerBook1::ignored>(DT_ItemGSewerBook1:
 int g_102e5bcc = ClientClassInit((DT_ItemGSewerBook1::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10020c90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10020cc0();
+class CLinkEntity_10020ca0
+{
+public:
+	CLinkEntity_10020ca0()
+	{
+		sub_100cde00()->vfunc0("item_k_gallery_noir_key", "C_ItemKGalleryNoirKey", 2424, (void *(*)(void))sub_10020cc0);
+	}
+};
+CLinkEntity_10020ca0 g_CLinkEntity_10020ca0;
+// END FUNCTION
+
 // FUNCTION: 0x10020e10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5618;
