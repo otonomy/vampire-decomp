@@ -17828,6 +17828,7 @@
 0x102659f4 data   ??_R3C_Func_Dust@@8 ??_R3C_Func_Dust@@8
 0x10265a04 data   ??_R4C_Func_Dust@@6BIClientThinkable@@@ ??_R4C_Func_Dust@@6BIClientThinkable@@@
 0x10265a18 data   ??_R4C_TEDust@@6BC_TEParticleSystem@@@ ??_R4C_TEDust@@6BC_TEParticleSystem@@@
+0x10265a18 data   ??_R4C_TEDust@@6BIClientUnknown@@@ ??_R4C_TEDust@@6BIClientUnknown@@@
 0x10265a2c data   ??_R1A@?0A@A@C_TEDust@@8 ??_R1A@?0A@A@C_TEDust@@8
 0x10265a44 data   ??_R2C_TEDust@@8 ??_R2C_TEDust@@8
 0x10265a60 data   ??_R3C_TEDust@@8 ??_R3C_TEDust@@8
