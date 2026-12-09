@@ -18436,6 +18436,7 @@
 0x102686bc data   ??_R3CDefaultClientRenderable@@8 ??_R3CDefaultClientRenderable@@8
 0x102686cc data   ??_R4CDefaultClientRenderable@@6BIClientRenderable@@@ ??_R4CDefaultClientRenderable@@6BIClientRenderable@@@
 0x102686e0 data   ??_R4CParticleEffectBinding@@6BCDefaultClientRenderable@@@ ??_R4CParticleEffectBinding@@6BCDefaultClientRenderable@@@
+0x102686e0 data   ??_R4CParticleEffectBinding@@6BIClientUnknown@@@ ??_R4CParticleEffectBinding@@6BIClientUnknown@@@
 0x102686f4 data   ??_R1A@?0A@A@CParticleEffectBinding@@8 ??_R1A@?0A@A@CParticleEffectBinding@@8
 0x1026870c data   ??_R2CParticleEffectBinding@@8 ??_R2CParticleEffectBinding@@8
 0x10268724 data   ??_R3CParticleEffectBinding@@8 ??_R3CParticleEffectBinding@@8
