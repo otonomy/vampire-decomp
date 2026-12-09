@@ -15495,6 +15495,7 @@
 0x1025a690 data   ??_R3C_ResearchBook_MG_SEC@@8 ??_R3C_ResearchBook_MG_SEC@@8
 0x1025a6a0 data   ??_R4C_ResearchBook_MG_SEC@@6BIClientThinkable@@@ ??_R4C_ResearchBook_MG_SEC@@6BIClientThinkable@@@
 0x1025a6b4 data   ??_R4C_ResearchBook_MG_FIN@@6BC_BaseCombatWeapon@@@ ??_R4C_ResearchBook_MG_FIN@@6BC_BaseCombatWeapon@@@
+0x1025a6b4 data   ??_R4C_ResearchBook_MG_FIN@@6BIClientUnknown@@@ ??_R4C_ResearchBook_MG_FIN@@6BIClientUnknown@@@
 0x1025a6c8 data   ??_R4C_ResearchBook_MG_FIN@@6BIClientRenderable@@@ ??_R4C_ResearchBook_MG_FIN@@6BIClientRenderable@@@
 0x1025a6dc data   ??_R4C_ResearchBook_MG_FIN@@6BIClientNetworkable@@@ ??_R4C_ResearchBook_MG_FIN@@6BIClientNetworkable@@@
 0x1025a6f0 data   ??_R4C_ResearchBook_MG_FIN@@6BIClientCollideable@@@ ??_R4C_ResearchBook_MG_FIN@@6BIClientCollideable@@@
