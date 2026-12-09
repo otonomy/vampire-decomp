@@ -5597,6 +5597,7 @@
 0x100ca010 func   ?sub_100ca010@@YAXH@Z sub_100ca010
 0x100ca020 func   ?sub_100ca020@@YAXHH@Z sub_100ca020
 0x100ca040 func   ?sub_100ca040@@YAXH@Z sub_100ca040
+0x100ca050 func   ?Create@?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@UAEPAXPBDPAX11@Z CPanelFactory<CVGuiScreenPanel,VGuiScreenInitData_t>::Create
 0x100ca050 func   ?sub_100ca050@FactoryView@@QAEPAXHHHH@Z FactoryView::sub_100ca050
 0x100ca0b0 func   ?Grow@?$CUtlMemory@V?$CHandle@VC_VGuiScreen@@@@@@QAEXH@Z CUtlMemory<CHandle<C_VGuiScreen> >::Grow
 0x100ca0b0 func   ?sub_100ca0b0@UtlMem@@QAEXH@Z UtlMem::sub_100ca0b0
