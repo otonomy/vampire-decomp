@@ -16877,6 +16877,7 @@
 0x102616d4 data   ??_R3C_SmokeStack@@8 ??_R3C_SmokeStack@@8
 0x102616e4 data   ??_R4C_SmokeStack@@6BIPrototypeAppEffect@@@ ??_R4C_SmokeStack@@6BIPrototypeAppEffect@@@
 0x102616f8 data   ??_R4C_SteamJet@@6BC_BaseParticleEntity@@@ ??_R4C_SteamJet@@6BC_BaseParticleEntity@@@
+0x102616f8 data   ??_R4C_SteamJet@@6BIClientUnknown@@@ ??_R4C_SteamJet@@6BIClientUnknown@@@
 0x1026170c data   ??_R4C_SteamJet@@6BIClientRenderable@@@ ??_R4C_SteamJet@@6BIClientRenderable@@@
 0x10261720 data   ??_R4C_SteamJet@@6BIClientNetworkable@@@ ??_R4C_SteamJet@@6BIClientNetworkable@@@
 0x10261734 data   ??_R4C_SteamJet@@6BIClientCollideable@@@ ??_R4C_SteamJet@@6BIClientCollideable@@@
