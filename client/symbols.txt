@@ -17874,6 +17874,7 @@
 0x10265d68 data   ??_R3CHudEntityElement@@8 ??_R3CHudEntityElement@@8
 0x10265d78 data   ??_R4CHudEntityElement@@6B@ ??_R4CHudEntityElement@@6B@
 0x10265d8c data   ??_R4C_HudEntity@@6BC_BaseEntity@@@ ??_R4C_HudEntity@@6BC_BaseEntity@@@
+0x10265d8c data   ??_R4C_HudEntity@@6BIClientUnknown@@@ ??_R4C_HudEntity@@6BIClientUnknown@@@
 0x10265da0 data   ??_R4C_HudEntity@@6BIClientRenderable@@@ ??_R4C_HudEntity@@6BIClientRenderable@@@
 0x10265db4 data   ??_R4C_HudEntity@@6BIClientNetworkable@@@ ??_R4C_HudEntity@@6BIClientNetworkable@@@
 0x10265dc8 data   ??_R4C_HudEntity@@6BIClientCollideable@@@ ??_R4C_HudEntity@@6BIClientCollideable@@@
