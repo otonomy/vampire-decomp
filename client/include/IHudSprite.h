@@ -56,4 +56,5 @@ public:
 	int vfunc17(int);	// as in C_BaseEntity (transplant)
 public:
 	virtual int vfunc15(int, int, int, int);
+	virtual int vfunc16();
 };
