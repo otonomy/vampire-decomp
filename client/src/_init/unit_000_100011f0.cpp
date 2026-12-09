@@ -4301,6 +4301,21 @@ template <> int ClientClassInit<DT_ItemGWatchFancy::ignored>(DT_ItemGWatchFancy:
 int g_102e12f0 = ClientClassInit((DT_ItemGWatchFancy::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10018d10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10018d40();
+class CLinkEntity_10018d20
+{
+public:
+	CLinkEntity_10018d20()
+	{
+		sub_100cde00()->vfunc0("item_g_lilly_photo", "C_ItemGLillyPhoto", 2424, (void *(*)(void))sub_10018d40);
+	}
+};
+CLinkEntity_10018d20 g_CLinkEntity_10018d20;
+// END FUNCTION
+
 // FUNCTION: 0x10018e90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e425c;
