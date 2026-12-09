@@ -7996,6 +7996,11 @@ template <> int ClientClassInit<DT_TEBreakModel::ignored>(DT_TEBreakModel::ignor
 int g_102eccb4 = ClientClassInit((DT_TEBreakModel::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10035430 size=0xa
+#include "C_TEBSPDecal.h"
+C_TEBSPDecal g_102eccd0;
+// END FUNCTION
+
 // FUNCTION: 0x100354d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ece20;
