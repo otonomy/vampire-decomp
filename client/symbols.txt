@@ -16081,6 +16081,7 @@
 0x1025d664 data   ??_R3C_ItemGEDanePrintReport@@8 ??_R3C_ItemGEDanePrintReport@@8
 0x1025d674 data   ??_R4C_ItemGEDanePrintReport@@6BIClientThinkable@@@ ??_R4C_ItemGEDanePrintReport@@6BIClientThinkable@@@
 0x1025d688 data   ??_R4C_ItemGEDaneReport@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGEDaneReport@@6BC_BaseCombatWeapon@@@
+0x1025d688 data   ??_R4C_ItemGEDaneReport@@6BIClientUnknown@@@ ??_R4C_ItemGEDaneReport@@6BIClientUnknown@@@
 0x1025d69c data   ??_R4C_ItemGEDaneReport@@6BIClientRenderable@@@ ??_R4C_ItemGEDaneReport@@6BIClientRenderable@@@
 0x1025d6b0 data   ??_R4C_ItemGEDaneReport@@6BIClientNetworkable@@@ ??_R4C_ItemGEDaneReport@@6BIClientNetworkable@@@
 0x1025d6c4 data   ??_R4C_ItemGEDaneReport@@6BIClientCollideable@@@ ??_R4C_ItemGEDaneReport@@6BIClientCollideable@@@
