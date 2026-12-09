@@ -5,6 +5,17 @@
 #include "CBaseHandle.h"
 #include "CUtlVector4.h"
 
+#ifdef PCD_INITIALIZERS	// the initializer unit: the list is a CUtlVector (the global's implicit constructor and
+				// destructor run its own, inline)
+#include "utlvector.h"
+class CPredictableList : public IPredictableList
+{
+public:
+	virtual void vfunc0(int);
+	virtual void *vfunc1();
+	CUtlVector<int> m_Predictables;	// 0x04
+};
+#else
 class CPredictableList : public IPredictableList
 {
 public:
@@ -14,3 +25,4 @@ public:
 	void sub_1009d260(int h);
 	virtual void *vfunc1();
 };
+#endif
