@@ -100,21 +100,17 @@ int CUnknown101104a0::sub_101104a0()
 // END FUNCTION
 
 // FUNCTION: 0x101104b0 size=0x33
-namespace lifted {
-extern char g_101104f0;
-extern char g_104dfe48;
-extern char g_104dff18;
-struct C10110500 { int sub_10110500(); };
-int sub_101d0df5(int);
-}
+struct C10110500 { void *sub_10110500(); };	// CPanelMetaClassMgrImp::CPanelMetaClassMgrImp
+struct C10110600 { void sub_10110600(); };	// CPanelMetaClassMgrImp::~CPanelMetaClassMgrImp
+struct S_104dfe48
+{
+	S_104dfe48() { ((C10110500 *)this)->sub_10110500(); }
+	~S_104dfe48() { ((C10110600 *)this)->sub_10110600(); }
+};
 int sub_101104b0()
 {
-    if ((1 & lifted::g_104dff18) == 0) {
-        lifted::g_104dff18 = (char)(lifted::g_104dff18 | 1);
-        ((lifted::C10110500 *)((int)&lifted::g_104dfe48))->sub_10110500();
-        lifted::sub_101d0df5((int)&lifted::g_101104f0);
-    }
-    return (int)&lifted::g_104dfe48;
+	static S_104dfe48 s;
+	return (int)&s;
 }
 // END FUNCTION
 
