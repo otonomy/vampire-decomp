@@ -14955,6 +14955,7 @@
 0x10257a7c data   ??_R3C_SelectFireMachineGun@@8 ??_R3C_SelectFireMachineGun@@8
 0x10257a8c data   ??_R4C_SelectFireMachineGun@@6BIClientThinkable@@@ ??_R4C_SelectFireMachineGun@@6BIClientThinkable@@@
 0x10257aa0 data   ??_R4C_BaseBludgeonWeapon@@6BC_BaseCombatWeapon@@@ ??_R4C_BaseBludgeonWeapon@@6BC_BaseCombatWeapon@@@
+0x10257aa0 data   ??_R4C_BaseBludgeonWeapon@@6BIClientUnknown@@@ ??_R4C_BaseBludgeonWeapon@@6BIClientUnknown@@@
 0x10257ab4 data   ??_R4C_BaseBludgeonWeapon@@6BIClientRenderable@@@ ??_R4C_BaseBludgeonWeapon@@6BIClientRenderable@@@
 0x10257ac8 data   ??_R4C_BaseBludgeonWeapon@@6BIClientNetworkable@@@ ??_R4C_BaseBludgeonWeapon@@6BIClientNetworkable@@@
 0x10257adc data   ??_R4C_BaseBludgeonWeapon@@6BIClientCollideable@@@ ??_R4C_BaseBludgeonWeapon@@6BIClientCollideable@@@
