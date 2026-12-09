@@ -11641,6 +11641,17 @@ void * sub_1013a3d0(void);
 InterfaceReg g_105e6ea0(sub_1013a3d0, "TextureScroll_IMaterialProxy003");
 // END FUNCTION
 
+// FUNCTION: 0x1013e200 size=0xa
+struct C1013f8a0 { void * sub_1013f8a0(); };
+struct C1013f8b0 { void sub_1013f8b0(); };
+struct G_105e74fc	// constructed by 0x1013f8a0, destroyed by 0x1013f8b0
+{
+	G_105e74fc() { ((C1013f8a0 *)this)->sub_1013f8a0(); }
+	~G_105e74fc() { ((C1013f8b0 *)this)->sub_1013f8b0(); }
+};
+G_105e74fc g_105e74fc;
+// END FUNCTION
+
 // FUNCTION: 0x10145480 size=0x5
 int sub_101454a0(void);
 int g_105e7928 = ((int (*)(int))sub_101454a0)(0);
