@@ -17628,6 +17628,7 @@
 0x10264a8c data   ??_R3C_BaseAnimating@@8 ??_R3C_BaseAnimating@@8
 0x10264a9c data   ??_R4C_BaseAnimating@@6BIClientThinkable@@@ ??_R4C_BaseAnimating@@6BIClientThinkable@@@
 0x10264ab0 data   ??_R4C_BaseAnimatingOverlay@@6BC_BaseAnimating@@@ ??_R4C_BaseAnimatingOverlay@@6BC_BaseAnimating@@@
+0x10264ab0 data   ??_R4C_BaseAnimatingOverlay@@6BIClientUnknown@@@ ??_R4C_BaseAnimatingOverlay@@6BIClientUnknown@@@
 0x10264ac4 data   ??_R4C_BaseAnimatingOverlay@@6BIClientRenderable@@@ ??_R4C_BaseAnimatingOverlay@@6BIClientRenderable@@@
 0x10264ad8 data   ??_R4C_BaseAnimatingOverlay@@6BIClientNetworkable@@@ ??_R4C_BaseAnimatingOverlay@@6BIClientNetworkable@@@
 0x10264aec data   ??_R4C_BaseAnimatingOverlay@@6BIClientCollideable@@@ ??_R4C_BaseAnimatingOverlay@@6BIClientCollideable@@@
