@@ -15153,6 +15153,7 @@
 0x10258aa8 data   ??_R3C_WeaponMelee_ChangBlade@@8 ??_R3C_WeaponMelee_ChangBlade@@8
 0x10258ab8 data   ??_R4C_WeaponMelee_ChangBlade@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_ChangBlade@@6BIClientThinkable@@@
 0x10258acc data   ??_R4C_WeaponMelee_AVampBlade@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_AVampBlade@@6BC_BaseCombatWeapon@@@
+0x10258acc data   ??_R4C_WeaponMelee_AVampBlade@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_AVampBlade@@6BIClientUnknown@@@
 0x10258ae0 data   ??_R4C_WeaponMelee_AVampBlade@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_AVampBlade@@6BIClientRenderable@@@
 0x10258af4 data   ??_R4C_WeaponMelee_AVampBlade@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_AVampBlade@@6BIClientNetworkable@@@
 0x10258b08 data   ??_R4C_WeaponMelee_AVampBlade@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_AVampBlade@@6BIClientCollideable@@@
