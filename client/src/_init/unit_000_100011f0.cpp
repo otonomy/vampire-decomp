@@ -9530,6 +9530,14 @@ extern RecvTable g_104a1f34;
 ClientClassReg g_104a1f4c("CEntityFlame", (void *)sub_100b6450, 0, &g_104a1f34);
 // END FUNCTION
 
+// FUNCTION: 0x100b69f0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100b6a40();
+extern RecvTable g_104a22e8;
+ClientClassReg g_104a2190("CFuncAreaPortalWindow", (void *)sub_100b6a40, 0, &g_104a22e8);
+// END FUNCTION
+
 // FUNCTION: 0x100b6ac0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a22e8;
