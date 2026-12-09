@@ -9008,6 +9008,14 @@ public:
 CLinkEntity_1007cec0 g_CLinkEntity_1007cec0;
 // END FUNCTION
 
+// FUNCTION: 0x1007e240 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1007e290();
+extern RecvTable g_104865bc;
+ClientClassReg g_104865a0("CBaseGrenade", (void *)sub_1007e290, 0, &g_104865bc);
+// END FUNCTION
+
 // FUNCTION: 0x1007e2d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104865bc;
