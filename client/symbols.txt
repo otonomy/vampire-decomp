@@ -17152,6 +17152,7 @@
 0x10262a1c data   ??_R3C_TESmoke@@8 ??_R3C_TESmoke@@8
 0x10262a2c data   ??_R4C_TESmoke@@6BIClientNetworkable@@@ ??_R4C_TESmoke@@6BIClientNetworkable@@@
 0x10262a40 data   ??_R4C_TESparks@@6BC_TEParticleSystem@@@ ??_R4C_TESparks@@6BC_TEParticleSystem@@@
+0x10262a40 data   ??_R4C_TESparks@@6BIClientUnknown@@@ ??_R4C_TESparks@@6BIClientUnknown@@@
 0x10262a54 data   ??_R1A@?0A@A@C_TESparks@@8 ??_R1A@?0A@A@C_TESparks@@8
 0x10262a6c data   ??_R2C_TESparks@@8 ??_R2C_TESparks@@8
 0x10262a88 data   ??_R3C_TESparks@@8 ??_R3C_TESparks@@8
