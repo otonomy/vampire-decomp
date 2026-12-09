@@ -5281,6 +5281,21 @@ template <> int ClientClassInit<DT_ItemGWirelessCamera4::ignored>(DT_ItemGWirele
 int g_102e3bf4 = ClientClassInit((DT_ItemGWirelessCamera4::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001d310 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001d340();
+class CLinkEntity_1001d320
+{
+public:
+	CLinkEntity_1001d320()
+	{
+		sub_100cde00()->vfunc0("item_g_eyes", "C_ItemGEyes", 2424, (void *(*)(void))sub_1001d340);
+	}
+};
+CLinkEntity_1001d320 g_CLinkEntity_1001d320;
+// END FUNCTION
+
 // FUNCTION: 0x1001d490 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1d30;
