@@ -5468,6 +5468,7 @@
 0x100c5680 func   ?vfunc15@C_TempEntsSystem@@QAEXHHHHHHHHHH@Z C_TempEntsSystem::vfunc15
 0x100c5680 func   ?vfunc15@C_TempEntsSystem@@UAEXHHHHHHHHHH@Z C_TempEntsSystem::vfunc15
 0x100c5700 func   ?vfunc16@C_TempEntsSystem@@QAEXHHHHH@Z C_TempEntsSystem::vfunc16
+0x100c5700 func   ?vfunc16@C_TempEntsSystem@@UAEXHHHHH@Z C_TempEntsSystem::vfunc16
 0x100c5760 func   ?vfunc17@C_TempEntsSystem@@QAEXHHHHHHHH@Z C_TempEntsSystem::vfunc17
 0x100c57d0 func   ?vfunc18@C_TempEntsSystem@@QAEXHHHHHHHH@Z C_TempEntsSystem::vfunc18
 0x100c5840 func   ?vfunc19@C_TempEntsSystem@@QAEXHHHHHHHH@Z C_TempEntsSystem::vfunc19
