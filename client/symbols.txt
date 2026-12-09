@@ -18131,6 +18131,7 @@
 0x102670dc data   ??_R1A@?0A@A@CClientLeafSystem@@8 ??_R1A@?0A@A@CClientLeafSystem@@8
 0x102670f4 data   ??_R2CClientLeafSystem@@8 ??_R2CClientLeafSystem@@8
 0x1026710c data   ??_R3CClientLeafSystem@@8 ??_R3CClientLeafSystem@@8
+0x1026711c data   ??_R4CClientLeafSystem@@6B@ ??_R4CClientLeafSystem@@6B@
 0x1026711c data   ??_R4CClientLeafSystem@@6BISpatialLeafEnumerator@@@ ??_R4CClientLeafSystem@@6BISpatialLeafEnumerator@@@
 0x10267130 data   ??_R1A@?0A@A@CShadowLeafEnum@@8 ??_R1A@?0A@A@CShadowLeafEnum@@8
 0x10267148 data   ??_R2CShadowLeafEnum@@8 ??_R2CShadowLeafEnum@@8
