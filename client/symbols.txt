@@ -15423,6 +15423,7 @@
 0x1025a0b0 data   ??_R3C_WeaponLockpick@@8 ??_R3C_WeaponLockpick@@8
 0x1025a0c0 data   ??_R4C_WeaponLockpick@@6BIClientThinkable@@@ ??_R4C_WeaponLockpick@@6BIClientThinkable@@@
 0x1025a0d4 data   ??_R4C_WeaponUnarmed@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponUnarmed@@6BC_BaseCombatWeapon@@@
+0x1025a0d4 data   ??_R4C_WeaponUnarmed@@6BIClientUnknown@@@ ??_R4C_WeaponUnarmed@@6BIClientUnknown@@@
 0x1025a0e8 data   ??_R4C_WeaponUnarmed@@6BIClientRenderable@@@ ??_R4C_WeaponUnarmed@@6BIClientRenderable@@@
 0x1025a0fc data   ??_R4C_WeaponUnarmed@@6BIClientNetworkable@@@ ??_R4C_WeaponUnarmed@@6BIClientNetworkable@@@
 0x1025a110 data   ??_R4C_WeaponUnarmed@@6BIClientCollideable@@@ ??_R4C_WeaponUnarmed@@6BIClientCollideable@@@
