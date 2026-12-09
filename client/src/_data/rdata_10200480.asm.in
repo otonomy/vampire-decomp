@@ -55,59 +55,59 @@ EXTERN ??_GC_WeaponIThrownGrenade@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_WeaponThrown_Chang_Energy_Ball@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_WeaponThrown_Chang_Ghost@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_WeaponThrown_Grenade_Frag@@UAEPAXI@Z:BYTE
-EXTERN ??_R4C_BloodPack@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_BlueBloodPack@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ElderVitaePack@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_GargoyleTalisman@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGAstrolite@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGBachJournal@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGBadluckTalisman@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGBailbondReceipt@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGBrotherhoodFlyer@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGCarStereo@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGCashBox@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGDriversLicenseGimble@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGDrugsDrugBox@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGDrugsMorphineBottle@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGDrugsPerscriptionBottle@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGDrugsPillBottle@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGEDanePrintReport@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGEDaneReport@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGGhostPendant@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGGiovanniInvitationMaria@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGGiovanniInvitationVictor@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGGuyMagazine@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGHorrorTape_1@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGHorrorTape_2@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGJumblesFlyer@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGLarryBriefcase@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGLillyDiary@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGLillyPhoto@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGLillyPurse@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGMilligansBuisnesscard@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGOHDiary@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGPishaBook@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGPishaFetish@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGRing03@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGRingGold@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGRingSilver@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGVampyrApocrypha@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGWarrens4Passkey@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGWatchFancy@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGWatchNormal@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGWerewolfBlood@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_ItemGWirelessCamera1@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_WeaponIArmor@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_WeaponIArmor_Body_Armor@@6BC_WeaponIArmor@@@:BYTE
-EXTERN ??_R4C_WeaponIArmor_Hvy_Cloth@@6BC_WeaponIArmor@@@:BYTE
-EXTERN ??_R4C_WeaponIArmor_Hvy_Leather@@6BC_WeaponIArmor@@@:BYTE
-EXTERN ??_R4C_WeaponIArmor_Lt_Cloth@@6BC_WeaponIArmor@@@:BYTE
-EXTERN ??_R4C_WeaponIArmor_Lt_Leather@@6BC_WeaponIArmor@@@:BYTE
-EXTERN ??_R4C_WeaponIThrown@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_WeaponIThrownGrenade@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_WeaponThrown_Chang_Ghost@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4C_WeaponThrown_Grenade_Frag@@6BC_WeaponIThrown@@@:BYTE
+EXTERN ??_R4C_BloodPack@@6B@:BYTE
+EXTERN ??_R4C_BlueBloodPack@@6B@:BYTE
+EXTERN ??_R4C_ElderVitaePack@@6B@:BYTE
+EXTERN ??_R4C_GargoyleTalisman@@6B@:BYTE
+EXTERN ??_R4C_ItemGAstrolite@@6B@:BYTE
+EXTERN ??_R4C_ItemGBachJournal@@6B@:BYTE
+EXTERN ??_R4C_ItemGBadluckTalisman@@6B@:BYTE
+EXTERN ??_R4C_ItemGBailbondReceipt@@6B@:BYTE
+EXTERN ??_R4C_ItemGBrotherhoodFlyer@@6B@:BYTE
+EXTERN ??_R4C_ItemGCarStereo@@6B@:BYTE
+EXTERN ??_R4C_ItemGCashBox@@6B@:BYTE
+EXTERN ??_R4C_ItemGDriversLicenseGimble@@6B@:BYTE
+EXTERN ??_R4C_ItemGDrugsDrugBox@@6B@:BYTE
+EXTERN ??_R4C_ItemGDrugsMorphineBottle@@6B@:BYTE
+EXTERN ??_R4C_ItemGDrugsPerscriptionBottle@@6B@:BYTE
+EXTERN ??_R4C_ItemGDrugsPillBottle@@6B@:BYTE
+EXTERN ??_R4C_ItemGEDanePrintReport@@6B@:BYTE
+EXTERN ??_R4C_ItemGEDaneReport@@6B@:BYTE
+EXTERN ??_R4C_ItemGGhostPendant@@6B@:BYTE
+EXTERN ??_R4C_ItemGGiovanniInvitationMaria@@6B@:BYTE
+EXTERN ??_R4C_ItemGGiovanniInvitationVictor@@6B@:BYTE
+EXTERN ??_R4C_ItemGGuyMagazine@@6B@:BYTE
+EXTERN ??_R4C_ItemGHorrorTape_1@@6B@:BYTE
+EXTERN ??_R4C_ItemGHorrorTape_2@@6B@:BYTE
+EXTERN ??_R4C_ItemGJumblesFlyer@@6B@:BYTE
+EXTERN ??_R4C_ItemGLarryBriefcase@@6B@:BYTE
+EXTERN ??_R4C_ItemGLillyDiary@@6B@:BYTE
+EXTERN ??_R4C_ItemGLillyPhoto@@6B@:BYTE
+EXTERN ??_R4C_ItemGLillyPurse@@6B@:BYTE
+EXTERN ??_R4C_ItemGMilligansBuisnesscard@@6B@:BYTE
+EXTERN ??_R4C_ItemGOHDiary@@6B@:BYTE
+EXTERN ??_R4C_ItemGPishaBook@@6B@:BYTE
+EXTERN ??_R4C_ItemGPishaFetish@@6B@:BYTE
+EXTERN ??_R4C_ItemGRing03@@6B@:BYTE
+EXTERN ??_R4C_ItemGRingGold@@6B@:BYTE
+EXTERN ??_R4C_ItemGRingSilver@@6B@:BYTE
+EXTERN ??_R4C_ItemGVampyrApocrypha@@6B@:BYTE
+EXTERN ??_R4C_ItemGWarrens4Passkey@@6B@:BYTE
+EXTERN ??_R4C_ItemGWatchFancy@@6B@:BYTE
+EXTERN ??_R4C_ItemGWatchNormal@@6B@:BYTE
+EXTERN ??_R4C_ItemGWerewolfBlood@@6B@:BYTE
+EXTERN ??_R4C_ItemGWirelessCamera1@@6B@:BYTE
+EXTERN ??_R4C_WeaponIArmor@@6B@:BYTE
+EXTERN ??_R4C_WeaponIArmor_Body_Armor@@6B@:BYTE
+EXTERN ??_R4C_WeaponIArmor_Hvy_Cloth@@6B@:BYTE
+EXTERN ??_R4C_WeaponIArmor_Hvy_Leather@@6B@:BYTE
+EXTERN ??_R4C_WeaponIArmor_Lt_Cloth@@6B@:BYTE
+EXTERN ??_R4C_WeaponIArmor_Lt_Leather@@6B@:BYTE
+EXTERN ??_R4C_WeaponIThrown@@6B@:BYTE
+EXTERN ??_R4C_WeaponIThrownGrenade@@6B@:BYTE
+EXTERN ??_R4C_WeaponThrown_Chang_Energy_Ball@@6B@:BYTE
+EXTERN ??_R4C_WeaponThrown_Chang_Ghost@@6B@:BYTE
+EXTERN ??_R4C_WeaponThrown_Grenade_Frag@@6B@:BYTE
 EXTERN ?GetAbsAngles@C_BaseEntity@@UBEABVQAngle@@XZ:BYTE
 EXTERN ?GetAbsOrigin@C_BaseEntity@@UBEABVVector@@XZ:BYTE
 EXTERN ?GetBaseEntity@C_BaseEntity@@UAEPAV1@XZ:BYTE
@@ -516,7 +516,7 @@ EXTERN ?vfunc98@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc99@C_BaseEntity@@UAEXH@Z:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
 ; 0x10200484 +1004 prefix 4: ?g_10200484@lifted@@3DA
-  DD OFFSET ??_R4C_GargoyleTalisman@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_GargoyleTalisman@@6B@
 PUBLIC ?g_10200484@lifted@@3DA
 ?g_10200484@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -771,7 +771,7 @@ PUBLIC ?g_10200484@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10200954 +1004 prefix 4: ?g_10200954@lifted@@3DA
-  DD OFFSET ??_R4C_BloodPack@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_BloodPack@@6B@
 PUBLIC ?g_10200954@lifted@@3DA
 ?g_10200954@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1026,7 +1026,7 @@ PUBLIC ?g_10200954@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10200e24 +1004 prefix 4: ?g_10200e24@lifted@@3DA
-  DD OFFSET ??_R4C_BlueBloodPack@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_BlueBloodPack@@6B@
 PUBLIC ?g_10200e24@lifted@@3DA
 ?g_10200e24@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1281,7 +1281,7 @@ PUBLIC ?g_10200e24@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102012f4 +1004 prefix 4: ?g_102012f4@lifted@@3DA
-  DD OFFSET ??_R4C_ElderVitaePack@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ElderVitaePack@@6B@
 PUBLIC ?g_102012f4@lifted@@3DA
 ?g_102012f4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1536,7 +1536,7 @@ PUBLIC ?g_102012f4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102017c4 +1004 prefix 4: ?g_102017c4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIArmor@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_WeaponIArmor@@6B@
 PUBLIC ?g_102017c4@lifted@@3DA
 ?g_102017c4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1791,7 +1791,7 @@ PUBLIC ?g_102017c4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10201c94 +1004 prefix 4: ?g_10201c94@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIArmor_Lt_Cloth@@6BC_WeaponIArmor@@@
+  DD OFFSET ??_R4C_WeaponIArmor_Lt_Cloth@@6B@
 PUBLIC ?g_10201c94@lifted@@3DA
 ?g_10201c94@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2046,7 +2046,7 @@ PUBLIC ?g_10201c94@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10202164 +1004 prefix 4: ?g_10202164@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIArmor_Hvy_Cloth@@6BC_WeaponIArmor@@@
+  DD OFFSET ??_R4C_WeaponIArmor_Hvy_Cloth@@6B@
 PUBLIC ?g_10202164@lifted@@3DA
 ?g_10202164@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2301,7 +2301,7 @@ PUBLIC ?g_10202164@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10202634 +1004 prefix 4: ?g_10202634@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIArmor_Lt_Leather@@6BC_WeaponIArmor@@@
+  DD OFFSET ??_R4C_WeaponIArmor_Lt_Leather@@6B@
 PUBLIC ?g_10202634@lifted@@3DA
 ?g_10202634@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2556,7 +2556,7 @@ PUBLIC ?g_10202634@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10202b04 +1004 prefix 4: ?g_10202b04@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIArmor_Hvy_Leather@@6BC_WeaponIArmor@@@
+  DD OFFSET ??_R4C_WeaponIArmor_Hvy_Leather@@6B@
 PUBLIC ?g_10202b04@lifted@@3DA
 ?g_10202b04@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2811,7 +2811,7 @@ PUBLIC ?g_10202b04@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10202fd4 +1004 prefix 4: ?g_10202fd4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIArmor_Body_Armor@@6BC_WeaponIArmor@@@
+  DD OFFSET ??_R4C_WeaponIArmor_Body_Armor@@6B@
 PUBLIC ?g_10202fd4@lifted@@3DA
 ?g_10202fd4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3066,7 +3066,7 @@ PUBLIC ?g_10202fd4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102034a4 +1004 prefix 4: ?g_102034a4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIThrown@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_WeaponIThrown@@6B@
 PUBLIC ?g_102034a4@lifted@@3DA
 ?g_102034a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3321,7 +3321,7 @@ PUBLIC ?g_102034a4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10203974 +1004 prefix 4: ?g_10203974@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIThrownGrenade@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_WeaponIThrownGrenade@@6B@
 PUBLIC ?g_10203974@lifted@@3DA
 ?g_10203974@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3576,7 +3576,7 @@ PUBLIC ?g_10203974@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10203e44 +1004 prefix 4: ?g_10203e44@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponThrown_Grenade_Frag@@6BC_WeaponIThrown@@@
+  DD OFFSET ??_R4C_WeaponThrown_Grenade_Frag@@6B@
 PUBLIC ?g_10203e44@lifted@@3DA
 ?g_10203e44@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3831,7 +3831,7 @@ PUBLIC ?g_10203e44@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10204314 +1004 prefix 4: ?g_10204314@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_WeaponThrown_Chang_Energy_Ball@@6B@
 PUBLIC ?g_10204314@lifted@@3DA
 ?g_10204314@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4086,7 +4086,7 @@ PUBLIC ?g_10204314@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102047e4 +1004 prefix 4: ?g_102047e4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponThrown_Chang_Ghost@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_WeaponThrown_Chang_Ghost@@6B@
 PUBLIC ?g_102047e4@lifted@@3DA
 ?g_102047e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4341,7 +4341,7 @@ PUBLIC ?g_102047e4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10204cb4 +1004 prefix 4: ?g_10204cb4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGDrugsMorphineBottle@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGDrugsMorphineBottle@@6B@
 PUBLIC ?g_10204cb4@lifted@@3DA
 ?g_10204cb4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4596,7 +4596,7 @@ PUBLIC ?g_10204cb4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10205184 +1004 prefix 4: ?g_10205184@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGDrugsPerscriptionBottle@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGDrugsPerscriptionBottle@@6B@
 PUBLIC ?g_10205184@lifted@@3DA
 ?g_10205184@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4851,7 +4851,7 @@ PUBLIC ?g_10205184@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10205654 +1004 prefix 4: ?g_10205654@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGDrugsPillBottle@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGDrugsPillBottle@@6B@
 PUBLIC ?g_10205654@lifted@@3DA
 ?g_10205654@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5106,7 +5106,7 @@ PUBLIC ?g_10205654@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10205b24 +1004 prefix 4: ?g_10205b24@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGDrugsDrugBox@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGDrugsDrugBox@@6B@
 PUBLIC ?g_10205b24@lifted@@3DA
 ?g_10205b24@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5361,7 +5361,7 @@ PUBLIC ?g_10205b24@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10205ff4 +1004 prefix 4: ?g_10205ff4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGAstrolite@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGAstrolite@@6B@
 PUBLIC ?g_10205ff4@lifted@@3DA
 ?g_10205ff4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5616,7 +5616,7 @@ PUBLIC ?g_10205ff4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102064c4 +1004 prefix 4: ?g_102064c4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGCashBox@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGCashBox@@6B@
 PUBLIC ?g_102064c4@lifted@@3DA
 ?g_102064c4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5871,7 +5871,7 @@ PUBLIC ?g_102064c4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10206994 +1004 prefix 4: ?g_10206994@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGCarStereo@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGCarStereo@@6B@
 PUBLIC ?g_10206994@lifted@@3DA
 ?g_10206994@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6126,7 +6126,7 @@ PUBLIC ?g_10206994@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10206e64 +1004 prefix 4: ?g_10206e64@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGGhostPendant@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGGhostPendant@@6B@
 PUBLIC ?g_10206e64@lifted@@3DA
 ?g_10206e64@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6381,7 +6381,7 @@ PUBLIC ?g_10206e64@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10207334 +1004 prefix 4: ?g_10207334@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGRing03@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGRing03@@6B@
 PUBLIC ?g_10207334@lifted@@3DA
 ?g_10207334@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6636,7 +6636,7 @@ PUBLIC ?g_10207334@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10207804 +1004 prefix 4: ?g_10207804@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGRingGold@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGRingGold@@6B@
 PUBLIC ?g_10207804@lifted@@3DA
 ?g_10207804@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6891,7 +6891,7 @@ PUBLIC ?g_10207804@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10207cd4 +1004 prefix 4: ?g_10207cd4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGRingSilver@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGRingSilver@@6B@
 PUBLIC ?g_10207cd4@lifted@@3DA
 ?g_10207cd4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7146,7 +7146,7 @@ PUBLIC ?g_10207cd4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102081a4 +1004 prefix 4: ?g_102081a4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGWatchNormal@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGWatchNormal@@6B@
 PUBLIC ?g_102081a4@lifted@@3DA
 ?g_102081a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7401,7 +7401,7 @@ PUBLIC ?g_102081a4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10208674 +1004 prefix 4: ?g_10208674@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGWatchFancy@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGWatchFancy@@6B@
 PUBLIC ?g_10208674@lifted@@3DA
 ?g_10208674@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7656,7 +7656,7 @@ PUBLIC ?g_10208674@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10208b44 +1004 prefix 4: ?g_10208b44@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGLillyPhoto@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGLillyPhoto@@6B@
 PUBLIC ?g_10208b44@lifted@@3DA
 ?g_10208b44@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7911,7 +7911,7 @@ PUBLIC ?g_10208b44@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10209014 +1004 prefix 4: ?g_10209014@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGLillyDiary@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGLillyDiary@@6B@
 PUBLIC ?g_10209014@lifted@@3DA
 ?g_10209014@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8166,7 +8166,7 @@ PUBLIC ?g_10209014@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102094e4 +1004 prefix 4: ?g_102094e4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGLillyPurse@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGLillyPurse@@6B@
 PUBLIC ?g_102094e4@lifted@@3DA
 ?g_102094e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8421,7 +8421,7 @@ PUBLIC ?g_102094e4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102099b4 +1004 prefix 4: ?g_102099b4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGBailbondReceipt@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGBailbondReceipt@@6B@
 PUBLIC ?g_102099b4@lifted@@3DA
 ?g_102099b4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8676,7 +8676,7 @@ PUBLIC ?g_102099b4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10209e84 +1004 prefix 4: ?g_10209e84@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGDriversLicenseGimble@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGDriversLicenseGimble@@6B@
 PUBLIC ?g_10209e84@lifted@@3DA
 ?g_10209e84@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8931,7 +8931,7 @@ PUBLIC ?g_10209e84@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020a354 +1004 prefix 4: ?g_1020a354@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGWerewolfBlood@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGWerewolfBlood@@6B@
 PUBLIC ?g_1020a354@lifted@@3DA
 ?g_1020a354@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9186,7 +9186,7 @@ PUBLIC ?g_1020a354@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020a824 +1004 prefix 4: ?g_1020a824@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGJumblesFlyer@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGJumblesFlyer@@6B@
 PUBLIC ?g_1020a824@lifted@@3DA
 ?g_1020a824@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9441,7 +9441,7 @@ PUBLIC ?g_1020a824@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020acf4 +1004 prefix 4: ?g_1020acf4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGLarryBriefcase@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGLarryBriefcase@@6B@
 PUBLIC ?g_1020acf4@lifted@@3DA
 ?g_1020acf4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9696,7 +9696,7 @@ PUBLIC ?g_1020acf4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020b1c4 +1004 prefix 4: ?g_1020b1c4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGHorrorTape_1@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGHorrorTape_1@@6B@
 PUBLIC ?g_1020b1c4@lifted@@3DA
 ?g_1020b1c4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9951,7 +9951,7 @@ PUBLIC ?g_1020b1c4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020b694 +1004 prefix 4: ?g_1020b694@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGHorrorTape_2@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGHorrorTape_2@@6B@
 PUBLIC ?g_1020b694@lifted@@3DA
 ?g_1020b694@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10206,7 +10206,7 @@ PUBLIC ?g_1020b694@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020bb64 +1004 prefix 4: ?g_1020bb64@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGOHDiary@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGOHDiary@@6B@
 PUBLIC ?g_1020bb64@lifted@@3DA
 ?g_1020bb64@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10461,7 +10461,7 @@ PUBLIC ?g_1020bb64@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020c034 +1004 prefix 4: ?g_1020c034@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGBachJournal@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGBachJournal@@6B@
 PUBLIC ?g_1020c034@lifted@@3DA
 ?g_1020c034@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10716,7 +10716,7 @@ PUBLIC ?g_1020c034@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020c504 +1004 prefix 4: ?g_1020c504@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGVampyrApocrypha@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGVampyrApocrypha@@6B@
 PUBLIC ?g_1020c504@lifted@@3DA
 ?g_1020c504@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10971,7 +10971,7 @@ PUBLIC ?g_1020c504@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020c9d4 +1004 prefix 4: ?g_1020c9d4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGPishaFetish@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGPishaFetish@@6B@
 PUBLIC ?g_1020c9d4@lifted@@3DA
 ?g_1020c9d4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11226,7 +11226,7 @@ PUBLIC ?g_1020c9d4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020cea4 +1004 prefix 4: ?g_1020cea4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGEDanePrintReport@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGEDanePrintReport@@6B@
 PUBLIC ?g_1020cea4@lifted@@3DA
 ?g_1020cea4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11481,7 +11481,7 @@ PUBLIC ?g_1020cea4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020d374 +1004 prefix 4: ?g_1020d374@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGEDaneReport@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGEDaneReport@@6B@
 PUBLIC ?g_1020d374@lifted@@3DA
 ?g_1020d374@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11736,7 +11736,7 @@ PUBLIC ?g_1020d374@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020d844 +1004 prefix 4: ?g_1020d844@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGGiovanniInvitationVictor@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGGiovanniInvitationVictor@@6B@
 PUBLIC ?g_1020d844@lifted@@3DA
 ?g_1020d844@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11991,7 +11991,7 @@ PUBLIC ?g_1020d844@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020dd14 +1004 prefix 4: ?g_1020dd14@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGGiovanniInvitationMaria@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGGiovanniInvitationMaria@@6B@
 PUBLIC ?g_1020dd14@lifted@@3DA
 ?g_1020dd14@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -12246,7 +12246,7 @@ PUBLIC ?g_1020dd14@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020e1e4 +1004 prefix 4: ?g_1020e1e4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGGuyMagazine@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGGuyMagazine@@6B@
 PUBLIC ?g_1020e1e4@lifted@@3DA
 ?g_1020e1e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -12501,7 +12501,7 @@ PUBLIC ?g_1020e1e4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020e6b4 +1004 prefix 4: ?g_1020e6b4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGBrotherhoodFlyer@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGBrotherhoodFlyer@@6B@
 PUBLIC ?g_1020e6b4@lifted@@3DA
 ?g_1020e6b4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -12756,7 +12756,7 @@ PUBLIC ?g_1020e6b4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020eb84 +1004 prefix 4: ?g_1020eb84@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGMilligansBuisnesscard@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGMilligansBuisnesscard@@6B@
 PUBLIC ?g_1020eb84@lifted@@3DA
 ?g_1020eb84@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13011,7 +13011,7 @@ PUBLIC ?g_1020eb84@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020f054 +1004 prefix 4: ?g_1020f054@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGPishaBook@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGPishaBook@@6B@
 PUBLIC ?g_1020f054@lifted@@3DA
 ?g_1020f054@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13266,7 +13266,7 @@ PUBLIC ?g_1020f054@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020f524 +1004 prefix 4: ?g_1020f524@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGBadluckTalisman@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGBadluckTalisman@@6B@
 PUBLIC ?g_1020f524@lifted@@3DA
 ?g_1020f524@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13521,7 +13521,7 @@ PUBLIC ?g_1020f524@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020f9f4 +1004 prefix 4: ?g_1020f9f4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGWarrens4Passkey@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGWarrens4Passkey@@6B@
 PUBLIC ?g_1020f9f4@lifted@@3DA
 ?g_1020f9f4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13776,7 +13776,7 @@ PUBLIC ?g_1020f9f4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x1020fec4 +1004 prefix 4: ?g_1020fec4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemGWirelessCamera1@@6BC_BaseCombatWeapon@@@
+  DD OFFSET ??_R4C_ItemGWirelessCamera1@@6B@
 PUBLIC ?g_1020fec4@lifted@@3DA
 ?g_1020fec4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z

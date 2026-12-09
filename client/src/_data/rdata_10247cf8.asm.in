@@ -4,10 +4,8 @@
 option casemap:none
 EXTERN ??_GC_DisciplineProjectile@@UAEPAXI@Z:BYTE
 EXTERN ??_R4CCenterPrint@@6B@:BYTE
-EXTERN ??_R4CVFeatList_t@@6B@:BYTE
 EXTERN ??_R4CVTraitDependencyValue_t@@6B@:BYTE
-EXTERN ??_R4CViewRender@@6B@:BYTE
-EXTERN ??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@:BYTE
+EXTERN ??_R4C_DisciplineProjectile@@6B@:BYTE
 EXTERN ??_R4IViewRender@@6B@:BYTE
 EXTERN ?GetAbsAngles@C_BaseEntity@@UBEABVQAngle@@XZ:BYTE
 EXTERN ?GetAbsOrigin@C_BaseEntity@@UBEABVVector@@XZ:BYTE
@@ -33,24 +31,13 @@ EXTERN ?sub_100965d0@C_BaseAnimating@@QAEHHH@Z:BYTE
 EXTERN ?sub_100a0df0@@YGXPAVC_BaseEntity@@PAM1@Z:BYTE
 EXTERN ?sub_100a2480@C_BaseEntity@@QAEXABVVector@@@Z:BYTE
 EXTERN ?sub_100a2d70@C_BaseEntity@@QAEPAXXZ:BYTE
-EXTERN ?sub_100aaf30@@YAHXZ:BYTE
 EXTERN ?sub_100c6860@@YIXPAUV_100c6860@@@Z:BYTE
 EXTERN ?sub_1011ac30@@YIXPAUV_1011ac30@@HH@Z:BYTE
 EXTERN ?sub_1011ac60@@YIXPAUS_1011ac60@@H_N@Z:BYTE
-EXTERN ?sub_1014d6d0@CView@@QAEMH@Z:BYTE
 EXTERN ?sub_10165020@@YAXPAUS10165020@@HH@Z:BYTE
 EXTERN ?sub_10165050@@YAXPAUCPObj@@HHHHHH@Z:BYTE
-EXTERN ?sub_1018e860@CView@@QAEHH@Z:BYTE
-EXTERN ?sub_1018e9b0@CViewRender@@QAEPAV1@I@Z:BYTE
-EXTERN ?sub_1018fab0@CViewRender@@QAEHXZ:BYTE
-EXTERN ?sub_1018fb10@CViewRender@@QAEHXZ:BYTE
-EXTERN ?sub_10192850@V2850@@QAEHXZ:BYTE
-EXTERN ?sub_101995b0@VView384@@QAEDXZ:BYTE
-EXTERN ?sub_1019dbd0@CViewRenderRV@@QAEXABUCViewSetupRV@@_N1@Z:BYTE
 EXTERN ?vfunc0@CCenterPrint@@UAEXHHHH@Z:BYTE
-EXTERN ?vfunc0@CVFeatList_t@@UAEMH@Z:BYTE
 EXTERN ?vfunc0@CVTraitDependencyValue_t@@QAEXXZ:BYTE
-EXTERN ?vfunc0@CViewRender@@UAEXXZ:BYTE
 EXTERN ?vfunc0@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc101@C_BaseEntity@@UAEXH@Z:BYTE
 EXTERN ?vfunc102@C_BaseEntity@@UAEHXZ:BYTE
@@ -59,7 +46,6 @@ EXTERN ?vfunc105@C_BaseEntity@@UAE?AUCGameTrace@@ABVVector@@@Z:BYTE
 EXTERN ?vfunc106@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc108@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc109@C_BaseEntity@@UAEPADXZ:BYTE
-EXTERN ?vfunc10@CViewRender@@UAEHPAVC_BaseEntity@@@Z:BYTE
 EXTERN ?vfunc110@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc111@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc112@C_BaseAnimating@@UAEXXZ:BYTE
@@ -70,7 +56,6 @@ EXTERN ?vfunc116@C_BaseEntity@@UAE_NHH@Z:BYTE
 EXTERN ?vfunc117@C_BaseEntity@@UAE_NH@Z:BYTE
 EXTERN ?vfunc118@C_BaseEntity@@UAEXH@Z:BYTE
 EXTERN ?vfunc119@C_BaseEntity@@UAEXH@Z:BYTE
-EXTERN ?vfunc11@CViewRender@@UAEPADXZ:BYTE
 EXTERN ?vfunc11@C_BaseEntity@@UAEABVVector@@XZ:BYTE
 EXTERN ?vfunc120@C_BaseAnimating@@UAEXPAMM@Z:BYTE
 EXTERN ?vfunc122@C_BaseAnimating@@UAEMXZ:BYTE
@@ -79,7 +64,6 @@ EXTERN ?vfunc124@C_BaseAnimating@@UAEXHH@Z:BYTE
 EXTERN ?vfunc125@C_BaseAnimating@@UAEHHH@Z:BYTE
 EXTERN ?vfunc127@C_BaseAnimating@@UAEXABVVector@@ABVQAngle@@HPBD@Z:BYTE
 EXTERN ?vfunc129@C_BaseAnimating@@UAEMHMMM@Z:BYTE
-EXTERN ?vfunc12@CViewRender@@UAEPADXZ:BYTE
 EXTERN ?vfunc130@C_BaseAnimating@@UAEXPBUCBitVecWords@@PAVVector@@PAVQuaternion@@@Z:BYTE
 EXTERN ?vfunc131@C_BaseAnimating@@UAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc132@C_BaseAnimating@@UAEX_N@Z:BYTE
@@ -97,76 +81,42 @@ EXTERN ?vfunc144@C_VampireProjectile@@UAE_NXZ:BYTE
 EXTERN ?vfunc145@C_VampireProjectile@@UAEMXZ:BYTE
 EXTERN ?vfunc146@C_VampireProjectile@@UAEXHPBVVector@@HHMHH@Z:BYTE
 EXTERN ?vfunc147@C_VampireProjectile@@UAEXH@Z:BYTE
-EXTERN ?vfunc14@CViewRender@@UAEPAXXZ:BYTE
 EXTERN ?vfunc14@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc15@CViewRender@@UAEXABVVector@@@Z:BYTE
 EXTERN ?vfunc15@C_DisciplineProjectile@@UAEHXZ:BYTE
-EXTERN ?vfunc16@CViewRender@@UAEXXZ:BYTE
 EXTERN ?vfunc16@C_DisciplineProjectile@@UAEHXZ:BYTE
 EXTERN ?vfunc17@C_BaseAnimating@@UAEHXZ:BYTE
 EXTERN ?vfunc19@C_VampireProjectile@@UAEXXZ:BYTE
-EXTERN ?vfunc1@CVFeatList_t@@UAEMH@Z:BYTE
 EXTERN ?vfunc1@CVTraitDependencyValue_t@@QAEXPBD@Z:BYTE
-EXTERN ?vfunc1@CViewRender@@UAEXXZ:BYTE
 EXTERN ?vfunc1@C_BaseEntity@@UAEPAIXZ:BYTE
-EXTERN ?vfunc20@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc20@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc21@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc21@C_VampireProjectile@@UAEXXZ:BYTE
-EXTERN ?vfunc22@CViewRender@@UAEHXZ:BYTE
-EXTERN ?vfunc23@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc23@C_BaseEntity@@UAE?AVVector@@XZ:BYTE
-EXTERN ?vfunc24@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc24@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc25@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc25@C_BaseEntity@@UAE_NH@Z:BYTE
-EXTERN ?vfunc26@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc26@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc27@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc27@C_BaseAnimating@@UAE_NHHH@Z:BYTE
-EXTERN ?vfunc28@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc28@C_BaseEntity@@UAEMXZ:BYTE
-EXTERN ?vfunc29@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc29@C_BaseEntity@@UAEXD@Z:BYTE
-EXTERN ?vfunc2@CViewRender@@UAEXXZ:BYTE
-EXTERN ?vfunc30@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc30@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc31@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc31@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc32@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc32@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc33@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc33@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc34@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc34@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc35@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc35@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc36@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc36@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc37@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc37@C_BaseAnimating@@UAEXXZ:BYTE
-EXTERN ?vfunc38@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc38@C_BaseEntity@@UAEXHH@Z:BYTE
-EXTERN ?vfunc39@CViewRender@@UAE_NPAVC_BaseEntity@@PA_N@Z:BYTE
 EXTERN ?vfunc39@C_BaseEntity@@UAEPADXZ:BYTE
 EXTERN ?vfunc3@CCenterPrint@@UAEXXZ:BYTE
-EXTERN ?vfunc3@CVFeatList_t@@UAEMH@Z:BYTE
-EXTERN ?vfunc3@CViewRender@@UAEXXZ:BYTE
-EXTERN ?vfunc40@CViewRender@@UAE_NPAVVector@@0PAM@Z:BYTE
 EXTERN ?vfunc41@C_BaseEntity@@UAEPADXZ:BYTE
-EXTERN ?vfunc42@CViewRender@@UAEXPAUEntView_1019a3f0@@@Z:BYTE
 EXTERN ?vfunc42@C_BaseEntity@@UAEXPAD@Z:BYTE
-EXTERN ?vfunc43@CViewRender@@UAE_NXZ:BYTE
 EXTERN ?vfunc43@C_BaseEntity@@UAEPADXZ:BYTE
-EXTERN ?vfunc45@CViewRender@@UAEMXZ:BYTE
 EXTERN ?vfunc45@C_BaseEntity@@UAEPADXZ:BYTE
 EXTERN ?vfunc46@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc47@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc48@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc49@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc4@CCenterPrint@@UAEHH@Z:BYTE
-EXTERN ?vfunc4@CVFeatList_t@@UAEMH@Z:BYTE
-EXTERN ?vfunc4@CViewRender@@UAEXPAUvrect_t@@@Z:BYTE
 EXTERN ?vfunc50@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc51@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc54@C_BaseEntity@@UAEPADXZ:BYTE
@@ -176,7 +126,6 @@ EXTERN ?vfunc57@C_BaseAnimating@@UAE_NHHH@Z:BYTE
 EXTERN ?vfunc58@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc59@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc5@CCenterPrint@@UAEXXZ:BYTE
-EXTERN ?vfunc5@CVFeatList_t@@UAEMH@Z:BYTE
 EXTERN ?vfunc60@C_BaseEntity@@UAEXHH@Z:BYTE
 EXTERN ?vfunc61@C_BaseAnimating@@UAEXXZ:BYTE
 EXTERN ?vfunc62@C_BaseAnimating@@UAEHXZ:BYTE
@@ -186,7 +135,6 @@ EXTERN ?vfunc66@C_BaseAnimating@@UAEHXZ:BYTE
 EXTERN ?vfunc67@C_BaseAnimating@@UAE_NXZ:BYTE
 EXTERN ?vfunc68@C_BaseEntity@@UAEX_N@Z:BYTE
 EXTERN ?vfunc69@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc6@CViewRender@@UAEPAXH@Z:BYTE
 EXTERN ?vfunc70@C_BaseAnimating@@UAEHXZ:BYTE
 EXTERN ?vfunc71@C_BaseAnimating@@UAE_NXZ:BYTE
 EXTERN ?vfunc72@C_BaseAnimating@@UAEHXZ:BYTE
@@ -207,7 +155,6 @@ EXTERN ?vfunc86@C_VampireProjectile@@UAEHXZ:BYTE
 EXTERN ?vfunc87@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc88@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc89@C_BaseEntity@@UAEXPAVIPhysicsObject@@@Z:BYTE
-EXTERN ?vfunc8@CViewRender@@UAEXXZ:BYTE
 EXTERN ?vfunc90@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc91@C_BaseEntity@@UAEHHH@Z:BYTE
 EXTERN ?vfunc92@C_BaseEntity@@UAEXHH@Z:BYTE
@@ -216,12 +163,11 @@ EXTERN ?vfunc94@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc96@C_VampireProjectile@@UAEXHHHH@Z:BYTE
 EXTERN ?vfunc98@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc99@C_BaseEntity@@UAEXH@Z:BYTE
-EXTERN ?vfunc9@CViewRender@@UAEXXZ:BYTE
 EXTERN __purecall:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
   DB 8 DUP (0)
-; 0x10247cfc +620 prefix 4: ?g_10247cfc@lifted@@3DA
-  DD OFFSET ??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@
+; 0x10247cfc +592 prefix 4: ?g_10247cfc@lifted@@3DA
+  DD OFFSET ??_R4C_DisciplineProjectile@@6B@
 PUBLIC ?g_10247cfc@lifted@@3DA
 ?g_10247cfc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -372,14 +318,7 @@ PUBLIC ?g_10247cfc@lifted@@3DA
   DD OFFSET ?vfunc145@C_VampireProjectile@@UAEMXZ
   DD OFFSET ?vfunc146@C_VampireProjectile@@UAEXHPBVVector@@HHMHH@Z
   DD OFFSET ?vfunc147@C_VampireProjectile@@UAEXH@Z
-  DD OFFSET ??_R4CVFeatList_t@@6B@
-  DD OFFSET ?vfunc0@CVFeatList_t@@UAEMH@Z
-  DD OFFSET ?vfunc1@CVFeatList_t@@UAEMH@Z
-  DD OFFSET ?sub_1014d6d0@CView@@QAEMH@Z
-  DD OFFSET ?vfunc3@CVFeatList_t@@UAEMH@Z
-  DD OFFSET ?vfunc4@CVFeatList_t@@UAEMH@Z
-  DD OFFSET ?vfunc5@CVFeatList_t@@UAEMH@Z
-  DB 8 DUP (0)
+  DB 4 DUP (0)
 ; 0x102483a0 +208: ?g_102483a0@@3PAUParticleAttachName_t@@A
 PUBLIC ?g_102483a0@@3PAUParticleAttachName_t@@A
 ?g_102483a0@@3PAUParticleAttachName_t@@A LABEL BYTE
@@ -450,60 +389,6 @@ PUBLIC ?g_10248d78@lifted@@3DA
   DD OFFSET ?vfunc3@CCenterPrint@@UAEXXZ
   DD OFFSET ?vfunc4@CCenterPrint@@UAEHH@Z
   DD OFFSET ?vfunc5@CCenterPrint@@UAEXXZ
-; 0x1024f984 +228 prefix 4: ?vt_1024f984@@3PADA ?vt_1024f984@@3PAHA
-  DD OFFSET ??_R4CViewRender@@6B@
-PUBLIC ?vt_1024f984@@3PADA
-?vt_1024f984@@3PADA LABEL BYTE
-PUBLIC ?vt_1024f984@@3PAHA
-?vt_1024f984@@3PAHA LABEL BYTE
-  DD OFFSET ?vfunc0@CViewRender@@UAEXXZ
-  DD OFFSET ?vfunc1@CViewRender@@UAEXXZ
-  DD OFFSET ?vfunc2@CViewRender@@UAEXXZ
-  DD OFFSET ?vfunc3@CViewRender@@UAEXXZ
-  DD OFFSET ?vfunc4@CViewRender@@UAEXPAUvrect_t@@@Z
-  DD OFFSET ?sub_1019dbd0@CViewRenderRV@@QAEXABUCViewSetupRV@@_N1@Z
-  DD OFFSET ?vfunc6@CViewRender@@UAEPAXH@Z
-  DD OFFSET ?sub_100aaf30@@YAHXZ
-  DD OFFSET ?vfunc8@CViewRender@@UAEXXZ
-  DD OFFSET ?vfunc9@CViewRender@@UAEXXZ
-  DD OFFSET ?vfunc10@CViewRender@@UAEHPAVC_BaseEntity@@@Z
-  DD OFFSET ?vfunc11@CViewRender@@UAEPADXZ
-  DD OFFSET ?vfunc12@CViewRender@@UAEPADXZ
-  DD OFFSET ?sub_101995b0@VView384@@QAEDXZ
-  DD OFFSET ?vfunc14@CViewRender@@UAEPAXXZ
-  DD OFFSET ?vfunc15@CViewRender@@UAEXABVVector@@@Z
-  DD OFFSET ?vfunc16@CViewRender@@UAEXXZ
-  DD OFFSET ?sub_1018fab0@CViewRender@@QAEHXZ
-  DD OFFSET ?sub_1018fb10@CViewRender@@QAEHXZ
-  DD OFFSET ?sub_1018e860@CView@@QAEHH@Z
-  DD OFFSET ?vfunc20@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc21@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc22@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc23@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc24@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc25@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc26@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc27@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc28@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc29@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc30@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc31@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc32@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc33@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc34@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc35@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc36@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc37@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc38@CViewRender@@UAEHXZ
-  DD OFFSET ?vfunc39@CViewRender@@UAE_NPAVC_BaseEntity@@PA_N@Z
-  DD OFFSET ?vfunc40@CViewRender@@UAE_NPAVVector@@0PAM@Z
-  DD OFFSET ?sub_10192850@V2850@@QAEHXZ
-  DD OFFSET ?vfunc42@CViewRender@@UAEXPAUEntView_1019a3f0@@@Z
-  DD OFFSET ?vfunc43@CViewRender@@UAE_NXZ
-  DD OFFSET ?sub_1018e9b0@CViewRender@@QAEPAV1@I@Z
-  DD OFFSET ?vfunc45@CViewRender@@UAEMXZ
-ORIGBYTES 0x1024fa3c, 44
-  DB 8 DUP (0)
 ; 0x1024fc14 +248 prefix 4: ?vt_1024fc14@@3PADA
   DD OFFSET ??_R4IViewRender@@6B@
 PUBLIC ?vt_1024fc14@@3PADA

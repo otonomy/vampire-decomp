@@ -7,37 +7,33 @@ EXTERN ??_R0?AV?$CEntityDataInstantiator@UModelWidthScale@@@@@8:BYTE
 EXTERN ??_R0?AV?$CEntityDataInstantiator@UStepSimulationData@@@@@8:BYTE
 EXTERN ??_R0?AV?$CEntityDataInstantiator@Ugroundlink_t@@@@@8:BYTE
 EXTERN ??_R0?AV?$CEntityDataInstantiator@Utouchlink_t@@@@@8:BYTE
-EXTERN ??_R0?AV?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@@8:BYTE
 EXTERN ??_R0?AV?$VSupportList_t@VCVFeat@@@@@8:BYTE
 EXTERN ??_R0?AVBeam_t@@@8:BYTE
 EXTERN ??_R0?AVCAmmoCounter@@@8:BYTE
-EXTERN ??_R0?AVCAutoGameSystem@@@8:BYTE
-EXTERN ??_R0?AVCBaseDLLChain@@@8:BYTE
-EXTERN ??_R0?AVCBaseGameSystem@@@8:BYTE
+EXTERN ??_R0?AVCBaseStaticModel@@@8:BYTE
 EXTERN ??_R0?AVCBloodBar@@@8:BYTE
 EXTERN ??_R0?AVCBossHealthBar@@@8:BYTE
-EXTERN ??_R0?AVCBulletWhizTimer@@@8:BYTE
-EXTERN ??_R0?AVCCamTraceFilter@@@8:BYTE
 EXTERN ??_R0?AVCCenterPrint@@@8:BYTE
-EXTERN ??_R0?AVCClientLeafSystem@@@8:BYTE
+EXTERN ??_R0?AVCClientEntityList@@@8:BYTE
 EXTERN ??_R0?AVCClientModeDialog@@@8:BYTE
 EXTERN ??_R0?AVCClientShadowMgr@@@8:BYTE
+EXTERN ??_R0?AVCCollisionEvent@@@8:BYTE
 EXTERN ??_R0?AVCCollisionProperty@@@8:BYTE
 EXTERN ??_R0?AVCCopyRecipientFilter@@@8:BYTE
 EXTERN ??_R0?AVCCredits@@@8:BYTE
-EXTERN ??_R0?AVCDataObjectAccessSystem@@@8:BYTE
+EXTERN ??_R0?AVCDefaultClientRenderable@@@8:BYTE
 EXTERN ??_R0?AVCDetailModel@@@8:BYTE
+EXTERN ??_R0?AVCDetailObjectSystem@@@8:BYTE
 EXTERN ??_R0?AVCDirtySpatialPartitionEntityList@@@8:BYTE
 EXTERN ??_R0?AVCDiscipline@@@8:BYTE
 EXTERN ??_R0?AVCEmptyProxy@@@8:BYTE
 EXTERN ??_R0?AVCFeedBar@@@8:BYTE
 EXTERN ??_R0?AVCFrenzyBar@@@8:BYTE
 EXTERN ??_R0?AVCGUIClientRenderable@@@8:BYTE
-EXTERN ??_R0?AVCGameStringPool@@@8:BYTE
 EXTERN ??_R0?AVCHLClient@@@8:BYTE
-EXTERN ??_R0?AVCHLInput@@@8:BYTE
 EXTERN ??_R0?AVCHealthAnkh@@@8:BYTE
 EXTERN ??_R0?AVCHudAreaIcon@@@8:BYTE
+EXTERN ??_R0?AVCHudChat@@@8:BYTE
 EXTERN ??_R0?AVCHudDialog@@@8:BYTE
 EXTERN ??_R0?AVCHudInfo@@@8:BYTE
 EXTERN ??_R0?AVCHudInfoBar@@@8:BYTE
@@ -47,35 +43,26 @@ EXTERN ??_R0?AVCHudUseIcon@@@8:BYTE
 EXTERN ??_R0?AVCInput@@@8:BYTE
 EXTERN ??_R0?AVCItemInfo@@@8:BYTE
 EXTERN ??_R0?AVCLampBeamProxy@@@8:BYTE
-EXTERN ??_R0?AVCLocalDLLChain@@@8:BYTE
-EXTERN ??_R0?AVCMessageChars@@@8:BYTE
+EXTERN ??_R0?AVCManagedHudElement@@@8:BYTE
 EXTERN ??_R0?AVCMoneyBar@@@8:BYTE
 EXTERN ??_R0?AVCParticleEffectBinding@@@8:BYTE
 EXTERN ??_R0?AVCPhysicsHand@@@8:BYTE
-EXTERN ??_R0?AVCPhysicsSystem@@@8:BYTE
 EXTERN ??_R0?AVCPlayerLocalPredictedData@@@8:BYTE
-EXTERN ??_R0?AVCPredictableList@@@8:BYTE
 EXTERN ??_R0?AVCProgBar@@@8:BYTE
-EXTERN ??_R0?AVCSaveRestoreBlockSet@@@8:BYTE
 EXTERN ??_R0?AVCShadowModelProxy@@@8:BYTE
-EXTERN ??_R0?AVCSharedGameRules@@@8:BYTE
 EXTERN ??_R0?AVCSignUI@@@8:BYTE
 EXTERN ??_R0?AVCSoundControllerImp@@@8:BYTE
-EXTERN ??_R0?AVCSoundEnvelopeController@@@8:BYTE
+EXTERN ??_R0?AVCSoundEmitterSystem@@@8:BYTE
 EXTERN ??_R0?AVCStealth@@@8:BYTE
-EXTERN ??_R0?AVCStringPool@@@8:BYTE
 EXTERN ??_R0?AVCTargeted@@@8:BYTE
 EXTERN ??_R0?AVCTextConsoleRegenerator@@@8:BYTE
 EXTERN ??_R0?AVCThermalMaterialProxy@@@8:BYTE
 EXTERN ??_R0?AVCTraceFilter@@@8:BYTE
 EXTERN ??_R0?AVCTraceFilterSimple@@@8:BYTE
 EXTERN ??_R0?AVCTraceFilterSimpleList@@@8:BYTE
-EXTERN ??_R0?AVCVFeatList_t@@@8:BYTE
+EXTERN ??_R0?AVCVProfPanel@@@8:BYTE
 EXTERN ??_R0?AVCVTraitDependencyValue_t@@@8:BYTE
 EXTERN ??_R0?AVCVTraitSubDependency_t@@@8:BYTE
-EXTERN ??_R0?AVCViewEffects@@@8:BYTE
-EXTERN ??_R0?AVCViewRender@@@8:BYTE
-EXTERN ??_R0?AVCViewportClientSystem@@@8:BYTE
 EXTERN ??_R0?AVC_AI_BaseNPC@@@8:BYTE
 EXTERN ??_R0?AVC_AI_BaseNPCTroika@@@8:BYTE
 EXTERN ??_R0?AVC_BaseAnimating@@@8:BYTE
@@ -83,18 +70,18 @@ EXTERN ??_R0?AVC_BaseAnimatingOverlay@@@8:BYTE
 EXTERN ??_R0?AVC_BaseCombatCharacter@@@8:BYTE
 EXTERN ??_R0?AVC_BaseCombatWeapon@@@8:BYTE
 EXTERN ??_R0?AVC_BaseEntity@@@8:BYTE
-EXTERN ??_R0?AVC_BaseExplosionEffect@@@8:BYTE
 EXTERN ??_R0?AVC_BaseFlex@@@8:BYTE
 EXTERN ??_R0?AVC_BaseGrenade@@@8:BYTE
+EXTERN ??_R0?AVC_BaseNetworkable@@@8:BYTE
 EXTERN ??_R0?AVC_BaseParticleEntity@@@8:BYTE
 EXTERN ??_R0?AVC_BasePlayer@@@8:BYTE
+EXTERN ??_R0?AVC_BaseTempEntity@@@8:BYTE
 EXTERN ??_R0?AVC_BaseTerminal@@@8:BYTE
 EXTERN ??_R0?AVC_BaseVCombatCharacter@@@8:BYTE
 EXTERN ??_R0?AVC_BaseViewModel@@@8:BYTE
 EXTERN ??_R0?AVC_BatSwarm@@@8:BYTE
 EXTERN ??_R0?AVC_Beam@@@8:BYTE
 EXTERN ??_R0?AVC_BeamQuadratic@@@8:BYTE
-EXTERN ??_R0?AVC_BreakableSurface@@@8:BYTE
 EXTERN ??_R0?AVC_ClientStats@@@8:BYTE
 EXTERN ??_R0?AVC_DisciplineProjectile@@@8:BYTE
 EXTERN ??_R0?AVC_DynamicLight@@@8:BYTE
@@ -138,7 +125,6 @@ EXTERN ??_R0?AVC_RopeKeyframe@@@8:BYTE
 EXTERN ??_R0?AVC_ServerRagdoll@@@8:BYTE
 EXTERN ??_R0?AVC_ServerRagdollAttached@@@8:BYTE
 EXTERN ??_R0?AVC_SmokeStack@@@8:BYTE
-EXTERN ??_R0?AVC_SoundscapeSystem@@@8:BYTE
 EXTERN ??_R0?AVC_Sprite@@@8:BYTE
 EXTERN ??_R0?AVC_SteamJet@@@8:BYTE
 EXTERN ??_R0?AVC_Sun@@@8:BYTE
@@ -188,7 +174,6 @@ EXTERN ??_R0?AVC_TETextMessage@@@8:BYTE
 EXTERN ??_R0?AVC_TETracer@@@8:BYTE
 EXTERN ??_R0?AVC_TEUserTracer@@@8:BYTE
 EXTERN ??_R0?AVC_TEWorldDecal@@@8:BYTE
-EXTERN ??_R0?AVC_TempEntsSystem@@@8:BYTE
 EXTERN ??_R0?AVC_TestTraceline@@@8:BYTE
 EXTERN ??_R0?AVC_ThaumaturgyParticle@@@8:BYTE
 EXTERN ??_R0?AVC_VGuiScreen@@@8:BYTE
@@ -199,95 +184,91 @@ EXTERN ??_R0?AVC_WeaponMelee_Torch@@@8:BYTE
 EXTERN ??_R0?AVC_WeaponRanged_FlameThrower@@@8:BYTE
 EXTERN ??_R0?AVC_World@@@8:BYTE
 EXTERN $$??_R0?AVCaptionGripPanel@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CFrame$2Ecpp2557712697@@@8:BYTE
+EXTERN ??_R0?AVCharEditPanel@@@8:BYTE
 EXTERN ??_R0?AVClientModeHLNormal@@@8:BYTE
 EXTERN ??_R0?AVConCommandBase@@@8:BYTE
 EXTERN $$??_R0?AVGripPanel@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CFrame$2Ecpp2557712697@@@8:BYTE
 EXTERN ??_R0?AVIBaseClientDLL@@@8:BYTE
 EXTERN ??_R0?AVICenterPrint@@@8:BYTE
-EXTERN ??_R0?AVIClientEffect@@@8:BYTE
+EXTERN ??_R0?AVIClientEntity@@@8:BYTE
 EXTERN ??_R0?AVIClientLeafShadowEnum@@@8:BYTE
-EXTERN ??_R0?AVIClientPanel@vgui2@@@8:BYTE
+EXTERN ??_R0?AVIClientLeafSystem@@@8:BYTE
 EXTERN ??_R0?AVIClientShadowMgr@@@8:BYTE
 EXTERN ??_R0?AVIClientStats@@@8:BYTE
 EXTERN ??_R0?AVICollideable@@@8:BYTE
-EXTERN ??_R0?AVIConCommandBaseAccessor@@@8:BYTE
-EXTERN ??_R0?AVIConnectMsg@@@8:BYTE
-EXTERN ??_R0?AVIConsole@@@8:BYTE
-EXTERN ??_R0?AVIDebugOverlayPanel@@@8:BYTE
-EXTERN ??_R0?AVIDownloadSlider@@@8:BYTE
 EXTERN ??_R0?AVIEntityDataInstantiator@@@8:BYTE
-EXTERN ??_R0?AVIFPSPanel@@@8:BYTE
 EXTERN ??_R0?AVIGameMovement@@@8:BYTE
-EXTERN ??_R0?AVIHudManagerPanel@@@8:BYTE
 EXTERN ??_R0?AVIHudSprite@@@8:BYTE
-EXTERN ??_R0?AVIImage@vgui2@@@8:BYTE
-EXTERN ??_R0?AVIInput@@@8:BYTE
 EXTERN ??_R0?AVIKeyValues@@@8:BYTE
-EXTERN ??_R0?AVILoadingDisc@@@8:BYTE
-EXTERN ??_R0?AVIMainMenu@@@8:BYTE
 EXTERN ??_R0?AVIMessageChars@@@8:BYTE
 EXTERN ??_R0?AVIMoveHelper@@@8:BYTE
-EXTERN ??_R0?AVINetGraphPanel@@@8:BYTE
-EXTERN ??_R0?AVIPanelFactory@@@8:BYTE
-EXTERN ??_R0?AVIPartitionEnumerator@@@8:BYTE
-EXTERN ??_R0?AVIPartitionQueryCallback@@@8:BYTE
-EXTERN ??_R0?AVIPhysicsGameTrace@@@8:BYTE
 EXTERN ??_R0?AVIPredictableList@@@8:BYTE
-EXTERN ??_R0?AVIProfiling@@@8:BYTE
 EXTERN ??_R0?AVISaveRestoreBlockHandler@@@8:BYTE
 EXTERN ??_R0?AVISaveRestoreBlockSet@@@8:BYTE
 EXTERN ??_R0?AVISharedGameRules@@@8:BYTE
 EXTERN ??_R0?AVITempEntsSystem@@@8:BYTE
-EXTERN ??_R0?AVITextMessage@@@8:BYTE
-EXTERN ??_R0?AVITextureRegenerator@@@8:BYTE
-EXTERN ??_R0?AVIVModeManager@@@8:BYTE
 EXTERN ??_R0?AVIViewEffects@@@8:BYTE
 EXTERN ??_R0?AVIViewRender@@@8:BYTE
 EXTERN $$??_R0?AVScrollBarButton@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CScrollBar$2Ecpp2970024886@@@8:BYTE
 EXTERN ??_R0?AVTreeNode@vgui2@@@8:BYTE
-EXTERN ??_R0?AVVAllocator@@@8:BYTE
-EXTERN ??_R0?AVVKeyValues@@@8:BYTE
-EXTERN ??_R13?0A@A@IGameSystem@@8:BYTE
+EXTERN ??_R0?AVVBarterUI@@@8:BYTE
+EXTERN ??_R0?AVVCharWizardUI@@@8:BYTE
+EXTERN ??_R0?AVVHotkeysUI@@@8:BYTE
+EXTERN ??_R0?AVVItemInfoUI@@@8:BYTE
+EXTERN ??_R0?AVVMapScreenUI@@@8:BYTE
 EXTERN ??_R1A@?0A@A@Button@vgui2@@8:BYTE
-EXTERN ??_R1A@?0A@A@CAutoGameSystem@@8:BYTE
-EXTERN ??_R1A@?0A@A@CBaseGameSystem@@8:BYTE
+EXTERN ??_R1A@?0A@A@CInput@@8:BYTE
 EXTERN ??_R1A@?0A@A@ClientModeShared@@8:BYTE
 EXTERN ??_R1A@?0A@A@ConCommandBase@@8:BYTE
 EXTERN ??_R1A@?0A@A@IClientMode@@8:BYTE
+EXTERN ??_R1A@?0A@A@IClientPanel@vgui2@@8:BYTE
 EXTERN ??_R1A@?0A@A@IGameMovement@@8:BYTE
 EXTERN ??_R1A@?0A@A@IGameSystem@@8:BYTE
+EXTERN ??_R1A@?0A@A@IInput@@8:BYTE
 EXTERN ??_R1A@?0A@A@IMaterialProxy@@8:BYTE
-EXTERN ??_R1A@?0A@A@IPredictionSystem@@8:BYTE
+EXTERN ??_R1A@?0A@A@IMoveHelper@@8:BYTE
 EXTERN ??_R1A@?0A@A@IRecipientFilter@@8:BYTE
+EXTERN ??_R1A@?0A@A@ITextureRegenerator@@8:BYTE
 EXTERN ??_R1A@?0A@A@ITraceFilter@@8:BYTE
+EXTERN ??_R1A@?0A@A@IViewRender@@8:BYTE
 EXTERN ??_R1A@?0A@A@Label@vgui2@@8:BYTE
 EXTERN ??_R1A@?0A@A@Panel@vgui2@@8:BYTE
 EXTERN ??_R3Beam_t@@8:BYTE
 EXTERN ??_R3CAmmoCounter@@8:BYTE
+EXTERN ??_R3CBaseStaticModel@@8:BYTE
 EXTERN ??_R3CBloodBar@@8:BYTE
 EXTERN ??_R3CBossHealthBar@@8:BYTE
-EXTERN ??_R3CClientLeafSystem@@8:BYTE
+EXTERN ??_R3CClientEntityList@@8:BYTE
+EXTERN ??_R3CCollisionEvent@@8:BYTE
 EXTERN ??_R3CCredits@@8:BYTE
+EXTERN ??_R3CDefaultClientRenderable@@8:BYTE
 EXTERN ??_R3CDetailModel@@8:BYTE
+EXTERN ??_R3CDetailObjectSystem@@8:BYTE
+EXTERN ??_R3CDirtySpatialPartitionEntityList@@8:BYTE
 EXTERN ??_R3CDiscipline@@8:BYTE
 EXTERN ??_R3CFeedBar@@8:BYTE
 EXTERN ??_R3CFrenzyBar@@8:BYTE
 EXTERN ??_R3CGUIClientRenderable@@8:BYTE
 EXTERN ??_R3CHealthAnkh@@8:BYTE
 EXTERN ??_R3CHudAreaIcon@@8:BYTE
+EXTERN ??_R3CHudChat@@8:BYTE
 EXTERN ??_R3CHudDialog@@8:BYTE
 EXTERN ??_R3CHudInfo@@8:BYTE
 EXTERN ??_R3CHudInfoBar@@8:BYTE
 EXTERN ??_R3CHudTimerUI@@8:BYTE
 EXTERN ??_R3CHudUseIcon@@8:BYTE
 EXTERN ??_R3CItemInfo@@8:BYTE
+EXTERN ??_R3CManagedHudElement@@8:BYTE
 EXTERN ??_R3CMoneyBar@@8:BYTE
 EXTERN ??_R3CParticleEffectBinding@@8:BYTE
 EXTERN ??_R3CPhysicsHand@@8:BYTE
 EXTERN ??_R3CProgBar@@8:BYTE
 EXTERN ??_R3CSignUI@@8:BYTE
+EXTERN ??_R3CSoundControllerImp@@8:BYTE
+EXTERN ??_R3CSoundEmitterSystem@@8:BYTE
 EXTERN ??_R3CStealth@@8:BYTE
 EXTERN ??_R3CTargeted@@8:BYTE
+EXTERN ??_R3CVProfPanel@@8:BYTE
 EXTERN ??_R3C_AI_BaseNPC@@8:BYTE
 EXTERN ??_R3C_AI_BaseNPCTroika@@8:BYTE
 EXTERN ??_R3C_BaseAnimating@@8:BYTE
@@ -297,15 +278,16 @@ EXTERN ??_R3C_BaseCombatWeapon@@8:BYTE
 EXTERN ??_R3C_BaseEntity@@8:BYTE
 EXTERN ??_R3C_BaseFlex@@8:BYTE
 EXTERN ??_R3C_BaseGrenade@@8:BYTE
+EXTERN ??_R3C_BaseNetworkable@@8:BYTE
 EXTERN ??_R3C_BaseParticleEntity@@8:BYTE
 EXTERN ??_R3C_BasePlayer@@8:BYTE
+EXTERN ??_R3C_BaseTempEntity@@8:BYTE
 EXTERN ??_R3C_BaseTerminal@@8:BYTE
 EXTERN ??_R3C_BaseVCombatCharacter@@8:BYTE
 EXTERN ??_R3C_BaseViewModel@@8:BYTE
 EXTERN ??_R3C_BatSwarm@@8:BYTE
 EXTERN ??_R3C_Beam@@8:BYTE
 EXTERN ??_R3C_BeamQuadratic@@8:BYTE
-EXTERN ??_R3C_BreakableSurface@@8:BYTE
 EXTERN ??_R3C_DisciplineProjectile@@8:BYTE
 EXTERN ??_R3C_DynamicLight@@8:BYTE
 EXTERN ??_R3C_DynamicProp@@8:BYTE
@@ -406,170 +388,171 @@ EXTERN ??_R3C_WeaponGravityGun@@8:BYTE
 EXTERN ??_R3C_WeaponMelee_Torch@@8:BYTE
 EXTERN ??_R3C_WeaponRanged_FlameThrower@@8:BYTE
 EXTERN ??_R3C_World@@8:BYTE
+EXTERN ??_R3CharEditPanel@@8:BYTE
+EXTERN ??_R3IClientEntity@@8:BYTE
+EXTERN ??_R3IClientLeafSystem@@8:BYTE
 EXTERN ??_R3IKeyValues@@8:BYTE
-EXTERN ??_R3VKeyValues@@8:BYTE
+EXTERN ??_R3VBarterUI@@8:BYTE
+EXTERN ??_R3VCharWizardUI@@8:BYTE
+EXTERN ??_R3VHotkeysUI@@8:BYTE
+EXTERN ??_R3VItemInfoUI@@8:BYTE
+EXTERN ??_R3VMapScreenUI@@8:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
   DB 4 DUP (0)
-; 0x10260064 +20: ??_R4C_ItemKTatooParlorKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKTatooParlorKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKTatooParlorKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260064 +20: ??_R4C_ItemKTatooParlorKey@@6B@
+PUBLIC ??_R4C_ItemKTatooParlorKey@@6B@
+??_R4C_ItemKTatooParlorKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKTatooParlorKey@@@8
   DD OFFSET ??_R3C_ItemKTatooParlorKey@@8
   DB 8 DUP (0)
-; 0x10260120 +20: ??_R4C_ItemKMalkavianRefrigeratorKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKMalkavianRefrigeratorKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKMalkavianRefrigeratorKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260120 +20: ??_R4C_ItemKMalkavianRefrigeratorKey@@6B@
+PUBLIC ??_R4C_ItemKMalkavianRefrigeratorKey@@6B@
+??_R4C_ItemKMalkavianRefrigeratorKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKMalkavianRefrigeratorKey@@@8
   DD OFFSET ??_R3C_ItemKMalkavianRefrigeratorKey@@8
   DB 8 DUP (0)
-; 0x102601dc +20: ??_R4C_ItemKTutorialChopshopStairsKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKTutorialChopshopStairsKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKTutorialChopshopStairsKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x102601dc +20: ??_R4C_ItemKTutorialChopshopStairsKey@@6B@
+PUBLIC ??_R4C_ItemKTutorialChopshopStairsKey@@6B@
+??_R4C_ItemKTutorialChopshopStairsKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKTutorialChopshopStairsKey@@@8
   DD OFFSET ??_R3C_ItemKTutorialChopshopStairsKey@@8
   DB 8 DUP (0)
-; 0x10260298 +20: ??_R4C_ItemKTawniApartmentKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKTawniApartmentKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKTawniApartmentKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260298 +20: ??_R4C_ItemKTawniApartmentKey@@6B@
+PUBLIC ??_R4C_ItemKTawniApartmentKey@@6B@
+??_R4C_ItemKTawniApartmentKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKTawniApartmentKey@@@8
   DD OFFSET ??_R3C_ItemKTawniApartmentKey@@8
   DB 8 DUP (0)
-; 0x10260354 +20: ??_R4C_ItemKShrekHubOneKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKShrekHubOneKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKShrekHubOneKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260354 +20: ??_R4C_ItemKShrekHubOneKey@@6B@
+PUBLIC ??_R4C_ItemKShrekHubOneKey@@6B@
+??_R4C_ItemKShrekHubOneKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKShrekHubOneKey@@@8
   DD OFFSET ??_R3C_ItemKShrekHubOneKey@@8
   DB 8 DUP (0)
-; 0x10260410 +20: ??_R4C_ItemKShrekHubThreeKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKShrekHubThreeKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKShrekHubThreeKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260410 +20: ??_R4C_ItemKShrekHubThreeKey@@6B@
+PUBLIC ??_R4C_ItemKShrekHubThreeKey@@6B@
+??_R4C_ItemKShrekHubThreeKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKShrekHubThreeKey@@@8
   DD OFFSET ??_R3C_ItemKShrekHubThreeKey@@8
   DB 8 DUP (0)
-; 0x102604cc +20: ??_R4C_ItemKShrekHubFourKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKShrekHubFourKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKShrekHubFourKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x102604cc +20: ??_R4C_ItemKShrekHubFourKey@@6B@
+PUBLIC ??_R4C_ItemKShrekHubFourKey@@6B@
+??_R4C_ItemKShrekHubFourKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKShrekHubFourKey@@@8
   DD OFFSET ??_R3C_ItemKShrekHubFourKey@@8
   DB 8 DUP (0)
-; 0x10260588 +20: ??_R4C_ItemKKikiKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKKikiKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKKikiKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260588 +20: ??_R4C_ItemKKikiKey@@6B@
+PUBLIC ??_R4C_ItemKKikiKey@@6B@
+??_R4C_ItemKKikiKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKKikiKey@@@8
   DD OFFSET ??_R3C_ItemKKikiKey@@8
   DB 8 DUP (0)
-; 0x10260644 +20: ??_R4C_ItemKSarcophagusKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKSarcophagusKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKSarcophagusKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260644 +20: ??_R4C_ItemKSarcophagusKey@@6B@
+PUBLIC ??_R4C_ItemKSarcophagusKey@@6B@
+??_R4C_ItemKSarcophagusKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKSarcophagusKey@@@8
   DD OFFSET ??_R3C_ItemKSarcophagusKey@@8
   DB 8 DUP (0)
-; 0x10260700 +20: ??_R4C_ItemKOHFrontKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKOHFrontKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKOHFrontKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260700 +20: ??_R4C_ItemKOHFrontKey@@6B@
+PUBLIC ??_R4C_ItemKOHFrontKey@@6B@
+??_R4C_ItemKOHFrontKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKOHFrontKey@@@8
   DD OFFSET ??_R3C_ItemKOHFrontKey@@8
   DB 8 DUP (0)
-; 0x102607bc +20: ??_R4C_ItemKFUOfficeKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKFUOfficeKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKFUOfficeKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x102607bc +20: ??_R4C_ItemKFUOfficeKey@@6B@
+PUBLIC ??_R4C_ItemKFUOfficeKey@@6B@
+??_R4C_ItemKFUOfficeKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKFUOfficeKey@@@8
   DD OFFSET ??_R3C_ItemKFUOfficeKey@@8
   DB 8 DUP (0)
-; 0x10260878 +20: ??_R4C_ItemKChineseTheatreKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKChineseTheatreKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKChineseTheatreKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260878 +20: ??_R4C_ItemKChineseTheatreKey@@6B@
+PUBLIC ??_R4C_ItemKChineseTheatreKey@@6B@
+??_R4C_ItemKChineseTheatreKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKChineseTheatreKey@@@8
   DD OFFSET ??_R3C_ItemKChineseTheatreKey@@8
   DB 8 DUP (0)
-; 0x10260934 +20: ??_R4C_ItemKHitmanLuKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKHitmanLuKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKHitmanLuKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260934 +20: ??_R4C_ItemKHitmanLuKey@@6B@
+PUBLIC ??_R4C_ItemKHitmanLuKey@@6B@
+??_R4C_ItemKHitmanLuKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKHitmanLuKey@@@8
   DD OFFSET ??_R3C_ItemKHitmanLuKey@@8
   DB 8 DUP (0)
-; 0x102609f0 +20: ??_R4C_ItemKHitmanJiKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKHitmanJiKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKHitmanJiKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x102609f0 +20: ??_R4C_ItemKHitmanJiKey@@6B@
+PUBLIC ??_R4C_ItemKHitmanJiKey@@6B@
+??_R4C_ItemKHitmanJiKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKHitmanJiKey@@@8
   DD OFFSET ??_R3C_ItemKHitmanJiKey@@8
   DB 8 DUP (0)
-; 0x10260aac +20: ??_R4C_ItemKHannahsSafeKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKHannahsSafeKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKHannahsSafeKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260aac +20: ??_R4C_ItemKHannahsSafeKey@@6B@
+PUBLIC ??_R4C_ItemKHannahsSafeKey@@6B@
+??_R4C_ItemKHannahsSafeKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKHannahsSafeKey@@@8
   DD OFFSET ??_R3C_ItemKHannahsSafeKey@@8
   DB 8 DUP (0)
-; 0x10260b68 +20: ??_R4C_ItemKSkylineHavenKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKSkylineHavenKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKSkylineHavenKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260b68 +20: ??_R4C_ItemKSkylineHavenKey@@6B@
+PUBLIC ??_R4C_ItemKSkylineHavenKey@@6B@
+??_R4C_ItemKSkylineHavenKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKSkylineHavenKey@@@8
   DD OFFSET ??_R3C_ItemKSkylineHavenKey@@8
   DB 8 DUP (0)
-; 0x10260c24 +20: ??_R4C_ItemKMuseumOfficeKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKMuseumOfficeKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKMuseumOfficeKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260c24 +20: ??_R4C_ItemKMuseumOfficeKey@@6B@
+PUBLIC ??_R4C_ItemKMuseumOfficeKey@@6B@
+??_R4C_ItemKMuseumOfficeKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKMuseumOfficeKey@@@8
   DD OFFSET ??_R3C_ItemKMuseumOfficeKey@@8
   DB 8 DUP (0)
-; 0x10260ce0 +20: ??_R4C_ItemKAshCellKey@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_ItemKAshCellKey@@6BC_BaseCombatWeapon@@@
-??_R4C_ItemKAshCellKey@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260ce0 +20: ??_R4C_ItemKAshCellKey@@6B@
+PUBLIC ??_R4C_ItemKAshCellKey@@6B@
+??_R4C_ItemKAshCellKey@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ItemKAshCellKey@@@8
   DD OFFSET ??_R3C_ItemKAshCellKey@@8
   DB 8 DUP (0)
-; 0x10260d9c +20: ??_R4C_WeaponMelee_Torch@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_WeaponMelee_Torch@@6BC_BaseCombatWeapon@@@
-??_R4C_WeaponMelee_Torch@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260d9c +20: ??_R4C_WeaponMelee_Torch@@6B@
+PUBLIC ??_R4C_WeaponMelee_Torch@@6B@
+??_R4C_WeaponMelee_Torch@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_WeaponMelee_Torch@@@8
   DD OFFSET ??_R3C_WeaponMelee_Torch@@8
   DB 8 DUP (0)
-; 0x10260e58 +20: ??_R4C_WeaponRanged_FlameThrower@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_WeaponRanged_FlameThrower@@6BC_BaseCombatWeapon@@@
-??_R4C_WeaponRanged_FlameThrower@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260e58 +20: ??_R4C_WeaponRanged_FlameThrower@@6B@
+PUBLIC ??_R4C_WeaponRanged_FlameThrower@@6B@
+??_R4C_WeaponRanged_FlameThrower@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_WeaponRanged_FlameThrower@@@8
   DD OFFSET ??_R3C_WeaponRanged_FlameThrower@@8
   DB 8 DUP (0)
-; 0x10260f14 +20: ??_R4C_WeaponGravityGun@@6BC_BaseCombatWeapon@@@
-PUBLIC ??_R4C_WeaponGravityGun@@6BC_BaseCombatWeapon@@@
-??_R4C_WeaponGravityGun@@6BC_BaseCombatWeapon@@@ LABEL BYTE
+; 0x10260f14 +20: ??_R4C_WeaponGravityGun@@6B@
+PUBLIC ??_R4C_WeaponGravityGun@@6B@
+??_R4C_WeaponGravityGun@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_WeaponGravityGun@@@8
   DD OFFSET ??_R3C_WeaponGravityGun@@8
   DB 12 DUP (0)
-; 0x10261014 +20: ??_R4C_BeamQuadratic@@6BCDefaultClientRenderable@@@
-PUBLIC ??_R4C_BeamQuadratic@@6BCDefaultClientRenderable@@@
-??_R4C_BeamQuadratic@@6BCDefaultClientRenderable@@@ LABEL BYTE
+; 0x10261014 +20: ??_R4C_BeamQuadratic@@6B@
+PUBLIC ??_R4C_BeamQuadratic@@6B@
+??_R4C_BeamQuadratic@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BeamQuadratic@@@8
   DD OFFSET ??_R3C_BeamQuadratic@@8
-  DB 12 DUP (0)
-; 0x10261094 +24: ??_R1A@?0A@A@IClientPanel@vgui2@@8
-PUBLIC ??_R1A@?0A@A@IClientPanel@vgui2@@8
-??_R1A@?0A@A@IClientPanel@vgui2@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIClientPanel@vgui2@@@8
-ORIGBYTES 0x10261098, 20
-  DB 4 DUP (0)
+  DB 8 DUP (0)
 ; 0x10261140 +24: ??_R1A@?0A@A@ClientModeHLNormal@@8
 PUBLIC ??_R1A@?0A@A@ClientModeHLNormal@@8
 ??_R1A@?0A@A@ClientModeHLNormal@@8 LABEL BYTE
@@ -593,399 +576,364 @@ PUBLIC ??_R4ClientModeHLNormal@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVClientModeHLNormal@@@8
   DD OFFSET ??_R3ClientModeHLNormal@@8
-; 0x102611ec +24: ??_R1A@?0A@A@IInput@@8
-PUBLIC ??_R1A@?0A@A@IInput@@8
-??_R1A@?0A@A@IInput@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIInput@@@8
-ORIGBYTES 0x102611f0, 20
-; 0x10261204 +24: ??_R1A@?0A@A@CInput@@8
-PUBLIC ??_R1A@?0A@A@CInput@@8
-??_R1A@?0A@A@CInput@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCInput@@@8
-ORIGBYTES 0x10261208, 20
-; 0x1026121c +24: ??_R1A@?0A@A@CHLInput@@8
-PUBLIC ??_R1A@?0A@A@CHLInput@@8
-??_R1A@?0A@A@CHLInput@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCHLInput@@@8
-ORIGBYTES 0x10261220, 20
-; 0x10261234 +16: ??_R2CHLInput@@8
-PUBLIC ??_R2CHLInput@@8
-??_R2CHLInput@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CHLInput@@8
-  DD OFFSET ??_R1A@?0A@A@CInput@@8
-  DD OFFSET ??_R1A@?0A@A@IInput@@8
-  DB 000h,000h,000h,000h
-; 0x10261244 +16: ??_R3CHLInput@@8
-PUBLIC ??_R3CHLInput@@8
-??_R3CHLInput@@8 LABEL BYTE
-ORIGBYTES 0x10261244, 12
-  DD OFFSET ??_R2CHLInput@@8
-; 0x10261254 +20: ??_R4CHLInput@@6B@
-PUBLIC ??_R4CHLInput@@6B@
-??_R4CHLInput@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCHLInput@@@8
-  DD OFFSET ??_R3CHLInput@@8
-; 0x10261268 +20: ??_R4C_BatSwarm@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_BatSwarm@@6BC_BaseAnimating@@@
-??_R4C_BatSwarm@@6BC_BaseAnimating@@@ LABEL BYTE
+  DB 12 DUP (0)
+; 0x10261268 +20: ??_R4C_BatSwarm@@6B@
+PUBLIC ??_R4C_BatSwarm@@6B@
+??_R4C_BatSwarm@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BatSwarm@@@8
   DD OFFSET ??_R3C_BatSwarm@@8
-  DB 4 DUP (0)
-; 0x10261410 +20: ??_R4C_Hairball@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_Hairball@@6BC_BaseEntity@@@
-??_R4C_Hairball@@6BC_BaseEntity@@@ LABEL BYTE
+  DB 8 DUP (0)
+; 0x10261364 +20: ??_R4C_BaseTempEntity@@6B@
+PUBLIC ??_R4C_BaseTempEntity@@6B@
+??_R4C_BaseTempEntity@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVC_BaseTempEntity@@@8
+  DD OFFSET ??_R3C_BaseTempEntity@@8
+  DB 8 DUP (0)
+; 0x10261410 +20: ??_R4C_Hairball@@6B@
+PUBLIC ??_R4C_Hairball@@6B@
+??_R4C_Hairball@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_Hairball@@@8
   DD OFFSET ??_R3C_Hairball@@8
-; 0x102614f4 +24: ??_R1A@?0A@A@IClientEffect@@8
-PUBLIC ??_R1A@?0A@A@IClientEffect@@8
-??_R1A@?0A@A@IClientEffect@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIClientEffect@@@8
-ORIGBYTES 0x102614f8, 20
-  DB 8 DUP (0)
-; 0x10261674 +20: ??_R4C_SmokeStack@@6BIParticleEffect@@@
-PUBLIC ??_R4C_SmokeStack@@6BIParticleEffect@@@
-??_R4C_SmokeStack@@6BIParticleEffect@@@ LABEL BYTE
-ORIGBYTES 0x10261674, 12
+  DB 12 DUP (0)
+; 0x10261610 +20: ??_R4C_SmokeStack@@6B@
+PUBLIC ??_R4C_SmokeStack@@6B@
+??_R4C_SmokeStack@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_SmokeStack@@@8
   DD OFFSET ??_R3C_SmokeStack@@8
   DB 4 DUP (0)
-; 0x1026175c +20: ??_R4C_SteamJet@@6BIParticleEffect@@@
-PUBLIC ??_R4C_SteamJet@@6BIParticleEffect@@@
-??_R4C_SteamJet@@6BIParticleEffect@@@ LABEL BYTE
-ORIGBYTES 0x1026175c, 12
+; 0x102616f8 +20: ??_R4C_SteamJet@@6B@
+PUBLIC ??_R4C_SteamJet@@6B@
+??_R4C_SteamJet@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_SteamJet@@@8
   DD OFFSET ??_R3C_SteamJet@@8
-; 0x102617e0 +20: ??_R4C_TEMetalSparks@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEMetalSparks@@6BC_BaseTempEntity@@@
-??_R4C_TEMetalSparks@@6BC_BaseTempEntity@@@ LABEL BYTE
+  DB 4 DUP (0)
+; 0x102617e0 +20: ??_R4C_TEMetalSparks@@6B@
+PUBLIC ??_R4C_TEMetalSparks@@6B@
+??_R4C_TEMetalSparks@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEMetalSparks@@@8
   DD OFFSET ??_R3C_TEMetalSparks@@8
   DB 4 DUP (0)
-; 0x10261848 +20: ??_R4C_TEArmorRicochet@@6BC_TEMetalSparks@@@
-PUBLIC ??_R4C_TEArmorRicochet@@6BC_TEMetalSparks@@@
-??_R4C_TEArmorRicochet@@6BC_TEMetalSparks@@@ LABEL BYTE
+; 0x10261848 +20: ??_R4C_TEArmorRicochet@@6B@
+PUBLIC ??_R4C_TEArmorRicochet@@6B@
+??_R4C_TEArmorRicochet@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEArmorRicochet@@@8
   DD OFFSET ??_R3C_TEArmorRicochet@@8
   DB 8 DUP (0)
-; 0x102618b4 +20: ??_R4C_TEBaseBeam@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEBaseBeam@@6BC_BaseTempEntity@@@
-??_R4C_TEBaseBeam@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x102618b4 +20: ??_R4C_TEBaseBeam@@6B@
+PUBLIC ??_R4C_TEBaseBeam@@6B@
+??_R4C_TEBaseBeam@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBaseBeam@@@8
   DD OFFSET ??_R3C_TEBaseBeam@@8
   DB 4 DUP (0)
-; 0x1026191c +20: ??_R4C_TEBeamEntPoint@@6BC_TEBaseBeam@@@
-PUBLIC ??_R4C_TEBeamEntPoint@@6BC_TEBaseBeam@@@
-??_R4C_TEBeamEntPoint@@6BC_TEBaseBeam@@@ LABEL BYTE
+; 0x1026191c +20: ??_R4C_TEBeamEntPoint@@6B@
+PUBLIC ??_R4C_TEBeamEntPoint@@6B@
+??_R4C_TEBeamEntPoint@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBeamEntPoint@@@8
   DD OFFSET ??_R3C_TEBeamEntPoint@@8
   DB 8 DUP (0)
-; 0x10261988 +20: ??_R4C_TEBeamEnts@@6BC_TEBaseBeam@@@
-PUBLIC ??_R4C_TEBeamEnts@@6BC_TEBaseBeam@@@
-??_R4C_TEBeamEnts@@6BC_TEBaseBeam@@@ LABEL BYTE
+; 0x10261988 +20: ??_R4C_TEBeamEnts@@6B@
+PUBLIC ??_R4C_TEBeamEnts@@6B@
+??_R4C_TEBeamEnts@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBeamEnts@@@8
   DD OFFSET ??_R3C_TEBeamEnts@@8
   DB 8 DUP (0)
-; 0x102619f4 +20: ??_R4C_TEBeamLaser@@6BC_TEBaseBeam@@@
-PUBLIC ??_R4C_TEBeamLaser@@6BC_TEBaseBeam@@@
-??_R4C_TEBeamLaser@@6BC_TEBaseBeam@@@ LABEL BYTE
+; 0x102619f4 +20: ??_R4C_TEBeamLaser@@6B@
+PUBLIC ??_R4C_TEBeamLaser@@6B@
+??_R4C_TEBeamLaser@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBeamLaser@@@8
   DD OFFSET ??_R3C_TEBeamLaser@@8
   DB 8 DUP (0)
-; 0x10261a60 +20: ??_R4C_TEBeamPoints@@6BC_TEBaseBeam@@@
-PUBLIC ??_R4C_TEBeamPoints@@6BC_TEBaseBeam@@@
-??_R4C_TEBeamPoints@@6BC_TEBaseBeam@@@ LABEL BYTE
+; 0x10261a60 +20: ??_R4C_TEBeamPoints@@6B@
+PUBLIC ??_R4C_TEBeamPoints@@6B@
+??_R4C_TEBeamPoints@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBeamPoints@@@8
   DD OFFSET ??_R3C_TEBeamPoints@@8
   DB 8 DUP (0)
-; 0x10261acc +20: ??_R4C_TEBeamRing@@6BC_TEBaseBeam@@@
-PUBLIC ??_R4C_TEBeamRing@@6BC_TEBaseBeam@@@
-??_R4C_TEBeamRing@@6BC_TEBaseBeam@@@ LABEL BYTE
+; 0x10261acc +20: ??_R4C_TEBeamRing@@6B@
+PUBLIC ??_R4C_TEBeamRing@@6B@
+??_R4C_TEBeamRing@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBeamRing@@@8
   DD OFFSET ??_R3C_TEBeamRing@@8
   DB 8 DUP (0)
-; 0x10261b38 +20: ??_R4C_TEBeamRingPoint@@6BC_TEBaseBeam@@@
-PUBLIC ??_R4C_TEBeamRingPoint@@6BC_TEBaseBeam@@@
-??_R4C_TEBeamRingPoint@@6BC_TEBaseBeam@@@ LABEL BYTE
+; 0x10261b38 +20: ??_R4C_TEBeamRingPoint@@6B@
+PUBLIC ??_R4C_TEBeamRingPoint@@6B@
+??_R4C_TEBeamRingPoint@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBeamRingPoint@@@8
   DD OFFSET ??_R3C_TEBeamRingPoint@@8
   DB 8 DUP (0)
-; 0x10261ba4 +20: ??_R4C_TEBeamSpline@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEBeamSpline@@6BC_BaseTempEntity@@@
-??_R4C_TEBeamSpline@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261ba4 +20: ??_R4C_TEBeamSpline@@6B@
+PUBLIC ??_R4C_TEBeamSpline@@6B@
+??_R4C_TEBeamSpline@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBeamSpline@@@8
   DD OFFSET ??_R3C_TEBeamSpline@@8
   DB 4 DUP (0)
-; 0x10261c0c +20: ??_R4C_TEBloodSprite@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEBloodSprite@@6BC_BaseTempEntity@@@
-??_R4C_TEBloodSprite@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261c0c +20: ??_R4C_TEBloodSprite@@6B@
+PUBLIC ??_R4C_TEBloodSprite@@6B@
+??_R4C_TEBloodSprite@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBloodSprite@@@8
   DD OFFSET ??_R3C_TEBloodSprite@@8
   DB 4 DUP (0)
-; 0x10261c74 +20: ??_R4C_TEBloodStream@@6BC_TEParticleSystem@@@
-PUBLIC ??_R4C_TEBloodStream@@6BC_TEParticleSystem@@@
-??_R4C_TEBloodStream@@6BC_TEParticleSystem@@@ LABEL BYTE
+; 0x10261c74 +20: ??_R4C_TEBloodStream@@6B@
+PUBLIC ??_R4C_TEBloodStream@@6B@
+??_R4C_TEBloodStream@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBloodStream@@@8
   DD OFFSET ??_R3C_TEBloodStream@@8
-; 0x10261d88 +20: ??_R4C_TEBreakModel@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEBreakModel@@6BC_BaseTempEntity@@@
-??_R4C_TEBreakModel@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261d88 +20: ??_R4C_TEBreakModel@@6B@
+PUBLIC ??_R4C_TEBreakModel@@6B@
+??_R4C_TEBreakModel@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBreakModel@@@8
   DD OFFSET ??_R3C_TEBreakModel@@8
   DB 4 DUP (0)
-; 0x10261df0 +20: ??_R4C_TEBSPDecal@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEBSPDecal@@6BC_BaseTempEntity@@@
-??_R4C_TEBSPDecal@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261df0 +20: ??_R4C_TEBSPDecal@@6B@
+PUBLIC ??_R4C_TEBSPDecal@@6B@
+??_R4C_TEBSPDecal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBSPDecal@@@8
   DD OFFSET ??_R3C_TEBSPDecal@@8
   DB 4 DUP (0)
-; 0x10261e58 +20: ??_R4C_TEBubbles@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEBubbles@@6BC_BaseTempEntity@@@
-??_R4C_TEBubbles@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261e58 +20: ??_R4C_TEBubbles@@6B@
+PUBLIC ??_R4C_TEBubbles@@6B@
+??_R4C_TEBubbles@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBubbles@@@8
   DD OFFSET ??_R3C_TEBubbles@@8
   DB 4 DUP (0)
-; 0x10261ec0 +20: ??_R4C_TEBubbleTrail@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEBubbleTrail@@6BC_BaseTempEntity@@@
-??_R4C_TEBubbleTrail@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261ec0 +20: ??_R4C_TEBubbleTrail@@6B@
+PUBLIC ??_R4C_TEBubbleTrail@@6B@
+??_R4C_TEBubbleTrail@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEBubbleTrail@@@8
   DD OFFSET ??_R3C_TEBubbleTrail@@8
   DB 4 DUP (0)
-; 0x10261f28 +20: ??_R4C_TEDecal@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEDecal@@6BC_BaseTempEntity@@@
-??_R4C_TEDecal@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261f28 +20: ??_R4C_TEDecal@@6B@
+PUBLIC ??_R4C_TEDecal@@6B@
+??_R4C_TEDecal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEDecal@@@8
   DD OFFSET ??_R3C_TEDecal@@8
   DB 4 DUP (0)
-; 0x10261f90 +20: ??_R4C_TEDynamicLight@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEDynamicLight@@6BC_BaseTempEntity@@@
-??_R4C_TEDynamicLight@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261f90 +20: ??_R4C_TEDynamicLight@@6B@
+PUBLIC ??_R4C_TEDynamicLight@@6B@
+??_R4C_TEDynamicLight@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEDynamicLight@@@8
   DD OFFSET ??_R3C_TEDynamicLight@@8
   DB 4 DUP (0)
-; 0x10261ff8 +20: ??_R4C_TEEnergySplash@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEEnergySplash@@6BC_BaseTempEntity@@@
-??_R4C_TEEnergySplash@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10261ff8 +20: ??_R4C_TEEnergySplash@@6B@
+PUBLIC ??_R4C_TEEnergySplash@@6B@
+??_R4C_TEEnergySplash@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEEnergySplash@@@8
   DD OFFSET ??_R3C_TEEnergySplash@@8
   DB 4 DUP (0)
-; 0x10262060 +24: ??_R1A@?0A@A@IPartitionEnumerator@@8
-PUBLIC ??_R1A@?0A@A@IPartitionEnumerator@@8
-??_R1A@?0A@A@IPartitionEnumerator@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIPartitionEnumerator@@@8
-ORIGBYTES 0x10262064, 20
-  DB 8 DUP (0)
-; 0x102620c0 +20: ??_R4C_TEExplosion@@6BC_TEParticleSystem@@@
-PUBLIC ??_R4C_TEExplosion@@6BC_TEParticleSystem@@@
-??_R4C_TEExplosion@@6BC_TEParticleSystem@@@ LABEL BYTE
+; 0x102620c0 +20: ??_R4C_TEExplosion@@6B@
+PUBLIC ??_R4C_TEExplosion@@6B@
+??_R4C_TEExplosion@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEExplosion@@@8
   DD OFFSET ??_R3C_TEExplosion@@8
   DB 4 DUP (0)
-; 0x102621a8 +20: ??_R4C_TEFizz@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEFizz@@6BC_BaseTempEntity@@@
-??_R4C_TEFizz@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x102621a8 +20: ??_R4C_TEFizz@@6B@
+PUBLIC ??_R4C_TEFizz@@6B@
+??_R4C_TEFizz@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEFizz@@@8
   DD OFFSET ??_R3C_TEFizz@@8
   DB 4 DUP (0)
-; 0x10262210 +20: ??_R4C_TEFogRipple@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEFogRipple@@6BC_BaseTempEntity@@@
-??_R4C_TEFogRipple@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262210 +20: ??_R4C_TEFogRipple@@6B@
+PUBLIC ??_R4C_TEFogRipple@@6B@
+??_R4C_TEFogRipple@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEFogRipple@@@8
   DD OFFSET ??_R3C_TEFogRipple@@8
   DB 4 DUP (0)
-; 0x10262278 +20: ??_R4C_TEFootprintDecal@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEFootprintDecal@@6BC_BaseTempEntity@@@
-??_R4C_TEFootprintDecal@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262278 +20: ??_R4C_TEFootprintDecal@@6B@
+PUBLIC ??_R4C_TEFootprintDecal@@6B@
+??_R4C_TEFootprintDecal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEFootprintDecal@@@8
   DD OFFSET ??_R3C_TEFootprintDecal@@8
-; 0x1026232c +20: ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@
-??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x1026232c +20: ??_R4C_TEShatterSurface@@6B@
+PUBLIC ??_R4C_TEShatterSurface@@6B@
+??_R4C_TEShatterSurface@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEShatterSurface@@@8
   DD OFFSET ??_R3C_TEShatterSurface@@8
   DB 4 DUP (0)
-; 0x10262394 +20: ??_R4C_TEGlowSprite@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEGlowSprite@@6BC_BaseTempEntity@@@
-??_R4C_TEGlowSprite@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262394 +20: ??_R4C_TEGlowSprite@@6B@
+PUBLIC ??_R4C_TEGlowSprite@@6B@
+??_R4C_TEGlowSprite@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEGlowSprite@@@8
   DD OFFSET ??_R3C_TEGlowSprite@@8
   DB 4 DUP (0)
-; 0x102623fc +20: ??_R4C_TEGunshotDecal@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEGunshotDecal@@6BC_BaseTempEntity@@@
-??_R4C_TEGunshotDecal@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x102623fc +20: ??_R4C_TEGunshotDecal@@6B@
+PUBLIC ??_R4C_TEGunshotDecal@@6B@
+??_R4C_TEGunshotDecal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEGunshotDecal@@@8
   DD OFFSET ??_R3C_TEGunshotDecal@@8
   DB 12 DUP (0)
-; 0x102624ac +20: ??_R4C_TEExplosiveGunshotDecal@@6BC_TEGunshotDecal@@@
-PUBLIC ??_R4C_TEExplosiveGunshotDecal@@6BC_TEGunshotDecal@@@
-??_R4C_TEExplosiveGunshotDecal@@6BC_TEGunshotDecal@@@ LABEL BYTE
+; 0x102624ac +20: ??_R4C_TEExplosiveGunshotDecal@@6B@
+PUBLIC ??_R4C_TEExplosiveGunshotDecal@@6B@
+??_R4C_TEExplosiveGunshotDecal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEExplosiveGunshotDecal@@@8
   DD OFFSET ??_R3C_TEExplosiveGunshotDecal@@8
   DB 8 DUP (0)
-; 0x10262518 +20: ??_R4C_TEImpact@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEImpact@@6BC_BaseTempEntity@@@
-??_R4C_TEImpact@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262518 +20: ??_R4C_TEImpact@@6B@
+PUBLIC ??_R4C_TEImpact@@6B@
+??_R4C_TEImpact@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEImpact@@@8
   DD OFFSET ??_R3C_TEImpact@@8
   DB 4 DUP (0)
-; 0x10262580 +20: ??_R4C_TEInspectionFX@@6BC_TEParticleSystem@@@
-PUBLIC ??_R4C_TEInspectionFX@@6BC_TEParticleSystem@@@
-??_R4C_TEInspectionFX@@6BC_TEParticleSystem@@@ LABEL BYTE
+; 0x10262580 +20: ??_R4C_TEInspectionFX@@6B@
+PUBLIC ??_R4C_TEInspectionFX@@6B@
+??_R4C_TEInspectionFX@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEInspectionFX@@@8
   DD OFFSET ??_R3C_TEInspectionFX@@8
   DB 8 DUP (0)
-; 0x102625ec +20: ??_R4C_TEKillPlayerAttachments@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEKillPlayerAttachments@@6BC_BaseTempEntity@@@
-??_R4C_TEKillPlayerAttachments@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x102625ec +20: ??_R4C_TEKillPlayerAttachments@@6B@
+PUBLIC ??_R4C_TEKillPlayerAttachments@@6B@
+??_R4C_TEKillPlayerAttachments@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEKillPlayerAttachments@@@8
   DD OFFSET ??_R3C_TEKillPlayerAttachments@@8
-; 0x102626a0 +20: ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@
-??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@ LABEL BYTE
+; 0x102626a0 +20: ??_R4C_LocalTempEntity@@6B@
+PUBLIC ??_R4C_LocalTempEntity@@6B@
+??_R4C_LocalTempEntity@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_LocalTempEntity@@@8
   DD OFFSET ??_R3C_LocalTempEntity@@8
   DB 12 DUP (0)
-; 0x10262800 +20: ??_R4C_TEMuzzleFlash@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEMuzzleFlash@@6BC_BaseTempEntity@@@
-??_R4C_TEMuzzleFlash@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262800 +20: ??_R4C_TEMuzzleFlash@@6B@
+PUBLIC ??_R4C_TEMuzzleFlash@@6B@
+??_R4C_TEMuzzleFlash@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEMuzzleFlash@@@8
   DD OFFSET ??_R3C_TEMuzzleFlash@@8
   DB 4 DUP (0)
-; 0x10262868 +20: ??_R4C_TEParticleSystem@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEParticleSystem@@6BC_BaseTempEntity@@@
-??_R4C_TEParticleSystem@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262868 +20: ??_R4C_TEParticleSystem@@6B@
+PUBLIC ??_R4C_TEParticleSystem@@6B@
+??_R4C_TEParticleSystem@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEParticleSystem@@@8
   DD OFFSET ??_R3C_TEParticleSystem@@8
   DB 8 DUP (0)
-; 0x10262904 +20: ??_R4C_TEPlayerDecal@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEPlayerDecal@@6BC_BaseTempEntity@@@
-??_R4C_TEPlayerDecal@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262904 +20: ??_R4C_TEPlayerDecal@@6B@
+PUBLIC ??_R4C_TEPlayerDecal@@6B@
+??_R4C_TEPlayerDecal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEPlayerDecal@@@8
   DD OFFSET ??_R3C_TEPlayerDecal@@8
   DB 4 DUP (0)
-; 0x1026296c +20: ??_R4C_TEShowLine@@6BC_TEParticleSystem@@@
-PUBLIC ??_R4C_TEShowLine@@6BC_TEParticleSystem@@@
-??_R4C_TEShowLine@@6BC_TEParticleSystem@@@ LABEL BYTE
+; 0x1026296c +20: ??_R4C_TEShowLine@@6B@
+PUBLIC ??_R4C_TEShowLine@@6B@
+??_R4C_TEShowLine@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEShowLine@@@8
   DD OFFSET ??_R3C_TEShowLine@@8
   DB 8 DUP (0)
-; 0x102629d8 +20: ??_R4C_TESmoke@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TESmoke@@6BC_BaseTempEntity@@@
-??_R4C_TESmoke@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x102629d8 +20: ??_R4C_TESmoke@@6B@
+PUBLIC ??_R4C_TESmoke@@6B@
+??_R4C_TESmoke@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TESmoke@@@8
   DD OFFSET ??_R3C_TESmoke@@8
   DB 4 DUP (0)
-; 0x10262a40 +20: ??_R4C_TESparks@@6BC_TEParticleSystem@@@
-PUBLIC ??_R4C_TESparks@@6BC_TEParticleSystem@@@
-??_R4C_TESparks@@6BC_TEParticleSystem@@@ LABEL BYTE
+; 0x10262a40 +20: ??_R4C_TESparks@@6B@
+PUBLIC ??_R4C_TESparks@@6B@
+??_R4C_TESparks@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TESparks@@@8
   DD OFFSET ??_R3C_TESparks@@8
   DB 8 DUP (0)
-; 0x10262aac +20: ??_R4C_TESprite@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TESprite@@6BC_BaseTempEntity@@@
-??_R4C_TESprite@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262aac +20: ??_R4C_TESprite@@6B@
+PUBLIC ??_R4C_TESprite@@6B@
+??_R4C_TESprite@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TESprite@@@8
   DD OFFSET ??_R3C_TESprite@@8
   DB 4 DUP (0)
-; 0x10262b14 +20: ??_R4C_TESpriteSpray@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TESpriteSpray@@6BC_BaseTempEntity@@@
-??_R4C_TESpriteSpray@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262b14 +20: ??_R4C_TESpriteSpray@@6B@
+PUBLIC ??_R4C_TESpriteSpray@@6B@
+??_R4C_TESpriteSpray@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TESpriteSpray@@@8
   DD OFFSET ??_R3C_TESpriteSpray@@8
   DB 4 DUP (0)
-; 0x10262b7c +20: ??_R4C_TETextMessage@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TETextMessage@@6BC_BaseTempEntity@@@
-??_R4C_TETextMessage@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262b7c +20: ??_R4C_TETextMessage@@6B@
+PUBLIC ??_R4C_TETextMessage@@6B@
+??_R4C_TETextMessage@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TETextMessage@@@8
   DD OFFSET ??_R3C_TETextMessage@@8
   DB 4 DUP (0)
-; 0x10262be4 +20: ??_R4C_TETParticle@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TETParticle@@6BC_BaseTempEntity@@@
-??_R4C_TETParticle@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262be4 +20: ??_R4C_TETParticle@@6B@
+PUBLIC ??_R4C_TETParticle@@6B@
+??_R4C_TETParticle@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TETParticle@@@8
   DD OFFSET ??_R3C_TETParticle@@8
   DB 4 DUP (0)
-; 0x10262c4c +20: ??_R4C_TETParticleAttached@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TETParticleAttached@@6BC_BaseTempEntity@@@
-??_R4C_TETParticleAttached@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262c4c +20: ??_R4C_TETParticleAttached@@6B@
+PUBLIC ??_R4C_TETParticleAttached@@6B@
+??_R4C_TETParticleAttached@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TETParticleAttached@@@8
   DD OFFSET ??_R3C_TETParticleAttached@@8
   DB 4 DUP (0)
-; 0x10262cb4 +20: ??_R4C_TETParticleHUD@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TETParticleHUD@@6BC_BaseTempEntity@@@
-??_R4C_TETParticleHUD@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262cb4 +20: ??_R4C_TETParticleHUD@@6B@
+PUBLIC ??_R4C_TETParticleHUD@@6B@
+??_R4C_TETParticleHUD@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TETParticleHUD@@@8
   DD OFFSET ??_R3C_TETParticleHUD@@8
   DB 4 DUP (0)
-; 0x10262d1c +20: ??_R4C_TETracer@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TETracer@@6BC_BaseTempEntity@@@
-??_R4C_TETracer@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262d1c +20: ??_R4C_TETracer@@6B@
+PUBLIC ??_R4C_TETracer@@6B@
+??_R4C_TETracer@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TETracer@@@8
   DD OFFSET ??_R3C_TETracer@@8
   DB 4 DUP (0)
-; 0x10262d84 +20: ??_R4C_TEUserTracer@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEUserTracer@@6BC_BaseTempEntity@@@
-??_R4C_TEUserTracer@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262d84 +20: ??_R4C_TEUserTracer@@6B@
+PUBLIC ??_R4C_TEUserTracer@@6B@
+??_R4C_TEUserTracer@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEUserTracer@@@8
   DD OFFSET ??_R3C_TEUserTracer@@8
   DB 4 DUP (0)
-; 0x10262dec +20: ??_R4C_TEWorldDecal@@6BC_BaseTempEntity@@@
-PUBLIC ??_R4C_TEWorldDecal@@6BC_BaseTempEntity@@@
-??_R4C_TEWorldDecal@@6BC_BaseTempEntity@@@ LABEL BYTE
+; 0x10262dec +20: ??_R4C_TEWorldDecal@@6B@
+PUBLIC ??_R4C_TEWorldDecal@@6B@
+??_R4C_TEWorldDecal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEWorldDecal@@@8
   DD OFFSET ??_R3C_TEWorldDecal@@8
   DB 4 DUP (0)
-; 0x10262e54 +20: ??_R4C_TestTraceline@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_TestTraceline@@6BC_BaseEntity@@@
-??_R4C_TestTraceline@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10262e54 +20: ??_R4C_TestTraceline@@6B@
+PUBLIC ??_R4C_TestTraceline@@6B@
+??_R4C_TestTraceline@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TestTraceline@@@8
   DD OFFSET ??_R3C_TestTraceline@@8
@@ -1013,43 +961,13 @@ PUBLIC ??_R4CClientModeDialog@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCClientModeDialog@@@8
   DD OFFSET ??_R3CClientModeDialog@@8
-; 0x10262f58 +20: ??_R4CDirtySpatialPartitionEntityList@@6BCAutoGameSystem@@@
-PUBLIC ??_R4CDirtySpatialPartitionEntityList@@6BCAutoGameSystem@@@
-??_R4CDirtySpatialPartitionEntityList@@6BCAutoGameSystem@@@ LABEL BYTE
+; 0x10262f58 +20: ??_R4CDirtySpatialPartitionEntityList@@6B@
+PUBLIC ??_R4CDirtySpatialPartitionEntityList@@6B@
+??_R4CDirtySpatialPartitionEntityList@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCDirtySpatialPartitionEntityList@@@8
   DD OFFSET ??_R3CDirtySpatialPartitionEntityList@@8
-; 0x10262f6c +24: ??_R17?0A@A@IPartitionQueryCallback@@8
-PUBLIC ??_R17?0A@A@IPartitionQueryCallback@@8
-??_R17?0A@A@IPartitionQueryCallback@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIPartitionQueryCallback@@@8
-ORIGBYTES 0x10262f70, 20
-  DB 8 DUP (0)
-; 0x10262fcc +24: ??_R1A@?0A@A@CDirtySpatialPartitionEntityList@@8
-PUBLIC ??_R1A@?0A@A@CDirtySpatialPartitionEntityList@@8
-??_R1A@?0A@A@CDirtySpatialPartitionEntityList@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCDirtySpatialPartitionEntityList@@@8
-ORIGBYTES 0x10262fd0, 20
-; 0x10262fe4 +24: ??_R2CDirtySpatialPartitionEntityList@@8
-PUBLIC ??_R2CDirtySpatialPartitionEntityList@@8
-??_R2CDirtySpatialPartitionEntityList@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CDirtySpatialPartitionEntityList@@8
-  DD OFFSET ??_R1A@?0A@A@CAutoGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@CBaseGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DD OFFSET ??_R17?0A@A@IPartitionQueryCallback@@8
-  DB 000h,000h,000h,000h
-; 0x10262ffc +16: ??_R3CDirtySpatialPartitionEntityList@@8
-PUBLIC ??_R3CDirtySpatialPartitionEntityList@@8
-??_R3CDirtySpatialPartitionEntityList@@8 LABEL BYTE
-ORIGBYTES 0x10262ffc, 12
-  DD OFFSET ??_R2CDirtySpatialPartitionEntityList@@8
-; 0x1026300c +20: ??_R4CDirtySpatialPartitionEntityList@@6BIPartitionQueryCallback@@@
-PUBLIC ??_R4CDirtySpatialPartitionEntityList@@6BIPartitionQueryCallback@@@
-??_R4CDirtySpatialPartitionEntityList@@6BIPartitionQueryCallback@@@ LABEL BYTE
-ORIGBYTES 0x1026300c, 12
-  DD OFFSET ??_R0?AVCDirtySpatialPartitionEntityList@@@8
-  DD OFFSET ??_R3CDirtySpatialPartitionEntityList@@8
+  DB 4 DUP (0)
 ; 0x10263020 +24: ??_R1A@?0A@A@ICollideable@@8
 PUBLIC ??_R1A@?0A@A@ICollideable@@8
 ??_R1A@?0A@A@ICollideable@@8 LABEL BYTE
@@ -1152,245 +1070,234 @@ PUBLIC ??_R4CTraceFilterSimpleList@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCTraceFilterSimpleList@@@8
   DD OFFSET ??_R3CTraceFilterSimpleList@@8
-; 0x102634a8 +20: ??_R4CAmmoCounter@@6BCManagedHudElement@@@
-PUBLIC ??_R4CAmmoCounter@@6BCManagedHudElement@@@
-??_R4CAmmoCounter@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x102634a8 +20: ??_R4CAmmoCounter@@6B@
+PUBLIC ??_R4CAmmoCounter@@6B@
+??_R4CAmmoCounter@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCAmmoCounter@@@8
   DD OFFSET ??_R3CAmmoCounter@@8
-; 0x1026355c +20: ??_R4CBloodBar@@6BCManagedHudElement@@@
-PUBLIC ??_R4CBloodBar@@6BCManagedHudElement@@@
-??_R4CBloodBar@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x1026355c +20: ??_R4CBloodBar@@6B@
+PUBLIC ??_R4CBloodBar@@6B@
+??_R4CBloodBar@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCBloodBar@@@8
   DD OFFSET ??_R3CBloodBar@@8
   DB 8 DUP (0)
-; 0x102635c8 +20: ??_R4CBossHealthBar@@6BCManagedHudElement@@@
-PUBLIC ??_R4CBossHealthBar@@6BCManagedHudElement@@@
-??_R4CBossHealthBar@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x102635c8 +20: ??_R4CBossHealthBar@@6B@
+PUBLIC ??_R4CBossHealthBar@@6B@
+??_R4CBossHealthBar@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCBossHealthBar@@@8
   DD OFFSET ??_R3CBossHealthBar@@8
   DB 8 DUP (0)
-; 0x10263634 +20: ??_R4CCredits@@6BCManagedHudElement@@@
-PUBLIC ??_R4CCredits@@6BCManagedHudElement@@@
-??_R4CCredits@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263634 +20: ??_R4CCredits@@6B@
+PUBLIC ??_R4CCredits@@6B@
+??_R4CCredits@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCCredits@@@8
   DD OFFSET ??_R3CCredits@@8
   DB 8 DUP (0)
-; 0x102636a0 +20: ??_R4CDiscipline@@6BCManagedHudElement@@@
-PUBLIC ??_R4CDiscipline@@6BCManagedHudElement@@@
-??_R4CDiscipline@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x102636a0 +20: ??_R4CDiscipline@@6B@
+PUBLIC ??_R4CDiscipline@@6B@
+??_R4CDiscipline@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCDiscipline@@@8
   DD OFFSET ??_R3CDiscipline@@8
   DB 8 DUP (0)
-; 0x1026370c +20: ??_R4CFeedBar@@6BCManagedHudElement@@@
-PUBLIC ??_R4CFeedBar@@6BCManagedHudElement@@@
-??_R4CFeedBar@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x1026370c +20: ??_R4CFeedBar@@6B@
+PUBLIC ??_R4CFeedBar@@6B@
+??_R4CFeedBar@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCFeedBar@@@8
   DD OFFSET ??_R3CFeedBar@@8
   DB 8 DUP (0)
-; 0x10263778 +20: ??_R4CFrenzyBar@@6BCManagedHudElement@@@
-PUBLIC ??_R4CFrenzyBar@@6BCManagedHudElement@@@
-??_R4CFrenzyBar@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263778 +20: ??_R4CFrenzyBar@@6B@
+PUBLIC ??_R4CFrenzyBar@@6B@
+??_R4CFrenzyBar@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCFrenzyBar@@@8
   DD OFFSET ??_R3CFrenzyBar@@8
   DB 8 DUP (0)
-; 0x102637e4 +20: ??_R4CHealthAnkh@@6BCManagedHudElement@@@
-PUBLIC ??_R4CHealthAnkh@@6BCManagedHudElement@@@
-??_R4CHealthAnkh@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x102637e4 +20: ??_R4CHealthAnkh@@6B@
+PUBLIC ??_R4CHealthAnkh@@6B@
+??_R4CHealthAnkh@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHealthAnkh@@@8
   DD OFFSET ??_R3CHealthAnkh@@8
   DB 8 DUP (0)
-; 0x10263850 +20: ??_R4CHudAreaIcon@@6BCManagedHudElement@@@
-PUBLIC ??_R4CHudAreaIcon@@6BCManagedHudElement@@@
-??_R4CHudAreaIcon@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263850 +20: ??_R4CHudAreaIcon@@6B@
+PUBLIC ??_R4CHudAreaIcon@@6B@
+??_R4CHudAreaIcon@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHudAreaIcon@@@8
   DD OFFSET ??_R3CHudAreaIcon@@8
   DB 8 DUP (0)
-; 0x102638bc +20: ??_R4CHudDialog@@6BCManagedHudElement@@@
-PUBLIC ??_R4CHudDialog@@6BCManagedHudElement@@@
-??_R4CHudDialog@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x102638bc +20: ??_R4CHudDialog@@6B@
+PUBLIC ??_R4CHudDialog@@6B@
+??_R4CHudDialog@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHudDialog@@@8
   DD OFFSET ??_R3CHudDialog@@8
   DB 8 DUP (0)
-; 0x10263928 +20: ??_R4CHudInfo@@6BCManagedHudElement@@@
-PUBLIC ??_R4CHudInfo@@6BCManagedHudElement@@@
-??_R4CHudInfo@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263928 +20: ??_R4CHudInfo@@6B@
+PUBLIC ??_R4CHudInfo@@6B@
+??_R4CHudInfo@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHudInfo@@@8
   DD OFFSET ??_R3CHudInfo@@8
   DB 8 DUP (0)
-; 0x10263994 +20: ??_R4CHudInfoBar@@6BCManagedHudElement@@@
-PUBLIC ??_R4CHudInfoBar@@6BCManagedHudElement@@@
-??_R4CHudInfoBar@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263994 +20: ??_R4CHudInfoBar@@6B@
+PUBLIC ??_R4CHudInfoBar@@6B@
+??_R4CHudInfoBar@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHudInfoBar@@@8
   DD OFFSET ??_R3CHudInfoBar@@8
-  DB 8 DUP (0)
-; 0x10263a50 +24: ??_R1A@?0A@A@IHudManagerPanel@@8
-PUBLIC ??_R1A@?0A@A@IHudManagerPanel@@8
-??_R1A@?0A@A@IHudManagerPanel@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIHudManagerPanel@@@8
-ORIGBYTES 0x10263a54, 20
   DB 12 DUP (0)
-; 0x10263af4 +20: ??_R4C_HudTimer@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_HudTimer@@6BC_BaseEntity@@@
-??_R4C_HudTimer@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10263af4 +20: ??_R4C_HudTimer@@6B@
+PUBLIC ??_R4C_HudTimer@@6B@
+??_R4C_HudTimer@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_HudTimer@@@8
   DD OFFSET ??_R3C_HudTimer@@8
-; 0x10263ba8 +20: ??_R4CHudTimerUI@@6BCManagedHudElement@@@
-PUBLIC ??_R4CHudTimerUI@@6BCManagedHudElement@@@
-??_R4CHudTimerUI@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263ba8 +20: ??_R4CHudTimerUI@@6B@
+PUBLIC ??_R4CHudTimerUI@@6B@
+??_R4CHudTimerUI@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHudTimerUI@@@8
   DD OFFSET ??_R3CHudTimerUI@@8
   DB 8 DUP (0)
-; 0x10263c14 +20: ??_R4CHudUseIcon@@6BCManagedHudElement@@@
-PUBLIC ??_R4CHudUseIcon@@6BCManagedHudElement@@@
-??_R4CHudUseIcon@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263c14 +20: ??_R4CHudUseIcon@@6B@
+PUBLIC ??_R4CHudUseIcon@@6B@
+??_R4CHudUseIcon@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHudUseIcon@@@8
   DD OFFSET ??_R3CHudUseIcon@@8
   DB 8 DUP (0)
-; 0x10263c80 +20: ??_R4CItemInfo@@6BCManagedHudElement@@@
-PUBLIC ??_R4CItemInfo@@6BCManagedHudElement@@@
-??_R4CItemInfo@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263c80 +20: ??_R4CItemInfo@@6B@
+PUBLIC ??_R4CItemInfo@@6B@
+??_R4CItemInfo@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCItemInfo@@@8
   DD OFFSET ??_R3CItemInfo@@8
   DB 12 DUP (0)
-; 0x10263d80 +20: ??_R4CMoneyBar@@6BCManagedHudElement@@@
-PUBLIC ??_R4CMoneyBar@@6BCManagedHudElement@@@
-??_R4CMoneyBar@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263d30 +20: ??_R4CManagedHudElement@@6B@
+PUBLIC ??_R4CManagedHudElement@@6B@
+??_R4CManagedHudElement@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVCManagedHudElement@@@8
+  DD OFFSET ??_R3CManagedHudElement@@8
+  DB 12 DUP (0)
+; 0x10263d80 +20: ??_R4CMoneyBar@@6B@
+PUBLIC ??_R4CMoneyBar@@6B@
+??_R4CMoneyBar@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCMoneyBar@@@8
   DD OFFSET ??_R3CMoneyBar@@8
   DB 8 DUP (0)
-; 0x10263dec +20: ??_R4CPhysicsHand@@6BCManagedHudElement@@@
-PUBLIC ??_R4CPhysicsHand@@6BCManagedHudElement@@@
-??_R4CPhysicsHand@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263dec +20: ??_R4CPhysicsHand@@6B@
+PUBLIC ??_R4CPhysicsHand@@6B@
+??_R4CPhysicsHand@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCPhysicsHand@@@8
   DD OFFSET ??_R3CPhysicsHand@@8
   DB 8 DUP (0)
-; 0x10263e58 +20: ??_R4CProgBar@@6BCManagedHudElement@@@
-PUBLIC ??_R4CProgBar@@6BCManagedHudElement@@@
-??_R4CProgBar@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263e58 +20: ??_R4CProgBar@@6B@
+PUBLIC ??_R4CProgBar@@6B@
+??_R4CProgBar@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCProgBar@@@8
   DD OFFSET ??_R3CProgBar@@8
   DB 8 DUP (0)
-; 0x10263f94 +20: ??_R4CSignUI@@6BCManagedHudElement@@@
-PUBLIC ??_R4CSignUI@@6BCManagedHudElement@@@
-??_R4CSignUI@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10263f94 +20: ??_R4CSignUI@@6B@
+PUBLIC ??_R4CSignUI@@6B@
+??_R4CSignUI@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCSignUI@@@8
   DD OFFSET ??_R3CSignUI@@8
   DB 8 DUP (0)
-; 0x10264000 +20: ??_R4CStealth@@6BCManagedHudElement@@@
-PUBLIC ??_R4CStealth@@6BCManagedHudElement@@@
-??_R4CStealth@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x10264000 +20: ??_R4CStealth@@6B@
+PUBLIC ??_R4CStealth@@6B@
+??_R4CStealth@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCStealth@@@8
   DD OFFSET ??_R3CStealth@@8
   DB 8 DUP (0)
-; 0x1026406c +20: ??_R4CTargeted@@6BCManagedHudElement@@@
-PUBLIC ??_R4CTargeted@@6BCManagedHudElement@@@
-??_R4CTargeted@@6BCManagedHudElement@@@ LABEL BYTE
+; 0x1026406c +20: ??_R4CTargeted@@6B@
+PUBLIC ??_R4CTargeted@@6B@
+??_R4CTargeted@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCTargeted@@@8
   DD OFFSET ??_R3CTargeted@@8
-  DB 4 DUP (0)
-; 0x10264144 +24: ??_R1A@?0A@A@IMainMenu@@8
-PUBLIC ??_R1A@?0A@A@IMainMenu@@8
-??_R1A@?0A@A@IMainMenu@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIMainMenu@@@8
-ORIGBYTES 0x10264148, 20
-; 0x1026431c +20: ??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@
-??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@ LABEL BYTE
+  DB 12 DUP (0)
+; 0x1026431c +20: ??_R4C_BaseCombatWeapon@@6B@
+PUBLIC ??_R4C_BaseCombatWeapon@@6B@
+??_R4C_BaseCombatWeapon@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseCombatWeapon@@@8
   DD OFFSET ??_R3C_BaseCombatWeapon@@8
-; 0x102644f0 +20: ??_R4C_BaseGrenade@@6BC_BaseCombatCharacter@@@
-PUBLIC ??_R4C_BaseGrenade@@6BC_BaseCombatCharacter@@@
-??_R4C_BaseGrenade@@6BC_BaseCombatCharacter@@@ LABEL BYTE
+; 0x102644f0 +20: ??_R4C_BaseGrenade@@6B@
+PUBLIC ??_R4C_BaseGrenade@@6B@
+??_R4C_BaseGrenade@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseGrenade@@@8
   DD OFFSET ??_R3C_BaseGrenade@@8
-; 0x102645b4 +20: ??_R4C_BaseParticleEntity@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_BaseParticleEntity@@6BC_BaseEntity@@@
-??_R4C_BaseParticleEntity@@6BC_BaseEntity@@@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVC_BaseParticleEntity@@@8
-  DD OFFSET ??_R3C_BaseParticleEntity@@8
-  DB 12 DUP (0)
 ; 0x10264654 +20: ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@
 PUBLIC ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@
 ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@ LABEL BYTE
 ORIGBYTES 0x10264654, 12
   DD OFFSET ??_R0?AVC_BaseParticleEntity@@@8
   DD OFFSET ??_R3C_BaseParticleEntity@@8
-; 0x10264668 +20: ??_R4C_BaseViewModel@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_BaseViewModel@@6BC_BaseAnimating@@@
-??_R4C_BaseViewModel@@6BC_BaseAnimating@@@ LABEL BYTE
+; 0x10264668 +20: ??_R4C_BaseViewModel@@6B@
+PUBLIC ??_R4C_BaseViewModel@@6B@
+??_R4C_BaseViewModel@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseViewModel@@@8
   DD OFFSET ??_R3C_BaseViewModel@@8
   DB 4 DUP (0)
-; 0x10264720 +20: ??_R4C_Beam@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_Beam@@6BC_BaseEntity@@@
-??_R4C_Beam@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10264720 +20: ??_R4C_Beam@@6B@
+PUBLIC ??_R4C_Beam@@6B@
+??_R4C_Beam@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_Beam@@@8
   DD OFFSET ??_R3C_Beam@@8
-; 0x102647d4 +20: ??_R4C_AI_BaseNPC@@6BC_BaseVCombatCharacter@@@
-PUBLIC ??_R4C_AI_BaseNPC@@6BC_BaseVCombatCharacter@@@
-??_R4C_AI_BaseNPC@@6BC_BaseVCombatCharacter@@@ LABEL BYTE
+; 0x102647d4 +20: ??_R4C_AI_BaseNPC@@6B@
+PUBLIC ??_R4C_AI_BaseNPC@@6B@
+??_R4C_AI_BaseNPC@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_AI_BaseNPC@@@8
   DD OFFSET ??_R3C_AI_BaseNPC@@8
   DB 4 DUP (0)
-; 0x1026489c +20: ??_R4C_AI_BaseNPCTroika@@6BC_AI_BaseNPC@@@
-PUBLIC ??_R4C_AI_BaseNPCTroika@@6BC_AI_BaseNPC@@@
-??_R4C_AI_BaseNPCTroika@@6BC_AI_BaseNPC@@@ LABEL BYTE
+; 0x1026489c +20: ??_R4C_AI_BaseNPCTroika@@6B@
+PUBLIC ??_R4C_AI_BaseNPCTroika@@6B@
+??_R4C_AI_BaseNPCTroika@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_AI_BaseNPCTroika@@@8
   DD OFFSET ??_R3C_AI_BaseNPCTroika@@8
   DB 8 DUP (0)
-; 0x10264968 +20: ??_R4C_BaseVCombatCharacter@@6BC_BaseCombatCharacter@@@
-PUBLIC ??_R4C_BaseVCombatCharacter@@6BC_BaseCombatCharacter@@@
-??_R4C_BaseVCombatCharacter@@6BC_BaseCombatCharacter@@@ LABEL BYTE
+; 0x10264968 +20: ??_R4C_BaseVCombatCharacter@@6B@
+PUBLIC ??_R4C_BaseVCombatCharacter@@6B@
+??_R4C_BaseVCombatCharacter@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseVCombatCharacter@@@8
   DD OFFSET ??_R3C_BaseVCombatCharacter@@8
   DB 8 DUP (0)
-; 0x10264a14 +20: ??_R4C_BaseAnimating@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_BaseAnimating@@6BC_BaseEntity@@@
-??_R4C_BaseAnimating@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10264a14 +20: ??_R4C_BaseAnimating@@6B@
+PUBLIC ??_R4C_BaseAnimating@@6B@
+??_R4C_BaseAnimating@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseAnimating@@@8
   DD OFFSET ??_R3C_BaseAnimating@@8
   DB 8 DUP (0)
-; 0x10264ab0 +20: ??_R4C_BaseAnimatingOverlay@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_BaseAnimatingOverlay@@6BC_BaseAnimating@@@
-??_R4C_BaseAnimatingOverlay@@6BC_BaseAnimating@@@ LABEL BYTE
+; 0x10264ab0 +20: ??_R4C_BaseAnimatingOverlay@@6B@
+PUBLIC ??_R4C_BaseAnimatingOverlay@@6B@
+??_R4C_BaseAnimatingOverlay@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseAnimatingOverlay@@@8
   DD OFFSET ??_R3C_BaseAnimatingOverlay@@8
   DB 12 DUP (0)
-; 0x10264b50 +20: ??_R4C_BaseCombatCharacter@@6BC_BaseFlex@@@
-PUBLIC ??_R4C_BaseCombatCharacter@@6BC_BaseFlex@@@
-??_R4C_BaseCombatCharacter@@6BC_BaseFlex@@@ LABEL BYTE
+; 0x10264b50 +20: ??_R4C_BaseCombatCharacter@@6B@
+PUBLIC ??_R4C_BaseCombatCharacter@@6B@
+??_R4C_BaseCombatCharacter@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseCombatCharacter@@@8
   DD OFFSET ??_R3C_BaseCombatCharacter@@8
@@ -1400,38 +1307,30 @@ PUBLIC ??_R1A@?0A@A@IPredictableList@@8
 ??_R1A@?0A@A@IPredictableList@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIPredictableList@@@8
 ORIGBYTES 0x10264bfc, 20
-; 0x10264c10 +24: ??_R1A@?0A@A@CPredictableList@@8
-PUBLIC ??_R1A@?0A@A@CPredictableList@@8
-??_R1A@?0A@A@CPredictableList@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCPredictableList@@@8
-ORIGBYTES 0x10264c14, 20
-; 0x10264c28 +12: ??_R2CPredictableList@@8
-PUBLIC ??_R2CPredictableList@@8
-??_R2CPredictableList@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CPredictableList@@8
-  DD OFFSET ??_R1A@?0A@A@IPredictableList@@8
-  DB 000h,000h,000h,000h
-; 0x10264c34 +16: ??_R3CPredictableList@@8
-PUBLIC ??_R3CPredictableList@@8
-??_R3CPredictableList@@8 LABEL BYTE
-ORIGBYTES 0x10264c34, 12
-  DD OFFSET ??_R2CPredictableList@@8
-; 0x10264c44 +20: ??_R4CPredictableList@@6B@
-PUBLIC ??_R4CPredictableList@@6B@
-??_R4CPredictableList@@6B@ LABEL BYTE
+; 0x10264ce0 +20: ??_R4IClientEntity@@6B@
+PUBLIC ??_R4IClientEntity@@6B@
+??_R4IClientEntity@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCPredictableList@@@8
-  DD OFFSET ??_R3CPredictableList@@8
-; 0x10264db8 +20: ??_R4C_BaseEntity@@6BIClientEntity@@@
-PUBLIC ??_R4C_BaseEntity@@6BIClientEntity@@@
-??_R4C_BaseEntity@@6BIClientEntity@@@ LABEL BYTE
+  DD OFFSET ??_R0?AVIClientEntity@@@8
+  DD OFFSET ??_R3IClientEntity@@8
+  DB 4 DUP (0)
+; 0x10264db8 +20: ??_R4C_BaseEntity@@6B@
+PUBLIC ??_R4C_BaseEntity@@6B@
+??_R4C_BaseEntity@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseEntity@@@8
   DD OFFSET ??_R3C_BaseEntity@@8
-  DB 12 DUP (0)
-; 0x10264f28 +20: ??_R4C_BasePlayer@@6BC_BaseVCombatCharacter@@@
-PUBLIC ??_R4C_BasePlayer@@6BC_BaseVCombatCharacter@@@
-??_R4C_BasePlayer@@6BC_BaseVCombatCharacter@@@ LABEL BYTE
+  DB 4 DUP (0)
+; 0x10264e50 +20: ??_R4C_BaseNetworkable@@6B@
+PUBLIC ??_R4C_BaseNetworkable@@6B@
+??_R4C_BaseNetworkable@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVC_BaseNetworkable@@@8
+  DD OFFSET ??_R3C_BaseNetworkable@@8
+  DB 4 DUP (0)
+; 0x10264f28 +20: ??_R4C_BasePlayer@@6B@
+PUBLIC ??_R4C_BasePlayer@@6B@
+??_R4C_BasePlayer@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BasePlayer@@@8
   DD OFFSET ??_R3C_BasePlayer@@8
@@ -1490,179 +1389,144 @@ PUBLIC ??_R4C_ClientStats@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ClientStats@@@8
   DD OFFSET ??_R3C_ClientStats@@8
-; 0x10265098 +20: ??_R4C_DynamicLight@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_DynamicLight@@6BC_BaseEntity@@@
-??_R4C_DynamicLight@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265098 +20: ??_R4C_DynamicLight@@6B@
+PUBLIC ??_R4C_DynamicLight@@6B@
+??_R4C_DynamicLight@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_DynamicLight@@@8
   DD OFFSET ??_R3C_DynamicLight@@8
-; 0x1026514c +20: ??_R4C_EnvParticle@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_EnvParticle@@6BC_BaseEntity@@@
-??_R4C_EnvParticle@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x1026514c +20: ??_R4C_EnvParticle@@6B@
+PUBLIC ??_R4C_EnvParticle@@6B@
+??_R4C_EnvParticle@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_EnvParticle@@@8
   DD OFFSET ??_R3C_EnvParticle@@8
-; 0x10265200 +20: ??_R4C_ThaumaturgyParticle@@6BC_EnvParticle@@@
-PUBLIC ??_R4C_ThaumaturgyParticle@@6BC_EnvParticle@@@
-??_R4C_ThaumaturgyParticle@@6BC_EnvParticle@@@ LABEL BYTE
+; 0x10265200 +20: ??_R4C_ThaumaturgyParticle@@6B@
+PUBLIC ??_R4C_ThaumaturgyParticle@@6B@
+??_R4C_ThaumaturgyParticle@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ThaumaturgyParticle@@@8
   DD OFFSET ??_R3C_ThaumaturgyParticle@@8
   DB 4 DUP (0)
-; 0x102652b8 +20: ??_R4C_FuncParticle@@6BC_EnvParticle@@@
-PUBLIC ??_R4C_FuncParticle@@6BC_EnvParticle@@@
-??_R4C_FuncParticle@@6BC_EnvParticle@@@ LABEL BYTE
+; 0x102652b8 +20: ??_R4C_FuncParticle@@6B@
+PUBLIC ??_R4C_FuncParticle@@6B@
+??_R4C_FuncParticle@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_FuncParticle@@@8
   DD OFFSET ??_R3C_FuncParticle@@8
-; 0x102653bc +20: ??_R4C_Sprite@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_Sprite@@6BC_BaseEntity@@@
-??_R4C_Sprite@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x102653bc +20: ??_R4C_Sprite@@6B@
+PUBLIC ??_R4C_Sprite@@6B@
+??_R4C_Sprite@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_Sprite@@@8
   DD OFFSET ??_R3C_Sprite@@8
   DB 12 DUP (0)
-; 0x1026548c +20: ??_R4C_FireSmoke@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_FireSmoke@@6BC_BaseEntity@@@
-??_R4C_FireSmoke@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x1026548c +20: ??_R4C_FireSmoke@@6B@
+PUBLIC ??_R4C_FireSmoke@@6B@
+??_R4C_FireSmoke@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_FireSmoke@@@8
   DD OFFSET ??_R3C_FireSmoke@@8
   DB 8 DUP (0)
-; 0x102655d8 +20: ??_R4C_EntityFlame@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_EntityFlame@@6BC_BaseEntity@@@
-??_R4C_EntityFlame@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x102655d8 +20: ??_R4C_EntityFlame@@6B@
+PUBLIC ??_R4C_EntityFlame@@6B@
+??_R4C_EntityFlame@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_EntityFlame@@@8
   DD OFFSET ??_R3C_EntityFlame@@8
-; 0x1026568c +20: ??_R4C_FuncAreaPortalWindow@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_FuncAreaPortalWindow@@6BC_BaseEntity@@@
-??_R4C_FuncAreaPortalWindow@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x1026568c +20: ??_R4C_FuncAreaPortalWindow@@6B@
+PUBLIC ??_R4C_FuncAreaPortalWindow@@6B@
+??_R4C_FuncAreaPortalWindow@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_FuncAreaPortalWindow@@@8
   DD OFFSET ??_R3C_FuncAreaPortalWindow@@8
-; 0x102657d0 +20: ??_R4C_BreakableSurface@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_BreakableSurface@@6BC_BaseEntity@@@
-??_R4C_BreakableSurface@@6BC_BaseEntity@@@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVC_BreakableSurface@@@8
-  DD OFFSET ??_R3C_BreakableSurface@@8
-  DB 12 DUP (0)
-; 0x102658a0 +20: ??_R4C_BreakableSurface@@6BIBrushRenderer@@@
-PUBLIC ??_R4C_BreakableSurface@@6BIBrushRenderer@@@
-??_R4C_BreakableSurface@@6BIBrushRenderer@@@ LABEL BYTE
-ORIGBYTES 0x102658a0, 12
-  DD OFFSET ??_R0?AVC_BreakableSurface@@@8
-  DD OFFSET ??_R3C_BreakableSurface@@8
-; 0x10265964 +20: ??_R4C_Func_Dust@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_Func_Dust@@6BC_BaseEntity@@@
-??_R4C_Func_Dust@@6BC_BaseEntity@@@ LABEL BYTE
+  DB 4 DUP (0)
+; 0x10265964 +20: ??_R4C_Func_Dust@@6B@
+PUBLIC ??_R4C_Func_Dust@@6B@
+??_R4C_Func_Dust@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_Func_Dust@@@8
   DD OFFSET ??_R3C_Func_Dust@@8
-; 0x10265a18 +20: ??_R4C_TEDust@@6BC_TEParticleSystem@@@
-PUBLIC ??_R4C_TEDust@@6BC_TEParticleSystem@@@
-??_R4C_TEDust@@6BC_TEParticleSystem@@@ LABEL BYTE
+; 0x10265a18 +20: ??_R4C_TEDust@@6B@
+PUBLIC ??_R4C_TEDust@@6B@
+??_R4C_TEDust@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEDust@@@8
   DD OFFSET ??_R3C_TEDust@@8
   DB 8 DUP (0)
-; 0x10265a84 +20: ??_R4C_Func_LOD@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_Func_LOD@@6BC_BaseEntity@@@
-??_R4C_Func_LOD@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265a84 +20: ??_R4C_Func_LOD@@6B@
+PUBLIC ??_R4C_Func_LOD@@6B@
+??_R4C_Func_LOD@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_Func_LOD@@@8
   DD OFFSET ??_R3C_Func_LOD@@8
-; 0x10265b38 +20: ??_R4C_FuncMonitor@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_FuncMonitor@@6BC_BaseEntity@@@
-??_R4C_FuncMonitor@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265b38 +20: ??_R4C_FuncMonitor@@6B@
+PUBLIC ??_R4C_FuncMonitor@@6B@
+??_R4C_FuncMonitor@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_FuncMonitor@@@8
   DD OFFSET ??_R3C_FuncMonitor@@8
   DB 4 DUP (0)
-; 0x10265c90 +20: ??_R4C_HudCounter@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_HudCounter@@6BC_BaseEntity@@@
-??_R4C_HudCounter@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265c90 +20: ??_R4C_HudCounter@@6B@
+PUBLIC ??_R4C_HudCounter@@6B@
+??_R4C_HudCounter@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_HudCounter@@@8
   DD OFFSET ??_R3C_HudCounter@@8
   DB 8 DUP (0)
-; 0x10265d8c +20: ??_R4C_HudEntity@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_HudEntity@@6BC_BaseEntity@@@
-??_R4C_HudEntity@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265d8c +20: ??_R4C_HudEntity@@6B@
+PUBLIC ??_R4C_HudEntity@@6B@
+??_R4C_HudEntity@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_HudEntity@@@8
   DD OFFSET ??_R3C_HudEntity@@8
-; 0x10265e40 +20: ??_R4C_LightGlow@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_LightGlow@@6BC_BaseEntity@@@
-??_R4C_LightGlow@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265e40 +20: ??_R4C_LightGlow@@6B@
+PUBLIC ??_R4C_LightGlow@@6B@
+??_R4C_LightGlow@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_LightGlow@@@8
   DD OFFSET ??_R3C_LightGlow@@8
-; 0x10265ef4 +20: ??_R4C_PhysBox@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_PhysBox@@6BC_BaseEntity@@@
-??_R4C_PhysBox@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265ef4 +20: ??_R4C_PhysBox@@6B@
+PUBLIC ??_R4C_PhysBox@@6B@
+??_R4C_PhysBox@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_PhysBox@@@8
   DD OFFSET ??_R3C_PhysBox@@8
-; 0x10265fa8 +20: ??_R4C_PlayerResource@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_PlayerResource@@6BC_BaseEntity@@@
-??_R4C_PlayerResource@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10265fa8 +20: ??_R4C_PlayerResource@@6B@
+PUBLIC ??_R4C_PlayerResource@@6B@
+??_R4C_PlayerResource@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_PlayerResource@@@8
   DD OFFSET ??_R3C_PlayerResource@@8
-; 0x1026605c +20: ??_R4C_DynamicProp@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_DynamicProp@@6BC_BaseAnimating@@@
-??_R4C_DynamicProp@@6BC_BaseAnimating@@@ LABEL BYTE
+; 0x1026605c +20: ??_R4C_DynamicProp@@6B@
+PUBLIC ??_R4C_DynamicProp@@6B@
+??_R4C_DynamicProp@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_DynamicProp@@@8
   DD OFFSET ??_R3C_DynamicProp@@8
   DB 4 DUP (0)
-; 0x10266114 +20: ??_R4C_OrnamentProp@@6BC_DynamicProp@@@
-PUBLIC ??_R4C_OrnamentProp@@6BC_DynamicProp@@@
-??_R4C_OrnamentProp@@6BC_DynamicProp@@@ LABEL BYTE
+; 0x10266114 +20: ??_R4C_OrnamentProp@@6B@
+PUBLIC ??_R4C_OrnamentProp@@6B@
+??_R4C_OrnamentProp@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_OrnamentProp@@@8
   DD OFFSET ??_R3C_OrnamentProp@@8
   DB 4 DUP (0)
-; 0x1026633c +20: ??_R4C_RopeKeyframe@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_RopeKeyframe@@6BC_BaseEntity@@@
-??_R4C_RopeKeyframe@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x1026633c +20: ??_R4C_RopeKeyframe@@6B@
+PUBLIC ??_R4C_RopeKeyframe@@6B@
+??_R4C_RopeKeyframe@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_RopeKeyframe@@@8
   DD OFFSET ??_R3C_RopeKeyframe@@8
-; 0x102663f0 +24: ??_R1A@?0A@A@C_SoundscapeSystem@@8
-PUBLIC ??_R1A@?0A@A@C_SoundscapeSystem@@8
-??_R1A@?0A@A@C_SoundscapeSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVC_SoundscapeSystem@@@8
-ORIGBYTES 0x102663f4, 20
-; 0x10266408 +12: ??_R2C_SoundscapeSystem@@8
-PUBLIC ??_R2C_SoundscapeSystem@@8
-??_R2C_SoundscapeSystem@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@C_SoundscapeSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x10266414 +16: ??_R3C_SoundscapeSystem@@8
-PUBLIC ??_R3C_SoundscapeSystem@@8
-??_R3C_SoundscapeSystem@@8 LABEL BYTE
-ORIGBYTES 0x10266414, 12
-  DD OFFSET ??_R2C_SoundscapeSystem@@8
-; 0x10266424 +20: ??_R4C_SoundscapeSystem@@6B@
-PUBLIC ??_R4C_SoundscapeSystem@@6B@
-??_R4C_SoundscapeSystem@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVC_SoundscapeSystem@@@8
-  DD OFFSET ??_R3C_SoundscapeSystem@@8
-  DB 8 DUP (0)
-; 0x10266480 +20: ??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@
-PUBLIC ??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@
-??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@ LABEL BYTE
+; 0x10266480 +20: ??_R4C_BaseFlex@@6B@
+PUBLIC ??_R4C_BaseFlex@@6B@
+??_R4C_BaseFlex@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseFlex@@@8
   DD OFFSET ??_R3C_BaseFlex@@8
-; 0x10266524 +20: ??_R4C_Sun@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_Sun@@6BC_BaseEntity@@@
-??_R4C_Sun@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10266524 +20: ??_R4C_Sun@@6B@
+PUBLIC ??_R4C_Sun@@6B@
+??_R4C_Sun@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_Sun@@@8
   DD OFFSET ??_R3C_Sun@@8
@@ -1671,47 +1535,25 @@ PUBLIC ??_R1A@?0A@A@ITempEntsSystem@@8
 ??_R1A@?0A@A@ITempEntsSystem@@8 LABEL BYTE
   DD OFFSET ??_R0?AVITempEntsSystem@@@8
 ORIGBYTES 0x102665dc, 20
-; 0x102665f0 +24: ??_R1A@?0A@A@C_TempEntsSystem@@8
-PUBLIC ??_R1A@?0A@A@C_TempEntsSystem@@8
-??_R1A@?0A@A@C_TempEntsSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVC_TempEntsSystem@@@8
-ORIGBYTES 0x102665f4, 20
-; 0x10266608 +16: ??_R2C_TempEntsSystem@@8
-PUBLIC ??_R2C_TempEntsSystem@@8
-??_R2C_TempEntsSystem@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@C_TempEntsSystem@@8
-  DD OFFSET ??_R1A@?0A@A@ITempEntsSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IPredictionSystem@@8
-  DB 000h,000h,000h,000h
-; 0x10266618 +16: ??_R3C_TempEntsSystem@@8
-PUBLIC ??_R3C_TempEntsSystem@@8
-??_R3C_TempEntsSystem@@8 LABEL BYTE
-ORIGBYTES 0x10266618, 12
-  DD OFFSET ??_R2C_TempEntsSystem@@8
-; 0x10266628 +20: ??_R4C_TempEntsSystem@@6B@
-PUBLIC ??_R4C_TempEntsSystem@@6B@
-??_R4C_TempEntsSystem@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVC_TempEntsSystem@@@8
-  DD OFFSET ??_R3C_TempEntsSystem@@8
-; 0x1026663c +20: ??_R4C_VampireProjectile_MingXiaoSpit@@6BC_VampireProjectile@@@
-PUBLIC ??_R4C_VampireProjectile_MingXiaoSpit@@6BC_VampireProjectile@@@
-??_R4C_VampireProjectile_MingXiaoSpit@@6BC_VampireProjectile@@@ LABEL BYTE
+  DB 1 DUP (0)
+; 0x10266611 +7: $rtti_tail_10266611
+PUBLIC $rtti_tail_10266611
+$rtti_tail_10266611 LABEL BYTE
+ORIGBYTES 0x10266611, 7
+  DB 4 DUP (0)
+; 0x1026663c +20: ??_R4C_VampireProjectile_MingXiaoSpit@@6B@
+PUBLIC ??_R4C_VampireProjectile_MingXiaoSpit@@6B@
+??_R4C_VampireProjectile_MingXiaoSpit@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_VampireProjectile_MingXiaoSpit@@@8
   DD OFFSET ??_R3C_VampireProjectile_MingXiaoSpit@@8
-; 0x10266710 +20: ??_R4C_BaseTerminal@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_BaseTerminal@@6BC_BaseAnimating@@@
-??_R4C_BaseTerminal@@6BC_BaseAnimating@@@ LABEL BYTE
+; 0x10266710 +20: ??_R4C_BaseTerminal@@6B@
+PUBLIC ??_R4C_BaseTerminal@@6B@
+??_R4C_BaseTerminal@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_BaseTerminal@@@8
   DD OFFSET ??_R3C_BaseTerminal@@8
-  DB 4 DUP (0)
-; 0x102667c8 +24: ??_R1A@?0A@A@ITextureRegenerator@@8
-PUBLIC ??_R1A@?0A@A@ITextureRegenerator@@8
-??_R1A@?0A@A@ITextureRegenerator@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVITextureRegenerator@@@8
-ORIGBYTES 0x102667cc, 20
+  DB 12 DUP (0)
 ; 0x102667e0 +24: ??_R1A@?0A@A@CTextConsoleRegenerator@@8
 PUBLIC ??_R1A@?0A@A@CTextConsoleRegenerator@@8
 ??_R1A@?0A@A@CTextConsoleRegenerator@@8 LABEL BYTE
@@ -1735,52 +1577,19 @@ PUBLIC ??_R4CTextConsoleRegenerator@@6B@
   DD OFFSET ??_R0?AVCTextConsoleRegenerator@@@8
   DD OFFSET ??_R3CTextConsoleRegenerator@@8
   DB 4 DUP (0)
-; 0x10266a4c +24: ??_R1A@?0A@A@IPanelFactory@@8
-PUBLIC ??_R1A@?0A@A@IPanelFactory@@8
-??_R1A@?0A@A@IPanelFactory@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIPanelFactory@@@8
-ORIGBYTES 0x10266a50, 20
-; 0x10266a64 +24: ??_R1A@?0A@A@?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-PUBLIC ??_R1A@?0A@A@?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-??_R1A@?0A@A@?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8 LABEL BYTE
-  DD OFFSET ??_R0?AV?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@@8
-ORIGBYTES 0x10266a68, 20
-; 0x10266a7c +12: ??_R2?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-PUBLIC ??_R2?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-??_R2?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-  DD OFFSET ??_R1A@?0A@A@IPanelFactory@@8
-  DB 000h,000h,000h,000h
-; 0x10266a88 +16: ??_R3?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-PUBLIC ??_R3?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-??_R3?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8 LABEL BYTE
-ORIGBYTES 0x10266a88, 12
-  DD OFFSET ??_R2?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-; 0x10266a98 +20: ??_R4?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@6B@
-PUBLIC ??_R4?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@6B@
-??_R4?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AV?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@@8
-  DD OFFSET ??_R3?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@8
-; 0x10266aac +20: ??_R4C_VGuiScreen@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_VGuiScreen@@6BC_BaseEntity@@@
-??_R4C_VGuiScreen@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10266aac +20: ??_R4C_VGuiScreen@@6B@
+PUBLIC ??_R4C_VGuiScreen@@6B@
+??_R4C_VGuiScreen@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_VGuiScreen@@@8
   DD OFFSET ??_R3C_VGuiScreen@@8
   DB 8 DUP (0)
-; 0x10266ba8 +20: ??_R4C_World@@6BC_BaseEntity@@@
-PUBLIC ??_R4C_World@@6BC_BaseEntity@@@
-??_R4C_World@@6BC_BaseEntity@@@ LABEL BYTE
+; 0x10266ba8 +20: ??_R4C_World@@6B@
+PUBLIC ??_R4C_World@@6B@
+??_R4C_World@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_World@@@8
   DD OFFSET ??_R3C_World@@8
-; 0x10266cec +24: ??_R1A@?0A@A@IConCommandBaseAccessor@@8
-PUBLIC ??_R1A@?0A@A@IConCommandBaseAccessor@@8
-??_R1A@?0A@A@IConCommandBaseAccessor@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIConCommandBaseAccessor@@@8
-ORIGBYTES 0x10266cf0, 20
-  DB 8 DUP (0)
 ; 0x10266d4c +24: ??_R1A@?0A@A@IBaseClientDLL@@8
 PUBLIC ??_R1A@?0A@A@IBaseClientDLL@@8
 ??_R1A@?0A@A@IBaseClientDLL@@8 LABEL BYTE
@@ -1808,21 +1617,20 @@ PUBLIC ??_R4CHLClient@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHLClient@@@8
   DD OFFSET ??_R3CHLClient@@8
-  DB 8 DUP (0)
-; 0x10267054 +20: ??_R4CClientLeafSystem@@6BIClientLeafSystem@@@
-PUBLIC ??_R4CClientLeafSystem@@6BIClientLeafSystem@@@
-??_R4CClientLeafSystem@@6BIClientLeafSystem@@@ LABEL BYTE
+; 0x10266f0c +20: ??_R4CClientEntityList@@6B@
+PUBLIC ??_R4CClientEntityList@@6B@
+??_R4CClientEntityList@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCClientLeafSystem@@@8
-  DD OFFSET ??_R3CClientLeafSystem@@8
-  DB 4 DUP (0)
-; 0x1026711c +20: ??_R4CClientLeafSystem@@6BISpatialLeafEnumerator@@@
-PUBLIC ??_R4CClientLeafSystem@@6BISpatialLeafEnumerator@@@
-??_R4CClientLeafSystem@@6BISpatialLeafEnumerator@@@ LABEL BYTE
-ORIGBYTES 0x1026711c, 12
-  DD OFFSET ??_R0?AVCClientLeafSystem@@@8
-  DD OFFSET ??_R3CClientLeafSystem@@8
-  DB 4 DUP (0)
+  DD OFFSET ??_R0?AVCClientEntityList@@@8
+  DD OFFSET ??_R3CClientEntityList@@8
+  DB 8 DUP (0)
+; 0x10266fc8 +20: ??_R4IClientLeafSystem@@6B@
+PUBLIC ??_R4IClientLeafSystem@@6B@
+??_R4IClientLeafSystem@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVIClientLeafSystem@@@8
+  DD OFFSET ??_R3IClientLeafSystem@@8
+  DB 8 DUP (0)
 ; 0x102671d4 +12: ??_R2IClientShadowMgr@@8
 PUBLIC ??_R2IClientShadowMgr@@8
 ??_R2IClientShadowMgr@@8 LABEL BYTE
@@ -1861,9 +1669,9 @@ PUBLIC ??_R4IClientLeafShadowEnum@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVIClientLeafShadowEnum@@@8
   DD OFFSET ??_R3IClientLeafShadowEnum@@8
-; 0x10267248 +20: ??_R4CClientShadowMgr@@6BIClientShadowMgr@@@
-PUBLIC ??_R4CClientShadowMgr@@6BIClientShadowMgr@@@
-??_R4CClientShadowMgr@@6BIClientShadowMgr@@@ LABEL BYTE
+; 0x10267248 +20: ??_R4CClientShadowMgr@@6B@
+PUBLIC ??_R4CClientShadowMgr@@6B@
+??_R4CClientShadowMgr@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCClientShadowMgr@@@8
   DD OFFSET ??_R3CClientShadowMgr@@8
@@ -1924,32 +1732,6 @@ PUBLIC ??_R4CShadowModelProxy@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCShadowModelProxy@@@8
   DD OFFSET ??_R3CShadowModelProxy@@8
-  DB 8 DUP (0)
-; 0x10267424 +24: ??_R1A@?0A@A@CBulletWhizTimer@@8
-PUBLIC ??_R1A@?0A@A@CBulletWhizTimer@@8
-??_R1A@?0A@A@CBulletWhizTimer@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCBulletWhizTimer@@@8
-ORIGBYTES 0x10267428, 20
-; 0x1026743c +20: ??_R2CBulletWhizTimer@@8
-PUBLIC ??_R2CBulletWhizTimer@@8
-??_R2CBulletWhizTimer@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CBulletWhizTimer@@8
-  DD OFFSET ??_R1A@?0A@A@CAutoGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@CBaseGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x10267450 +16: ??_R3CBulletWhizTimer@@8
-PUBLIC ??_R3CBulletWhizTimer@@8
-??_R3CBulletWhizTimer@@8 LABEL BYTE
-ORIGBYTES 0x10267450, 12
-  DD OFFSET ??_R2CBulletWhizTimer@@8
-; 0x10267460 +20: ??_R4CBulletWhizTimer@@6B@
-PUBLIC ??_R4CBulletWhizTimer@@6B@
-??_R4CBulletWhizTimer@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCBulletWhizTimer@@@8
-  DD OFFSET ??_R3CBulletWhizTimer@@8
-  DB 8 DUP (0)
 ; 0x1026748c +8: ??_R2ConCommandBase@@8
 PUBLIC ??_R2ConCommandBase@@8
 ??_R2ConCommandBase@@8 LABEL BYTE
@@ -1966,64 +1748,26 @@ PUBLIC ??_R4ConCommandBase@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVConCommandBase@@@8
   DD OFFSET ??_R3ConCommandBase@@8
-  DB 4 DUP (0)
-; 0x102675ac +20: ??_R4CDetailModel@@6BCBaseStaticModel@@@
-PUBLIC ??_R4CDetailModel@@6BCBaseStaticModel@@@
-??_R4CDetailModel@@6BCBaseStaticModel@@@ LABEL BYTE
+; 0x10267548 +20: ??_R4CBaseStaticModel@@6B@
+PUBLIC ??_R4CBaseStaticModel@@6B@
+??_R4CBaseStaticModel@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVCBaseStaticModel@@@8
+  DD OFFSET ??_R3CBaseStaticModel@@8
+; 0x102675ac +20: ??_R4CDetailModel@@6B@
+PUBLIC ??_R4CDetailModel@@6B@
+??_R4CDetailModel@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCDetailModel@@@8
   DD OFFSET ??_R3CDetailModel@@8
-  DB 8 DUP (0)
-; 0x102676a8 +24: ??_R1A@?0A@A@CBaseDLLChain@@8
-PUBLIC ??_R1A@?0A@A@CBaseDLLChain@@8
-??_R1A@?0A@A@CBaseDLLChain@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCBaseDLLChain@@@8
-ORIGBYTES 0x102676ac, 20
-; 0x102676c0 +24: ??_R1A@?0A@A@CLocalDLLChain@@8
-PUBLIC ??_R1A@?0A@A@CLocalDLLChain@@8
-??_R1A@?0A@A@CLocalDLLChain@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCLocalDLLChain@@@8
-ORIGBYTES 0x102676c4, 20
-; 0x102676d8 +12: ??_R2CLocalDLLChain@@8
-PUBLIC ??_R2CLocalDLLChain@@8
-??_R2CLocalDLLChain@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CLocalDLLChain@@8
-  DD OFFSET ??_R1A@?0A@A@CBaseDLLChain@@8
-  DB 000h,000h,000h,000h
-; 0x102676e4 +16: ??_R3CLocalDLLChain@@8
-PUBLIC ??_R3CLocalDLLChain@@8
-??_R3CLocalDLLChain@@8 LABEL BYTE
-ORIGBYTES 0x102676e4, 12
-  DD OFFSET ??_R2CLocalDLLChain@@8
-; 0x102676f4 +20: ??_R4CLocalDLLChain@@6B@
-PUBLIC ??_R4CLocalDLLChain@@6B@
-??_R4CLocalDLLChain@@6B@ LABEL BYTE
+  DB 4 DUP (0)
+; 0x10267614 +20: ??_R4CDetailObjectSystem@@6B@
+PUBLIC ??_R4CDetailObjectSystem@@6B@
+??_R4CDetailObjectSystem@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCLocalDLLChain@@@8
-  DD OFFSET ??_R3CLocalDLLChain@@8
-  DB 8 DUP (0)
-; 0x102678f0 +24: ??_R1A@?0A@A@C_BaseExplosionEffect@@8
-PUBLIC ??_R1A@?0A@A@C_BaseExplosionEffect@@8
-??_R1A@?0A@A@C_BaseExplosionEffect@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVC_BaseExplosionEffect@@@8
-ORIGBYTES 0x102678f4, 20
-; 0x10267908 +8: ??_R2C_BaseExplosionEffect@@8
-PUBLIC ??_R2C_BaseExplosionEffect@@8
-??_R2C_BaseExplosionEffect@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@C_BaseExplosionEffect@@8
-  DB 000h,000h,000h,000h
-; 0x10267910 +16: ??_R3C_BaseExplosionEffect@@8
-PUBLIC ??_R3C_BaseExplosionEffect@@8
-??_R3C_BaseExplosionEffect@@8 LABEL BYTE
-ORIGBYTES 0x10267910, 12
-  DD OFFSET ??_R2C_BaseExplosionEffect@@8
-; 0x10267920 +20: ??_R4C_BaseExplosionEffect@@6B@
-PUBLIC ??_R4C_BaseExplosionEffect@@6B@
-??_R4C_BaseExplosionEffect@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVC_BaseExplosionEffect@@@8
-  DD OFFSET ??_R3C_BaseExplosionEffect@@8
-  DB 8 DUP (0)
+  DD OFFSET ??_R0?AVCDetailObjectSystem@@@8
+  DD OFFSET ??_R3CDetailObjectSystem@@8
+  DB 4 DUP (0)
 ; 0x10267a5c +8: ??_R2IGameMovement@@8
 PUBLIC ??_R2IGameMovement@@8
 ??_R2IGameMovement@@8 LABEL BYTE
@@ -2040,42 +1784,12 @@ PUBLIC ??_R4IGameMovement@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVIGameMovement@@@8
   DD OFFSET ??_R3IGameMovement@@8
-; 0x10267a88 +24: ??_R13?0A@A@CStringPool@@8
-PUBLIC ??_R13?0A@A@CStringPool@@8
-??_R13?0A@A@CStringPool@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCStringPool@@@8
-ORIGBYTES 0x10267a8c, 20
-; 0x10267aa0 +24: ??_R1A@?0A@A@CGameStringPool@@8
-PUBLIC ??_R1A@?0A@A@CGameStringPool@@8
-??_R1A@?0A@A@CGameStringPool@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCGameStringPool@@@8
-ORIGBYTES 0x10267aa4, 20
-; 0x10267ab8 +20: ??_R2CGameStringPool@@8
-PUBLIC ??_R2CGameStringPool@@8
-??_R2CGameStringPool@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CGameStringPool@@8
-  DD OFFSET ??_R13?0A@A@CStringPool@@8
-  DD OFFSET ??_R1A@?0A@A@CBaseGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x10267acc +16: ??_R3CGameStringPool@@8
-PUBLIC ??_R3CGameStringPool@@8
-??_R3CGameStringPool@@8 LABEL BYTE
-ORIGBYTES 0x10267acc, 12
-  DD OFFSET ??_R2CGameStringPool@@8
-; 0x10267adc +20: ??_R4CGameStringPool@@6B@
-PUBLIC ??_R4CGameStringPool@@6B@
-??_R4CGameStringPool@@6B@ LABEL BYTE
+; 0x10267c78 +20: ??_R4CHudChat@@6B@
+PUBLIC ??_R4CHudChat@@6B@
+??_R4CHudChat@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCGameStringPool@@@8
-  DD OFFSET ??_R3CGameStringPool@@8
-  DB 12 DUP (0)
-; 0x10267c8c +24: ??_R1BA@?0A@A@IClientPanel@vgui2@@8
-PUBLIC ??_R1BA@?0A@A@IClientPanel@vgui2@@8
-??_R1BA@?0A@A@IClientPanel@vgui2@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIClientPanel@vgui2@@@8
-ORIGBYTES 0x10267c90, 20
-  DB 8 DUP (0)
+  DD OFFSET ??_R0?AVCHudChat@@@8
+  DD OFFSET ??_R3CHudChat@@8
 ; 0x10267d0c +24: ??_R1A@?0A@A@IHudSprite@@8
 PUBLIC ??_R1A@?0A@A@IHudSprite@@8
 ??_R1A@?0A@A@IHudSprite@@8 LABEL BYTE
@@ -2103,29 +1817,7 @@ PUBLIC ??_R4CHudSprite@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHudSprite@@@8
   DD OFFSET ??_R3CHudSprite@@8
-  DB 4 DUP (0)
-; 0x10267da0 +24: ??_R1A@?0A@A@CCamTraceFilter@@8
-PUBLIC ??_R1A@?0A@A@CCamTraceFilter@@8
-??_R1A@?0A@A@CCamTraceFilter@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCCamTraceFilter@@@8
-ORIGBYTES 0x10267da4, 20
-; 0x10267db8 +12: ??_R2CCamTraceFilter@@8
-PUBLIC ??_R2CCamTraceFilter@@8
-??_R2CCamTraceFilter@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CCamTraceFilter@@8
-  DD OFFSET ??_R1A@?0A@A@ITraceFilter@@8
-  DB 000h,000h,000h,000h
-; 0x10267dc4 +16: ??_R3CCamTraceFilter@@8
-PUBLIC ??_R3CCamTraceFilter@@8
-??_R3CCamTraceFilter@@8 LABEL BYTE
-ORIGBYTES 0x10267dc4, 12
-  DD OFFSET ??_R2CCamTraceFilter@@8
-; 0x10267dd4 +20: ??_R4CCamTraceFilter@@6B@
-PUBLIC ??_R4CCamTraceFilter@@6B@
-??_R4CCamTraceFilter@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCCamTraceFilter@@@8
-  DD OFFSET ??_R3CCamTraceFilter@@8
+  DB 12 DUP (0)
 ; 0x10267de8 +12: ??_R2CInput@@8
 PUBLIC ??_R2CInput@@8
 ??_R2CInput@@8 LABEL BYTE
@@ -2188,12 +1880,6 @@ PUBLIC ??_R4CEmptyProxy@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCEmptyProxy@@@8
   DD OFFSET ??_R3CEmptyProxy@@8
-; 0x10268410 +24: ??_R1A@?0A@A@IMoveHelper@@8
-PUBLIC ??_R1A@?0A@A@IMoveHelper@@8
-??_R1A@?0A@A@IMoveHelper@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIMoveHelper@@@8
-ORIGBYTES 0x10268414, 20
-  DB 8 DUP (0)
 ; 0x10268470 +8: ??_R2IMoveHelper@@8
 PUBLIC ??_R2IMoveHelper@@8
 ??_R2IMoveHelper@@8 LABEL BYTE
@@ -2210,63 +1896,27 @@ PUBLIC ??_R4IMoveHelper@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVIMoveHelper@@@8
   DD OFFSET ??_R3IMoveHelper@@8
-  DB 4 DUP (0)
-; 0x102686e0 +20: ??_R4CParticleEffectBinding@@6BCDefaultClientRenderable@@@
-PUBLIC ??_R4CParticleEffectBinding@@6BCDefaultClientRenderable@@@
-??_R4CParticleEffectBinding@@6BCDefaultClientRenderable@@@ LABEL BYTE
+  DB 8 DUP (0)
+; 0x10268694 +20: ??_R4CDefaultClientRenderable@@6B@
+PUBLIC ??_R4CDefaultClientRenderable@@6B@
+??_R4CDefaultClientRenderable@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVCDefaultClientRenderable@@@8
+  DD OFFSET ??_R3CDefaultClientRenderable@@8
+  DB 8 DUP (0)
+; 0x102686e0 +20: ??_R4CParticleEffectBinding@@6B@
+PUBLIC ??_R4CParticleEffectBinding@@6B@
+??_R4CParticleEffectBinding@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCParticleEffectBinding@@@8
   DD OFFSET ??_R3CParticleEffectBinding@@8
+; 0x10268974 +20: ??_R4CCollisionEvent@@6B@
+PUBLIC ??_R4CCollisionEvent@@6B@
+??_R4CCollisionEvent@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVCCollisionEvent@@@8
+  DD OFFSET ??_R3CCollisionEvent@@8
   DB 12 DUP (0)
-; 0x102688e0 +24: ??_R1A@?0A@A@CPhysicsSystem@@8
-PUBLIC ??_R1A@?0A@A@CPhysicsSystem@@8
-??_R1A@?0A@A@CPhysicsSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCPhysicsSystem@@@8
-ORIGBYTES 0x102688e4, 20
-; 0x102688f8 +20: ??_R2CPhysicsSystem@@8
-PUBLIC ??_R2CPhysicsSystem@@8
-??_R2CPhysicsSystem@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CPhysicsSystem@@8
-  DD OFFSET ??_R1A@?0A@A@CAutoGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@CBaseGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x1026890c +16: ??_R3CPhysicsSystem@@8
-PUBLIC ??_R3CPhysicsSystem@@8
-??_R3CPhysicsSystem@@8 LABEL BYTE
-ORIGBYTES 0x1026890c, 12
-  DD OFFSET ??_R2CPhysicsSystem@@8
-; 0x1026891c +20: ??_R4CPhysicsSystem@@6B@
-PUBLIC ??_R4CPhysicsSystem@@6B@
-??_R4CPhysicsSystem@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCPhysicsSystem@@@8
-  DD OFFSET ??_R3CPhysicsSystem@@8
-  DB 4 DUP (0)
-; 0x10268a04 +24: ??_R1A@?0A@A@CDataObjectAccessSystem@@8
-PUBLIC ??_R1A@?0A@A@CDataObjectAccessSystem@@8
-??_R1A@?0A@A@CDataObjectAccessSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCDataObjectAccessSystem@@@8
-ORIGBYTES 0x10268a08, 20
-; 0x10268a1c +20: ??_R2CDataObjectAccessSystem@@8
-PUBLIC ??_R2CDataObjectAccessSystem@@8
-??_R2CDataObjectAccessSystem@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CDataObjectAccessSystem@@8
-  DD OFFSET ??_R1A@?0A@A@CAutoGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@CBaseGameSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x10268a30 +16: ??_R3CDataObjectAccessSystem@@8
-PUBLIC ??_R3CDataObjectAccessSystem@@8
-??_R3CDataObjectAccessSystem@@8 LABEL BYTE
-ORIGBYTES 0x10268a30, 12
-  DD OFFSET ??_R2CDataObjectAccessSystem@@8
-; 0x10268a40 +20: ??_R4CDataObjectAccessSystem@@6B@
-PUBLIC ??_R4CDataObjectAccessSystem@@6B@
-??_R4CDataObjectAccessSystem@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCDataObjectAccessSystem@@@8
-  DD OFFSET ??_R3CDataObjectAccessSystem@@8
 ; 0x10268a54 +8: ??_R2IEntityDataInstantiator@@8
 PUBLIC ??_R2IEntityDataInstantiator@@8
 ??_R2IEntityDataInstantiator@@8 LABEL BYTE
@@ -2376,22 +2026,16 @@ PUBLIC ??_R4?$CEntityDataInstantiator@UModelWidthScale@@@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AV?$CEntityDataInstantiator@UModelWidthScale@@@@@8
   DD OFFSET ??_R3?$CEntityDataInstantiator@UModelWidthScale@@@@8
-; 0x10268c18 +24: ??_R1A@?0A@A@IPhysicsGameTrace@@8
-PUBLIC ??_R1A@?0A@A@IPhysicsGameTrace@@8
-??_R1A@?0A@A@IPhysicsGameTrace@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIPhysicsGameTrace@@@8
-ORIGBYTES 0x10268c1c, 20
-  DB 8 DUP (0)
-; 0x10268f58 +20: ??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@
-??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@ LABEL BYTE
+; 0x10268f58 +20: ??_R4C_ServerRagdoll@@6B@
+PUBLIC ??_R4C_ServerRagdoll@@6B@
+??_R4C_ServerRagdoll@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ServerRagdoll@@@8
   DD OFFSET ??_R3C_ServerRagdoll@@8
   DB 4 DUP (0)
-; 0x10269010 +20: ??_R4C_ServerRagdollAttached@@6BC_ServerRagdoll@@@
-PUBLIC ??_R4C_ServerRagdollAttached@@6BC_ServerRagdoll@@@
-??_R4C_ServerRagdollAttached@@6BC_ServerRagdoll@@@ LABEL BYTE
+; 0x10269010 +20: ??_R4C_ServerRagdollAttached@@6B@
+PUBLIC ??_R4C_ServerRagdollAttached@@6B@
+??_R4C_ServerRagdollAttached@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ServerRagdollAttached@@@8
   DD OFFSET ??_R3C_ServerRagdollAttached@@8
@@ -2412,57 +2056,26 @@ PUBLIC ??_R1A@?0A@A@ISaveRestoreBlockSet@@8
 ??_R1A@?0A@A@ISaveRestoreBlockSet@@8 LABEL BYTE
   DD OFFSET ??_R0?AVISaveRestoreBlockSet@@@8
 ORIGBYTES 0x102692a4, 20
-; 0x102692b8 +24: ??_R1A@?0A@A@CSaveRestoreBlockSet@@8
-PUBLIC ??_R1A@?0A@A@CSaveRestoreBlockSet@@8
-??_R1A@?0A@A@CSaveRestoreBlockSet@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCSaveRestoreBlockSet@@@8
-ORIGBYTES 0x102692bc, 20
-; 0x102692d0 +16: ??_R2CSaveRestoreBlockSet@@8
-PUBLIC ??_R2CSaveRestoreBlockSet@@8
-??_R2CSaveRestoreBlockSet@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CSaveRestoreBlockSet@@8
-  DD OFFSET ??_R1A@?0A@A@ISaveRestoreBlockSet@@8
+  DB 13 DUP (0)
+; 0x102692d5 +11: $rtti_tail_102692d5
+PUBLIC $rtti_tail_102692d5
+$rtti_tail_102692d5 LABEL BYTE
+ORIGBYTES 0x102692d5, 3
   DD OFFSET ??_R1A@?0A@A@ISaveRestoreBlockHandler@@8
   DB 000h,000h,000h,000h
-; 0x102692e0 +16: ??_R3CSaveRestoreBlockSet@@8
-PUBLIC ??_R3CSaveRestoreBlockSet@@8
-??_R3CSaveRestoreBlockSet@@8 LABEL BYTE
-ORIGBYTES 0x102692e0, 12
-  DD OFFSET ??_R2CSaveRestoreBlockSet@@8
-; 0x102692f0 +20: ??_R4CSaveRestoreBlockSet@@6B@
-PUBLIC ??_R4CSaveRestoreBlockSet@@6B@
-??_R4CSaveRestoreBlockSet@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCSaveRestoreBlockSet@@@8
-  DD OFFSET ??_R3CSaveRestoreBlockSet@@8
-  DB 12 DUP (0)
 ; 0x10269380 +24: ??_R1A@?0A@A@ISharedGameRules@@8
 PUBLIC ??_R1A@?0A@A@ISharedGameRules@@8
 ??_R1A@?0A@A@ISharedGameRules@@8 LABEL BYTE
   DD OFFSET ??_R0?AVISharedGameRules@@@8
 ORIGBYTES 0x10269384, 20
-; 0x10269398 +24: ??_R1A@?0A@A@CSharedGameRules@@8
-PUBLIC ??_R1A@?0A@A@CSharedGameRules@@8
-??_R1A@?0A@A@CSharedGameRules@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCSharedGameRules@@@8
-ORIGBYTES 0x1026939c, 20
-; 0x102693b0 +12: ??_R2CSharedGameRules@@8
-PUBLIC ??_R2CSharedGameRules@@8
-??_R2CSharedGameRules@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CSharedGameRules@@8
-  DD OFFSET ??_R1A@?0A@A@ISharedGameRules@@8
-  DB 000h,000h,000h,000h
-; 0x102693bc +16: ??_R3CSharedGameRules@@8
-PUBLIC ??_R3CSharedGameRules@@8
-??_R3CSharedGameRules@@8 LABEL BYTE
-ORIGBYTES 0x102693bc, 12
-  DD OFFSET ??_R2CSharedGameRules@@8
-; 0x102693cc +20: ??_R4CSharedGameRules@@6B@
-PUBLIC ??_R4CSharedGameRules@@6B@
-??_R4CSharedGameRules@@6B@ LABEL BYTE
+  DB 8 DUP (0)
+; 0x102693e0 +20: ??_R4CSoundEmitterSystem@@6B@
+PUBLIC ??_R4CSoundEmitterSystem@@6B@
+??_R4CSoundEmitterSystem@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCSharedGameRules@@@8
-  DD OFFSET ??_R3CSharedGameRules@@8
+  DD OFFSET ??_R0?AVCSoundEmitterSystem@@@8
+  DD OFFSET ??_R3CSoundEmitterSystem@@8
+  DB 12 DUP (0)
 ; 0x10269520 +24: ??_R1A@?0A@A@CCopyRecipientFilter@@8
 PUBLIC ??_R1A@?0A@A@CCopyRecipientFilter@@8
 ??_R1A@?0A@A@CCopyRecipientFilter@@8 LABEL BYTE
@@ -2485,72 +2098,17 @@ PUBLIC ??_R4CCopyRecipientFilter@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCCopyRecipientFilter@@@8
   DD OFFSET ??_R3CCopyRecipientFilter@@8
-; 0x10269568 +8: ??_R2CSoundEnvelopeController@@8
-PUBLIC ??_R2CSoundEnvelopeController@@8
-??_R2CSoundEnvelopeController@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CSoundEnvelopeController@@8
-  DB 000h,000h,000h,000h
-; 0x10269570 +16: ??_R3CSoundEnvelopeController@@8
-PUBLIC ??_R3CSoundEnvelopeController@@8
-??_R3CSoundEnvelopeController@@8 LABEL BYTE
-ORIGBYTES 0x10269570, 12
-  DD OFFSET ??_R2CSoundEnvelopeController@@8
-; 0x10269580 +20: ??_R4CSoundEnvelopeController@@6B@
-PUBLIC ??_R4CSoundEnvelopeController@@6B@
-??_R4CSoundEnvelopeController@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCSoundEnvelopeController@@@8
-  DD OFFSET ??_R3CSoundEnvelopeController@@8
-; 0x10269594 +20: ??_R4CSoundControllerImp@@6BCSoundEnvelopeController@@@
-PUBLIC ??_R4CSoundControllerImp@@6BCSoundEnvelopeController@@@
-??_R4CSoundControllerImp@@6BCSoundEnvelopeController@@@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCSoundControllerImp@@@8
-  DD OFFSET ??_R3CSoundControllerImp@@8
-; 0x102695a8 +24: ??_R13?0A@A@CBaseGameSystem@@8
-PUBLIC ??_R13?0A@A@CBaseGameSystem@@8
-??_R13?0A@A@CBaseGameSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCBaseGameSystem@@@8
-ORIGBYTES 0x102695ac, 20
-; 0x102695c0 +24: ??_R13?0A@A@CAutoGameSystem@@8
-PUBLIC ??_R13?0A@A@CAutoGameSystem@@8
-??_R13?0A@A@CAutoGameSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCAutoGameSystem@@@8
-ORIGBYTES 0x102695c4, 20
-; 0x102695d8 +24: ??_R1A@?0A@A@CSoundEnvelopeController@@8
-PUBLIC ??_R1A@?0A@A@CSoundEnvelopeController@@8
-??_R1A@?0A@A@CSoundEnvelopeController@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCSoundEnvelopeController@@@8
-ORIGBYTES 0x102695dc, 20
-; 0x102695f0 +24: ??_R1A@?0A@A@CSoundControllerImp@@8
-PUBLIC ??_R1A@?0A@A@CSoundControllerImp@@8
-??_R1A@?0A@A@CSoundControllerImp@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCSoundControllerImp@@@8
-ORIGBYTES 0x102695f4, 20
-; 0x10269608 +24: ??_R2CSoundControllerImp@@8
-PUBLIC ??_R2CSoundControllerImp@@8
-??_R2CSoundControllerImp@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CSoundControllerImp@@8
-  DD OFFSET ??_R1A@?0A@A@CSoundEnvelopeController@@8
-  DD OFFSET ??_R13?0A@A@CAutoGameSystem@@8
-  DD OFFSET ??_R13?0A@A@CBaseGameSystem@@8
-  DD OFFSET ??_R13?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x10269620 +16: ??_R3CSoundControllerImp@@8
-PUBLIC ??_R3CSoundControllerImp@@8
-??_R3CSoundControllerImp@@8 LABEL BYTE
-ORIGBYTES 0x10269620, 12
-  DD OFFSET ??_R2CSoundControllerImp@@8
-; 0x10269630 +20: ??_R4CSoundControllerImp@@6BCAutoGameSystem@@@
-PUBLIC ??_R4CSoundControllerImp@@6BCAutoGameSystem@@@
-??_R4CSoundControllerImp@@6BCAutoGameSystem@@@ LABEL BYTE
-ORIGBYTES 0x10269630, 12
-  DD OFFSET ??_R0?AVCSoundControllerImp@@@8
-  DD OFFSET ??_R3CSoundControllerImp@@8
   DB 12 DUP (0)
-; 0x10269720 +20: ??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@
-PUBLIC ??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@
-??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@ LABEL BYTE
+; 0x10269594 +20: ??_R4CSoundControllerImp@@6B@
+PUBLIC ??_R4CSoundControllerImp@@6B@
+??_R4CSoundControllerImp@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVCSoundControllerImp@@@8
+  DD OFFSET ??_R3CSoundControllerImp@@8
+  DB 8 DUP (0)
+; 0x10269720 +20: ??_R4C_DisciplineProjectile@@6B@
+PUBLIC ??_R4C_DisciplineProjectile@@6B@
+??_R4C_DisciplineProjectile@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_DisciplineProjectile@@@8
   DD OFFSET ??_R3C_DisciplineProjectile@@8
@@ -2560,31 +2118,10 @@ PUBLIC ??_R13?0A@A@?$VSupportList_t@VCVFeat@@@@8
 ??_R13?0A@A@?$VSupportList_t@VCVFeat@@@@8 LABEL BYTE
   DD OFFSET ??_R0?AV?$VSupportList_t@VCVFeat@@@@@8
 ORIGBYTES 0x102697e0, 20
-; 0x102697f4 +24: ??_R1A@?0A@A@CVFeatList_t@@8
-PUBLIC ??_R1A@?0A@A@CVFeatList_t@@8
-??_R1A@?0A@A@CVFeatList_t@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCVFeatList_t@@@8
-ORIGBYTES 0x102697f8, 20
-; 0x1026980c +12: ??_R2CVFeatList_t@@8
-PUBLIC ??_R2CVFeatList_t@@8
-??_R2CVFeatList_t@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CVFeatList_t@@8
-  DD OFFSET ??_R13?0A@A@?$VSupportList_t@VCVFeat@@@@8
-  DB 000h,000h,000h,000h
-; 0x10269818 +16: ??_R3CVFeatList_t@@8
-PUBLIC ??_R3CVFeatList_t@@8
-??_R3CVFeatList_t@@8 LABEL BYTE
-ORIGBYTES 0x10269818, 12
-  DD OFFSET ??_R2CVFeatList_t@@8
-; 0x10269828 +20: ??_R4CVFeatList_t@@6B@
-PUBLIC ??_R4CVFeatList_t@@6B@
-??_R4CVFeatList_t@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCVFeatList_t@@@8
-  DD OFFSET ??_R3CVFeatList_t@@8
-; 0x1026983c +20: ??_R4C_VampireProjectile@@6BC_BaseAnimating@@@
-PUBLIC ??_R4C_VampireProjectile@@6BC_BaseAnimating@@@
-??_R4C_VampireProjectile@@6BC_BaseAnimating@@@ LABEL BYTE
+  DB 8 DUP (0)
+; 0x1026983c +20: ??_R4C_VampireProjectile@@6B@
+PUBLIC ??_R4C_VampireProjectile@@6B@
+??_R4C_VampireProjectile@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_VampireProjectile@@@8
   DD OFFSET ??_R3C_VampireProjectile@@8
@@ -2594,23 +2131,6 @@ PUBLIC ??_R4IKeyValues@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVIKeyValues@@@8
   DD OFFSET ??_R3IKeyValues@@8
-  DB 12 DUP (0)
-; 0x10269980 +40: $rtti_tail_10269980
-PUBLIC $rtti_tail_10269980
-$rtti_tail_10269980 LABEL BYTE
-ORIGBYTES 0x10269980, 12
-  DD OFFSET ??_R0?AVIKeyValues@@@8
-  DD OFFSET ??_R3IKeyValues@@8
-ORIGBYTES 0x10269994, 12
-  DD OFFSET ??_R0?AVVKeyValues@@@8
-  DD OFFSET ??_R3VKeyValues@@8
-  DB 8 DUP (0)
-; 0x10269a10 +20: $rtti_tail_10269a10
-PUBLIC $rtti_tail_10269a10
-$rtti_tail_10269a10 LABEL BYTE
-ORIGBYTES 0x10269a10, 12
-  DD OFFSET ??_R0?AVVKeyValues@@@8
-  DD OFFSET ??_R3VKeyValues@@8
   DB 4 DUP (0)
 ; 0x10269a68 +24: ??_R13?0A@A@CVTraitSubDependency_t@@8
 PUBLIC ??_R13?0A@A@CVTraitSubDependency_t@@8
@@ -2639,22 +2159,6 @@ PUBLIC ??_R4CVTraitDependencyValue_t@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCVTraitDependencyValue_t@@@8
   DD OFFSET ??_R3CVTraitDependencyValue_t@@8
-; 0x10269ac8 +24: ??_R1A@?0A@A@VAllocator@@8
-PUBLIC ??_R1A@?0A@A@VAllocator@@8
-??_R1A@?0A@A@VAllocator@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVVAllocator@@@8
-ORIGBYTES 0x10269acc, 20
-  DB 8 DUP (0)
-; 0x10269b28 +24: ??_R1A@?0A@A@IVModeManager@@8
-PUBLIC ??_R1A@?0A@A@IVModeManager@@8
-??_R1A@?0A@A@IVModeManager@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIVModeManager@@@8
-ORIGBYTES 0x10269b2c, 20
-; 0x10269c60 +24: ??_R1A@?0A@A@IImage@vgui2@@8
-PUBLIC ??_R1A@?0A@A@IImage@vgui2@@8
-??_R1A@?0A@A@IImage@vgui2@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIImage@vgui2@@@8
-ORIGBYTES 0x10269c64, 20
 ; 0x10269d28 +24: ??_R1A@?0A@A@ICenterPrint@@8
 PUBLIC ??_R1A@?0A@A@ICenterPrint@@8
 ??_R1A@?0A@A@ICenterPrint@@8 LABEL BYTE
@@ -2682,148 +2186,67 @@ PUBLIC ??_R4CCenterPrint@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCCenterPrint@@@8
   DD OFFSET ??_R3CCenterPrint@@8
-  DB 12 DUP (0)
-; 0x10269dd4 +24: ??_R1A@?0A@A@IConnectMsg@@8
-PUBLIC ??_R1A@?0A@A@IConnectMsg@@8
-??_R1A@?0A@A@IConnectMsg@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIConnectMsg@@@8
-ORIGBYTES 0x10269dd8, 20
   DB 8 DUP (0)
-; 0x10269e34 +24: ??_R1A@?0A@A@IConsole@@8
-PUBLIC ??_R1A@?0A@A@IConsole@@8
-??_R1A@?0A@A@IConsole@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIConsole@@@8
-ORIGBYTES 0x10269e38, 20
-  DB 4 DUP (0)
-; 0x10269ee0 +24: ??_R1A@?0A@A@IDebugOverlayPanel@@8
-PUBLIC ??_R1A@?0A@A@IDebugOverlayPanel@@8
-??_R1A@?0A@A@IDebugOverlayPanel@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIDebugOverlayPanel@@@8
-ORIGBYTES 0x10269ee4, 20
-  DB 4 DUP (0)
-; 0x10269f8c +24: ??_R1A@?0A@A@IDownloadSlider@@8
-PUBLIC ??_R1A@?0A@A@IDownloadSlider@@8
-??_R1A@?0A@A@IDownloadSlider@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIDownloadSlider@@@8
-ORIGBYTES 0x10269f90, 20
-  DB 4 DUP (0)
-; 0x1026a038 +24: ??_R1A@?0A@A@IFPSPanel@@8
-PUBLIC ??_R1A@?0A@A@IFPSPanel@@8
-??_R1A@?0A@A@IFPSPanel@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIFPSPanel@@@8
-ORIGBYTES 0x1026a03c, 20
-  DB 8 DUP (0)
-; 0x1026a098 +24: ??_R1A@?0A@A@CViewportClientSystem@@8
-PUBLIC ??_R1A@?0A@A@CViewportClientSystem@@8
-??_R1A@?0A@A@CViewportClientSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCViewportClientSystem@@@8
-ORIGBYTES 0x1026a09c, 20
-; 0x1026a0b0 +12: ??_R2CViewportClientSystem@@8
-PUBLIC ??_R2CViewportClientSystem@@8
-??_R2CViewportClientSystem@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CViewportClientSystem@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x1026a0bc +16: ??_R3CViewportClientSystem@@8
-PUBLIC ??_R3CViewportClientSystem@@8
-??_R3CViewportClientSystem@@8 LABEL BYTE
-ORIGBYTES 0x1026a0bc, 12
-  DD OFFSET ??_R2CViewportClientSystem@@8
-; 0x1026a0cc +20: ??_R4CViewportClientSystem@@6B@
-PUBLIC ??_R4CViewportClientSystem@@6B@
-??_R4CViewportClientSystem@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCViewportClientSystem@@@8
-  DD OFFSET ??_R3CViewportClientSystem@@8
-  DB 8 DUP (0)
-; 0x1026a178 +24: ??_R1A@?0A@A@ILoadingDisc@@8
-PUBLIC ??_R1A@?0A@A@ILoadingDisc@@8
-??_R1A@?0A@A@ILoadingDisc@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVILoadingDisc@@@8
-ORIGBYTES 0x1026a17c, 20
-  DB 4 DUP (0)
-; 0x1026a224 +24: ??_R1A@?0A@A@IProfiling@@8
-PUBLIC ??_R1A@?0A@A@IProfiling@@8
-??_R1A@?0A@A@IProfiling@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIProfiling@@@8
-ORIGBYTES 0x1026a228, 20
-  DB 4 DUP (0)
 ; 0x1026a2d0 +24: ??_R1A@?0A@A@IMessageChars@@8
 PUBLIC ??_R1A@?0A@A@IMessageChars@@8
 ??_R1A@?0A@A@IMessageChars@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIMessageChars@@@8
 ORIGBYTES 0x1026a2d4, 20
-; 0x1026a2e8 +24: ??_R1A@?0A@A@CMessageChars@@8
-PUBLIC ??_R1A@?0A@A@CMessageChars@@8
-??_R1A@?0A@A@CMessageChars@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCMessageChars@@@8
-ORIGBYTES 0x1026a2ec, 20
-; 0x1026a300 +12: ??_R2CMessageChars@@8
-PUBLIC ??_R2CMessageChars@@8
-??_R2CMessageChars@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CMessageChars@@8
-  DD OFFSET ??_R1A@?0A@A@IMessageChars@@8
-  DB 000h,000h,000h,000h
-; 0x1026a30c +16: ??_R3CMessageChars@@8
-PUBLIC ??_R3CMessageChars@@8
-??_R3CMessageChars@@8 LABEL BYTE
-ORIGBYTES 0x1026a30c, 12
-  DD OFFSET ??_R2CMessageChars@@8
-; 0x1026a31c +20: ??_R4CMessageChars@@6B@
-PUBLIC ??_R4CMessageChars@@6B@
-??_R4CMessageChars@@6B@ LABEL BYTE
+; 0x1026a578 +20: ??_R4VBarterUI@@6B@
+PUBLIC ??_R4VBarterUI@@6B@
+??_R4VBarterUI@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCMessageChars@@@8
-  DD OFFSET ??_R3CMessageChars@@8
-  DB 12 DUP (0)
-; 0x1026a37c +24: ??_R1A@?0A@A@INetGraphPanel@@8
-PUBLIC ??_R1A@?0A@A@INetGraphPanel@@8
-??_R1A@?0A@A@INetGraphPanel@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVINetGraphPanel@@@8
-ORIGBYTES 0x1026a380, 20
+  DD OFFSET ??_R0?AVVBarterUI@@@8
+  DD OFFSET ??_R3VBarterUI@@8
+; 0x1026a73c +20: ??_R4CharEditPanel@@6B@
+PUBLIC ??_R4CharEditPanel@@6B@
+??_R4CharEditPanel@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVCharEditPanel@@@8
+  DD OFFSET ??_R3CharEditPanel@@8
+; 0x1026a890 +20: ??_R4VCharWizardUI@@6B@
+PUBLIC ??_R4VCharWizardUI@@6B@
+??_R4VCharWizardUI@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVVCharWizardUI@@@8
+  DD OFFSET ??_R3VCharWizardUI@@8
   DB 4 DUP (0)
-; 0x1026a428 +24: ??_R1A@?0A@A@ITextMessage@@8
-PUBLIC ??_R1A@?0A@A@ITextMessage@@8
-??_R1A@?0A@A@ITextMessage@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVITextMessage@@@8
-ORIGBYTES 0x1026a42c, 20
-; 0x1026b0f0 +20: ??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@
-PUBLIC ??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@
-??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@ LABEL BYTE
+; 0x1026ae08 +20: ??_R4VHotkeysUI@@6B@
+PUBLIC ??_R4VHotkeysUI@@6B@
+??_R4VHotkeysUI@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVVHotkeysUI@@@8
+  DD OFFSET ??_R3VHotkeysUI@@8
+  DB 12 DUP (0)
+; 0x1026ae88 +20: ??_R4VItemInfoUI@@6B@
+PUBLIC ??_R4VItemInfoUI@@6B@
+??_R4VItemInfoUI@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVVItemInfoUI@@@8
+  DD OFFSET ??_R3VItemInfoUI@@8
+  DB 4 DUP (0)
+; 0x1026af90 +20: ??_R4VMapScreenUI@@6B@
+PUBLIC ??_R4VMapScreenUI@@6B@
+??_R4VMapScreenUI@@6B@ LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
+  DD OFFSET ??_R0?AVVMapScreenUI@@@8
+  DD OFFSET ??_R3VMapScreenUI@@8
+  DB 12 DUP (0)
+; 0x1026b0f0 +20: ??_R4CGUIClientRenderable@@6B@
+PUBLIC ??_R4CGUIClientRenderable@@6B@
+??_R4CGUIClientRenderable@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCGUIClientRenderable@@@8
   DD OFFSET ??_R3CGUIClientRenderable@@8
-  DB 4 DUP (0)
-; 0x1026b2f8 +24: ??_R1A@?0A@A@IViewRender@@8
-PUBLIC ??_R1A@?0A@A@IViewRender@@8
-??_R1A@?0A@A@IViewRender@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIViewRender@@@8
-ORIGBYTES 0x1026b2fc, 20
-; 0x1026b310 +24: ??_R1A@?0A@A@CViewRender@@8
-PUBLIC ??_R1A@?0A@A@CViewRender@@8
-??_R1A@?0A@A@CViewRender@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCViewRender@@@8
-ORIGBYTES 0x1026b314, 20
-; 0x1026b328 +12: ??_R2CViewRender@@8
-PUBLIC ??_R2CViewRender@@8
-??_R2CViewRender@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CViewRender@@8
-  DD OFFSET ??_R1A@?0A@A@IViewRender@@8
-  DB 000h,000h,000h,000h
-; 0x1026b334 +16: ??_R3CViewRender@@8
-PUBLIC ??_R3CViewRender@@8
-??_R3CViewRender@@8 LABEL BYTE
-ORIGBYTES 0x1026b334, 12
-  DD OFFSET ??_R2CViewRender@@8
-; 0x1026b344 +20: ??_R4CViewRender@@6B@
-PUBLIC ??_R4CViewRender@@6B@
-??_R4CViewRender@@6B@ LABEL BYTE
+; 0x1026b294 +20: ??_R4CVProfPanel@@6B@
+PUBLIC ??_R4CVProfPanel@@6B@
+??_R4CVProfPanel@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCViewRender@@@8
-  DD OFFSET ??_R3CViewRender@@8
-; 0x1026b358 +20: ??_R4Beam_t@@6BCDefaultClientRenderable@@@
-PUBLIC ??_R4Beam_t@@6BCDefaultClientRenderable@@@
-??_R4Beam_t@@6BCDefaultClientRenderable@@@ LABEL BYTE
+  DD OFFSET ??_R0?AVCVProfPanel@@@8
+  DD OFFSET ??_R3CVProfPanel@@8
+; 0x1026b358 +20: ??_R4Beam_t@@6B@
+PUBLIC ??_R4Beam_t@@6B@
+??_R4Beam_t@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVBeam_t@@@8
   DD OFFSET ??_R3Beam_t@@8
@@ -2832,28 +2255,7 @@ PUBLIC ??_R1A@?0A@A@IViewEffects@@8
 ??_R1A@?0A@A@IViewEffects@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIViewEffects@@@8
 ORIGBYTES 0x1026b450, 20
-; 0x1026b464 +24: ??_R1A@?0A@A@CViewEffects@@8
-PUBLIC ??_R1A@?0A@A@CViewEffects@@8
-??_R1A@?0A@A@CViewEffects@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCViewEffects@@@8
-ORIGBYTES 0x1026b468, 20
-; 0x1026b47c +12: ??_R2CViewEffects@@8
-PUBLIC ??_R2CViewEffects@@8
-??_R2CViewEffects@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CViewEffects@@8
-  DD OFFSET ??_R1A@?0A@A@IViewEffects@@8
-  DB 000h,000h,000h,000h
-; 0x1026b488 +16: ??_R3CViewEffects@@8
-PUBLIC ??_R3CViewEffects@@8
-??_R3CViewEffects@@8 LABEL BYTE
-ORIGBYTES 0x1026b488, 12
-  DD OFFSET ??_R2CViewEffects@@8
-; 0x1026b498 +20: ??_R4CViewEffects@@6B@
-PUBLIC ??_R4CViewEffects@@6B@
-??_R4CViewEffects@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCViewEffects@@@8
-  DD OFFSET ??_R3CViewEffects@@8
+  DB 8 DUP (0)
 ; 0x1026b4ac +8: ??_R2IViewRender@@8
 PUBLIC ??_R2IViewRender@@8
 ??_R2IViewRender@@8 LABEL BYTE

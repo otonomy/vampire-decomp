@@ -2062,17 +2062,11 @@ ORIGBYTES 0x10282b04, 116
   DD 0102701F8h ; unnamed pointer
   DD 0102701E0h ; unnamed pointer
   DD OFFSET ?g_102de300@@3DA
-; 0x10282cc0 +40: ??_R0?AVIPartitionQueryCallback@@@8
-PUBLIC ??_R0?AVIPartitionQueryCallback@@@8
-??_R0?AVIPartitionQueryCallback@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x10282cc4, 36
-  DB 12 DUP (0)
-; 0x10282d44 +192: ??_R0?AVCDirtySpatialPartitionEntityList@@@8
-PUBLIC ??_R0?AVCDirtySpatialPartitionEntityList@@@8
-??_R0?AVCDirtySpatialPartitionEntityList@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x10282d48, 188
+  DB 3 DUP (0)
+; 0x10282d73 +145: $rtti_tail_10282d73
+PUBLIC $rtti_tail_10282d73
+$rtti_tail_10282d73 LABEL BYTE
+ORIGBYTES 0x10282d73, 145
 ; 0x10282e04 +28: ??_R0?AVICollideable@@@8
 PUBLIC ??_R0?AVICollideable@@@8
 ??_R0?AVICollideable@@@8 LABEL BYTE

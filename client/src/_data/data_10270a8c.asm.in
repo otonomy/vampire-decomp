@@ -5793,21 +5793,11 @@ PUBLIC ?g_1027ba58@lifted@@3HA
 PUBLIC ?input@@3PAVCInput@@A
 ?input@@3PAVCInput@@A LABEL BYTE
   DD OFFSET ?g_102ea5e8@@3VCGameMovement@@A + 224
-; 0x1027ba5c +24: ??_R0?AVIInput@@@8
-PUBLIC ??_R0?AVIInput@@@8
-??_R0?AVIInput@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1027ba60, 20
-; 0x1027ba74 +24: ??_R0?AVCInput@@@8
-PUBLIC ??_R0?AVCInput@@@8
-??_R0?AVCInput@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1027ba78, 20
-; 0x1027ba8c +356: ??_R0?AVCHLInput@@@8
-PUBLIC ??_R0?AVCHLInput@@@8
-??_R0?AVCHLInput@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1027ba90, 24
+  DB 7 DUP (0)
+; 0x1027baa3 +333: $rtti_tail_1027baa3
+PUBLIC $rtti_tail_1027baa3
+$rtti_tail_1027baa3 LABEL BYTE
+  DB 000h,000h,000h,000h,000h
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer

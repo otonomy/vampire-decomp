@@ -16,32 +16,24 @@ EXTERN ??_R4?$CEntityDataInstantiator@UModelWidthScale@@@@6B@:BYTE
 EXTERN ??_R4?$CEntityDataInstantiator@UStepSimulationData@@@@6B@:BYTE
 EXTERN ??_R4?$CEntityDataInstantiator@Ugroundlink_t@@@@6B@:BYTE
 EXTERN ??_R4?$CEntityDataInstantiator@Utouchlink_t@@@@6B@:BYTE
-EXTERN ??_R4CCamTraceFilter@@6B@:BYTE
 EXTERN ??_R4CCopyRecipientFilter@@6B@:BYTE
 EXTERN ??_R4CEmptyProxy@@6B@:BYTE
-EXTERN ??_R4CGameStringPool@@6B@:BYTE
 EXTERN ??_R4CHLClient@@6B@:BYTE
 EXTERN ??_R4CHudSprite@@6B@:BYTE
 EXTERN ??_R4CInput@@6B@:BYTE
 EXTERN ??_R4CLampBeamProxy@@6B@:BYTE
-EXTERN ??_R4CPhysicsSystem@@6B@:BYTE
 EXTERN ??_R4CShadowModelProxy@@6B@:BYTE
-EXTERN ??_R4CSoundControllerImp@@6BCAutoGameSystem@@@:BYTE
-EXTERN ??_R4CSoundControllerImp@@6BCSoundEnvelopeController@@@:BYTE
-EXTERN ??_R4CSoundEnvelopeController@@6B@:BYTE
 EXTERN ??_R4CTextConsoleRegenerator@@6B@:BYTE
-EXTERN ??_R4C_DynamicProp@@6BC_BaseAnimating@@@:BYTE
-EXTERN ??_R4C_Func_Dust@@6BC_BaseEntity@@@:BYTE
-EXTERN ??_R4C_Func_LOD@@6BC_BaseEntity@@@:BYTE
-EXTERN ??_R4C_HudCounter@@6BC_BaseEntity@@@:BYTE
-EXTERN ??_R4C_LightGlow@@6BC_BaseEntity@@@:BYTE
-EXTERN ??_R4C_OrnamentProp@@6BC_DynamicProp@@@:BYTE
-EXTERN ??_R4C_PhysBox@@6BC_BaseEntity@@@:BYTE
-EXTERN ??_R4C_SoundscapeSystem@@6B@:BYTE
-EXTERN ??_R4C_Sun@@6BC_BaseEntity@@@:BYTE
-EXTERN ??_R4C_TEDust@@6BC_TEParticleSystem@@@:BYTE
-EXTERN ??_R4C_TempEntsSystem@@6B@:BYTE
-EXTERN ??_R4C_VampireProjectile_MingXiaoSpit@@6BC_VampireProjectile@@@:BYTE
+EXTERN ??_R4C_DynamicProp@@6B@:BYTE
+EXTERN ??_R4C_Func_Dust@@6B@:BYTE
+EXTERN ??_R4C_Func_LOD@@6B@:BYTE
+EXTERN ??_R4C_HudCounter@@6B@:BYTE
+EXTERN ??_R4C_LightGlow@@6B@:BYTE
+EXTERN ??_R4C_OrnamentProp@@6B@:BYTE
+EXTERN ??_R4C_PhysBox@@6B@:BYTE
+EXTERN ??_R4C_Sun@@6B@:BYTE
+EXTERN ??_R4C_TEDust@@6B@:BYTE
+EXTERN ??_R4C_VampireProjectile_MingXiaoSpit@@6B@:BYTE
 EXTERN ??_R4ConCommandBase@@6B@:BYTE
 EXTERN ??_R4IEntityDataInstantiator@@6B@:BYTE
 EXTERN ??_R4IGameMovement@@6B@:BYTE
@@ -100,7 +92,6 @@ EXTERN ?sub_10001700@@YIXPAUV_10001700@@@Z:BYTE
 EXTERN ?sub_100018d0@@YIXPAUV_100018d0@@@Z:BYTE
 EXTERN ?sub_100018e0@@YIXPAUV_100018e0@@@Z:BYTE
 EXTERN ?sub_10002680@C_BaseAnimating@@QAEXH@Z:BYTE
-EXTERN ?sub_10044620@@YGXH@Z:BYTE
 EXTERN ?sub_1007dbb0@CBaseEntView@@QAE?AVVector@@XZ:BYTE
 EXTERN ?sub_1007dd90@@YIHPAUV_1007dd90@@@Z:BYTE
 EXTERN ?sub_1008fa70@C_BaseAnimating@@QAEMMHMMM@Z:BYTE
@@ -110,48 +101,28 @@ EXTERN ?sub_100a0df0@@YGXPAVC_BaseEntity@@PAM1@Z:BYTE
 EXTERN ?sub_100a2480@C_BaseEntity@@QAEXABVVector@@@Z:BYTE
 EXTERN ?sub_100a2d70@C_BaseEntity@@QAEPAXXZ:BYTE
 EXTERN ?sub_100bc6d0@@YAPBDXZ:BYTE
-EXTERN ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z:BYTE
 EXTERN ?sub_100c6860@@YIXPAUV_100c6860@@@Z:BYTE
-EXTERN ?sub_100c84e0@@YIXPAUV_100c84e0@@HHHH@Z:BYTE
 EXTERN ?sub_100cbc60@@YGXH@Z:BYTE
 EXTERN ?sub_100f41e0@@YAXXZ:BYTE
-EXTERN ?sub_100fbf30@@YG_NPAX0@Z:BYTE
-EXTERN ?sub_100fbfa0@CCamTraceFilter@@QAEHXZ:BYTE
-EXTERN ?sub_10118cf0@@YAXXZ:BYTE
-EXTERN ?sub_101190e0@@YA_NXZ:BYTE
-EXTERN ?sub_10119140@CPhysicsSystem@@QAEXXZ:BYTE
-EXTERN ?sub_10119190@@YAXXZ:BYTE
 EXTERN ?sub_1011ac30@@YIXPAUV_1011ac30@@HH@Z:BYTE
 EXTERN ?sub_1011ac60@@YIXPAUS_1011ac60@@H_N@Z:BYTE
 EXTERN ?sub_1011e510@@YIPAXPAUInstV@@HH@Z:BYTE
 EXTERN ?sub_1011e5c0@@YIPAXPAUInstV@@HH@Z:BYTE
 EXTERN ?sub_1011e670@@YIPAXPAUInstV@@HH@Z:BYTE
 EXTERN ?sub_1011e720@@YIPAXPAUInstV@@HH@Z:BYTE
-EXTERN ?sub_10134110@VSelf@@QAEXPAUVCmd@@MM@Z:BYTE
-EXTERN ?sub_101342e0@SoundCtl_101342e0@@QAEXXZ:BYTE
 EXTERN ?sub_10134840@@YIHPAUV_10134840@@HH@Z:BYTE
 EXTERN ?sub_10134850@CUnknown10134850@@QAEHXZ:BYTE
-EXTERN ?sub_101349e0@CUnknown101349e0@@QAEPAUCSoundPatch@@PAXHPBD@Z:BYTE
-EXTERN ?sub_10134d30@@YGXPAUCSndView101339f0@@@Z:BYTE
-EXTERN ?sub_10134d40@@YGXPAX@Z:BYTE
-EXTERN ?sub_10134e80@SC_10134e80@@QAEXHHPAUPair_10134e80@@@Z:BYTE
-EXTERN ?sub_10134ea0@VSndCtl@@QAEXH@Z:BYTE
-EXTERN ?sub_10134f80@CView@@QAEXH@Z:BYTE
-EXTERN ?sub_10134f90@@YIXPADH@Z:BYTE
-EXTERN ?sub_10134fa0@CAutoGameSystem@@QAEPAXI@Z:BYTE
 EXTERN ?sub_10136d70@@YAHXZ:BYTE
 EXTERN ?sub_101670a0@@YAXXZ:BYTE
-EXTERN ?vfunc0@CAutoGameSystem@@UAE_NXZ:BYTE
 EXTERN ?vfunc0@CCopyRecipientFilter@@QAEPAXE@Z:BYTE
 EXTERN ?vfunc0@CEmptyProxy@@UAE_NPAX0@Z:BYTE
 EXTERN ?vfunc0@CHLClient@@UAEHP6APAXPBDPAH@Z2PAVCGlobalVarsBase@@@Z:BYTE
 EXTERN ?vfunc0@CHudSprite@@UAEXXZ:BYTE
 EXTERN ?vfunc0@CLampBeamProxy@@UAE_NPAX0@Z:BYTE
 EXTERN ?vfunc0@CShadowModelProxy@@UAE_NPAX0@Z:BYTE
+EXTERN ?vfunc0@CTextConsoleRegenerator@@UAEXHHH@Z:BYTE
 EXTERN ?vfunc0@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc0@C_BaseTempEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc0@C_SoundscapeSystem@@UAE_NXZ:BYTE
-EXTERN ?vfunc0@C_TempEntsSystem@@QAEPAXD@Z:BYTE
 EXTERN ?vfunc0@ConCommandBase@@UAEPAV1@I@Z:BYTE
 EXTERN ?vfunc0@IEntityDataInstantiator@@QAEPAXD@Z:BYTE
 EXTERN ?vfunc0@IGameMovement@@QAEPAXD@Z:BYTE
@@ -164,8 +135,6 @@ EXTERN ?vfunc108@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc109@C_BaseEntity@@UAEPADXZ:BYTE
 EXTERN ?vfunc10@CHLClient@@UAEHXZ:BYTE
 EXTERN ?vfunc10@CHudSprite@@UAEXHHHHHH@Z:BYTE
-EXTERN ?vfunc10@CSoundControllerImp@@UAEHHHH@Z:BYTE
-EXTERN ?vfunc10@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc110@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc111@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc112@C_BaseAnimating@@UAEXXZ:BYTE
@@ -180,10 +149,8 @@ EXTERN ?vfunc118@C_BaseEntity@@UAEXH@Z:BYTE
 EXTERN ?vfunc119@C_BaseEntity@@UAEXH@Z:BYTE
 EXTERN ?vfunc11@CHLClient@@UAEHHHHH@Z:BYTE
 EXTERN ?vfunc11@CHudSprite@@UAEXHHHH@Z:BYTE
-EXTERN ?vfunc11@CSoundControllerImp@@UAEHHHH@Z:BYTE
 EXTERN ?vfunc11@C_BaseEntity@@UAEABVVector@@XZ:BYTE
 EXTERN ?vfunc11@C_BaseTempEntity@@UAEXH@Z:BYTE
-EXTERN ?vfunc11@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc120@C_BaseAnimating@@UAEXPAMM@Z:BYTE
 EXTERN ?vfunc122@C_BaseAnimating@@UAEMXZ:BYTE
 EXTERN ?vfunc123@C_BaseAnimating@@UAEXPBVVector@@PBVQuaternion@@ABUmatrix3x4_t@@PBUStudioBoneMask@@@Z:BYTE
@@ -194,9 +161,7 @@ EXTERN ?vfunc129@C_BaseAnimating@@UAEMHMMM@Z:BYTE
 EXTERN ?vfunc12@CFireParticle@@AAE?AVVector@@PBUSimpleParticleC_t@@M@Z:BYTE
 EXTERN ?vfunc12@CHLClient@@UAEXH@Z:BYTE
 EXTERN ?vfunc12@CHudSprite@@UAEXHHHHHH@Z:BYTE
-EXTERN ?vfunc12@CSoundControllerImp@@UAEHHH@Z:BYTE
 EXTERN ?vfunc12@C_BaseTempEntity@@UAE_NHH@Z:BYTE
-EXTERN ?vfunc12@C_TempEntsSystem@@QAEXHHHH@Z:BYTE
 EXTERN ?vfunc130@C_BaseAnimating@@UAEXPBUCBitVecWords@@PAVVector@@PAVQuaternion@@@Z:BYTE
 EXTERN ?vfunc131@C_BaseAnimating@@UAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc132@C_BaseAnimating@@UAEX_N@Z:BYTE
@@ -208,7 +173,6 @@ EXTERN ?vfunc137@C_BaseAnimating@@UAEMM@Z:BYTE
 EXTERN ?vfunc138@C_BaseAnimating@@UAEMH@Z:BYTE
 EXTERN ?vfunc13@CHudSprite@@UAEXHHHH@Z:BYTE
 EXTERN ?vfunc13@C_BaseTempEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc13@C_TempEntsSystem@@QAEXHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc140@C_BaseAnimating@@UAE_NXZ:BYTE
 EXTERN ?vfunc141@C_BaseAnimating@@UAEXXZ:BYTE
 EXTERN ?vfunc142@C_BaseAnimating@@UAE_NXZ:BYTE
@@ -220,7 +184,6 @@ EXTERN ?vfunc147@C_VampireProjectile@@UAEXH@Z:BYTE
 EXTERN ?vfunc14@CHudSprite@@UAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc14@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc14@C_BaseTempEntity@@UAE_NXZ:BYTE
-EXTERN ?vfunc14@C_TempEntsSystem@@QAEXHHPAVVector@@0HHHHH@Z:BYTE
 EXTERN ?vfunc14@IMoveHelper@@QAEPAXD@Z:BYTE
 EXTERN ?vfunc15@CHudSprite@@UAEHHHHH@Z:BYTE
 EXTERN ?vfunc15@C_BaseTempEntity@@UAE_NXZ:BYTE
@@ -232,9 +195,7 @@ EXTERN ?vfunc15@C_LightGlow@@UAEHXZ:BYTE
 EXTERN ?vfunc15@C_OrnamentProp@@UAEHXZ:BYTE
 EXTERN ?vfunc15@C_PhysBox@@UAEHXZ:BYTE
 EXTERN ?vfunc15@C_Sun@@UAEHXZ:BYTE
-EXTERN ?vfunc15@C_TempEntsSystem@@QAEXHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc15@C_VampireProjectile_MingXiaoSpit@@UAEHXZ:BYTE
-EXTERN ?vfunc16@CSoundControllerImp@@UAEMPAXHPAUenvelopePoint_t@@H@Z:BYTE
 EXTERN ?vfunc16@C_DynamicProp@@UAEHXZ:BYTE
 EXTERN ?vfunc16@C_Func_Dust@@UAEHXZ:BYTE
 EXTERN ?vfunc16@C_Func_LOD@@UAEHXZ:BYTE
@@ -243,157 +204,115 @@ EXTERN ?vfunc16@C_OrnamentProp@@UAEHXZ:BYTE
 EXTERN ?vfunc16@C_PhysBox@@UAEHXZ:BYTE
 EXTERN ?vfunc16@C_Sun@@UAEHXZ:BYTE
 EXTERN ?vfunc16@C_TEDust@@UAE_NXZ:BYTE
-EXTERN ?vfunc16@C_TempEntsSystem@@QAEXHHHHH@Z:BYTE
 EXTERN ?vfunc16@C_VampireProjectile_MingXiaoSpit@@UAEHXZ:BYTE
 EXTERN ?vfunc17@CHudSprite@@QAEHH@Z:BYTE
 EXTERN ?vfunc17@C_BaseAnimating@@UAEHXZ:BYTE
 EXTERN ?vfunc17@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc17@C_TempEntsSystem@@QAEXHHHHHHHH@Z:BYTE
 EXTERN ?vfunc18@CHudSprite@@QAEXHHHHHHHH@Z:BYTE
 EXTERN ?vfunc18@CInput@@UAE_NXZ:BYTE
-EXTERN ?vfunc18@CSoundControllerImp@@UAEXXZ:BYTE
-EXTERN ?vfunc18@C_TempEntsSystem@@QAEXHHHHHHHH@Z:BYTE
 EXTERN ?vfunc19@CHudSprite@@QAEXXZ:BYTE
 EXTERN ?vfunc19@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc19@C_TempEntsSystem@@QAEXHHHHHHHH@Z:BYTE
 EXTERN ?vfunc19@C_VampireProjectile@@UAEXXZ:BYTE
 EXTERN ?vfunc1@?$CEntityDataInstantiator@UModelWidthScale@@@@UAEHI@Z:BYTE
 EXTERN ?vfunc1@?$CEntityDataInstantiator@UStepSimulationData@@@@UAEHI@Z:BYTE
 EXTERN ?vfunc1@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEHI@Z:BYTE
 EXTERN ?vfunc1@?$CEntityDataInstantiator@Utouchlink_t@@@@UAEHI@Z:BYTE
-EXTERN ?vfunc1@CAutoGameSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CCopyRecipientFilter@@UAEHXZ:BYTE
 EXTERN ?vfunc1@CEmptyProxy@@UAEXH@Z:BYTE
 EXTERN ?vfunc1@CHLClient@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CHudSprite@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CLampBeamProxy@@UAEXH@Z:BYTE
-EXTERN ?vfunc1@CPhysicsSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CShadowModelProxy@@UAEXH@Z:BYTE
-EXTERN ?vfunc1@CSoundControllerImp@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CTextConsoleRegenerator@@UAEXXZ:BYTE
 EXTERN ?vfunc1@C_BaseEntity@@UAEPAIXZ:BYTE
 EXTERN ?vfunc1@C_BaseTempEntity@@UAEPAIXZ:BYTE
-EXTERN ?vfunc1@C_SoundscapeSystem@@UAEXXZ:BYTE
-EXTERN ?vfunc1@C_TempEntsSystem@@QAEXHHH@Z:BYTE
 EXTERN ?vfunc1@ConCommandBase@@QAE_NXZ:BYTE
 EXTERN ?vfunc20@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc20@C_TempEntsSystem@@QAEXHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc21@CInput@@UAEXD@Z:BYTE
 EXTERN ?vfunc21@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc21@C_TempEntsSystem@@QAEXPAXHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc21@C_VampireProjectile@@UAEXXZ:BYTE
-EXTERN ?vfunc22@C_TempEntsSystem@@QAEXHHHH@Z:BYTE
 EXTERN ?vfunc23@CHLClient@@UAEHHH@Z:BYTE
 EXTERN ?vfunc23@C_BaseEntity@@UAE?AVVector@@XZ:BYTE
-EXTERN ?vfunc23@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc24@CInput@@UAE_NXZ:BYTE
 EXTERN ?vfunc24@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc24@C_TempEntsSystem@@QAEXHHHHHHH@Z:BYTE
 EXTERN ?vfunc25@CHLClient@@UAEHH@Z:BYTE
 EXTERN ?vfunc25@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc25@C_BaseEntity@@UAE_NH@Z:BYTE
-EXTERN ?vfunc25@C_TempEntsSystem@@QAEXHHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc26@CHLClient@@UAEHXZ:BYTE
 EXTERN ?vfunc26@CInput@@UAE_NXZ:BYTE
 EXTERN ?vfunc26@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc26@C_TempEntsSystem@@QAEXHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc27@CHLClient@@UAEXHH@Z:BYTE
 EXTERN ?vfunc27@CInput@@UAEMXZ:BYTE
 EXTERN ?vfunc27@C_BaseAnimating@@UAE_NHHH@Z:BYTE
 EXTERN ?vfunc27@C_BaseEntity@@UAE_NHHH@Z:BYTE
-EXTERN ?vfunc27@C_TempEntsSystem@@QAEXHHHHHHH@Z:BYTE
 EXTERN ?vfunc28@CHLClient@@UAEXH@Z:BYTE
 EXTERN ?vfunc28@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc28@C_BaseEntity@@UAEMXZ:BYTE
-EXTERN ?vfunc28@C_TempEntsSystem@@QAEXHHHHH@Z:BYTE
 EXTERN ?vfunc29@CHLClient@@UAEHXZ:BYTE
 EXTERN ?vfunc29@CInput@@UAEHXZ:BYTE
 EXTERN ?vfunc29@C_BaseEntity@@UAEXD@Z:BYTE
-EXTERN ?vfunc29@C_TempEntsSystem@@QAEXHHH@Z:BYTE
 EXTERN ?vfunc2@?$CEntityDataInstantiator@UModelWidthScale@@@@UAEPAXI@Z:BYTE
 EXTERN ?vfunc2@?$CEntityDataInstantiator@UStepSimulationData@@@@UAEPAXI@Z:BYTE
 EXTERN ?vfunc2@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEPAXI@Z:BYTE
 EXTERN ?vfunc2@?$CEntityDataInstantiator@Utouchlink_t@@@@UAEPAXI@Z:BYTE
-EXTERN ?vfunc2@CAutoGameSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc2@CCopyRecipientFilter@@UAEHXZ:BYTE
 EXTERN ?vfunc2@CEmptyProxy@@UAEXXZ:BYTE
 EXTERN ?vfunc2@CHLClient@@UAEXH@Z:BYTE
 EXTERN ?vfunc2@CHudSprite@@UAEHPBD@Z:BYTE
 EXTERN ?vfunc2@CLampBeamProxy@@UAEXXZ:BYTE
-EXTERN ?vfunc2@CPhysicsSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc2@CShadowModelProxy@@UAEXXZ:BYTE
-EXTERN ?vfunc2@C_SoundscapeSystem@@UAEXXZ:BYTE
-EXTERN ?vfunc2@C_TempEntsSystem@@QAEXHHHHH@Z:BYTE
 EXTERN ?vfunc2@ConCommandBase@@QAEXPBD0H@Z:BYTE
 EXTERN ?vfunc30@CHLClient@@UAEXHH@Z:BYTE
 EXTERN ?vfunc30@CInput@@UAEMXZ:BYTE
 EXTERN ?vfunc30@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc30@C_TempEntsSystem@@QAEXHHHH@Z:BYTE
 EXTERN ?vfunc31@CHLClient@@UAEXPBD@Z:BYTE
 EXTERN ?vfunc31@CInput@@UAEXPAX@Z:BYTE
 EXTERN ?vfunc31@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc31@C_TempEntsSystem@@QAEXHHHHH@Z:BYTE
 EXTERN ?vfunc32@CHLClient@@UAEXH@Z:BYTE
 EXTERN ?vfunc32@CInput@@UAEHH@Z:BYTE
 EXTERN ?vfunc32@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc32@C_TempEntsSystem@@QAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc33@CHLClient@@UAEHH@Z:BYTE
 EXTERN ?vfunc33@CInput@@UAEXPAX00@Z:BYTE
 EXTERN ?vfunc33@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc33@C_TempEntsSystem@@QAEXHHHH@Z:BYTE
 EXTERN ?vfunc34@CHLClient@@UAEXPAXHHHHH@Z:BYTE
 EXTERN ?vfunc34@CInput@@UAEHXZ:BYTE
 EXTERN ?vfunc34@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc34@C_TempEntsSystem@@QAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc35@CHLClient@@UAEXPAXHHHHH@Z:BYTE
 EXTERN ?vfunc35@CInput@@UAEHXZ:BYTE
 EXTERN ?vfunc35@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc35@C_TempEntsSystem@@QAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc36@CHLClient@@UAEHXZ:BYTE
 EXTERN ?vfunc36@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc36@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc36@C_TempEntsSystem@@QAEXHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc37@CHLClient@@UAEXPAX@Z:BYTE
 EXTERN ?vfunc37@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc37@C_BaseAnimating@@UAEXXZ:BYTE
 EXTERN ?vfunc37@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc37@C_TempEntsSystem@@QAEXHHHHHHHH@Z:BYTE
 EXTERN ?vfunc38@CHLClient@@UAEXPAX@Z:BYTE
 EXTERN ?vfunc38@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc38@C_BaseEntity@@UAEXHH@Z:BYTE
-EXTERN ?vfunc38@C_TempEntsSystem@@QAEXHHHH@Z:BYTE
 EXTERN ?vfunc39@CHLClient@@UAEXPAX@Z:BYTE
 EXTERN ?vfunc39@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc39@C_BaseEntity@@UAEPADXZ:BYTE
-EXTERN ?vfunc39@C_TempEntsSystem@@QAEXHHHHH@Z:BYTE
 EXTERN ?vfunc3@?$CEntityDataInstantiator@UModelWidthScale@@@@UAEXI@Z:BYTE
 EXTERN ?vfunc3@?$CEntityDataInstantiator@UStepSimulationData@@@@UAEXI@Z:BYTE
 EXTERN ?vfunc3@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEXI@Z:BYTE
 EXTERN ?vfunc3@?$CEntityDataInstantiator@Utouchlink_t@@@@UAEXI@Z:BYTE
-EXTERN ?vfunc3@CAutoGameSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc3@CEmptyProxy@@QAEPAXD@Z:BYTE
 EXTERN ?vfunc3@CHudSprite@@UAEHH@Z:BYTE
 EXTERN ?vfunc3@CLampBeamProxy@@QAEPAXI@Z:BYTE
 EXTERN ?vfunc3@CShadowModelProxy@@QAEPAXD@Z:BYTE
-EXTERN ?vfunc3@CSoundControllerImp@@UAEXPAXMHMM@Z:BYTE
-EXTERN ?vfunc3@C_SoundscapeSystem@@UAEXXZ:BYTE
-EXTERN ?vfunc3@C_TempEntsSystem@@QAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc3@ConCommandBase@@QAEXXZ:BYTE
 EXTERN ?vfunc40@CHLClient@@UAEXPAXH@Z:BYTE
 EXTERN ?vfunc40@CInput@@UAEXXZ:BYTE
-EXTERN ?vfunc40@C_TempEntsSystem@@QAEXHHHHHHH@Z:BYTE
 EXTERN ?vfunc41@CHLClient@@UAEHH@Z:BYTE
 EXTERN ?vfunc41@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc41@C_BaseEntity@@UAEPADXZ:BYTE
-EXTERN ?vfunc41@C_TempEntsSystem@@QAEXHHHH@Z:BYTE
 EXTERN ?vfunc42@CHLClient@@UAEXH@Z:BYTE
 EXTERN ?vfunc42@CInput@@UAEHXZ:BYTE
 EXTERN ?vfunc42@C_BaseEntity@@UAEXPAD@Z:BYTE
-EXTERN ?vfunc42@C_TempEntsSystem@@QAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc43@CHLClient@@UAEXHHH@Z:BYTE
 EXTERN ?vfunc43@CInput@@UAEXXZ:BYTE
 EXTERN ?vfunc43@C_BaseEntity@@UAEPADXZ:BYTE
-EXTERN ?vfunc43@C_TempEntsSystem@@QAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc44@CHLClient@@UAE_NXZ:BYTE
 EXTERN ?vfunc44@CInput@@UAEHXZ:BYTE
 EXTERN ?vfunc45@CInput@@UAEHXZ:BYTE
@@ -406,14 +325,9 @@ EXTERN ?vfunc48@CInput@@UAE_NXZ:BYTE
 EXTERN ?vfunc48@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc49@CInput@@UAEXPAM0@Z:BYTE
 EXTERN ?vfunc49@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc4@CAutoGameSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc4@CCopyRecipientFilter@@UAE_NXZ:BYTE
 EXTERN ?vfunc4@CHLClient@@UAEXXZ:BYTE
 EXTERN ?vfunc4@CHudSprite@@UAEHHH@Z:BYTE
-EXTERN ?vfunc4@CPhysicsSystem@@UAEXXZ:BYTE
-EXTERN ?vfunc4@CSoundControllerImp@@UAEXPAX@Z:BYTE
-EXTERN ?vfunc4@C_SoundscapeSystem@@UAEXXZ:BYTE
-EXTERN ?vfunc4@C_TempEntsSystem@@QAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc50@CInput@@UAEMXZ:BYTE
 EXTERN ?vfunc50@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc51@CInput@@UAEMXZ:BYTE
@@ -430,14 +344,9 @@ EXTERN ?vfunc57@C_BaseAnimating@@UAE_NHHH@Z:BYTE
 EXTERN ?vfunc57@C_BaseEntity@@UAE_NHHH@Z:BYTE
 EXTERN ?vfunc58@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc59@C_BaseEntity@@UAEHXZ:BYTE
-EXTERN ?vfunc5@CAutoGameSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc5@CCopyRecipientFilter@@UAEHXZ:BYTE
-EXTERN ?vfunc5@CGameStringPool@@QAEXXZ:BYTE
 EXTERN ?vfunc5@CHLClient@@UAEHXZ:BYTE
 EXTERN ?vfunc5@CHudSprite@@UAEHHH@Z:BYTE
-EXTERN ?vfunc5@CSoundControllerImp@@UAEXPAX@Z:BYTE
-EXTERN ?vfunc5@C_SoundscapeSystem@@UAEXXZ:BYTE
-EXTERN ?vfunc5@C_TempEntsSystem@@QAEXHHHH@Z:BYTE
 EXTERN ?vfunc60@C_BaseEntity@@UAEXHH@Z:BYTE
 EXTERN ?vfunc61@C_BaseAnimating@@UAEXXZ:BYTE
 EXTERN ?vfunc61@C_BaseEntity@@UAEXXZ:BYTE
@@ -451,13 +360,9 @@ EXTERN ?vfunc67@C_BaseAnimating@@UAE_NXZ:BYTE
 EXTERN ?vfunc67@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc68@C_BaseEntity@@UAEX_N@Z:BYTE
 EXTERN ?vfunc69@C_BaseEntity@@UAEXXZ:BYTE
-EXTERN ?vfunc6@CAutoGameSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc6@CCopyRecipientFilter@@UAE_NXZ:BYTE
 EXTERN ?vfunc6@CHLClient@@UAEHXZ:BYTE
 EXTERN ?vfunc6@CHudSprite@@UAEXHHHH@Z:BYTE
-EXTERN ?vfunc6@CSoundControllerImp@@UAEPAUCSoundPatch@@PAXHHPBDH@Z:BYTE
-EXTERN ?vfunc6@C_SoundscapeSystem@@UAEXXZ:BYTE
-EXTERN ?vfunc6@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc70@C_BaseAnimating@@UAEHXZ:BYTE
 EXTERN ?vfunc70@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc71@C_BaseAnimating@@UAE_NXZ:BYTE
@@ -474,10 +379,6 @@ EXTERN ?vfunc78@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc79@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc7@CHLClient@@UAEHHH@Z:BYTE
 EXTERN ?vfunc7@CHudSprite@@UAEXHHHHHH@Z:BYTE
-EXTERN ?vfunc7@CPhysicsSystem@@UAEXH@Z:BYTE
-EXTERN ?vfunc7@CSoundControllerImp@@UAEPAUCSoundPatch@@PAXHHPBDM@Z:BYTE
-EXTERN ?vfunc7@C_SoundscapeSystem@@UAEXH@Z:BYTE
-EXTERN ?vfunc7@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc80@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc81@C_BaseEntity@@UAEMXZ:BYTE
 EXTERN ?vfunc82@C_BaseEntity@@UAEXXZ:BYTE
@@ -492,12 +393,9 @@ EXTERN ?vfunc87@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc88@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc89@C_BaseEntity@@UAEXPAVIPhysicsObject@@@Z:BYTE
 EXTERN ?vfunc8@CCopyRecipientFilter@@UAE_NPAVIClientEntity@@@Z:BYTE
-EXTERN ?vfunc8@CGameStringPool@@QAEPAV1@I@Z:BYTE
 EXTERN ?vfunc8@CHLClient@@UAEHM@Z:BYTE
 EXTERN ?vfunc8@CHudSprite@@UAEXHHHH@Z:BYTE
-EXTERN ?vfunc8@CPhysicsSystem@@UAEPAVCAutoGameSystem@@I@Z:BYTE
 EXTERN ?vfunc8@C_TEDust@@UAEHXZ:BYTE
-EXTERN ?vfunc8@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z:BYTE
 EXTERN ?vfunc90@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc91@C_BaseEntity@@UAEHHH@Z:BYTE
 EXTERN ?vfunc92@C_BaseEntity@@UAEXHH@Z:BYTE
@@ -509,15 +407,12 @@ EXTERN ?vfunc98@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc99@C_BaseEntity@@UAEXH@Z:BYTE
 EXTERN ?vfunc9@CHLClient@@UAEXH@Z:BYTE
 EXTERN ?vfunc9@CHudSprite@@UAEXHHHHHH@Z:BYTE
-EXTERN ?vfunc9@CSoundControllerImp@@UAEXPAX@Z:BYTE
-EXTERN ?vfunc9@C_SoundscapeSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc9@C_TEDust@@UAEHXZ:BYTE
-EXTERN ?vfunc9@C_TempEntsSystem@@QAEXPAXHHHHHHHHHHHHHHHHH@Z:BYTE
 EXTERN __purecall:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
   DB 8 DUP (0)
 ; 0x1023043c +480 prefix 4: ?g_1023043c@lifted@@3DA
-  DD OFFSET ??_R4C_Func_Dust@@6BC_BaseEntity@@@
+  DD OFFSET ??_R4C_Func_Dust@@6B@
 PUBLIC ?g_1023043c@lifted@@3DA
 ?g_1023043c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -642,7 +537,7 @@ PUBLIC ?g_1023043c@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 12 DUP (0)
 ; 0x1023067c +68 prefix 4: ?g_1023067c@lifted@@3DA
-  DD OFFSET ??_R4C_TEDust@@6BC_TEParticleSystem@@@
+  DD OFFSET ??_R4C_TEDust@@6B@
 PUBLIC ?g_1023067c@lifted@@3DA
 ?g_1023067c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -663,7 +558,7 @@ PUBLIC ?g_1023067c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DD OFFSET ?vfunc16@C_TEDust@@UAE_NXZ
 ; 0x102307a4 +480 prefix 4: ?g_102307a4@lifted@@3DA
-  DD OFFSET ??_R4C_Func_LOD@@6BC_BaseEntity@@@
+  DD OFFSET ??_R4C_Func_LOD@@6B@
 PUBLIC ?g_102307a4@lifted@@3DA
 ?g_102307a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -788,7 +683,7 @@ PUBLIC ?g_102307a4@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 12 DUP (0)
 ; 0x10230d84 +480 prefix 4: ?g_10230d84@lifted@@3DA
-  DD OFFSET ??_R4C_HudCounter@@6BC_BaseEntity@@@
+  DD OFFSET ??_R4C_HudCounter@@6B@
 PUBLIC ?g_10230d84@lifted@@3DA
 ?g_10230d84@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -913,7 +808,7 @@ PUBLIC ?g_10230d84@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 4 DUP (0)
 ; 0x1023133c +484 prefix 4: ?g_1023133c@lifted@@3DA
-  DD OFFSET ??_R4C_LightGlow@@6BC_BaseEntity@@@
+  DD OFFSET ??_R4C_LightGlow@@6B@
 PUBLIC ?g_1023133c@lifted@@3DA
 ?g_1023133c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1038,7 +933,7 @@ PUBLIC ?g_1023133c@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
 ORIGBYTES 0x1023151c, 4
 ; 0x10231604 +480 prefix 4: ?g_10231604@lifted@@3DA
-  DD OFFSET ??_R4C_PhysBox@@6BC_BaseEntity@@@
+  DD OFFSET ??_R4C_PhysBox@@6B@
 PUBLIC ?g_10231604@lifted@@3DA
 ?g_10231604@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1163,7 +1058,7 @@ PUBLIC ?g_10231604@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 12 DUP (0)
 ; 0x10231bd4 +572 prefix 4: ?g_10231bd4@lifted@@3DA
-  DD OFFSET ??_R4C_DynamicProp@@6BC_BaseAnimating@@@
+  DD OFFSET ??_R4C_DynamicProp@@6B@
 PUBLIC ?g_10231bd4@lifted@@3DA
 ?g_10231bd4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1310,7 +1205,7 @@ PUBLIC ?g_10231bd4@lifted@@3DA
   DD OFFSET ?vfunc141@C_BaseAnimating@@UAEXXZ
   DD OFFSET ?vfunc142@C_BaseAnimating@@UAE_NXZ
 ; 0x10231ef4 +572 prefix 4: ?g_10231ef4@lifted@@3DA
-  DD OFFSET ??_R4C_OrnamentProp@@6BC_DynamicProp@@@
+  DD OFFSET ??_R4C_OrnamentProp@@6B@
 PUBLIC ?g_10231ef4@lifted@@3DA
 ?g_10231ef4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1456,25 +1351,8 @@ PUBLIC ?g_10231ef4@lifted@@3DA
   DD OFFSET ?vfunc140@C_BaseAnimating@@UAE_NXZ
   DD OFFSET ?vfunc141@C_BaseAnimating@@UAEXXZ
   DD OFFSET ?vfunc142@C_BaseAnimating@@UAE_NXZ
-  DB 4 DUP (0)
-; 0x10232478 +44 prefix 4: ?vt_10232478@@3PAPAXA
-  DD OFFSET ??_R4C_SoundscapeSystem@@6B@
-PUBLIC ?vt_10232478@@3PAPAXA
-?vt_10232478@@3PAPAXA LABEL BYTE
-  DD OFFSET ?vfunc0@C_SoundscapeSystem@@UAE_NXZ
-  DD OFFSET ?vfunc1@C_SoundscapeSystem@@UAEXXZ
-  DD OFFSET ?vfunc2@C_SoundscapeSystem@@UAEXXZ
-  DD OFFSET ?vfunc3@C_SoundscapeSystem@@UAEXXZ
-  DD OFFSET ?vfunc4@C_SoundscapeSystem@@UAEXXZ
-  DD OFFSET ?vfunc5@C_SoundscapeSystem@@UAEXXZ
-  DD OFFSET ?vfunc6@C_SoundscapeSystem@@UAEXXZ
-  DD OFFSET ?vfunc7@C_SoundscapeSystem@@UAEXH@Z
-  DD OFFSET ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z
-  DD OFFSET ?vfunc9@C_SoundscapeSystem@@UAEXXZ
-ORIGBYTES 0x102324a0, 4
-  DB 12 DUP (0)
-; 0x10232914 +668 prefix 4: ?g_10232914@lifted@@3DA
-  DD OFFSET ??_R4C_Sun@@6BC_BaseEntity@@@
+; 0x10232914 +484 prefix 4: ?g_10232914@lifted@@3DA
+  DD OFFSET ??_R4C_Sun@@6B@
 PUBLIC ?g_10232914@lifted@@3DA
 ?g_10232914@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1598,54 +1476,9 @@ PUBLIC ?g_10232914@lifted@@3DA
   DD OFFSET ?vfunc118@C_BaseEntity@@UAEXH@Z
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 000h,000h,000h,000h
-  DD OFFSET ??_R4C_TempEntsSystem@@6B@
-  DD OFFSET ?vfunc0@C_TempEntsSystem@@QAEPAXD@Z
-  DD OFFSET ?vfunc1@C_TempEntsSystem@@QAEXHHH@Z
-  DD OFFSET ?vfunc2@C_TempEntsSystem@@QAEXHHHHH@Z
-  DD OFFSET ?vfunc3@C_TempEntsSystem@@QAEXHHHHHH@Z
-  DD OFFSET ?vfunc4@C_TempEntsSystem@@QAEXHHHHHH@Z
-  DD OFFSET ?vfunc5@C_TempEntsSystem@@QAEXHHHH@Z
-  DD OFFSET ?vfunc6@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc7@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc8@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc9@C_TempEntsSystem@@QAEXPAXHHHHHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc10@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc11@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc12@C_TempEntsSystem@@QAEXHHHH@Z
-  DD OFFSET ?vfunc13@C_TempEntsSystem@@QAEXHHHHHHHHH@Z
-  DD OFFSET ?vfunc14@C_TempEntsSystem@@QAEXHHPAVVector@@0HHHHH@Z
-  DD OFFSET ?vfunc15@C_TempEntsSystem@@QAEXHHHHHHHHHH@Z
-  DD OFFSET ?vfunc16@C_TempEntsSystem@@QAEXHHHHH@Z
-  DD OFFSET ?vfunc17@C_TempEntsSystem@@QAEXHHHHHHHH@Z
-  DD OFFSET ?vfunc18@C_TempEntsSystem@@QAEXHHHHHHHH@Z
-  DD OFFSET ?vfunc19@C_TempEntsSystem@@QAEXHHHHHHHH@Z
-  DD OFFSET ?vfunc20@C_TempEntsSystem@@QAEXHHHHHHHHHH@Z
-  DD OFFSET ?vfunc21@C_TempEntsSystem@@QAEXPAXHHHHHHHHHH@Z
-  DD OFFSET ?vfunc22@C_TempEntsSystem@@QAEXHHHH@Z
-  DD OFFSET ?vfunc23@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc24@C_TempEntsSystem@@QAEXHHHHHHH@Z
-  DD OFFSET ?vfunc25@C_TempEntsSystem@@QAEXHHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc26@C_TempEntsSystem@@QAEXHHHHHHHHHHHH@Z
-  DD OFFSET ?vfunc27@C_TempEntsSystem@@QAEXHHHHHHH@Z
-  DD OFFSET ?vfunc28@C_TempEntsSystem@@QAEXHHHHH@Z
-  DD OFFSET ?vfunc29@C_TempEntsSystem@@QAEXHHH@Z
-  DD OFFSET ?vfunc30@C_TempEntsSystem@@QAEXHHHH@Z
-  DD OFFSET ?vfunc31@C_TempEntsSystem@@QAEXHHHHH@Z
-  DD OFFSET ?vfunc32@C_TempEntsSystem@@QAEXHHHHHH@Z
-  DD OFFSET ?vfunc33@C_TempEntsSystem@@QAEXHHHH@Z
-  DD OFFSET ?vfunc34@C_TempEntsSystem@@QAEXHHHHHH@Z
-  DD OFFSET ?vfunc35@C_TempEntsSystem@@QAEXHHHHHH@Z
-  DD OFFSET ?vfunc36@C_TempEntsSystem@@QAEXHHHHHHHHH@Z
-  DD OFFSET ?vfunc37@C_TempEntsSystem@@QAEXHHHHHHHH@Z
-  DD OFFSET ?vfunc38@C_TempEntsSystem@@QAEXHHHH@Z
-  DD OFFSET ?vfunc39@C_TempEntsSystem@@QAEXHHHHH@Z
-  DD OFFSET ?vfunc40@C_TempEntsSystem@@QAEXHHHHHHH@Z
-  DD OFFSET ?vfunc41@C_TempEntsSystem@@QAEXHHHH@Z
-  DD OFFSET ?vfunc42@C_TempEntsSystem@@QAEXHHHHHH@Z
-  DD OFFSET ?vfunc43@C_TempEntsSystem@@QAEXHHHHHH@Z
-ORIGBYTES 0x10232bac, 4
+  DB 8 DUP (0)
 ; 0x10232c94 +596 prefix 4: ?g_10232c94@lifted@@3DA
-  DD OFFSET ??_R4C_VampireProjectile_MingXiaoSpit@@6BC_VampireProjectile@@@
+  DD OFFSET ??_R4C_VampireProjectile_MingXiaoSpit@@6B@
 PUBLIC ?g_10232c94@lifted@@3DA
 ?g_10232c94@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1809,7 +1642,7 @@ ORIGBYTES 0x10233378, 80
   DD OFFSET ??_R4CTextConsoleRegenerator@@6B@
 PUBLIC ?g_102336ec@lifted@@3DA
 ?g_102336ec@lifted@@3DA LABEL BYTE
-  DD OFFSET ?sub_100c84e0@@YIXPAUV_100c84e0@@HHHH@Z
+  DD OFFSET ?vfunc0@CTextConsoleRegenerator@@UAEXHHH@Z
   DD OFFSET ?vfunc1@CTextConsoleRegenerator@@UAEXXZ
   DB 12 DUP (0)
 ; 0x10233f44 +188 prefix 4: ?g_10233f44@lifted@@3DA
@@ -1887,7 +1720,7 @@ PUBLIC ?vt_102348c8@@3PADA
   DD OFFSET ?vfunc2@ConCommandBase@@QAEXPBD0H@Z
   DD OFFSET ?vfunc3@ConCommandBase@@QAEXXZ
   DB 12 DUP (0)
-; 0x10234c38 +168 prefix 4: ?g_10234c38@lifted@@3DA
+; 0x10234c38 +128 prefix 4: ?g_10234c38@lifted@@3DA
   DD OFFSET ??_R4IGameMovement@@6B@
 PUBLIC ?g_10234c38@lifted@@3DA
 ?g_10234c38@lifted@@3DA LABEL BYTE
@@ -1897,17 +1730,6 @@ PUBLIC ?g_10234c38@lifted@@3DA
   DD OFFSET __purecall
   DD OFFSET __purecall
 ORIGBYTES 0x10234c4c, 108
-  DD OFFSET ??_R4CGameStringPool@@6B@
-  DD OFFSET ?vfunc0@CAutoGameSystem@@UAE_NXZ
-  DD OFFSET ?vfunc1@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?vfunc2@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?vfunc3@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?vfunc4@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?vfunc5@CGameStringPool@@QAEXXZ
-  DD OFFSET ?vfunc6@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?sub_10044620@@YGXH@Z
-  DD OFFSET ?vfunc8@CGameStringPool@@QAEPAV1@I@Z
-  DB 8 DUP (0)
 ; 0x102351cc +80 prefix 4: ?g_102351cc@lifted@@3DA
   DD OFFSET ??_R4CHudSprite@@6B@
 PUBLIC ?g_102351cc@lifted@@3DA
@@ -1945,14 +1767,11 @@ ORIGBYTES 0x10235258, 4
 PUBLIC ?g_1023525c@@3MA
 ?g_1023525c@@3MA LABEL BYTE
 ORIGBYTES 0x1023525c, 4
-; 0x10235260 +96: ?g_10235260@@3MA
+; 0x10235260 +4: ?g_10235260@@3MA
 PUBLIC ?g_10235260@@3MA
 ?g_10235260@@3MA LABEL BYTE
 ORIGBYTES 0x10235260, 4
-  DD OFFSET ??_R4CCamTraceFilter@@6B@
-  DD OFFSET ?sub_100fbf30@@YG_NPAX0@Z
-  DD OFFSET ?sub_100fbfa0@CCamTraceFilter@@QAEHXZ
-ORIGBYTES 0x10235270, 80
+  DB 12 DUP (0)
 ; 0x102352c0 +44: ?g_102352c0@@3PAHA
 PUBLIC ?g_102352c0@@3PAHA
 ?g_102352c0@@3PAHA LABEL BYTE
@@ -2130,21 +1949,12 @@ PUBLIC ?vt_10235714@@3DA
   DD OFFSET __purecall
   DD OFFSET ?vfunc14@IMoveHelper@@QAEPAXD@Z
   DB 8 DUP (0)
-; 0x10235a3c +44 prefix 4: ?g_10235a3c@@3MA
+; 0x10235a3c +4 prefix 4: ?g_10235a3c@@3MA
   DD OFFSET ?vfunc12@CFireParticle@@AAE?AVVector@@PBUSimpleParticleC_t@@M@Z
 PUBLIC ?g_10235a3c@@3MA
 ?g_10235a3c@@3MA LABEL BYTE
 ORIGBYTES 0x10235a3c, 4
-  DD OFFSET ??_R4CPhysicsSystem@@6B@
-  DD OFFSET ?sub_101190e0@@YA_NXZ
-  DD OFFSET ?vfunc1@CPhysicsSystem@@UAEXXZ
-  DD OFFSET ?vfunc2@CPhysicsSystem@@UAEXXZ
-  DD OFFSET ?sub_10118cf0@@YAXXZ
-  DD OFFSET ?vfunc4@CPhysicsSystem@@UAEXXZ
-  DD OFFSET ?sub_10119140@CPhysicsSystem@@QAEXXZ
-  DD OFFSET ?sub_10119190@@YAXXZ
-  DD OFFSET ?vfunc7@CPhysicsSystem@@UAEXH@Z
-  DD OFFSET ?vfunc8@CPhysicsSystem@@UAEPAVCAutoGameSystem@@I@Z
+  DB 8 DUP (0)
 ; 0x10235afc +20 prefix 4: ?vt_10235afc@@3PADA
   DD OFFSET ??_R4?$CEntityDataInstantiator@UModelWidthScale@@@@6B@
 PUBLIC ?vt_10235afc@@3PADA
@@ -2204,7 +2014,7 @@ PUBLIC ?g_1023668c@@3MB
 ?g_1023668c@@3MB LABEL BYTE
 ORIGBYTES 0x1023668c, 4
   DB 8 DUP (0)
-; 0x102366ac +252 prefix 4: ?g_102366ac@lifted@@3DA
+; 0x102366ac +36 prefix 4: ?g_102366ac@lifted@@3DA
   DD OFFSET ??_R4CCopyRecipientFilter@@6B@
 PUBLIC ?g_102366ac@lifted@@3DA
 ?g_102366ac@lifted@@3DA LABEL BYTE
@@ -2217,56 +2027,7 @@ PUBLIC ?g_102366ac@lifted@@3DA
   DD OFFSET ?vfunc6@CCopyRecipientFilter@@UAE_NXZ
   DD OFFSET ?sub_10134850@CUnknown10134850@@QAEHXZ
   DD OFFSET ?vfunc8@CCopyRecipientFilter@@UAE_NPAVIClientEntity@@@Z
-  DD OFFSET ??_R4CSoundControllerImp@@6BCAutoGameSystem@@@
-  DD OFFSET ?vfunc0@CAutoGameSystem@@UAE_NXZ
-  DD OFFSET ?vfunc1@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?vfunc2@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?vfunc3@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?sub_10134f90@@YIXPADH@Z
-  DD OFFSET ?vfunc5@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?vfunc6@CAutoGameSystem@@UAEXXZ
-  DD OFFSET ?sub_10134f80@CView@@QAEXH@Z
-  DD OFFSET ?sub_10134fa0@CAutoGameSystem@@QAEPAXI@Z
-  DD OFFSET ??_R4CSoundControllerImp@@6BCSoundEnvelopeController@@@
-  DD OFFSET ?sub_101342e0@SoundCtl_101342e0@@QAEXXZ
-  DD OFFSET ?vfunc1@CSoundControllerImp@@UAEXXZ
-  DD OFFSET ?sub_10134110@VSelf@@QAEXPAUVCmd@@MM@Z
-  DD OFFSET ?vfunc3@CSoundControllerImp@@UAEXPAXMHMM@Z
-  DD OFFSET ?vfunc4@CSoundControllerImp@@UAEXPAX@Z
-  DD OFFSET ?vfunc5@CSoundControllerImp@@UAEXPAX@Z
-  DD OFFSET ?vfunc6@CSoundControllerImp@@UAEPAUCSoundPatch@@PAXHHPBDH@Z
-  DD OFFSET ?vfunc7@CSoundControllerImp@@UAEPAUCSoundPatch@@PAXHHPBDM@Z
-  DD OFFSET ?sub_101349e0@CUnknown101349e0@@QAEPAUCSoundPatch@@PAXHPBD@Z
-  DD OFFSET ?vfunc9@CSoundControllerImp@@UAEXPAX@Z
-  DD OFFSET ?vfunc10@CSoundControllerImp@@UAEHHHH@Z
-  DD OFFSET ?vfunc11@CSoundControllerImp@@UAEHHHH@Z
-  DD OFFSET ?vfunc12@CSoundControllerImp@@UAEHHH@Z
-  DD OFFSET ?sub_10134d30@@YGXPAUCSndView101339f0@@@Z
-  DD OFFSET ?sub_10134d40@@YGXPAX@Z
-  DD OFFSET ?sub_10134e80@SC_10134e80@@QAEXHHPAUPair_10134e80@@@Z
-  DD OFFSET ?vfunc16@CSoundControllerImp@@UAEMPAXHPAUenvelopePoint_t@@H@Z
-  DD OFFSET ?sub_10134ea0@VSndCtl@@QAEXH@Z
-  DD OFFSET ?vfunc18@CSoundControllerImp@@UAEXXZ
-  DD OFFSET ??_R4CSoundEnvelopeController@@6B@
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-  DD OFFSET __purecall
-ORIGBYTES 0x10236794, 20
+  DB 8 DUP (0)
 ; 0x102367a8 +8: ?g_102367a8@@3MB
 PUBLIC ?g_102367a8@@3MB
 ?g_102367a8@@3MB LABEL BYTE

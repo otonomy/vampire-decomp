@@ -44,10 +44,10 @@ EXTERN ?g_104a4fa0@@3VRecvTable@@A:BYTE
 EXTERN ?g_104a5258@@3VRecvTable@@A:BYTE
 EXTERN ?g_104a5424@@3VRecvTable@@A:BYTE
 EXTERN ?g_104a545c@@3VRecvTable@@A:BYTE
-EXTERN ?g_104a573c@lifted@@3DA:BYTE
-EXTERN ?g_104a57a4@@3PADA:BYTE
+EXTERN ?g_104a5738@EngineGlobals@@3PAVIUniformRandomStream@1@A:BYTE
+EXTERN ?g_104a57a4@@3VCGaussianRandomStream@@A:BYTE
 EXTERN ?g_104a6da8@@3VCClientEntityList@@A:BYTE
-EXTERN ?g_104cee10@lifted@@3DA:BYTE
+EXTERN ?g_104cee10@SM_104cee10@@2UT_104cee10@@A:BYTE
 EXTERN ?g_104cf0d8@@3DA:BYTE
 EXTERN ?g_104cf1c0@@3UG_104cf1c0@@A:BYTE
 EXTERN ?g_104cf524@@3UG_104cf524@@A:BYTE
@@ -2421,11 +2421,15 @@ ORIGBYTES 0x102b5eb9, 39
   DD 0102701E0h ; unnamed pointer
   DD OFFSET ?g_102de300@@3DA
 ORIGBYTES 0x102b6028, 72
-; 0x102b6070 +816: ??_R0?AVC_SoundscapeSystem@@@8
-PUBLIC ??_R0?AVC_SoundscapeSystem@@@8
-??_R0?AVC_SoundscapeSystem@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b6074, 364
+  DB 1 DUP (0)
+; 0x102b6091 +191: $rtti_tail_102b6091
+PUBLIC $rtti_tail_102b6091
+$rtti_tail_102b6091 LABEL BYTE
+ORIGBYTES 0x102b6091, 191
+; 0x102b6150 +592: ?g_102b6150@@3PADA
+PUBLIC ?g_102b6150@@3PADA
+?g_102b6150@@3PADA LABEL BYTE
+ORIGBYTES 0x102b6150, 144
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -2793,11 +2797,11 @@ PUBLIC ??_R0?AVITempEntsSystem@@@8
 ??_R0?AVITempEntsSystem@@@8 LABEL BYTE
   DD OFFSET ??_7type_info@@6B@
 ORIGBYTES 0x102b6988, 28
-; 0x102b69a4 +676: ??_R0?AVC_TempEntsSystem@@@8
-PUBLIC ??_R0?AVC_TempEntsSystem@@@8
-??_R0?AVC_TempEntsSystem@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b69a8, 328
+  DB 15 DUP (0)
+; 0x102b69c3 +645: $rtti_tail_102b69c3
+PUBLIC $rtti_tail_102b69c3
+$rtti_tail_102b69c3 LABEL BYTE
+ORIGBYTES 0x102b69c3, 301
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -3350,16 +3354,11 @@ ORIGBYTES 0x102b7cc0, 16
 PUBLIC $rtti_tail_102b7d4f
 $rtti_tail_102b7d4f LABEL BYTE
 ORIGBYTES 0x102b7d4f, 65
-; 0x102b7d90 +32: ??_R0?AVIPanelFactory@@@8
-PUBLIC ??_R0?AVIPanelFactory@@@8
-??_R0?AVIPanelFactory@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b7d94, 28
-; 0x102b7db0 +212: ??_R0?AV?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@@8
-PUBLIC ??_R0?AV?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@@8
-??_R0?AV?$CPanelFactory@VCVGuiScreenPanel@@UVGuiScreenInitData_t@@@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b7db4, 208
+  DB 9 DUP (0)
+; 0x102b7df9 +139: $rtti_tail_102b7df9
+PUBLIC $rtti_tail_102b7df9
+$rtti_tail_102b7df9 LABEL BYTE
+ORIGBYTES 0x102b7df9, 139
 ; 0x102b7ec4 +336: $rtti_tail_102b7ec4
 PUBLIC $rtti_tail_102b7ec4
 $rtti_tail_102b7ec4 LABEL BYTE
@@ -3633,7 +3632,7 @@ ORIGBYTES 0x102b8321, 31
 ; 0x102b8488 +4: ?g_102b8488@@3PAUCRnd102b8488@@A
 PUBLIC ?g_102b8488@@3PAUCRnd102b8488@@A
 ?g_102b8488@@3PAUCRnd102b8488@@A LABEL BYTE
-  DD OFFSET ?g_104a57a4@@3PADA
+  DD OFFSET ?g_104a57a4@@3VCGaussianRandomStream@@A
 ; 0x102b848c +4: ?g_102b848c@@3PAXA ?g_102b848c@lifted@@3HA
 PUBLIC ?g_102b848c@@3PAXA
 ?g_102b848c@@3PAXA LABEL BYTE
@@ -3672,7 +3671,7 @@ PUBLIC ?g_102b8494@lifted@@3HA
 ?g_102b8494@lifted@@3HA LABEL BYTE
 PUBLIC ?gpGlobals@@3PAVCGlobalVarsBase@@A
 ?gpGlobals@@3PAVCGlobalVarsBase@@A LABEL BYTE
-  DD OFFSET ?g_104a57a4@@3PADA + 12
+  DD OFFSET ?g_104a57a4@@3VCGaussianRandomStream@@A + 12
 ; 0x102b8498 +4: ?g_102b8498@@3HA
 PUBLIC ?g_102b8498@@3HA
 ?g_102b8498@@3HA LABEL BYTE
@@ -3680,7 +3679,7 @@ ORIGBYTES 0x102b8498, 4
 ; 0x102b849c +68: ?g_102b849c@@3PAUOverdrawRV@@A
 PUBLIC ?g_102b849c@@3PAUOverdrawRV@@A
 ?g_102b849c@@3PAUOverdrawRV@@A LABEL BYTE
-  DD OFFSET ?g_104a573c@lifted@@3DA
+  DD OFFSET ?g_104a5738@EngineGlobals@@3PAVIUniformRandomStream@1@A + 4
 ORIGBYTES 0x102b84a0, 64
   DB 10 DUP (0)
 ; 0x102b852a +14: $rtti_tail_102b852a
@@ -4278,7 +4277,7 @@ PUBLIC ?g_102b9060@@3PAVLeafSlot@@A
 ?g_102b9060@@3PAVLeafSlot@@A LABEL BYTE
 PUBLIC ?g_102b9060@@3PAVLeafSysView@@A
 ?g_102b9060@@3PAVLeafSysView@@A LABEL BYTE
-  DD OFFSET ?g_104cee10@lifted@@3DA
+  DD OFFSET ?g_104cee10@SM_104cee10@@2UT_104cee10@@A
 ORIGBYTES 0x102b9064, 92
   DB 14 DUP (0)
 ; 0x102b916e +426: $rtti_tail_102b916e
@@ -4686,11 +4685,11 @@ ORIGBYTES 0x102b988b, 157
 PUBLIC ?g_102b9a70@@3PADA
 ?g_102b9a70@@3PADA LABEL BYTE
 ORIGBYTES 0x102b9a70, 44
-; 0x102b9a9c +140: ??_R0?AVCBulletWhizTimer@@@8
-PUBLIC ??_R0?AVCBulletWhizTimer@@@8
-??_R0?AVCBulletWhizTimer@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b9aa0, 136
+  DB 15 DUP (0)
+; 0x102b9abb +109: $rtti_tail_102b9abb
+PUBLIC $rtti_tail_102b9abb
+$rtti_tail_102b9abb LABEL BYTE
+ORIGBYTES 0x102b9abb, 109
 ; 0x102b9b28 +24: ?g_102b9b28@@3QAY01$$CBHA
 PUBLIC ?g_102b9b28@@3QAY01$$CBHA
 ?g_102b9b28@@3QAY01$$CBHA LABEL BYTE
@@ -4881,16 +4880,11 @@ ORIGBYTES 0x102b9bb1, 7
 PUBLIC $rtti_tail_102b9eca
 $rtti_tail_102b9eca LABEL BYTE
 ORIGBYTES 0x102b9eca, 258
-; 0x102b9fcc +28: ??_R0?AVCBaseDLLChain@@@8
-PUBLIC ??_R0?AVCBaseDLLChain@@@8
-??_R0?AVCBaseDLLChain@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b9fd0, 24
-; 0x102b9fe8 +360: ??_R0?AVCLocalDLLChain@@@8
-PUBLIC ??_R0?AVCLocalDLLChain@@@8
-??_R0?AVCLocalDLLChain@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b9fec, 28
+  DB 9 DUP (0)
+; 0x102ba005 +331: $rtti_tail_102ba005
+PUBLIC $rtti_tail_102ba005
+$rtti_tail_102ba005 LABEL BYTE
+  DB 000h,000h,000h
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -5518,12 +5512,6 @@ PUBLIC ?g_102baae8@@3PAPBDA
   DD OFFSET ?g_102baae8@@3PAPBDA + 40
   DD OFFSET ?g_102baae8@@3PAPBDA + 16
 ORIGBYTES 0x102baaf8, 92
-  DB 12 DUP (0)
-; 0x102bab90 +36: ??_R0?AVC_BaseExplosionEffect@@@8
-PUBLIC ??_R0?AVC_BaseExplosionEffect@@@8
-??_R0?AVC_BaseExplosionEffect@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102bab94, 32
   DB 1 DUP (0)
 ; 0x102babd5 +803: $rtti_tail_102babd5
 PUBLIC $rtti_tail_102babd5
@@ -5977,16 +5965,11 @@ ORIGBYTES 0x102bb2e8, 488
   DD 0102701F8h ; unnamed pointer
   DD 0102701E0h ; unnamed pointer
   DD OFFSET ?g_102de300@@3DA
-; 0x102bb618 +28: ??_R0?AVCStringPool@@@8
-PUBLIC ??_R0?AVCStringPool@@@8
-??_R0?AVCStringPool@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102bb61c, 24
-; 0x102bb634 +732: ??_R0?AVCGameStringPool@@@8
-PUBLIC ??_R0?AVCGameStringPool@@@8
-??_R0?AVCGameStringPool@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102bb638, 32
+  DB 10 DUP (0)
+; 0x102bb652 +702: $rtti_tail_102bb652
+PUBLIC $rtti_tail_102bb652
+$rtti_tail_102bb652 LABEL BYTE
+  DB 000h,000h,000h,000h,000h,000h
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -7197,11 +7180,11 @@ ORIGBYTES 0x102bccdc, 300
 PUBLIC ?g_102bcf50@@3PAUF3@@A
 ?g_102bcf50@@3PAUF3@@A LABEL BYTE
 ORIGBYTES 0x102bcf50, 1028
-; 0x102bd354 +88: ??_R0?AVCCamTraceFilter@@@8
-PUBLIC ??_R0?AVCCamTraceFilter@@@8
-??_R0?AVCCamTraceFilter@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102bd358, 84
+  DB 14 DUP (0)
+; 0x102bd372 +58: $rtti_tail_102bd372
+PUBLIC $rtti_tail_102bd372
+$rtti_tail_102bd372 LABEL BYTE
+ORIGBYTES 0x102bd372, 58
 ; 0x102bd3ac +1404: ?g_102bd3ac@lifted@@3DA
 PUBLIC ?g_102bd3ac@lifted@@3DA
 ?g_102bd3ac@lifted@@3DA LABEL BYTE
