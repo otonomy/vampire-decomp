@@ -18,6 +18,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc15();
 	virtual int vfunc16();
 	virtual int vfunc70();
+	virtual void SetupWeights();	// IClientRenderable slot 16 (0x100c42f0)
 	// the slots C_BaseFlex adds to its base's vtable: 143-145, vfuncK at slot K
 	virtual int vfunc143();
 	virtual void vfunc144(float *dest);
