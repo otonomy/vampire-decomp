@@ -16712,6 +16712,7 @@
 0x102609cc data   ??_R3C_ItemKHitmanLuKey@@8 ??_R3C_ItemKHitmanLuKey@@8
 0x102609dc data   ??_R4C_ItemKHitmanLuKey@@6BIClientThinkable@@@ ??_R4C_ItemKHitmanLuKey@@6BIClientThinkable@@@
 0x102609f0 data   ??_R4C_ItemKHitmanJiKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKHitmanJiKey@@6BC_BaseCombatWeapon@@@
+0x102609f0 data   ??_R4C_ItemKHitmanJiKey@@6BIClientUnknown@@@ ??_R4C_ItemKHitmanJiKey@@6BIClientUnknown@@@
 0x10260a04 data   ??_R4C_ItemKHitmanJiKey@@6BIClientRenderable@@@ ??_R4C_ItemKHitmanJiKey@@6BIClientRenderable@@@
 0x10260a18 data   ??_R4C_ItemKHitmanJiKey@@6BIClientNetworkable@@@ ??_R4C_ItemKHitmanJiKey@@6BIClientNetworkable@@@
 0x10260a2c data   ??_R4C_ItemKHitmanJiKey@@6BIClientCollideable@@@ ??_R4C_ItemKHitmanJiKey@@6BIClientCollideable@@@
