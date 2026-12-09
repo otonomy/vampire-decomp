@@ -7708,6 +7708,11 @@ extern RecvTable g_102eb550;
 ClientClassReg g_102eb568("CSteamJet", (void *)sub_10030cb0, 0, &g_102eb550);
 // END FUNCTION
 
+// FUNCTION: 0x100322c0 size=0xa
+#include "C_TEMetalSparks.h"
+C_TEMetalSparks g_102eb580;
+// END FUNCTION
+
 // FUNCTION: 0x10032560 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eb62c;
