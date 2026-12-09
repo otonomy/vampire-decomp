@@ -7,6 +7,9 @@
 class CTextMessage : public ITextMessage
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
+#ifdef PCD_INITIALIZERS	// the global's inline constructor
+	CTextMessage() { m_pEnt = 0; }
+#endif
     // the slots CTextMessage adds to its base's vtable: 0-7, vfuncK at slot K
     virtual int vfunc0(int);
     virtual void vfunc1();
