@@ -331,6 +331,17 @@ void CharEditCharPanel::vfunc101()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10177b10 size=0x5
+#include "CharEditCharPanel.h"
+namespace lifted {
+int sub_101a9f00();
+}
+void CharEditCharPanel::vfunc98()
+{
+    lifted::sub_101a9f00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10177b20 size=0x37a
 #include "CharEditCharPanel.h"
 #include "CharEditPanel.h"
