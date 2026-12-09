@@ -5526,6 +5526,21 @@ template <> int ClientClassInit<DT_ItemGMercurioJournal::ignored>(DT_ItemGMercur
 int g_102e3358 = ClientClassInit((DT_ItemGMercurioJournal::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001e490 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001e4c0();
+class CLinkEntity_1001e4a0
+{
+public:
+	CLinkEntity_1001e4a0()
+	{
+		sub_100cde00()->vfunc0("item_g_hannahs_appt_book", "C_ItemGHannahsApptBook", 2424, (void *(*)(void))sub_1001e4c0);
+	}
+};
+CLinkEntity_1001e4a0 g_CLinkEntity_1001e4a0;
+// END FUNCTION
+
 // FUNCTION: 0x1001e610 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e04dc;
