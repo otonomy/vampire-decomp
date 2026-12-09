@@ -200,10 +200,16 @@ inline void CUtlMemory<T>::Grow(int num)
 	int nAllocationRequested = m_nAllocationCount + num;
 	while (m_nAllocationCount < nAllocationRequested) {
 		if (m_nAllocationCount != 0) {
+#ifdef VGUI_CONTROLS_UTLMEMORY
+			// vgui_controls' copy of tier1 (BuildGroup::MousePressed 0x101c1930 needs this form: one more register
+			// candidate in the inline Grow loop; the client's own units need the if/else form below)
+			m_nAllocationCount = m_nGrowSize ? m_nAllocationCount + m_nGrowSize : m_nAllocationCount + m_nAllocationCount;
+#else
 			if (m_nGrowSize)
 				m_nAllocationCount += m_nGrowSize;
 			else
 				m_nAllocationCount += m_nAllocationCount;
+#endif
 		} else {
 			// at least as big as a cache line
 			m_nAllocationCount = (31 + sizeof(T)) / sizeof(T);

@@ -1,6 +1,10 @@
 // vgui2::BuildGroup: skeleton from the game's RTTI (vtable-slot skeletons, 2026-11-22)
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
+// vgui_controls.lib was built with its own tier1 utlmemory.h (see CUtlMemory::Grow)
+#ifndef VGUI_CONTROLS_UTLMEMORY
+#define VGUI_CONTROLS_UTLMEMORY
+#endif
 #include "utlvector.h"
 #include "vgui2__Panel.h"
 
