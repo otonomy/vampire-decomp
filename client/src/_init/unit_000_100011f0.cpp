@@ -451,6 +451,21 @@ template <> int ClientClassInit<DT_SelectFireMachineGun::ignored>(DT_SelectFireM
 int g_102e270c = ClientClassInit((DT_SelectFireMachineGun::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10007a10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10007a40();
+class CLinkEntity_10007a20
+{
+public:
+	CLinkEntity_10007a20()
+	{
+		sub_100cde00()->vfunc0("foo_weapon_basebludgeonweapon", "C_BaseBludgeonWeapon", 2424, (void *(*)(void))sub_10007a40);
+	}
+};
+CLinkEntity_10007a20 g_CLinkEntity_10007a20;
+// END FUNCTION
+
 // FUNCTION: 0x10007b90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3b38;
