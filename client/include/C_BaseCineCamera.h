@@ -18,7 +18,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	bool sub_100019a0();
 	bool sub_10001970();
 	void sub_100019d0(QAngle *pAngles, Vector *pOrigin);	// the camera's angles (+0x474) and origin (+0x468)
-	char m_pad0014[0x410 - 0x14];
 	Vector m_v410;	// the target position
 	Vector m_v41c;
 	Vector m_v428;

@@ -9,7 +9,6 @@ class C_VampireProjectile : public C_BaseAnimating
 public:
 	C_VampireProjectile();
 	virtual ~C_VampireProjectile();
-	char m_pad0014[0x790 - 0x14];
 	CBaseHandle m_unk790;
 	CBaseHandle m_unk794;
 	int m_unk798;

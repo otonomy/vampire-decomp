@@ -14,5 +14,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual int vfunc17();
     virtual int vfunc70();
     virtual void vfunc130(const struct CBitVecWords *boneMask, Vector *pos, Quaternion *q);
-    char m_pad0014[0xb80 - 0x14];
+    char m_pad0790[0xb80 - 0x790];
 };

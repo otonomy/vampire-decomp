@@ -19,7 +19,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc25(int);
 	virtual void vfunc29(char);
 	virtual void ReceiveMessage(int classID, bf_read &msg);	// IClientNetworkable slot 10
-	char m_pad0014[0x790 - 0x14];
 	CUtlVector<CTextConsoleProxy *> m_Consoles;	// 0x790: the consoles showing this terminal (CTextConsoleProxy::sub_100c8580 adds, sub_100c8670 removes)
 	void *m_pTexture;
 	bool m_b7a8;

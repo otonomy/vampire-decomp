@@ -4894,8 +4894,6 @@ bool CUnknown100a1b20::sub_100a1b20()
 class C_BaseEntity_100a1b40 : public C_BaseEntity
 {
 public:
-	char m_pad[0x164 - sizeof(C_BaseEntity)];
-	unsigned short m_ModelInstance;
 
 	void sub_1009f0a0();
 	void sub_100a1b40(const Ray_t &ray, int hitbox, int decalIndex, bool doTrace, CGameTrace &tr, int maxLODToDecal);

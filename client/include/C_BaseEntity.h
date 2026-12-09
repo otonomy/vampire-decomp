@@ -3,6 +3,7 @@
 // the destructor is slot 8 of its vtable; its overrides are declared, the other virtual functions before it are not yet
 #pragma once
 #include "IClientEntity.h"
+#include "Vector.h"
 class IPhysicsObject;
 struct C_InterpData;
 struct CGameTrace;
@@ -10,36 +11,22 @@ struct CGameTrace;
 #include "CMouthInfo.h"
 extern "C" void __stdcall sub_10001000(void *, int, int, void *);
 void sub_1009dd60();
-struct V10120720 { void sub_10120720(); };
-struct V100430c0 { void sub_100430c0(); };
-struct VecA { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_100a33d0(int, int); void init() { sub_100a33d0(0,0); m_size = 0; m_ptr = m_mem; } };
-struct VecB { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_100a3410(int, int); void init() { sub_100a3410(0,0); m_size = 0; m_ptr = m_mem; } };
+struct V10120720 { V10120720() { sub_10120720(); } void sub_10120720(); char m_data[0x18]; };
+struct V100430c0 { V100430c0() { sub_100430c0(); } void sub_100430c0(); char m_data[0x78]; };
+struct VecA { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_100a33d0(int, int); VecA() { init(); } void init() { sub_100a33d0(0,0); m_size = 0; m_ptr = m_mem; } };
+struct VecB { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_100a3410(int, int); VecB() { init(); } void init() { sub_100a3410(0,0); m_size = 0; m_ptr = m_mem; } };
 struct HH { int m_Index; HH() { m_Index = -1; } };
-class __declspec(novtable) CBaseEntityHead : public IClientEntity
+struct CBE_Mouth	// +0xfc: CMouthInfo (its voice sources at +0xc are built first, then its vtable, then the count)
 {
-public:
-#define F(T,off) (*(T*)((char*)this+(off)))
-#define H(off) ((HH*)((char*)this+(off)))->HH::HH()
-	CBaseEntityHead()
+	CBE_Mouth()
 	{
-	H(0x98);
-	((V10120720*)((char*)this+0xcc))->sub_10120720();
-	H(0xe4);
-	sub_10001000((char*)this+0x108, 8, 4, (void*)sub_1009dd60);
-	{ CMouthInfo mouth; F(void*,0xfc) = *(void**)&mouth; }
-	F(int,0x128) = 0;
-	((VecA*)((char*)this+0x130))->init();
-	((VecB*)((char*)this+0x168))->init();
-	H(0x188);
-	((V100430c0*)((char*)this+0x190))->sub_100430c0();
-	H(0x208); H(0x210); H(0x214); H(0x218); H(0x21c); H(0x220);
-	H(0x3e4); H(0x408);
+		sub_10001000((char *)this + 0xc, 8, 4, (void *)sub_1009dd60);
+		{ CMouthInfo mouth; *(void **)this = *(void **)&mouth; }
+		*(int *)((char *)this + 0x2c) = 0;
 	}
-#undef F
-#undef H
+	char m_data[0x30];
 };
-
-class C_BaseEntity : public CBaseEntityHead
+class C_BaseEntity : public IClientEntity
 {
 public:
 	C_BaseEntity();
@@ -320,4 +307,40 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc117(int);
 	virtual void vfunc118(int);
 	virtual void vfunc119(int);
+public:	// the members (CBaseEntityHead's constructor before 2026-12-09: it put a base the game's RTTI does not have)
+	char m_pcd014[0x44 - 0x14];
+	int m_index;	// 0x44: the entity index
+	char m_pcd048[0x50 - 0x48];
+	unsigned char m_clrRender[4];	// 0x50: r, g, b, a
+	char m_pcd054[0x98 - 0x54];
+	HH m_pcd098;
+	char m_pcd09c[0xa8 - 0x9c];
+	Vector m_vecVelocityA8;	// 0xa8: read directly as the SDK's GetAbsVelocity() (C_PlasmaBeamNode)
+	char m_pcd0b4[0xcc - 0xb4];
+	V10120720 m_pcd0cc;
+	HH m_pcd0e4;
+	char m_pcd0e8[0xfc - 0xe8];
+	CBE_Mouth m_pcd0fc;
+	char m_pcd12c[0x130 - 0x12c];
+	VecA m_pcd130;
+	char m_pcd144[0x164 - 0x144];
+	unsigned short m_ModelInstance;	// 0x164
+	char m_pcd166[0x168 - 0x166];
+	VecB m_pcd168;
+	char m_pcd17c[0x188 - 0x17c];
+	HH m_pcd188;	// the owner handle
+	char m_pcd18c[0x190 - 0x18c];
+	V100430c0 m_pcd190;
+	HH m_pcd208;
+	char m_pcd20c[0x210 - 0x20c];
+	HH m_pcd210;
+	HH m_pcd214;
+	HH m_pcd218;
+	HH m_pcd21c;
+	HH m_pcd220;
+	char m_pcd224[0x3e4 - 0x224];
+	HH m_pcd3e4;
+	char m_pcd3e8[0x408 - 0x3e8];
+	HH m_pcd408;
+	char m_pcd40c[0x410 - 0x40c];
 };

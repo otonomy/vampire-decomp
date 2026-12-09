@@ -3697,7 +3697,7 @@ struct CollView
 	virtual int GetSolid();
 };
 
-struct CBoneAccessor
+struct CBoneAccessorView_10094930
 {
 	const C_BaseAnimating *m_pAnimating;
 	matrix3x4_t *m_pBones;
@@ -3705,7 +3705,7 @@ struct CBoneAccessor
 	int m_WritableBones;
 };
 
-void *sub_10125690(void *, void *, void *, int, CBoneAccessor *, void *, float);
+void *sub_10125690(void *, void *, void *, int, CBoneAccessorView_10094930 *, void *, float);
 void sub_101094b0(const QAngle &, const Vector &, matrix3x4_t *);
 
 struct ActView
@@ -3758,7 +3758,7 @@ void C_BaseAnimating::sub_10094930()
 	vfunc73();
 	SetupBones(0, -1, 0xfffc, gpGlobals->curtime, 0);
 
-	CBoneAccessor prevBones;
+	CBoneAccessorView_10094930 prevBones;
 	prevBones.m_pAnimating = 0;
 	prevBones.m_pBones = bones;
 
@@ -4592,9 +4592,9 @@ int C_BaseAnimating::sub_10095bc0(int arg)
 struct IDtor95c40 { virtual ~IDtor95c40(); };
 struct CUnknown10044460 { void sub_100433c0(const Vector *a, const Vector *b); };
 extern Vector g_104d4970;
-struct AnimView95c40 : public C_BaseAnimating
+struct AnimView95c40
 {
-	char pad[0x6b0 - sizeof(C_BaseAnimating)];
+	char pad[0x6b0];
 	IDtor95c40 *m_p6b0;
 	int m_6b4;
 	char m_6b8;

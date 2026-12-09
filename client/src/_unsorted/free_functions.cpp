@@ -16256,9 +16256,7 @@ extern ConVar g_102e0048;
 
 struct CUnknown100272a0 : public C_BaseEntity
 {
-	int m_unk14[(0x44 - 0x14) / 4];
-	int m_index44;	// 0x44
-	char m_pad48[0x978 - 0x48];
+	char m_pad410[0x978 - 0x410];
 	bool m_bLightOn;	// 0x978
 	dlight_t *m_pDLight;	// 0x97c
 	int m_nLastFrame;	// 0x980
@@ -16278,8 +16276,8 @@ void CUnknown100272a0::sub_100272a0()
 
 	if (m_bLightOn && g_102e26c8.GetInt() && g_105fb298.GetInt())
 	{
-		if (!m_pDLight || m_pDLight->key != m_index44)
-			m_pDLight = (dlight_t *)effects->CL_AllocDlight(m_index44);
+		if (!m_pDLight || m_pDLight->key != m_index)
+			m_pDLight = (dlight_t *)effects->CL_AllocDlight(m_index);
 
 		float flRadiusMin = g_102e32e0.GetFloat();
 		float flRadiusMax = g_102e0ed0.GetFloat();
@@ -136527,13 +136525,13 @@ void BarterView::sub_1016f540(int bUp)
 
 #define F(type, p, off) (*(type *)((char *)(p) + (off)))
 
-struct PlayerView_1016f5f0
+struct PlayerView_1016f5f0 : public C_BasePlayer
 {
     C_BaseCombatWeapon *sub_10097fd0(int a, int b);
     C_BaseEntity *sub_10099bd0();
 };
 
-struct ItemView_1016f5f0
+struct ItemView_1016f5f0 : public C_BaseCombatWeapon
 {
     bool sub_1007bd30(C_BasePlayer *pPlayer);
     bool sub_1007d760(C_BasePlayer *pPlayer, C_BaseEntity *pVendor, bool bAmmo);
@@ -146572,7 +146570,7 @@ extern CVStatList_t g_10680fa0;
 
 // CVStatListSet::Find as this unit inlines it: the default list is the game's static 0x10680fa0 (guard 0x10680f94),
 // written out as CStealth.cpp's FindStatList does
-inline CVStatList_t *FindStatList(CVStatListSet *m, int type)
+inline CVStatList_t *FindStatList(CVStatListManager_t *m, int type)
 {
 	for (int i = 0; i < m->m_nLists; i++)
 	{
@@ -146590,9 +146588,18 @@ inline CVStatList_t *FindStatList(CVStatListSet *m, int type)
 extern CUnknown101e0f00 g_105e80d0;
 
 struct HkEnt { int a, b, c, d; char text[0x50]; };
+struct HkWpnInfo	// the weapon data record C_BaseCombatWeapon::sub_1007b160 returns: the parts this function reads
+{
+	char m_pad0000[8];
+	char m_szClassName[0x80];	// 0x08
+	char m_szPrintName[0x80];	// 0x88
+};
 struct HkRowData { char name[0x50]; char name2[0x40]; };
-inline bool IsStatHidden(const CVStatInfo_t *pInfo) { return (pInfo->m_flags >> 1) & 1; }	// flag bit 1 of the stat info
-struct HkScheme { virtual void s0(); virtual int GetProp(const char *, int); virtual void s2(); virtual void s3(); virtual int GetFont(int); virtual void s5(); virtual int *GetColor(int *, const char *); };
+struct StatInfoView_10182750 : public CVStatInfo_t	// the stat info record as this function reads it
+{
+	bool IsHidden() const { return (m_flags >> 1) & 1; }	// flag bit 1
+};
+struct HkScheme { virtual void s0(); virtual int GetProp(const char *, int); virtual void s2(); virtual void s3(); virtual int GetFont(int); };
 
 #define XRES(x) ((int)((x) * ((float)sub_100cd100() / 1024.0)))
 #define YRES(y) ((int)((y) * ((float)sub_100cd0f0() / 768.0)))
@@ -146663,9 +146670,9 @@ void VHotkeysUI::sub_10182750()
 		int id = pl->sub_100a94d0(i, &flag);
 		if (id == -1)
 			continue;
-		if (!IsStatHidden(g_105f8c60.sub_1015cfe0(id)))
+		if (!((StatInfoView_10182750 *)g_105f8c60.sub_1015cfe0(id))->IsHidden())
 		{
-			for (int k = 0; k < FindStatList((CVStatListSet *)((char *)pl + 0x1164), 2)->sub_1015dbd0(id); k++)
+			for (int k = 0; k < FindStatList(&pl->m_StatListManager, 2)->sub_1015dbd0(id); k++)
 			{
 				int r = g_105e80d0.sub_10149d40(id, k);
 				if (r != -1)
@@ -146697,11 +146704,11 @@ void VHotkeysUI::sub_10182750()
 				C_BaseCombatWeapon *o = (C_BaseCombatWeapon *)pl->vfunc166(a, b, 1);
 				if (o && o->vfunc177())
 				{
-					char *p = (char *)o->sub_1007b160();
+					HkWpnInfo *p = (HkWpnInfo *)o->sub_1007b160();
 					if (p)
 					{
-						sprintf(ROW(N1C80).name2, "@%s", p + 8);
-						strcpy(ROW(N1C80).name, p + 0x88);
+						sprintf(ROW(N1C80).name2, "@%s", p->m_szClassName);
+						strcpy(ROW(N1C80).name, p->m_szPrintName);
 						N1C80++;
 					}
 				}
@@ -146724,11 +146731,11 @@ void VHotkeysUI::sub_10182750()
 				C_BaseCombatWeapon *o = (C_BaseCombatWeapon *)pl->vfunc166(a, b, 1);
 				if (o && o->vfunc177())
 				{
-					char *p = (char *)o->sub_1007b160();
+					HkWpnInfo *p = (HkWpnInfo *)o->sub_1007b160();
 					if (p)
 					{
-						sprintf(ROW(N1C80).name2, "#%s", p + 8);
-						strcpy(ROW(N1C80).name, p + 0x88);
+						sprintf(ROW(N1C80).name2, "#%s", p->m_szClassName);
+						strcpy(ROW(N1C80).name, p->m_szPrintName);
 						N1C80++;
 					}
 				}

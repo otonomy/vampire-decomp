@@ -1,15 +1,7 @@
 #pragma once
 #include "C_BaseAnimating.h"
 #include "C_SpriteRenderer.h"
-class C_LocalTempEntityPad : public C_BaseAnimating
-{
-public:
-	char m_pad[0x55c - sizeof(C_BaseAnimating)];
-	int m_nSkin;	// 0x55c
-	int m_nBody;	// 0x560
-	char m_pad564[0x790 - 0x564];
-};
-class C_LocalTempEntity : public C_LocalTempEntityPad, public C_SpriteRenderer
+class C_LocalTempEntity : public C_BaseAnimating, public C_SpriteRenderer
 {
 public:
 #ifdef CTEMPENTS_HEADER

@@ -65,14 +65,7 @@ struct C_BreakableSurfaceRenderList
 	ListElem_t *m_pElements;	// 0x18
 };
 
-// C_BaseEntity's members up to 0x410 are not declared yet: this head puts IBrushRenderer at the game's 0x410
-class __declspec(novtable) C_BreakableSurfaceHead : public C_BaseEntity
-{
-public:
-	char m_pad0014[0x410 - 0x14];
-};
-
-class C_BreakableSurface : public C_BreakableSurfaceHead, public IBrushRenderer
+class C_BreakableSurface : public C_BaseEntity, public IBrushRenderer
 {
 public:
 	C_BreakableSurface();

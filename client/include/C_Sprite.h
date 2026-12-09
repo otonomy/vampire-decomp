@@ -5,12 +5,7 @@
 #include "C_SpriteRenderer.h"
 #include "CBaseHandle.h"
 
-struct C_SpriteMembers14
-{
-	int m_unk14[(0x410 - 0x14) / 4];
-};
-
-class C_Sprite : public C_BaseEntity, public C_SpriteMembers14, public C_SpriteRenderer
+class C_Sprite : public C_BaseEntity, public C_SpriteRenderer
 {
 public:
 	__forceinline C_Sprite() {}

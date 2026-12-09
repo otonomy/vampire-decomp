@@ -4,27 +4,24 @@
 #pragma once
 #include "C_BaseEntity.h"
 
-struct Mem60 { void sub_10096c80(int, int); };
-struct VecC { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_10096cd0(int, int); void init() { sub_10096cd0(0,0); m_size = 0; m_ptr = m_mem; } };
-struct Z5 { int a, b, c, d, e; Z5() { a = 0; b = 0; c = 0; d = 0; e = 0; } };
-class __declspec(novtable) CBaseAnimatingHead : public C_BaseEntity
+struct Mem60 { void sub_10096c80(int, int); char m_data[0x14]; };
+struct CBA_BoneMaps	// +0x4d0: two bone maps, each built with sub_10096c80(0, 0) in one loop
 {
-public:
-#define F(T,off) (*(T*)((char*)this+(off)))
-	CBaseAnimatingHead()
-	{
-	for (int i = 0; i < 2; i++)
-		((Mem60 *)((char *)this + 0x4d0 + i * 0x14))->sub_10096c80(0, 0);
-	((VecC *)((char *)this + 0x67c))->init();
-	F(int,0x6e4) = 0; F(int,0x6e8) = 0; F(int,0x6f0) = 0; F(int,0x6ec) = 0;
-	F(int,0x6f4) = 0; F(int,0x6f8) = 0; F(int,0x6fc) = 0; F(int,0x700) = 0; F(int,0x704) = 0;
-	F(int,0x728) = 0; F(int,0x72c) = 0; F(int,0x730) = 0; F(int,0x734) = 0; F(int,0x738) = 0;
-	((Z5 *)((char *)this + 0x770))->Z5::Z5();
-	}
-#undef F
+	CBA_BoneMaps() { for (int i = 0; i < 2; i++) m_maps[i].sub_10096c80(0, 0); }
+	Mem60 m_maps[2];
+};
+struct VecC { int m_mem; int m_a; int m_b; int m_size; int m_ptr; void sub_10096cd0(int, int); VecC() { init(); } void init() { sub_10096cd0(0,0); m_size = 0; m_ptr = m_mem; } };
+struct Z5 { int a, b, c, d, e; Z5() { a = 0; b = 0; c = 0; d = 0; e = 0; } };
+struct CBoneAccessor	// Source's bone accessor: the entity, its bone matrices and the readable / writable bone masks
+{
+	CBoneAccessor() { m_pAnimating = 0; m_pBones = 0; m_ReadableBones = m_WritableBones = 0; }
+	void *m_pAnimating;	// 0x00
+	struct matrix3x4_t *m_pBones;	// 0x04
+	int m_ReadableBones;	// 0x08
+	int m_WritableBones;	// 0x0c
 };
 
-class C_BaseAnimating : public CBaseAnimatingHead
+class C_BaseAnimating : public C_BaseEntity
 {
 public:
 	C_BaseAnimating();
@@ -133,4 +130,23 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual bool vfunc140();
 	virtual void vfunc141();
 	virtual bool vfunc142();
+public:	// the members (CBaseAnimatingHead's constructor before 2026-12-09: it put a base the game's RTTI does not have)
+	char m_pcd410[0x4d0 - 0x410];
+	CBA_BoneMaps m_pcd4d0;
+	char m_pcd4f8[0x55c - 0x4f8];
+	int m_nSkin;	// 0x55c
+	int m_nBody;	// 0x560
+	char m_pcd564[0x650 - 0x564];
+	float m_fl650;
+	float m_fl654;
+	char m_pcd658[0x67c - 0x658];
+	VecC m_pcd67c;
+	char m_pcd690[0x6e4 - 0x690];
+	CBoneAccessor m_BoneAccessor;	// 0x6e4
+	Z5 m_pcd6f4;
+	char m_pcd708[0x728 - 0x708];
+	Z5 m_pcd728;
+	char m_pcd73c[0x770 - 0x73c];
+	Z5 m_pcd770;
+	char m_pcd784[0x790 - 0x784];
 };

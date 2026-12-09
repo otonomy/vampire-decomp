@@ -4,7 +4,7 @@
 class C_HudEntity : public C_BaseEntity
 {
 public:
-	int m_unk0014[(0x42c - 0x14) / 4];
+	int m_unk0410[(0x42c - 0x410) / 4];
 	struct Zero { int v; Zero() { v = 0; } };
 	Zero m_z;
 	int m_unk0430[2];
