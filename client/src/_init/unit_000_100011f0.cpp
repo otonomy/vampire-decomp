@@ -8532,6 +8532,14 @@ int g_103eb508 = ClientClassInit((DT_TESparks::ignored *)0);
 C_TESprite g_103eb520;
 // END FUNCTION
 
+// FUNCTION: 0x1003f5f0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003f640();
+extern RecvTable g_103eb738;
+ClientClassReg g_103eb74c("CTESprite", 0, (void *)sub_1003f640, &g_103eb738);
+// END FUNCTION
+
 // FUNCTION: 0x1003f650 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eb738;
