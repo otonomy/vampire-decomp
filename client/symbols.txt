@@ -16631,6 +16631,7 @@
 0x10260330 data   ??_R3C_ItemKTawniApartmentKey@@8 ??_R3C_ItemKTawniApartmentKey@@8
 0x10260340 data   ??_R4C_ItemKTawniApartmentKey@@6BIClientThinkable@@@ ??_R4C_ItemKTawniApartmentKey@@6BIClientThinkable@@@
 0x10260354 data   ??_R4C_ItemKShrekHubOneKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKShrekHubOneKey@@6BC_BaseCombatWeapon@@@
+0x10260354 data   ??_R4C_ItemKShrekHubOneKey@@6BIClientUnknown@@@ ??_R4C_ItemKShrekHubOneKey@@6BIClientUnknown@@@
 0x10260368 data   ??_R4C_ItemKShrekHubOneKey@@6BIClientRenderable@@@ ??_R4C_ItemKShrekHubOneKey@@6BIClientRenderable@@@
 0x1026037c data   ??_R4C_ItemKShrekHubOneKey@@6BIClientNetworkable@@@ ??_R4C_ItemKShrekHubOneKey@@6BIClientNetworkable@@@
 0x10260390 data   ??_R4C_ItemKShrekHubOneKey@@6BIClientCollideable@@@ ??_R4C_ItemKShrekHubOneKey@@6BIClientCollideable@@@
