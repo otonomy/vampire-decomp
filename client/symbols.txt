@@ -15657,6 +15657,7 @@
 0x1025b3c8 data   ??_R3C_OccultBloodBuff@@8 ??_R3C_OccultBloodBuff@@8
 0x1025b3d8 data   ??_R4C_OccultBloodBuff@@6BIClientThinkable@@@ ??_R4C_OccultBloodBuff@@6BIClientThinkable@@@
 0x1025b3ec data   ??_R4C_OccultDodge@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultDodge@@6BC_BaseCombatWeapon@@@
+0x1025b3ec data   ??_R4C_OccultDodge@@6BIClientUnknown@@@ ??_R4C_OccultDodge@@6BIClientUnknown@@@
 0x1025b400 data   ??_R4C_OccultDodge@@6BIClientRenderable@@@ ??_R4C_OccultDodge@@6BIClientRenderable@@@
 0x1025b414 data   ??_R4C_OccultDodge@@6BIClientNetworkable@@@ ??_R4C_OccultDodge@@6BIClientNetworkable@@@
 0x1025b428 data   ??_R4C_OccultDodge@@6BIClientCollideable@@@ ??_R4C_OccultDodge@@6BIClientCollideable@@@
