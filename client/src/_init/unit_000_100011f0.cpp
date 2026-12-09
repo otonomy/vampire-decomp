@@ -7221,6 +7221,14 @@ public:
 CLinkEntity_10025ca0 g_CLinkEntity_10025ca0;
 // END FUNCTION
 
+// FUNCTION: 0x10025d60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10025db0();
+extern RecvTable g_102e27b0;
+ClientClassReg g_102e1c58("CItemKChineseTheatreKey", (void *)sub_10025db0, 0, &g_102e27b0);
+// END FUNCTION
+
 // FUNCTION: 0x10025e10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e27b0;
