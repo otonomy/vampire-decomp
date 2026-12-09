@@ -17481,6 +17481,7 @@
 0x10263fc0 data   ??_R2CSignUI@@8 ??_R2CSignUI@@8
 0x10263fdc data   ??_R3CSignUI@@8 ??_R3CSignUI@@8
 0x10263fec data   ??_R4CSignUI@@6BIManagedHudElement@@@ ??_R4CSignUI@@6BIManagedHudElement@@@
+0x10264000 data   ??_R4CStealth@@6BCBasePanel@@@ ??_R4CStealth@@6BCBasePanel@@@
 0x10264000 data   ??_R4CStealth@@6BCManagedHudElement@@@ ??_R4CStealth@@6BCManagedHudElement@@@
 0x10264014 data   ??_R1A@?0A@A@CStealth@@8 ??_R1A@?0A@A@CStealth@@8
 0x1026402c data   ??_R2CStealth@@8 ??_R2CStealth@@8
