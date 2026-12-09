@@ -15964,6 +15964,7 @@
 0x1025ccd8 data   ??_R3C_ItemGLillyDiary@@8 ??_R3C_ItemGLillyDiary@@8
 0x1025cce8 data   ??_R4C_ItemGLillyDiary@@6BIClientThinkable@@@ ??_R4C_ItemGLillyDiary@@6BIClientThinkable@@@
 0x1025ccfc data   ??_R4C_ItemGLillyPurse@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGLillyPurse@@6BC_BaseCombatWeapon@@@
+0x1025ccfc data   ??_R4C_ItemGLillyPurse@@6BIClientUnknown@@@ ??_R4C_ItemGLillyPurse@@6BIClientUnknown@@@
 0x1025cd10 data   ??_R4C_ItemGLillyPurse@@6BIClientRenderable@@@ ??_R4C_ItemGLillyPurse@@6BIClientRenderable@@@
 0x1025cd24 data   ??_R4C_ItemGLillyPurse@@6BIClientNetworkable@@@ ??_R4C_ItemGLillyPurse@@6BIClientNetworkable@@@
 0x1025cd38 data   ??_R4C_ItemGLillyPurse@@6BIClientCollideable@@@ ??_R4C_ItemGLillyPurse@@6BIClientCollideable@@@
