@@ -134166,6 +134166,12 @@ void *CTextMessagePanel::sub_1016a6c0(void *parent)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016ab10 size=0x5
+#define PCD_INITIALIZERS
+#include "CTextMessage.h"
+CTextMessage g_105faf64;
+// END FUNCTION
+
 // FUNCTION: 0x1016ac80 size=0x23
 namespace lifted {
 extern char g_1027b3d0;
