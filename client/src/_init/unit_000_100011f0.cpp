@@ -8714,6 +8714,17 @@ template <> int ClientClassInit<DT_TETParticle::ignored>(DT_TETParticle::ignored
 int g_103ec0c0 = ClientClassInit((DT_TETParticle::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10040440 size=0xa
+struct C10040340 { void * sub_10040340(); };
+struct C1002c390 { void sub_1002c390(); };
+struct G_103ec258	// constructed by 0x10040340, destroyed by 0x1002c390
+{
+	G_103ec258() { ((C10040340 *)this)->sub_10040340(); }
+	~G_103ec258() { ((C1002c390 *)this)->sub_1002c390(); }
+};
+G_103ec258 g_103ec258;
+// END FUNCTION
+
 // FUNCTION: 0x10040480 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
