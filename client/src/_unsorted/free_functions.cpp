@@ -148284,6 +148284,16 @@ int sub_10187fc0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10187fd0 size=0x5
+namespace lifted {
+int sub_10187f00();
+}
+int sub_10187fd0()
+{
+    return lifted::sub_10187f00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10187fe0 size=0x5
 namespace lifted {
 int sub_10187f70();
