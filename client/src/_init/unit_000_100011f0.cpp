@@ -10226,6 +10226,14 @@ ConVar g_104cf7c8("footstep_pc_vol", "0.5", 8576, "PC Step sound volume");
 ConVar g_104cfc00("force_unstick", "0", 8192);
 // END FUNCTION
 
+// FUNCTION: 0x100ebc90 size=0x5
+struct E_100ebc90	// an empty inline constructor
+{
+	E_100ebc90() {}
+};
+E_100ebc90 g_init_100ebc90;
+// END FUNCTION
+
 // FUNCTION: 0x100eea00 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
