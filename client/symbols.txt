@@ -16000,6 +16000,7 @@
 0x1025cfc8 data   ??_R3C_ItemGWerewolfBlood@@8 ??_R3C_ItemGWerewolfBlood@@8
 0x1025cfd8 data   ??_R4C_ItemGWerewolfBlood@@6BIClientThinkable@@@ ??_R4C_ItemGWerewolfBlood@@6BIClientThinkable@@@
 0x1025cfec data   ??_R4C_ItemGJumblesFlyer@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGJumblesFlyer@@6BC_BaseCombatWeapon@@@
+0x1025cfec data   ??_R4C_ItemGJumblesFlyer@@6BIClientUnknown@@@ ??_R4C_ItemGJumblesFlyer@@6BIClientUnknown@@@
 0x1025d000 data   ??_R4C_ItemGJumblesFlyer@@6BIClientRenderable@@@ ??_R4C_ItemGJumblesFlyer@@6BIClientRenderable@@@
 0x1025d014 data   ??_R4C_ItemGJumblesFlyer@@6BIClientNetworkable@@@ ??_R4C_ItemGJumblesFlyer@@6BIClientNetworkable@@@
 0x1025d028 data   ??_R4C_ItemGJumblesFlyer@@6BIClientCollideable@@@ ??_R4C_ItemGJumblesFlyer@@6BIClientCollideable@@@
