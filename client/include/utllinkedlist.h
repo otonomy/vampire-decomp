@@ -1,6 +1,8 @@
 // utllinkedlist.h: Source's CUtlLinkedList<T, I> (public/utllinkedlist.h, 2003 tree form) as client.dll compiled it:
 // an index-based list over CUtlMemory<ListElem_t> (element, then previous and next index). Only the members the
-// game's code shows so far; add the SDK's others as they are needed.
+// game's code shows so far; add the SDK's others as they are needed. Head, Previous, IsInList, Remove, Free and
+// Unlink are the 2003 tree's bodies verbatim (out of class; Remove / Free / Unlink without `inline`, as there): the map
+// list's next-map step 0x1002bde0 inlines Remove(Head()) in exactly that shape.
 //
 // Layout (I = unsigned short: 0x1c bytes): node memory +0/+4/+8, head +0xc, tail +0xe, first free +0x10, element
 // count +0x12, total elements +0x14, m_pElements +0x18 (kept for the debugger, in release builds too).
@@ -9,6 +11,12 @@
 #pragma once
 
 #include "utlmemory.h"
+
+#ifndef Assert
+#define Assert( _exp ) ((void)0)
+#endif
+
+#define INVALID_LLIST_IDX ((I)~0)
 
 template <class T, class I = unsigned short>
 class CUtlLinkedList
@@ -28,7 +36,22 @@ public:
 
 	int Count() const { return m_ElementCount; }
 
+	// Traversing the list
+	I Head() const;
+	I Previous(I i) const;
+
+	// Are nodes in the list or valid?
+	bool IsInList(I i) const;
+
+	// Removal methods
+	void Remove(I elem);
 	void RemoveAll();
+
+	// Memory deallocation
+	void Free(I elem);
+
+	// Unlink one of the nodes
+	void Unlink(I elem);
 
 protected:
 	struct ListElem_t
@@ -40,6 +63,7 @@ protected:
 
 	void ConstructList();
 	ListElem_t &InternalElement(I i) { return m_Memory[i]; }
+	ListElem_t const &InternalElement(I i) const { return m_Memory[i]; }
 	void ResetDbgInfo() { m_pElements = m_Memory.Base(); }
 
 	CUtlMemory<ListElem_t> m_Memory;
@@ -103,4 +127,89 @@ inline void CUtlLinkedList<T, I>::RemoveAll()
 	m_Head = InvalidIndex();
 	m_Tail = InvalidIndex();
 	m_ElementCount = 0;
+}
+
+//-----------------------------------------------------------------------------
+// Traversing the list
+//-----------------------------------------------------------------------------
+
+template <class T, class I>
+inline I  CUtlLinkedList<T,I>::Head() const
+{
+	return m_Head;
+}
+
+template <class T, class I>
+inline I  CUtlLinkedList<T,I>::Previous( I i ) const
+{
+	Assert( IsValidIndex(i) );
+	return InternalElement(i).m_Previous;
+}
+
+//-----------------------------------------------------------------------------
+// Are nodes in the list or valid?
+//-----------------------------------------------------------------------------
+
+template <class T, class I>
+inline bool CUtlLinkedList<T,I>::IsInList( I i ) const
+{
+	return (i < m_TotalElements) && (i >= 0) && (Previous(i) != i);
+}
+
+template <class T, class I>
+void  CUtlLinkedList<T,I>::Free( I elem )
+{
+	Assert( IsValidIndex(elem) );
+	Unlink(elem);
+
+	ListElem_t &internalElem = InternalElement(elem);
+	Destruct( &internalElem.m_Element );
+	internalElem.m_Next = m_FirstFree;
+	m_FirstFree = elem;
+}
+
+template <class T, class I>
+void  CUtlLinkedList<T,I>::Remove( I elem )
+{
+	Free( elem );
+}
+
+template <class T, class I>
+void  CUtlLinkedList<T,I>::Unlink( I elem )
+{
+	Assert( IsValidIndex(elem) );
+	if (IsInList(elem))
+	{
+		ListElem_t *pBase = m_Memory.Base();
+		ListElem_t *pOldElem = &pBase[elem];
+
+		// If we're the first guy, reset the head
+		// otherwise, make our previous node's next pointer = our next
+		if ( pOldElem->m_Previous != INVALID_LLIST_IDX )
+		{
+			pBase[pOldElem->m_Previous].m_Next = pOldElem->m_Next;
+		}
+		else
+		{
+			m_Head = pOldElem->m_Next;
+		}
+
+		// If we're the last guy, reset the tail
+		// otherwise, make our next node's prev pointer = our prev
+		if ( pOldElem->m_Next != INVALID_LLIST_IDX )
+		{
+			pBase[pOldElem->m_Next].m_Previous = pOldElem->m_Previous;
+		}
+		else
+		{
+			m_Tail = pOldElem->m_Previous;
+		}
+
+		// This marks this node as not in the list,
+		// but not in the free list either
+		pOldElem->m_Previous = pOldElem->m_Next = elem;
+
+		// One less puppy
+		--m_ElementCount;
+	}
 }
