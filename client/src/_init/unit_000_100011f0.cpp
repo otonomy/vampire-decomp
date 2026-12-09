@@ -4861,6 +4861,21 @@ template <> int ClientClassInit<DT_ItemGEDaneReport::ignored>(DT_ItemGEDaneRepor
 int g_102e4e60 = ClientClassInit((DT_ItemGEDaneReport::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001b510 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001b540();
+class CLinkEntity_1001b520
+{
+public:
+	CLinkEntity_1001b520()
+	{
+		sub_100cde00()->vfunc0("item_g_giovanni_invitation_victor", "C_ItemGGiovanniInvitationVictor", 2424, (void *(*)(void))sub_1001b540);
+	}
+};
+CLinkEntity_1001b520 g_CLinkEntity_1001b520;
+// END FUNCTION
+
 // FUNCTION: 0x1001b690 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e08c4;
