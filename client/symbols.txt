@@ -15684,6 +15684,7 @@
 0x1025b5fc data   ??_R3C_OccultPassiveDurations@@8 ??_R3C_OccultPassiveDurations@@8
 0x1025b60c data   ??_R4C_OccultPassiveDurations@@6BIClientThinkable@@@ ??_R4C_OccultPassiveDurations@@6BIClientThinkable@@@
 0x1025b620 data   ??_R4C_OccultHealRate@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultHealRate@@6BC_BaseCombatWeapon@@@
+0x1025b620 data   ??_R4C_OccultHealRate@@6BIClientUnknown@@@ ??_R4C_OccultHealRate@@6BIClientUnknown@@@
 0x1025b634 data   ??_R4C_OccultHealRate@@6BIClientRenderable@@@ ??_R4C_OccultHealRate@@6BIClientRenderable@@@
 0x1025b648 data   ??_R4C_OccultHealRate@@6BIClientNetworkable@@@ ??_R4C_OccultHealRate@@6BIClientNetworkable@@@
 0x1025b65c data   ??_R4C_OccultHealRate@@6BIClientCollideable@@@ ??_R4C_OccultHealRate@@6BIClientCollideable@@@
