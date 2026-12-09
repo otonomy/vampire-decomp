@@ -5891,6 +5891,14 @@ public:
 CLinkEntity_1001fda0 g_CLinkEntity_1001fda0;
 // END FUNCTION
 
+// FUNCTION: 0x1001fe60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001feb0();
+extern RecvTable g_102e4020;
+ClientClassReg g_102e5594("CItemGBertramsCD", (void *)sub_1001feb0, 0, &g_102e4020);
+// END FUNCTION
+
 // FUNCTION: 0x1001ff10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4020;
