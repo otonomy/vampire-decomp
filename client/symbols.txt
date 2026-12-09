@@ -16788,6 +16788,7 @@
 0x10260ff0 data   ??_R3IClientRenderable@@8 ??_R3IClientRenderable@@8
 0x10261000 data   ??_R4IClientRenderable@@6B@ ??_R4IClientRenderable@@6B@
 0x10261014 data   ??_R4C_BeamQuadratic@@6BCDefaultClientRenderable@@@ ??_R4C_BeamQuadratic@@6BCDefaultClientRenderable@@@
+0x10261014 data   ??_R4C_BeamQuadratic@@6BIClientUnknown@@@ ??_R4C_BeamQuadratic@@6BIClientUnknown@@@
 0x10261028 data   ??_R1A@?0A@A@CDefaultClientRenderable@@8 ??_R1A@?0A@A@CDefaultClientRenderable@@8
 0x10261040 data   ??_R1A@?0A@A@C_BeamQuadratic@@8 ??_R1A@?0A@A@C_BeamQuadratic@@8
 0x10261058 data   ??_R2C_BeamQuadratic@@8 ??_R2C_BeamQuadratic@@8
