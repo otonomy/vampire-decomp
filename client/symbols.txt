@@ -16261,6 +16261,7 @@
 0x1025e514 data   ??_R3C_ItemGMercurioJournal@@8 ??_R3C_ItemGMercurioJournal@@8
 0x1025e524 data   ??_R4C_ItemGMercurioJournal@@6BIClientThinkable@@@ ??_R4C_ItemGMercurioJournal@@6BIClientThinkable@@@
 0x1025e538 data   ??_R4C_ItemGHannahsApptBook@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGHannahsApptBook@@6BC_BaseCombatWeapon@@@
+0x1025e538 data   ??_R4C_ItemGHannahsApptBook@@6BIClientUnknown@@@ ??_R4C_ItemGHannahsApptBook@@6BIClientUnknown@@@
 0x1025e54c data   ??_R4C_ItemGHannahsApptBook@@6BIClientRenderable@@@ ??_R4C_ItemGHannahsApptBook@@6BIClientRenderable@@@
 0x1025e560 data   ??_R4C_ItemGHannahsApptBook@@6BIClientNetworkable@@@ ??_R4C_ItemGHannahsApptBook@@6BIClientNetworkable@@@
 0x1025e574 data   ??_R4C_ItemGHannahsApptBook@@6BIClientCollideable@@@ ??_R4C_ItemGHannahsApptBook@@6BIClientCollideable@@@
