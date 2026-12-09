@@ -15567,6 +15567,7 @@
 0x1025ac70 data   ??_R3C_ResearchBook_LG_STEALTH@@8 ??_R3C_ResearchBook_LG_STEALTH@@8
 0x1025ac80 data   ??_R4C_ResearchBook_LG_STEALTH@@6BIClientThinkable@@@ ??_R4C_ResearchBook_LG_STEALTH@@6BIClientThinkable@@@
 0x1025ac94 data   ??_R4C_ResearchBook_LG_FIREARMS@@6BC_BaseCombatWeapon@@@ ??_R4C_ResearchBook_LG_FIREARMS@@6BC_BaseCombatWeapon@@@
+0x1025ac94 data   ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientUnknown@@@ ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientUnknown@@@
 0x1025aca8 data   ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientRenderable@@@ ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientRenderable@@@
 0x1025acbc data   ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientNetworkable@@@ ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientNetworkable@@@
 0x1025acd0 data   ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientCollideable@@@ ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientCollideable@@@
