@@ -4756,6 +4756,21 @@ template <> int ClientClassInit<DT_ItemGVampyrApocrypha::ignored>(DT_ItemGVampyr
 int g_102e2240 = ClientClassInit((DT_ItemGVampyrApocrypha::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001ad90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001adc0();
+class CLinkEntity_1001ada0
+{
+public:
+	CLinkEntity_1001ada0()
+	{
+		sub_100cde00()->vfunc0("item_g_pisha_fetish", "C_ItemGPishaFetish", 2424, (void *(*)(void))sub_1001adc0);
+	}
+};
+CLinkEntity_1001ada0 g_CLinkEntity_1001ada0;
+// END FUNCTION
+
 // FUNCTION: 0x1001af10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3344;
