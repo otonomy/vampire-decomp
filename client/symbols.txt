@@ -17526,6 +17526,7 @@
 0x102642f8 data   ??_R3CBaseAnimatedTextureProxy@@8 ??_R3CBaseAnimatedTextureProxy@@8
 0x10264308 data   ??_R4CBaseAnimatedTextureProxy@@6B@ ??_R4CBaseAnimatedTextureProxy@@6B@
 0x1026431c data   ??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@ ??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@
+0x1026431c data   ??_R4C_BaseCombatWeapon@@6BIClientUnknown@@@ ??_R4C_BaseCombatWeapon@@6BIClientUnknown@@@
 0x10264330 data   ??_R4C_BaseCombatWeapon@@6BIClientRenderable@@@ ??_R4C_BaseCombatWeapon@@6BIClientRenderable@@@
 0x10264344 data   ??_R4C_BaseCombatWeapon@@6BIClientNetworkable@@@ ??_R4C_BaseCombatWeapon@@6BIClientNetworkable@@@
 0x10264358 data   ??_R4C_BaseCombatWeapon@@6BIClientCollideable@@@ ??_R4C_BaseCombatWeapon@@6BIClientCollideable@@@
