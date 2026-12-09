@@ -9792,6 +9792,14 @@ extern RecvTable g_104a4f04;
 ClientClassReg g_104a4d78("CSun", (void *)sub_100c4d00, 0, &g_104a4f04);
 // END FUNCTION
 
+// FUNCTION: 0x100c65d0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100c6620();
+extern RecvTable g_104a4fa0;
+ClientClassReg g_104a4fb4("CVampireProjectile_MingXiaoSpit", (void *)sub_100c6620, 0, &g_104a4fa0);
+// END FUNCTION
+
 // FUNCTION: 0x100c66a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a4fa0;
