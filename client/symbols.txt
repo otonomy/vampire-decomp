@@ -12146,6 +12146,7 @@
 0x101c5b70 func   ?sub_101c5b70@CUnknown101c5b70@@QAEHXZ CUnknown101c5b70::sub_101c5b70
 0x101c5b80 func   ??0RadioButton@vgui2@@QAE@PAVPanel@1@PBD1@Z vgui2::RadioButton::RadioButton
 0x101c5c60 func   ?vfunc0@RadioImage@@UAEHXZ RadioImage::vfunc0
+0x101c5c60 func   ?vfunc0@RadioImage@@UAEXXZ RadioImage::vfunc0
 0x101c5d10 func   ??_GRadioImage@@UAEPAXI@Z ??_GRadioImage@@UAEPAXI@Z
 0x101c5d30 func   ??_GRadioButton@vgui2@@UAEPAXI@Z ??_GRadioButton@vgui2@@UAEPAXI@Z
 0x101c5d50 func   ??1RadioButton@vgui2@@UAE@XZ vgui2::RadioButton::~RadioButton
