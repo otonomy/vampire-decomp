@@ -107,6 +107,14 @@ public:
 CLinkEntity_10003520 g_CLinkEntity_10003520;
 // END FUNCTION
 
+// FUNCTION: 0x10003590 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100035e0();
+extern RecvTable g_102deabc;
+ClientClassReg g_102deaec("CItemGKeyring", (void *)sub_100035e0, 0, &g_102deabc);
+// END FUNCTION
+
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
