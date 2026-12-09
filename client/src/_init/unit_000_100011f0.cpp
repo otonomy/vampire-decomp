@@ -2131,6 +2131,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Smg_Uzi::ignored>(DT_WeaponRange
 int g_102e68b0 = ClientClassInit((DT_WeaponRanged_Smg_Uzi::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000f210 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000f240();
+class CLinkEntity_1000f220
+{
+public:
+	CLinkEntity_1000f220()
+	{
+		sub_100cde00()->vfunc0("item_w_thirtyeight", "C_WeaponRanged_Pistol_Thirtyeight", 2424, (void *(*)(void))sub_1000f240);
+	}
+};
+CLinkEntity_1000f220 g_CLinkEntity_1000f220;
+// END FUNCTION
+
 // FUNCTION: 0x1000f390 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0bec;
