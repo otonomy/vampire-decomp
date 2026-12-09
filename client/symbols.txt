@@ -15333,6 +15333,7 @@
 0x10259958 data   ??_R3C_WeaponRanged_Pistol_Glock@@8 ??_R3C_WeaponRanged_Pistol_Glock@@8
 0x10259968 data   ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientThinkable@@@
 0x1025997c data   ??_R4C_WeaponRanged_Rifle_M37@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Rifle_M37@@6BC_BaseCombatWeapon@@@
+0x1025997c data   ??_R4C_WeaponRanged_Rifle_M37@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Rifle_M37@@6BIClientUnknown@@@
 0x10259990 data   ??_R4C_WeaponRanged_Rifle_M37@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Rifle_M37@@6BIClientRenderable@@@
 0x102599a4 data   ??_R4C_WeaponRanged_Rifle_M37@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Rifle_M37@@6BIClientNetworkable@@@
 0x102599b8 data   ??_R4C_WeaponRanged_Rifle_M37@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Rifle_M37@@6BIClientCollideable@@@
