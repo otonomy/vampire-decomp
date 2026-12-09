@@ -16036,6 +16036,7 @@
 0x1025d2b8 data   ??_R3C_ItemGHorrorTape_2@@8 ??_R3C_ItemGHorrorTape_2@@8
 0x1025d2c8 data   ??_R4C_ItemGHorrorTape_2@@6BIClientThinkable@@@ ??_R4C_ItemGHorrorTape_2@@6BIClientThinkable@@@
 0x1025d2dc data   ??_R4C_ItemGOHDiary@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGOHDiary@@6BC_BaseCombatWeapon@@@
+0x1025d2dc data   ??_R4C_ItemGOHDiary@@6BIClientUnknown@@@ ??_R4C_ItemGOHDiary@@6BIClientUnknown@@@
 0x1025d2f0 data   ??_R4C_ItemGOHDiary@@6BIClientRenderable@@@ ??_R4C_ItemGOHDiary@@6BIClientRenderable@@@
 0x1025d304 data   ??_R4C_ItemGOHDiary@@6BIClientNetworkable@@@ ??_R4C_ItemGOHDiary@@6BIClientNetworkable@@@
 0x1025d318 data   ??_R4C_ItemGOHDiary@@6BIClientCollideable@@@ ??_R4C_ItemGOHDiary@@6BIClientCollideable@@@
