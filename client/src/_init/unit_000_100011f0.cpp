@@ -9550,6 +9550,14 @@ template <> int ClientClassInit<DT_FuncAreaPortalWindow::ignored>(DT_FuncAreaPor
 int g_104a22e4 = ClientClassInit((DT_FuncAreaPortalWindow::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100b6ea0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100b6ef0();
+extern RecvTable g_104a2304;
+ClientClassReg g_104a2318("CBreakableSurface", (void *)sub_100b6ef0, 0, &g_104a2304);
+// END FUNCTION
+
 // FUNCTION: 0x100b9ca0 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
