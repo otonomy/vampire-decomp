@@ -4106,6 +4106,14 @@ public:
 CLinkEntity_10017e20 g_CLinkEntity_10017e20;
 // END FUNCTION
 
+// FUNCTION: 0x10017ee0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10017f30();
+extern RecvTable g_102e55b0;
+ClientClassReg g_102e62a8("CItemGGhostPendant", (void *)sub_10017f30, 0, &g_102e55b0);
+// END FUNCTION
+
 // FUNCTION: 0x10017f90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e55b0;
