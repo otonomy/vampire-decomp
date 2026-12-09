@@ -7431,6 +7431,14 @@ public:
 CLinkEntity_10026ba0 g_CLinkEntity_10026ba0;
 // END FUNCTION
 
+// FUNCTION: 0x10026c60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10026cb0();
+extern RecvTable g_102e29bc;
+ClientClassReg g_102e11a4("CItemKAshCellKey", (void *)sub_10026cb0, 0, &g_102e29bc);
+// END FUNCTION
+
 // FUNCTION: 0x10026d10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e29bc;
