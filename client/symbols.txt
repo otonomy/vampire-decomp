@@ -16818,6 +16818,7 @@
 0x10261244 data   ??_R3CHLInput@@8 ??_R3CHLInput@@8
 0x10261254 data   ??_R4CHLInput@@6B@ ??_R4CHLInput@@6B@
 0x10261268 data   ??_R4C_BatSwarm@@6BC_BaseAnimating@@@ ??_R4C_BatSwarm@@6BC_BaseAnimating@@@
+0x10261268 data   ??_R4C_BatSwarm@@6BIClientUnknown@@@ ??_R4C_BatSwarm@@6BIClientUnknown@@@
 0x1026127c data   ??_R4C_BatSwarm@@6BIClientRenderable@@@ ??_R4C_BatSwarm@@6BIClientRenderable@@@
 0x10261290 data   ??_R4C_BatSwarm@@6BIClientNetworkable@@@ ??_R4C_BatSwarm@@6BIClientNetworkable@@@
 0x102612a4 data   ??_R4C_BatSwarm@@6BIClientCollideable@@@ ??_R4C_BatSwarm@@6BIClientCollideable@@@
