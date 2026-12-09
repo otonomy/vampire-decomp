@@ -56110,6 +56110,16 @@ template <> int ClientClassInit<DT_LocalPlayerExclusive::ignored>(DT_LocalPlayer
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a5a80 size=0x5
+namespace lifted {
+int sub_10101b80();
+}
+int sub_100a5a80()
+{
+    return lifted::sub_10101b80();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100aa5f0 size=0xd7
 #include "C_BasePlayer.h"
 #include "CGlobalVarsBase.h"
