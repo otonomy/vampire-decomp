@@ -55707,6 +55707,15 @@ void CPredictableList::sub_1009d260(int h)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100a1ec0 size=0x5
+#include "C_BaseEntity.h"
+#include <stdlib.h>
+void C_BaseEntity::operator delete(void *pMem)
+{
+	free(pMem);
+}
+// END FUNCTION
+
 // FUNCTION: 0x100a33d0 size=0x39
 #include "CUtlMemory28.h"
 extern void *(__cdecl *g_101e3100)(unsigned int);
