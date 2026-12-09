@@ -1586,6 +1586,14 @@ public:
 CLinkEntity_1000ca20 g_CLinkEntity_1000ca20;
 // END FUNCTION
 
+// FUNCTION: 0x1000cae0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1000cb30();
+extern RecvTable g_102e0018;
+ClientClassReg g_102e4000("CWeaponRanged_MingXiao_Spit", (void *)sub_1000cb30, 0, &g_102e0018);
+// END FUNCTION
+
 // FUNCTION: 0x1000cb90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0018;
