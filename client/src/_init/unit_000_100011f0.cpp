@@ -2671,6 +2671,14 @@ public:
 CLinkEntity_100117a0 g_CLinkEntity_100117a0;
 // END FUNCTION
 
+// FUNCTION: 0x10011860 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100118b0();
+extern RecvTable g_102e6b00;
+ClientClassReg g_102e1bb8("CResearchBook_LG_DODGE", (void *)sub_100118b0, 0, &g_102e6b00);
+// END FUNCTION
+
 // FUNCTION: 0x10011910 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6b00;
