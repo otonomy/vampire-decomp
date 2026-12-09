@@ -3846,6 +3846,21 @@ template <> int ClientClassInit<DT_WeaponThrown_Chang_Ghost::ignored>(DT_WeaponT
 int g_102e6134 = ClientClassInit((DT_WeaponThrown_Chang_Ghost::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10016c90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10016cc0();
+class CLinkEntity_10016ca0
+{
+public:
+	CLinkEntity_10016ca0()
+	{
+		sub_100cde00()->vfunc0("item_g_drugs_morphine_bottle", "C_ItemGDrugsMorphineBottle", 2424, (void *(*)(void))sub_10016cc0);
+	}
+};
+CLinkEntity_10016ca0 g_CLinkEntity_10016ca0;
+// END FUNCTION
+
 // FUNCTION: 0x10016e10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e02a0;
