@@ -93428,6 +93428,23 @@ int sub_101206d0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101206e0 size=0x5
+struct CUnknown104e0ca0	// reset by 0x10120730 the same way
+{
+	CUnknown104e0ca0()
+	{
+		m_a = -1;
+		m_b = 0;
+		for (int i = 0; i < 0x200; i++)
+			m_c[i] = 0;
+	}
+	int m_a;
+	int m_b;
+	int m_c[0x200];
+};
+CUnknown104e0ca0 g_104e0ca0;
+// END FUNCTION
+
 // FUNCTION: 0x10120720 size=0x9
 struct CUnknown10120720 { void * sub_10120720(); };
 void * CUnknown10120720::sub_10120720()
