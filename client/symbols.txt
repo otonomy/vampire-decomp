@@ -15018,6 +15018,7 @@
 0x10257fa4 data   ??_R3C_WeaponMelee_FireAxe@@8 ??_R3C_WeaponMelee_FireAxe@@8
 0x10257fb4 data   ??_R4C_WeaponMelee_FireAxe@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_FireAxe@@6BIClientThinkable@@@
 0x10257fc8 data   ??_R4C_WeaponMelee_Katana@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Katana@@6BC_BaseCombatWeapon@@@
+0x10257fc8 data   ??_R4C_WeaponMelee_Katana@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Katana@@6BIClientUnknown@@@
 0x10257fdc data   ??_R4C_WeaponMelee_Katana@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Katana@@6BIClientRenderable@@@
 0x10257ff0 data   ??_R4C_WeaponMelee_Katana@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Katana@@6BIClientNetworkable@@@
 0x10258004 data   ??_R4C_WeaponMelee_Katana@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Katana@@6BIClientCollideable@@@
