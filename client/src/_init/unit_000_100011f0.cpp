@@ -7101,6 +7101,21 @@ template <> int ClientClassInit<DT_ItemKKikiKey::ignored>(DT_ItemKKikiKey::ignor
 int g_102e549c = ClientClassInit((DT_ItemKKikiKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10025510 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10025540();
+class CLinkEntity_10025520
+{
+public:
+	CLinkEntity_10025520()
+	{
+		sub_100cde00()->vfunc0("item_k_sarcophagus_key", "C_ItemKSarcophagusKey", 2424, (void *(*)(void))sub_10025540);
+	}
+};
+CLinkEntity_10025520 g_CLinkEntity_10025520;
+// END FUNCTION
+
 // FUNCTION: 0x10025690 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3ca0;
