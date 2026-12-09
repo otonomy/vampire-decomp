@@ -160585,6 +160585,25 @@ int CUnknown101c54f0::sub_101c54f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c58c0 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPmf_100f42e0;
+typedef void (CPmf_100f42e0::*Pmf_100f42e0)();
+class CPmf_100f42e0 { public: void sub_100f42e0(); };
+struct P_102da6d8	// a general member-function pointer, a zeroed int and seven
+{
+	Pmf_100f42e0 m_pfn;
+	int m_10;
+	int m_a14[7];
+	P_102da6d8(Pmf_100f42e0 f) : m_pfn(f), m_10(0)
+	{
+		for (int i = 0; i < 7; i++)
+			m_a14[i] = 0;
+	}
+};
+P_102da6d8 g_102da6d8(&CPmf_100f42e0::sub_100f42e0);
+// END FUNCTION
+
 // FUNCTION: 0x101c5920 size=0x30
 namespace lifted {
 extern char g_10253e4c;
