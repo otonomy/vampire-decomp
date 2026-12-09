@@ -6066,6 +6066,14 @@ public:
 CLinkEntity_10020a20 g_CLinkEntity_10020a20;
 // END FUNCTION
 
+// FUNCTION: 0x10020ae0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10020b30();
+extern RecvTable g_102e5bd0;
+ClientClassReg g_102e45e4("CItemGSewerBook1", (void *)sub_10020b30, 0, &g_102e5bd0);
+// END FUNCTION
+
 // FUNCTION: 0x10020b90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5bd0;
