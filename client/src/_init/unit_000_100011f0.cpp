@@ -221,6 +221,21 @@ template <> int ClientClassInit<DT_PointCamera::ignored>(DT_PointCamera::ignored
 int g_102df2a4 = ClientClassInit((DT_PointCamera::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10006140 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10006170();
+class CLinkEntity_10006150
+{
+public:
+	CLinkEntity_10006150()
+	{
+		sub_100cde00()->vfunc0("item_d_animalism", "C_WeaponRanged_Animalism", 2472, (void *(*)(void))sub_10006170);
+	}
+};
+CLinkEntity_10006150 g_CLinkEntity_10006150;
+// END FUNCTION
+
 // FUNCTION: 0x10006250 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dfaa0;
