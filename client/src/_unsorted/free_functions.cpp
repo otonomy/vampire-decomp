@@ -134078,6 +134078,12 @@ void CNetGraphPanel::sub_1016a550(NGState *rect, unsigned char *color, unsigned 
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016a600 size=0x5
+#define PCD_INITIALIZERS
+#include "CNetGraphPanelInterface.h"
+CNetGraphPanelInterface g_105faf14;
+// END FUNCTION
+
 // FUNCTION: 0x1016a690 size=0x1
 void sub_1016a690()
 {
