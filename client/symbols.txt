@@ -15351,6 +15351,7 @@
 0x10259ad0 data   ??_R3C_WeaponRanged_Smg_Mac10@@8 ??_R3C_WeaponRanged_Smg_Mac10@@8
 0x10259ae0 data   ??_R4C_WeaponRanged_Smg_Mac10@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Smg_Mac10@@6BIClientThinkable@@@
 0x10259af4 data   ??_R4C_WeaponRanged_Rifle_Remington@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Rifle_Remington@@6BC_BaseCombatWeapon@@@
+0x10259af4 data   ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientUnknown@@@
 0x10259b08 data   ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientRenderable@@@
 0x10259b1c data   ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientNetworkable@@@
 0x10259b30 data   ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientCollideable@@@
