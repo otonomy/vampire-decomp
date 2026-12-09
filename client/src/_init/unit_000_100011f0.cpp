@@ -11780,6 +11780,17 @@ public:
 CLinkEntity_101464b0 g_CLinkEntity_101464b0;
 // END FUNCTION
 
+// FUNCTION: 0x1014de40 size=0xa
+struct C1014e070 { void * sub_1014e070(); };
+struct C1014e080 { void sub_1014e080(); };
+struct G_105e8544	// constructed by 0x1014e070, destroyed by 0x1014e080
+{
+	G_105e8544() { ((C1014e070 *)this)->sub_1014e070(); }
+	~G_105e8544() { ((C1014e080 *)this)->sub_1014e080(); }
+};
+G_105e8544 g_105e8544;
+// END FUNCTION
+
 // FUNCTION: 0x10151d30 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
