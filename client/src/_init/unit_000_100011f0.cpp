@@ -8171,6 +8171,14 @@ template <> int ClientClassInit<DT_TEExplosion::ignored>(DT_TEExplosion::ignored
 int g_102eda70 = ClientClassInit((DT_TEExplosion::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10037150 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100371a0();
+extern RecvTable g_102edbdc;
+ClientClassReg g_102edba4("CTEFizz", 0, (void *)sub_100371a0, &g_102edbdc);
+// END FUNCTION
+
 // FUNCTION: 0x100371b0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102edbdc;
