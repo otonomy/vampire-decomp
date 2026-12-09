@@ -9776,6 +9776,14 @@ ConVar g_104a4258("r_glowfadeout", "0.1", 0);
 CLocalPlayerTraceFilter g_104a444c;
 // END FUNCTION
 
+// FUNCTION: 0x100c3690 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100c36e0();
+extern RecvTable g_104a4940;
+ClientClassReg g_104a48dc("CBaseFlex", (void *)sub_100c36e0, 0, &g_104a4940);
+// END FUNCTION
+
 // FUNCTION: 0x100c66a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a4fa0;
