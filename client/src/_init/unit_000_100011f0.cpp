@@ -9429,6 +9429,14 @@ ConVar g_104a0dc8("bc_fade", "0.2", 0);
 ConVar g_104a0e58("bc_ground", "1", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100add60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100addb0();
+extern RecvTable g_104a12e4;
+ClientClassReg g_104a1508("CDynamicLight", (void *)sub_100addb0, 0, &g_104a12e4);
+// END FUNCTION
+
 // FUNCTION: 0x100ae670 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a1798;
