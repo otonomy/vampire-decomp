@@ -676,6 +676,14 @@ public:
 CLinkEntity_10008920 g_CLinkEntity_10008920;
 // END FUNCTION
 
+// FUNCTION: 0x100089e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10008a30();
+extern RecvTable g_102e3820;
+ClientClassReg g_102e6ec8("CWeaponMelee_FireAxe", (void *)sub_10008a30, 0, &g_102e3820);
+// END FUNCTION
+
 // FUNCTION: 0x10008a90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3820;
