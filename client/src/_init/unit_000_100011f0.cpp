@@ -12359,6 +12359,18 @@ struct G_105fb02c	// constructed by 0x100f2720
 G_105fb02c g_105fb02c;
 // END FUNCTION
 
+// FUNCTION: 0x1016acf0 size=0x5
+struct N_105fafd4	// numbers set by an inline constructor
+{
+	unsigned char m_0;
+	unsigned char m_1;
+	unsigned char m_2;
+	unsigned char m_3;
+	N_105fafd4() { m_0 = 0xff; m_1 = 0xff; m_2 = 0xff; m_3 = 0xff; }
+};
+N_105fafd4 g_105fafd4;
+// END FUNCTION
+
 // FUNCTION: 0x101701b0 size=0xa
 #include "ConCommand.h"
 void sub_10170180(void);
