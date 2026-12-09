@@ -4281,6 +4281,14 @@ public:
 CLinkEntity_10018aa0 g_CLinkEntity_10018aa0;
 // END FUNCTION
 
+// FUNCTION: 0x10018b60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10018bb0();
+extern RecvTable g_102e12f4;
+ClientClassReg g_102e157c("CItemGWatchFancy", (void *)sub_10018bb0, 0, &g_102e12f4);
+// END FUNCTION
+
 // FUNCTION: 0x10018c10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e12f4;
