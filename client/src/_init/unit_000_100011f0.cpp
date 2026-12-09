@@ -8001,6 +8001,14 @@ int g_102eccb4 = ClientClassInit((DT_TEBreakModel::ignored *)0);
 C_TEBSPDecal g_102eccd0;
 // END FUNCTION
 
+// FUNCTION: 0x10035470 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100354c0();
+extern RecvTable g_102ece20;
+ClientClassReg g_102eccfc("CTEBSPDecal", 0, (void *)sub_100354c0, &g_102ece20);
+// END FUNCTION
+
 // FUNCTION: 0x100354d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ece20;
