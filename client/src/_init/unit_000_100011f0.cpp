@@ -6821,6 +6821,21 @@ template <> int ClientClassInit<DT_ItemKCarsonApartmentKey::ignored>(DT_ItemKCar
 int g_102e0cb8 = ClientClassInit((DT_ItemKCarsonApartmentKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10024110 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10024140();
+class CLinkEntity_10024120
+{
+public:
+	CLinkEntity_10024120()
+	{
+		sub_100cde00()->vfunc0("item_k_tatoo_parlor_key", "C_ItemKTatooParlorKey", 2424, (void *(*)(void))sub_10024140);
+	}
+};
+CLinkEntity_10024120 g_CLinkEntity_10024120;
+// END FUNCTION
+
 // FUNCTION: 0x10024290 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e2fc4;
