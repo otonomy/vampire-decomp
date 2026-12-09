@@ -16495,6 +16495,7 @@
 0x1025f82c data   ??_R3C_ItemKMalcomOfficeKey@@8 ??_R3C_ItemKMalcomOfficeKey@@8
 0x1025f83c data   ??_R4C_ItemKMalcomOfficeKey@@6BIClientThinkable@@@ ??_R4C_ItemKMalcomOfficeKey@@6BIClientThinkable@@@
 0x1025f850 data   ??_R4C_ItemKGimbleKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKGimbleKey@@6BC_BaseCombatWeapon@@@
+0x1025f850 data   ??_R4C_ItemKGimbleKey@@6BIClientUnknown@@@ ??_R4C_ItemKGimbleKey@@6BIClientUnknown@@@
 0x1025f864 data   ??_R4C_ItemKGimbleKey@@6BIClientRenderable@@@ ??_R4C_ItemKGimbleKey@@6BIClientRenderable@@@
 0x1025f878 data   ??_R4C_ItemKGimbleKey@@6BIClientNetworkable@@@ ??_R4C_ItemKGimbleKey@@6BIClientNetworkable@@@
 0x1025f88c data   ??_R4C_ItemKGimbleKey@@6BIClientCollideable@@@ ??_R4C_ItemKGimbleKey@@6BIClientCollideable@@@
