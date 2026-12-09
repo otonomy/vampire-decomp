@@ -6804,6 +6804,7 @@
 0x100fbdf0 func   ?sub_100fbdf0@@YAXXZ sub_100fbdf0
 0x100fbe30 func   ?sub_100fbe30@@YAMMM@Z sub_100fbe30
 0x100fbf30 func   ?sub_100fbf30@@YG_NPAX0@Z sub_100fbf30
+0x100fbf30 func   ?vfunc0@CCamTraceFilter@@UAE_NPAXH@Z CCamTraceFilter::vfunc0
 0x100fbfa0 func   ?sub_100fbfa0@CCamTraceFilter@@QAEHXZ CCamTraceFilter::sub_100fbfa0
 0x100fc000 func   ?sub_100fc000@@YAMMMMMMM_N@Z sub_100fc000
 0x100fc110 func   ?sub_100fc110@@YAXAAVQAngle@@@Z sub_100fc110
