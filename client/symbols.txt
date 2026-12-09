@@ -7752,6 +7752,7 @@
 0x10120530 func   ?sub_10120530@@YGXHHH@Z sub_10120530
 0x10120530 func   ?vfunc0@CPhysicsGameTrace@@UAEXHHH@Z CPhysicsGameTrace::vfunc0
 0x10120540 func   ?sub_10120540@@YGXHHH@Z sub_10120540
+0x10120540 func   ?vfunc1@CPhysicsGameTrace@@UAEXHHH@Z CPhysicsGameTrace::vfunc1
 0x10120550 func   ?vfunc2@CPhysicsGameTrace@@UAE_NH@Z CPhysicsGameTrace::vfunc2
 0x10120560 func   ?sub_10120560@@YAXPAVObjView@@0@Z sub_10120560
 0x10120590 func   ?sub_10120590@@YAXPAVIPhysicsObject@@0@Z sub_10120590
