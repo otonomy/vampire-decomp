@@ -6681,6 +6681,21 @@ template <> int ClientClassInit<DT_ItemKNetcafeOfficeKey::ignored>(DT_ItemKNetca
 int g_102e3530 = ClientClassInit((DT_ItemKNetcafeOfficeKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10023710 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10023740();
+class CLinkEntity_10023720
+{
+public:
+	CLinkEntity_10023720()
+	{
+		sub_100cde00()->vfunc0("item_k_edane_key", "C_ItemKEDaneKey", 2424, (void *(*)(void))sub_10023740);
+	}
+};
+CLinkEntity_10023720 g_CLinkEntity_10023720;
+// END FUNCTION
+
 // FUNCTION: 0x10023890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e7120;
