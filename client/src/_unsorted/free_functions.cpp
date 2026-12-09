@@ -76191,6 +76191,11 @@ CSpriteHandle *__stdcall sub_100f3e20(const void **pModel)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100f3e80 size=0xa
+#include "utlvector.h"
+CUtlVector<int> g_104d1038(0, 4);
+// END FUNCTION
+
 // FUNCTION: 0x100f3f40 size=0x17
 namespace lifted {
 extern char g_10235220;
