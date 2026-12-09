@@ -11417,6 +11417,21 @@ template <> int ClientClassInit<DT_DisciplineProjectile::ignored>(DT_DisciplineP
 int g_105e80b4 = ClientClassInit((DT_DisciplineProjectile::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x101464a0 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_101464d0();
+class CLinkEntity_101464b0
+{
+public:
+	CLinkEntity_101464b0()
+	{
+		sub_100cde00()->vfunc0("disciplineprojectile", "C_DisciplineProjectile", 2056, (void *(*)(void))sub_101464d0);
+	}
+};
+CLinkEntity_101464b0 g_CLinkEntity_101464b0;
+// END FUNCTION
+
 // FUNCTION: 0x10151dc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_105e8704;
