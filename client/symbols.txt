@@ -15198,6 +15198,7 @@
 0x10258e54 data   ??_R3C_WeaponMelee_GargoyleFist@@8 ??_R3C_WeaponMelee_GargoyleFist@@8
 0x10258e64 data   ??_R4C_WeaponMelee_GargoyleFist@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_GargoyleFist@@6BIClientThinkable@@@
 0x10258e78 data   ??_R4C_WeaponMelee_HengeyokaiFist@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_HengeyokaiFist@@6BC_BaseCombatWeapon@@@
+0x10258e78 data   ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientUnknown@@@
 0x10258e8c data   ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientRenderable@@@
 0x10258ea0 data   ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientNetworkable@@@
 0x10258eb4 data   ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_HengeyokaiFist@@6BIClientCollideable@@@
