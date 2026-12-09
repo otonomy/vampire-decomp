@@ -8254,6 +8254,11 @@ template <> int ClientClassInit<DT_TEShatterSurface::ignored>(DT_TEShatterSurfac
 int g_102edf7c = ClientClassInit((DT_TEShatterSurface::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10038790 size=0xa
+#include "C_TEGlowSprite.h"
+C_TEGlowSprite g_102ee2f0;
+// END FUNCTION
+
 // FUNCTION: 0x10038830 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ee320;
