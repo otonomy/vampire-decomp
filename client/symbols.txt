@@ -14836,6 +14836,7 @@
 0x102570d8 data   ??_R3C_ItemKeyGeneric@@8 ??_R3C_ItemKeyGeneric@@8
 0x102570e8 data   ??_R4C_ItemKeyGeneric@@6BIClientThinkable@@@ ??_R4C_ItemKeyGeneric@@6BIClientThinkable@@@
 0x102570fc data   ??_R4C_OccultRegen@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultRegen@@6BC_BaseCombatWeapon@@@
+0x102570fc data   ??_R4C_OccultRegen@@6BIClientUnknown@@@ ??_R4C_OccultRegen@@6BIClientUnknown@@@
 0x10257110 data   ??_R4C_OccultRegen@@6BIClientRenderable@@@ ??_R4C_OccultRegen@@6BIClientRenderable@@@
 0x10257124 data   ??_R4C_OccultRegen@@6BIClientNetworkable@@@ ??_R4C_OccultRegen@@6BIClientNetworkable@@@
 0x10257138 data   ??_R4C_OccultRegen@@6BIClientCollideable@@@ ??_R4C_OccultRegen@@6BIClientCollideable@@@
