@@ -8046,6 +8046,11 @@ template <> int ClientClassInit<DT_TEBubbles::ignored>(DT_TEBubbles::ignored *);
 int g_102ed030 = ClientClassInit((DT_TEBubbles::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10035a60 size=0xa
+#include "C_TEBubbleTrail.h"
+C_TEBubbleTrail g_102ed048;
+// END FUNCTION
+
 // FUNCTION: 0x10035b00 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ed084;
