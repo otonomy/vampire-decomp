@@ -17207,6 +17207,7 @@
 0x10262d60 data   ??_R3C_TETracer@@8 ??_R3C_TETracer@@8
 0x10262d70 data   ??_R4C_TETracer@@6BIClientNetworkable@@@ ??_R4C_TETracer@@6BIClientNetworkable@@@
 0x10262d84 data   ??_R4C_TEUserTracer@@6BC_BaseTempEntity@@@ ??_R4C_TEUserTracer@@6BC_BaseTempEntity@@@
+0x10262d84 data   ??_R4C_TEUserTracer@@6BIClientUnknown@@@ ??_R4C_TEUserTracer@@6BIClientUnknown@@@
 0x10262d98 data   ??_R1A@?0A@A@C_TEUserTracer@@8 ??_R1A@?0A@A@C_TEUserTracer@@8
 0x10262db0 data   ??_R2C_TEUserTracer@@8 ??_R2C_TEUserTracer@@8
 0x10262dc8 data   ??_R3C_TEUserTracer@@8 ??_R3C_TEUserTracer@@8
