@@ -130,6 +130,14 @@ public:
 CLinkEntity_10003940 g_CLinkEntity_10003940;
 // END FUNCTION
 
+// FUNCTION: 0x100039b0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10003a00();
+extern RecvTable g_102dea38;
+ClientClassReg g_102dead0("CItemKeyGeneric", (void *)sub_10003a00, 0, &g_102dea38);
+// END FUNCTION
+
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
