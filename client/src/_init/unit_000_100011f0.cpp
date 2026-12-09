@@ -8349,6 +8349,14 @@ template <> int ClientClassInit<DT_TEImpact::ignored>(DT_TEImpact::ignored *);
 int g_102eeaa0 = ClientClassInit((DT_TEImpact::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003a260 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003a2b0();
+extern RecvTable g_102eeb5c;
+ClientClassReg g_102eead8("CTEInspectionFX", 0, (void *)sub_1003a2b0, &g_102eeb5c);
+// END FUNCTION
+
 // FUNCTION: 0x1003a2c0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eeb5c;
