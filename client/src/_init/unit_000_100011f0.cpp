@@ -9827,6 +9827,14 @@ public:
 CLinkEntity_100c67a0 g_CLinkEntity_100c67a0;
 // END FUNCTION
 
+// FUNCTION: 0x100c68c0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100c6910();
+extern RecvTable g_104a5258;
+ClientClassReg g_104a4fe0("CBaseTerminal", (void *)sub_100c6910, 0, &g_104a5258);
+// END FUNCTION
+
 // FUNCTION: 0x100c6950 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a5258;
