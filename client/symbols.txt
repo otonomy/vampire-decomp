@@ -16894,6 +16894,7 @@
 0x10261824 data   ??_R3C_TEMetalSparks@@8 ??_R3C_TEMetalSparks@@8
 0x10261834 data   ??_R4C_TEMetalSparks@@6BIClientNetworkable@@@ ??_R4C_TEMetalSparks@@6BIClientNetworkable@@@
 0x10261848 data   ??_R4C_TEArmorRicochet@@6BC_TEMetalSparks@@@ ??_R4C_TEArmorRicochet@@6BC_TEMetalSparks@@@
+0x10261848 data   ??_R4C_TEArmorRicochet@@6BIClientUnknown@@@ ??_R4C_TEArmorRicochet@@6BIClientUnknown@@@
 0x1026185c data   ??_R1A@?0A@A@C_TEArmorRicochet@@8 ??_R1A@?0A@A@C_TEArmorRicochet@@8
 0x10261874 data   ??_R2C_TEArmorRicochet@@8 ??_R2C_TEArmorRicochet@@8
 0x10261890 data   ??_R3C_TEArmorRicochet@@8 ??_R3C_TEArmorRicochet@@8
