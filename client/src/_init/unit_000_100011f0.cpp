@@ -9667,6 +9667,14 @@ extern RecvTable g_104a304c;
 ClientClassReg g_104a3064("CLightGlow", (void *)sub_100bc750, 0, &g_104a304c);
 // END FUNCTION
 
+// FUNCTION: 0x100bca60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bcab0();
+extern RecvTable g_104a3208;
+ClientClassReg g_104a31ec("CPhysBox", (void *)sub_100bcab0, 0, &g_104a3208);
+// END FUNCTION
+
 // FUNCTION: 0x100bcca0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a3398;
