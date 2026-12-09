@@ -17772,6 +17772,7 @@
 0x102655b4 data   ??_R3CFireOverlay@@8 ??_R3CFireOverlay@@8
 0x102655c4 data   ??_R4CFireOverlay@@6B@ ??_R4CFireOverlay@@6B@
 0x102655d8 data   ??_R4C_EntityFlame@@6BC_BaseEntity@@@ ??_R4C_EntityFlame@@6BC_BaseEntity@@@
+0x102655d8 data   ??_R4C_EntityFlame@@6BIClientUnknown@@@ ??_R4C_EntityFlame@@6BIClientUnknown@@@
 0x102655ec data   ??_R4C_EntityFlame@@6BIClientRenderable@@@ ??_R4C_EntityFlame@@6BIClientRenderable@@@
 0x10265600 data   ??_R4C_EntityFlame@@6BIClientNetworkable@@@ ??_R4C_EntityFlame@@6BIClientNetworkable@@@
 0x10265614 data   ??_R4C_EntityFlame@@6BIClientCollideable@@@ ??_R4C_EntityFlame@@6BIClientCollideable@@@
