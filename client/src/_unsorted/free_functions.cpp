@@ -95993,6 +95993,12 @@ int sub_1012b940()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012b960 size=0xa
+#define PCD_INITIALIZERS
+#include "CSaveRestoreBlockSet.h"
+CSaveRestoreBlockSet g_105e5468("Game");	// g_SaveRestoreBlockSet
+// END FUNCTION
+
 // FUNCTION: 0x1012c3d0 size=0xa4
 #include "CUtlVector40.h"
 #include "CUnknown101a59f0.h"
