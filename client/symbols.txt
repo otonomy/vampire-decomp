@@ -17146,6 +17146,7 @@
 0x102629b4 data   ??_R3C_TEShowLine@@8 ??_R3C_TEShowLine@@8
 0x102629c4 data   ??_R4C_TEShowLine@@6BIClientNetworkable@@@ ??_R4C_TEShowLine@@6BIClientNetworkable@@@
 0x102629d8 data   ??_R4C_TESmoke@@6BC_BaseTempEntity@@@ ??_R4C_TESmoke@@6BC_BaseTempEntity@@@
+0x102629d8 data   ??_R4C_TESmoke@@6BIClientUnknown@@@ ??_R4C_TESmoke@@6BIClientUnknown@@@
 0x102629ec data   ??_R1A@?0A@A@C_TESmoke@@8 ??_R1A@?0A@A@C_TESmoke@@8
 0x10262a04 data   ??_R2C_TESmoke@@8 ??_R2C_TESmoke@@8
 0x10262a1c data   ??_R3C_TESmoke@@8 ??_R3C_TESmoke@@8
