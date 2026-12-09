@@ -17035,6 +17035,7 @@
 0x102621ec data   ??_R3C_TEFizz@@8 ??_R3C_TEFizz@@8
 0x102621fc data   ??_R4C_TEFizz@@6BIClientNetworkable@@@ ??_R4C_TEFizz@@6BIClientNetworkable@@@
 0x10262210 data   ??_R4C_TEFogRipple@@6BC_BaseTempEntity@@@ ??_R4C_TEFogRipple@@6BC_BaseTempEntity@@@
+0x10262210 data   ??_R4C_TEFogRipple@@6BIClientUnknown@@@ ??_R4C_TEFogRipple@@6BIClientUnknown@@@
 0x10262224 data   ??_R1A@?0A@A@C_TEFogRipple@@8 ??_R1A@?0A@A@C_TEFogRipple@@8
 0x1026223c data   ??_R2C_TEFogRipple@@8 ??_R2C_TEFogRipple@@8
 0x10262254 data   ??_R3C_TEFogRipple@@8 ??_R3C_TEFogRipple@@8
