@@ -15982,6 +15982,7 @@
 0x1025ce50 data   ??_R3C_ItemGBailbondReceipt@@8 ??_R3C_ItemGBailbondReceipt@@8
 0x1025ce60 data   ??_R4C_ItemGBailbondReceipt@@6BIClientThinkable@@@ ??_R4C_ItemGBailbondReceipt@@6BIClientThinkable@@@
 0x1025ce74 data   ??_R4C_ItemGDriversLicenseGimble@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGDriversLicenseGimble@@6BC_BaseCombatWeapon@@@
+0x1025ce74 data   ??_R4C_ItemGDriversLicenseGimble@@6BIClientUnknown@@@ ??_R4C_ItemGDriversLicenseGimble@@6BIClientUnknown@@@
 0x1025ce88 data   ??_R4C_ItemGDriversLicenseGimble@@6BIClientRenderable@@@ ??_R4C_ItemGDriversLicenseGimble@@6BIClientRenderable@@@
 0x1025ce9c data   ??_R4C_ItemGDriversLicenseGimble@@6BIClientNetworkable@@@ ??_R4C_ItemGDriversLicenseGimble@@6BIClientNetworkable@@@
 0x1025ceb0 data   ??_R4C_ItemGDriversLicenseGimble@@6BIClientCollideable@@@ ??_R4C_ItemGDriversLicenseGimble@@6BIClientCollideable@@@
