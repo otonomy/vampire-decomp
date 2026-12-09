@@ -8359,6 +8359,17 @@ template <> int ClientClassInit<DT_TEGunshotDecal::ignored>(DT_TEGunshotDecal::i
 int g_102ee608 = ClientClassInit((DT_TEGunshotDecal::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10039c50 size=0xa
+struct C10039a50 { void * sub_10039a50(); };
+struct C10039a90 { void sub_10039a90(); };
+struct G_102ee4c0	// constructed by 0x10039a50, destroyed by 0x10039a90
+{
+	G_102ee4c0() { ((C10039a50 *)this)->sub_10039a50(); }
+	~G_102ee4c0() { ((C10039a90 *)this)->sub_10039a90(); }
+};
+G_102ee4c0 g_102ee4c0;
+// END FUNCTION
+
 // FUNCTION: 0x10039c90 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
