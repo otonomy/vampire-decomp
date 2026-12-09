@@ -6646,6 +6646,21 @@ template <> int ClientClassInit<DT_ItemKMuseumStorageKey::ignored>(DT_ItemKMuseu
 int g_102e55c4 = ClientClassInit((DT_ItemKMuseumStorageKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10023490 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100234c0();
+class CLinkEntity_100234a0
+{
+public:
+	CLinkEntity_100234a0()
+	{
+		sub_100cde00()->vfunc0("item_k_netcafe_office_key", "C_ItemKNetcafeOfficeKey", 2424, (void *(*)(void))sub_100234c0);
+	}
+};
+CLinkEntity_100234a0 g_CLinkEntity_100234a0;
+// END FUNCTION
+
 // FUNCTION: 0x10023610 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3534;
