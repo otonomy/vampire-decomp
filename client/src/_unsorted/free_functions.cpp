@@ -73244,6 +73244,12 @@ int sub_100e1470()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100e1480 size=0xa
+#define PCD_INITIALIZERS
+#include "CLocalDLLChain.h"
+static CLocalDLLChain g_104cf508;
+// END FUNCTION
+
 // FUNCTION: 0x100e1a10 size=0x18
 namespace lifted {
 struct C100e1900 { int sub_100e1900(); };
