@@ -134134,6 +134134,12 @@ void CUnkTimed::sub_10168570(int key)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101685b0 size=0x5
+#define PCD_INITIALIZERS
+#include "CMessageChars.h"
+static CMessageChars g_105fada4;
+// END FUNCTION
+
 // FUNCTION: 0x1016a550 size=0xa7
 #include "CNetGraphPanel.h"
 struct ISurf16a { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void DrawSetColor(int r, int g, int b, int a); virtual void DrawFilledRect(int a, int b, int c, int d); virtual void v13(); virtual void v14(); virtual void DrawLine(int a, int b, int c, int d); };
