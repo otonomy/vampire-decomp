@@ -1886,6 +1886,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Pistol_DesertEagle::ignored>(DT_
 int g_102e16cc = ClientClassInit((DT_WeaponRanged_Pistol_DesertEagle::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000e090 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000e0c0();
+class CLinkEntity_1000e0a0
+{
+public:
+	CLinkEntity_1000e0a0()
+	{
+		sub_100cde00()->vfunc0("item_w_glock_17c", "C_WeaponRanged_Pistol_Glock", 2424, (void *(*)(void))sub_1000e0c0);
+	}
+};
+CLinkEntity_1000e0a0 g_CLinkEntity_1000e0a0;
+// END FUNCTION
+
 // FUNCTION: 0x1000e210 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3640;
