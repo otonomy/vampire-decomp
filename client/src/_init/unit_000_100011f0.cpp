@@ -4511,6 +4511,21 @@ template <> int ClientClassInit<DT_ItemGWerewolfBlood::ignored>(DT_ItemGWerewolf
 int g_102e4a80 = ClientClassInit((DT_ItemGWerewolfBlood::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10019c10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10019c40();
+class CLinkEntity_10019c20
+{
+public:
+	CLinkEntity_10019c20()
+	{
+		sub_100cde00()->vfunc0("item_g_jumbles_flyer", "C_ItemGJumblesFlyer", 2424, (void *(*)(void))sub_10019c40);
+	}
+};
+CLinkEntity_10019c20 g_CLinkEntity_10019c20;
+// END FUNCTION
+
 // FUNCTION: 0x10019d90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0afc;
