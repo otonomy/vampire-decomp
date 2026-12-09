@@ -8151,6 +8151,14 @@ int g_102ed6e0 = ClientClassInit((DT_TEEnergySplash::ignored *)0);
 C_TEExplosion g_102ed818;
 // END FUNCTION
 
+// FUNCTION: 0x10036d90 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10036de0();
+extern RecvTable g_102eda74;
+ClientClassReg g_102eda88("CTEExplosion", 0, (void *)sub_10036de0, &g_102eda74);
+// END FUNCTION
+
 // FUNCTION: 0x10036df0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eda74;
