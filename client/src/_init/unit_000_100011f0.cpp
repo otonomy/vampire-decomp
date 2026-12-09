@@ -1781,6 +1781,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Pistol_Anaconda::ignored>(DT_Wea
 int g_102e1b68 = ClientClassInit((DT_WeaponRanged_Pistol_Anaconda::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000d910 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000d940();
+class CLinkEntity_1000d920
+{
+public:
+	CLinkEntity_1000d920()
+	{
+		sub_100cde00()->vfunc0("item_w_crossbow", "C_WeaponRanged_Rifle_Crossbow", 2424, (void *(*)(void))sub_1000d940);
+	}
+};
+CLinkEntity_1000d920 g_CLinkEntity_1000d920;
+// END FUNCTION
+
 // FUNCTION: 0x1000da90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e2524;
