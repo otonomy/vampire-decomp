@@ -3231,6 +3231,14 @@ public:
 CLinkEntity_10013fa0 g_CLinkEntity_10013fa0;
 // END FUNCTION
 
+// FUNCTION: 0x10014060 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100140b0();
+extern RecvTable g_102e4600;
+ClientClassReg g_102e7ae8("COccultThaumDamage", (void *)sub_100140b0, 0, &g_102e4600);
+// END FUNCTION
+
 // FUNCTION: 0x10014110 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4600;
