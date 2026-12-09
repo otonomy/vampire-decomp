@@ -17987,6 +17987,7 @@
 0x10266618 data   ??_R3C_TempEntsSystem@@8 ??_R3C_TempEntsSystem@@8
 0x10266628 data   ??_R4C_TempEntsSystem@@6B@ ??_R4C_TempEntsSystem@@6B@
 0x1026663c data   ??_R4C_VampireProjectile_MingXiaoSpit@@6BC_VampireProjectile@@@ ??_R4C_VampireProjectile_MingXiaoSpit@@6BC_VampireProjectile@@@
+0x1026663c data   ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientUnknown@@@ ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientUnknown@@@
 0x10266650 data   ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientRenderable@@@ ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientRenderable@@@
 0x10266664 data   ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientCollideable@@@ ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientCollideable@@@
 0x10266678 data   ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientNetworkable@@@ ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientNetworkable@@@
