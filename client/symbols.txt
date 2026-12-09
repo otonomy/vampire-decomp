@@ -16063,6 +16063,7 @@
 0x1025d4ec data   ??_R3C_ItemGVampyrApocrypha@@8 ??_R3C_ItemGVampyrApocrypha@@8
 0x1025d4fc data   ??_R4C_ItemGVampyrApocrypha@@6BIClientThinkable@@@ ??_R4C_ItemGVampyrApocrypha@@6BIClientThinkable@@@
 0x1025d510 data   ??_R4C_ItemGPishaFetish@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGPishaFetish@@6BC_BaseCombatWeapon@@@
+0x1025d510 data   ??_R4C_ItemGPishaFetish@@6BIClientUnknown@@@ ??_R4C_ItemGPishaFetish@@6BIClientUnknown@@@
 0x1025d524 data   ??_R4C_ItemGPishaFetish@@6BIClientRenderable@@@ ??_R4C_ItemGPishaFetish@@6BIClientRenderable@@@
 0x1025d538 data   ??_R4C_ItemGPishaFetish@@6BIClientNetworkable@@@ ??_R4C_ItemGPishaFetish@@6BIClientNetworkable@@@
 0x1025d54c data   ??_R4C_ItemGPishaFetish@@6BIClientCollideable@@@ ??_R4C_ItemGPishaFetish@@6BIClientCollideable@@@
