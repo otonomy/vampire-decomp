@@ -5261,6 +5261,14 @@ public:
 CLinkEntity_1001d0a0 g_CLinkEntity_1001d0a0;
 // END FUNCTION
 
+// FUNCTION: 0x1001d160 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001d1b0();
+extern RecvTable g_102e3bf8;
+ClientClassReg g_102e6360("CItemGWirelessCamera4", (void *)sub_1001d1b0, 0, &g_102e3bf8);
+// END FUNCTION
+
 // FUNCTION: 0x1001d210 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3bf8;
