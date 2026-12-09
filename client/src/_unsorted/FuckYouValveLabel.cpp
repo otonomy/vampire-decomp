@@ -11,6 +11,15 @@ FuckYouValveLabel *pcd_emit_10170d60(const FuckYouValveLabel &other) { return ne
 // TARGET: ??_GFuckYouValveLabel@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10170d90 size=0x5
+#include "FuckYouValveLabel.h"
+#include "vgui2__Label.h"
+int FuckYouValveLabel::vfunc51(int a)
+{
+	return Label::vfunc51(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10170da0 size=0x33
 #include "FuckYouValveLabel.h"
 namespace lifted {
