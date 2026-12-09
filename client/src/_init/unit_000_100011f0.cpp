@@ -8457,6 +8457,11 @@ template <> int ClientClassInit<DT_TEPlayerDecal::ignored>(DT_TEPlayerDecal::ign
 int g_103eafb4 = ClientClassInit((DT_TEPlayerDecal::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003ec20 size=0xa
+#include "C_TEShowLine.h"
+C_TEShowLine g_103eb1ec;
+// END FUNCTION
+
 // FUNCTION: 0x1003ecc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eb13c;
