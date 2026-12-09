@@ -8655,6 +8655,11 @@ template <> int ClientClassInit<DT_TETParticleHUD::ignored>(DT_TETParticleHUD::i
 int g_103ec2ac = ClientClassInit((DT_TETParticleHUD::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10040b20 size=0xa
+#include "C_TETracer.h"
+C_TETracer g_103ec418;
+// END FUNCTION
+
 // FUNCTION: 0x10040bc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec3e8;
