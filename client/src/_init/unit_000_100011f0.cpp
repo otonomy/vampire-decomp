@@ -12841,3 +12841,14 @@ ConCommand g_10678ca0("toggleinven", sub_101a8b30, 0, 0, 0);
 void sub_101a8bb0(void);
 ConCommand g_10678cf4("toggleuiside", sub_101a8bb0, 0, 0, 0);
 // END FUNCTION
+
+// FUNCTION: 0x101a8c20 size=0xa
+struct C101a8c60 { void * sub_101a8c60(); };
+struct C101a8c70 { void sub_101a8c70(); };
+struct G_10678dd4	// constructed by 0x101a8c60, destroyed by 0x101a8c70
+{
+	G_10678dd4() { ((C101a8c60 *)this)->sub_101a8c60(); }
+	~G_10678dd4() { ((C101a8c70 *)this)->sub_101a8c70(); }
+};
+G_10678dd4 g_10678dd4;
+// END FUNCTION
