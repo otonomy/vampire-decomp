@@ -7666,6 +7666,14 @@ void sub_1002c020(void);
 ConCommand g_102eacd0("ai_node_graph_built", sub_1002c020, 0, 0, 0);
 // END FUNCTION
 
+// FUNCTION: 0x1002c1d0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1002c220();
+extern RecvTable g_102ead40;
+ClientClassReg g_102ead54("CBaseTempEntity", (void *)sub_1002c220, 0, &g_102ead40);
+// END FUNCTION
+
 // FUNCTION: 0x1002d3e0 size=0xa
 #include "ConCommand.h"
 void sub_1002d2b0(void);
