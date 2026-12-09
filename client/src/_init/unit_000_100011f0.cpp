@@ -9725,6 +9725,17 @@ extern RecvTable g_104a2554;
 ClientClassReg g_104a26d4("CFunc_Dust", (void *)sub_100ba140, 0, &g_104a2554);
 // END FUNCTION
 
+// FUNCTION: 0x100bb180 size=0xa
+struct C100bb360 { void * sub_100bb360(); };
+struct C100bb3b0 { void sub_100bb3b0(); };
+struct G_104a266c	// constructed by 0x100bb360, destroyed by 0x100bb3b0
+{
+	G_104a266c() { ((C100bb360 *)this)->sub_100bb360(); }
+	~G_104a266c() { ((C100bb3b0 *)this)->sub_100bb3b0(); }
+};
+G_104a266c g_104a266c;
+// END FUNCTION
+
 // FUNCTION: 0x100bb1c0 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
