@@ -65580,6 +65580,12 @@ int sub_100cb300()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cb340 size=0xa
+#include "utllinkedlist.h"
+struct LLElem12_104a571c { char m_data[12]; };
+CUtlLinkedList<LLElem12_104a571c, unsigned short> g_104a571c;
+// END FUNCTION
+
 // FUNCTION: 0x100cb560 size=0x6
 namespace lifted {
 extern char g_104a573c;
