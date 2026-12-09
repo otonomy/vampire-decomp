@@ -1221,6 +1221,21 @@ template <> int ClientClassInit<DT_WeaponMelee_ChangBlade::ignored>(DT_WeaponMel
 int g_102e1a48 = ClientClassInit((DT_WeaponMelee_ChangBlade::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000b110 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000b140();
+class CLinkEntity_1000b120
+{
+public:
+	CLinkEntity_1000b120()
+	{
+		sub_100cde00()->vfunc0("item_w_avamp_blade", "C_WeaponMelee_AVampBlade", 2424, (void *(*)(void))sub_1000b140);
+	}
+};
+CLinkEntity_1000b120 g_CLinkEntity_1000b120;
+// END FUNCTION
+
 // FUNCTION: 0x1000b290 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e36c4;
