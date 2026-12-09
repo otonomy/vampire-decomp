@@ -3251,6 +3251,21 @@ template <> int ClientClassInit<DT_OccultThaumDamage::ignored>(DT_OccultThaumDam
 int g_102e45fc = ClientClassInit((DT_OccultThaumDamage::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10014210 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10014240();
+class CLinkEntity_10014220
+{
+public:
+	CLinkEntity_10014220()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_passive_durations", "C_OccultPassiveDurations", 2424, (void *(*)(void))sub_10014240);
+	}
+};
+CLinkEntity_10014220 g_CLinkEntity_10014220;
+// END FUNCTION
+
 // FUNCTION: 0x10014390 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5a38;
