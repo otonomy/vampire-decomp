@@ -16468,6 +16468,7 @@
 0x1025f5f8 data   ??_R3C_ItemKClinicMaintenanceKey@@8 ??_R3C_ItemKClinicMaintenanceKey@@8
 0x1025f608 data   ??_R4C_ItemKClinicMaintenanceKey@@6BIClientThinkable@@@ ??_R4C_ItemKClinicMaintenanceKey@@6BIClientThinkable@@@
 0x1025f61c data   ??_R4C_ItemKClinicStairsKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKClinicStairsKey@@6BC_BaseCombatWeapon@@@
+0x1025f61c data   ??_R4C_ItemKClinicStairsKey@@6BIClientUnknown@@@ ??_R4C_ItemKClinicStairsKey@@6BIClientUnknown@@@
 0x1025f630 data   ??_R4C_ItemKClinicStairsKey@@6BIClientRenderable@@@ ??_R4C_ItemKClinicStairsKey@@6BIClientRenderable@@@
 0x1025f644 data   ??_R4C_ItemKClinicStairsKey@@6BIClientNetworkable@@@ ??_R4C_ItemKClinicStairsKey@@6BIClientNetworkable@@@
 0x1025f658 data   ??_R4C_ItemKClinicStairsKey@@6BIClientCollideable@@@ ??_R4C_ItemKClinicStairsKey@@6BIClientCollideable@@@
