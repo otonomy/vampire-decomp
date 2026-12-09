@@ -62379,6 +62379,24 @@ public:
 } g_FullBrightLightValuesInit;
 // END FUNCTION
 
+// FUNCTION: 0x100be8d0 size=0x5
+#define MAX_ROPE_SUBDIVS 8
+
+float g_104a3b90[MAX_ROPE_SUBDIVS][MAX_ROPE_SUBDIVS];	// g_RopeSubdivs (c_rope.cpp): precalculated info for rope subdivision
+class CSubdivInit
+{
+public:
+	CSubdivInit()
+	{
+		for ( int iSubdiv=0; iSubdiv < MAX_ROPE_SUBDIVS; iSubdiv++ )
+		{
+			for( int i=0; i < iSubdiv; i++ )
+				g_104a3b90[iSubdiv][i] = (float)(i+1) / (iSubdiv+1);
+		}
+	}
+} g_SubdivInit;
+// END FUNCTION
+
 // FUNCTION: 0x100bf6b0 size=0x4b
 namespace lifted {
 struct C100bf1a0 { int sub_100bf1a0(); };
