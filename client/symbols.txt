@@ -17370,6 +17370,7 @@
 0x1026387c data   ??_R2CHudAreaIcon@@8 ??_R2CHudAreaIcon@@8
 0x10263898 data   ??_R3CHudAreaIcon@@8 ??_R3CHudAreaIcon@@8
 0x102638a8 data   ??_R4CHudAreaIcon@@6BIManagedHudElement@@@ ??_R4CHudAreaIcon@@6BIManagedHudElement@@@
+0x102638bc data   ??_R4CHudDialog@@6BCBasePanel@@@ ??_R4CHudDialog@@6BCBasePanel@@@
 0x102638bc data   ??_R4CHudDialog@@6BCManagedHudElement@@@ ??_R4CHudDialog@@6BCManagedHudElement@@@
 0x102638d0 data   ??_R1A@?0A@A@CHudDialog@@8 ??_R1A@?0A@A@CHudDialog@@8
 0x102638e8 data   ??_R2CHudDialog@@8 ??_R2CHudDialog@@8
