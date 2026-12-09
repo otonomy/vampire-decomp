@@ -16676,6 +16676,7 @@
 0x102606dc data   ??_R3C_ItemKSarcophagusKey@@8 ??_R3C_ItemKSarcophagusKey@@8
 0x102606ec data   ??_R4C_ItemKSarcophagusKey@@6BIClientThinkable@@@ ??_R4C_ItemKSarcophagusKey@@6BIClientThinkable@@@
 0x10260700 data   ??_R4C_ItemKOHFrontKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKOHFrontKey@@6BC_BaseCombatWeapon@@@
+0x10260700 data   ??_R4C_ItemKOHFrontKey@@6BIClientUnknown@@@ ??_R4C_ItemKOHFrontKey@@6BIClientUnknown@@@
 0x10260714 data   ??_R4C_ItemKOHFrontKey@@6BIClientRenderable@@@ ??_R4C_ItemKOHFrontKey@@6BIClientRenderable@@@
 0x10260728 data   ??_R4C_ItemKOHFrontKey@@6BIClientNetworkable@@@ ??_R4C_ItemKOHFrontKey@@6BIClientNetworkable@@@
 0x1026073c data   ??_R4C_ItemKOHFrontKey@@6BIClientCollideable@@@ ??_R4C_ItemKOHFrontKey@@6BIClientCollideable@@@
