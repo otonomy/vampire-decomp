@@ -8146,6 +8146,11 @@ template <> int ClientClassInit<DT_TEEnergySplash::ignored>(DT_TEEnergySplash::i
 int g_102ed6e0 = ClientClassInit((DT_TEEnergySplash::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10036d50 size=0xa
+#include "C_TEExplosion.h"
+C_TEExplosion g_102ed818;
+// END FUNCTION
+
 // FUNCTION: 0x10036df0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eda74;
