@@ -5506,6 +5506,14 @@ public:
 CLinkEntity_1001e220 g_CLinkEntity_1001e220;
 // END FUNCTION
 
+// FUNCTION: 0x1001e2e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001e330();
+extern RecvTable g_102e335c;
+ClientClassReg g_102e25d8("CItemGMercurioJournal", (void *)sub_1001e330, 0, &g_102e335c);
+// END FUNCTION
+
 // FUNCTION: 0x1001e390 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e335c;
