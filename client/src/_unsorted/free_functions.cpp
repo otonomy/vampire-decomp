@@ -74374,6 +74374,16 @@ void sub_100e3f70(Vector *pos, float f, Vector *p3, int a4, void *a5)
 PrecacheEffectExplosion::ClientEffectRegister g_104cf758;
 // END FUNCTION
 
+// FUNCTION: 0x100e40a0 size=0xa
+#define PCD_INITIALIZERS
+#include "C_BaseExplosionEffect.h"
+struct SM_104cf75c
+{
+	static C_BaseExplosionEffect g_104cf75c;	// C_BaseExplosionEffect::m_instance (the singleton Instance() hands out)
+};
+C_BaseExplosionEffect SM_104cf75c::g_104cf75c;
+// END FUNCTION
+
 // FUNCTION: 0x100e40f0 size=0x6
 namespace lifted {
 extern char g_104cf75c;
