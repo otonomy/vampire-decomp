@@ -157618,6 +157618,14 @@ void *vgui2::Panel::operator new(unsigned int size)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101ac660 size=0x5
+#include "vgui2__Panel.h"
+void vgui2::Panel::operator delete(void *pMem)
+{
+	::operator delete(pMem);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101ac670 size=0x31
 struct XR2 { virtual void v0(); virtual void *v1(); };
 struct XR1 { virtual void v0(); virtual XR2 *v1(void *); };
