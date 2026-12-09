@@ -66031,6 +66031,16 @@ void * CUnknown100cd290::sub_100cd290()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cd2a0 size=0x5
+namespace lifted {
+int sub_100cd310();
+}
+int sub_100cd2a0()
+{
+    return lifted::sub_100cd310();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cd2b0 size=0x23
 struct IObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(int); };
 struct CHolder { IObj *m_p; void sub_100cd310(); void sub_100cd2b0(IObj *p); };
