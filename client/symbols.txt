@@ -16703,6 +16703,7 @@
 0x10260910 data   ??_R3C_ItemKChineseTheatreKey@@8 ??_R3C_ItemKChineseTheatreKey@@8
 0x10260920 data   ??_R4C_ItemKChineseTheatreKey@@6BIClientThinkable@@@ ??_R4C_ItemKChineseTheatreKey@@6BIClientThinkable@@@
 0x10260934 data   ??_R4C_ItemKHitmanLuKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKHitmanLuKey@@6BC_BaseCombatWeapon@@@
+0x10260934 data   ??_R4C_ItemKHitmanLuKey@@6BIClientUnknown@@@ ??_R4C_ItemKHitmanLuKey@@6BIClientUnknown@@@
 0x10260948 data   ??_R4C_ItemKHitmanLuKey@@6BIClientRenderable@@@ ??_R4C_ItemKHitmanLuKey@@6BIClientRenderable@@@
 0x1026095c data   ??_R4C_ItemKHitmanLuKey@@6BIClientNetworkable@@@ ??_R4C_ItemKHitmanLuKey@@6BIClientNetworkable@@@
 0x10260970 data   ??_R4C_ItemKHitmanLuKey@@6BIClientCollideable@@@ ??_R4C_ItemKHitmanLuKey@@6BIClientCollideable@@@
