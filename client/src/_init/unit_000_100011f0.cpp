@@ -2201,6 +2201,21 @@ template <> int ClientClassInit<DT_WeaponIWritten::ignored>(DT_WeaponIWritten::i
 int g_102e0eb8 = ClientClassInit((DT_WeaponIWritten::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000f710 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000f740();
+class CLinkEntity_1000f720
+{
+public:
+	CLinkEntity_1000f720()
+	{
+		sub_100cde00()->vfunc0("weaponigeneric", "C_WeaponIGeneric", 2424, (void *(*)(void))sub_1000f740);
+	}
+};
+CLinkEntity_1000f720 g_CLinkEntity_1000f720;
+// END FUNCTION
+
 // FUNCTION: 0x1000f890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e218c;
