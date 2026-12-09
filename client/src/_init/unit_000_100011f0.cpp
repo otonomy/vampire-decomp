@@ -3356,6 +3356,21 @@ template <> int ClientClassInit<DT_GargoyleTalisman::ignored>(DT_GargoyleTalisma
 int g_102e1a78 = ClientClassInit((DT_GargoyleTalisman::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10014990 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100149c0();
+class CLinkEntity_100149a0
+{
+public:
+	CLinkEntity_100149a0()
+	{
+		sub_100cde00()->vfunc0("item_g_bloodpack", "C_BloodPack", 2424, (void *(*)(void))sub_100149c0);
+	}
+};
+CLinkEntity_100149a0 g_CLinkEntity_100149a0;
+// END FUNCTION
+
 // FUNCTION: 0x10014b10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0324;
