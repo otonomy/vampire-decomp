@@ -22745,6 +22745,12 @@ template <> int ClientClassInit<DT_TEKillPlayerAttachments::ignored>(DT_TEKillPl
 }
 // END FUNCTION
 
+// FUNCTION: 0x1003a670 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+PrecacheEffectMuzzleFlash::ClientEffectRegister g_103ead0c;
+// END FUNCTION
+
 // FUNCTION: 0x1003a740 size=0x39
 namespace lifted {
 extern char g_10226b58;
