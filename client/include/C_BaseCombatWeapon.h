@@ -165,6 +165,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc246(int, int, int);
 	virtual bool vfunc247();
 	virtual void vfunc248(int, int, int);
-	virtual void vfunc249(int, int, int, int, int, int, int, int);
+	virtual void vfunc249(bool, int, int, int, int, int, int, int);	// bool: CHudWeaponSelection::sub_101a7fa0 passes (pSelectedWeapon == pWeapon)
 	virtual bool vfunc250();
 };
