@@ -15306,6 +15306,7 @@
 0x10259724 data   ??_R3C_WeaponRanged_Rifle_Crossbow@@8 ??_R3C_WeaponRanged_Rifle_Crossbow@@8
 0x10259734 data   ??_R4C_WeaponRanged_Rifle_Crossbow@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Rifle_Crossbow@@6BIClientThinkable@@@
 0x10259748 data   ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BC_BaseCombatWeapon@@@
+0x10259748 data   ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientUnknown@@@
 0x1025975c data   ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientRenderable@@@
 0x10259770 data   ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientNetworkable@@@
 0x10259784 data   ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientCollideable@@@
