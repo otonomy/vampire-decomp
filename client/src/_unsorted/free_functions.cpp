@@ -17792,6 +17792,12 @@ int sub_1002a1a0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002a1b0 size=0xa
+#define PCD_INITIALIZERS
+#include "CHLInput.h"
+static CHLInput g_102ea6c8;
+// END FUNCTION
+
 // FUNCTION: 0x1002a2e0 size=0x6
 namespace lifted {
 extern char g_102ea97c;
