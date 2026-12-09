@@ -17101,6 +17101,7 @@
 0x1026267c data   ??_R3ClientEffectRegister@PrecacheEffectMuzzleFlash@@8 ??_R3ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
 0x1026268c data   ??_R4ClientEffectRegister@PrecacheEffectMuzzleFlash@@6B@ ??_R4ClientEffectRegister@PrecacheEffectMuzzleFlash@@6B@
 0x102626a0 data   ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@ ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@
+0x102626a0 data   ??_R4C_LocalTempEntity@@6BIClientUnknown@@@ ??_R4C_LocalTempEntity@@6BIClientUnknown@@@
 0x102626b4 data   ??_R4C_LocalTempEntity@@6BIClientRenderable@@@ ??_R4C_LocalTempEntity@@6BIClientRenderable@@@
 0x102626c8 data   ??_R4C_LocalTempEntity@@6BIClientNetworkable@@@ ??_R4C_LocalTempEntity@@6BIClientNetworkable@@@
 0x102626dc data   ??_R4C_LocalTempEntity@@6BIClientCollideable@@@ ??_R4C_LocalTempEntity@@6BIClientCollideable@@@
