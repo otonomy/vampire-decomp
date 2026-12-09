@@ -5071,6 +5071,21 @@ template <> int ClientClassInit<DT_ItemGPishaBook::ignored>(DT_ItemGPishaBook::i
 int g_102e6348 = ClientClassInit((DT_ItemGPishaBook::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001c410 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001c440();
+class CLinkEntity_1001c420
+{
+public:
+	CLinkEntity_1001c420()
+	{
+		sub_100cde00()->vfunc0("item_g_badlucktalisman", "C_ItemGBadluckTalisman", 2424, (void *(*)(void))sub_1001c440);
+	}
+};
+CLinkEntity_1001c420 g_CLinkEntity_1001c420;
+// END FUNCTION
+
 // FUNCTION: 0x1001c590 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e7628;
