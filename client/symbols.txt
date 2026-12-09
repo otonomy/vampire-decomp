@@ -16640,6 +16640,7 @@
 0x102603ec data   ??_R3C_ItemKShrekHubOneKey@@8 ??_R3C_ItemKShrekHubOneKey@@8
 0x102603fc data   ??_R4C_ItemKShrekHubOneKey@@6BIClientThinkable@@@ ??_R4C_ItemKShrekHubOneKey@@6BIClientThinkable@@@
 0x10260410 data   ??_R4C_ItemKShrekHubThreeKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKShrekHubThreeKey@@6BC_BaseCombatWeapon@@@
+0x10260410 data   ??_R4C_ItemKShrekHubThreeKey@@6BIClientUnknown@@@ ??_R4C_ItemKShrekHubThreeKey@@6BIClientUnknown@@@
 0x10260424 data   ??_R4C_ItemKShrekHubThreeKey@@6BIClientRenderable@@@ ??_R4C_ItemKShrekHubThreeKey@@6BIClientRenderable@@@
 0x10260438 data   ??_R4C_ItemKShrekHubThreeKey@@6BIClientNetworkable@@@ ??_R4C_ItemKShrekHubThreeKey@@6BIClientNetworkable@@@
 0x1026044c data   ??_R4C_ItemKShrekHubThreeKey@@6BIClientCollideable@@@ ??_R4C_ItemKShrekHubThreeKey@@6BIClientCollideable@@@
