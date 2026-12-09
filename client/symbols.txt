@@ -17328,6 +17328,7 @@
 0x102635f4 data   ??_R2CBossHealthBar@@8 ??_R2CBossHealthBar@@8
 0x10263610 data   ??_R3CBossHealthBar@@8 ??_R3CBossHealthBar@@8
 0x10263620 data   ??_R4CBossHealthBar@@6BIManagedHudElement@@@ ??_R4CBossHealthBar@@6BIManagedHudElement@@@
+0x10263634 data   ??_R4CCredits@@6BCBasePanel@@@ ??_R4CCredits@@6BCBasePanel@@@
 0x10263634 data   ??_R4CCredits@@6BCManagedHudElement@@@ ??_R4CCredits@@6BCManagedHudElement@@@
 0x10263648 data   ??_R1A@?0A@A@CCredits@@8 ??_R1A@?0A@A@CCredits@@8
 0x10263660 data   ??_R2CCredits@@8 ??_R2CCredits@@8
