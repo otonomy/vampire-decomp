@@ -9273,6 +9273,14 @@ ClientClassReg g_10487084("CBeam", (void *)sub_1007fd60, 0, &g_104870a4);
 ConVar g_104870e0("r_DrawBeams", "1", 0);
 // END FUNCTION
 
+// FUNCTION: 0x1008b4f0 size=0x5
+struct E_1008b4f0	// an empty inline constructor
+{
+	E_1008b4f0() {}
+};
+E_1008b4f0 g_init_1008b4f0;
+// END FUNCTION
+
 // FUNCTION: 0x1008e7f0 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
