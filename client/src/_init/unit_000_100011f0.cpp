@@ -11560,6 +11560,16 @@ struct G_104dff38	// constructed by 0x10087a30
 G_104dff38 g_104dff38;
 // END FUNCTION
 
+// FUNCTION: 0x10115c40 size=0x5
+struct N_104e09b8	// numbers set by an inline constructor
+{
+	int m_0;
+	int m_4;
+	N_104e09b8() { m_0 = 0x0; m_4 = 0x0; }
+};
+N_104e09b8 g_104e09b8;
+// END FUNCTION
+
 // FUNCTION: 0x10115c60 size=0xa
 #include "ConVar.h"
 ConVar g_104e0920("r_DrawParticles", "1", 0, "Enable/disable particle rendering");
