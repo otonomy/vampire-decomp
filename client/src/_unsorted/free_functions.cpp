@@ -129120,6 +129120,16 @@ bool CUnknown10202d10::sub_1015f080(int id)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015f110 size=0x5
+namespace lifted {
+int sub_1015f080();
+}
+int sub_1015f110()
+{
+    return lifted::sub_1015f080();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015f120 size=0x3f
 struct CSlotIter
 {
