@@ -129986,6 +129986,16 @@ int sub_1015fec0(int a0, int a1)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1015ff60 size=0x5
+namespace lifted {
+int sub_1015ff70();
+}
+int sub_1015ff60()
+{
+    return lifted::sub_1015ff70();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1015ff70 size=0x23
 struct CUnknown1006c7d0 {
 	void sub_1015ff70();

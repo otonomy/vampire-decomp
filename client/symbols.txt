@@ -9549,6 +9549,7 @@
 0x1015fd80 func   ?sub_1015fd80@@YAHPAXH_N@Z sub_1015fd80
 0x1015fec0 func   ?sub_1015fec0@@YAHHH@Z sub_1015fec0
 0x1015ff30 func   ??0StatDefault@@QAE@H@Z StatDefault::StatDefault
+0x1015ff60 func   ?sub_1015ff60@@YAHXZ sub_1015ff60
 0x1015ff70 func   ?sub_1015ff70@CUnknown1006c7d0@@QAEXXZ CUnknown1006c7d0::sub_1015ff70
 0x1015ffa0 func   ?sub_1015ffa0@CTraitDef_1015ffa0@@QAE_NPAUCInvKV@@PBUCVDmgBlock16_t@@@Z CTraitDef_1015ffa0::sub_1015ffa0
 0x10160100 func   ?sub_10160100@CFloatTable1006c9d0@@QAEHH@Z CFloatTable1006c9d0::sub_10160100
