@@ -16757,6 +16757,7 @@
 0x10260d78 data   ??_R3C_ItemKAshCellKey@@8 ??_R3C_ItemKAshCellKey@@8
 0x10260d88 data   ??_R4C_ItemKAshCellKey@@6BIClientThinkable@@@ ??_R4C_ItemKAshCellKey@@6BIClientThinkable@@@
 0x10260d9c data   ??_R4C_WeaponMelee_Torch@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Torch@@6BC_BaseCombatWeapon@@@
+0x10260d9c data   ??_R4C_WeaponMelee_Torch@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Torch@@6BIClientUnknown@@@
 0x10260db0 data   ??_R4C_WeaponMelee_Torch@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Torch@@6BIClientRenderable@@@
 0x10260dc4 data   ??_R4C_WeaponMelee_Torch@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Torch@@6BIClientNetworkable@@@
 0x10260dd8 data   ??_R4C_WeaponMelee_Torch@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Torch@@6BIClientCollideable@@@
