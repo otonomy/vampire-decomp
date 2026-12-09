@@ -17488,6 +17488,7 @@
 0x1026402c data   ??_R2CStealth@@8 ??_R2CStealth@@8
 0x10264048 data   ??_R3CStealth@@8 ??_R3CStealth@@8
 0x10264058 data   ??_R4CStealth@@6BIManagedHudElement@@@ ??_R4CStealth@@6BIManagedHudElement@@@
+0x1026406c data   ??_R4CTargeted@@6BCBasePanel@@@ ??_R4CTargeted@@6BCBasePanel@@@
 0x1026406c data   ??_R4CTargeted@@6BCManagedHudElement@@@ ??_R4CTargeted@@6BCManagedHudElement@@@
 0x10264080 data   ??_R1A@?0A@A@CTargeted@@8 ??_R1A@?0A@A@CTargeted@@8
 0x10264098 data   ??_R2CTargeted@@8 ??_R2CTargeted@@8
