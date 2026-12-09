@@ -12221,6 +12221,16 @@ ConVar g_105faf20("net_graphsolid", "1", 128);
 ConVar g_105faed0("net_graphheight", "64", 0);
 // END FUNCTION
 
+// FUNCTION: 0x1016ac60 size=0x5
+int sub_1016ac80(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105fb02c	// constructed by 0x100f2720
+{
+	G_105fb02c() { ((C100f2720 *)this)->sub_100f2720(sub_1016ac80); }
+};
+G_105fb02c g_105fb02c;
+// END FUNCTION
+
 // FUNCTION: 0x101701b0 size=0xa
 #include "ConCommand.h"
 void sub_10170180(void);
