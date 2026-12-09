@@ -4441,6 +4441,21 @@ template <> int ClientClassInit<DT_ItemGBailbondReceipt::ignored>(DT_ItemGBailbo
 int g_102e4240 = ClientClassInit((DT_ItemGBailbondReceipt::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10019710 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10019740();
+class CLinkEntity_10019720
+{
+public:
+	CLinkEntity_10019720()
+	{
+		sub_100cde00()->vfunc0("item_g_driver_license_gimble", "C_ItemGDriversLicenseGimble", 2424, (void *(*)(void))sub_10019740);
+	}
+};
+CLinkEntity_10019720 g_CLinkEntity_10019720;
+// END FUNCTION
+
 // FUNCTION: 0x10019890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3378;
