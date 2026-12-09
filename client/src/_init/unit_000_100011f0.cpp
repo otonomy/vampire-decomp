@@ -5386,6 +5386,21 @@ template <> int ClientClassInit<DT_ItemGStake::ignored>(DT_ItemGStake::ignored *
 int g_102e7550 = ClientClassInit((DT_ItemGStake::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001da90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001dac0();
+class CLinkEntity_1001daa0
+{
+public:
+	CLinkEntity_1001daa0()
+	{
+		sub_100cde00()->vfunc0("item_g_warr_clipboard", "C_ItemGWarrClipboard", 2424, (void *(*)(void))sub_1001dac0);
+	}
+};
+CLinkEntity_1001daa0 g_CLinkEntity_1001daa0;
+// END FUNCTION
+
 // FUNCTION: 0x1001dc10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1bd4;
