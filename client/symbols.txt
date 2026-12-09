@@ -15576,6 +15576,7 @@
 0x1025ad2c data   ??_R3C_ResearchBook_LG_FIREARMS@@8 ??_R3C_ResearchBook_LG_FIREARMS@@8
 0x1025ad3c data   ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientThinkable@@@ ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientThinkable@@@
 0x1025ad50 data   ??_R4C_OccultHacking@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultHacking@@6BC_BaseCombatWeapon@@@
+0x1025ad50 data   ??_R4C_OccultHacking@@6BIClientUnknown@@@ ??_R4C_OccultHacking@@6BIClientUnknown@@@
 0x1025ad64 data   ??_R4C_OccultHacking@@6BIClientRenderable@@@ ??_R4C_OccultHacking@@6BIClientRenderable@@@
 0x1025ad78 data   ??_R4C_OccultHacking@@6BIClientNetworkable@@@ ??_R4C_OccultHacking@@6BIClientNetworkable@@@
 0x1025ad8c data   ??_R4C_OccultHacking@@6BIClientCollideable@@@ ??_R4C_OccultHacking@@6BIClientCollideable@@@
