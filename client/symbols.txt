@@ -14873,6 +14873,7 @@
 0x102573cc data   ??_R3CPlasmaSpray@@8 ??_R3CPlasmaSpray@@8
 0x102573dc data   ??_R4CPlasmaSpray@@6B@ ??_R4CPlasmaSpray@@6B@
 0x102573f0 data   ??_R4C_PlasmaBeamNode@@6BC_BaseEntity@@@ ??_R4C_PlasmaBeamNode@@6BC_BaseEntity@@@
+0x102573f0 data   ??_R4C_PlasmaBeamNode@@6BIClientUnknown@@@ ??_R4C_PlasmaBeamNode@@6BIClientUnknown@@@
 0x10257404 data   ??_R4C_PlasmaBeamNode@@6BIClientRenderable@@@ ??_R4C_PlasmaBeamNode@@6BIClientRenderable@@@
 0x10257418 data   ??_R4C_PlasmaBeamNode@@6BIClientNetworkable@@@ ??_R4C_PlasmaBeamNode@@6BIClientNetworkable@@@
 0x1025742c data   ??_R4C_PlasmaBeamNode@@6BIClientCollideable@@@ ??_R4C_PlasmaBeamNode@@6BIClientCollideable@@@
