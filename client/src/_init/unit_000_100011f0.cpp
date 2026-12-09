@@ -4616,6 +4616,21 @@ template <> int ClientClassInit<DT_ItemGHorrorTape_1::ignored>(DT_ItemGHorrorTap
 int g_102e1408 = ClientClassInit((DT_ItemGHorrorTape_1::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001a390 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001a3c0();
+class CLinkEntity_1001a3a0
+{
+public:
+	CLinkEntity_1001a3a0()
+	{
+		sub_100cde00()->vfunc0("item_g_HorrorTape_2", "C_ItemGHorrorTape_2", 2424, (void *(*)(void))sub_1001a3c0);
+	}
+};
+CLinkEntity_1001a3a0 g_CLinkEntity_1001a3a0;
+// END FUNCTION
+
 // FUNCTION: 0x1001a510 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e13d4;
