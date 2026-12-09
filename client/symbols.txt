@@ -15315,6 +15315,7 @@
 0x102597e0 data   ??_R3C_WeaponRanged_Rifle_Crossbow_Flaming@@8 ??_R3C_WeaponRanged_Rifle_Crossbow_Flaming@@8
 0x102597f0 data   ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientThinkable@@@
 0x10259804 data   ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BC_BaseCombatWeapon@@@
+0x10259804 data   ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientUnknown@@@
 0x10259818 data   ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientRenderable@@@
 0x1025982c data   ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientNetworkable@@@
 0x10259840 data   ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientCollideable@@@
