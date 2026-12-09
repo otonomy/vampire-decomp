@@ -5596,6 +5596,21 @@ template <> int ClientClassInit<DT_ItemGJunkyardBusinesscard::ignored>(DT_ItemGJ
 int g_102e0cd4 = ClientClassInit((DT_ItemGJunkyardBusinesscard::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001e990 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001e9c0();
+class CLinkEntity_1001e9a0
+{
+public:
+	CLinkEntity_1001e9a0()
+	{
+		sub_100cde00()->vfunc0("item_g_idol_cat", "C_ItemGIdolCat", 2424, (void *(*)(void))sub_1001e9c0);
+	}
+};
+CLinkEntity_1001e9a0 g_CLinkEntity_1001e9a0;
+// END FUNCTION
+
 // FUNCTION: 0x1001eb10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e7504;
