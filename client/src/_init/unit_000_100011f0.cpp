@@ -9477,6 +9477,14 @@ template <> int ClientClassInit<DT_ThaumaturgyParticle::ignored>(DT_ThaumaturgyP
 int g_104a1538 = ClientClassInit((DT_ThaumaturgyParticle::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100b3060 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100b30b0();
+extern RecvTable g_104a1bec;
+ClientClassReg g_104a1c1c("CFuncParticle", (void *)sub_100b30b0, 0, &g_104a1bec);
+// END FUNCTION
+
 // FUNCTION: 0x100b3130 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a1bec;
