@@ -17091,6 +17091,7 @@
 0x102625c8 data   ??_R3C_TEInspectionFX@@8 ??_R3C_TEInspectionFX@@8
 0x102625d8 data   ??_R4C_TEInspectionFX@@6BIClientNetworkable@@@ ??_R4C_TEInspectionFX@@6BIClientNetworkable@@@
 0x102625ec data   ??_R4C_TEKillPlayerAttachments@@6BC_BaseTempEntity@@@ ??_R4C_TEKillPlayerAttachments@@6BC_BaseTempEntity@@@
+0x102625ec data   ??_R4C_TEKillPlayerAttachments@@6BIClientUnknown@@@ ??_R4C_TEKillPlayerAttachments@@6BIClientUnknown@@@
 0x10262600 data   ??_R1A@?0A@A@C_TEKillPlayerAttachments@@8 ??_R1A@?0A@A@C_TEKillPlayerAttachments@@8
 0x10262618 data   ??_R2C_TEKillPlayerAttachments@@8 ??_R2C_TEKillPlayerAttachments@@8
 0x10262630 data   ??_R3C_TEKillPlayerAttachments@@8 ??_R3C_TEKillPlayerAttachments@@8
