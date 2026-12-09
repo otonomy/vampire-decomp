@@ -8221,6 +8221,14 @@ int g_102edd10 = ClientClassInit((DT_TEFogRipple::ignored *)0);
 C_TEFootprintDecal g_102edeb8;
 // END FUNCTION
 
+// FUNCTION: 0x100378a0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100378f0();
+extern RecvTable g_102edf00;
+ClientClassReg g_102ede9c("CTEFootprintDecal", 0, (void *)sub_100378f0, &g_102edf00);
+// END FUNCTION
+
 // FUNCTION: 0x100382e0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102edf80;
