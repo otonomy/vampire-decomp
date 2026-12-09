@@ -8385,6 +8385,7 @@
 0x10135910 func   ?sub_10135910@CSplinePatch_10135910@@QBEXAAVVector@@0@Z CSplinePatch_10135910::sub_10135910
 0x10135c60 func   ?sub_10135c60@CUnknown10135c60@@QAEMH@Z CUnknown10135c60::sub_10135c60
 0x10135d10 func   ?sub_10135d10@@YAHXZ sub_10135d10
+0x10135d10 func   ?sub_10135d10@@YAPAVC_Sprite@@XZ sub_10135d10
 0x10135d70 func   ?vfunc17@C_Sprite@@UAEHXZ C_Sprite::vfunc17
 0x10135d80 func   ?vfunc16@C_Sprite@@UAEHXZ C_Sprite::vfunc16
 0x10135d90 func   ?vfunc15@C_Sprite@@UAEHXZ C_Sprite::vfunc15
