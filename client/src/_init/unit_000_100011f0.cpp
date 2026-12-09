@@ -6226,6 +6226,21 @@ template <> int ClientClassInit<DT_ItemKOceanHouseSewerKey::ignored>(DT_ItemKOce
 int g_102e7518 = ClientClassInit((DT_ItemKOceanHouseSewerKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10021690 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100216c0();
+class CLinkEntity_100216a0
+{
+public:
+	CLinkEntity_100216a0()
+	{
+		sub_100cde00()->vfunc0("item_k_oceanhouse_basement_key", "C_ItemKOceanHouseBasementKey", 2424, (void *(*)(void))sub_100216c0);
+	}
+};
+CLinkEntity_100216a0 g_CLinkEntity_100216a0;
+// END FUNCTION
+
 // FUNCTION: 0x10021810 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e59c0;
