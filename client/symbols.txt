@@ -17342,6 +17342,7 @@
 0x102636cc data   ??_R2CDiscipline@@8 ??_R2CDiscipline@@8
 0x102636e8 data   ??_R3CDiscipline@@8 ??_R3CDiscipline@@8
 0x102636f8 data   ??_R4CDiscipline@@6BIManagedHudElement@@@ ??_R4CDiscipline@@6BIManagedHudElement@@@
+0x1026370c data   ??_R4CFeedBar@@6BCBasePanel@@@ ??_R4CFeedBar@@6BCBasePanel@@@
 0x1026370c data   ??_R4CFeedBar@@6BCManagedHudElement@@@ ??_R4CFeedBar@@6BCManagedHudElement@@@
 0x10263720 data   ??_R1A@?0A@A@CFeedBar@@8 ??_R1A@?0A@A@CFeedBar@@8
 0x10263738 data   ??_R2CFeedBar@@8 ??_R2CFeedBar@@8
