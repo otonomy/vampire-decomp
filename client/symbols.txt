@@ -14882,6 +14882,7 @@
 0x10257480 data   ??_R3C_PlasmaBeamNode@@8 ??_R3C_PlasmaBeamNode@@8
 0x10257490 data   ??_R4C_PlasmaBeamNode@@6BIClientThinkable@@@ ??_R4C_PlasmaBeamNode@@6BIClientThinkable@@@
 0x102574a4 data   ??_R4C_PointCamera@@6BC_BaseEntity@@@ ??_R4C_PointCamera@@6BC_BaseEntity@@@
+0x102574a4 data   ??_R4C_PointCamera@@6BIClientUnknown@@@ ??_R4C_PointCamera@@6BIClientUnknown@@@
 0x102574b8 data   ??_R4C_PointCamera@@6BIClientRenderable@@@ ??_R4C_PointCamera@@6BIClientRenderable@@@
 0x102574cc data   ??_R4C_PointCamera@@6BIClientNetworkable@@@ ??_R4C_PointCamera@@6BIClientNetworkable@@@
 0x102574e0 data   ??_R4C_PointCamera@@6BIClientCollideable@@@ ??_R4C_PointCamera@@6BIClientCollideable@@@
