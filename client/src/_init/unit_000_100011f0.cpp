@@ -8985,6 +8985,14 @@ ConVar g_104772f0("vdebug_weapon_anims", "0", 8192, "Set this to true to get ext
 ConVar g_104772a8("debug_infinite_ammo", "0", 8192, "Set this to 1 to give player infinite ammo.  Set to 2 to never need to reload.");
 // END FUNCTION
 
+// FUNCTION: 0x1007ce20 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1007ce70();
+extern RecvTable g_104863f8;
+ClientClassReg g_1047733c("CBaseCombatWeapon", (void *)sub_1007ce70, 0, &g_104863f8);
+// END FUNCTION
+
 // FUNCTION: 0x1007e2d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104865bc;
