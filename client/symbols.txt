@@ -16423,6 +16423,7 @@
 0x1025f24c data   ??_R3C_ItemKLillyKey@@8 ??_R3C_ItemKLillyKey@@8
 0x1025f25c data   ??_R4C_ItemKLillyKey@@6BIClientThinkable@@@ ??_R4C_ItemKLillyKey@@6BIClientThinkable@@@
 0x1025f270 data   ??_R4C_ItemKMuriettaKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKMuriettaKey@@6BC_BaseCombatWeapon@@@
+0x1025f270 data   ??_R4C_ItemKMuriettaKey@@6BIClientUnknown@@@ ??_R4C_ItemKMuriettaKey@@6BIClientUnknown@@@
 0x1025f284 data   ??_R4C_ItemKMuriettaKey@@6BIClientRenderable@@@ ??_R4C_ItemKMuriettaKey@@6BIClientRenderable@@@
 0x1025f298 data   ??_R4C_ItemKMuriettaKey@@6BIClientNetworkable@@@ ??_R4C_ItemKMuriettaKey@@6BIClientNetworkable@@@
 0x1025f2ac data   ??_R4C_ItemKMuriettaKey@@6BIClientCollideable@@@ ??_R4C_ItemKMuriettaKey@@6BIClientCollideable@@@
