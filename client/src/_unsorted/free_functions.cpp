@@ -161415,6 +161415,64 @@ int CUtlVector4::sub_101c2d60(int num, const int *pToInsert)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c5000 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPanel_102d9bd8;
+typedef void (CPanel_102d9bd8::*MessageFunc_102d9bd8)(void);
+extern char g_102d0b50[];
+extern char g_102d41cc[];
+extern char g_102d81d8[];
+extern char g_102d8290[];
+extern char g_102d8cc8[];
+extern char g_102d929c[];
+extern char g_102d9aec[];
+extern char g_102d9b00[];
+extern char g_102d9b14[];
+extern char g_102d9b28[];
+extern char g_102d9b48[];
+extern char g_102d9b5c[];
+extern char g_102d9b64[];
+extern char g_102d9b6c[];
+extern char g_102d9b74[];
+extern char g_102da010[];
+extern char g_102da6a4[];
+extern char g_102da6b0[];
+class CPanel_102d9bd8 { public: int m_0; };
+class CDerived0_102d9bd8 : public CPanel_102d9bd8 { public: void sub_101b4640(); void sub_101c47b0(); void sub_101c4810(); void sub_101c4a80(); void sub_101c4ae0(); void sub_101c4b30(); void sub_101c4cf0(); void sub_101c4d80(); void sub_101c4e00(); void sub_101c4e60(); void sub_101c4ec0(); void sub_101c4f20(); void sub_101c4f30(); void sub_101c4ff0(); void sub_101c54e0(); void sub_101c54f0(); };
+struct MessageMapTail_102d9bd8	// MessageMapItem_t from func on
+{
+	MessageFunc_102d9bd8 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMapItem_102d9bd8
+{
+	const char *name;
+	int id;
+	MessageFunc_102d9bd8 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMap_102d9bd8
+{
+	MessageMapTail_102d9bd8 first;
+	MessageMapItem_102d9bd8 rest[15];
+};
+MessageMap_102d9bd8 g_102d9bd8 = { { (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c54e0, 1, 4, g_102d8cc8 }, { { g_102da6b0, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4810, 0 }, { g_102d9b00, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c54f0, 1, 4, g_102d81d8 }, { g_102d0b50, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4cf0, 0 }, { g_102d929c, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4d80, 1, 4, g_102d81d8 }, { g_102d9b74, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c47b0, 0 }, { g_102da010, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4e00, 1, 1, g_102d8290 }, { g_102da6a4, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4e60, 1, 1, g_102d8290 }, { g_102d9b14, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4ec0, 0 }, { g_102d9b28, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101b4640, 0 }, { g_102d9b6c, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4a80, 0 }, { g_102d9b5c, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4ae0, 0 }, { g_102d9b64, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4b30, 0 }, { g_102d9aec, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4f30, 0 }, { g_102d9b48, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4f20, 0 }, { g_102d41cc, 0, (MessageFunc_102d9bd8)&CDerived0_102d9bd8::sub_101c4ff0, 0 } } };
+// END FUNCTION
+
 // FUNCTION: 0x101c54e0 size=0x8
 namespace lifted {
 struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23(); virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27(); virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33(); virtual void u34(); virtual void u35(); virtual void u36(); virtual void u37(); virtual void u38(); virtual void u39(); virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43(); virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47(); virtual void u48(); virtual void u49(); virtual void u50(); virtual void u51(); virtual void u52(); virtual void u53(); virtual void u54(); virtual void u55(); virtual void u56(); virtual void u57(); virtual void u58(); virtual void u59(); virtual void u60(); virtual void u61(); virtual void u62(); virtual void u63(); virtual void u64(); virtual void u65(); virtual void u66(); virtual void u67(); virtual void u68(); virtual void u69(); virtual void u70(); virtual void u71(); virtual void u72(); virtual void u73(); virtual void u74(); virtual void u75(); virtual void u76(); virtual void u77(); virtual void u78(); virtual void u79(); virtual void u80(); virtual void u81(); virtual void u82(); virtual void u83(); virtual void u84(); virtual void u85(); virtual void u86(); virtual void u87(); virtual void u88(); virtual void u89(); virtual void u90(); virtual void u91(); virtual void u92(); virtual void u93(); virtual void u94(); virtual void u95(); virtual void u96(); virtual void u97(); virtual void u98(); virtual void u99(); virtual void u100(); virtual void u101(); virtual void u102(); virtual void u103(); virtual void u104(); virtual void u105(); virtual void u106(); virtual void u107(); virtual void u108(); virtual void u109(); virtual void u110(); virtual void u111(); virtual void u112(); virtual void u113(); virtual void u114(); virtual void u115(); virtual void u116(); virtual void u117(); virtual void u118(); virtual void u119(); virtual void u120(); virtual void u121(); virtual void u122(); virtual void u123(); virtual void u124(); virtual void u125(); virtual void u126(); virtual void u127(); virtual void u128(); virtual void u129(); virtual void u130(); virtual void u131(); virtual void u132(); virtual void u133(); virtual void u134(); virtual void u135(); virtual void u136(); virtual void u137(); virtual void u138(); virtual void u139(); virtual void u140(); virtual void u141(); virtual void u142(); virtual void u143(); virtual void u144(); virtual int f145(); };
