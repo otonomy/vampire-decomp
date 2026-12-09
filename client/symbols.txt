@@ -15045,6 +15045,7 @@
 0x102581d8 data   ??_R3C_WeaponMelee_OccultBlade@@8 ??_R3C_WeaponMelee_OccultBlade@@8
 0x102581e8 data   ??_R4C_WeaponMelee_OccultBlade@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_OccultBlade@@6BIClientThinkable@@@
 0x102581fc data   ??_R4C_WeaponMelee_Stake@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Stake@@6BC_BaseCombatWeapon@@@
+0x102581fc data   ??_R4C_WeaponMelee_Stake@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Stake@@6BIClientUnknown@@@
 0x10258210 data   ??_R4C_WeaponMelee_Stake@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Stake@@6BIClientRenderable@@@
 0x10258224 data   ??_R4C_WeaponMelee_Stake@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Stake@@6BIClientNetworkable@@@
 0x10258238 data   ??_R4C_WeaponMelee_Stake@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Stake@@6BIClientCollideable@@@
