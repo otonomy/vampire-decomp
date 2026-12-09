@@ -158768,6 +158768,54 @@ int sub_101aca60(void *obj, PFN101 *fns, int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101b1a40 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPanel_102d84a0;
+typedef void (CPanel_102d84a0::*MessageFunc_102d84a0)(void);
+extern char g_102d0b5c[];
+extern char g_102d8748[];
+extern char g_102d8754[];
+extern char g_102d8770[];
+extern char g_102d8780[];
+extern char g_102d8798[];
+extern char g_102d8844[];
+extern char g_102d8854[];
+class CPanel_102d84a0 { public: int m_0; };
+class CDerived0_102d84a0 : public CPanel_102d84a0 { public: void sub_101b1f50(); void sub_101b1f60(); void sub_101b1f70(); void sub_101b1f80(); void sub_101b1f90(); void sub_101b1fa0(); void sub_101b1fb0(); };
+struct MessageMapTail_102d84a0	// MessageMapItem_t from func on
+{
+	MessageFunc_102d84a0 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMapItem_102d84a0
+{
+	const char *name;
+	int id;
+	MessageFunc_102d84a0 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMap_102d84a0
+{
+	MessageMapTail_102d84a0 first;
+	MessageMapItem_102d84a0 rest[6];
+};
+MessageMap_102d84a0 g_102d84a0 = { { (MessageFunc_102d84a0)&CDerived0_102d84a0::sub_101b1f80, 0 }, { { g_102d8748, 0, (MessageFunc_102d84a0)&CDerived0_102d84a0::sub_101b1fa0, 1, 2, g_102d8754 }, { g_102d8854, 0, (MessageFunc_102d84a0)&CDerived0_102d84a0::sub_101b1f60, 1, 1, g_102d0b5c }, { g_102d8844, 0, (MessageFunc_102d84a0)&CDerived0_102d84a0::sub_101b1f90, 0 }, { g_102d8798, 0, (MessageFunc_102d84a0)&CDerived0_102d84a0::sub_101b1fb0, 0 }, { g_102d8780, 0, (MessageFunc_102d84a0)&CDerived0_102d84a0::sub_101b1f50, 0 }, { g_102d8770, 0, (MessageFunc_102d84a0)&CDerived0_102d84a0::sub_101b1f70, 0 } } };
+// END FUNCTION
+
 // FUNCTION: 0x101b1c70 size=0x2a
 #include "vgui2__Panel.h"
 #define P8(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d(); virtual void n##e(); virtual void n##f(); virtual void n##g(); virtual void n##h();
