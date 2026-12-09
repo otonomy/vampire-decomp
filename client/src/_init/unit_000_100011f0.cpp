@@ -13,23 +13,6 @@ template <> int ClientClassInit<DT_BaseCineCam::ignored>(DT_BaseCineCam::ignored
 int g_102de364 = ClientClassInit((DT_BaseCineCam::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x10001bd0 size=0xa
-#include "ConVar.h"
-ConVar g_102de308("camera_fov", "-1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100026d0 size=0xa
-#include "RecvTable.h"
-RecvTable g_102de350;
-// END FUNCTION
-
-// FUNCTION: 0x10002710 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_CCameraAnimated { struct ignored; }
-template <> int ClientClassInit<DT_CCameraAnimated::ignored>(DT_CCameraAnimated::ignored *);
-int g_102de34c = ClientClassInit((DT_CCameraAnimated::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x100029a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102de694;
@@ -40,18 +23,6 @@ template <typename T> int ClientClassInit(T *);
 namespace DT_HL2_Player { struct ignored; }
 template <> int ClientClassInit<DT_HL2_Player::ignored>(DT_HL2_Player::ignored *);
 int g_102de690 = ClientClassInit((DT_HL2_Player::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10002c80 size=0xa
-#include "RecvTable.h"
-RecvTable g_102de784;
-// END FUNCTION
-
-// FUNCTION: 0x10002cc0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Corpse { struct ignored; }
-template <> int ClientClassInit<DT_Corpse::ignored>(DT_Corpse::ignored *);
-int g_102de780 = ClientClassInit((DT_Corpse::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x10002e80 size=0xa
@@ -66,42 +37,6 @@ template <> int ClientClassInit<DT_HL2Local::ignored>(DT_HL2Local::ignored *);
 int g_102de83c = ClientClassInit((DT_HL2Local::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x10003330 size=0xa
-#include "RecvTable.h"
-RecvTable g_102de8e0;
-// END FUNCTION
-
-// FUNCTION: 0x10003370 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_ItemPhysicsHand { struct ignored; }
-template <> int ClientClassInit<DT_ItemPhysicsHand::ignored>(DT_ItemPhysicsHand::ignored *);
-int g_102de8dc = ClientClassInit((DT_ItemPhysicsHand::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10003620 size=0xa
-#include "RecvTable.h"
-RecvTable g_102deabc;
-// END FUNCTION
-
-// FUNCTION: 0x10003660 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_ItemGKeyring { struct ignored; }
-template <> int ClientClassInit<DT_ItemGKeyring::ignored>(DT_ItemGKeyring::ignored *);
-int g_102deab8 = ClientClassInit((DT_ItemGKeyring::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10003a40 size=0xa
-#include "RecvTable.h"
-RecvTable g_102dea38;
-// END FUNCTION
-
-// FUNCTION: 0x10003a80 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_ItemKeyGeneric { struct ignored; }
-template <> int ClientClassInit<DT_ItemKeyGeneric::ignored>(DT_ItemKeyGeneric::ignored *);
-int g_102dea34 = ClientClassInit((DT_ItemKeyGeneric::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
@@ -112,18 +47,6 @@ template <typename T> int ClientClassInit(T *);
 namespace DT_OccultRegen { struct ignored; }
 template <> int ClientClassInit<DT_OccultRegen::ignored>(DT_OccultRegen::ignored *);
 int g_102decec = ClientClassInit((DT_OccultRegen::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10004060 size=0xa
-#include "RecvTable.h"
-RecvTable g_102ded3c;
-// END FUNCTION
-
-// FUNCTION: 0x100040a0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_ParticleStorm { struct ignored; }
-template <> int ClientClassInit<DT_ParticleStorm::ignored>(DT_ParticleStorm::ignored *);
-int g_102ded38 = ClientClassInit((DT_ParticleStorm::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x10005cc0 size=0xa
@@ -2772,18 +2695,6 @@ void sub_1002c020(void);
 ConCommand g_102eacd0("ai_node_graph_built", sub_1002c020, 0, 0, 0);
 // END FUNCTION
 
-// FUNCTION: 0x1002c260 size=0xa
-#include "RecvTable.h"
-RecvTable g_102ead40;
-// END FUNCTION
-
-// FUNCTION: 0x1002c2a0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseTempEntity { struct ignored; }
-template <> int ClientClassInit<DT_BaseTempEntity::ignored>(DT_BaseTempEntity::ignored *);
-int g_102ead3c = ClientClassInit((DT_BaseTempEntity::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x1002d3e0 size=0xa
 #include "ConCommand.h"
 void sub_1002d2b0(void);
@@ -2800,42 +2711,6 @@ template <typename T> int ClientClassInit(T *);
 namespace DT_SmokeStackLightInfo { struct ignored; }
 template <> int ClientClassInit<DT_SmokeStackLightInfo::ignored>(DT_SmokeStackLightInfo::ignored *);
 int g_102eaeac = ClientClassInit((DT_SmokeStackLightInfo::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1002f840 size=0xa
-#include "RecvTable.h"
-RecvTable g_102eae94;
-// END FUNCTION
-
-// FUNCTION: 0x1002f880 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_SmokeStack { struct ignored; }
-template <> int ClientClassInit<DT_SmokeStack::ignored>(DT_SmokeStack::ignored *);
-int g_102eae90 = ClientClassInit((DT_SmokeStack::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10030cf0 size=0xa
-#include "RecvTable.h"
-RecvTable g_102eb550;
-// END FUNCTION
-
-// FUNCTION: 0x10030d30 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_SteamJet { struct ignored; }
-template <> int ClientClassInit<DT_SteamJet::ignored>(DT_SteamJet::ignored *);
-int g_102eb54c = ClientClassInit((DT_SteamJet::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10032360 size=0xa
-#include "RecvTable.h"
-RecvTable g_102eb614;
-// END FUNCTION
-
-// FUNCTION: 0x100323a0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_TEMetalSparks { struct ignored; }
-template <> int ClientClassInit<DT_TEMetalSparks::ignored>(DT_TEMetalSparks::ignored *);
-int g_102eb610 = ClientClassInit((DT_TEMetalSparks::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x10032560 size=0xa
@@ -3090,18 +2965,6 @@ template <> int ClientClassInit<DT_TEFogRipple::ignored>(DT_TEFogRipple::ignored
 int g_102edd10 = ClientClassInit((DT_TEFogRipple::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x10037900 size=0xa
-#include "RecvTable.h"
-RecvTable g_102edf00;
-// END FUNCTION
-
-// FUNCTION: 0x10037940 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_TEFootprintDecal { struct ignored; }
-template <> int ClientClassInit<DT_TEFootprintDecal::ignored>(DT_TEFootprintDecal::ignored *);
-int g_102edefc = ClientClassInit((DT_TEFootprintDecal::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x100382e0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102edf80;
@@ -3191,21 +3054,6 @@ int g_102eeb84 = ClientClassInit((DT_TEKillPlayerAttachments::ignored *)0);
 ConVar g_102eec58("cl_ejectbrass", "1", 0);
 // END FUNCTION
 
-// FUNCTION: 0x1003aa90 size=0xa
-#include "ConVar.h"
-ConVar g_103eac38("clip_x", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1003aae0 size=0xa
-#include "ConVar.h"
-ConVar g_103eac80("clip_y", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1003ab30 size=0xa
-#include "ConVar.h"
-ConVar g_103eacc8("clip_z", "0", 0);
-// END FUNCTION
-
 // FUNCTION: 0x1003dbe0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eaea0;
@@ -3216,18 +3064,6 @@ template <typename T> int ClientClassInit(T *);
 namespace DT_TEMuzzleFlash { struct ignored; }
 template <> int ClientClassInit<DT_TEMuzzleFlash::ignored>(DT_TEMuzzleFlash::ignored *);
 int g_103eae9c = ClientClassInit((DT_TEMuzzleFlash::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1003de00 size=0xa
-#include "RecvTable.h"
-RecvTable g_103eaf70;
-// END FUNCTION
-
-// FUNCTION: 0x1003de40 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_TEParticleSystem { struct ignored; }
-template <> int ClientClassInit<DT_TEParticleSystem::ignored>(DT_TEParticleSystem::ignored *);
-int g_103eaf6c = ClientClassInit((DT_TEParticleSystem::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x1003e910 size=0xa
@@ -3302,18 +3138,6 @@ template <> int ClientClassInit<DT_TESpriteSpray::ignored>(DT_TESpriteSpray::ign
 int g_103eb920 = ClientClassInit((DT_TESpriteSpray::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x1003fdb0 size=0xa
-#include "RecvTable.h"
-RecvTable g_103eba4c;
-// END FUNCTION
-
-// FUNCTION: 0x1003fdf0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_TETextMessage { struct ignored; }
-template <> int ClientClassInit<DT_TETextMessage::ignored>(DT_TETextMessage::ignored *);
-int g_103eba48 = ClientClassInit((DT_TETextMessage::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x10040200 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec0c4;
@@ -3386,47 +3210,9 @@ template <> int ClientClassInit<DT_TEWorldDecal::ignored>(DT_TEWorldDecal::ignor
 int g_103ec63c = ClientClassInit((DT_TEWorldDecal::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x10041500 size=0xa
-#include "RecvTable.h"
-RecvTable g_103ec9b0;
-// END FUNCTION
-
-// FUNCTION: 0x10041540 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_TestTraceline { struct ignored; }
-template <> int ClientClassInit<DT_TestTraceline::ignored>(DT_TestTraceline::ignored *);
-int g_103ec9ac = ClientClassInit((DT_TestTraceline::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10042e20 size=0xa
-#include "RecvTable.h"
-RecvTable g_103ecc30;
-// END FUNCTION
-
-// FUNCTION: 0x10042e60 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_CollisionProperty { struct ignored; }
-template <> int ClientClassInit<DT_CollisionProperty::ignored>(DT_CollisionProperty::ignored *);
-int g_103ecc2c = ClientClassInit((DT_CollisionProperty::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x100446e0 size=0xa
 #include "ConVar.h"
 ConVar g_103ecd10("muzzleflash_light", "1", 128);
-// END FUNCTION
-
-// FUNCTION: 0x1004a600 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1004a630(void);
-InterfaceReg g_103ecd5c(sub_1004a630, "TextureTransform_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1004a7a0 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1004a7d0(void);
-InterfaceReg g_103ecd68(sub_1004a7d0, "MatrixRotate_IMaterialProxy003");
 // END FUNCTION
 
 // FUNCTION: 0x1004b180 size=0x5
@@ -3658,42 +3444,6 @@ ConVar g_104772f0("vdebug_weapon_anims", "0", 8192, "Set this to true to get ext
 ConVar g_104772a8("debug_infinite_ammo", "0", 8192, "Set this to 1 to give player infinite ammo.  Set to 2 to never need to reload.");
 // END FUNCTION
 
-// FUNCTION: 0x1007cf00 size=0xa
-#include "RecvTable.h"
-RecvTable g_10486410;
-// END FUNCTION
-
-// FUNCTION: 0x1007cf40 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_LocalActiveWeaponData { struct ignored; }
-template <> int ClientClassInit<DT_LocalActiveWeaponData::ignored>(DT_LocalActiveWeaponData::ignored *);
-int g_1048640c = ClientClassInit((DT_LocalActiveWeaponData::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1007cff0 size=0xa
-#include "RecvTable.h"
-RecvTable g_10477278;
-// END FUNCTION
-
-// FUNCTION: 0x1007d030 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_LocalWeaponData { struct ignored; }
-template <> int ClientClassInit<DT_LocalWeaponData::ignored>(DT_LocalWeaponData::ignored *);
-int g_10477274 = ClientClassInit((DT_LocalWeaponData::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1007d160 size=0xa
-#include "RecvTable.h"
-RecvTable g_104863f8;
-// END FUNCTION
-
-// FUNCTION: 0x1007d1a0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseCombatWeapon { struct ignored; }
-template <> int ClientClassInit<DT_BaseCombatWeapon::ignored>(DT_BaseCombatWeapon::ignored *);
-int g_104863f4 = ClientClassInit((DT_BaseCombatWeapon::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x1007e2d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104865bc;
@@ -3716,42 +3466,6 @@ template <typename T> int ClientClassInit(T *);
 namespace DT_BaseParticleEntity { struct ignored; }
 template <> int ClientClassInit<DT_BaseParticleEntity::ignored>(DT_BaseParticleEntity::ignored *);
 int g_104867b0 = ClientClassInit((DT_BaseParticleEntity::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1007fa00 size=0xa
-#include "RecvTable.h"
-RecvTable g_10486a60;
-// END FUNCTION
-
-// FUNCTION: 0x1007fa40 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseViewModel { struct ignored; }
-template <> int ClientClassInit<DT_BaseViewModel::ignored>(DT_BaseViewModel::ignored *);
-int g_10486a5c = ClientClassInit((DT_BaseViewModel::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1007fda0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104870cc;
-// END FUNCTION
-
-// FUNCTION: 0x1007fde0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BeamPredictableId { struct ignored; }
-template <> int ClientClassInit<DT_BeamPredictableId::ignored>(DT_BeamPredictableId::ignored *);
-int g_104870c8 = ClientClassInit((DT_BeamPredictableId::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1007fea0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104870a4;
-// END FUNCTION
-
-// FUNCTION: 0x1007fee0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Beam { struct ignored; }
-template <> int ClientClassInit<DT_Beam::ignored>(DT_Beam::ignored *);
-int g_104870a0 = ClientClassInit((DT_Beam::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x10081370 size=0xa
@@ -3791,67 +3505,6 @@ template <typename T> int ClientClassInit(T *);
 namespace DT_ServerAnimationData { struct ignored; }
 template <> int ClientClassInit<DT_ServerAnimationData::ignored>(DT_ServerAnimationData::ignored *);
 int g_1049bfb4 = ClientClassInit((DT_ServerAnimationData::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1008ee80 size=0xa
-#include "RecvTable.h"
-RecvTable g_10498f90;
-// END FUNCTION
-
-// FUNCTION: 0x1008eec0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseAnimating { struct ignored; }
-template <> int ClientClassInit<DT_BaseAnimating::ignored>(DT_BaseAnimating::ignored *);
-int g_10498f8c = ClientClassInit((DT_BaseAnimating::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10090f30 size=0xa
-#include "ConVar.h"
-ConVar g_1049c490("debug_npc_move_yaw_snap", "1", 0, "Enable this to force the move_yaw pose parameter to snap rather than blend for NPCs.");
-// END FUNCTION
-
-// FUNCTION: 0x10091970 size=0xa
-#include "ConVar.h"
-ConVar g_10499848("debug_show_bones", "0", 0, "Enable this to draw wireframe bones for characters.");
-// END FUNCTION
-
-// FUNCTION: 0x100922e0 size=0xa
-#include "utlvector.h"
-CUtlVector<int> g_1049bfcc;
-// END FUNCTION
-
-// FUNCTION: 0x100928d0 size=0xa
-#include "ConVar.h"
-ConVar g_1049c448("vcollide_wireframe", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x10092920 size=0xa
-#include "ConVar.h"
-ConVar g_1049bf70("r_disable_highlight", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x10097230 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049c4e4;
-// END FUNCTION
-
-// FUNCTION: 0x10097270 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Animationlayer { struct ignored; }
-template <> int ClientClassInit<DT_Animationlayer::ignored>(DT_Animationlayer::ignored *);
-int g_1049c4e0 = ClientClassInit((DT_Animationlayer::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x10097420 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049cd70;
-// END FUNCTION
-
-// FUNCTION: 0x10097460 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseAnimatingOverlay { struct ignored; }
-template <> int ClientClassInit<DT_BaseAnimatingOverlay::ignored>(DT_BaseAnimatingOverlay::ignored *);
-int g_1049cd6c = ClientClassInit((DT_BaseAnimatingOverlay::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x10098290 size=0xa
@@ -3983,16 +3636,6 @@ CUtlVector<int> g_1049d8f8;
 CUtlVector<int> g_1049d964;
 // END FUNCTION
 
-// FUNCTION: 0x1009c1b0 size=0xa
-#include "ConVar.h"
-ConVar g_1049d990("camera_prefs", "6", 128);
-// END FUNCTION
-
-// FUNCTION: 0x1009c200 size=0xa
-#include "ConVar.h"
-ConVar g_1049d910("camera_weaponswitch", "1", 128);
-// END FUNCTION
-
 // FUNCTION: 0x1009cf70 size=0x5
 #include "Vector.h"
 Vector g_1049da94[3] = { Vector(0.8164966f, 0.0f, 0.57735026f), Vector(-0.40824834f, 0.70710677f, 0.57735026f), Vector(-0.40824822f, -0.7071068f, 0.57735026f) };
@@ -4001,82 +3644,6 @@ Vector g_1049da94[3] = { Vector(0.8164966f, 0.0f, 0.57735026f), Vector(-0.408248
 // FUNCTION: 0x1009cfe0 size=0xa
 #include "ConVar.h"
 ConVar g_1049e1a8("cl_interpolate", "1.0", 0, "Interpolate entities on the client.");
-// END FUNCTION
-
-// FUNCTION: 0x1009d520 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049e170;
-// END FUNCTION
-
-// FUNCTION: 0x1009d560 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Edict { struct ignored; }
-template <> int ClientClassInit<DT_Edict::ignored>(DT_Edict::ignored *);
-int g_1049e16c = ClientClassInit((DT_Edict::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1009d620 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049e328;
-// END FUNCTION
-
-// FUNCTION: 0x1009d660 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_AnimTimeMustBeFirst { struct ignored; }
-template <> int ClientClassInit<DT_AnimTimeMustBeFirst::ignored>(DT_AnimTimeMustBeFirst::ignored *);
-int g_1049e324 = ClientClassInit((DT_AnimTimeMustBeFirst::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1009d700 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049e190;
-// END FUNCTION
-
-// FUNCTION: 0x1009d740 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_PredictableId { struct ignored; }
-template <> int ClientClassInit<DT_PredictableId::ignored>(DT_PredictableId::ignored *);
-int g_1049e18c = ClientClassInit((DT_PredictableId::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1009d800 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049dabc;
-// END FUNCTION
-
-// FUNCTION: 0x1009d840 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseEntity { struct ignored; }
-template <> int ClientClassInit<DT_BaseEntity::ignored>(DT_BaseEntity::ignored *);
-int g_1049dab8 = ClientClassInit((DT_BaseEntity::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x1009e280 size=0xa
-#include "ConVar.h"
-ConVar g_1049dbd8("cl_simpleshadows", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100a2ae0 size=0xa
-#include "ConCommand.h"
-void sub_100a2b30(void);
-ConCommand g_1049e2fc("cl_sizeof", sub_100a2b30, "Determines the size of the specified client class.", 0, 0);
-// END FUNCTION
-
-// FUNCTION: 0x100a32e0 size=0x5
-int sub_100a3300(void);
-int g_1049e188 = ((int (*)(int))sub_100a3300)(0);
-// END FUNCTION
-
-// FUNCTION: 0x100a37b0 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049e3a4;
-// END FUNCTION
-
-// FUNCTION: 0x100a37f0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseNetworkable { struct ignored; }
-template <> int ClientClassInit<DT_BaseNetworkable::ignored>(DT_BaseNetworkable::ignored *);
-int g_1049e3a0 = ClientClassInit((DT_BaseNetworkable::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x100a3b60 size=0xa
@@ -4135,43 +3702,6 @@ template <> int ClientClassInit<DT_LocalPlayerExclusive::ignored>(DT_LocalPlayer
 int g_1049e4f8 = ClientClassInit((DT_LocalPlayerExclusive::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x100a4ab0 size=0xa
-#include "RecvTable.h"
-RecvTable g_1049fd54;
-// END FUNCTION
-
-// FUNCTION: 0x100a4af0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BasePlayer { struct ignored; }
-template <> int ClientClassInit<DT_BasePlayer::ignored>(DT_BasePlayer::ignored *);
-int g_1049fd50 = ClientClassInit((DT_BasePlayer::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100a7260 size=0xa
-#include "ConVar.h"
-ConVar g_1049e838("vamplight_enabled", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100a72b0 size=0xa
-#include "ConVar.h"
-ConVar g_1049fd68("vamplight_radius", "200", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100a7300 size=0xa
-#include "ConVar.h"
-ConVar g_104a0ce8("vamplight_offset", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100a7350 size=0xa
-#include "ConVar.h"
-ConVar g_1049e7f0("vamplight_exponent", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100a7840 size=0xa
-#include "ConVar.h"
-ConVar g_104a0c58("camera_ignore", "0", 0);
-// END FUNCTION
-
 // FUNCTION: 0x100ac790 size=0xa
 #include "ConVar.h"
 ConVar g_104a0f30("money", "1", 0);
@@ -4185,25 +3715,6 @@ ConVar g_104a0dc8("bc_fade", "0.2", 0);
 // FUNCTION: 0x100ac830 size=0xa
 #include "ConVar.h"
 ConVar g_104a0e58("bc_ground", "1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100ad760 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_100ad790(void);
-InterfaceReg g_104a0fc0(sub_100ad790, "ClientStats004");
-// END FUNCTION
-
-// FUNCTION: 0x100addf0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a12e4;
-// END FUNCTION
-
-// FUNCTION: 0x100ade30 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_DynamicLight { struct ignored; }
-template <> int ClientClassInit<DT_DynamicLight::ignored>(DT_DynamicLight::ignored *);
-int g_104a12e0 = ClientClassInit((DT_DynamicLight::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x100ae670 size=0xa
@@ -4259,30 +3770,6 @@ ConCommand g_104a1724("decal", sub_100b38e0, "Displays a decal.  decal <name|num
 ConVar g_104a1750("cl_show_client_particles", "0", 0);
 // END FUNCTION
 
-// FUNCTION: 0x100b5140 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a1f1c;
-// END FUNCTION
-
-// FUNCTION: 0x100b5180 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_FireSmoke { struct ignored; }
-template <> int ClientClassInit<DT_FireSmoke::ignored>(DT_FireSmoke::ignored *);
-int g_104a1f18 = ClientClassInit((DT_FireSmoke::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100b6490 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a1f34;
-// END FUNCTION
-
-// FUNCTION: 0x100b64d0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_EntityFlame { struct ignored; }
-template <> int ClientClassInit<DT_EntityFlame::ignored>(DT_EntityFlame::ignored *);
-int g_104a1f30 = ClientClassInit((DT_EntityFlame::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x100b6ac0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a22e8;
@@ -4295,47 +3782,11 @@ template <> int ClientClassInit<DT_FuncAreaPortalWindow::ignored>(DT_FuncAreaPor
 int g_104a22e4 = ClientClassInit((DT_FuncAreaPortalWindow::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x100b6f30 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a2304;
-// END FUNCTION
-
-// FUNCTION: 0x100b6f70 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BreakableSurface { struct ignored; }
-template <> int ClientClassInit<DT_BreakableSurface::ignored>(DT_BreakableSurface::ignored *);
-int g_104a2300 = ClientClassInit((DT_BreakableSurface::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x100b9ca0 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
 void * sub_100b9cd0(void);
 InterfaceReg g_104a2540(sub_100b9cd0, "BreakableSurface_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x100ba180 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a2554;
-// END FUNCTION
-
-// FUNCTION: 0x100ba1c0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Func_Dust { struct ignored; }
-template <> int ClientClassInit<DT_Func_Dust::ignored>(DT_Func_Dust::ignored *);
-int g_104a2550 = ClientClassInit((DT_Func_Dust::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100bb220 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a26c0;
-// END FUNCTION
-
-// FUNCTION: 0x100bb260 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_TEDust { struct ignored; }
-template <> int ClientClassInit<DT_TEDust::ignored>(DT_TEDust::ignored *);
-int g_104a26bc = ClientClassInit((DT_TEDust::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x100bb430 size=0xa
@@ -4346,18 +3797,6 @@ ConVar g_104a2a30("lod_TransitionDist", "400", 0);
 // FUNCTION: 0x100bb480 size=0xa
 #include "ConVar.h"
 ConVar g_104a2b18("lod_Enable", "1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100bb590 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a2b7c;
-// END FUNCTION
-
-// FUNCTION: 0x100bb5d0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Func_LOD { struct ignored; }
-template <> int ClientClassInit<DT_Func_LOD::ignored>(DT_Func_LOD::ignored *);
-int g_104a2b78 = ClientClassInit((DT_Func_LOD::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x100bba80 size=0xa
@@ -4396,30 +3835,6 @@ template <> int ClientClassInit<DT_HudEntity::ignored>(DT_HudEntity::ignored *);
 int g_104a2e08 = ClientClassInit((DT_HudEntity::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x100bc790 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a304c;
-// END FUNCTION
-
-// FUNCTION: 0x100bc7d0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_LightGlow { struct ignored; }
-template <> int ClientClassInit<DT_LightGlow::ignored>(DT_LightGlow::ignored *);
-int g_104a3048 = ClientClassInit((DT_LightGlow::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100bcaf0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a3208;
-// END FUNCTION
-
-// FUNCTION: 0x100bcb30 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_PhysBox { struct ignored; }
-template <> int ClientClassInit<DT_PhysBox::ignored>(DT_PhysBox::ignored *);
-int g_104a3204 = ClientClassInit((DT_PhysBox::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x100bcca0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a3398;
@@ -4430,30 +3845,6 @@ template <typename T> int ClientClassInit(T *);
 namespace DT_PlayerLocalPredictedData { struct ignored; }
 template <> int ClientClassInit<DT_PlayerLocalPredictedData::ignored>(DT_PlayerLocalPredictedData::ignored *);
 int g_104a3394 = ClientClassInit((DT_PlayerLocalPredictedData::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100bcef0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a33b4;
-// END FUNCTION
-
-// FUNCTION: 0x100bcf30 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_PlayerResource { struct ignored; }
-template <> int ClientClassInit<DT_PlayerResource::ignored>(DT_PlayerResource::ignored *);
-int g_104a33b0 = ClientClassInit((DT_PlayerResource::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100bd7c0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a398c;
-// END FUNCTION
-
-// FUNCTION: 0x100bd800 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_DynamicProp { struct ignored; }
-template <> int ClientClassInit<DT_DynamicProp::ignored>(DT_DynamicProp::ignored *);
-int g_104a3988 = ClientClassInit((DT_DynamicProp::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x100bd9f0 size=0xa
@@ -4468,62 +3859,9 @@ template <> int ClientClassInit<DT_OrnamentProp::ignored>(DT_OrnamentProp::ignor
 int g_104a3a20 = ClientClassInit((DT_OrnamentProp::ignored *)0);
 // END FUNCTION
 
-// FUNCTION: 0x100be370 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a3d40;
-// END FUNCTION
-
-// FUNCTION: 0x100be3b0 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_RopeKeyframe { struct ignored; }
-template <> int ClientClassInit<DT_RopeKeyframe::ignored>(DT_RopeKeyframe::ignored *);
-int g_104a3d3c = ClientClassInit((DT_RopeKeyframe::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100be5e0 size=0xa
-#include "ConVar.h"
-ConVar g_104a3a58("rope_shake", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100be630 size=0xa
-#include "ConVar.h"
-ConVar g_104a3c98("rope_drawlines", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100be680 size=0xa
-#include "ConVar.h"
-ConVar g_104a3b48("rope_subdiv", "2", 0, "Rope subdivision amount", true, 0.0f, true, 8.0f);
-// END FUNCTION
-
-// FUNCTION: 0x100be6e0 size=0xa
-#include "ConVar.h"
-ConVar g_104a4118("rope_collide", "0", 0, "Collide rope with the world");
-// END FUNCTION
-
-// FUNCTION: 0x100be730 size=0xa
-#include "ConVar.h"
-ConVar g_104a3af0("mat_fullbright", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100be780 size=0xa
-#include "ConVar.h"
-ConVar g_104a3aa8("r_speeds", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100be7d0 size=0xa
-#include "ConVar.h"
-ConVar g_104a3ce0("r_drawropes", "1", 0);
-// END FUNCTION
-
 // FUNCTION: 0x100c0970 size=0xa
 #include "ConVar.h"
 ConVar g_104a4210("soundscape_fadetime", "3.0", 0, "Time to crossfade sound effects between soundscapes");
-// END FUNCTION
-
-// FUNCTION: 0x100c0e70 size=0xa
-#include "ConCommand.h"
-void sub_100c0ec0(void);
-ConCommand g_104a41e8("soundscape_flush", sub_100c0ec0, "Flushes the client side soundscapes", 0, 0);
 // END FUNCTION
 
 // FUNCTION: 0x100c1fc0 size=0xa
@@ -4561,60 +3899,6 @@ ConVar g_104a4378("r_glowfadein", "0.2", 0);
 ConVar g_104a4258("r_glowfadeout", "0.1", 0);
 // END FUNCTION
 
-// FUNCTION: 0x100c3720 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a4940;
-// END FUNCTION
-
-// FUNCTION: 0x100c3760 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_BaseFlex { struct ignored; }
-template <> int ClientClassInit<DT_BaseFlex::ignored>(DT_BaseFlex::ignored *);
-int g_104a493c = ClientClassInit((DT_BaseFlex::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100c3a00 size=0xa
-#include "ConVar.h"
-ConVar g_104a4898("phoneme_delay", "0", 128);
-// END FUNCTION
-
-// FUNCTION: 0x100c3a50 size=0xa
-#include "ConVar.h"
-ConVar g_104a4d28("flex_rules", "1", 128);
-// END FUNCTION
-
-// FUNCTION: 0x100c3aa0 size=0xa
-#include "ConVar.h"
-ConVar g_104a48f8("print_flex_weights", "0", 128);
-// END FUNCTION
-
-// FUNCTION: 0x100c3af0 size=0xa
-#include "ConVar.h"
-ConVar g_104a4450("print_flex_rules", "0", 128);
-// END FUNCTION
-
-// FUNCTION: 0x100c3b40 size=0xa
-#include "ConVar.h"
-ConVar g_104a4c98("phonemefilter_min", "0.0", 128);
-// END FUNCTION
-
-// FUNCTION: 0x100c3b90 size=0xa
-#include "ConVar.h"
-ConVar g_104a4ce0("phonemefilter_max", "0.0", 128);
-// END FUNCTION
-
-// FUNCTION: 0x100c4d40 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a4f04;
-// END FUNCTION
-
-// FUNCTION: 0x100c4d80 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Sun { struct ignored; }
-template <> int ClientClassInit<DT_Sun::ignored>(DT_Sun::ignored *);
-int g_104a4f00 = ClientClassInit((DT_Sun::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x100c66a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a4fa0;
@@ -4649,30 +3933,6 @@ ConVar g_104a5210("flood_terminal", "0", 0);
 #include "InterfaceReg.h"
 void * sub_100c87b0(void);
 InterfaceReg g_104a4ffc(sub_100c87b0, "TextConsole_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x100c8ed0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a5424;
-// END FUNCTION
-
-// FUNCTION: 0x100c8f10 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_VGuiScreen { struct ignored; }
-template <> int ClientClassInit<DT_VGuiScreen::ignored>(DT_VGuiScreen::ignored *);
-int g_104a5420 = ClientClassInit((DT_VGuiScreen::ignored *)0);
-// END FUNCTION
-
-// FUNCTION: 0x100ca2d0 size=0xa
-#include "RecvTable.h"
-RecvTable g_104a545c;
-// END FUNCTION
-
-// FUNCTION: 0x100ca310 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_World { struct ignored; }
-template <> int ClientClassInit<DT_World::ignored>(DT_World::ignored *);
-int g_104a5458 = ClientClassInit((DT_World::ignored *)0);
 // END FUNCTION
 
 // FUNCTION: 0x100cb2d0 size=0x5
@@ -4723,35 +3983,6 @@ InterfaceReg g_104ceef0(sub_100d13d0, "ClientLeafSystem001");
 ConVar g_104cf060("r_shadows", "1", 0);
 // END FUNCTION
 
-// FUNCTION: 0x100d5690 size=0xa
-#include "ConCommand.h"
-void sub_100d56c0(void);
-ConCommand g_104cf0a4("r_shadowdir", sub_100d56c0, 0, 0, 0);
-// END FUNCTION
-
-// FUNCTION: 0x100d5760 size=0xa
-#include "ConCommand.h"
-void sub_100d5790(void);
-ConCommand g_104cef98("r_shadowcolor", sub_100d5790, 0, 0, 0);
-// END FUNCTION
-
-// FUNCTION: 0x100d60a0 size=0xa
-#include "ConVar.h"
-ConVar g_104cf010("cl_softshadows", "1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100d7e70 size=0xa
-#include "ConVar.h"
-ConVar g_104cefc0("r_worldlights", "2", 0);
-// END FUNCTION
-
-// FUNCTION: 0x100d82e0 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_100d8310(void);
-InterfaceReg g_104cf054(sub_100d8310, "Shadow_IMaterialProxy003");
-// END FUNCTION
-
 // FUNCTION: 0x100d8500 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
@@ -4791,11 +4022,6 @@ ConVar g_104cf7c8("footstep_pc_vol", "0.5", 8576, "PC Step sound volume");
 // FUNCTION: 0x100e6c90 size=0xa
 #include "ConVar.h"
 ConVar g_104cfc00("force_unstick", "0", 8192);
-// END FUNCTION
-
-// FUNCTION: 0x100ecaf0 size=0xa
-#include "ConVar.h"
-ConVar g_104cfbb8("fall_threshold", "200", 8192);
 // END FUNCTION
 
 // FUNCTION: 0x100eea00 size=0x5
@@ -5865,111 +5091,6 @@ Vector g_104d4d80(0.0f, 0.0f, 0.0f);
 Vector g_104db5a0(3.4028235e+38f, 3.4028235e+38f, 3.4028235e+38f);
 // END FUNCTION
 
-// FUNCTION: 0x1010c7f0 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010c820(void);
-InterfaceReg g_104df5bc(sub_1010c820, "Add_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010c9a0 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010c9d0(void);
-InterfaceReg g_104df64c(sub_1010c9d0, "Subtract_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010cb50 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010cb80(void);
-InterfaceReg g_104df604(sub_1010cb80, "Multiply_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010cd30 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010cd60(void);
-InterfaceReg g_104df658(sub_1010cd60, "Divide_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010cf90 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010cfc0(void);
-InterfaceReg g_104df628(sub_1010cfc0, "Clamp_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010d150 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010d180(void);
-InterfaceReg g_104df5c8(sub_1010d180, "Sine_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010d260 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010d290(void);
-InterfaceReg g_104df634(sub_1010d290, "Equals_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010d3e0 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010d410(void);
-InterfaceReg g_104df5ec(sub_1010d410, "Frac_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010d510 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010d540(void);
-InterfaceReg g_104df61c(sub_1010d540, "LinearRamp_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010d630 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010d660(void);
-InterfaceReg g_104df664(sub_1010d660, "UniformNoise_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010d810 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010d840(void);
-InterfaceReg g_104df640(sub_1010d840, "GaussianNoise_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010da00 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010da30(void);
-InterfaceReg g_104df5d4(sub_1010da30, "Exponential_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010daa0 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010dad0(void);
-InterfaceReg g_104df5e0(sub_1010dad0, "Abs_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010db20 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010db50(void);
-InterfaceReg g_104df610(sub_1010db50, "Empty_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1010dd40 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1010dd70(void);
-InterfaceReg g_104df5f8(sub_1010dd70, "LessOrEqual_IMaterialProxy003");
-// END FUNCTION
-
 // FUNCTION: 0x1010ddc0 size=0xa
 #include "ConVar.h"
 ConVar g_104df6b8("measure_resort", "1.0", 0, "How often to re-sort profiling sections\n");
@@ -6125,11 +5246,6 @@ ConVar g_104e0a90("cl_phys_timescale", "1", 0, "Sets the scale of time for clien
 ConVar g_104e0a30("cl_ragdoll_collide", "0", 0);
 // END FUNCTION
 
-// FUNCTION: 0x1011ad70 size=0xa
-#include "ConVar.h"
-ConVar g_104e0ad8("think_limit", "10", 8192, "Maximum think time in milliseconds, warning is printed if this is exceeded.");
-// END FUNCTION
-
 // FUNCTION: 0x1011fed0 size=0x5
 #include "CSolidSetDefaults.h"
 CSolidSetDefaults g_104e0c30;
@@ -6195,65 +5311,6 @@ ConVar g_104e1750("cl_pclass", "", 0, "Dump entity by prediction classname.");
 ConVar g_104e14f0("cl_pred_optimize", "2", 0, "Optimize for not copying data if didn't receive a network update (1), and also for not repredicting if there were no errors (2).");
 // END FUNCTION
 
-// FUNCTION: 0x101210b0 size=0xa
-#include "utlvector.h"
-CUtlVector<int> g_104e160c;
-// END FUNCTION
-
-// FUNCTION: 0x10124bd0 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_10124c00(void);
-InterfaceReg g_104e17f0(sub_10124c00, "PlayerProximity_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x10124d40 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_10124d70(void);
-InterfaceReg g_104e1820(sub_10124d70, "PlayerView_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x10124e50 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_10124e80(void);
-InterfaceReg g_104e1808(sub_10124e80, "PlayerSpeed_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x10124f70 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_10124fa0(void);
-InterfaceReg g_104e1814(sub_10124fa0, "PlayerPosition_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x10125050 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_10125080(void);
-InterfaceReg g_104e17e4(sub_10125080, "EntitySpeed_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x10125150 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_10125180(void);
-InterfaceReg g_104e17fc(sub_10125180, "EntityRandom_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x10125f10 size=0xa
-#include "RecvTable.h"
-RecvTable g_104e1b88;
-// END FUNCTION
-
-// FUNCTION: 0x10125f50 size=0x5
-template <typename T> int ClientClassInit(T *);
-namespace DT_Ragdoll { struct ignored; }
-template <> int ClientClassInit<DT_Ragdoll::ignored>(DT_Ragdoll::ignored *);
-int g_104e1b84 = ClientClassInit((DT_Ragdoll::ignored *)0);
-// END FUNCTION
-
 // FUNCTION: 0x10126610 size=0xa
 #include "RecvTable.h"
 RecvTable g_104e196c;
@@ -6279,16 +5336,6 @@ CUtlVector<int> g_104e1be4;
 // FUNCTION: 0x10128d10 size=0x5
 #include "Vector.h"
 Vector g_105e5440[3] = { Vector(0.8164966f, 0.0f, 0.57735026f), Vector(-0.40824834f, 0.70710677f, 0.57735026f), Vector(-0.40824822f, -0.7071068f, 0.57735026f) };
-// END FUNCTION
-
-// FUNCTION: 0x1012b3b0 size=0x5
-int sub_1012b3d0(void);
-int g_105e54c0 = ((int (*)(int))sub_1012b3d0)(0);
-// END FUNCTION
-
-// FUNCTION: 0x1012b5d0 size=0x5
-#include "CEntitySaveRestoreBlockHandler.h"
-CEntitySaveRestoreBlockHandler g_105e54c4;
 // END FUNCTION
 
 // FUNCTION: 0x1012b920 size=0x5
@@ -6317,11 +5364,6 @@ int sub_10133780(void);
 int g_105e5adc = ((int (*)(int))sub_10133780)(0);
 // END FUNCTION
 
-// FUNCTION: 0x10133ff0 size=0x5
-int sub_10134010(void);
-int g_105e5ad8 = ((int (*)(int))sub_10134010)(0);
-// END FUNCTION
-
 // FUNCTION: 0x10135e70 size=0xa
 #include "RecvTable.h"
 RecvTable g_105e5d5c;
@@ -6339,13 +5381,6 @@ int g_105e5d58 = ClientClassInit((DT_Sprite::ignored *)0);
 #include "InterfaceReg.h"
 void * sub_1013a3d0(void);
 InterfaceReg g_105e6ea0(sub_1013a3d0, "TextureScroll_IMaterialProxy003");
-// END FUNCTION
-
-// FUNCTION: 0x1013ba80 size=0x5
-#define PCD_INITIALIZERS
-#include "InterfaceReg.h"
-void * sub_1013bab0(void);
-InterfaceReg g_105e74c0(sub_1013bab0, "Time_IMaterialProxy003");
 // END FUNCTION
 
 // FUNCTION: 0x10145480 size=0x5
@@ -6390,11 +5425,6 @@ ConVar g_105f9348("vdiscipline_allow_renewables", "0", 8576);
 // FUNCTION: 0x101622c0 size=0xa
 #include "ConVar.h"
 ConVar g_105f9990("default_fov", "75", 0);
-// END FUNCTION
-
-// FUNCTION: 0x10163ba0 size=0xa
-#include "ConVar.h"
-ConVar g_105faa30("draw_hud", "1", 0);
 // END FUNCTION
 
 // FUNCTION: 0x10164ab0 size=0xa
@@ -6914,12 +5944,6 @@ void sub_1018f600(void);
 ConCommand g_105fc4e0("centerview", sub_1018f600, 0, 0, 0);
 // END FUNCTION
 
-// FUNCTION: 0x10191150 size=0xa
-#include "ConCommand.h"
-void sub_10190f30(void);
-ConCommand g_105fc43c("print_client_viewmodel_info", sub_10190f30, "", 0, 0);
-// END FUNCTION
-
 // FUNCTION: 0x10196200 size=0xa
 #include "ConVar.h"
 ConVar g_10618708("v_dark", "0", 0, "Start level with black to normal screen fade");
@@ -7048,76 +6072,6 @@ ConVar g_10619260("r_noisealpha", "19", 0);
 // FUNCTION: 0x101984d0 size=0xa
 #include "ConVar.h"
 ConVar g_10618998("r_screendelaymax", "0.5f", 0);
-// END FUNCTION
-
-// FUNCTION: 0x10199790 size=0xa
-#include "ConVar.h"
-ConVar g_10619018("r_DrawDetailProps", "1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c650 size=0xa
-#include "ConVar.h"
-ConVar g_106193c8("fog_override", "0", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c6a0 size=0xa
-#include "ConVar.h"
-ConVar g_10618fd0("fog_start", "-1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c6f0 size=0xa
-#include "ConVar.h"
-ConVar g_10619410("fog_end", "-1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c740 size=0xa
-#include "ConVar.h"
-ConVar g_10618908("fog_color", "-1 -1 -1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c790 size=0xa
-#include "ConVar.h"
-ConVar g_10618ab8("fog_enable", "1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c7e0 size=0xa
-#include "ConVar.h"
-ConVar g_10619530("fog_startskybox", "-1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c830 size=0xa
-#include "ConVar.h"
-ConVar g_106189e0("fog_endskybox", "-1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c880 size=0xa
-#include "ConVar.h"
-ConVar g_106194a0("fog_colorskybox", "-1 -1 -1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c8d0 size=0xa
-#include "ConVar.h"
-ConVar g_10619578("fog_enableskybox", "1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019c920 size=0xa
-#include "ConVar.h"
-ConVar g_10619860("fog_clip", "-1", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019dae0 size=0xa
-#include "ConVar.h"
-ConVar g_10618bd8("cl_obfuscate_nightvision", "20", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019db30 size=0xa
-#include "ConVar.h"
-ConVar g_10618e18("cl_obfuscate_daylight", "-100", 0);
-// END FUNCTION
-
-// FUNCTION: 0x1019db80 size=0xa
-#include "ConVar.h"
-ConVar g_10619140("cl_reportskybox", "0", 0);
 // END FUNCTION
 
 // FUNCTION: 0x1019ee80 size=0xa

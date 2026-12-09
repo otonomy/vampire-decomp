@@ -250,13 +250,3 @@ bool CLitSmokeEmitter::vfunc3(Particle *pInParticle, ParticleDraw *pDraw, float 
 	return true;
 }
 // END FUNCTION
-
-// FUNCTION: 0x100b5470 size=0x1e
-#include "CLitSmokeEmitter.h"
-
-// VC6 writes CLitSmokeEmitter's scalar deleting destructor where it emits the class's vtable; `new` in a function
-// nothing calls makes it emit both here
-CLitSmokeEmitter *pcd_emit_100b5470(const CLitSmokeEmitter &other) { return new CLitSmokeEmitter(other); }
-
-// TARGET: ??_GCLitSmokeEmitter@@UAEPAXI@Z
-// END FUNCTION
