@@ -15126,6 +15126,7 @@
 0x10258874 data   ??_R3C_WeaponMelee_WerewolfAttacks@@8 ??_R3C_WeaponMelee_WerewolfAttacks@@8
 0x10258884 data   ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientThinkable@@@
 0x10258898 data   ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BC_BaseCombatWeapon@@@
+0x10258898 data   ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientUnknown@@@
 0x102588ac data   ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientRenderable@@@
 0x102588c0 data   ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientNetworkable@@@
 0x102588d4 data   ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_SabbatLeaderAttack@@6BIClientCollideable@@@
