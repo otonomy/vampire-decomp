@@ -16378,6 +16378,7 @@
 0x1025eea0 data   ??_R3C_ItemGRingSerialKiller2@@8 ??_R3C_ItemGRingSerialKiller2@@8
 0x1025eeb0 data   ??_R4C_ItemGRingSerialKiller2@@6BIClientThinkable@@@ ??_R4C_ItemGRingSerialKiller2@@6BIClientThinkable@@@
 0x1025eec4 data   ??_R4C_ItemGGargoyleBook@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGGargoyleBook@@6BC_BaseCombatWeapon@@@
+0x1025eec4 data   ??_R4C_ItemGGargoyleBook@@6BIClientUnknown@@@ ??_R4C_ItemGGargoyleBook@@6BIClientUnknown@@@
 0x1025eed8 data   ??_R4C_ItemGGargoyleBook@@6BIClientRenderable@@@ ??_R4C_ItemGGargoyleBook@@6BIClientRenderable@@@
 0x1025eeec data   ??_R4C_ItemGGargoyleBook@@6BIClientNetworkable@@@ ??_R4C_ItemGGargoyleBook@@6BIClientNetworkable@@@
 0x1025ef00 data   ??_R4C_ItemGGargoyleBook@@6BIClientCollideable@@@ ??_R4C_ItemGGargoyleBook@@6BIClientCollideable@@@
