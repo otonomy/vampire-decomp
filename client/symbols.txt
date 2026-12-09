@@ -15288,6 +15288,7 @@
 0x102595ac data   ??_R3C_WeaponRanged@@8 ??_R3C_WeaponRanged@@8
 0x102595bc data   ??_R4C_WeaponRanged@@6BIClientThinkable@@@ ??_R4C_WeaponRanged@@6BIClientThinkable@@@
 0x102595d0 data   ??_R4C_WeaponRanged_Pistol_Anaconda@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Pistol_Anaconda@@6BC_BaseCombatWeapon@@@
+0x102595d0 data   ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientUnknown@@@
 0x102595e4 data   ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientRenderable@@@
 0x102595f8 data   ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientNetworkable@@@
 0x1025960c data   ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientCollideable@@@
