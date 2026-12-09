@@ -65163,6 +65163,13 @@ C_VampMP_GameRules::~C_VampMP_GameRules()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c8c10 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+#include "PrecacheEffectVGuiScreen.h"
+PrecacheEffectVGuiScreen::ClientEffectRegister g_104a5274;
+// END FUNCTION
+
 // FUNCTION: 0x100c8c50 size=0x27
 namespace lifted {
 extern char g_102337a4;
