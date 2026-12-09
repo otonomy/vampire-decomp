@@ -74564,6 +74564,12 @@ float CGameMovement::sub_100ee750()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100ee7e0 size=0xa
+#define PCD_INITIALIZERS
+#include "CGameStringPool.h"
+static CGameStringPool g_104cfd4c;
+// END FUNCTION
+
 // FUNCTION: 0x100ee880 size=0x6
 namespace lifted {
 extern char g_104cfd4c;
