@@ -138,6 +138,21 @@ extern RecvTable g_102dea38;
 ClientClassReg g_102dead0("CItemKeyGeneric", (void *)sub_10003a00, 0, &g_102dea38);
 // END FUNCTION
 
+// FUNCTION: 0x10003ce0 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10003d10();
+class CLinkEntity_10003cf0
+{
+public:
+	CLinkEntity_10003cf0()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_regen", "C_OccultRegen", 2440, (void *(*)(void))sub_10003d10);
+	}
+};
+CLinkEntity_10003cf0 g_CLinkEntity_10003cf0;
+// END FUNCTION
+
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
