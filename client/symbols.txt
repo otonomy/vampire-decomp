@@ -9562,6 +9562,7 @@
 0x10160280 func   ?sub_10160280@CUnk1006cbe0@@QAEHM@Z CUnk1006cbe0::sub_10160280
 0x101602b0 func   ?sub_101602b0@Dump@@QAEXXZ Dump::sub_101602b0
 0x10160330 func   ?sub_10160330@CUnknown10160330@@QAEPAXXZ CUnknown10160330::sub_10160330
+0x10160340 func   ?sub_10160340@@YAHXZ sub_10160340
 0x10160350 func   ?sub_10160350@S1006cd00@@QAEXXZ S1006cd00::sub_10160350
 0x101603c0 func   ?sub_101603c0@CStatDefaultList@@QAEPAUStatDefault@@XZ CStatDefaultList::sub_101603c0
 0x101604b0 func   ?sub_101604b0@CStatDefaultList@@QAE_NPAUCVTraitKV@@PBUCVTraitDependency@@@Z CStatDefaultList::sub_101604b0

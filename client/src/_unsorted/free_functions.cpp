@@ -130294,6 +130294,16 @@ void * CUnknown10160330::sub_10160330()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160340 size=0x5
+namespace lifted {
+int sub_10160350();
+}
+int sub_10160340()
+{
+    return lifted::sub_10160350();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10160350 size=0x66
 struct Elem1006cd00 { void sub_1015ff60(); };
 struct S1006cd00 {
