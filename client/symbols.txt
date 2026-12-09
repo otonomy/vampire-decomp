@@ -17405,6 +17405,7 @@
 0x10263ad0 data   ??_R3CHUDSprite@@8 ??_R3CHUDSprite@@8
 0x10263ae0 data   ??_R4CHUDSprite@@6B@ ??_R4CHUDSprite@@6B@
 0x10263af4 data   ??_R4C_HudTimer@@6BC_BaseEntity@@@ ??_R4C_HudTimer@@6BC_BaseEntity@@@
+0x10263af4 data   ??_R4C_HudTimer@@6BIClientUnknown@@@ ??_R4C_HudTimer@@6BIClientUnknown@@@
 0x10263b08 data   ??_R4C_HudTimer@@6BIClientRenderable@@@ ??_R4C_HudTimer@@6BIClientRenderable@@@
 0x10263b1c data   ??_R4C_HudTimer@@6BIClientCollideable@@@ ??_R4C_HudTimer@@6BIClientCollideable@@@
 0x10263b30 data   ??_R4C_HudTimer@@6BIClientNetworkable@@@ ??_R4C_HudTimer@@6BIClientNetworkable@@@
