@@ -63278,6 +63278,12 @@ void * CUnknown100c0960::sub_100c0960()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c09c0 size=0xa
+#define PCD_INITIALIZERS
+#include "C_SoundscapeSystem.h"
+static C_SoundscapeSystem g_104a4160;
+// END FUNCTION
+
 // FUNCTION: 0x100c18e0 size=0x20
 namespace lifted {
 extern char g_104d4970;
