@@ -91006,6 +91006,12 @@ void sub_1011a680(Ent_1011a680 *ent, const Vector &a, const Vector &b, const Vec
 }
 // END FUNCTION
 
+// FUNCTION: 0x1011ae10 size=0xa
+#define PCD_INITIALIZERS
+#include "CDataObjectAccessSystem.h"
+static CDataObjectAccessSystem g_104e0ba0;
+// END FUNCTION
+
 // FUNCTION: 0x1011b9a0 size=0xd9
 #include "C_BaseEntity.h"
 #include "ScopeTrace.h"
