@@ -381,6 +381,21 @@ template <> int ClientClassInit<DT_TEConcussiveExplosion::ignored>(DT_TEConcussi
 int g_102dfcd8 = ClientClassInit((DT_TEConcussiveExplosion::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10007510 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10007540();
+class CLinkEntity_10007520
+{
+public:
+	CLinkEntity_10007520()
+	{
+		sub_100cde00()->vfunc0("foo_weapon_machinegun", "C_MachineGun", 2424, (void *(*)(void))sub_10007540);
+	}
+};
+CLinkEntity_10007520 g_CLinkEntity_10007520;
+// END FUNCTION
+
 // FUNCTION: 0x10007690 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3fec;
