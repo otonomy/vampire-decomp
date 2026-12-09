@@ -8322,6 +8322,7 @@
 0x10134280 func   ?vfunc3@CSoundControllerImp@@UAEXPAXMHMM@Z CSoundControllerImp::vfunc3
 0x101342e0 func   ?SystemReset@CSoundControllerImp@@UAEXXZ CSoundControllerImp::SystemReset
 0x101342e0 func   ?sub_101342e0@SoundCtl_101342e0@@QAEXXZ SoundCtl_101342e0::sub_101342e0
+0x10134330 func   ?SystemUpdate@CSoundControllerImp@@UAEXXZ CSoundControllerImp::SystemUpdate
 0x10134330 func   ?vfunc1@CSoundControllerImp@@UAEXXZ CSoundControllerImp::vfunc1
 0x101344c0 func   ?vfunc4@CSoundControllerImp@@UAEXPAX@Z CSoundControllerImp::vfunc4
 0x101345d0 func   ?sub_101345d0@CUnknown101bcc40@@QAEXHPAX@Z CUnknown101bcc40::sub_101345d0
