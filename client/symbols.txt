@@ -2211,6 +2211,7 @@
 0x10031d80 func   ?UpdateLightingRamp@C_SteamJet@@QAEXXZ C_SteamJet::UpdateLightingRamp
 0x10031d80 func   ?sub_10031d80@C_SteamJet@@QAEXXZ C_SteamJet::sub_10031d80
 0x10032170 func   ??_EC_SteamJet@@WEBA@AEPAXI@Z ??_EC_SteamJet@@WEBA@AEPAXI@Z
+0x10032180 func   ??_EC_SteamJet@@WEGI@AEPAXI@Z ??_EC_SteamJet@@WEGI@AEPAXI@Z
 0x10032190 func   ??0C_TEMetalSparks@@QAE@XZ C_TEMetalSparks::C_TEMetalSparks
 0x100321c0 func   ??_GC_TEMetalSparks@@UAEPAXI@Z ??_GC_TEMetalSparks@@UAEPAXI@Z
 0x100321e0 func   ??1C_TEMetalSparks@@UAE@XZ C_TEMetalSparks::~C_TEMetalSparks
