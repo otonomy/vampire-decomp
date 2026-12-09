@@ -17819,6 +17819,7 @@
 0x10265940 data   ??_R3CDustEffect@@8 ??_R3CDustEffect@@8
 0x10265950 data   ??_R4CDustEffect@@6B@ ??_R4CDustEffect@@6B@
 0x10265964 data   ??_R4C_Func_Dust@@6BC_BaseEntity@@@ ??_R4C_Func_Dust@@6BC_BaseEntity@@@
+0x10265964 data   ??_R4C_Func_Dust@@6BIClientUnknown@@@ ??_R4C_Func_Dust@@6BIClientUnknown@@@
 0x10265978 data   ??_R4C_Func_Dust@@6BIClientRenderable@@@ ??_R4C_Func_Dust@@6BIClientRenderable@@@
 0x1026598c data   ??_R4C_Func_Dust@@6BIClientNetworkable@@@ ??_R4C_Func_Dust@@6BIClientNetworkable@@@
 0x102659a0 data   ??_R4C_Func_Dust@@6BIClientCollideable@@@ ??_R4C_Func_Dust@@6BIClientCollideable@@@
