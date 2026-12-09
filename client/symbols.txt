@@ -16888,6 +16888,7 @@
 0x102617bc data   ??_R3C_SteamJet@@8 ??_R3C_SteamJet@@8
 0x102617cc data   ??_R4C_SteamJet@@6BIPrototypeAppEffect@@@ ??_R4C_SteamJet@@6BIPrototypeAppEffect@@@
 0x102617e0 data   ??_R4C_TEMetalSparks@@6BC_BaseTempEntity@@@ ??_R4C_TEMetalSparks@@6BC_BaseTempEntity@@@
+0x102617e0 data   ??_R4C_TEMetalSparks@@6BIClientUnknown@@@ ??_R4C_TEMetalSparks@@6BIClientUnknown@@@
 0x102617f4 data   ??_R1A@?0A@A@C_TEMetalSparks@@8 ??_R1A@?0A@A@C_TEMetalSparks@@8
 0x1026180c data   ??_R2C_TEMetalSparks@@8 ??_R2C_TEMetalSparks@@8
 0x10261824 data   ??_R3C_TEMetalSparks@@8 ??_R3C_TEMetalSparks@@8
