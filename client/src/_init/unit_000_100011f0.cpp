@@ -11432,6 +11432,14 @@ public:
 CLinkEntity_101464b0 g_CLinkEntity_101464b0;
 // END FUNCTION
 
+// FUNCTION: 0x10151d30 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10151d80();
+extern RecvTable g_105e8704;
+ClientClassReg g_105e8894("CVampireProjectile", (void *)sub_10151d80, 0, &g_105e8704);
+// END FUNCTION
+
 // FUNCTION: 0x10151dc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_105e8704;
