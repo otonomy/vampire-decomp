@@ -17919,6 +17919,7 @@
 0x102660f0 data   ??_R3C_DynamicProp@@8 ??_R3C_DynamicProp@@8
 0x10266100 data   ??_R4C_DynamicProp@@6BIClientThinkable@@@ ??_R4C_DynamicProp@@6BIClientThinkable@@@
 0x10266114 data   ??_R4C_OrnamentProp@@6BC_DynamicProp@@@ ??_R4C_OrnamentProp@@6BC_DynamicProp@@@
+0x10266114 data   ??_R4C_OrnamentProp@@6BIClientUnknown@@@ ??_R4C_OrnamentProp@@6BIClientUnknown@@@
 0x10266128 data   ??_R4C_OrnamentProp@@6BIClientRenderable@@@ ??_R4C_OrnamentProp@@6BIClientRenderable@@@
 0x1026613c data   ??_R4C_OrnamentProp@@6BIClientNetworkable@@@ ??_R4C_OrnamentProp@@6BIClientNetworkable@@@
 0x10266150 data   ??_R4C_OrnamentProp@@6BIClientCollideable@@@ ??_R4C_OrnamentProp@@6BIClientCollideable@@@
