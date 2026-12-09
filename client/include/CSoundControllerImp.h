@@ -69,6 +69,7 @@ public:
 	virtual float vfunc16(void *pSound, int soundCommand, envelopePoint_t *points, int numPoints);
 	virtual void vfunc17();
 	virtual void vfunc18();
+	CSoundControllerImp() { m_commandList.SetLessFunc(sub_10134030); }	// the SDK constructor
 	virtual void vfunc4();	// the game system's slots 4 and 7 (0x10134f90, 0x10134f80)
 	virtual void vfunc7();
 	CUtlVector<CSoundPatch *> m_soundList;	// 0x0c
