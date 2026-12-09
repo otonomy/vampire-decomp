@@ -14758,6 +14758,7 @@
 0x10255c68 vtable ??_7bad_cast@@6B@ bad_cast::vftable
 0x10255e5c vtable ??_7exception@@6B@ exception::vftable
 0x10256a70 data   ??_R4C_BaseCineCamera@@6BC_BaseEntity@@@ ??_R4C_BaseCineCamera@@6BC_BaseEntity@@@
+0x10256a70 data   ??_R4C_BaseCineCamera@@6BIClientUnknown@@@ ??_R4C_BaseCineCamera@@6BIClientUnknown@@@
 0x10256a84 data   ??_R4C_BaseCineCamera@@6BIClientRenderable@@@ ??_R4C_BaseCineCamera@@6BIClientRenderable@@@
 0x10256a98 data   ??_R4C_BaseCineCamera@@6BIClientNetworkable@@@ ??_R4C_BaseCineCamera@@6BIClientNetworkable@@@
 0x10256aac data   ??_R4C_BaseCineCamera@@6BIClientCollideable@@@ ??_R4C_BaseCineCamera@@6BIClientCollideable@@@
