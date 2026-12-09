@@ -11848,6 +11848,17 @@ struct G_105e8a58	// constructed by 0x10152e00, destroyed by 0x10152e20
 G_105e8a58 g_105e8a58;
 // END FUNCTION
 
+// FUNCTION: 0x10154920 size=0xa
+struct C10155b40 { void * sub_10155b40(); };
+struct C10155b60 { void sub_10155b60(); };
+struct G_105eb498	// constructed by 0x10155b40, destroyed by 0x10155b60
+{
+	G_105eb498() { ((C10155b40 *)this)->sub_10155b40(); }
+	~G_105eb498() { ((C10155b60 *)this)->sub_10155b60(); }
+};
+G_105eb498 g_105eb498;
+// END FUNCTION
+
 // FUNCTION: 0x1015bc70 size=0xa
 #include "ConVar.h"
 ConVar g_105f9280("vdiscipline_use_new", "1", 8448);
