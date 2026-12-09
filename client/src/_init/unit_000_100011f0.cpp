@@ -11791,6 +11791,17 @@ struct G_105e8544	// constructed by 0x1014e070, destroyed by 0x1014e080
 G_105e8544 g_105e8544;
 // END FUNCTION
 
+// FUNCTION: 0x101515c0 size=0xa
+struct C10151820 { void * sub_10151820(); };
+struct C10151840 { void sub_10151840(); };
+struct G_105e8668	// constructed by 0x10151820, destroyed by 0x10151840
+{
+	G_105e8668() { ((C10151820 *)this)->sub_10151820(); }
+	~G_105e8668() { ((C10151840 *)this)->sub_10151840(); }
+};
+G_105e8668 g_105e8668;
+// END FUNCTION
+
 // FUNCTION: 0x10151d30 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
