@@ -18673,6 +18673,7 @@
 0x10269818 data   ??_R3CVFeatList_t@@8 ??_R3CVFeatList_t@@8
 0x10269828 data   ??_R4CVFeatList_t@@6B@ ??_R4CVFeatList_t@@6B@
 0x1026983c data   ??_R4C_VampireProjectile@@6BC_BaseAnimating@@@ ??_R4C_VampireProjectile@@6BC_BaseAnimating@@@
+0x1026983c data   ??_R4C_VampireProjectile@@6BIClientUnknown@@@ ??_R4C_VampireProjectile@@6BIClientUnknown@@@
 0x10269850 data   ??_R4C_VampireProjectile@@6BIClientRenderable@@@ ??_R4C_VampireProjectile@@6BIClientRenderable@@@
 0x10269864 data   ??_R4C_VampireProjectile@@6BIClientNetworkable@@@ ??_R4C_VampireProjectile@@6BIClientNetworkable@@@
 0x10269878 data   ??_R4C_VampireProjectile@@6BIClientCollideable@@@ ??_R4C_VampireProjectile@@6BIClientCollideable@@@
