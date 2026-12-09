@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 67e480b0ceaa; do not edit by hand
+# written by pcdecomp standalone from copy b723258dee2e; do not edit by hand
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:2 patched after the link: the build's ?sub_1009d400@@YAHXZ is not the game's ?sub_100011e0@@YAHXZ
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:5 patched after the link: the build's ?OnDataChanged@C_BaseEntity@@UAEXH@Z is not the game's ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 slot ??_7C_BaseCineCamera@@6BIClientRenderable@@@:3 patched after the link: the build's ?ShouldDraw@C_BaseEntity@@UAE_NXZ is not the game's ?sub_100018f0@@YADXZ
@@ -4450,11 +4450,7 @@ function 0x10030fd0 data the block's object defines differs from the game's ther
 function 0x10032170 data the block's object defines differs from the game's there: 0x102645b4+0x4: ??_R4C_BaseParticleEntity@@6B@: byte 0x10, the game's 0x00
 function 0x1007f4f0 data the block's object defines differs from the game's there: 0x102645b4+0x4: ??_R4C_BaseParticleEntity@@6B@: byte 0x10, the game's 0x00
 function 0x1007f5f0 data the block's object defines differs from the game's there: 0x102645b4+0x4: ??_R4C_BaseParticleEntity@@6B@: byte 0x10, the game's 0x00
-initializer 0x1009d030 data the block's object defines differs from the game's there: 0x10264c28+0x4: ??_R2CPredictableList@@8: ??_R13?0A@A@IPredictableList@@8: the game's word points at 0x10264bf8, which does not hold its bytes
 initializer 0x100c5090 data the block's object defines differs from the game's there: 0x102665f0+0x4: ??_R1A@?0A@A@C_TempEntsSystem@@8: byte 0x01, the game's 0x02; 0x10266608+0x4: ??_R2C_TempEntsSystem@@8: ??_R1A@?0A@A@IPredictionSystem@@8: the game's word is 0x102665d8, not 0x102661d0; 0x10266608+0x8: ??_R2C_TempEntsSystem@@8: byte 0x00, the game's 0xd0 (and 1 more)
 initializer 0x1012b5d0 data the block's object defines differs from the game's there: 0x10269258+0x4: ??_R1A@?0A@A@CEntitySaveRestoreBlockHandler@@8: byte 0x00, the game's 0x01; 0x10269270+0x4: ??_R2CEntitySaveRestoreBlockHandler@@8: byte 0x00, the game's 0x40; 0x1026927c+0x8: ??_R3CEntitySaveRestoreBlockHandler@@8: byte 0x01, the game's 0x02
 initializer 0x1012b960 data the block's object defines differs from the game's there: 0x102692b8+0x4: ??_R1A@?0A@A@CSaveRestoreBlockSet@@8: byte 0x00, the game's 0x02; 0x102692d0+0x4: ??_R2CSaveRestoreBlockSet@@8: byte 0x00, the game's 0xa0; 0x102692e0+0x8: ??_R3CSaveRestoreBlockSet@@8: byte 0x01, the game's 0x03
-initializer 0x1012c6b0 data the block's object defines differs from the game's there: 0x102693b0+0x4: ??_R2CSharedGameRules@@8: ??_R13?0A@A@ISharedGameRules@@8: the game's word points at 0x10269380, which does not hold its bytes
 initializer 0x1014ac60 data the block's object defines differs from the game's there: 0x1026980c+0x4: ??_R2CVFeatList_t@@8: ??_R13?0A@A@?$VSupportList_t@VCUnknown1014ada0@@@@8: the game's word points at 0x102697dc, which does not hold its bytes
-initializer 0x101685b0 data the block's object defines differs from the game's there: 0x1026a300+0x4: ??_R2CMessageChars@@8: ??_R13?0A@A@IMessageChars@@8: the game's word points at 0x1026a2d0, which does not hold its bytes
-initializer 0x10196250 data the block's object defines differs from the game's there: 0x1026b47c+0x4: ??_R2CViewEffects@@8: ??_R13?0A@A@IViewEffects@@8: the game's word points at 0x1026b44c, which does not hold its bytes
