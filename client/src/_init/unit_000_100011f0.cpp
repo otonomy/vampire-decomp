@@ -2341,6 +2341,21 @@ template <> int ClientClassInit<DT_WeaponWallet::ignored>(DT_WeaponWallet::ignor
 int g_102e4614 = ClientClassInit((DT_WeaponWallet::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10010110 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10010140();
+class CLinkEntity_10010120
+{
+public:
+	CLinkEntity_10010120()
+	{
+		sub_100cde00()->vfunc0("item_m_wallet", "C_ItemMWallet", 2424, (void *(*)(void))sub_10010140);
+	}
+};
+CLinkEntity_10010120 g_CLinkEntity_10010120;
+// END FUNCTION
+
 // FUNCTION: 0x10010290 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4c7c;
