@@ -133591,6 +133591,12 @@ int sub_10165160()
 CConnectMsg g_105fab18;
 // END FUNCTION
 
+// FUNCTION: 0x10165650 size=0x5
+#define PCD_INITIALIZERS
+#include "CConsole.h"
+CConsole g_105fab20;
+// END FUNCTION
+
 // FUNCTION: 0x101659b0 size=0x99
 #include "engineclient.h"
 #include "Vector.h"
