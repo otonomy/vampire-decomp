@@ -6311,6 +6311,14 @@ public:
 CLinkEntity_10021ba0 g_CLinkEntity_10021ba0;
 // END FUNCTION
 
+// FUNCTION: 0x10021c60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10021cb0();
+extern RecvTable g_102e31f0;
+ClientClassReg g_102e1fb4("CItemKClinicMaintenanceKey", (void *)sub_10021cb0, 0, &g_102e31f0);
+// END FUNCTION
+
 // FUNCTION: 0x10021d10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e31f0;
