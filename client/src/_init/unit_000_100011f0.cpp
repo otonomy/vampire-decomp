@@ -8369,6 +8369,14 @@ template <> int ClientClassInit<DT_TEInspectionFX::ignored>(DT_TEInspectionFX::i
 int g_102eeb58 = ClientClassInit((DT_TEInspectionFX::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003a4c0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003a510();
+extern RecvTable g_102eeb88;
+ClientClassReg g_102eeba0("CTEKillPlayerAttachments", 0, (void *)sub_1003a510, &g_102eeb88);
+// END FUNCTION
+
 // FUNCTION: 0x1003a520 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eeb88;
