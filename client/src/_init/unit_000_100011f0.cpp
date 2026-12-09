@@ -7633,6 +7633,17 @@ inline int pcd_initial_102ea8ac() { return 0xffffffff; }
 int g_102ea8ac = pcd_initial_102ea8ac();
 // END FUNCTION
 
+// FUNCTION: 0x1002a270 size=0xa
+struct C10120e00 { void * sub_10120e00(); };
+struct C10120e60 { void sub_10120e60(); };
+struct G_102ea97c	// constructed by 0x10120e00, destroyed by 0x10120e60
+{
+	G_102ea97c() { ((C10120e00 *)this)->sub_10120e00(); }
+	~G_102ea97c() { ((C10120e60 *)this)->sub_10120e60(); }
+};
+G_102ea97c g_102ea97c;
+// END FUNCTION
+
 // FUNCTION: 0x1002a2b0 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
