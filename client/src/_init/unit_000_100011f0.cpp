@@ -9101,6 +9101,14 @@ public:
 CLinkEntity_1007fca0 g_CLinkEntity_1007fca0;
 // END FUNCTION
 
+// FUNCTION: 0x1007fd10 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1007fd60();
+extern RecvTable g_104870a4;
+ClientClassReg g_10487084("CBeam", (void *)sub_1007fd60, 0, &g_104870a4);
+// END FUNCTION
+
 // FUNCTION: 0x10081370 size=0xa
 #include "ConVar.h"
 ConVar g_104870e0("r_DrawBeams", "1", 0);
