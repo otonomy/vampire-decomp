@@ -14849,6 +14849,7 @@
 0x102571d8 data   ??_R3IPrototypeAppEffect@@8 ??_R3IPrototypeAppEffect@@8
 0x102571e8 data   ??_R4IPrototypeAppEffect@@6B@ ??_R4IPrototypeAppEffect@@6B@
 0x102571fc data   ??_R4C_ParticleStorm@@6BC_BaseParticleEntity@@@ ??_R4C_ParticleStorm@@6BC_BaseParticleEntity@@@
+0x102571fc data   ??_R4C_ParticleStorm@@6BIClientUnknown@@@ ??_R4C_ParticleStorm@@6BIClientUnknown@@@
 0x10257210 data   ??_R4C_ParticleStorm@@6BIClientRenderable@@@ ??_R4C_ParticleStorm@@6BIClientRenderable@@@
 0x10257224 data   ??_R4C_ParticleStorm@@6BIClientNetworkable@@@ ??_R4C_ParticleStorm@@6BIClientNetworkable@@@
 0x10257238 data   ??_R4C_ParticleStorm@@6BIClientCollideable@@@ ??_R4C_ParticleStorm@@6BIClientCollideable@@@
