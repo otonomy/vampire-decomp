@@ -6731,6 +6731,14 @@ public:
 CLinkEntity_100239a0 g_CLinkEntity_100239a0;
 // END FUNCTION
 
+// FUNCTION: 0x10023a60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10023ab0();
+extern RecvTable g_102e760c;
+ClientClassReg g_102e34b0("CItemKEmpireMafiaKey", (void *)sub_10023ab0, 0, &g_102e760c);
+// END FUNCTION
+
 // FUNCTION: 0x10023b10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e760c;
