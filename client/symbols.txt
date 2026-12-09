@@ -16180,6 +16180,7 @@
 0x1025de78 data   ??_R3C_ItemGWirelessCamera2@@8 ??_R3C_ItemGWirelessCamera2@@8
 0x1025de88 data   ??_R4C_ItemGWirelessCamera2@@6BIClientThinkable@@@ ??_R4C_ItemGWirelessCamera2@@6BIClientThinkable@@@
 0x1025de9c data   ??_R4C_ItemGWirelessCamera3@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGWirelessCamera3@@6BC_BaseCombatWeapon@@@
+0x1025de9c data   ??_R4C_ItemGWirelessCamera3@@6BIClientUnknown@@@ ??_R4C_ItemGWirelessCamera3@@6BIClientUnknown@@@
 0x1025deb0 data   ??_R4C_ItemGWirelessCamera3@@6BIClientRenderable@@@ ??_R4C_ItemGWirelessCamera3@@6BIClientRenderable@@@
 0x1025dec4 data   ??_R4C_ItemGWirelessCamera3@@6BIClientNetworkable@@@ ??_R4C_ItemGWirelessCamera3@@6BIClientNetworkable@@@
 0x1025ded8 data   ??_R4C_ItemGWirelessCamera3@@6BIClientCollideable@@@ ??_R4C_ItemGWirelessCamera3@@6BIClientCollideable@@@
