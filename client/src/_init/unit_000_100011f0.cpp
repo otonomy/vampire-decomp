@@ -361,6 +361,14 @@ template <> int ClientClassInit<DT_WeaponRanged_Thaumaturgy::ignored>(DT_WeaponR
 int g_102dfab4 = ClientClassInit((DT_WeaponRanged_Thaumaturgy::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10007350 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100073a0();
+extern RecvTable g_102dfcdc;
+ClientClassReg g_102dfd28("CTEConcussiveExplosion", 0, (void *)sub_100073a0, &g_102dfcdc);
+// END FUNCTION
+
 // FUNCTION: 0x100073b0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dfcdc;
