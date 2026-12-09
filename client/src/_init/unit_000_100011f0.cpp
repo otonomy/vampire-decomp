@@ -12518,6 +12518,16 @@ void sub_1018cdd0(void);
 ConCommand g_105fbbb4("vconsole_notify", sub_1018cdd0, 0, 0, 0);
 // END FUNCTION
 
+// FUNCTION: 0x1018d110 size=0x5
+int sub_1018d130(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105fbccc	// constructed by 0x100f2720
+{
+	G_105fbccc() { ((C100f2720 *)this)->sub_100f2720(sub_1018d130); }
+};
+G_105fbccc g_105fbccc;
+// END FUNCTION
+
 // FUNCTION: 0x1018d1a0 size=0xa
 #include "ConCommand.h"
 void sub_1018d1f0(void);
