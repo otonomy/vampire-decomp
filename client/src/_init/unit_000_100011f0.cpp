@@ -1,6 +1,14 @@
 // Matched functions only. Written by pcdecomp; change it through pcdecomp.
 #include "client.h"
 
+// FUNCTION: 0x100011f0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10001240();
+extern RecvTable g_102de368;
+ClientClassReg g_102de670("CBaseCineCam", (void *)sub_10001240, 0, &g_102de368);
+// END FUNCTION
+
 // FUNCTION: 0x10001280 size=0xa
 #include "RecvTable.h"
 RecvTable g_102de368;
