@@ -11718,6 +11718,17 @@ struct G_105e7910	// constructed by 0x10144d40, destroyed by 0x10144d50
 G_105e7910 g_105e7910;
 // END FUNCTION
 
+// FUNCTION: 0x10145440 size=0xa
+struct C10145d60 { void * sub_10145d60(); };
+struct C10145d80 { void sub_10145d80(); };
+struct G_105e792c	// constructed by 0x10145d60, destroyed by 0x10145d80
+{
+	G_105e792c() { ((C10145d60 *)this)->sub_10145d60(); }
+	~G_105e792c() { ((C10145d80 *)this)->sub_10145d80(); }
+};
+G_105e792c g_105e792c;
+// END FUNCTION
+
 // FUNCTION: 0x10145480 size=0x5
 int sub_101454a0(void);
 int g_105e7928 = ((int (*)(int))sub_101454a0)(0);
