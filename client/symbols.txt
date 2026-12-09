@@ -15180,6 +15180,7 @@
 0x10258cdc data   ??_R3C_WeaponRanged_Tzimisce2Head@@8 ??_R3C_WeaponRanged_Tzimisce2Head@@8
 0x10258cec data   ??_R4C_WeaponRanged_Tzimisce2Head@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Tzimisce2Head@@6BIClientThinkable@@@
 0x10258d00 data   ??_R4C_WeaponMelee_Tzimisce3Claw@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Tzimisce3Claw@@6BC_BaseCombatWeapon@@@
+0x10258d00 data   ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientUnknown@@@
 0x10258d14 data   ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientRenderable@@@
 0x10258d28 data   ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientNetworkable@@@
 0x10258d3c data   ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientCollideable@@@
