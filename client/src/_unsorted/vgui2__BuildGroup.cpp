@@ -319,6 +319,147 @@ void BuildGroup::vfunc19(int x, int y, Panel *panel)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c1930 size=0x47f
+#include "vgui2__BuildGroup.h"
+#include "vgui2__Panel.h"
+#include "vgui2__KeyValues.h"
+
+namespace vgui2
+{
+
+struct KV_101c1930
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+	virtual void SetPtr(const char *name, void *p);
+	KV_101c1930 *sub_101b5670(const char *name);
+};
+struct IInput_101c1930
+{
+	virtual void v0();
+	virtual void SetMouseCapture(int panel);
+	virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11();
+	virtual bool IsKeyDown(int code);
+};
+struct IVGui_101c1930
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void PostMessage(int to, KeyValues *msg, int from, float delay);
+};
+struct ISurface_101c1930
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+	virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+	virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+	virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+	virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+	virtual void v70(); virtual void v71();
+	virtual void GetCursorPos(int &x, int &y);
+};
+
+IInput_101c1930 *sub_101ac8b0();
+ISurface_101c1930 *sub_101ac8d0();
+IVGui_101c1930 *sub_101ac8f0();
+void *sub_101b6840(int size);
+
+void BuildGroup::vfunc12(int code, Panel *panel)
+{
+	if (panel == m_pBuildDialog)
+	{
+		sub_101ac8f0()->PostMessage(m_pBuildDialog->vfunc0(), new KeyValues("HideNewControlMenu"), 0, 0);
+		return;
+	}
+
+	if (!sub_101ac8b0()->IsKeyDown(0x4f) && !sub_101ac8b0()->IsKeyDown(0x50))
+		m_Controls.RemoveAll();
+
+	if (code == 0)
+	{
+		if (m_bShowRulers)
+		{
+			for (int i = 0; i < 4; i++)
+			{
+				if (panel == m_RulerNumber[i])
+					return;
+			}
+		}
+
+		m_bDragging = true;
+		m_unk28 = code;
+		{
+			sub_101ac8f0()->PostMessage(m_pBuildDialog->vfunc0(), new KeyValues("HideNewControlMenu"), 0, 0);
+		}
+
+		int x, y;
+		sub_101ac8d0()->GetCursorPos(x, y);
+		m_unk34 = x;
+		m_unk38 = y;
+
+		sub_101ac8b0()->SetMouseCapture(panel->vfunc0());
+
+		m_DeltaX.RemoveAll();
+		m_DeltaY.RemoveAll();
+
+		Panel *basePanel = 0;
+		for (int i = 0; i < m_Controls.Count(); ++i)
+		{
+			if (panel == m_Controls[i].sub_101ac670())
+			{
+				basePanel = panel;
+				break;
+			}
+		}
+
+		if (basePanel == 0)
+		{
+			PHandle temp;
+			temp.sub_101ac6b0(panel);
+			m_Controls.AddToTail(temp);
+			basePanel = panel;
+		}
+
+		basePanel->sub_101a98c0(&x, &y);
+		m_unk2c = x;
+		m_unk30 = y;
+
+		for (i = 0; i < m_Controls.Count(); ++i)
+		{
+			int cx, cy;
+			m_Controls[i].sub_101ac670()->sub_101a98c0(&cx, &cy);
+			m_DeltaX.AddToTail(cx - x);
+			m_DeltaY.AddToTail(cy - y);
+		}
+
+		if (m_pCurrentPanel != panel)
+		{
+			m_pCurrentPanel = panel;
+			if (m_pBuildDialog)
+			{
+				KeyValues *keyval = new KeyValues("SetActiveControl");
+				((KV_101c1930 *)keyval)->SetPtr("PanelPtr", (void *)vfunc2());
+				sub_101ac8f0()->PostMessage(m_pBuildDialog->vfunc0(), keyval, 0, 0);
+			}
+		}
+
+		{
+			sub_101ac8f0()->PostMessage(m_pBuildDialog->vfunc0(), new KeyValues("StoreUndo"), 0, 0);
+		}
+
+		panel->vfunc15(0);
+	}
+	else if (code == 1)
+	{
+		sub_101ac8f0()->PostMessage(m_pBuildDialog->vfunc0(), new KeyValues("ShowNewControlMenu"), 0, 0);
+	}
+}
+
+}
+// END FUNCTION
+
 // FUNCTION: 0x101c1db0 size=0x15
 #include "vgui2__BuildGroup.h"
 namespace lifted {

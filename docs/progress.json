@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "modules": [
   {
    "name": "vampire.dll",
@@ -9,7 +9,7 @@
   {
    "name": "client.dll",
    "code": 1973229,
-   "done": 0.9856560083781885
+   "done": 0.9919237282938405
   },
   {
    "name": "GameUI.dll",
@@ -236,21 +236,21 @@
  "client": [
   {
    "name": "no file yet",
-   "cpp": 1014173,
+   "cpp": 1023195,
    "asm": 34262,
-   "open": 22718,
-   "n_cpp": 8330,
+   "open": 13696,
+   "n_cpp": 8335,
    "n_asm": 62,
-   "n_open": 10
+   "n_open": 5
   },
   {
    "name": "cl_dll",
-   "cpp": 443560,
+   "cpp": 445167,
    "asm": 25876,
-   "open": 1607,
-   "n_cpp": 3196,
+   "open": 0,
+   "n_cpp": 3197,
    "n_asm": 24,
-   "n_open": 1
+   "n_open": 0
   },
   {
    "name": "game_shared",

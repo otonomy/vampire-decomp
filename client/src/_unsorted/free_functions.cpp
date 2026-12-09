@@ -76411,6 +76411,396 @@ int EnvPX::sub_100af710(short *remap, int bodypart, int model, EPMesh710 *pMesh,
 }
 // END FUNCTION
 
+// FUNCTION: 0x100af810 size=0x98e
+#include "C_EnvParticle.h"
+#include "C_BaseAnimating.h"
+#include "CBaseEntityList.h"
+#include "engineclient.h"
+#include "matrix3x4_t.h"
+#include "CUtlVector12.h"
+#include "CUtlVector40.h"
+
+// local views of members the header declares as CEnvParticleVec / plain ints
+#define m_Tris48c (*(CTriVec *)&m_vec48c)
+#define m_Verts4a0 (*(CVertVec *)&m_vec4a0)
+#define m_n4b4 m_n4ac
+#define m_n488 m_n480
+
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" double fabs(double);
+#pragma intrinsic(memset)
+#pragma intrinsic(fabs)
+
+typedef unsigned char byte;
+
+// the triangle list: CUtlVector::AddToTail() = InsertBefore(m_Size) (out-of-line copy sub_100b4b70)
+struct CTriVec : public CUtlVector12
+{
+	int AddToTail() { return sub_100b4b70(m_Size); }
+};
+
+extern float g_102367c0[256];
+extern byte g_10236bc0[];
+extern char g_10238298[];
+struct EPNormal16 { Vector v; float w; };
+extern EPNormal16 g_102375e8[];
+
+// ---- VtMB studio layout (shared with 0x100b1ca0 / 0x100af710) ----
+struct mstudioboneweight_t
+{
+	byte	weight[3];
+	byte	numbones;
+	short	bone[4];
+};
+extern mstudioboneweight_t g_102367b0;
+
+struct mstudiovertex_t
+{
+	mstudioboneweight_t	m_BoneWeights;
+	Vector		m_vecPosition;
+	Vector		m_vecNormal;
+	float		m_vecTexCoord[2];
+};
+struct mstudiovertex12_t { unsigned short pos[3]; unsigned short normal; short pad08[2]; };
+struct mstudiovertex8_t { byte pos[3]; byte normal; int pad04; };
+
+struct mstudiomodel_t;
+
+struct mstudiomesh_t
+{
+	int					material;
+	int					modelindex;
+	int					numvertices;
+	int					vertexoffset;
+	int					numflexes;
+	int					flexindex;
+	int					materialtype;
+	int					materialparam;
+	int					meshid;
+	Vector				center;
+	int					unused[3];
+};
+
+struct mstudiomodel_t
+{
+	char				name[128];
+	int					type;
+	float				boundingradius;
+	int					nummeshes;
+	int					meshindex;
+	inline mstudiomesh_t *pMesh( int i ) const { return (mstudiomesh_t *)(((byte *)this) + meshindex) + i; };
+
+	int					numvertices;
+	int					vertexindex;
+	int					tangentsindex;
+	int					vertextype;
+	Vector				offset;
+	Vector				scale;
+
+	mstudioboneweight_t *BoneWeights( int i ) const;
+	mstudiovertex_t		*Vertex( int i ) const;
+	mstudiovertex12_t	*Vertex12( int i ) const { return (mstudiovertex12_t *)(((byte *)this) + vertexindex) + i; }
+	mstudiovertex8_t	*Vertex8( int i ) const { return (mstudiovertex8_t *)(((byte *)this) + vertexindex) + i; }
+	Vector				Position( int i ) const;
+	Vector				*Normal( int i ) const;
+
+	int					unused[10];
+};
+
+inline mstudiovertex_t *mstudiomodel_t::Vertex( int i ) const
+{
+	return (mstudiovertex_t *)(((byte *)this) + vertexindex) + i;
+}
+
+inline mstudioboneweight_t *mstudiomodel_t::BoneWeights( int i ) const
+{
+	if (vertextype != 0)
+		return &g_102367b0;
+	return &Vertex(i)->m_BoneWeights;
+}
+
+inline Vector mstudiomodel_t::Position( int i ) const
+{
+	if (vertextype < 1)
+		return Vertex(i)->m_vecPosition;
+	else if (vertextype == 1)
+	{
+		mstudiovertex12_t *p = Vertex12(i);
+		return Vector(p->pos[0] * scale.x + offset.x, p->pos[1] * scale.y + offset.y, p->pos[2] * scale.z + offset.z);
+	}
+	mstudiovertex8_t *p = Vertex8(i);
+	return Vector(g_102367c0[p->pos[0]] * scale.x + offset.x, g_102367c0[p->pos[1]] * scale.y + offset.y, g_102367c0[p->pos[2]] * scale.z + offset.z);
+}
+
+inline Vector *mstudiomodel_t::Normal( int i ) const
+{
+	if (vertextype < 1)
+		return &Vertex(i)->m_vecNormal;
+	else if (vertextype == 1)
+		return (Vector *)(g_10238298 + Vertex12(i)->normal);
+	return &g_102375e8[Vertex8(i)->normal].v;
+}
+
+struct mstudiobodyparts_t
+{
+	int					sznameindex;
+	int					nummodels;
+	int					base;
+	int					modelindex;
+	inline mstudiomodel_t *pModel( int i ) const { return (mstudiomodel_t *)(((byte *)this) + modelindex) + i; };
+};
+
+struct mstudiobone_t
+{
+	char				pad00[0x58];
+	matrix3x4_t			poseToBone;
+	int					flags;
+	char				pad8c[0xa0 - 0x8c];
+};
+
+struct studiohdr_t
+{
+	char				pad000[0xf0];
+	int					numbones;
+	int					boneindex;
+	inline mstudiobone_t *pBone( int i ) const { return (mstudiobone_t *)(((byte *)this) + boneindex) + i; };
+	char				pad0f8[0x140 - 0xf8];
+	int					numbodyparts;
+	int					bodypartindex;
+	inline mstudiobodyparts_t	*pBodypart( int i ) const { return (mstudiobodyparts_t *)(((byte *)this) + bodypartindex) + i; };
+};
+
+// OptimizedModel::StripHeader_t (VtMB: short counts)
+struct StripHeader_t
+{
+	short	numIndices;
+	short	indexOffset;
+	short	numVerts;
+	short	vertOffset;
+	byte	numBones;
+	byte	flags;
+	short	pad0a;
+	int		numBoneStateChanges;
+};
+enum { STRIP_IS_TRISTRIP = 0x02 };
+
+struct studiomeshgroup_t
+{
+	void	*m_pMesh;
+	void	*m_pColorMesh;
+	int		m_NumStrips;
+	int		m_Flags;
+	StripHeader_t	*m_pStripData;
+	unsigned short	*m_pGroupIndexToMeshIndex;
+	int		m_NumVertices;
+	int		*m_pUniqueTris;
+	unsigned short	*m_pIndices;
+	bool	m_MeshNeedsRestore;
+	short	m_ColorMeshID;
+
+	inline unsigned short MeshIndex( int i ) const { return m_pGroupIndexToMeshIndex[m_pIndices[i]]; }
+};
+
+struct studiomeshdata_t
+{
+	int					m_NumGroup;
+	studiomeshgroup_t	*m_pMeshGroup;
+};
+
+struct studioloddata_t
+{
+	studiomeshdata_t	*m_pMeshData;
+	float				m_SwitchPoint;
+	int					numMaterials;
+	void				**ppMaterials;
+	int					*pMaterialFlags;
+	int					unk14;
+};
+
+struct studiohwdata_t
+{
+	int					m_NumLODs;
+	studioloddata_t		*m_pLODs;
+};
+
+struct EPVert { byte bodypart; byte model; unsigned short vertex; Vector pos; Vector normal; Vector color; };
+struct EPTri { unsigned short v[3]; float area; };
+
+// the particle vertex list (CUtlVector of 40-byte EPVert)
+struct CVertVec : public CUtlVector40
+{
+	EPVert &Element(int i) { return ((EPVert *)m_pMemory)[i]; }
+	EPVert &operator[](int i) { return Element(i); }
+};
+
+struct EPView
+{
+	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+	virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+	virtual char *vfunc14();
+};
+extern EPView *g_102d43d8;
+
+void sub_10107f80(const Vector &in, const matrix3x4_t &m, Vector &out);
+void sub_101080e0(const Vector &in, const matrix3x4_t &m, Vector &out);
+void sub_10108fd0(const Vector &start, float scale, const Vector &dir, Vector &dest);
+void sub_10108a50(const matrix3x4_t &a, const matrix3x4_t &b, matrix3x4_t &out);
+
+void C_EnvParticle::sub_100af810()
+{
+	short remap[20000];
+	matrix3x4_t boneToWorld[350];
+	matrix3x4_t pose[350];
+
+	C_BaseEntity *pOwner = (C_BaseEntity *)g_pEntityList->sub_1007aca0((unsigned int *)&m_hOwner180);
+	if (!pOwner)
+		return;
+	C_BaseAnimating *pAnim = *(C_BaseAnimating **)((char *)pOwner + 0x404);
+	if (!pAnim)
+		return;
+	studiohdr_t *pStudioHdr = (studiohdr_t *)pAnim->sub_1008f900(-1);
+	if (!pStudioHdr)
+		return;
+	studiohwdata_t *pHardwareData = (studiohwdata_t *)modelrender->vfunc1(pAnim->GetModel());
+	if (!pHardwareData)
+		return;
+	int rootLod = pHardwareData->m_NumLODs - 1;
+	if (rootLod < 0)
+		return;
+
+	engineCache->vfunc5();
+
+	int modelIndex = pAnim->vfunc51();
+	if (modelIndex != m_n4b4)
+	{
+		m_Tris48c.RemoveAll();
+		m_Verts4a0.m_size = 0;
+		studioloddata_t *pLOD = &pHardwareData->m_pLODs[pHardwareData->m_NumLODs - 1];
+		int body = *(int *)((char *)pAnim + 0x560);
+		int i, j, k, s, t;
+		for (i = 0; i < pStudioHdr->numbodyparts; i++)
+		{
+			mstudiobodyparts_t *pBodyPart = pStudioHdr->pBodypart(i);
+			int index = body / pBodyPart->base % pBodyPart->nummodels;
+			mstudiomodel_t *pModel = pBodyPart->pModel(index);
+			memset(remap, 0xff, pModel->numvertices * sizeof(short));
+			for (j = 0; j < pModel->nummeshes; ++j)
+			{
+				mstudiomesh_t *pMesh = pModel->pMesh(j);
+				studiomeshdata_t *pMeshData = &pLOD->m_pMeshData[pMesh->meshid];
+				for (k = 0; k < pMeshData->m_NumGroup; ++k)
+				{
+					studiomeshgroup_t *pGroup = &pMeshData->m_pMeshGroup[k];
+					if (pGroup->m_Flags & 4)
+						continue;
+					for (s = 0; s < pGroup->m_NumStrips; ++s)
+					{
+						StripHeader_t *pStrip = &pGroup->m_pStripData[s];
+						if (pStrip->flags & STRIP_IS_TRISTRIP)
+						{
+							for (t = 0; t < pStrip->numIndices - 2; ++t)
+							{
+								int idx = pStrip->indexOffset + t;
+
+								bool ccw = (t & 0x1) == 0;
+								int i1 = pGroup->MeshIndex(idx);
+								int i2 = pGroup->MeshIndex(idx+1+ccw);
+								int i3 = pGroup->MeshIndex(idx+2-ccw);
+
+								EPTri &tri = (EPTri &)m_Tris48c[m_Tris48c.AddToTail()];
+								tri.v[0] = sub_100af710(remap, i, index, pMesh, i1);
+								tri.v[1] = sub_100af710(remap, i, index, pMesh, i2);
+								tri.v[2] = sub_100af710(remap, i, index, pMesh, i3);
+								tri.area = 1.0f;
+							}
+						}
+						else
+						{
+							for (t = 0; t < pStrip->numIndices; t += 3)
+							{
+								int idx = pStrip->indexOffset + t;
+
+								int i1 = pGroup->MeshIndex(idx);
+								int i2 = pGroup->MeshIndex(idx+1);
+								int i3 = pGroup->MeshIndex(idx+2);
+
+								EPTri &tri = (EPTri &)m_Tris48c[m_Tris48c.AddToTail()];
+								tri.v[0] = sub_100af710(remap, i, index, pMesh, i1);
+								tri.v[1] = sub_100af710(remap, i, index, pMesh, i2);
+								tri.v[2] = sub_100af710(remap, i, index, pMesh, i3);
+								tri.area = 1.0f;
+							}
+						}
+					}
+				}
+			}
+		}
+		m_n4b4 = modelIndex;
+	}
+
+	int boneMask = 0x10 << rootLod;
+	pAnim->SetupBones(boneToWorld, 350, boneMask, engine->Time(0), 0);
+	// pose to world for the skinned vertices: the bone loop walks its own studio header pointer
+	studiohdr_t *pHdr = pStudioHdr;
+	for (int b = 0; b < pHdr->numbones; b++)
+	{
+		mstudiobone_t *pBone = pHdr->pBone(b);
+		if (pBone->flags & boneMask)
+			sub_10108a50(boneToWorld[b], pBone->poseToBone, pose[b]);
+	}
+
+	for (int v = 0; v < m_Verts4a0.m_size; v++)
+	{
+		EPVert *pV = (EPVert *)m_Verts4a0.m_pMemory + v;
+		mstudiomodel_t *pModel = pStudioHdr->pBodypart(pV->bodypart)->pModel(pV->model);
+
+		Vector pos = pModel->Position(pV->vertex);
+		Vector *pNormal = pModel->Normal(pV->vertex);
+
+		if (pModel->vertextype == 0)
+		{
+			mstudioboneweight_t *pWeights = pModel->BoneWeights(pV->vertex);
+			int numBones = g_10236bc0[pWeights->numbones];
+			float w[4];
+			w[0] = g_102367c0[pWeights->weight[0]];
+			w[1] = g_102367c0[pWeights->weight[1]];
+			w[2] = g_102367c0[pWeights->weight[2]];
+			w[3] = g_102367c0[255 - (pWeights->weight[2] + pWeights->weight[1] + pWeights->weight[0])];
+			pV->pos.Init();
+			pV->normal.Init();
+			for (int k = 0; k < numBones; k++)
+			{
+				Vector tmp;
+				sub_10107f80(pos, pose[pWeights->bone[k]], tmp);
+				sub_10108fd0(pV->pos, w[k], tmp, pV->pos);
+				sub_101080e0(*pNormal, pose[pWeights->bone[k]], tmp);
+				sub_10108fd0(pV->normal, w[k], tmp, pV->normal);
+			}
+		}
+		else
+		{
+			sub_10107f80(pos, pose[0], pV->pos);
+			sub_101080e0(*pNormal, pose[0], pV->normal);
+		}
+	}
+
+	Vector fwd = *(Vector *)(g_102d43d8->vfunc14() + 0x6c);
+	m_n488 = 0;
+	for (int t = 0; t < m_Tris48c.m_Size; t++)
+	{
+		EPTri &tri = (EPTri &)m_Tris48c[t];
+		Vector n;
+		CrossProduct(m_Verts4a0[tri.v[1]].pos - m_Verts4a0[tri.v[0]].pos, m_Verts4a0[tri.v[2]].pos - m_Verts4a0[tri.v[0]].pos, n);
+		tri.area = fabs(DotProduct(n, fwd));
+		m_n488 += tri.area;
+		tri.area = m_n488;
+	}
+
+	engineCache->vfunc6();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100b02c0 size=0x19a
 #include "C_EnvParticle.h"
 #include "engineclient.h"
@@ -165803,6 +166193,79 @@ void E101f2140::sub_10153c20()
 	int *pRef = (int *)((char *)this - 0x24);
 	if (--*pRef <= 0)
 		delete d;
+}
+// END FUNCTION
+
+// FUNCTION: 0x10153c50 size=0x180
+#include "VKeyValues.h"
+extern "C" int strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+__declspec(dllimport) void DevMsg(const char *, ...);
+inline void *operator new(unsigned int, void *p) { return p; }
+struct IFS10153c50 { virtual int Open(const char *, const char *, int); virtual void Close(int); virtual int Read(void *, int, int); virtual void v3(); virtual void v4(); virtual void v5(); virtual int Size(int); };
+struct Pool105eb308 { void *sub_1010e3e0(int); };
+extern Pool105eb308 g_105eb308;
+void *sub_10154710(int);	// malloc wrapper (jmp malloc)
+void sub_10154700(void *);	// free wrapper (jmp free)
+const char *sub_10154690(char **, void *, int);	// ReadToken
+struct KVNextView { void sub_101544d0(VKeyValues *pNext); };	// SetNextKey
+struct KVLoadView { void sub_10153dd0(char **ppBuffer, void *pFileSystem); };	// RecursiveLoadFromBuffer
+// TARGET: VKeyValues::sub_10153c50
+bool VKeyValues::sub_10153c50(const char *resourceName, void *pFileSystem)
+{
+	bool retOK = false;
+	char *pfile = 0;
+	char *buffer = 0;
+	IFS10153c50 *filesystem = (IFS10153c50 *)pFileSystem;
+	int f = filesystem->Open(resourceName, "rb", 0);
+	if (f)
+	{
+		int fileSize = filesystem->Size(f);
+		buffer = (char *)sub_10154710(fileSize + 1);
+		if (buffer)
+		{
+			filesystem->Read(buffer, fileSize, f);
+			filesystem->Close(f);
+			buffer[fileSize] = 0;
+			pfile = buffer;
+			VKeyValues *pPreviousKey = 0;
+			VKeyValues *pCurrentKey = this;
+			while (true)
+			{
+				const char *s = sub_10154690(&pfile, pFileSystem, 0);
+				if (!pfile)
+					break;
+				if (!pCurrentKey)
+				{
+					void *mem = g_105eb308.sub_1010e3e0(0x38);
+					pCurrentKey = mem ? new (mem) VKeyValues(s) : 0;
+					if (pPreviousKey)
+						((KVNextView *)pPreviousKey)->sub_101544d0(pCurrentKey);
+				}
+				else
+				{
+					pCurrentKey->sub_10154480();
+					pCurrentKey->sub_10153ba0(s);
+				}
+				s = sub_10154690(&pfile, pFileSystem, 0);
+				if (!pfile)
+					break;
+				if (s && !strcmp(s, "{"))
+				{
+					((KVLoadView *)pCurrentKey)->sub_10153dd0(&pfile, pFileSystem);
+					pPreviousKey = pCurrentKey;
+					pCurrentKey = 0;
+				}
+				else
+				{
+					DevMsg("ERROR: parsing KeyValue in file %s, expecting {, got %s\n", resourceName, !s ? "(NULL)" : "{");
+				}
+			}
+			sub_10154700(buffer);
+			retOK = true;
+		}
+	}
+	return retOK;
 }
 // END FUNCTION
 
