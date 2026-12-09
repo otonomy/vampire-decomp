@@ -17063,6 +17063,7 @@
 0x102623d8 data   ??_R3C_TEGlowSprite@@8 ??_R3C_TEGlowSprite@@8
 0x102623e8 data   ??_R4C_TEGlowSprite@@6BIClientNetworkable@@@ ??_R4C_TEGlowSprite@@6BIClientNetworkable@@@
 0x102623fc data   ??_R4C_TEGunshotDecal@@6BC_BaseTempEntity@@@ ??_R4C_TEGunshotDecal@@6BC_BaseTempEntity@@@
+0x102623fc data   ??_R4C_TEGunshotDecal@@6BIClientUnknown@@@ ??_R4C_TEGunshotDecal@@6BIClientUnknown@@@
 0x10262410 data   ??_R1A@?0A@A@C_TEGunshotDecal@@8 ??_R1A@?0A@A@C_TEGunshotDecal@@8
 0x10262428 data   ??_R2C_TEGunshotDecal@@8 ??_R2C_TEGunshotDecal@@8
 0x10262440 data   ??_R3C_TEGunshotDecal@@8 ??_R3C_TEGunshotDecal@@8
