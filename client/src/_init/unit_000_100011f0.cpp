@@ -3776,6 +3776,21 @@ template <> int ClientClassInit<DT_WeaponThrown_Grenade_Frag::ignored>(DT_Weapon
 int g_102e0524 = ClientClassInit((DT_WeaponThrown_Grenade_Frag::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10016790 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100167c0();
+class CLinkEntity_100167a0
+{
+public:
+	CLinkEntity_100167a0()
+	{
+		sub_100cde00()->vfunc0("item_w_chang_energy_ball", "C_WeaponThrown_Chang_Energy_Ball", 2424, (void *(*)(void))sub_100167c0);
+	}
+};
+CLinkEntity_100167a0 g_CLinkEntity_100167a0;
+// END FUNCTION
+
 // FUNCTION: 0x10016910 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1a18;
