@@ -17134,6 +17134,7 @@
 0x102628e0 data   ??_R3CTEParticleRenderer@@8 ??_R3CTEParticleRenderer@@8
 0x102628f0 data   ??_R4CTEParticleRenderer@@6B@ ??_R4CTEParticleRenderer@@6B@
 0x10262904 data   ??_R4C_TEPlayerDecal@@6BC_BaseTempEntity@@@ ??_R4C_TEPlayerDecal@@6BC_BaseTempEntity@@@
+0x10262904 data   ??_R4C_TEPlayerDecal@@6BIClientUnknown@@@ ??_R4C_TEPlayerDecal@@6BIClientUnknown@@@
 0x10262918 data   ??_R1A@?0A@A@C_TEPlayerDecal@@8 ??_R1A@?0A@A@C_TEPlayerDecal@@8
 0x10262930 data   ??_R2C_TEPlayerDecal@@8 ??_R2C_TEPlayerDecal@@8
 0x10262948 data   ??_R3C_TEPlayerDecal@@8 ??_R3C_TEPlayerDecal@@8
