@@ -8507,6 +8507,14 @@ template <> int ClientClassInit<DT_TESmoke::ignored>(DT_TESmoke::ignored *);
 int g_103eb3a0 = ClientClassInit((DT_TESmoke::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003f230 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003f280();
+extern RecvTable g_103eb50c;
+ClientClassReg g_103eb3e8("CTESparks", 0, (void *)sub_1003f280, &g_103eb50c);
+// END FUNCTION
+
 // FUNCTION: 0x1003f290 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eb50c;
