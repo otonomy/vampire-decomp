@@ -6941,6 +6941,14 @@ public:
 CLinkEntity_100248a0 g_CLinkEntity_100248a0;
 // END FUNCTION
 
+// FUNCTION: 0x10024960 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100249b0();
+extern RecvTable g_102e52c8;
+ClientClassReg g_102e21a0("CItemKTawniApartmentKey", (void *)sub_100249b0, 0, &g_102e52c8);
+// END FUNCTION
+
 // FUNCTION: 0x10024a10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e52c8;
