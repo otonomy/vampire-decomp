@@ -4966,6 +4966,21 @@ template <> int ClientClassInit<DT_ItemGGuyMagazine::ignored>(DT_ItemGGuyMagazin
 int g_102e5294 = ClientClassInit((DT_ItemGGuyMagazine::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001bc90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001bcc0();
+class CLinkEntity_1001bca0
+{
+public:
+	CLinkEntity_1001bca0()
+	{
+		sub_100cde00()->vfunc0("item_g_brotherhood_flyer", "C_ItemGBrotherhoodFlyer", 2424, (void *(*)(void))sub_1001bcc0);
+	}
+};
+CLinkEntity_1001bca0 g_CLinkEntity_1001bca0;
+// END FUNCTION
+
 // FUNCTION: 0x1001be10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e520c;
