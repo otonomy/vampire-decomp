@@ -3301,6 +3301,14 @@ public:
 CLinkEntity_100144a0 g_CLinkEntity_100144a0;
 // END FUNCTION
 
+// FUNCTION: 0x10014560 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100145b0();
+extern RecvTable g_102e6988;
+ClientClassReg g_102e69b4("COccultHealRate", (void *)sub_100145b0, 0, &g_102e6988);
+// END FUNCTION
+
 // FUNCTION: 0x10014610 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6988;
