@@ -9591,6 +9591,14 @@ ConVar g_104a2a30("lod_TransitionDist", "400", 0);
 ConVar g_104a2b18("lod_Enable", "1", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100bb500 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bb550();
+extern RecvTable g_104a2b7c;
+ClientClassReg g_104a2b5c("CFunc_LOD", (void *)sub_100bb550, 0, &g_104a2b7c);
+// END FUNCTION
+
 // FUNCTION: 0x100bba80 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a2c50;
