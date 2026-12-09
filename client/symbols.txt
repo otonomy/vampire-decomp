@@ -16900,6 +16900,7 @@
 0x10261890 data   ??_R3C_TEArmorRicochet@@8 ??_R3C_TEArmorRicochet@@8
 0x102618a0 data   ??_R4C_TEArmorRicochet@@6BIClientNetworkable@@@ ??_R4C_TEArmorRicochet@@6BIClientNetworkable@@@
 0x102618b4 data   ??_R4C_TEBaseBeam@@6BC_BaseTempEntity@@@ ??_R4C_TEBaseBeam@@6BC_BaseTempEntity@@@
+0x102618b4 data   ??_R4C_TEBaseBeam@@6BIClientUnknown@@@ ??_R4C_TEBaseBeam@@6BIClientUnknown@@@
 0x102618c8 data   ??_R1A@?0A@A@C_TEBaseBeam@@8 ??_R1A@?0A@A@C_TEBaseBeam@@8
 0x102618e0 data   ??_R2C_TEBaseBeam@@8 ??_R2C_TEBaseBeam@@8
 0x102618f8 data   ??_R3C_TEBaseBeam@@8 ??_R3C_TEBaseBeam@@8
