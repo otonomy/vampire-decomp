@@ -8196,6 +8196,14 @@ int g_102edbd8 = ClientClassInit((DT_TEFizz::ignored *)0);
 C_TEFogRipple g_102edbf8;
 // END FUNCTION
 
+// FUNCTION: 0x10037660 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100376b0();
+extern RecvTable g_102edd14;
+ClientClassReg g_102edc24("CTEFogRipple", 0, (void *)sub_100376b0, &g_102edd14);
+// END FUNCTION
+
 // FUNCTION: 0x100376c0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102edd14;
