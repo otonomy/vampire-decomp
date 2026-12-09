@@ -16009,6 +16009,7 @@
 0x1025d084 data   ??_R3C_ItemGJumblesFlyer@@8 ??_R3C_ItemGJumblesFlyer@@8
 0x1025d094 data   ??_R4C_ItemGJumblesFlyer@@6BIClientThinkable@@@ ??_R4C_ItemGJumblesFlyer@@6BIClientThinkable@@@
 0x1025d0a8 data   ??_R4C_ItemGLarryBriefcase@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGLarryBriefcase@@6BC_BaseCombatWeapon@@@
+0x1025d0a8 data   ??_R4C_ItemGLarryBriefcase@@6BIClientUnknown@@@ ??_R4C_ItemGLarryBriefcase@@6BIClientUnknown@@@
 0x1025d0bc data   ??_R4C_ItemGLarryBriefcase@@6BIClientRenderable@@@ ??_R4C_ItemGLarryBriefcase@@6BIClientRenderable@@@
 0x1025d0d0 data   ??_R4C_ItemGLarryBriefcase@@6BIClientNetworkable@@@ ??_R4C_ItemGLarryBriefcase@@6BIClientNetworkable@@@
 0x1025d0e4 data   ??_R4C_ItemGLarryBriefcase@@6BIClientCollideable@@@ ??_R4C_ItemGLarryBriefcase@@6BIClientCollideable@@@
