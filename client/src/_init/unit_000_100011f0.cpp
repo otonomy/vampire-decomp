@@ -6486,6 +6486,14 @@ public:
 CLinkEntity_10022820 g_CLinkEntity_10022820;
 // END FUNCTION
 
+// FUNCTION: 0x100228e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10022930();
+extern RecvTable g_102e3f34;
+ClientClassReg g_102e3f18("CItemKLuckyStarMurderKey", (void *)sub_10022930, 0, &g_102e3f34);
+// END FUNCTION
+
 // FUNCTION: 0x10022990 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3f34;
