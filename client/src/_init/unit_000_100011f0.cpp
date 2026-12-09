@@ -10062,6 +10062,17 @@ void * sub_100cb560(void);
 InterfaceReg g_104a5710(sub_100cb560, "VClient008");
 // END FUNCTION
 
+// FUNCTION: 0x100cfcd0 size=0xa
+struct C100cfd10 { void * sub_100cfd10(); };
+struct C100cfdc0 { void sub_100cfdc0(); };
+struct G_104a6d28	// constructed by 0x100cfd10, destroyed by 0x100cfdc0
+{
+	G_104a6d28() { ((C100cfd10 *)this)->sub_100cfd10(); }
+	~G_104a6d28() { ((C100cfdc0 *)this)->sub_100cfdc0(); }
+};
+G_104a6d28 g_104a6d28;
+// END FUNCTION
+
 // FUNCTION: 0x100d0940 size=0xa
 #include "CClientEntityList.h"
 CClientEntityList g_104a6da8;
