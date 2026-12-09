@@ -7766,6 +7766,14 @@ int g_102eba6c = ClientClassInit((DT_BaseBeam::ignored *)0);
 C_TEBeamEntPoint g_102ebbf8;
 // END FUNCTION
 
+// FUNCTION: 0x10032bf0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10032c40();
+extern RecvTable g_102eba8c;
+ClientClassReg g_102ebbdc("CTEBeamEntPoint", 0, (void *)sub_10032c40, &g_102eba8c);
+// END FUNCTION
+
 // FUNCTION: 0x10032c50 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eba8c;
