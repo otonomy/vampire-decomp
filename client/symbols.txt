@@ -17321,6 +17321,7 @@
 0x10263588 data   ??_R2CBloodBar@@8 ??_R2CBloodBar@@8
 0x102635a4 data   ??_R3CBloodBar@@8 ??_R3CBloodBar@@8
 0x102635b4 data   ??_R4CBloodBar@@6BIManagedHudElement@@@ ??_R4CBloodBar@@6BIManagedHudElement@@@
+0x102635c8 data   ??_R4CBossHealthBar@@6BCBasePanel@@@ ??_R4CBossHealthBar@@6BCBasePanel@@@
 0x102635c8 data   ??_R4CBossHealthBar@@6BCManagedHudElement@@@ ??_R4CBossHealthBar@@6BCManagedHudElement@@@
 0x102635dc data   ??_R1A@?0A@A@CBossHealthBar@@8 ??_R1A@?0A@A@CBossHealthBar@@8
 0x102635f4 data   ??_R2CBossHealthBar@@8 ??_R2CBossHealthBar@@8
