@@ -4896,6 +4896,21 @@ template <> int ClientClassInit<DT_ItemGGiovanniInvitationVictor::ignored>(DT_It
 int g_102e08c0 = ClientClassInit((DT_ItemGGiovanniInvitationVictor::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001b790 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001b7c0();
+class CLinkEntity_1001b7a0
+{
+public:
+	CLinkEntity_1001b7a0()
+	{
+		sub_100cde00()->vfunc0("item_g_giovanni_invitation_maria", "C_ItemGGiovanniInvitationMaria", 2424, (void *(*)(void))sub_1001b7c0);
+	}
+};
+CLinkEntity_1001b7a0 g_CLinkEntity_1001b7a0;
+// END FUNCTION
+
 // FUNCTION: 0x1001b910 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4b00;
