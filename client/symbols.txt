@@ -17745,6 +17745,7 @@
 0x10265398 data   ??_R3ClientEffectRegister@SmokeStackMaterials@@8 ??_R3ClientEffectRegister@SmokeStackMaterials@@8
 0x102653a8 data   ??_R4ClientEffectRegister@SmokeStackMaterials@@6B@ ??_R4ClientEffectRegister@SmokeStackMaterials@@6B@
 0x102653bc data   ??_R4C_Sprite@@6BC_BaseEntity@@@ ??_R4C_Sprite@@6BC_BaseEntity@@@
+0x102653bc data   ??_R4C_Sprite@@6BIClientUnknown@@@ ??_R4C_Sprite@@6BIClientUnknown@@@
 0x102653d0 data   ??_R4C_Sprite@@6BIClientRenderable@@@ ??_R4C_Sprite@@6BIClientRenderable@@@
 0x102653e4 data   ??_R4C_Sprite@@6BIClientNetworkable@@@ ??_R4C_Sprite@@6BIClientNetworkable@@@
 0x102653f8 data   ??_R4C_Sprite@@6BIClientCollideable@@@ ??_R4C_Sprite@@6BIClientCollideable@@@
