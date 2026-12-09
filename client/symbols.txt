@@ -17714,6 +17714,7 @@
 0x10265128 data   ??_R3C_DynamicLight@@8 ??_R3C_DynamicLight@@8
 0x10265138 data   ??_R4C_DynamicLight@@6BIClientThinkable@@@ ??_R4C_DynamicLight@@6BIClientThinkable@@@
 0x1026514c data   ??_R4C_EnvParticle@@6BC_BaseEntity@@@ ??_R4C_EnvParticle@@6BC_BaseEntity@@@
+0x1026514c data   ??_R4C_EnvParticle@@6BIClientUnknown@@@ ??_R4C_EnvParticle@@6BIClientUnknown@@@
 0x10265160 data   ??_R4C_EnvParticle@@6BIClientRenderable@@@ ??_R4C_EnvParticle@@6BIClientRenderable@@@
 0x10265174 data   ??_R4C_EnvParticle@@6BIClientNetworkable@@@ ??_R4C_EnvParticle@@6BIClientNetworkable@@@
 0x10265188 data   ??_R4C_EnvParticle@@6BIClientCollideable@@@ ??_R4C_EnvParticle@@6BIClientCollideable@@@
