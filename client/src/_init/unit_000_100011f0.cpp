@@ -8705,6 +8705,11 @@ template <> int ClientClassInit<DT_TEUserTracer::ignored>(DT_TEUserTracer::ignor
 int g_103ec480 = ClientClassInit((DT_TEUserTracer::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10041280 size=0xa
+#include "C_TEWorldDecal.h"
+C_TEWorldDecal g_103ec728;
+// END FUNCTION
+
 // FUNCTION: 0x10041320 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec640;
