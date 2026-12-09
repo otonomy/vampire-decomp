@@ -16117,6 +16117,7 @@
 0x1025d954 data   ??_R3C_ItemGGuyMagazine@@8 ??_R3C_ItemGGuyMagazine@@8
 0x1025d964 data   ??_R4C_ItemGGuyMagazine@@6BIClientThinkable@@@ ??_R4C_ItemGGuyMagazine@@6BIClientThinkable@@@
 0x1025d978 data   ??_R4C_ItemGBrotherhoodFlyer@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGBrotherhoodFlyer@@6BC_BaseCombatWeapon@@@
+0x1025d978 data   ??_R4C_ItemGBrotherhoodFlyer@@6BIClientUnknown@@@ ??_R4C_ItemGBrotherhoodFlyer@@6BIClientUnknown@@@
 0x1025d98c data   ??_R4C_ItemGBrotherhoodFlyer@@6BIClientRenderable@@@ ??_R4C_ItemGBrotherhoodFlyer@@6BIClientRenderable@@@
 0x1025d9a0 data   ??_R4C_ItemGBrotherhoodFlyer@@6BIClientNetworkable@@@ ??_R4C_ItemGBrotherhoodFlyer@@6BIClientNetworkable@@@
 0x1025d9b4 data   ??_R4C_ItemGBrotherhoodFlyer@@6BIClientCollideable@@@ ??_R4C_ItemGBrotherhoodFlyer@@6BIClientCollideable@@@
