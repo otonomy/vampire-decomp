@@ -133597,6 +133597,12 @@ CConnectMsg g_105fab18;
 CConsole g_105fab20;
 // END FUNCTION
 
+// FUNCTION: 0x10165920 size=0x5
+#define PCD_INITIALIZERS
+#include "CDebugOverlayPanel.h"
+CDebugOverlayPanel g_105fab28;
+// END FUNCTION
+
 // FUNCTION: 0x101659b0 size=0x99
 #include "engineclient.h"
 #include "Vector.h"
