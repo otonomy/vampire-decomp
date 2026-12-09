@@ -7713,6 +7713,14 @@ ClientClassReg g_102eb568("CSteamJet", (void *)sub_10030cb0, 0, &g_102eb550);
 C_TEMetalSparks g_102eb580;
 // END FUNCTION
 
+// FUNCTION: 0x10032300 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10032350();
+extern RecvTable g_102eb614;
+ClientClassReg g_102eb5e0("CTEMetalSparks", 0, (void *)sub_10032350, &g_102eb614);
+// END FUNCTION
+
 // FUNCTION: 0x10032560 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eb62c;
