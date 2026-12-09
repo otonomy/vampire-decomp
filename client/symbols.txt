@@ -16351,6 +16351,7 @@
 0x1025ec6c data   ??_R3C_ItemGGarysTape@@8 ??_R3C_ItemGGarysTape@@8
 0x1025ec7c data   ??_R4C_ItemGGarysTape@@6BIClientThinkable@@@ ??_R4C_ItemGGarysTape@@6BIClientThinkable@@@
 0x1025ec90 data   ??_R4C_ItemGBertramsCD@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGBertramsCD@@6BC_BaseCombatWeapon@@@
+0x1025ec90 data   ??_R4C_ItemGBertramsCD@@6BIClientUnknown@@@ ??_R4C_ItemGBertramsCD@@6BIClientUnknown@@@
 0x1025eca4 data   ??_R4C_ItemGBertramsCD@@6BIClientRenderable@@@ ??_R4C_ItemGBertramsCD@@6BIClientRenderable@@@
 0x1025ecb8 data   ??_R4C_ItemGBertramsCD@@6BIClientNetworkable@@@ ??_R4C_ItemGBertramsCD@@6BIClientNetworkable@@@
 0x1025eccc data   ??_R4C_ItemGBertramsCD@@6BIClientCollideable@@@ ??_R4C_ItemGBertramsCD@@6BIClientCollideable@@@
