@@ -8462,6 +8462,14 @@ int g_103eafb4 = ClientClassInit((DT_TEPlayerDecal::ignored *)0);
 C_TEShowLine g_103eb1ec;
 // END FUNCTION
 
+// FUNCTION: 0x1003ec60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1003ecb0();
+extern RecvTable g_103eb13c;
+ClientClassReg g_103eb120("CTEShowLine", 0, (void *)sub_1003ecb0, &g_103eb13c);
+// END FUNCTION
+
 // FUNCTION: 0x1003ecc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eb13c;
