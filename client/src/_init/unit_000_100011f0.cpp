@@ -8096,6 +8096,11 @@ template <> int ClientClassInit<DT_TEDecal::ignored>(DT_TEDecal::ignored *);
 int g_102ed450 = ClientClassInit((DT_TEDecal::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100362a0 size=0xa
+#include "C_TEDynamicLight.h"
+C_TEDynamicLight g_102ed468;
+// END FUNCTION
+
 // FUNCTION: 0x10036340 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ed6c4;
