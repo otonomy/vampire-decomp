@@ -24218,6 +24218,12 @@ struct CIdxView100445d0 { int *m_pData; int *sub_100445d0(int i); };
 int *CIdxView100445d0::sub_100445d0(int i) { return &m_pData[i]; }
 // END FUNCTION
 
+// FUNCTION: 0x100446a0 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+PrecacheMuzzleFlash::ClientEffectRegister g_103ecd54;
+// END FUNCTION
+
 // FUNCTION: 0x10044730 size=0x140
 #define PCD_LPF_CTOR
 #include "C_RecipientFilter.h"
