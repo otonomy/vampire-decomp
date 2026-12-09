@@ -16840,6 +16840,7 @@
 0x102613ec data   ??_R3CHairballDelegate@C_Hairball@@8 ??_R3CHairballDelegate@C_Hairball@@8
 0x102613fc data   ??_R4CHairballDelegate@C_Hairball@@6B@ ??_R4CHairballDelegate@C_Hairball@@6B@
 0x10261410 data   ??_R4C_Hairball@@6BC_BaseEntity@@@ ??_R4C_Hairball@@6BC_BaseEntity@@@
+0x10261410 data   ??_R4C_Hairball@@6BIClientUnknown@@@ ??_R4C_Hairball@@6BIClientUnknown@@@
 0x10261424 data   ??_R4C_Hairball@@6BIClientRenderable@@@ ??_R4C_Hairball@@6BIClientRenderable@@@
 0x10261438 data   ??_R4C_Hairball@@6BIClientNetworkable@@@ ??_R4C_Hairball@@6BIClientNetworkable@@@
 0x1026144c data   ??_R4C_Hairball@@6BIClientCollideable@@@ ??_R4C_Hairball@@6BIClientCollideable@@@
