@@ -55681,6 +55681,12 @@ void UtlMem::sub_1009cf00(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1009d030 size=0xa
+#define PCD_INITIALIZERS
+#include "CPredictableList.h"
+static CPredictableList g_1049e33c;
+// END FUNCTION
+
 // FUNCTION: 0x1009d0e0 size=0x177
 #include "CPredictableList.h"
 #include "CUtlVector4.h"
