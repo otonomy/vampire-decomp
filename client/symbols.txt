@@ -15991,6 +15991,7 @@
 0x1025cf0c data   ??_R3C_ItemGDriversLicenseGimble@@8 ??_R3C_ItemGDriversLicenseGimble@@8
 0x1025cf1c data   ??_R4C_ItemGDriversLicenseGimble@@6BIClientThinkable@@@ ??_R4C_ItemGDriversLicenseGimble@@6BIClientThinkable@@@
 0x1025cf30 data   ??_R4C_ItemGWerewolfBlood@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGWerewolfBlood@@6BC_BaseCombatWeapon@@@
+0x1025cf30 data   ??_R4C_ItemGWerewolfBlood@@6BIClientUnknown@@@ ??_R4C_ItemGWerewolfBlood@@6BIClientUnknown@@@
 0x1025cf44 data   ??_R4C_ItemGWerewolfBlood@@6BIClientRenderable@@@ ??_R4C_ItemGWerewolfBlood@@6BIClientRenderable@@@
 0x1025cf58 data   ??_R4C_ItemGWerewolfBlood@@6BIClientNetworkable@@@ ??_R4C_ItemGWerewolfBlood@@6BIClientNetworkable@@@
 0x1025cf6c data   ??_R4C_ItemGWerewolfBlood@@6BIClientCollideable@@@ ??_R4C_ItemGWerewolfBlood@@6BIClientCollideable@@@
