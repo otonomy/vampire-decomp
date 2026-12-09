@@ -64201,6 +64201,12 @@ void SunNet::sub_100c4f60(int updateType)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100c5090 size=0xa
+#define PCD_INITIALIZERS
+#include "C_TempEntsSystem.h"
+static C_TempEntsSystem g_104a4f18;
+// END FUNCTION
+
 // FUNCTION: 0x100c6440 size=0x133
 #include "engineclient.h"
 #include "CClientEntityList.h"
