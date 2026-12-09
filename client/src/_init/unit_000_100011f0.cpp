@@ -3216,6 +3216,21 @@ template <> int ClientClassInit<DT_OccultDodge::ignored>(DT_OccultDodge::ignored
 int g_102e6dfc = ClientClassInit((DT_OccultDodge::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10013f90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10013fc0();
+class CLinkEntity_10013fa0
+{
+public:
+	CLinkEntity_10013fa0()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_thaum_damage", "C_OccultThaumDamage", 2424, (void *(*)(void))sub_10013fc0);
+	}
+};
+CLinkEntity_10013fa0 g_CLinkEntity_10013fa0;
+// END FUNCTION
+
 // FUNCTION: 0x10014110 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4600;
