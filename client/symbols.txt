@@ -17571,6 +17571,7 @@
 0x10264644 data   ??_R3C_BaseParticleEntity@@8 ??_R3C_BaseParticleEntity@@8
 0x10264654 data   ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@ ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@
 0x10264668 data   ??_R4C_BaseViewModel@@6BC_BaseAnimating@@@ ??_R4C_BaseViewModel@@6BC_BaseAnimating@@@
+0x10264668 data   ??_R4C_BaseViewModel@@6BIClientUnknown@@@ ??_R4C_BaseViewModel@@6BIClientUnknown@@@
 0x1026467c data   ??_R4C_BaseViewModel@@6BIClientRenderable@@@ ??_R4C_BaseViewModel@@6BIClientRenderable@@@
 0x10264690 data   ??_R4C_BaseViewModel@@6BIClientNetworkable@@@ ??_R4C_BaseViewModel@@6BIClientNetworkable@@@
 0x102646a4 data   ??_R4C_BaseViewModel@@6BIClientCollideable@@@ ??_R4C_BaseViewModel@@6BIClientCollideable@@@
