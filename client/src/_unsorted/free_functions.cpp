@@ -105870,6 +105870,22 @@ void CNamedListY_10140f60::sub_10140f60(const char *name)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10141170 size=0xa
+struct C10143180 { void *sub_10143180(); };
+struct C101431a0 { void sub_101431a0(); };
+struct C101437b0 { void *sub_101437b0(); };
+struct C101437d0 { void sub_101437d0(); };
+struct T_105e77e4 { T_105e77e4() { ((C10143180 *)this)->sub_10143180(); } ~T_105e77e4() { ((C101431a0 *)this)->sub_101431a0(); } char m_data[0x14]; };
+struct T_105e77f8 { T_105e77f8() { ((C101437b0 *)this)->sub_101437b0(); } ~T_105e77f8() { ((C101437d0 *)this)->sub_101437d0(); } char m_data[0x14]; };
+struct SM_105e77e4
+{
+	static T_105e77e4 g_105e77e4;
+	static T_105e77f8 g_105e77f8;
+};
+T_105e77e4 SM_105e77e4::g_105e77e4;
+T_105e77f8 SM_105e77e4::g_105e77f8;
+// END FUNCTION
+
 // FUNCTION: 0x10141210 size=0x27
 namespace lifted {
 struct C10142340 { int sub_10142340(int); };
