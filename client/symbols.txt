@@ -14808,6 +14808,7 @@
 0x10256e8c data   ??_R3C_Corpse@@8 ??_R3C_Corpse@@8
 0x10256e9c data   ??_R4C_Corpse@@6BIClientThinkable@@@ ??_R4C_Corpse@@6BIClientThinkable@@@
 0x10256eb0 data   ??_R4C_ItemPhysicsHand@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemPhysicsHand@@6BC_BaseCombatWeapon@@@
+0x10256eb0 data   ??_R4C_ItemPhysicsHand@@6BIClientUnknown@@@ ??_R4C_ItemPhysicsHand@@6BIClientUnknown@@@
 0x10256ec4 data   ??_R4C_ItemPhysicsHand@@6BIClientRenderable@@@ ??_R4C_ItemPhysicsHand@@6BIClientRenderable@@@
 0x10256ed8 data   ??_R4C_ItemPhysicsHand@@6BIClientNetworkable@@@ ??_R4C_ItemPhysicsHand@@6BIClientNetworkable@@@
 0x10256eec data   ??_R4C_ItemPhysicsHand@@6BIClientCollideable@@@ ??_R4C_ItemPhysicsHand@@6BIClientCollideable@@@
