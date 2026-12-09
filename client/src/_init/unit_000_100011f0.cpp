@@ -7826,6 +7826,11 @@ template <> int ClientClassInit<DT_TEBeamLaser::ignored>(DT_TEBeamLaser::ignored
 int g_102ebef8 = ClientClassInit((DT_TEBeamLaser::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10033630 size=0xa
+#include "C_TEBeamPoints.h"
+C_TEBeamPoints g_102ebf10;
+// END FUNCTION
+
 // FUNCTION: 0x100336d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ebf74;
