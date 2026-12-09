@@ -122126,6 +122126,16 @@ void *sub_10154720(int n)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10154740 size=0x5
+namespace lifted {
+int sub_101d1727();
+}
+int sub_10154740()
+{
+    return lifted::sub_101d1727();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10154750 size=0x8
 namespace lifted {
 struct C10153c10 { int sub_10153c10(); };
