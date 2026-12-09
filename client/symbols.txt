@@ -16441,6 +16441,7 @@
 0x1025f3c4 data   ??_R3C_ItemKOceanHouseSewerKey@@8 ??_R3C_ItemKOceanHouseSewerKey@@8
 0x1025f3d4 data   ??_R4C_ItemKOceanHouseSewerKey@@6BIClientThinkable@@@ ??_R4C_ItemKOceanHouseSewerKey@@6BIClientThinkable@@@
 0x1025f3e8 data   ??_R4C_ItemKOceanHouseBasementKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKOceanHouseBasementKey@@6BC_BaseCombatWeapon@@@
+0x1025f3e8 data   ??_R4C_ItemKOceanHouseBasementKey@@6BIClientUnknown@@@ ??_R4C_ItemKOceanHouseBasementKey@@6BIClientUnknown@@@
 0x1025f3fc data   ??_R4C_ItemKOceanHouseBasementKey@@6BIClientRenderable@@@ ??_R4C_ItemKOceanHouseBasementKey@@6BIClientRenderable@@@
 0x1025f410 data   ??_R4C_ItemKOceanHouseBasementKey@@6BIClientNetworkable@@@ ??_R4C_ItemKOceanHouseBasementKey@@6BIClientNetworkable@@@
 0x1025f424 data   ??_R4C_ItemKOceanHouseBasementKey@@6BIClientCollideable@@@ ??_R4C_ItemKOceanHouseBasementKey@@6BIClientCollideable@@@
