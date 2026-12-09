@@ -16912,6 +16912,7 @@
 0x10261964 data   ??_R3C_TEBeamEntPoint@@8 ??_R3C_TEBeamEntPoint@@8
 0x10261974 data   ??_R4C_TEBeamEntPoint@@6BIClientNetworkable@@@ ??_R4C_TEBeamEntPoint@@6BIClientNetworkable@@@
 0x10261988 data   ??_R4C_TEBeamEnts@@6BC_TEBaseBeam@@@ ??_R4C_TEBeamEnts@@6BC_TEBaseBeam@@@
+0x10261988 data   ??_R4C_TEBeamEnts@@6BIClientUnknown@@@ ??_R4C_TEBeamEnts@@6BIClientUnknown@@@
 0x1026199c data   ??_R1A@?0A@A@C_TEBeamEnts@@8 ??_R1A@?0A@A@C_TEBeamEnts@@8
 0x102619b4 data   ??_R2C_TEBeamEnts@@8 ??_R2C_TEBeamEnts@@8
 0x102619d0 data   ??_R3C_TEBeamEnts@@8 ??_R3C_TEBeamEnts@@8
