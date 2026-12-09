@@ -8317,6 +8317,7 @@
 0x10134030 func   ?sub_10134030@@YAHPAPAD0@Z sub_10134030
 0x10134060 func   ?sub_10134060@@YGXPAUCUnknown101bc540Rec@@@Z sub_10134060
 0x101340a0 func   ?sub_101340a0@CSoundList101340a0@@QAEXPAUSoundV_10133a20@@@Z CSoundList101340a0::sub_101340a0
+0x10134110 func   ?SystemShutdown@CSoundControllerImp@@UAEXXZ CSoundControllerImp::SystemShutdown
 0x10134110 func   ?sub_10134110@VSelf@@QAEXPAUVCmd@@MM@Z VSelf::sub_10134110
 0x10134200 func   ?sub_10134200@CUnknown101bc750@@QAEXH@Z CUnknown101bc750::sub_10134200
 0x10134280 func   ?vfunc3@CSoundControllerImp@@UAEXPAXMHMM@Z CSoundControllerImp::vfunc3
