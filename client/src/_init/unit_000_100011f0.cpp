@@ -906,6 +906,21 @@ template <> int ClientClassInit<DT_WeaponMelee_TireIron::ignored>(DT_WeaponMelee
 int g_102e0768 = ClientClassInit((DT_WeaponMelee_TireIron::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10009a90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10009ac0();
+class CLinkEntity_10009aa0
+{
+public:
+	CLinkEntity_10009aa0()
+	{
+		sub_100cde00()->vfunc0("item_w_baton", "C_WeaponMelee_Baton", 2424, (void *(*)(void))sub_10009ac0);
+	}
+};
+CLinkEntity_10009aa0 g_CLinkEntity_10009aa0;
+// END FUNCTION
+
 // FUNCTION: 0x10009c10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e74ec;
