@@ -2,6 +2,8 @@
 // declared: its bases; nothing else yet (each class deriving from it lays out its slots as its own)
 #pragma once
 
-class IPhysicsGameTrace
+class __declspec(novtable) IPhysicsGameTrace	// the game has no vtable of its own for it
 {
+public:
+	virtual void vfunc0(int, int, int) = 0;	// slot 0
 };

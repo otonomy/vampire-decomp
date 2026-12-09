@@ -297,15 +297,17 @@ CPhysObjectIface *sub_10120230(void *pWorld, WorldCollide *pWorldCollide, const 
 // END FUNCTION
 
 // FUNCTION: 0x10120530 size=0x3
-// TARGET: sub_10120530
-void __stdcall sub_10120530(int, int, int)
+#include "CPhysicsGameTrace.h"
+// TARGET: CPhysicsGameTrace::vfunc0
+void CPhysicsGameTrace::vfunc0(int, int, int)
 {
 }
 // END FUNCTION
 
 // FUNCTION: 0x10120540 size=0x3
-// TARGET: sub_10120540
-void __stdcall sub_10120540(int, int, int)
+#include "CPhysicsGameTrace.h"
+// TARGET: CPhysicsGameTrace::vfunc1
+void CPhysicsGameTrace::vfunc1(int, int, int)
 {
 }
 // END FUNCTION

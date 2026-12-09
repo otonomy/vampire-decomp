@@ -7,9 +7,9 @@
 namespace lifted {
 struct C100cadf0 { int sub_100cadf0(int, int); };
 }
-int CCamoTextureRegen::vfunc0(int a0, int a1, int a2)
+void CCamoTextureRegen::vfunc0(int a0, int a1, int a2)
 {
-    return ((lifted::C100cadf0 *)(*(int *)((char *)this + 4)))->sub_100cadf0(a0, a1);
+    ((lifted::C100cadf0 *)(*(int *)((char *)this + 4)))->sub_100cadf0(a0, a1);
 }
 // END FUNCTION
 

@@ -6,5 +6,7 @@
 class CPhysicsGameTrace : public IPhysicsGameTrace
 {
 public:
+	virtual void vfunc0(int, int, int);
+	virtual void vfunc1(int, int, int);
 	virtual bool vfunc2(int);
 };
