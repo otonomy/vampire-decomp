@@ -42,7 +42,7 @@ extern CV_36 g_103edd98;
 extern ET_36 *g_104a582c;
 extern void sub_101659b0(const float *start, const float *end, int r, int g, int b, int noDepth, float duration);
 // TARGET: CRagdollExplosionEnumerator::vfunc0
-int CRagdollExplosionEnumerator::vfunc0(void *pHandleEntity)
+int CRagdollExplosionEnumerator::vfunc0(IHandleEntity *pHandleEntity)
 {
 	if (!pHandleEntity)
 		return 0;

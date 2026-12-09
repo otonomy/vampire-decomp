@@ -194,8 +194,9 @@ int CMoveHelperClient::vfunc22(const Vector &pt)
 
 
 
-int CWaterEnum::vfunc0(IClientEntity *pEntity)
+int CWaterEnum::vfunc0(IHandleEntity *pHandleEntity)
 {
+	IClientEntity *pEntity = (IClientEntity *)pHandleEntity;
 	int *pEntIndex = m_pEntIndex;
 	if (pEntity && (pEntity->Collideable_vfunc7() & 0x20))
 	{

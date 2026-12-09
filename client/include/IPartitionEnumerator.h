@@ -2,6 +2,10 @@
 // declared: its bases; nothing else yet (each class deriving from it lays out its slots as its own)
 #pragma once
 
-class IPartitionEnumerator
+class IHandleEntity;
+
+class __declspec(novtable) IPartitionEnumerator	// the game has no vtable of its own for it
 {
+public:
+	virtual int vfunc0(IHandleEntity *pHandleEntity) = 0;	// EnumElement (slot 0)
 };
