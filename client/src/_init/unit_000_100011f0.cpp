@@ -12638,6 +12638,18 @@ struct N_105fb768	// numbers set by an inline constructor
 N_105fb768 g_105fb768;
 // END FUNCTION
 
+// FUNCTION: 0x101845b0 size=0x5
+struct N_105fb764	// numbers set by an inline constructor
+{
+	unsigned char m_0;
+	unsigned char m_1;
+	unsigned char m_2;
+	unsigned char m_3;
+	N_105fb764() { m_0 = 0xff; m_1 = 0xff; m_2 = 0xff; m_3 = 0xff; }
+};
+N_105fb764 g_105fb764;
+// END FUNCTION
+
 // FUNCTION: 0x10184640 size=0x5
 int sub_10184660(void);
 struct C100f2720 { void * sub_100f2720(int (*)(void)); };
