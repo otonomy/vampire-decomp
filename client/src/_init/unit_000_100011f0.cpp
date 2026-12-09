@@ -8279,6 +8279,11 @@ template <> int ClientClassInit<DT_TEGlowSprite::ignored>(DT_TEGlowSprite::ignor
 int g_102ee31c = ClientClassInit((DT_TEGlowSprite::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10039710 size=0xa
+#include "C_TEGunshotDecal.h"
+C_TEGunshotDecal g_102ee518;
+// END FUNCTION
+
 // FUNCTION: 0x100397b0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ee60c;
