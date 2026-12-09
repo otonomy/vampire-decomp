@@ -3861,6 +3861,14 @@ public:
 CLinkEntity_10016ca0 g_CLinkEntity_10016ca0;
 // END FUNCTION
 
+// FUNCTION: 0x10016d60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10016db0();
+extern RecvTable g_102e02a0;
+ClientClassReg g_102e5e94("CItemGDrugsMorphineBottle", (void *)sub_10016db0, 0, &g_102e02a0);
+// END FUNCTION
+
 // FUNCTION: 0x10016e10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e02a0;
