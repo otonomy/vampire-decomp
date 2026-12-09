@@ -17221,6 +17221,7 @@
 0x10262e30 data   ??_R3C_TEWorldDecal@@8 ??_R3C_TEWorldDecal@@8
 0x10262e40 data   ??_R4C_TEWorldDecal@@6BIClientNetworkable@@@ ??_R4C_TEWorldDecal@@6BIClientNetworkable@@@
 0x10262e54 data   ??_R4C_TestTraceline@@6BC_BaseEntity@@@ ??_R4C_TestTraceline@@6BC_BaseEntity@@@
+0x10262e54 data   ??_R4C_TestTraceline@@6BIClientUnknown@@@ ??_R4C_TestTraceline@@6BIClientUnknown@@@
 0x10262e68 data   ??_R4C_TestTraceline@@6BIClientRenderable@@@ ??_R4C_TestTraceline@@6BIClientRenderable@@@
 0x10262e7c data   ??_R4C_TestTraceline@@6BIClientNetworkable@@@ ??_R4C_TestTraceline@@6BIClientNetworkable@@@
 0x10262e90 data   ??_R4C_TestTraceline@@6BIClientCollideable@@@ ??_R4C_TestTraceline@@6BIClientCollideable@@@
