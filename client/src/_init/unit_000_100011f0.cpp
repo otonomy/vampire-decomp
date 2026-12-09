@@ -11444,6 +11444,17 @@ ConVar g_104e0a90("cl_phys_timescale", "1", 0, "Sets the scale of time for clien
 ConVar g_104e0a30("cl_ragdoll_collide", "0", 0);
 // END FUNCTION
 
+// FUNCTION: 0x1011adc0 size=0xa
+struct C1010e290 { void * sub_1010e290(unsigned int, unsigned int, unsigned int); };
+struct C1010e2d0 { void sub_1010e2d0(); };
+struct G_104e0b74	// constructed by 0x1010e290, destroyed by 0x1010e2d0
+{
+	G_104e0b74() { ((C1010e290 *)this)->sub_1010e290(20, 512, 0); }
+	~G_104e0b74() { ((C1010e2d0 *)this)->sub_1010e2d0(); }
+};
+G_104e0b74 g_104e0b74;
+// END FUNCTION
+
 // FUNCTION: 0x1011fed0 size=0x5
 #include "CSolidSetDefaults.h"
 CSolidSetDefaults g_104e0c30;
