@@ -201,6 +201,14 @@ template <> int ClientClassInit<DT_PlasmaBeamNode::ignored>(DT_PlasmaBeamNode::i
 int g_102df164 = ClientClassInit((DT_PlasmaBeamNode::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10005ec0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10005f10();
+extern RecvTable g_102df2a8;
+ClientClassReg g_102df184("CPointCamera", (void *)sub_10005f10, 0, &g_102df2a8);
+// END FUNCTION
+
 // FUNCTION: 0x10005f50 size=0xa
 #include "RecvTable.h"
 RecvTable g_102df2a8;
