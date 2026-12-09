@@ -17057,6 +17057,7 @@
 0x10262370 data   ??_R3C_TEShatterSurface@@8 ??_R3C_TEShatterSurface@@8
 0x10262380 data   ??_R4C_TEShatterSurface@@6BIClientNetworkable@@@ ??_R4C_TEShatterSurface@@6BIClientNetworkable@@@
 0x10262394 data   ??_R4C_TEGlowSprite@@6BC_BaseTempEntity@@@ ??_R4C_TEGlowSprite@@6BC_BaseTempEntity@@@
+0x10262394 data   ??_R4C_TEGlowSprite@@6BIClientUnknown@@@ ??_R4C_TEGlowSprite@@6BIClientUnknown@@@
 0x102623a8 data   ??_R1A@?0A@A@C_TEGlowSprite@@8 ??_R1A@?0A@A@C_TEGlowSprite@@8
 0x102623c0 data   ??_R2C_TEGlowSprite@@8 ??_R2C_TEGlowSprite@@8
 0x102623d8 data   ??_R3C_TEGlowSprite@@8 ??_R3C_TEGlowSprite@@8
