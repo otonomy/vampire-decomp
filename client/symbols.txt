@@ -16324,6 +16324,7 @@
 0x1025ea38 data   ??_R3C_ItemGGarysCD@@8 ??_R3C_ItemGGarysCD@@8
 0x1025ea48 data   ??_R4C_ItemGGarysCD@@6BIClientThinkable@@@ ??_R4C_ItemGGarysCD@@6BIClientThinkable@@@
 0x1025ea5c data   ??_R4C_ItemGGarysFilm@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGGarysFilm@@6BC_BaseCombatWeapon@@@
+0x1025ea5c data   ??_R4C_ItemGGarysFilm@@6BIClientUnknown@@@ ??_R4C_ItemGGarysFilm@@6BIClientUnknown@@@
 0x1025ea70 data   ??_R4C_ItemGGarysFilm@@6BIClientRenderable@@@ ??_R4C_ItemGGarysFilm@@6BIClientRenderable@@@
 0x1025ea84 data   ??_R4C_ItemGGarysFilm@@6BIClientNetworkable@@@ ??_R4C_ItemGGarysFilm@@6BIClientNetworkable@@@
 0x1025ea98 data   ??_R4C_ItemGGarysFilm@@6BIClientCollideable@@@ ??_R4C_ItemGGarysFilm@@6BIClientCollideable@@@
