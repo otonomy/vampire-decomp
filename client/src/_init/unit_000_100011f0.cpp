@@ -5946,6 +5946,21 @@ template <> int ClientClassInit<DT_ItemGRingSerialKiller1::ignored>(DT_ItemGRing
 int g_102e6770 = ClientClassInit((DT_ItemGRingSerialKiller1::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10020290 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100202c0();
+class CLinkEntity_100202a0
+{
+public:
+	CLinkEntity_100202a0()
+	{
+		sub_100cde00()->vfunc0("item_g_ring_serial_killer_2", "C_ItemGRingSerialKiller2", 2424, (void *(*)(void))sub_100202c0);
+	}
+};
+CLinkEntity_100202a0 g_CLinkEntity_100202a0;
+// END FUNCTION
+
 // FUNCTION: 0x10020410 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e67a4;
