@@ -17363,6 +17363,7 @@
 0x10263810 data   ??_R2CHealthAnkh@@8 ??_R2CHealthAnkh@@8
 0x1026382c data   ??_R3CHealthAnkh@@8 ??_R3CHealthAnkh@@8
 0x1026383c data   ??_R4CHealthAnkh@@6BIManagedHudElement@@@ ??_R4CHealthAnkh@@6BIManagedHudElement@@@
+0x10263850 data   ??_R4CHudAreaIcon@@6BCBasePanel@@@ ??_R4CHudAreaIcon@@6BCBasePanel@@@
 0x10263850 data   ??_R4CHudAreaIcon@@6BCManagedHudElement@@@ ??_R4CHudAreaIcon@@6BCManagedHudElement@@@
 0x10263864 data   ??_R1A@?0A@A@CHudAreaIcon@@8 ??_R1A@?0A@A@CHudAreaIcon@@8
 0x1026387c data   ??_R2CHudAreaIcon@@8 ??_R2CHudAreaIcon@@8
