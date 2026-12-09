@@ -9787,6 +9787,7 @@
 0x101646d0 func   ?sub_101646d0@BitmapImage@@QAEXHHHHMM@Z BitmapImage::sub_101646d0
 0x10164900 func   ?sub_10164900@BitmapView@@QAEXPAUSrcImage@@HH@Z BitmapView::sub_10164900
 0x10164960 func   ?vfunc0@BitmapImage@@UAEHXZ BitmapImage::vfunc0
+0x10164960 func   ?vfunc0@BitmapImage@@UAEXXZ BitmapImage::vfunc0
 0x10164980 func   ?sub_10164980@CUnknown10164980@@QAEHH@Z CUnknown10164980::sub_10164980
 0x10164990 func   ?vfunc8@BitmapImage@@UAEHH@Z BitmapImage::vfunc8
 0x101649a0 func   ?sub_101649a0@Img_101649a0@@QAEXPAH000@Z Img_101649a0::sub_101649a0
