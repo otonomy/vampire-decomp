@@ -114747,6 +114747,12 @@ bool CUnknown101e44c0::sub_1014aba0(char *buf, const char *fmt, unsigned int mas
 }
 // END FUNCTION
 
+// FUNCTION: 0x1014ac60 size=0xa
+#define PCD_INITIALIZERS
+#include "CVFeatList_t.h"
+static CVFeatList_t g_105e8120;
+// END FUNCTION
+
 // FUNCTION: 0x1014ada0 size=0x2c
 struct CUnknown1014ada0 { void * sub_1014ada0(int); };
 void * CUnknown1014ada0::sub_1014ada0(int a0)
