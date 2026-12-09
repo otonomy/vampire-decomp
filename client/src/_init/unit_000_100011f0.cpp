@@ -11397,6 +11397,14 @@ int sub_101454a0(void);
 int g_105e7928 = ((int (*)(int))sub_101454a0)(0);
 // END FUNCTION
 
+// FUNCTION: 0x10146310 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10146360();
+extern RecvTable g_105e80b8;
+ClientClassReg g_105e809c("CDisciplineProjectile", (void *)sub_10146360, 0, &g_105e80b8);
+// END FUNCTION
+
 // FUNCTION: 0x101463a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_105e80b8;
