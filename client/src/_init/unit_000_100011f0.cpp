@@ -6891,6 +6891,21 @@ template <> int ClientClassInit<DT_ItemKMalkavianRefrigeratorKey::ignored>(DT_It
 int g_102e012c = ClientClassInit((DT_ItemKMalkavianRefrigeratorKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10024610 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10024640();
+class CLinkEntity_10024620
+{
+public:
+	CLinkEntity_10024620()
+	{
+		sub_100cde00()->vfunc0("item_k_tutorial_chopshop_stairs_key", "C_ItemKTutorialChopshopStairsKey", 2424, (void *(*)(void))sub_10024640);
+	}
+};
+CLinkEntity_10024620 g_CLinkEntity_10024620;
+// END FUNCTION
+
 // FUNCTION: 0x10024790 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e475c;
