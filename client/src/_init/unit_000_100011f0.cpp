@@ -7976,6 +7976,14 @@ int g_102eca30 = ClientClassInit((DT_TEBloodStream::ignored *)0);
 C_TEBreakModel g_102ecc68;
 // END FUNCTION
 
+// FUNCTION: 0x10035010 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10035060();
+extern RecvTable g_102eccb8;
+ClientClassReg g_102ecc50("CTEBreakModel", 0, (void *)sub_10035060, &g_102eccb8);
+// END FUNCTION
+
 // FUNCTION: 0x10035070 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eccb8;
