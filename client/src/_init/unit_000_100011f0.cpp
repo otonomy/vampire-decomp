@@ -7721,6 +7721,14 @@ extern RecvTable g_102eb614;
 ClientClassReg g_102eb5e0("CTEMetalSparks", 0, (void *)sub_10032350, &g_102eb614);
 // END FUNCTION
 
+// FUNCTION: 0x10032500 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10032550();
+extern RecvTable g_102eb62c;
+ClientClassReg g_102eb5f8("CTEArmorRicochet", 0, (void *)sub_10032550, &g_102eb62c);
+// END FUNCTION
+
 // FUNCTION: 0x10032560 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eb62c;
