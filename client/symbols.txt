@@ -5574,6 +5574,7 @@
 0x100c84c0 func   ??0CTextConsoleRegenerator@@QAE@PAVC_BaseTerminal@@@Z CTextConsoleRegenerator::CTextConsoleRegenerator
 0x100c84c0 func   ?sub_100c84c0@CUnknown100c84c0@@QAEPAXH@Z CUnknown100c84c0::sub_100c84c0
 0x100c84e0 func   ?sub_100c84e0@@YIXPAUV_100c84e0@@HHHH@Z sub_100c84e0
+0x100c84e0 func   ?vfunc0@CTextConsoleRegenerator@@UAEXHHH@Z CTextConsoleRegenerator::vfunc0
 0x100c84f0 func   ?vfunc1@CTextConsoleRegenerator@@UAEXXZ CTextConsoleRegenerator::vfunc1
 0x100c8500 func   ?sub_100c8500@CUnknown100c8500@@QAEPAXXZ CUnknown100c8500::sub_100c8500
 0x100c8520 func   ?vfunc2@CTextConsoleProxy@@UAEXXZ CTextConsoleProxy::vfunc2
