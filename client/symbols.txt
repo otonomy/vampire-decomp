@@ -17029,6 +17029,7 @@
 0x10262184 data   ??_R3CExplosionOverlay@@8 ??_R3CExplosionOverlay@@8
 0x10262194 data   ??_R4CExplosionOverlay@@6B@ ??_R4CExplosionOverlay@@6B@
 0x102621a8 data   ??_R4C_TEFizz@@6BC_BaseTempEntity@@@ ??_R4C_TEFizz@@6BC_BaseTempEntity@@@
+0x102621a8 data   ??_R4C_TEFizz@@6BIClientUnknown@@@ ??_R4C_TEFizz@@6BIClientUnknown@@@
 0x102621bc data   ??_R1A@?0A@A@C_TEFizz@@8 ??_R1A@?0A@A@C_TEFizz@@8
 0x102621d4 data   ??_R2C_TEFizz@@8 ??_R2C_TEFizz@@8
 0x102621ec data   ??_R3C_TEFizz@@8 ??_R3C_TEFizz@@8
