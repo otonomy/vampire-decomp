@@ -15027,6 +15027,7 @@
 0x10258060 data   ??_R3C_WeaponMelee_Katana@@8 ??_R3C_WeaponMelee_Katana@@8
 0x10258070 data   ??_R4C_WeaponMelee_Katana@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_Katana@@6BIClientThinkable@@@
 0x10258084 data   ??_R4C_WeaponMelee_Knife@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Knife@@6BC_BaseCombatWeapon@@@
+0x10258084 data   ??_R4C_WeaponMelee_Knife@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Knife@@6BIClientUnknown@@@
 0x10258098 data   ??_R4C_WeaponMelee_Knife@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Knife@@6BIClientRenderable@@@
 0x102580ac data   ??_R4C_WeaponMelee_Knife@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Knife@@6BIClientNetworkable@@@
 0x102580c0 data   ??_R4C_WeaponMelee_Knife@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Knife@@6BIClientCollideable@@@
