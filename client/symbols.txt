@@ -16930,6 +16930,7 @@
 0x10261aa8 data   ??_R3C_TEBeamPoints@@8 ??_R3C_TEBeamPoints@@8
 0x10261ab8 data   ??_R4C_TEBeamPoints@@6BIClientNetworkable@@@ ??_R4C_TEBeamPoints@@6BIClientNetworkable@@@
 0x10261acc data   ??_R4C_TEBeamRing@@6BC_TEBaseBeam@@@ ??_R4C_TEBeamRing@@6BC_TEBaseBeam@@@
+0x10261acc data   ??_R4C_TEBeamRing@@6BIClientUnknown@@@ ??_R4C_TEBeamRing@@6BIClientUnknown@@@
 0x10261ae0 data   ??_R1A@?0A@A@C_TEBeamRing@@8 ??_R1A@?0A@A@C_TEBeamRing@@8
 0x10261af8 data   ??_R2C_TEBeamRing@@8 ??_R2C_TEBeamRing@@8
 0x10261b14 data   ??_R3C_TEBeamRing@@8 ??_R3C_TEBeamRing@@8
