@@ -5106,6 +5106,21 @@ template <> int ClientClassInit<DT_ItemGBadluckTalisman::ignored>(DT_ItemGBadluc
 int g_102e7624 = ClientClassInit((DT_ItemGBadluckTalisman::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001c690 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001c6c0();
+class CLinkEntity_1001c6a0
+{
+public:
+	CLinkEntity_1001c6a0()
+	{
+		sub_100cde00()->vfunc0("item_g_warrens4_passkey", "C_ItemGWarrens4Passkey", 2424, (void *(*)(void))sub_1001c6c0);
+	}
+};
+CLinkEntity_1001c6a0 g_CLinkEntity_1001c6a0;
+// END FUNCTION
+
 // FUNCTION: 0x1001c810 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5f58;
