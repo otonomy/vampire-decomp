@@ -6836,6 +6836,14 @@ public:
 CLinkEntity_10024120 g_CLinkEntity_10024120;
 // END FUNCTION
 
+// FUNCTION: 0x100241e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10024230();
+extern RecvTable g_102e2fc4;
+ClientClassReg g_102e5ec8("CItemKTatooParlorKey", (void *)sub_10024230, 0, &g_102e2fc4);
+// END FUNCTION
+
 // FUNCTION: 0x10024290 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e2fc4;
