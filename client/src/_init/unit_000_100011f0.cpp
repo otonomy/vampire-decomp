@@ -9351,6 +9351,16 @@ extern RecvTable g_10498f90;
 ClientClassReg g_10498fa4("CBaseAnimating", (void *)sub_1008ee40, 0, &g_10498f90);
 // END FUNCTION
 
+// FUNCTION: 0x10092380 size=0x5
+struct N_1049c48c	// numbers set by an inline constructor
+{
+	unsigned char m_0;
+	unsigned char m_1;
+	N_1049c48c() { m_0 = 0x0; m_1 = 0x0; }
+};
+N_1049c48c g_1049c48c;
+// END FUNCTION
+
 // FUNCTION: 0x10097390 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
