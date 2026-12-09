@@ -15820,6 +15820,7 @@
 0x1025c118 data   ??_R3C_WeaponThrown_Chang_Energy_Ball@@8 ??_R3C_WeaponThrown_Chang_Energy_Ball@@8
 0x1025c128 data   ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientThinkable@@@ ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientThinkable@@@
 0x1025c13c data   ??_R4C_WeaponThrown_Chang_Ghost@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponThrown_Chang_Ghost@@6BC_BaseCombatWeapon@@@
+0x1025c13c data   ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientUnknown@@@ ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientUnknown@@@
 0x1025c150 data   ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientRenderable@@@ ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientRenderable@@@
 0x1025c164 data   ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientNetworkable@@@ ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientNetworkable@@@
 0x1025c178 data   ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientCollideable@@@ ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientCollideable@@@
