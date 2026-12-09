@@ -15117,6 +15117,7 @@
 0x102587b8 data   ??_R3C_WeaponMelee_TzimisceMelee@@8 ??_R3C_WeaponMelee_TzimisceMelee@@8
 0x102587c8 data   ??_R4C_WeaponMelee_TzimisceMelee@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_TzimisceMelee@@6BIClientThinkable@@@
 0x102587dc data   ??_R4C_WeaponMelee_WerewolfAttacks@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_WerewolfAttacks@@6BC_BaseCombatWeapon@@@
+0x102587dc data   ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientUnknown@@@
 0x102587f0 data   ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientRenderable@@@
 0x10258804 data   ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientNetworkable@@@
 0x10258818 data   ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_WerewolfAttacks@@6BIClientCollideable@@@
