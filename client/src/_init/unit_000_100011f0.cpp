@@ -9659,6 +9659,14 @@ template <> int ClientClassInit<DT_HudEntity::ignored>(DT_HudEntity::ignored *);
 int g_104a2e08 = ClientClassInit((DT_HudEntity::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100bc700 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bc750();
+extern RecvTable g_104a304c;
+ClientClassReg g_104a3064("CLightGlow", (void *)sub_100bc750, 0, &g_104a304c);
+// END FUNCTION
+
 // FUNCTION: 0x100bcca0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a3398;
