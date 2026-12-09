@@ -16982,6 +16982,7 @@
 0x10261e34 data   ??_R3C_TEBSPDecal@@8 ??_R3C_TEBSPDecal@@8
 0x10261e44 data   ??_R4C_TEBSPDecal@@6BIClientNetworkable@@@ ??_R4C_TEBSPDecal@@6BIClientNetworkable@@@
 0x10261e58 data   ??_R4C_TEBubbles@@6BC_BaseTempEntity@@@ ??_R4C_TEBubbles@@6BC_BaseTempEntity@@@
+0x10261e58 data   ??_R4C_TEBubbles@@6BIClientUnknown@@@ ??_R4C_TEBubbles@@6BIClientUnknown@@@
 0x10261e6c data   ??_R1A@?0A@A@C_TEBubbles@@8 ??_R1A@?0A@A@C_TEBubbles@@8
 0x10261e84 data   ??_R2C_TEBubbles@@8 ??_R2C_TEBubbles@@8
 0x10261e9c data   ??_R3C_TEBubbles@@8 ??_R3C_TEBubbles@@8
