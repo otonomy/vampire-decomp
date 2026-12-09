@@ -16766,6 +16766,7 @@
 0x10260e34 data   ??_R3C_WeaponMelee_Torch@@8 ??_R3C_WeaponMelee_Torch@@8
 0x10260e44 data   ??_R4C_WeaponMelee_Torch@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_Torch@@6BIClientThinkable@@@
 0x10260e58 data   ??_R4C_WeaponRanged_FlameThrower@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_FlameThrower@@6BC_BaseCombatWeapon@@@
+0x10260e58 data   ??_R4C_WeaponRanged_FlameThrower@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_FlameThrower@@6BIClientUnknown@@@
 0x10260e6c data   ??_R4C_WeaponRanged_FlameThrower@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_FlameThrower@@6BIClientRenderable@@@
 0x10260e80 data   ??_R4C_WeaponRanged_FlameThrower@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_FlameThrower@@6BIClientNetworkable@@@
 0x10260e94 data   ??_R4C_WeaponRanged_FlameThrower@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_FlameThrower@@6BIClientCollideable@@@
