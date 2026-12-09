@@ -65674,6 +65674,21 @@ int sub_100cb300()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cb320 size=0x5
+class IUniformRandomStream;
+class CGaussianRandomStream	// vstdlib random.h
+{
+public:
+	__declspec(dllimport) CGaussianRandomStream(IUniformRandomStream *pUniformStream = 0);
+	__declspec(dllimport) void AttachToStream(IUniformRandomStream *pUniformStream);
+private:
+	IUniformRandomStream *m_pUniformStream;
+	bool m_bHaveValue;
+	float m_flRandomValue;
+};
+CGaussianRandomStream g_104a57a4;
+// END FUNCTION
+
 // FUNCTION: 0x100cb340 size=0xa
 #include "utllinkedlist.h"
 struct LLElem12_104a571c { char m_data[12]; };
