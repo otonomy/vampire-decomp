@@ -5661,6 +5661,7 @@
 0x100cbdc0 func   ?vfunc3@CHLClient@@UAEXXZ CHLClient::vfunc3
 0x100cbdd0 func   ?vfunc4@CHLClient@@UAEXXZ CHLClient::vfunc4
 0x100cbe50 func   ?vfunc23@CHLClient@@UAEHHH@Z CHLClient::vfunc23
+0x100cbe70 func   ?vfunc24@CHLClient@@UAEXXZ CHLClient::vfunc24
 0x100cbe80 func   ?vfunc26@CHLClient@@UAEHXZ CHLClient::vfunc26
 0x100cbe90 func   ?vfunc27@CHLClient@@UAEXHH@Z CHLClient::vfunc27
 0x100cbeb0 func   ?vfunc28@CHLClient@@UAEXH@Z CHLClient::vfunc28
