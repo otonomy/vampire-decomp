@@ -65936,6 +65936,16 @@ void * CUnknown100cd1c0::sub_100cd1c0(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cd1e0 size=0x5
+namespace lifted {
+int sub_100cd260();
+}
+int sub_100cd1e0()
+{
+    return lifted::sub_100cd260();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100cd1f0 size=0x30
 struct IMat { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(int); };
 struct IMgr { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
