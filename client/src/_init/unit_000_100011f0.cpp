@@ -591,6 +591,21 @@ template <> int ClientClassInit<DT_WeaponMelee_BushHook::ignored>(DT_WeaponMelee
 int g_102e10bc = ClientClassInit((DT_WeaponMelee_BushHook::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10008410 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10008440();
+class CLinkEntity_10008420
+{
+public:
+	CLinkEntity_10008420()
+	{
+		sub_100cde00()->vfunc0("item_w_claws", "C_WeaponMelee_Claws", 2424, (void *(*)(void))sub_10008440);
+	}
+};
+CLinkEntity_10008420 g_CLinkEntity_10008420;
+// END FUNCTION
+
 // FUNCTION: 0x10008590 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e57f8;
