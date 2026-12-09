@@ -15387,6 +15387,7 @@
 0x10259dc0 data   ??_R3C_WeaponRanged_Smg_Uzi@@8 ??_R3C_WeaponRanged_Smg_Uzi@@8
 0x10259dd0 data   ??_R4C_WeaponRanged_Smg_Uzi@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Smg_Uzi@@6BIClientThinkable@@@
 0x10259de4 data   ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BC_BaseCombatWeapon@@@
+0x10259de4 data   ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientUnknown@@@
 0x10259df8 data   ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientRenderable@@@
 0x10259e0c data   ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientNetworkable@@@
 0x10259e20 data   ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientCollideable@@@
