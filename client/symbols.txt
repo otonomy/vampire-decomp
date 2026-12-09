@@ -11920,6 +11920,7 @@
 0x101c0420 func   ?vfunc81@Menu@vgui2@@UAEXXZ vgui2::Menu::vfunc81
 0x101c0500 func   ?vfunc21@Menu@vgui2@@UAEHH@Z vgui2::Menu::vfunc21
 0x101c0590 func   ?vfunc74@Menu@vgui2@@UAEHH@Z vgui2::Menu::vfunc74
+0x101c05e0 func   ?vfunc60@Menu@vgui2@@UAEXPAX@Z vgui2::Menu::vfunc60
 0x101c05f0 func   ?vfunc132@Menu@vgui2@@UAEXXZ vgui2::Menu::vfunc132
 0x101c06f0 func   ?vfunc128@Menu@vgui2@@UAEXH@Z vgui2::Menu::vfunc128
 0x101c0750 func   ?vfunc129@Menu@vgui2@@UAEHXZ vgui2::Menu::vfunc129
