@@ -1531,6 +1531,11 @@ int sub_10007220()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10007230 size=0xa
+#include "C_TEConcussiveExplosion.h"
+static C_TEConcussiveExplosion g_102dfcf0;
+// END FUNCTION
+
 // FUNCTION: 0x100073a0 size=0x6
 namespace lifted {
 extern char g_102dfcf4;
