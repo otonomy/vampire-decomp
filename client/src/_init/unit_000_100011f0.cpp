@@ -11350,6 +11350,21 @@ int sub_10133780(void);
 int g_105e5adc = ((int (*)(int))sub_10133780)(0);
 // END FUNCTION
 
+// FUNCTION: 0x10135ce0 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10135d10();
+class CLinkEntity_10135cf0
+{
+public:
+	CLinkEntity_10135cf0()
+	{
+		sub_100cde00()->vfunc0("env_sprite", "CSprite", 1136, (void *(*)(void))sub_10135d10);
+	}
+};
+CLinkEntity_10135cf0 g_CLinkEntity_10135cf0;
+// END FUNCTION
+
 // FUNCTION: 0x10135e70 size=0xa
 #include "RecvTable.h"
 RecvTable g_105e5d5c;
