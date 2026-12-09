@@ -17798,6 +17798,7 @@
 0x102657ac data   ??_R3IBrushRenderer@@8 ??_R3IBrushRenderer@@8
 0x102657bc data   ??_R4IBrushRenderer@@6B@ ??_R4IBrushRenderer@@6B@
 0x102657d0 data   ??_R4C_BreakableSurface@@6BC_BaseEntity@@@ ??_R4C_BreakableSurface@@6BC_BaseEntity@@@
+0x102657d0 data   ??_R4C_BreakableSurface@@6BIClientUnknown@@@ ??_R4C_BreakableSurface@@6BIClientUnknown@@@
 0x102657e4 data   ??_R4C_BreakableSurface@@6BIClientRenderable@@@ ??_R4C_BreakableSurface@@6BIClientRenderable@@@
 0x102657f8 data   ??_R4C_BreakableSurface@@6BIClientNetworkable@@@ ??_R4C_BreakableSurface@@6BIClientNetworkable@@@
 0x1026580c data   ??_R4C_BreakableSurface@@6BIClientCollideable@@@ ??_R4C_BreakableSurface@@6BIClientCollideable@@@
