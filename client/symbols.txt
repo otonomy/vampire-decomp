@@ -16396,6 +16396,7 @@
 0x1025f018 data   ??_R3C_ItemGVVPhoto@@8 ??_R3C_ItemGVVPhoto@@8
 0x1025f028 data   ??_R4C_ItemGVVPhoto@@6BIClientThinkable@@@ ??_R4C_ItemGVVPhoto@@6BIClientThinkable@@@
 0x1025f03c data   ??_R4C_ItemGSewerBook1@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGSewerBook1@@6BC_BaseCombatWeapon@@@
+0x1025f03c data   ??_R4C_ItemGSewerBook1@@6BIClientUnknown@@@ ??_R4C_ItemGSewerBook1@@6BIClientUnknown@@@
 0x1025f050 data   ??_R4C_ItemGSewerBook1@@6BIClientRenderable@@@ ??_R4C_ItemGSewerBook1@@6BIClientRenderable@@@
 0x1025f064 data   ??_R4C_ItemGSewerBook1@@6BIClientNetworkable@@@ ??_R4C_ItemGSewerBook1@@6BIClientNetworkable@@@
 0x1025f078 data   ??_R4C_ItemGSewerBook1@@6BIClientCollideable@@@ ??_R4C_ItemGSewerBook1@@6BIClientCollideable@@@
