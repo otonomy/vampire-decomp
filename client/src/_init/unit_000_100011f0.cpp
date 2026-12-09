@@ -5121,6 +5121,14 @@ public:
 CLinkEntity_1001c6a0 g_CLinkEntity_1001c6a0;
 // END FUNCTION
 
+// FUNCTION: 0x1001c760 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001c7b0();
+extern RecvTable g_102e5f58;
+ClientClassReg g_102e3fd0("CItemGWarrens4Passkey", (void *)sub_1001c7b0, 0, &g_102e5f58);
+// END FUNCTION
+
 // FUNCTION: 0x1001c810 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5f58;
