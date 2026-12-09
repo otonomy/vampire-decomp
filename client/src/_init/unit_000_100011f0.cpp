@@ -2391,6 +2391,14 @@ public:
 CLinkEntity_100103a0 g_CLinkEntity_100103a0;
 // END FUNCTION
 
+// FUNCTION: 0x10010460 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100104b0();
+extern RecvTable g_102e03b8;
+ClientClassReg g_102e1a90("CItemMMoneyClip", (void *)sub_100104b0, 0, &g_102e03b8);
+// END FUNCTION
+
 // FUNCTION: 0x10010510 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e03b8;
