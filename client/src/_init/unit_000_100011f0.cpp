@@ -2446,6 +2446,21 @@ template <> int ClientClassInit<DT_ItemMMoneyEnvelope::ignored>(DT_ItemMMoneyEnv
 int g_102e4f00 = ClientClassInit((DT_ItemMMoneyEnvelope::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10010890 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100108c0();
+class CLinkEntity_100108a0
+{
+public:
+	CLinkEntity_100108a0()
+	{
+		sub_100cde00()->vfunc0("item_p_research_lg_computers", "C_ResearchBook_LG_COMP", 2424, (void *(*)(void))sub_100108c0);
+	}
+};
+CLinkEntity_100108a0 g_CLinkEntity_100108a0;
+// END FUNCTION
+
 // FUNCTION: 0x10010a10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e260c;
