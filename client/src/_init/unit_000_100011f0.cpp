@@ -8864,6 +8864,14 @@ ClientClassReg g_103ec754("CTestTraceline", (void *)sub_100414c0, 0, &g_103ec9b0
 ConVar g_103ecd10("muzzleflash_light", "1", 128);
 // END FUNCTION
 
+// FUNCTION: 0x1004a960 size=0x5
+struct E_1004a960	// an empty inline constructor
+{
+	E_1004a960() {}
+};
+E_1004a960 g_init_1004a960;
+// END FUNCTION
+
 // FUNCTION: 0x1004b180 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
