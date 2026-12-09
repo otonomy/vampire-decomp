@@ -836,6 +836,21 @@ template <> int ClientClassInit<DT_WeaponMelee_Stake::ignored>(DT_WeaponMelee_St
 int g_102dfeb8 = ClientClassInit((DT_WeaponMelee_Stake::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10009590 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100095c0();
+class CLinkEntity_100095a0
+{
+public:
+	CLinkEntity_100095a0()
+	{
+		sub_100cde00()->vfunc0("item_w_sledgehammer", "C_WeaponMelee_Sledgehammer", 2424, (void *(*)(void))sub_100095c0);
+	}
+};
+CLinkEntity_100095a0 g_CLinkEntity_100095a0;
+// END FUNCTION
+
 // FUNCTION: 0x10009710 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4acc;
