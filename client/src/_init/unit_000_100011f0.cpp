@@ -801,6 +801,21 @@ template <> int ClientClassInit<DT_WeaponMelee_OccultBlade::ignored>(DT_WeaponMe
 int g_102e3b68 = ClientClassInit((DT_WeaponMelee_OccultBlade::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10009310 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10009340();
+class CLinkEntity_10009320
+{
+public:
+	CLinkEntity_10009320()
+	{
+		sub_100cde00()->vfunc0("item_w_stake", "C_WeaponMelee_Stake", 2424, (void *(*)(void))sub_10009340);
+	}
+};
+CLinkEntity_10009320 g_CLinkEntity_10009320;
+// END FUNCTION
+
 // FUNCTION: 0x10009490 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dfebc;
