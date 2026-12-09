@@ -4456,6 +4456,14 @@ public:
 CLinkEntity_10019720 g_CLinkEntity_10019720;
 // END FUNCTION
 
+// FUNCTION: 0x100197e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10019830();
+extern RecvTable g_102e3378;
+ClientClassReg g_102e0114("CItemGDriversLicenseGimble", (void *)sub_10019830, 0, &g_102e3378);
+// END FUNCTION
+
 // FUNCTION: 0x10019890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3378;
