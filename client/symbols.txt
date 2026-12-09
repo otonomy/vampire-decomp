@@ -17017,6 +17017,7 @@
 0x1026209c data   ??_R3CRagdollExplosionEnumerator@@8 ??_R3CRagdollExplosionEnumerator@@8
 0x102620ac data   ??_R4CRagdollExplosionEnumerator@@6B@ ??_R4CRagdollExplosionEnumerator@@6B@
 0x102620c0 data   ??_R4C_TEExplosion@@6BC_TEParticleSystem@@@ ??_R4C_TEExplosion@@6BC_TEParticleSystem@@@
+0x102620c0 data   ??_R4C_TEExplosion@@6BIClientUnknown@@@ ??_R4C_TEExplosion@@6BIClientUnknown@@@
 0x102620d4 data   ??_R1A@?0A@A@C_TEExplosion@@8 ??_R1A@?0A@A@C_TEExplosion@@8
 0x102620ec data   ??_R2C_TEExplosion@@8 ??_R2C_TEExplosion@@8
 0x10262108 data   ??_R3C_TEExplosion@@8 ??_R3C_TEExplosion@@8
