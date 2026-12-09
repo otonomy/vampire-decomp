@@ -4091,6 +4091,21 @@ template <> int ClientClassInit<DT_ItemGCarStereo::ignored>(DT_ItemGCarStereo::i
 int g_102e3b50 = ClientClassInit((DT_ItemGCarStereo::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10017e10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10017e40();
+class CLinkEntity_10017e20
+{
+public:
+	CLinkEntity_10017e20()
+	{
+		sub_100cde00()->vfunc0("item_g_ghost_pendant", "C_ItemGGhostPendant", 2424, (void *(*)(void))sub_10017e40);
+	}
+};
+CLinkEntity_10017e20 g_CLinkEntity_10017e20;
+// END FUNCTION
+
 // FUNCTION: 0x10017f90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e55b0;
