@@ -140223,6 +140223,16 @@ void * CUnknown10178030::sub_10178030()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10178050 size=0x5
+namespace lifted {
+int sub_101786a0();
+}
+int sub_10178050()
+{
+    return lifted::sub_101786a0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10178060 size=0x63d
 #include "vgui2__Label.h"
 #include <stdio.h>
