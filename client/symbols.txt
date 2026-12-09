@@ -16153,6 +16153,7 @@
 0x1025dc44 data   ??_R3C_ItemGBadluckTalisman@@8 ??_R3C_ItemGBadluckTalisman@@8
 0x1025dc54 data   ??_R4C_ItemGBadluckTalisman@@6BIClientThinkable@@@ ??_R4C_ItemGBadluckTalisman@@6BIClientThinkable@@@
 0x1025dc68 data   ??_R4C_ItemGWarrens4Passkey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGWarrens4Passkey@@6BC_BaseCombatWeapon@@@
+0x1025dc68 data   ??_R4C_ItemGWarrens4Passkey@@6BIClientUnknown@@@ ??_R4C_ItemGWarrens4Passkey@@6BIClientUnknown@@@
 0x1025dc7c data   ??_R4C_ItemGWarrens4Passkey@@6BIClientRenderable@@@ ??_R4C_ItemGWarrens4Passkey@@6BIClientRenderable@@@
 0x1025dc90 data   ??_R4C_ItemGWarrens4Passkey@@6BIClientNetworkable@@@ ??_R4C_ItemGWarrens4Passkey@@6BIClientNetworkable@@@
 0x1025dca4 data   ??_R4C_ItemGWarrens4Passkey@@6BIClientCollideable@@@ ??_R4C_ItemGWarrens4Passkey@@6BIClientCollideable@@@
