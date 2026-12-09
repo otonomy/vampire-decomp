@@ -16459,6 +16459,7 @@
 0x1025f53c data   ??_R3C_ItemKOceanHouseUpstairsKey@@8 ??_R3C_ItemKOceanHouseUpstairsKey@@8
 0x1025f54c data   ??_R4C_ItemKOceanHouseUpstairsKey@@6BIClientThinkable@@@ ??_R4C_ItemKOceanHouseUpstairsKey@@6BIClientThinkable@@@
 0x1025f560 data   ??_R4C_ItemKClinicMaintenanceKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKClinicMaintenanceKey@@6BC_BaseCombatWeapon@@@
+0x1025f560 data   ??_R4C_ItemKClinicMaintenanceKey@@6BIClientUnknown@@@ ??_R4C_ItemKClinicMaintenanceKey@@6BIClientUnknown@@@
 0x1025f574 data   ??_R4C_ItemKClinicMaintenanceKey@@6BIClientRenderable@@@ ??_R4C_ItemKClinicMaintenanceKey@@6BIClientRenderable@@@
 0x1025f588 data   ??_R4C_ItemKClinicMaintenanceKey@@6BIClientNetworkable@@@ ??_R4C_ItemKClinicMaintenanceKey@@6BIClientNetworkable@@@
 0x1025f59c data   ??_R4C_ItemKClinicMaintenanceKey@@6BIClientCollideable@@@ ??_R4C_ItemKClinicMaintenanceKey@@6BIClientCollideable@@@
