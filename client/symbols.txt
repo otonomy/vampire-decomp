@@ -16730,6 +16730,7 @@
 0x10260b44 data   ??_R3C_ItemKHannahsSafeKey@@8 ??_R3C_ItemKHannahsSafeKey@@8
 0x10260b54 data   ??_R4C_ItemKHannahsSafeKey@@6BIClientThinkable@@@ ??_R4C_ItemKHannahsSafeKey@@6BIClientThinkable@@@
 0x10260b68 data   ??_R4C_ItemKSkylineHavenKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKSkylineHavenKey@@6BC_BaseCombatWeapon@@@
+0x10260b68 data   ??_R4C_ItemKSkylineHavenKey@@6BIClientUnknown@@@ ??_R4C_ItemKSkylineHavenKey@@6BIClientUnknown@@@
 0x10260b7c data   ??_R4C_ItemKSkylineHavenKey@@6BIClientRenderable@@@ ??_R4C_ItemKSkylineHavenKey@@6BIClientRenderable@@@
 0x10260b90 data   ??_R4C_ItemKSkylineHavenKey@@6BIClientNetworkable@@@ ??_R4C_ItemKSkylineHavenKey@@6BIClientNetworkable@@@
 0x10260ba4 data   ??_R4C_ItemKSkylineHavenKey@@6BIClientCollideable@@@ ??_R4C_ItemKSkylineHavenKey@@6BIClientCollideable@@@
