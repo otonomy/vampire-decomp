@@ -39,7 +39,7 @@ struct CheckImageView
 	virtual int vfunc16(int);
 };
 // TARGET: CheckImage::vfunc0
-int CheckImage::vfunc0()
+void CheckImage::vfunc0()
 {
 	((CheckImageView *)this)->vfunc16(m_n30);
 	if (m_pPanel->vfunc47()) {
@@ -55,7 +55,7 @@ int CheckImage::vfunc0()
 	vfunc22(0, 1, 0x66);
 	if (((CheckPanelView *)m_pPanel)->vfunc144()) {
 		vfunc18(*(Color4b *)&m_n28);
-		return vfunc22(0, 2, 0x62);
+		vfunc22(0, 2, 0x62);
 	}
 }
 // END FUNCTION

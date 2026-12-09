@@ -57,10 +57,10 @@ int CTextImage2::vfunc2(int *w, int *h)
 namespace lifted {
 struct V { virtual int f0(); };
 }
-int CTextImage2::vfunc0()
+void CTextImage2::vfunc0()
 {
     ((lifted::V *)(*(int *)((char *)this + 0x1c)))->f0();
-    return ((lifted::V *)(*(int *)((char *)this + 0x20)))->f0();
+    ((lifted::V *)(*(int *)((char *)this + 0x20)))->f0();
 }
 // END FUNCTION
 

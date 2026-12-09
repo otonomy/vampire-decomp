@@ -409,7 +409,7 @@ static __forceinline void TextImagePaint(vgui2::TextImage *self)
 }
 
 #pragma warning(disable: 4716)
-int vgui2::TextImage::vfunc0()
+void vgui2::TextImage::vfunc0()
 {
 	TextImagePaint(this);
 }

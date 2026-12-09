@@ -116,7 +116,7 @@ struct ImageSlot16_101c6de0
 	virtual void DrawSetTextFont(int font);
 };
 #define ITEM ((vgui2::MenuItem *)m_pMenuItem)
-int MenuItemCheckImage::vfunc0()
+void MenuItemCheckImage::vfunc0()
 {
 	Color4b c;
 	((ImageSlot16_101c6de0 *)this)->DrawSetTextFont(m_unk20);

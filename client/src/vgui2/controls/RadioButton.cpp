@@ -56,7 +56,7 @@ virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131
 virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
 virtual bool v144();
 };
-int RadioImage::vfunc0()
+void RadioImage::vfunc0()
 {
     ((IImgView *)this)->v16(m_c30);
     if (m_pPanel->v47())
@@ -70,7 +70,7 @@ int RadioImage::vfunc0()
     vfunc22(0, 1, 0x6b);
     if (m_pPanel->v144()) {
         vfunc18(m_c28);
-        return vfunc22(0, 1, 0x68);
+        vfunc22(0, 1, 0x68);
     }
 }
 // END FUNCTION

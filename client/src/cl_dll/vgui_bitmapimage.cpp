@@ -330,9 +330,9 @@ void BitmapView::sub_10164900(SrcImage *pSrc, int x, int y)
 namespace lifted {
 int __stdcall sub_10164900(int, int, int);
 }
-int BitmapImage::vfunc0()
+void BitmapImage::vfunc0()
 {
-    return lifted::sub_10164900(*(int *)((char *)this + 0x34), 0, 0x3f800000);
+    lifted::sub_10164900(*(int *)((char *)this + 0x34), 0, 0x3f800000);
 }
 // END FUNCTION
 

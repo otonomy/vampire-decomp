@@ -23,7 +23,7 @@ public:
 	bool m_unk35;
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with TextImage's own function
-	virtual int vfunc0();
+	virtual void vfunc0();
 	virtual int vfunc9(int, int);
 	// the slots TextImage adds to its base's vtable: 26-34, vfuncK at slot K
 	virtual void vfunc26(const unsigned short *);

@@ -4,7 +4,9 @@
 
 namespace vgui2
 {
-class IImage
+class __declspec(novtable) IImage	// the game has no vtable of its own for it
 {
+public:
+	virtual void vfunc0() = 0;	// Paint (slot 0)
 };
 }
