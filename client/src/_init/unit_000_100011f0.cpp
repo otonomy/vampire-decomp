@@ -4021,6 +4021,21 @@ template <> int ClientClassInit<DT_ItemGAstrolite::ignored>(DT_ItemGAstrolite::i
 int g_102e6d5c = ClientClassInit((DT_ItemGAstrolite::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10017910 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10017940();
+class CLinkEntity_10017920
+{
+public:
+	CLinkEntity_10017920()
+	{
+		sub_100cde00()->vfunc0("item_g_cash_box", "C_ItemGCashBox", 2424, (void *(*)(void))sub_10017940);
+	}
+};
+CLinkEntity_10017920 g_CLinkEntity_10017920;
+// END FUNCTION
+
 // FUNCTION: 0x10017a90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1174;
