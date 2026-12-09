@@ -15739,6 +15739,7 @@
 0x1025ba64 data   ??_R3C_WeaponIArmor@@8 ??_R3C_WeaponIArmor@@8
 0x1025ba74 data   ??_R4C_WeaponIArmor@@6BIClientThinkable@@@ ??_R4C_WeaponIArmor@@6BIClientThinkable@@@
 0x1025ba88 data   ??_R4C_WeaponIArmor_Lt_Cloth@@6BC_WeaponIArmor@@@ ??_R4C_WeaponIArmor_Lt_Cloth@@6BC_WeaponIArmor@@@
+0x1025ba88 data   ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientUnknown@@@ ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientUnknown@@@
 0x1025ba9c data   ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientRenderable@@@ ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientRenderable@@@
 0x1025bab0 data   ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientNetworkable@@@ ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientNetworkable@@@
 0x1025bac4 data   ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientCollideable@@@ ??_R4C_WeaponIArmor_Lt_Cloth@@6BIClientCollideable@@@
