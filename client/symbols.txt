@@ -17304,6 +17304,7 @@
 0x10263470 data   ??_R2CTraceFilterSimpleList@@8 ??_R2CTraceFilterSimpleList@@8
 0x10263484 data   ??_R3CTraceFilterSimpleList@@8 ??_R3CTraceFilterSimpleList@@8
 0x10263494 data   ??_R4CTraceFilterSimpleList@@6B@ ??_R4CTraceFilterSimpleList@@6B@
+0x102634a8 data   ??_R4CAmmoCounter@@6BCBasePanel@@@ ??_R4CAmmoCounter@@6BCBasePanel@@@
 0x102634a8 data   ??_R4CAmmoCounter@@6BCManagedHudElement@@@ ??_R4CAmmoCounter@@6BCManagedHudElement@@@
 0x102634bc data   ??_R1BHA@?0A@A@IManagedHudElement@@8 ??_R1BHA@?0A@A@IManagedHudElement@@8
 0x102634d4 data   ??_R1A@?0A@A@CBasePanel@@8 ??_R1A@?0A@A@CBasePanel@@8
