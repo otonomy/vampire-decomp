@@ -17581,6 +17581,7 @@
 0x102646fc data   ??_R3C_BaseViewModel@@8 ??_R3C_BaseViewModel@@8
 0x1026470c data   ??_R4C_BaseViewModel@@6BIClientThinkable@@@ ??_R4C_BaseViewModel@@6BIClientThinkable@@@
 0x10264720 data   ??_R4C_Beam@@6BC_BaseEntity@@@ ??_R4C_Beam@@6BC_BaseEntity@@@
+0x10264720 data   ??_R4C_Beam@@6BIClientUnknown@@@ ??_R4C_Beam@@6BIClientUnknown@@@
 0x10264734 data   ??_R4C_Beam@@6BIClientRenderable@@@ ??_R4C_Beam@@6BIClientRenderable@@@
 0x10264748 data   ??_R4C_Beam@@6BIClientNetworkable@@@ ??_R4C_Beam@@6BIClientNetworkable@@@
 0x1026475c data   ??_R4C_Beam@@6BIClientCollideable@@@ ??_R4C_Beam@@6BIClientCollideable@@@
