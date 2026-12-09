@@ -17428,6 +17428,7 @@
 0x10263c40 data   ??_R2CHudUseIcon@@8 ??_R2CHudUseIcon@@8
 0x10263c5c data   ??_R3CHudUseIcon@@8 ??_R3CHudUseIcon@@8
 0x10263c6c data   ??_R4CHudUseIcon@@6BIManagedHudElement@@@ ??_R4CHudUseIcon@@6BIManagedHudElement@@@
+0x10263c80 data   ??_R4CItemInfo@@6BCBasePanel@@@ ??_R4CItemInfo@@6BCBasePanel@@@
 0x10263c80 data   ??_R4CItemInfo@@6BCManagedHudElement@@@ ??_R4CItemInfo@@6BCManagedHudElement@@@
 0x10263c94 data   ??_R1A@?0A@A@CItemInfo@@8 ??_R1A@?0A@A@CItemInfo@@8
 0x10263cac data   ??_R2CItemInfo@@8 ??_R2CItemInfo@@8
