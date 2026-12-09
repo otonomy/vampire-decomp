@@ -8021,6 +8021,11 @@ template <> int ClientClassInit<DT_TEBSPDecal::ignored>(DT_TEBSPDecal::ignored *
 int g_102ece1c = ClientClassInit((DT_TEBSPDecal::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10035720 size=0xa
+#include "C_TEBubbles.h"
+C_TEBubbles g_102ece50;
+// END FUNCTION
+
 // FUNCTION: 0x100357c0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ed034;
