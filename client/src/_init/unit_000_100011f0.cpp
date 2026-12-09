@@ -3406,6 +3406,14 @@ public:
 CLinkEntity_10014c20 g_CLinkEntity_10014c20;
 // END FUNCTION
 
+// FUNCTION: 0x10014ce0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10014d30();
+extern RecvTable g_102e145c;
+ClientClassReg g_102e418c("CBlueBloodPack", (void *)sub_10014d30, 0, &g_102e145c);
+// END FUNCTION
+
 // FUNCTION: 0x10014d90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e145c;
