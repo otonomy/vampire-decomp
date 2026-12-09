@@ -40,3 +40,14 @@ int VLabelComboBox::vfunc74(int a)
 		return vfunc51(*s->v6(&c, "BorderDark"));
 }
 // END FUNCTION
+
+// FUNCTION: 0x101764d0 size=0x5
+#include "VLabelComboBox.h"
+namespace lifted {
+int sub_101b3900();
+}
+void VLabelComboBox::vfunc98()
+{
+    lifted::sub_101b3900();
+}
+// END FUNCTION
