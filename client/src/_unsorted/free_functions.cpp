@@ -68398,6 +68398,16 @@ void TexAlloc100d4560::sub_100d4560()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d4590 size=0x5
+namespace lifted {
+int sub_100cd310();
+}
+int sub_100d4590()
+{
+    return lifted::sub_100cd310();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100d45a0 size=0x167
 extern "C" __declspec(dllimport) void *Plat_Alloc(unsigned int);
 extern "C" __declspec(dllimport) void *Plat_Realloc(void *, unsigned int);
