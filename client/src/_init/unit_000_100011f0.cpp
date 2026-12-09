@@ -7381,6 +7381,21 @@ template <> int ClientClassInit<DT_ItemKSkylineHavenKey::ignored>(DT_ItemKSkylin
 int g_102e0ca0 = ClientClassInit((DT_ItemKSkylineHavenKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10026910 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10026940();
+class CLinkEntity_10026920
+{
+public:
+	CLinkEntity_10026920()
+	{
+		sub_100cde00()->vfunc0("item_k_museum_office_key", "C_ItemKMuseumOfficeKey", 2424, (void *(*)(void))sub_10026940);
+	}
+};
+CLinkEntity_10026920 g_CLinkEntity_10026920;
+// END FUNCTION
+
 // FUNCTION: 0x10026a90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1ba4;
