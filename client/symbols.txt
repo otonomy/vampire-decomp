@@ -10127,6 +10127,7 @@
 0x101713e0 func   ?sub_101713e0@@YADXZ sub_101713e0
 0x10171400 func   ?sub_10171400@@YAXXZ sub_10171400
 0x10171430 func   ??0CharEditPanel@@QAE@H@Z CharEditPanel::CharEditPanel
+0x101721c0 func   ?vfunc2@CTextImage2@@UAEHHH@Z CTextImage2::vfunc2
 0x101721c0 func   ?vfunc2@CTextImage2@@UAEHPAH0@Z CTextImage2::vfunc2
 0x10172230 func   ?vfunc0@CTextImage2@@UAEXXZ CTextImage2::vfunc0
 0x10172250 func   ?vfunc1@CTextImage2@@UAEHHH@Z CTextImage2::vfunc1
