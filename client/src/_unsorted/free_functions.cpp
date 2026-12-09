@@ -74737,6 +74737,15 @@ int sub_100eea30()
 PrecacheEffectGlow::ClientEffectRegister g_104cfdbc;
 // END FUNCTION
 
+// FUNCTION: 0x100eeb10 size=0xa
+#include "utllinkedlist.h"
+struct SM_104cfdc0
+{
+	static CUtlLinkedList<void *, unsigned short> g_104cfdc0;
+};
+CUtlLinkedList<void *, unsigned short> SM_104cfdc0::g_104cfdc0;
+// END FUNCTION
+
 // FUNCTION: 0x100eec90 size=0x7c
 inline void SinCos(float radians, float *sine, float *cosine)
 {
