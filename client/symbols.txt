@@ -17214,6 +17214,7 @@
 0x10262dc8 data   ??_R3C_TEUserTracer@@8 ??_R3C_TEUserTracer@@8
 0x10262dd8 data   ??_R4C_TEUserTracer@@6BIClientNetworkable@@@ ??_R4C_TEUserTracer@@6BIClientNetworkable@@@
 0x10262dec data   ??_R4C_TEWorldDecal@@6BC_BaseTempEntity@@@ ??_R4C_TEWorldDecal@@6BC_BaseTempEntity@@@
+0x10262dec data   ??_R4C_TEWorldDecal@@6BIClientUnknown@@@ ??_R4C_TEWorldDecal@@6BIClientUnknown@@@
 0x10262e00 data   ??_R1A@?0A@A@C_TEWorldDecal@@8 ??_R1A@?0A@A@C_TEWorldDecal@@8
 0x10262e18 data   ??_R2C_TEWorldDecal@@8 ??_R2C_TEWorldDecal@@8
 0x10262e30 data   ??_R3C_TEWorldDecal@@8 ??_R3C_TEWorldDecal@@8
