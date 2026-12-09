@@ -12255,6 +12255,16 @@ void sub_10170360(void);
 ConCommand g_105fb004("hidebarter", sub_10170360, 0, 0, 0);
 // END FUNCTION
 
+// FUNCTION: 0x10170ca0 size=0x5
+int sub_10170cc0(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105fb0f0	// constructed by 0x100f2720
+{
+	G_105fb0f0() { ((C100f2720 *)this)->sub_100f2720(sub_10170cc0); }
+};
+G_105fb0f0 g_105fb0f0;
+// END FUNCTION
+
 // FUNCTION: 0x10172c00 size=0xa
 #include "ConCommand.h"
 void sub_10172bc0(void);
