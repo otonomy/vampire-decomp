@@ -2,6 +2,8 @@
 // declared: its bases; nothing else yet (each class deriving from it lays out its slots as its own)
 #pragma once
 
-class IInput
+class __declspec(novtable) IInput	// the game has no vtable of its own for it
 {
+public:
+	virtual void Init_All() = 0;	// slot 0 (CInput's)
 };

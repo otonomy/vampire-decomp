@@ -2,6 +2,8 @@
 // declared: its bases; nothing else yet (each class deriving from it lays out its slots as its own)
 #pragma once
 
-class IDownloadSlider
+class __declspec(novtable) IDownloadSlider	// the game has no vtable of its own for it
 {
+public:
+	virtual int vfunc0(int) = 0;	// slot 0 (CDownloadSlider's)
 };
