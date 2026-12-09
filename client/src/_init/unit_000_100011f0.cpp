@@ -8993,6 +8993,21 @@ extern RecvTable g_104863f8;
 ClientClassReg g_1047733c("CBaseCombatWeapon", (void *)sub_1007ce70, 0, &g_104863f8);
 // END FUNCTION
 
+// FUNCTION: 0x1007ceb0 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1007cee0();
+class CLinkEntity_1007cec0
+{
+public:
+	CLinkEntity_1007cec0()
+	{
+		sub_100cde00()->vfunc0("combatweapon", "C_BaseCombatWeapon", 2424, (void *(*)(void))sub_1007cee0);
+	}
+};
+CLinkEntity_1007cec0 g_CLinkEntity_1007cec0;
+// END FUNCTION
+
 // FUNCTION: 0x1007e2d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104865bc;
