@@ -15189,6 +15189,7 @@
 0x10258d98 data   ??_R3C_WeaponMelee_Tzimisce3Claw@@8 ??_R3C_WeaponMelee_Tzimisce3Claw@@8
 0x10258da8 data   ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_Tzimisce3Claw@@6BIClientThinkable@@@
 0x10258dbc data   ??_R4C_WeaponMelee_GargoyleFist@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_GargoyleFist@@6BC_BaseCombatWeapon@@@
+0x10258dbc data   ??_R4C_WeaponMelee_GargoyleFist@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_GargoyleFist@@6BIClientUnknown@@@
 0x10258dd0 data   ??_R4C_WeaponMelee_GargoyleFist@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_GargoyleFist@@6BIClientRenderable@@@
 0x10258de4 data   ??_R4C_WeaponMelee_GargoyleFist@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_GargoyleFist@@6BIClientNetworkable@@@
 0x10258df8 data   ??_R4C_WeaponMelee_GargoyleFist@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_GargoyleFist@@6BIClientCollideable@@@
