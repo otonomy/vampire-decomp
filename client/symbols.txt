@@ -18659,6 +18659,7 @@
 0x102696fc data   ??_R3CTimeMaterialProxy@@8 ??_R3CTimeMaterialProxy@@8
 0x1026970c data   ??_R4CTimeMaterialProxy@@6B@ ??_R4CTimeMaterialProxy@@6B@
 0x10269720 data   ??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@ ??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@
+0x10269720 data   ??_R4C_DisciplineProjectile@@6BIClientUnknown@@@ ??_R4C_DisciplineProjectile@@6BIClientUnknown@@@
 0x10269734 data   ??_R4C_DisciplineProjectile@@6BIClientRenderable@@@ ??_R4C_DisciplineProjectile@@6BIClientRenderable@@@
 0x10269748 data   ??_R4C_DisciplineProjectile@@6BIClientNetworkable@@@ ??_R4C_DisciplineProjectile@@6BIClientNetworkable@@@
 0x1026975c data   ??_R4C_DisciplineProjectile@@6BIClientCollideable@@@ ??_R4C_DisciplineProjectile@@6BIClientCollideable@@@
