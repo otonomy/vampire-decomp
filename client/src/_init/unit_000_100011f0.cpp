@@ -7451,6 +7451,21 @@ template <> int ClientClassInit<DT_ItemKAshCellKey::ignored>(DT_ItemKAshCellKey:
 int g_102e29b8 = ClientClassInit((DT_ItemKAshCellKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10026e10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10026e40();
+class CLinkEntity_10026e20
+{
+public:
+	CLinkEntity_10026e20()
+	{
+		sub_100cde00()->vfunc0("item_w_torch", "C_WeaponMelee_Torch", 2440, (void *(*)(void))sub_10026e40);
+	}
+};
+CLinkEntity_10026e20 g_CLinkEntity_10026e20;
+// END FUNCTION
+
 // FUNCTION: 0x10026f20 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e2054;
