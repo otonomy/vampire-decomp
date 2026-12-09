@@ -8482,6 +8482,11 @@ template <> int ClientClassInit<DT_TEShowLine::ignored>(DT_TEShowLine::ignored *
 int g_103eb138 = ClientClassInit((DT_TEShowLine::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003ef10 size=0xa
+#include "C_TESmoke.h"
+C_TESmoke g_103eb378;
+// END FUNCTION
+
 // FUNCTION: 0x1003efb0 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eb3a4;
