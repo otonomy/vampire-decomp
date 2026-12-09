@@ -3336,6 +3336,14 @@ public:
 CLinkEntity_10014720 g_CLinkEntity_10014720;
 // END FUNCTION
 
+// FUNCTION: 0x100147e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10014830();
+extern RecvTable g_102e1a7c;
+ClientClassReg g_102e15c8("CGargoyleTalisman", (void *)sub_10014830, 0, &g_102e1a7c);
+// END FUNCTION
+
 // FUNCTION: 0x10014890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1a7c;
