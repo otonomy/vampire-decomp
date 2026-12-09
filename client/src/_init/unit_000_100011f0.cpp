@@ -5911,6 +5911,21 @@ template <> int ClientClassInit<DT_ItemGBertramsCD::ignored>(DT_ItemGBertramsCD:
 int g_102e401c = ClientClassInit((DT_ItemGBertramsCD::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10020010 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10020040();
+class CLinkEntity_10020020
+{
+public:
+	CLinkEntity_10020020()
+	{
+		sub_100cde00()->vfunc0("item_g_ring_serial_killer_1", "C_ItemGRingSerialKiller1", 2424, (void *(*)(void))sub_10020040);
+	}
+};
+CLinkEntity_10020020 g_CLinkEntity_10020020;
+// END FUNCTION
+
 // FUNCTION: 0x10020190 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6774;
