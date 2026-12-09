@@ -7116,6 +7116,14 @@ public:
 CLinkEntity_10025520 g_CLinkEntity_10025520;
 // END FUNCTION
 
+// FUNCTION: 0x100255e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10025630();
+extern RecvTable g_102e3ca0;
+ClientClassReg g_102e0554("CItemKSarcophagusKey", (void *)sub_10025630, 0, &g_102e3ca0);
+// END FUNCTION
+
 // FUNCTION: 0x10025690 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3ca0;
