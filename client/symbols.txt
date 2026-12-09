@@ -15369,6 +15369,7 @@
 0x10259c48 data   ??_R3C_WeaponRanged_Rifle_SteyrAug@@8 ??_R3C_WeaponRanged_Rifle_SteyrAug@@8
 0x10259c58 data   ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientThinkable@@@
 0x10259c6c data   ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BC_BaseCombatWeapon@@@
+0x10259c6c data   ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientUnknown@@@
 0x10259c80 data   ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientRenderable@@@
 0x10259c94 data   ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientNetworkable@@@
 0x10259ca8 data   ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientCollideable@@@
