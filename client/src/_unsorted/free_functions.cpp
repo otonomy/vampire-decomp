@@ -88137,6 +88137,16 @@ bool sub_10110230(IKV11 *kv, const char *pKey, unsigned char *pOut)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10110440 size=0x5
+namespace lifted {
+int sub_10110480();
+}
+int sub_10110440()
+{
+    return lifted::sub_10110480();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10110f70 size=0x13
 bool sub_10110f70(const unsigned short *a, const unsigned short *b)
 {
