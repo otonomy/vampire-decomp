@@ -12424,6 +12424,16 @@ void sub_10186c40(void);
 ConCommand g_105fb7ac("hideiteminfo", sub_10186c40, 0, 0, 0);
 // END FUNCTION
 
+// FUNCTION: 0x10186f10 size=0x5
+int sub_10186f30(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105fb844	// constructed by 0x100f2720
+{
+	G_105fb844() { ((C100f2720 *)this)->sub_100f2720(sub_10186f30); }
+};
+G_105fb844 g_105fb844;
+// END FUNCTION
+
 // FUNCTION: 0x10187e60 size=0xa
 #include "ConCommand.h"
 void sub_10187da0(void);
