@@ -3441,6 +3441,14 @@ public:
 CLinkEntity_10014ea0 g_CLinkEntity_10014ea0;
 // END FUNCTION
 
+// FUNCTION: 0x10014f60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10014fb0();
+extern RecvTable g_102e5a20;
+ClientClassReg g_102e09bc("CElderVitaePack", (void *)sub_10014fb0, 0, &g_102e5a20);
+// END FUNCTION
+
 // FUNCTION: 0x10015010 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5a20;
