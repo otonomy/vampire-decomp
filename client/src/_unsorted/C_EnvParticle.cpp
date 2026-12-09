@@ -110,11 +110,6 @@ C_EnvParticle::~C_EnvParticle()
     PurgeMem(b);
     b->m_pElems = b->m_p;
     PurgeMem(b);
-    UVec *a = (UVec *)((char *)this + 0x470);
-    a->m_size = 0;
-    PurgeMem(a);
-    a->m_pElems = a->m_p;
-    PurgeMem(a);
 }
 // END FUNCTION
 
@@ -215,27 +210,16 @@ void C_EnvParticle::PostDataUpdate(int updateType)
 extern "C" void (*g_101e3120)(int, const char *, ...);
 void sub_101094b0(int, int, int);
 
-// 100 bytes: one followed bone / hitbox box of C_EnvParticle
-struct FollowedElem_t
-{
-	int m_n00;
-	Vector m_v04;	// 0x04
-	Vector mins;	// 0x10
-	Vector maxs;	// 0x1c
-	Vector m_v28;	// 0x28
-	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
-};
-
 void C_EnvParticle::vfunc121()
 {
 	C_BaseEntity *ent = (C_BaseEntity *)m_hOwner180.Get();
-	CUtlVector<FollowedElem_t> &followed = *(CUtlVector<FollowedElem_t> *)m_unk0470;
+	CUtlVector<FollowedElem_t> &followed = m_vec470;
 	followed.RemoveAll();
 	if (ent && m_nState418 == 9) {
 		IClientRenderable *r = ent;
 		FollowedElem_t e;
-		r->GetRenderBounds(e.mins, e.maxs);
-		sub_101094b0((int)&r->GetRenderAngles(), (int)&r->GetRenderOrigin(), (int)&e.matrix);
+		r->GetRenderBounds(e.vOrg, e.vDelta);
+		sub_101094b0((int)&r->GetRenderAngles(), (int)&r->GetRenderOrigin(), (int)&e.mat);
 		followed.AddToTail(e);
 	} else {
 		g_101e3120(1, "C_EnvParticle::UpdateFollowedBox ERROR\n");

@@ -37,15 +37,6 @@ C_ThaumaturgyParticle *pcd_emit_100b2b00() { return new C_ThaumaturgyParticle; }
 #include "engineclient.h"
 #include "Vector.h"
 
-struct EnvParticle_t
-{
-	int m_unk00[4];
-	Vector m_vecPos;	// +0x10
-	Vector m_vecDir;	// +0x1c
-	int m_unk28[(0x64 - 0x28) / 4];
-};
-#define m_pParticles ((EnvParticle_t *)m_vec470.m_data[0])
-#define m_nParticles (m_vec470.m_data[3])
 struct EnvParticleV_100b0540 { void sub_100b0540(); };
 #define m_iTarget4c0 (*(int *)&m_pad04c0[0])
 #define m_flStart4c4 (*(float *)&m_pad04c0[4])
@@ -78,7 +69,7 @@ static inline void GetCenter_100b2c40(C_BaseEntity *p, Vector &r)
 void C_ThaumaturgyParticle::vfunc120()
 {
 	((EnvParticleV_100b0540 *)this)->sub_100b0540();
-	if (m_nParticles < 1)
+	if (m_vec470.m_Size < 1)
 		return;
 	if (((CUnknown100290c0 *)g_pEntityList)->sub_1007aca0((unsigned int *)&m_hOwner180) <= 0)
 		return;
@@ -116,11 +107,11 @@ void C_ThaumaturgyParticle::vfunc120()
 	offset.z = end.z - start.z;
 	Vector pos = offset * (t * t) + start;
 
-	for (int i = 0; i < m_nParticles; i++)
+	for (int i = 0; i < m_vec470.m_Size; i++)
 	{
-		Vector tip = m_pParticles[i].m_vecPos + m_pParticles[i].m_vecDir;
-		m_pParticles[i].m_vecPos = (m_pParticles[i].m_vecPos - start) * (1.0f - t * t) + pos;
-		m_pParticles[i].m_vecDir = ((tip - start) * (1.0f - t * t) + pos) - m_pParticles[i].m_vecPos;
+		Vector tip = m_vec470.m_Memory.m_pMemory[i].vOrg + m_vec470.m_Memory.m_pMemory[i].vDelta;
+		m_vec470.m_Memory.m_pMemory[i].vOrg = (m_vec470.m_Memory.m_pMemory[i].vOrg - start) * (1.0f - t * t) + pos;
+		m_vec470.m_Memory.m_pMemory[i].vDelta = ((tip - start) * (1.0f - t * t) + pos) - m_vec470.m_Memory.m_pMemory[i].vOrg;
 	}
 }
 // END FUNCTION

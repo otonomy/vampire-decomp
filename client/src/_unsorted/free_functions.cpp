@@ -76809,17 +76809,6 @@ void C_EnvParticle::sub_100af810()
 #include "matrix3x4_t.h"
 extern "C" void (*g_101e3120)(int, const char *, ...);
 
-// 100 bytes: one followed bone / hitbox box of C_EnvParticle
-struct FollowedElem_t
-{
-	int m_n00;
-	Vector m_v04;	// 0x04
-	Vector mins;	// 0x10
-	Vector maxs;	// 0x1c
-	Vector m_v28;	// 0x28
-	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
-};
-
 struct ViewInfo_100b02c0 { char m_pad[0x38]; Vector m_origin; };
 struct ViewObj_100b02c0
 {
@@ -76833,19 +76822,19 @@ extern ViewObj_100b02c0 *g_102d43d8;
 void C_EnvParticle::sub_100b02c0()
 {
 	ViewInfo_100b02c0 *view = g_102d43d8->vfunc14();
-	CUtlVector<FollowedElem_t> *pVec = (CUtlVector<FollowedElem_t> *)&m_unk0470[0];
+	CUtlVector<FollowedElem_t> *pVec = &m_vec470;
 	pVec->RemoveAll();
-	CUtlVector<FollowedElem_t> &followed = *(CUtlVector<FollowedElem_t> *)m_unk0470;
+	CUtlVector<FollowedElem_t> &followed = m_vec470;
 	if (view && (m_nState418 == 10 || m_nState418 == 11)) {
 		Vector t(*(float *)&m_n444, *(float *)&m_n444, *(float *)&m_n444);
 		FollowedElem_t e;
-		e.mins = view->m_origin - t;
-		e.maxs = view->m_origin + t;
+		e.vOrg = view->m_origin - t;
+		e.vDelta = view->m_origin + t;
 		followed.AddToTail(e);
-		e.mins = view->m_origin - t;
+		e.vOrg = view->m_origin - t;
 		followed.AddToTail(e);
 		if (m_nState418 == 11)
-			followed[0].mins.z = view->m_origin.z;
+			followed[0].vOrg.z = view->m_origin.z;
 	} else {
 		g_101e3120(1, "C_EnvParticle::UpdateFollowedPlayerBox ERROR\n");
 	}
@@ -76857,15 +76846,6 @@ void C_EnvParticle::sub_100b02c0()
 #include "ehandle.h"
 #include "utlvector.h"
 
-struct FollowedElem_t
-{
-	int m_unk00;
-	int m_unk04;
-	int m_unk08;
-	int m_unk0c;
-	int m_unk10[21];
-};
-
 template <> void CUtlMemory<FollowedElem_t>::Grow(int num);	// out of line in the game (0x100b4e30)
 
 // TARGET: C_EnvParticle::sub_100b0460
@@ -76875,11 +76855,11 @@ void C_EnvParticle::sub_100b0460()
 	if (!pOwner)
 		return;
 	FollowedElem_t elem;
-	if (!pOwner->vfunc116(m_n41c, (int)elem.m_unk10))
+	if (!pOwner->vfunc116(m_n41c, (int)&elem.vOrg))
 		return;
-	CUtlVector<FollowedElem_t> *pVec = (CUtlVector<FollowedElem_t> *)&m_unk0470[0];
+	CUtlVector<FollowedElem_t> *pVec = &m_vec470;
 	pVec->RemoveAll();
-	((CUtlVector<FollowedElem_t> *)&m_unk0470[0])->AddToTail(elem);
+	m_vec470.AddToTail(elem);
 }
 // END FUNCTION
 
