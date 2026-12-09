@@ -16090,6 +16090,7 @@
 0x1025d720 data   ??_R3C_ItemGEDaneReport@@8 ??_R3C_ItemGEDaneReport@@8
 0x1025d730 data   ??_R4C_ItemGEDaneReport@@6BIClientThinkable@@@ ??_R4C_ItemGEDaneReport@@6BIClientThinkable@@@
 0x1025d744 data   ??_R4C_ItemGGiovanniInvitationVictor@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGGiovanniInvitationVictor@@6BC_BaseCombatWeapon@@@
+0x1025d744 data   ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientUnknown@@@ ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientUnknown@@@
 0x1025d758 data   ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientRenderable@@@ ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientRenderable@@@
 0x1025d76c data   ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientNetworkable@@@ ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientNetworkable@@@
 0x1025d780 data   ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientCollideable@@@ ??_R4C_ItemGGiovanniInvitationVictor@@6BIClientCollideable@@@
