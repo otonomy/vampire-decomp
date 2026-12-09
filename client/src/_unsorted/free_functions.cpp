@@ -133686,6 +133686,12 @@ void *CDownloadSliderPanel::sub_10165a50(void *parent)
 CDownloadSlider g_105fab30;
 // END FUNCTION
 
+// FUNCTION: 0x10166530 size=0x5
+#define PCD_INITIALIZERS
+#include "CFPS.h"
+CFPS g_105fab7c;
+// END FUNCTION
+
 // FUNCTION: 0x101666a0 size=0x6
 namespace lifted {
 extern char g_105facd0;
