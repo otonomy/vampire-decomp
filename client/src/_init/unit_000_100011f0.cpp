@@ -9114,6 +9114,14 @@ ClientClassReg g_10487084("CBeam", (void *)sub_1007fd60, 0, &g_104870a4);
 ConVar g_104870e0("r_DrawBeams", "1", 0);
 // END FUNCTION
 
+// FUNCTION: 0x1008e7f0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1008e840();
+extern RecvTable g_10498e88;
+ClientClassReg g_10498e9c("CAI_BaseNPCTroika", (void *)sub_1008e840, 0, &g_10498e88);
+// END FUNCTION
+
 // FUNCTION: 0x1008e880 size=0xa
 #include "RecvTable.h"
 RecvTable g_10498e88;
