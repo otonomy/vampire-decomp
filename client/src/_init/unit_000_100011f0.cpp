@@ -4406,6 +4406,21 @@ template <> int ClientClassInit<DT_ItemGLillyPurse::ignored>(DT_ItemGLillyPurse:
 int g_102e7584 = ClientClassInit((DT_ItemGLillyPurse::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10019490 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100194c0();
+class CLinkEntity_100194a0
+{
+public:
+	CLinkEntity_100194a0()
+	{
+		sub_100cde00()->vfunc0("item_g_bailbond_receipt", "C_ItemGBailbondReceipt", 2424, (void *(*)(void))sub_100194c0);
+	}
+};
+CLinkEntity_100194a0 g_CLinkEntity_100194a0;
+// END FUNCTION
+
 // FUNCTION: 0x10019610 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4244;
