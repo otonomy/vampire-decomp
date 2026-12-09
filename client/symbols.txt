@@ -15252,6 +15252,7 @@
 0x102592bc data   ??_R3C_WeaponRanged_MingXiao_Spit@@8 ??_R3C_WeaponRanged_MingXiao_Spit@@8
 0x102592cc data   ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientThinkable@@@
 0x102592e0 data   ??_R4C_WeaponMelee_Claws_Ghoul@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_Claws_Ghoul@@6BC_BaseCombatWeapon@@@
+0x102592e0 data   ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientUnknown@@@
 0x102592f4 data   ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientRenderable@@@
 0x10259308 data   ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientNetworkable@@@
 0x1025931c data   ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientCollideable@@@
