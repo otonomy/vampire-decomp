@@ -9887,6 +9887,11 @@ InterfaceReg g_104a5700(sub_100cb300, "Camo_IMaterialProxy003");
 ConVar g_104a5758("showparticlecounts", "0", 0, "Display number of particles drawn per frame");
 // END FUNCTION
 
+// FUNCTION: 0x100cb480 size=0x5
+#include "CDLL_ConVarAccessor.h"
+CDLL_ConVarAccessor g_104a57a0;
+// END FUNCTION
+
 // FUNCTION: 0x100cb530 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
