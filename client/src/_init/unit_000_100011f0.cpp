@@ -8259,6 +8259,14 @@ int g_102edf7c = ClientClassInit((DT_TEShatterSurface::ignored *)0);
 C_TEGlowSprite g_102ee2f0;
 // END FUNCTION
 
+// FUNCTION: 0x100387d0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10038820();
+extern RecvTable g_102ee320;
+ClientClassReg g_102ee4a4("CTEGlowSprite", 0, (void *)sub_10038820, &g_102ee320);
+// END FUNCTION
+
 // FUNCTION: 0x10038830 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ee320;
