@@ -16568,6 +16568,7 @@
 0x1025fe0c data   ??_R3C_ItemKEDaneKey@@8 ??_R3C_ItemKEDaneKey@@8
 0x1025fe1c data   ??_R4C_ItemKEDaneKey@@6BIClientThinkable@@@ ??_R4C_ItemKEDaneKey@@6BIClientThinkable@@@
 0x1025fe30 data   ??_R4C_ItemKEmpireMafiaKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKEmpireMafiaKey@@6BC_BaseCombatWeapon@@@
+0x1025fe30 data   ??_R4C_ItemKEmpireMafiaKey@@6BIClientUnknown@@@ ??_R4C_ItemKEmpireMafiaKey@@6BIClientUnknown@@@
 0x1025fe44 data   ??_R4C_ItemKEmpireMafiaKey@@6BIClientRenderable@@@ ??_R4C_ItemKEmpireMafiaKey@@6BIClientRenderable@@@
 0x1025fe58 data   ??_R4C_ItemKEmpireMafiaKey@@6BIClientNetworkable@@@ ??_R4C_ItemKEmpireMafiaKey@@6BIClientNetworkable@@@
 0x1025fe6c data   ??_R4C_ItemKEmpireMafiaKey@@6BIClientCollideable@@@ ??_R4C_ItemKEmpireMafiaKey@@6BIClientCollideable@@@
