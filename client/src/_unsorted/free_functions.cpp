@@ -156925,6 +156925,24 @@ bool sub_101a3eb0(SKeyValues *pKV, char *pData, const char *pszName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a4630 size=0xa
+#define PCD_INITIALIZERS
+#include "utlrbtree.h"
+#include "CUtlSymbolTable.h"
+struct Elem_10619938 { char m_data[0x5f31c]; };	// a record keyed by the name's symbol (the first unsigned short)
+bool sub_101a6760(const unsigned short *pLeft, const unsigned short *pRight);	// the records' less function
+struct Table_10619938	// records in a tree, their names in a case-insensitive symbol table (0x10619950)
+{
+	Table_10619938()
+		: m_Tree(0x100, 0x100, (CUtlRBTree<Elem_10619938>::LessFunc_t)sub_101a6760), m_Names(0x100, 0x100, true)
+	{
+	}
+	CUtlRBTree<Elem_10619938> m_Tree;
+	CUtlSymbolTable m_Names;
+};
+Table_10619938 g_10619938;
+// END FUNCTION
+
 // FUNCTION: 0x101a4710 size=0xa
 #define PCD_INITIALIZERS
 #include "CVDmg_t.h"
