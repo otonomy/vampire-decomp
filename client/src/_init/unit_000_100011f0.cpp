@@ -8415,6 +8415,17 @@ template <> int ClientClassInit<DT_TEImpact::ignored>(DT_TEImpact::ignored *);
 int g_102eeaa0 = ClientClassInit((DT_TEImpact::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003a220 size=0xa
+struct C1003a170 { void * sub_1003a170(); };
+struct C1003a1b0 { void sub_1003a1b0(); };
+struct G_102eeab8	// constructed by 0x1003a170, destroyed by 0x1003a1b0
+{
+	G_102eeab8() { ((C1003a170 *)this)->sub_1003a170(); }
+	~G_102eeab8() { ((C1003a1b0 *)this)->sub_1003a1b0(); }
+};
+G_102eeab8 g_102eeab8;
+// END FUNCTION
+
 // FUNCTION: 0x1003a260 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
