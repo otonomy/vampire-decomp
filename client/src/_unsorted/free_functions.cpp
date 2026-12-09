@@ -122098,6 +122098,16 @@ char *sub_101546c0(const char *pszSrc)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10154700 size=0x5
+namespace lifted {
+int sub_101d1727();
+}
+int sub_10154700()
+{
+    return lifted::sub_101d1727();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10154720 size=0x14
 extern "C" void *malloc(unsigned int n);
 void *sub_10154720(int n)
