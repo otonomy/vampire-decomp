@@ -11452,6 +11452,21 @@ template <> int ClientClassInit<DT_VampireProjectile::ignored>(DT_VampireProject
 int g_105e8700 = ClientClassInit((DT_VampireProjectile::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10151f40 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10151f70();
+class CLinkEntity_10151f50
+{
+public:
+	CLinkEntity_10151f50()
+	{
+		sub_100cde00()->vfunc0("vampireprojectile", "C_VampireProjectile", 2048, (void *(*)(void))sub_10151f70);
+	}
+};
+CLinkEntity_10151f50 g_CLinkEntity_10151f50;
+// END FUNCTION
+
 // FUNCTION: 0x1015bc70 size=0xa
 #include "ConVar.h"
 ConVar g_105f9280("vdiscipline_use_new", "1", 8448);
