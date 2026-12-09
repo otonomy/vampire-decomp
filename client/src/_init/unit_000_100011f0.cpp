@@ -5001,6 +5001,21 @@ template <> int ClientClassInit<DT_ItemGBrotherhoodFlyer::ignored>(DT_ItemGBroth
 int g_102e5208 = ClientClassInit((DT_ItemGBrotherhoodFlyer::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001bf10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001bf40();
+class CLinkEntity_1001bf20
+{
+public:
+	CLinkEntity_1001bf20()
+	{
+		sub_100cde00()->vfunc0("item_g_milligans_businesscard", "C_ItemGMilligansBuisnesscard", 2424, (void *(*)(void))sub_1001bf40);
+	}
+};
+CLinkEntity_1001bf20 g_CLinkEntity_1001bf20;
+// END FUNCTION
+
 // FUNCTION: 0x1001c090 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e2d28;
