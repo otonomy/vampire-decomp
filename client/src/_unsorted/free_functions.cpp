@@ -62359,6 +62359,26 @@ int sub_100be290(int a0, int a1, int a2)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100be8a0 size=0x5
+#define ROPE_MAX_SEGMENTS 10
+
+struct LightValue_104a3d60	// a Vector; the array's own (empty) initializer is 0x100be880's
+{
+	float x, y, z;
+	void Init(float ix, float iy, float iz) { x = ix; y = iy; z = iz; }
+};
+LightValue_104a3d60 g_104a3d60[ROPE_MAX_SEGMENTS];	// g_FullBright_LightValues (c_rope.cpp)
+class CFullBrightLightValuesInit
+{
+public:
+	CFullBrightLightValuesInit()
+	{
+		for( int i=0; i < ROPE_MAX_SEGMENTS; i++ )
+			g_104a3d60[i].Init( 1, 1, 1 );
+	}
+} g_FullBrightLightValuesInit;
+// END FUNCTION
+
 // FUNCTION: 0x100bf6b0 size=0x4b
 namespace lifted {
 struct C100bf1a0 { int sub_100bf1a0(); };
