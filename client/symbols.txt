@@ -15225,6 +15225,7 @@
 0x10259088 data   ??_R3C_WeaponMelee_MingXiaoMelee@@8 ??_R3C_WeaponMelee_MingXiaoMelee@@8
 0x10259098 data   ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientThinkable@@@ ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientThinkable@@@
 0x102590ac data   ??_R4C_WeaponMelee_MingXiaoTentacle@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_MingXiaoTentacle@@6BC_BaseCombatWeapon@@@
+0x102590ac data   ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientUnknown@@@
 0x102590c0 data   ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientRenderable@@@
 0x102590d4 data   ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientNetworkable@@@
 0x102590e8 data   ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientCollideable@@@
