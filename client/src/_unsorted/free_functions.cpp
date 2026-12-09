@@ -49299,6 +49299,33 @@ int sub_10086520(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10086530 size=0x5
+unsigned long g_104871b0[32][33];	// g_BitWriteMasks
+unsigned long g_10487130[32];	// g_ExtraMasks
+
+class CBitWriteMasksInit	// bitbuf.cpp: precalculated bit masks for WriteUBitLong
+{
+public:
+	CBitWriteMasksInit()
+	{
+		for( unsigned int startbit=0; startbit < 32; startbit++ )
+		{
+			for( unsigned int nBitsLeft=0; nBitsLeft < 33; nBitsLeft++ )
+			{
+				unsigned int endbit = startbit + nBitsLeft;
+				g_104871b0[startbit][nBitsLeft] = (1 << startbit) - 1;
+				if(endbit < 32)
+					g_104871b0[startbit][nBitsLeft] |= ~((1 << endbit) - 1);
+			}
+		}
+
+		for ( unsigned int maskBit=0; maskBit < 32; maskBit++ )
+			g_10487130[maskBit] = (1 << maskBit) - 1;
+	}
+};
+CBitWriteMasksInit g_BitWriteMasksInit;
+// END FUNCTION
+
 // FUNCTION: 0x100865a0 size=0x1e
 struct CUnknown100bc460 { void * sub_100865a0(); };
 void * CUnknown100bc460::sub_100865a0()
