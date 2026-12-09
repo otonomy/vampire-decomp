@@ -16604,6 +16604,7 @@
 0x102600fc data   ??_R3C_ItemKTatooParlorKey@@8 ??_R3C_ItemKTatooParlorKey@@8
 0x1026010c data   ??_R4C_ItemKTatooParlorKey@@6BIClientThinkable@@@ ??_R4C_ItemKTatooParlorKey@@6BIClientThinkable@@@
 0x10260120 data   ??_R4C_ItemKMalkavianRefrigeratorKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKMalkavianRefrigeratorKey@@6BC_BaseCombatWeapon@@@
+0x10260120 data   ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientUnknown@@@ ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientUnknown@@@
 0x10260134 data   ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientRenderable@@@ ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientRenderable@@@
 0x10260148 data   ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientNetworkable@@@ ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientNetworkable@@@
 0x1026015c data   ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientCollideable@@@ ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientCollideable@@@
