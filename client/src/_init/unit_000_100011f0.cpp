@@ -4526,6 +4526,14 @@ public:
 CLinkEntity_10019c20 g_CLinkEntity_10019c20;
 // END FUNCTION
 
+// FUNCTION: 0x10019ce0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10019d30();
+extern RecvTable g_102e0afc;
+ClientClassReg g_102e3ad0("CItemGJumblesFlyer", (void *)sub_10019d30, 0, &g_102e0afc);
+// END FUNCTION
+
 // FUNCTION: 0x10019d90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0afc;
