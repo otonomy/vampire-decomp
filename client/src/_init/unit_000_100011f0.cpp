@@ -11365,6 +11365,14 @@ public:
 CLinkEntity_10135cf0 g_CLinkEntity_10135cf0;
 // END FUNCTION
 
+// FUNCTION: 0x10135db0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10135e00();
+extern RecvTable g_105e5d5c;
+ClientClassReg g_105e5b30("CSprite", (void *)sub_10135e00, 0, &g_105e5d5c);
+// END FUNCTION
+
 // FUNCTION: 0x10135e70 size=0xa
 #include "RecvTable.h"
 RecvTable g_105e5d5c;
