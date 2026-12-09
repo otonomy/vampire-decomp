@@ -16072,6 +16072,7 @@
 0x1025d5a8 data   ??_R3C_ItemGPishaFetish@@8 ??_R3C_ItemGPishaFetish@@8
 0x1025d5b8 data   ??_R4C_ItemGPishaFetish@@6BIClientThinkable@@@ ??_R4C_ItemGPishaFetish@@6BIClientThinkable@@@
 0x1025d5cc data   ??_R4C_ItemGEDanePrintReport@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGEDanePrintReport@@6BC_BaseCombatWeapon@@@
+0x1025d5cc data   ??_R4C_ItemGEDanePrintReport@@6BIClientUnknown@@@ ??_R4C_ItemGEDanePrintReport@@6BIClientUnknown@@@
 0x1025d5e0 data   ??_R4C_ItemGEDanePrintReport@@6BIClientRenderable@@@ ??_R4C_ItemGEDanePrintReport@@6BIClientRenderable@@@
 0x1025d5f4 data   ??_R4C_ItemGEDanePrintReport@@6BIClientNetworkable@@@ ??_R4C_ItemGEDanePrintReport@@6BIClientNetworkable@@@
 0x1025d608 data   ??_R4C_ItemGEDanePrintReport@@6BIClientCollideable@@@ ??_R4C_ItemGEDanePrintReport@@6BIClientCollideable@@@
