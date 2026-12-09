@@ -11544,6 +11544,14 @@ struct G_104e0b74	// constructed by 0x1010e290, destroyed by 0x1010e2d0
 G_104e0b74 g_104e0b74;
 // END FUNCTION
 
+// FUNCTION: 0x1011c120 size=0x5
+struct E_1011c120	// an empty inline constructor
+{
+	E_1011c120() {}
+};
+E_1011c120 g_init_1011c120;
+// END FUNCTION
+
 // FUNCTION: 0x1011fed0 size=0x5
 #include "CSolidSetDefaults.h"
 CSolidSetDefaults g_104e0c30;
