@@ -5665,6 +5665,7 @@
 0x100caa00 func   ?sub_100caa00@CUtlLinkedList12@@QAEXH@Z CUtlLinkedList12::sub_100caa00
 0x100caa80 func   ?sub_100caa80@CUtlMemory12@@QAEXH@Z CUtlMemory12::sub_100caa80
 0x100caaf0 func   ?vfunc0@CCamoTextureRegen@@UAEHHHH@Z CCamoTextureRegen::vfunc0
+0x100caaf0 func   ?vfunc0@CCamoTextureRegen@@UAEXHHH@Z CCamoTextureRegen::vfunc0
 0x100cab10 func   ??0CCamoMaterialProxy@@QAE@XZ CCamoMaterialProxy::CCamoMaterialProxy
 0x100cab50 func   ?vfunc1@CCamoTextureRegen@@UAEXXZ CCamoTextureRegen::vfunc1
 0x100cab60 func   ?vfunc2@CCamoMaterialProxy@@UAEXXZ CCamoMaterialProxy::vfunc2
