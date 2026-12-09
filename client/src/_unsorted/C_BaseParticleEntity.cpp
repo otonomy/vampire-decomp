@@ -47,3 +47,14 @@ void C_BaseParticleEntity::vfunc120()
 {
 }
 // END FUNCTION
+
+// FUNCTION: 0x1007f540 size=0x5
+#include "C_BaseParticleEntity.h"
+namespace lifted {
+int sub_100a2930();
+}
+void C_BaseParticleEntity::vfunc95()
+{
+    lifted::sub_100a2930();
+}
+// END FUNCTION
