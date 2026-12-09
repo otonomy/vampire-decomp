@@ -17356,6 +17356,7 @@
 0x102637a4 data   ??_R2CFrenzyBar@@8 ??_R2CFrenzyBar@@8
 0x102637c0 data   ??_R3CFrenzyBar@@8 ??_R3CFrenzyBar@@8
 0x102637d0 data   ??_R4CFrenzyBar@@6BIManagedHudElement@@@ ??_R4CFrenzyBar@@6BIManagedHudElement@@@
+0x102637e4 data   ??_R4CHealthAnkh@@6BCBasePanel@@@ ??_R4CHealthAnkh@@6BCBasePanel@@@
 0x102637e4 data   ??_R4CHealthAnkh@@6BCManagedHudElement@@@ ??_R4CHealthAnkh@@6BCManagedHudElement@@@
 0x102637f8 data   ??_R1A@?0A@A@CHealthAnkh@@8 ??_R1A@?0A@A@CHealthAnkh@@8
 0x10263810 data   ??_R2CHealthAnkh@@8 ??_R2CHealthAnkh@@8
