@@ -5786,6 +5786,14 @@ public:
 CLinkEntity_1001f620 g_CLinkEntity_1001f620;
 // END FUNCTION
 
+// FUNCTION: 0x1001f6e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001f730();
+extern RecvTable g_102e437c;
+ClientClassReg g_102e5c88("CItemGGarysFilm", (void *)sub_1001f730, 0, &g_102e437c);
+// END FUNCTION
+
 // FUNCTION: 0x1001f790 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e437c;
