@@ -18563,6 +18563,7 @@
 0x10268fec data   ??_R3C_ServerRagdoll@@8 ??_R3C_ServerRagdoll@@8
 0x10268ffc data   ??_R4C_ServerRagdoll@@6BIClientThinkable@@@ ??_R4C_ServerRagdoll@@6BIClientThinkable@@@
 0x10269010 data   ??_R4C_ServerRagdollAttached@@6BC_ServerRagdoll@@@ ??_R4C_ServerRagdollAttached@@6BC_ServerRagdoll@@@
+0x10269010 data   ??_R4C_ServerRagdollAttached@@6BIClientUnknown@@@ ??_R4C_ServerRagdollAttached@@6BIClientUnknown@@@
 0x10269024 data   ??_R4C_ServerRagdollAttached@@6BIClientRenderable@@@ ??_R4C_ServerRagdollAttached@@6BIClientRenderable@@@
 0x10269038 data   ??_R4C_ServerRagdollAttached@@6BIClientCollideable@@@ ??_R4C_ServerRagdollAttached@@6BIClientCollideable@@@
 0x1026904c data   ??_R4C_ServerRagdollAttached@@6BIClientNetworkable@@@ ??_R4C_ServerRagdollAttached@@6BIClientNetworkable@@@
