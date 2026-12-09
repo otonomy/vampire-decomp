@@ -15829,6 +15829,7 @@
 0x1025c1d4 data   ??_R3C_WeaponThrown_Chang_Ghost@@8 ??_R3C_WeaponThrown_Chang_Ghost@@8
 0x1025c1e4 data   ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientThinkable@@@ ??_R4C_WeaponThrown_Chang_Ghost@@6BIClientThinkable@@@
 0x1025c1f8 data   ??_R4C_ItemGDrugsMorphineBottle@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGDrugsMorphineBottle@@6BC_BaseCombatWeapon@@@
+0x1025c1f8 data   ??_R4C_ItemGDrugsMorphineBottle@@6BIClientUnknown@@@ ??_R4C_ItemGDrugsMorphineBottle@@6BIClientUnknown@@@
 0x1025c20c data   ??_R4C_ItemGDrugsMorphineBottle@@6BIClientRenderable@@@ ??_R4C_ItemGDrugsMorphineBottle@@6BIClientRenderable@@@
 0x1025c220 data   ??_R4C_ItemGDrugsMorphineBottle@@6BIClientNetworkable@@@ ??_R4C_ItemGDrugsMorphineBottle@@6BIClientNetworkable@@@
 0x1025c234 data   ??_R4C_ItemGDrugsMorphineBottle@@6BIClientCollideable@@@ ??_R4C_ItemGDrugsMorphineBottle@@6BIClientCollideable@@@
