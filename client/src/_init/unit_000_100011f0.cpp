@@ -9687,6 +9687,14 @@ template <> int ClientClassInit<DT_PlayerLocalPredictedData::ignored>(DT_PlayerL
 int g_104a3394 = ClientClassInit((DT_PlayerLocalPredictedData::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100bce60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bceb0();
+extern RecvTable g_104a33b4;
+ClientClassReg g_104a38dc("CPlayerResource", (void *)sub_100bceb0, 0, &g_104a33b4);
+// END FUNCTION
+
 // FUNCTION: 0x100bd9f0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a3a24;
