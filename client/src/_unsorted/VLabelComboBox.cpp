@@ -51,3 +51,14 @@ void VLabelComboBox::vfunc98()
     lifted::sub_101b3900();
 }
 // END FUNCTION
+
+// FUNCTION: 0x101764e0 size=0x5
+#include "VLabelComboBox.h"
+namespace lifted {
+int sub_101bb1a0();
+}
+void VLabelComboBox::vfunc101()
+{
+    lifted::sub_101bb1a0();
+}
+// END FUNCTION
