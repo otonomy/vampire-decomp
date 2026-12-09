@@ -16504,6 +16504,7 @@
 0x1025f8e8 data   ??_R3C_ItemKGimbleKey@@8 ??_R3C_ItemKGimbleKey@@8
 0x1025f8f8 data   ??_R4C_ItemKGimbleKey@@6BIClientThinkable@@@ ??_R4C_ItemKGimbleKey@@6BIClientThinkable@@@
 0x1025f90c data   ??_R4C_ItemKLuckyStarMurderKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKLuckyStarMurderKey@@6BC_BaseCombatWeapon@@@
+0x1025f90c data   ??_R4C_ItemKLuckyStarMurderKey@@6BIClientUnknown@@@ ??_R4C_ItemKLuckyStarMurderKey@@6BIClientUnknown@@@
 0x1025f920 data   ??_R4C_ItemKLuckyStarMurderKey@@6BIClientRenderable@@@ ??_R4C_ItemKLuckyStarMurderKey@@6BIClientRenderable@@@
 0x1025f934 data   ??_R4C_ItemKLuckyStarMurderKey@@6BIClientNetworkable@@@ ??_R4C_ItemKLuckyStarMurderKey@@6BIClientNetworkable@@@
 0x1025f948 data   ??_R4C_ItemKLuckyStarMurderKey@@6BIClientCollideable@@@ ??_R4C_ItemKLuckyStarMurderKey@@6BIClientCollideable@@@
