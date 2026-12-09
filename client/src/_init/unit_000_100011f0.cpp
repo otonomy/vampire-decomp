@@ -6241,6 +6241,14 @@ public:
 CLinkEntity_100216a0 g_CLinkEntity_100216a0;
 // END FUNCTION
 
+// FUNCTION: 0x10021760 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100217b0();
+extern RecvTable g_102e59c0;
+ClientClassReg g_102e3aec("CItemKOceanHouseBasementKey", (void *)sub_100217b0, 0, &g_102e59c0);
+// END FUNCTION
+
 // FUNCTION: 0x10021810 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e59c0;
