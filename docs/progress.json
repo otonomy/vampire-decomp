@@ -9,7 +9,7 @@
   {
    "name": "client.dll",
    "code": 1973229,
-   "done": 0.9919237282938405
+   "done": 1.0
   },
   {
    "name": "GameUI.dll",
@@ -236,12 +236,12 @@
  "client": [
   {
    "name": "no file yet",
-   "cpp": 1023195,
+   "cpp": 1036891,
    "asm": 34262,
-   "open": 13696,
-   "n_cpp": 8335,
+   "open": 0,
+   "n_cpp": 8340,
    "n_asm": 62,
-   "n_open": 5
+   "n_open": 0
   },
   {
    "name": "cl_dll",
