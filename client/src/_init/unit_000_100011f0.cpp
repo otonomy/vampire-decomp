@@ -173,6 +173,14 @@ template <> int ClientClassInit<DT_OccultRegen::ignored>(DT_OccultRegen::ignored
 int g_102decec = ClientClassInit((DT_OccultRegen::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10003fd0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10004020();
+extern RecvTable g_102ded3c;
+ClientClassReg g_102ded50("CParticleStorm", (void *)sub_10004020, 0, &g_102ded3c);
+// END FUNCTION
+
 // FUNCTION: 0x10005cc0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102df168;
