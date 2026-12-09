@@ -161699,6 +161699,49 @@ int CUnknown101c6c00::sub_101c6c00()
 }
 // END FUNCTION
 
+// FUNCTION: 0x101c7530 size=0x5
+#pragma pointers_to_members(full_generality, virtual_inheritance)
+class CPanel_102da9b8;
+typedef void (CPanel_102da9b8::*MessageFunc_102da9b8)(void);
+extern char g_102d9a28[];
+extern char g_102dab1c[];
+extern char g_102dab28[];
+class CPanel_102da9b8 { public: int m_0; };
+class CDerived0_102da9b8 : public CPanel_102da9b8 { public: void sub_101ac880(); void sub_101c7080(); void sub_101c70b0(); void sub_101c7490(); };
+struct MessageMapTail_102da9b8	// MessageMapItem_t from func on
+{
+	MessageFunc_102da9b8 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMapItem_102da9b8
+{
+	const char *name;
+	int id;
+	MessageFunc_102da9b8 func;
+	int numParams;
+	int firstParamType;
+	const char *firstParamName;
+	int secondParamType;
+	const char *secondParamName;
+	int nameSymbol;
+	int firstParamSymbol;
+	int secondParamSymbol;
+};
+struct MessageMap_102da9b8
+{
+	MessageMapTail_102da9b8 first;
+	MessageMapItem_102da9b8 rest[3];
+};
+MessageMap_102da9b8 g_102da9b8 = { { (MessageFunc_102da9b8)&CDerived0_102da9b8::sub_101c7490, 0 }, { { g_102d9a28, 0, (MessageFunc_102da9b8)&CDerived0_102da9b8::sub_101ac880, 0 }, { g_102dab28, 0, (MessageFunc_102da9b8)&CDerived0_102da9b8::sub_101c7080, 0 }, { g_102dab1c, 0, (MessageFunc_102da9b8)&CDerived0_102da9b8::sub_101c70b0, 0 } } };
+// END FUNCTION
+
 // FUNCTION: 0x101c7660 size=0x25
 namespace lifted {
 extern char g_10254a4c;
