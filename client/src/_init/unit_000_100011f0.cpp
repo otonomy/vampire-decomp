@@ -341,6 +341,14 @@ public:
 CLinkEntity_100069c0 g_CLinkEntity_100069c0;
 // END FUNCTION
 
+// FUNCTION: 0x10006a30 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10006a80();
+extern RecvTable g_102dfab8;
+ClientClassReg g_102df87c("CWeaponRanged_Thaumaturgy", (void *)sub_10006a80, 0, &g_102dfab8);
+// END FUNCTION
+
 // FUNCTION: 0x10006ac0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dfab8;
