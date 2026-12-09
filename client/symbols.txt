@@ -16685,6 +16685,7 @@
 0x10260798 data   ??_R3C_ItemKOHFrontKey@@8 ??_R3C_ItemKOHFrontKey@@8
 0x102607a8 data   ??_R4C_ItemKOHFrontKey@@6BIClientThinkable@@@ ??_R4C_ItemKOHFrontKey@@6BIClientThinkable@@@
 0x102607bc data   ??_R4C_ItemKFUOfficeKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKFUOfficeKey@@6BC_BaseCombatWeapon@@@
+0x102607bc data   ??_R4C_ItemKFUOfficeKey@@6BIClientUnknown@@@ ??_R4C_ItemKFUOfficeKey@@6BIClientUnknown@@@
 0x102607d0 data   ??_R4C_ItemKFUOfficeKey@@6BIClientRenderable@@@ ??_R4C_ItemKFUOfficeKey@@6BIClientRenderable@@@
 0x102607e4 data   ??_R4C_ItemKFUOfficeKey@@6BIClientNetworkable@@@ ??_R4C_ItemKFUOfficeKey@@6BIClientNetworkable@@@
 0x102607f8 data   ??_R4C_ItemKFUOfficeKey@@6BIClientCollideable@@@ ??_R4C_ItemKFUOfficeKey@@6BIClientCollideable@@@
