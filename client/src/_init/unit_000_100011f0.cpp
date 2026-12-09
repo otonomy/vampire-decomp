@@ -1641,6 +1641,21 @@ template <> int ClientClassInit<DT_WeaponMelee_Claws_Ghoul::ignored>(DT_WeaponMe
 int g_102e56b4 = ClientClassInit((DT_WeaponMelee_Claws_Ghoul::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000cf10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000cf40();
+class CLinkEntity_1000cf20
+{
+public:
+	CLinkEntity_1000cf20()
+	{
+		sub_100cde00()->vfunc0("item_w_rem_m_700_bach", "C_WeaponRanged_Rifle_RemingtonBach", 2424, (void *(*)(void))sub_1000cf40);
+	}
+};
+CLinkEntity_1000cf20 g_CLinkEntity_1000cf20;
+// END FUNCTION
+
 // FUNCTION: 0x1000d090 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e53e8;
