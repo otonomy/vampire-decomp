@@ -24125,6 +24125,12 @@ int sub_100429f0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10042b60 size=0xa
+#define PCD_INITIALIZERS
+#include "CDirtySpatialPartitionEntityList.h"
+static CDirtySpatialPartitionEntityList g_103eca30;
+// END FUNCTION
+
 // FUNCTION: 0x10044400 size=0x20
 namespace lifted {
 extern int g_104a5808;
