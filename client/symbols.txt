@@ -4131,6 +4131,7 @@
 0x1008c9e0 func   ?sub_1008c9e0@@YA_NPAUStudioHdr@@HMPBMPAVVector@@PAVQAngle@@@Z sub_1008c9e0
 0x1008cb40 func   ?sub_1008cb40@@YAMPAUStudioHdr@@HPBMM@Z sub_1008cb40
 0x1008cbc0 func   ?sub_1008cbc0@@YAHPADPBD@Z sub_1008cbc0
+0x1008cc60 func   ?sub_1008cc60@@YAHXZ sub_1008cc60
 0x1008cc70 func   ?sub_1008cc70@@YAHPAUModelV@@PBD@Z sub_1008cc70
 0x1008cdc0 func   ?sub_1008cdc0@@YAHPAUTableView@@PBD@Z sub_1008cdc0
 0x1008ce10 func   ?sub_1008ce10@@YAPAXPAX@Z sub_1008ce10

@@ -53016,6 +53016,16 @@ int sub_1008cbc0(char *pHdr, const char *pszName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1008cc60 size=0x5
+namespace lifted {
+int sub_1008cbc0();
+}
+int sub_1008cc60()
+{
+    return lifted::sub_1008cbc0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1008cc70 size=0x148
 #include "utlvector.h"
 extern "C" __declspec(dllimport) int RandomInt(int, int);
