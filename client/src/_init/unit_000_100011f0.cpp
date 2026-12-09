@@ -7926,6 +7926,14 @@ int g_102ec45c = ClientClassInit((DT_TEBeamSpline::ignored *)0);
 C_TEBloodSprite g_102ec580;
 // END FUNCTION
 
+// FUNCTION: 0x10034420 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10034470();
+extern RecvTable g_102ec54c;
+ClientClassReg g_102ec560("CTEBloodSprite", 0, (void *)sub_10034470, &g_102ec54c);
+// END FUNCTION
+
 // FUNCTION: 0x10034480 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ec54c;
