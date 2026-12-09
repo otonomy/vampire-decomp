@@ -17601,6 +17601,7 @@
 0x10264878 data   ??_R3C_AI_BaseNPC@@8 ??_R3C_AI_BaseNPC@@8
 0x10264888 data   ??_R4C_AI_BaseNPC@@6BIClientThinkable@@@ ??_R4C_AI_BaseNPC@@6BIClientThinkable@@@
 0x1026489c data   ??_R4C_AI_BaseNPCTroika@@6BC_AI_BaseNPC@@@ ??_R4C_AI_BaseNPCTroika@@6BC_AI_BaseNPC@@@
+0x1026489c data   ??_R4C_AI_BaseNPCTroika@@6BIClientUnknown@@@ ??_R4C_AI_BaseNPCTroika@@6BIClientUnknown@@@
 0x102648b0 data   ??_R4C_AI_BaseNPCTroika@@6BIClientRenderable@@@ ??_R4C_AI_BaseNPCTroika@@6BIClientRenderable@@@
 0x102648c4 data   ??_R4C_AI_BaseNPCTroika@@6BIClientNetworkable@@@ ??_R4C_AI_BaseNPCTroika@@6BIClientNetworkable@@@
 0x102648d8 data   ??_R4C_AI_BaseNPCTroika@@6BIClientCollideable@@@ ??_R4C_AI_BaseNPCTroika@@6BIClientCollideable@@@
