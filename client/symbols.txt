@@ -16550,6 +16550,7 @@
 0x1025fc94 data   ??_R3C_ItemKMuseumStorageKey@@8 ??_R3C_ItemKMuseumStorageKey@@8
 0x1025fca4 data   ??_R4C_ItemKMuseumStorageKey@@6BIClientThinkable@@@ ??_R4C_ItemKMuseumStorageKey@@6BIClientThinkable@@@
 0x1025fcb8 data   ??_R4C_ItemKNetcafeOfficeKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKNetcafeOfficeKey@@6BC_BaseCombatWeapon@@@
+0x1025fcb8 data   ??_R4C_ItemKNetcafeOfficeKey@@6BIClientUnknown@@@ ??_R4C_ItemKNetcafeOfficeKey@@6BIClientUnknown@@@
 0x1025fccc data   ??_R4C_ItemKNetcafeOfficeKey@@6BIClientRenderable@@@ ??_R4C_ItemKNetcafeOfficeKey@@6BIClientRenderable@@@
 0x1025fce0 data   ??_R4C_ItemKNetcafeOfficeKey@@6BIClientNetworkable@@@ ??_R4C_ItemKNetcafeOfficeKey@@6BIClientNetworkable@@@
 0x1025fcf4 data   ??_R4C_ItemKNetcafeOfficeKey@@6BIClientCollideable@@@ ??_R4C_ItemKNetcafeOfficeKey@@6BIClientCollideable@@@
