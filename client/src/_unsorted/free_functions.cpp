@@ -28384,7 +28384,10 @@ const char * __stdcall sub_10056510(int i)
 {
     if (i < 0 || i >= 0x53)
         return "CHudInfoBar_Error";
-    return g_103ee160[i].name ? g_103ee160[i].name : "";
+    HudEntry56 *e = &g_103ee160[i];
+    if (e->name)
+        return e->name;
+    return "";
 }
 
 char * __stdcall sub_10056550(int i)
