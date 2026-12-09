@@ -16622,6 +16622,7 @@
 0x10260274 data   ??_R3C_ItemKTutorialChopshopStairsKey@@8 ??_R3C_ItemKTutorialChopshopStairsKey@@8
 0x10260284 data   ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientThinkable@@@ ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientThinkable@@@
 0x10260298 data   ??_R4C_ItemKTawniApartmentKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKTawniApartmentKey@@6BC_BaseCombatWeapon@@@
+0x10260298 data   ??_R4C_ItemKTawniApartmentKey@@6BIClientUnknown@@@ ??_R4C_ItemKTawniApartmentKey@@6BIClientUnknown@@@
 0x102602ac data   ??_R4C_ItemKTawniApartmentKey@@6BIClientRenderable@@@ ??_R4C_ItemKTawniApartmentKey@@6BIClientRenderable@@@
 0x102602c0 data   ??_R4C_ItemKTawniApartmentKey@@6BIClientNetworkable@@@ ??_R4C_ItemKTawniApartmentKey@@6BIClientNetworkable@@@
 0x102602d4 data   ??_R4C_ItemKTawniApartmentKey@@6BIClientCollideable@@@ ??_R4C_ItemKTawniApartmentKey@@6BIClientCollideable@@@
