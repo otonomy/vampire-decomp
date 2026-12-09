@@ -10090,6 +10090,7 @@
 0x10170c20 func   ?sub_10170c20@@YAXXZ sub_10170c20
 0x10170c30 func   ?sub_10170c30@@YAXH@Z sub_10170c30
 0x10170c60 func   ?Think@VBarterUI@@WBA@AEXXZ VBarterUI::Think
+0x10170c70 func   ??_EVBarterUI@@WBA@AEPAXI@Z ??_EVBarterUI@@WBA@AEPAXI@Z
 0x10170c90 func   ?vfunc10@VBarterUI@@UAE_NXZ VBarterUI::vfunc10
 0x10170cc0 func   ?sub_10170cc0@@YAHXZ sub_10170cc0
 0x10170cf0 func   ?sub_10170cf0@@YAHXZ sub_10170cf0
