@@ -18123,6 +18123,7 @@
 0x10267030 data   ??_R3ISpatialLeafEnumerator@@8 ??_R3ISpatialLeafEnumerator@@8
 0x10267040 data   ??_R4ISpatialLeafEnumerator@@6B@ ??_R4ISpatialLeafEnumerator@@6B@
 0x10267054 data   ??_R4CClientLeafSystem@@6BIClientLeafSystem@@@ ??_R4CClientLeafSystem@@6BIClientLeafSystem@@@
+0x10267054 data   ??_R4CClientLeafSystem@@6BIClientLeafSystemEngine@@@ ??_R4CClientLeafSystem@@6BIClientLeafSystemEngine@@@
 0x10267068 data   ??_R4CClientLeafSystem@@6BIGameSystem@@@ ??_R4CClientLeafSystem@@6BIGameSystem@@@
 0x1026707c data   ??_R17?0A@A@ISpatialLeafEnumerator@@8 ??_R17?0A@A@ISpatialLeafEnumerator@@8
 0x10267094 data   ??_R13?0A@A@IGameSystem@@8 ??_R13?0A@A@IGameSystem@@8
