@@ -17636,6 +17636,7 @@
 0x10264b2c data   ??_R3C_BaseAnimatingOverlay@@8 ??_R3C_BaseAnimatingOverlay@@8
 0x10264b3c data   ??_R4C_BaseAnimatingOverlay@@6BIClientThinkable@@@ ??_R4C_BaseAnimatingOverlay@@6BIClientThinkable@@@
 0x10264b50 data   ??_R4C_BaseCombatCharacter@@6BC_BaseFlex@@@ ??_R4C_BaseCombatCharacter@@6BC_BaseFlex@@@
+0x10264b50 data   ??_R4C_BaseCombatCharacter@@6BIClientUnknown@@@ ??_R4C_BaseCombatCharacter@@6BIClientUnknown@@@
 0x10264b64 data   ??_R4C_BaseCombatCharacter@@6BIClientRenderable@@@ ??_R4C_BaseCombatCharacter@@6BIClientRenderable@@@
 0x10264b78 data   ??_R4C_BaseCombatCharacter@@6BIClientNetworkable@@@ ??_R4C_BaseCombatCharacter@@6BIClientNetworkable@@@
 0x10264b8c data   ??_R4C_BaseCombatCharacter@@6BIClientCollideable@@@ ??_R4C_BaseCombatCharacter@@6BIClientCollideable@@@
