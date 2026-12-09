@@ -4196,6 +4196,21 @@ template <> int ClientClassInit<DT_ItemGRingGold::ignored>(DT_ItemGRingGold::ign
 int g_102e6e98 = ClientClassInit((DT_ItemGRingGold::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10018590 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100185c0();
+class CLinkEntity_100185a0
+{
+public:
+	CLinkEntity_100185a0()
+	{
+		sub_100cde00()->vfunc0("item_g_ring_silver", "C_ItemGRingSilver", 2424, (void *(*)(void))sub_100185c0);
+	}
+};
+CLinkEntity_100185a0 g_CLinkEntity_100185a0;
+// END FUNCTION
+
 // FUNCTION: 0x10018710 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0e68;
