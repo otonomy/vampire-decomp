@@ -17723,6 +17723,7 @@
 0x102651dc data   ??_R3C_EnvParticle@@8 ??_R3C_EnvParticle@@8
 0x102651ec data   ??_R4C_EnvParticle@@6BIClientThinkable@@@ ??_R4C_EnvParticle@@6BIClientThinkable@@@
 0x10265200 data   ??_R4C_ThaumaturgyParticle@@6BC_EnvParticle@@@ ??_R4C_ThaumaturgyParticle@@6BC_EnvParticle@@@
+0x10265200 data   ??_R4C_ThaumaturgyParticle@@6BIClientUnknown@@@ ??_R4C_ThaumaturgyParticle@@6BIClientUnknown@@@
 0x10265214 data   ??_R4C_ThaumaturgyParticle@@6BIClientRenderable@@@ ??_R4C_ThaumaturgyParticle@@6BIClientRenderable@@@
 0x10265228 data   ??_R4C_ThaumaturgyParticle@@6BIClientCollideable@@@ ??_R4C_ThaumaturgyParticle@@6BIClientCollideable@@@
 0x1026523c data   ??_R4C_ThaumaturgyParticle@@6BIClientNetworkable@@@ ??_R4C_ThaumaturgyParticle@@6BIClientNetworkable@@@
