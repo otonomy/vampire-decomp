@@ -7640,6 +7640,14 @@ void * sub_1002a2e0(void);
 InterfaceReg g_102ea898(sub_1002a2e0, "VClientPrediction001");
 // END FUNCTION
 
+// FUNCTION: 0x1002a440 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1002a490();
+extern RecvTable g_102eab98;
+ClientClassReg g_102eab34("CBatSwarm", (void *)sub_1002a490, 0, &g_102eab98);
+// END FUNCTION
+
 // FUNCTION: 0x1002a4d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eab98;
