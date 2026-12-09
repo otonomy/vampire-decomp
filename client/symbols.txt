@@ -17349,6 +17349,7 @@
 0x10263738 data   ??_R2CFeedBar@@8 ??_R2CFeedBar@@8
 0x10263754 data   ??_R3CFeedBar@@8 ??_R3CFeedBar@@8
 0x10263764 data   ??_R4CFeedBar@@6BIManagedHudElement@@@ ??_R4CFeedBar@@6BIManagedHudElement@@@
+0x10263778 data   ??_R4CFrenzyBar@@6BCBasePanel@@@ ??_R4CFrenzyBar@@6BCBasePanel@@@
 0x10263778 data   ??_R4CFrenzyBar@@6BCManagedHudElement@@@ ??_R4CFrenzyBar@@6BCManagedHudElement@@@
 0x1026378c data   ??_R1A@?0A@A@CFrenzyBar@@8 ??_R1A@?0A@A@CFrenzyBar@@8
 0x102637a4 data   ??_R2CFrenzyBar@@8 ??_R2CFrenzyBar@@8
