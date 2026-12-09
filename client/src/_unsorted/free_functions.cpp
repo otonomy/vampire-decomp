@@ -106280,6 +106280,8 @@ int CUnknown10141b00::sub_10141b00()
 // END FUNCTION
 
 // FUNCTION: 0x10141b10 size=0x59
+#include "CUnknown101439f0.h"
+
 struct NameRec8
 {
 	char m_pad0[4];
@@ -106292,19 +106294,8 @@ struct SelfView
 	int m_index;
 };
 
-class InitView
-{
-public:
-	void *sub_101439f0(int);
-};
-
 extern int g_105e775c;
 extern NameRec8 **g_105e7760;
-extern char g_10680e28;
-extern char g_10680e30[16];
-
-void sub_10144c90();
-extern "C" int atexit(void (*)(void));
 
 const char *__fastcall sub_10141b10(SelfView *self)
 {
@@ -106317,13 +106308,8 @@ const char *__fastcall sub_10141b10(SelfView *self)
 	}
 	else
 	{
-		if ( ( g_10680e28 & 1 ) == 0 )
-		{
-			g_10680e28 |= 1;
-			((InitView *)g_10680e30)->sub_101439f0(-1);
-			atexit(sub_10144c90);
-		}
-		p = (NameRec8 *)g_10680e30;
+		static CUnknown101439f0 s_default(-1);
+		p = (NameRec8 *)&s_default;
 	}
 
 	return p->m_name ? p->m_name : "";
