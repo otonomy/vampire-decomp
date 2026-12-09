@@ -12055,6 +12055,17 @@ struct G_105f99e0	// constructed by 0x101624d0, destroyed by 0x10162560
 G_105f99e0 g_105f99e0;
 // END FUNCTION
 
+// FUNCTION: 0x10163220 size=0xa
+struct C10163260 { void * sub_10163260(); };
+struct C10163290 { void sub_10163290(); };
+struct G_105faa18	// constructed by 0x10163260, destroyed by 0x10163290
+{
+	G_105faa18() { ((C10163260 *)this)->sub_10163260(); }
+	~G_105faa18() { ((C10163290 *)this)->sub_10163290(); }
+};
+G_105faa18 g_105faa18;
+// END FUNCTION
+
 // FUNCTION: 0x10164ab0 size=0xa
 #include "ConVar.h"
 ConVar g_105faac8("scr_printspeed", "8", 0);
