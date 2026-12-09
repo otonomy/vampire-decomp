@@ -16432,6 +16432,7 @@
 0x1025f308 data   ??_R3C_ItemKMuriettaKey@@8 ??_R3C_ItemKMuriettaKey@@8
 0x1025f318 data   ??_R4C_ItemKMuriettaKey@@6BIClientThinkable@@@ ??_R4C_ItemKMuriettaKey@@6BIClientThinkable@@@
 0x1025f32c data   ??_R4C_ItemKOceanHouseSewerKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKOceanHouseSewerKey@@6BC_BaseCombatWeapon@@@
+0x1025f32c data   ??_R4C_ItemKOceanHouseSewerKey@@6BIClientUnknown@@@ ??_R4C_ItemKOceanHouseSewerKey@@6BIClientUnknown@@@
 0x1025f340 data   ??_R4C_ItemKOceanHouseSewerKey@@6BIClientRenderable@@@ ??_R4C_ItemKOceanHouseSewerKey@@6BIClientRenderable@@@
 0x1025f354 data   ??_R4C_ItemKOceanHouseSewerKey@@6BIClientNetworkable@@@ ??_R4C_ItemKOceanHouseSewerKey@@6BIClientNetworkable@@@
 0x1025f368 data   ??_R4C_ItemKOceanHouseSewerKey@@6BIClientCollideable@@@ ??_R4C_ItemKOceanHouseSewerKey@@6BIClientCollideable@@@
