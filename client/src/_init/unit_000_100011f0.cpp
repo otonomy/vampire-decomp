@@ -6541,6 +6541,21 @@ template <> int ClientClassInit<DT_ItemKLeopoldIntKey::ignored>(DT_ItemKLeopoldI
 int g_102e5d10 = ClientClassInit((DT_ItemKLeopoldIntKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10022d10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10022d40();
+class CLinkEntity_10022d20
+{
+public:
+	CLinkEntity_10022d20()
+	{
+		sub_100cde00()->vfunc0("item_k_museum_basement_key", "C_ItemKMuseumBasementKey", 2424, (void *(*)(void))sub_10022d40);
+	}
+};
+CLinkEntity_10022d20 g_CLinkEntity_10022d20;
+// END FUNCTION
+
 // FUNCTION: 0x10022e90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e067c;
