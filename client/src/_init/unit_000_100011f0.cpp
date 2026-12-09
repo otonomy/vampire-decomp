@@ -12835,6 +12835,14 @@ Vector g_10618f7c(0.0f, 0.0f, 0.0f);
 Vector g_10619134(0.0f, 0.0f, 0.0f);
 // END FUNCTION
 
+// FUNCTION: 0x10197b60 size=0x5
+struct E_10197b60	// an empty inline constructor
+{
+	E_10197b60() {}
+};
+E_10197b60 g_init_10197b60;
+// END FUNCTION
+
 // FUNCTION: 0x10197b80 size=0xa
 #include "ConVar.h"
 ConVar g_10618a70("cl_copyframebuffertotexture", "1", 0);
