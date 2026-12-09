@@ -17041,6 +17041,7 @@
 0x10262254 data   ??_R3C_TEFogRipple@@8 ??_R3C_TEFogRipple@@8
 0x10262264 data   ??_R4C_TEFogRipple@@6BIClientNetworkable@@@ ??_R4C_TEFogRipple@@6BIClientNetworkable@@@
 0x10262278 data   ??_R4C_TEFootprintDecal@@6BC_BaseTempEntity@@@ ??_R4C_TEFootprintDecal@@6BC_BaseTempEntity@@@
+0x10262278 data   ??_R4C_TEFootprintDecal@@6BIClientUnknown@@@ ??_R4C_TEFootprintDecal@@6BIClientUnknown@@@
 0x1026228c data   ??_R1A@?0A@A@C_TEFootprintDecal@@8 ??_R1A@?0A@A@C_TEFootprintDecal@@8
 0x102622a4 data   ??_R2C_TEFootprintDecal@@8 ??_R2C_TEFootprintDecal@@8
 0x102622bc data   ??_R3C_TEFootprintDecal@@8 ??_R3C_TEFootprintDecal@@8
