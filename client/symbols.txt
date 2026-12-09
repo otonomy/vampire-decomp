@@ -17450,6 +17450,7 @@
 0x10263dac data   ??_R2CMoneyBar@@8 ??_R2CMoneyBar@@8
 0x10263dc8 data   ??_R3CMoneyBar@@8 ??_R3CMoneyBar@@8
 0x10263dd8 data   ??_R4CMoneyBar@@6BIManagedHudElement@@@ ??_R4CMoneyBar@@6BIManagedHudElement@@@
+0x10263dec data   ??_R4CPhysicsHand@@6BCBasePanel@@@ ??_R4CPhysicsHand@@6BCBasePanel@@@
 0x10263dec data   ??_R4CPhysicsHand@@6BCManagedHudElement@@@ ??_R4CPhysicsHand@@6BCManagedHudElement@@@
 0x10263e00 data   ??_R1A@?0A@A@CPhysicsHand@@8 ??_R1A@?0A@A@CPhysicsHand@@8
 0x10263e18 data   ??_R2CPhysicsHand@@8 ??_R2CPhysicsHand@@8
