@@ -121833,6 +121833,23 @@ void CUnknown101f1e20::sub_101539e0()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10153a50 size=0xa
+#define PCD_INITIALIZERS
+#include "Pool.h"
+struct CUnknown1010e2d0 { int sub_1010e2d0(); };
+struct PoolT_105eb308	// a class's fixed-size allocator (DEFINE_FIXEDSIZE_ALLOCATOR): the pool's constructor and destructor bodies
+{
+	PoolT_105eb308() { ((Pool *)this)->sub_1010e290(0x38, 0x1e, 2); }
+	~PoolT_105eb308() { ((CUnknown1010e2d0 *)this)->sub_1010e2d0(); }
+	char m_data[sizeof(Pool)];
+};
+struct SM_105eb308
+{
+	static PoolT_105eb308 g_105eb308;
+};
+PoolT_105eb308 SM_105eb308::g_105eb308;
+// END FUNCTION
+
 // FUNCTION: 0x10153b60 size=0x36
 #include "IKeyValues.h"
 
