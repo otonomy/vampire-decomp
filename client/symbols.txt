@@ -17140,6 +17140,7 @@
 0x10262948 data   ??_R3C_TEPlayerDecal@@8 ??_R3C_TEPlayerDecal@@8
 0x10262958 data   ??_R4C_TEPlayerDecal@@6BIClientNetworkable@@@ ??_R4C_TEPlayerDecal@@6BIClientNetworkable@@@
 0x1026296c data   ??_R4C_TEShowLine@@6BC_TEParticleSystem@@@ ??_R4C_TEShowLine@@6BC_TEParticleSystem@@@
+0x1026296c data   ??_R4C_TEShowLine@@6BIClientUnknown@@@ ??_R4C_TEShowLine@@6BIClientUnknown@@@
 0x10262980 data   ??_R1A@?0A@A@C_TEShowLine@@8 ??_R1A@?0A@A@C_TEShowLine@@8
 0x10262998 data   ??_R2C_TEShowLine@@8 ??_R2C_TEShowLine@@8
 0x102629b4 data   ??_R3C_TEShowLine@@8 ??_R3C_TEShowLine@@8
