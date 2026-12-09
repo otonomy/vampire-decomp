@@ -10197,6 +10197,17 @@ ConVar g_104cfdf0("cl_hudenable", "1", 0, "Enable/disable the HUD drawing for pr
 ConVar g_104cfeb8("hidehud", "0", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100f05d0 size=0xa
+struct C100f06b0 { void * sub_100f06b0(); };
+struct C100f0930 { void sub_100f0930(); };
+struct G_104cfe38	// constructed by 0x100f06b0, destroyed by 0x100f0930
+{
+	G_104cfe38() { ((C100f06b0 *)this)->sub_100f06b0(); }
+	~G_104cfe38() { ((C100f0930 *)this)->sub_100f0930(); }
+};
+G_104cfe38 g_104cfe38;
+// END FUNCTION
+
 // FUNCTION: 0x100f1350 size=0xa
 #include "ConVar.h"
 ConVar g_104cff00("hud_saytext_time", "12", 0);
