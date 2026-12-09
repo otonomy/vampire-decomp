@@ -12955,6 +12955,16 @@ ConVar g_10618ea8("cl_force_cinebar", "-1", 0);
 ConVar g_10678d48("hud_drawhistory_time", "5", 0);
 // END FUNCTION
 
+// FUNCTION: 0x101a74b0 size=0x5
+int sub_101a74d0(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_10678d90	// constructed by 0x100f2720
+{
+	G_10678d90() { ((C100f2720 *)this)->sub_100f2720(sub_101a74d0); }
+};
+G_10678d90 g_10678d90;
+// END FUNCTION
+
 // FUNCTION: 0x101a7550 size=0xa
 #include "ConCommand.h"
 void sub_101a74f0(void);
