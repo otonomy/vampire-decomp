@@ -3146,6 +3146,21 @@ template <> int ClientClassInit<DT_OccultExperience::ignored>(DT_OccultExperienc
 int g_102e12c0 = ClientClassInit((DT_OccultExperience::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10013a90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10013ac0();
+class CLinkEntity_10013aa0
+{
+public:
+	CLinkEntity_10013aa0()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_blood_buff", "C_OccultBloodBuff", 2424, (void *(*)(void))sub_10013ac0);
+	}
+};
+CLinkEntity_10013aa0 g_CLinkEntity_10013aa0;
+// END FUNCTION
+
 // FUNCTION: 0x10013c10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4ab4;
