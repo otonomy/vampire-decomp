@@ -12945,6 +12945,25 @@ Vector g_105fc470(0.0f, 0.0f, 0.0f);
 Vector g_105fc5a0(0.0f, 0.0f, 0.0f);
 // END FUNCTION
 
+// FUNCTION: 0x1018e5c0 size=0x5
+struct N_105fc3d8	// numbers set by an inline constructor
+{
+	float m_0;
+	float m_4;
+	float m_8;
+	char pad0[224];
+	float m_ec;
+	float m_f0;
+	float m_f4;
+	char pad1[196];
+	float m_1bc;
+	float m_1c0;
+	float m_1c4;
+	N_105fc3d8() { m_0 = 0.0f; m_4 = 0.0f; m_8 = 0.0f; m_1bc = 0.0f; m_1c0 = 0.0f; m_1c4 = 0.0f; m_ec = 0.0f; m_f0 = 0.0f; m_f4 = 0.0f; }
+};
+N_105fc3d8 g_105fc3d8;
+// END FUNCTION
+
 // FUNCTION: 0x1018e630 size=0x5
 struct E_1018e630	// an empty inline constructor
 {
