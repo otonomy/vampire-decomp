@@ -9946,6 +9946,7 @@
 0x1016ae60 func   ??_GVBarterIconButton@@UAEPAXI@Z ??_GVBarterIconButton@@UAEPAXI@Z
 0x1016ae80 func   ??1VBarterIconButton@@UAE@XZ VBarterIconButton::~VBarterIconButton
 0x1016ae80 func   ?sub_1016ae80@CUnknown1016ae80@@QAEHXZ CUnknown1016ae80::sub_1016ae80
+0x1016ae90 func   ?vfunc74@VBarterIconButton@@UAEHH@Z VBarterIconButton::vfunc74
 0x1016aea0 func   ?vfunc98@VBarterIconButton@@UAEXXZ VBarterIconButton::vfunc98
 0x1016afb0 func   ?vfunc85@VBarterIconButton@@UAEXXZ VBarterIconButton::vfunc85
 0x1016afd0 func   ?vfunc86@VBarterIconButton@@UAEXXZ VBarterIconButton::vfunc86
