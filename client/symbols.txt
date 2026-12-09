@@ -10036,6 +10036,7 @@
 0x10170e70 func   ?sub_10170e70@CUnknown10170e70@@QAEPAXHHHH@Z CUnknown10170e70::sub_10170e70
 0x10170eb0 func   ??_GVAnarchyLabel@@UAEPAXI@Z ??_GVAnarchyLabel@@UAEPAXI@Z
 0x10170ed0 func   ??1VAnarchyLabel@@UAE@XZ VAnarchyLabel::~VAnarchyLabel
+0x10170f00 func   ?vfunc74@VAnarchyLabel@@UAEHH@Z VAnarchyLabel::vfunc74
 0x10170f10 func   ?vfunc98@VAnarchyLabel@@UAEXXZ VAnarchyLabel::vfunc98
 0x10170f60 func   ?sub_10170f60@@YAHXZ sub_10170f60
 0x10170f70 func   ?sub_10170f70@@YAHXZ sub_10170f70

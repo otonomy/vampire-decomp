@@ -23,6 +23,15 @@ VAnarchyLabel::~VAnarchyLabel()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10170f00 size=0x5
+#include "VAnarchyLabel.h"
+#include "vgui2__Label.h"
+int VAnarchyLabel::vfunc74(int a)
+{
+	return Label::vfunc74(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10170f10 size=0x43
 #include "VAnarchyLabel.h"
 void VAnarchyLabel::vfunc98()
