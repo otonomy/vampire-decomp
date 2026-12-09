@@ -4476,6 +4476,21 @@ template <> int ClientClassInit<DT_ItemGDriversLicenseGimble::ignored>(DT_ItemGD
 int g_102e3374 = ClientClassInit((DT_ItemGDriversLicenseGimble::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10019990 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100199c0();
+class CLinkEntity_100199a0
+{
+public:
+	CLinkEntity_100199a0()
+	{
+		sub_100cde00()->vfunc0("item_g_werewolf_bloodpack", "C_ItemGWerewolfBlood", 2424, (void *(*)(void))sub_100199c0);
+	}
+};
+CLinkEntity_100199a0 g_CLinkEntity_100199a0;
+// END FUNCTION
+
 // FUNCTION: 0x10019b10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4a84;
