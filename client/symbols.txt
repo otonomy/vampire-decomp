@@ -14937,6 +14937,7 @@
 0x10257900 data   ??_R3C_TEConcussiveExplosion@@8 ??_R3C_TEConcussiveExplosion@@8
 0x10257910 data   ??_R4C_TEConcussiveExplosion@@6BIClientNetworkable@@@ ??_R4C_TEConcussiveExplosion@@6BIClientNetworkable@@@
 0x10257924 data   ??_R4C_MachineGun@@6BC_BaseCombatWeapon@@@ ??_R4C_MachineGun@@6BC_BaseCombatWeapon@@@
+0x10257924 data   ??_R4C_MachineGun@@6BIClientUnknown@@@ ??_R4C_MachineGun@@6BIClientUnknown@@@
 0x10257938 data   ??_R4C_MachineGun@@6BIClientRenderable@@@ ??_R4C_MachineGun@@6BIClientRenderable@@@
 0x1025794c data   ??_R4C_MachineGun@@6BIClientNetworkable@@@ ??_R4C_MachineGun@@6BIClientNetworkable@@@
 0x10257960 data   ??_R4C_MachineGun@@6BIClientCollideable@@@ ??_R4C_MachineGun@@6BIClientCollideable@@@
