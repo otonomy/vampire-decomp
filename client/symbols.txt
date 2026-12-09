@@ -17006,6 +17006,7 @@
 0x10261fd4 data   ??_R3C_TEDynamicLight@@8 ??_R3C_TEDynamicLight@@8
 0x10261fe4 data   ??_R4C_TEDynamicLight@@6BIClientNetworkable@@@ ??_R4C_TEDynamicLight@@6BIClientNetworkable@@@
 0x10261ff8 data   ??_R4C_TEEnergySplash@@6BC_BaseTempEntity@@@ ??_R4C_TEEnergySplash@@6BC_BaseTempEntity@@@
+0x10261ff8 data   ??_R4C_TEEnergySplash@@6BIClientUnknown@@@ ??_R4C_TEEnergySplash@@6BIClientUnknown@@@
 0x1026200c data   ??_R1A@?0A@A@C_TEEnergySplash@@8 ??_R1A@?0A@A@C_TEEnergySplash@@8
 0x10262024 data   ??_R2C_TEEnergySplash@@8 ??_R2C_TEEnergySplash@@8
 0x1026203c data   ??_R3C_TEEnergySplash@@8 ??_R3C_TEEnergySplash@@8
