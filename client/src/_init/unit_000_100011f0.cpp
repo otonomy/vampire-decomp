@@ -6906,6 +6906,14 @@ public:
 CLinkEntity_10024620 g_CLinkEntity_10024620;
 // END FUNCTION
 
+// FUNCTION: 0x100246e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10024730();
+extern RecvTable g_102e475c;
+ClientClassReg g_102dffac("CItemKTutorialChopshopStairsKey", (void *)sub_10024730, 0, &g_102e475c);
+// END FUNCTION
+
 // FUNCTION: 0x10024790 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e475c;
