@@ -15811,6 +15811,7 @@
 0x1025c05c data   ??_R3C_WeaponThrown_Grenade_Frag@@8 ??_R3C_WeaponThrown_Grenade_Frag@@8
 0x1025c06c data   ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientThinkable@@@ ??_R4C_WeaponThrown_Grenade_Frag@@6BIClientThinkable@@@
 0x1025c080 data   ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BC_BaseCombatWeapon@@@
+0x1025c080 data   ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientUnknown@@@ ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientUnknown@@@
 0x1025c094 data   ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientRenderable@@@ ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientRenderable@@@
 0x1025c0a8 data   ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientNetworkable@@@ ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientNetworkable@@@
 0x1025c0bc data   ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientCollideable@@@ ??_R4C_WeaponThrown_Chang_Energy_Ball@@6BIClientCollideable@@@
