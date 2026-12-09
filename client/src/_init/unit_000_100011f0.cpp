@@ -12301,6 +12301,16 @@ void sub_101746f0(void);
 ConCommand g_105fb0f8("chareditor", sub_101746f0, 0, 0, 0);
 // END FUNCTION
 
+// FUNCTION: 0x10174770 size=0x5
+int sub_10174790(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105fb178	// constructed by 0x100f2720
+{
+	G_105fb178() { ((C100f2720 *)this)->sub_100f2720(sub_10174790); }
+};
+G_105fb178 g_105fb178;
+// END FUNCTION
+
 // FUNCTION: 0x10174de0 size=0xa
 #include "ConCommand.h"
 void sub_10174dc0(void);
