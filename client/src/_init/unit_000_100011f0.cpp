@@ -7551,6 +7551,21 @@ template <> int ClientClassInit<DT_WeaponRanged_FlameThrower::ignored>(DT_Weapon
 int g_102ea134 = ClientClassInit((DT_WeaponRanged_FlameThrower::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10028290 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100282c0();
+class CLinkEntity_100282a0
+{
+public:
+	CLinkEntity_100282a0()
+	{
+		sub_100cde00()->vfunc0("weapon_physcannon", "C_WeaponGravityGun", 2480, (void *(*)(void))sub_100282c0);
+	}
+};
+CLinkEntity_100282a0 g_CLinkEntity_100282a0;
+// END FUNCTION
+
 // FUNCTION: 0x100284a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ea254;
