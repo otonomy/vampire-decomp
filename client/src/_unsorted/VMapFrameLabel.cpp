@@ -16,6 +16,15 @@ VMapFrameLabel *pcd_emit_101871f0(const VMapFrameLabel &other) { return new VMap
 VMapFrameLabel::~VMapFrameLabel() { sub_10187230(); }
 // END FUNCTION
 
+// FUNCTION: 0x10187250 size=0x5
+#include "VMapFrameLabel.h"
+#include "vgui2__Label.h"
+int VMapFrameLabel::vfunc74(int a)
+{
+	return Label::vfunc74(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10187260 size=0x6d
 #include "VMapFrameLabel.h"
 
