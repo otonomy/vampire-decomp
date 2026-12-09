@@ -6591,6 +6591,14 @@ public:
 CLinkEntity_10022fa0 g_CLinkEntity_10022fa0;
 // END FUNCTION
 
+// FUNCTION: 0x10023060 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100230b0();
+extern RecvTable g_102e71a4;
+ClientClassReg g_102e36f4("CItemKMuseumStoreroomKey", (void *)sub_100230b0, 0, &g_102e71a4);
+// END FUNCTION
+
 // FUNCTION: 0x10023110 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e71a4;
