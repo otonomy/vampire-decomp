@@ -7151,6 +7151,14 @@ public:
 CLinkEntity_100257a0 g_CLinkEntity_100257a0;
 // END FUNCTION
 
+// FUNCTION: 0x10025860 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100258b0();
+extern RecvTable g_102e6e1c;
+ClientClassReg g_102e29d0("CItemKOHFrontKey", (void *)sub_100258b0, 0, &g_102e6e1c);
+// END FUNCTION
+
 // FUNCTION: 0x10025910 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6e1c;
