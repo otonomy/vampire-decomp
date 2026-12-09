@@ -156925,6 +156925,17 @@ bool sub_101a3eb0(SKeyValues *pKV, char *pData, const char *pszName)
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a4710 size=0xa
+#define PCD_INITIALIZERS
+#include "CVDmg_t.h"
+struct CVDmgTable_1063d3f8	// 0xec84 bytes that start with a CVDmg_t (its constructor and destructor are the only code the table needs)
+{
+	CVDmg_t m_dmg;
+	char m_rest[0xec84 - sizeof(CVDmg_t)];
+};
+CVDmgTable_1063d3f8 g_1063d3f8[3];
+// END FUNCTION
+
 // FUNCTION: 0x101a4770 size=0x26
 extern char g_10619980[];
 extern char *g_1061993c;
