@@ -16144,6 +16144,7 @@
 0x1025db88 data   ??_R3C_ItemGPishaBook@@8 ??_R3C_ItemGPishaBook@@8
 0x1025db98 data   ??_R4C_ItemGPishaBook@@6BIClientThinkable@@@ ??_R4C_ItemGPishaBook@@6BIClientThinkable@@@
 0x1025dbac data   ??_R4C_ItemGBadluckTalisman@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGBadluckTalisman@@6BC_BaseCombatWeapon@@@
+0x1025dbac data   ??_R4C_ItemGBadluckTalisman@@6BIClientUnknown@@@ ??_R4C_ItemGBadluckTalisman@@6BIClientUnknown@@@
 0x1025dbc0 data   ??_R4C_ItemGBadluckTalisman@@6BIClientRenderable@@@ ??_R4C_ItemGBadluckTalisman@@6BIClientRenderable@@@
 0x1025dbd4 data   ??_R4C_ItemGBadluckTalisman@@6BIClientNetworkable@@@ ??_R4C_ItemGBadluckTalisman@@6BIClientNetworkable@@@
 0x1025dbe8 data   ??_R4C_ItemGBadluckTalisman@@6BIClientCollideable@@@ ??_R4C_ItemGBadluckTalisman@@6BIClientCollideable@@@
