@@ -15432,6 +15432,7 @@
 0x1025a16c data   ??_R3C_WeaponUnarmed@@8 ??_R3C_WeaponUnarmed@@8
 0x1025a17c data   ??_R4C_WeaponUnarmed@@6BIClientThinkable@@@ ??_R4C_WeaponUnarmed@@6BIClientThinkable@@@
 0x1025a190 data   ??_R4C_WeaponWallet@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponWallet@@6BC_BaseCombatWeapon@@@
+0x1025a190 data   ??_R4C_WeaponWallet@@6BIClientUnknown@@@ ??_R4C_WeaponWallet@@6BIClientUnknown@@@
 0x1025a1a4 data   ??_R4C_WeaponWallet@@6BIClientRenderable@@@ ??_R4C_WeaponWallet@@6BIClientRenderable@@@
 0x1025a1b8 data   ??_R4C_WeaponWallet@@6BIClientNetworkable@@@ ??_R4C_WeaponWallet@@6BIClientNetworkable@@@
 0x1025a1cc data   ??_R4C_WeaponWallet@@6BIClientCollideable@@@ ??_R4C_WeaponWallet@@6BIClientCollideable@@@
