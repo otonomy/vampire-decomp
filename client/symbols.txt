@@ -14946,6 +14946,7 @@
 0x102579bc data   ??_R3C_MachineGun@@8 ??_R3C_MachineGun@@8
 0x102579cc data   ??_R4C_MachineGun@@6BIClientThinkable@@@ ??_R4C_MachineGun@@6BIClientThinkable@@@
 0x102579e0 data   ??_R4C_SelectFireMachineGun@@6BC_MachineGun@@@ ??_R4C_SelectFireMachineGun@@6BC_MachineGun@@@
+0x102579e0 data   ??_R4C_SelectFireMachineGun@@6BIClientUnknown@@@ ??_R4C_SelectFireMachineGun@@6BIClientUnknown@@@
 0x102579f4 data   ??_R4C_SelectFireMachineGun@@6BIClientRenderable@@@ ??_R4C_SelectFireMachineGun@@6BIClientRenderable@@@
 0x10257a08 data   ??_R4C_SelectFireMachineGun@@6BIClientNetworkable@@@ ??_R4C_SelectFireMachineGun@@6BIClientNetworkable@@@
 0x10257a1c data   ??_R4C_SelectFireMachineGun@@6BIClientCollideable@@@ ??_R4C_SelectFireMachineGun@@6BIClientCollideable@@@
