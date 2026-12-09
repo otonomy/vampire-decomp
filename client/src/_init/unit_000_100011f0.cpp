@@ -1151,6 +1151,21 @@ template <> int ClientClassInit<DT_WeaponMelee_SabbatLeaderAttack::ignored>(DT_W
 int g_102e16fc = ClientClassInit((DT_WeaponMelee_SabbatLeaderAttack::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000ac10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000ac40();
+class CLinkEntity_1000ac20
+{
+public:
+	CLinkEntity_1000ac20()
+	{
+		sub_100cde00()->vfunc0("item_w_chang_claw", "C_WeaponMelee_ChangClaw", 2424, (void *(*)(void))sub_1000ac40);
+	}
+};
+CLinkEntity_1000ac20 g_CLinkEntity_1000ac20;
+// END FUNCTION
+
 // FUNCTION: 0x1000ad90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e422c;
