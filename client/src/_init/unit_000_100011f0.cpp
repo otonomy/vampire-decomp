@@ -7851,6 +7851,14 @@ template <> int ClientClassInit<DT_TEBeamPoints::ignored>(DT_TEBeamPoints::ignor
 int g_102ebf70 = ClientClassInit((DT_TEBeamPoints::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100339e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10033a30();
+extern RecvTable g_102ec1bc;
+ClientClassReg g_102ec078("CTEBeamRing", 0, (void *)sub_10033a30, &g_102ec1bc);
+// END FUNCTION
+
 // FUNCTION: 0x10033a40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ec1bc;
