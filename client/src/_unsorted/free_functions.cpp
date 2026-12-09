@@ -32084,33 +32084,58 @@ private:
 	mutable unsigned char *m_pCurrColor;
 };
 
-struct IMaterialWH
+struct wrect_100593e0
 {
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+	int left, right, top, bottom;
+};
+
+struct IHudMatDim
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
 	virtual int GetMappingWidth();
 	virtual int GetMappingHeight();
 };
 
-void CHUDSprite::sub_100594b0(float *s0, float *s1, float *t0, float *t1, int *w, int *h, void *rect)
+void CHUDSprite::sub_100594b0(float *pfLeft, float *pfRight, float *pfTop, float *pfBottom, int *pw, int *ph, void *rect)
 {
-	ScopeTrace trace("CHUDSprite::AdjustSubRect", g_102de300, g_102de300);
-	int x0 = m_unk08;
-	int x1 = m_unk08 + *w;
-	int y0 = m_unk0c;
-	int y1 = m_unk0c + *h;
-	*w = x1 - x0;
-	*h = y1 - y0;
+	ScopeTrace st("CHUDSprite::AdjustSubRect", g_102de300);
+	wrect_100593e0 rc;
+	float f;
+
+	rc.left = m_unk08;
+	rc.top = m_unk0c;
+	rc.right = m_unk08 + *pw;
+	rc.bottom = m_unk0c + *ph;
+
+	wrect_100593e0 *prcSubRect = (wrect_100593e0 *)rect;
+	if (prcSubRect)
+	{
+		prcSubRect->left += m_unk08;
+		prcSubRect->right += m_unk08;
+		prcSubRect->top += m_unk0c;
+		prcSubRect->bottom += m_unk0c;
+		sub_100593e0(prcSubRect, &rc, &rc);
+	}
+
+	*pw = rc.right - rc.left;
+	*ph = rc.bottom - rc.top;
+
 	if (m_unk18 < 0)
-		m_unk18 = ((IMaterialWH *)m_unk04)->GetMappingWidth();
-	double iw = 1.0 / m_unk18;
-	*s0 = (float)((x0 + 0.5) * iw);
-	*s1 = (float)((x1 - 0.5) * iw);
+		m_unk18 = ((IHudMatDim *)m_unk04)->GetMappingWidth();
+	f = 1.0 / (float)m_unk18;
+	*pfLeft = ((float)rc.left + 0.5) * f;
+	*pfRight = ((float)rc.right - 0.5) * f;
+
 	if (m_unk1c < 0)
-		m_unk1c = ((IMaterialWH *)m_unk04)->GetMappingHeight();
-	double ih = 1.0 / m_unk1c;
-	*t0 = (float)((y0 + 0.5) * ih);
-	*t1 = (float)((y1 - 0.5) * ih);
+		m_unk1c = ((IHudMatDim *)m_unk04)->GetMappingHeight();
+	f = 1.0 / (float)m_unk1c;
+	*pfTop = ((float)rc.top + 0.5) * f;
+	*pfBottom = ((float)rc.bottom - 0.5) * f;
 }
+
 
 
 void CHUDSprite::sub_1005a9e0(int x, int y, int w, int h, int r, int g, int b, int a)
