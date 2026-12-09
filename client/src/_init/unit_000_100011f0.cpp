@@ -4791,6 +4791,21 @@ template <> int ClientClassInit<DT_ItemGPishaFetish::ignored>(DT_ItemGPishaFetis
 int g_102e3340 = ClientClassInit((DT_ItemGPishaFetish::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001b010 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001b040();
+class CLinkEntity_1001b020
+{
+public:
+	CLinkEntity_1001b020()
+	{
+		sub_100cde00()->vfunc0("item_g_edane_print_report", "C_ItemGEDanePrintReport", 2424, (void *(*)(void))sub_1001b040);
+	}
+};
+CLinkEntity_1001b020 g_CLinkEntity_1001b020;
+// END FUNCTION
+
 // FUNCTION: 0x1001b190 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1020;
