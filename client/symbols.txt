@@ -15450,6 +15450,7 @@
 0x1025a2e4 data   ??_R3C_ItemMWallet@@8 ??_R3C_ItemMWallet@@8
 0x1025a2f4 data   ??_R4C_ItemMWallet@@6BIClientThinkable@@@ ??_R4C_ItemMWallet@@6BIClientThinkable@@@
 0x1025a308 data   ??_R4C_ItemMMoneyClip@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemMMoneyClip@@6BC_BaseCombatWeapon@@@
+0x1025a308 data   ??_R4C_ItemMMoneyClip@@6BIClientUnknown@@@ ??_R4C_ItemMMoneyClip@@6BIClientUnknown@@@
 0x1025a31c data   ??_R4C_ItemMMoneyClip@@6BIClientRenderable@@@ ??_R4C_ItemMMoneyClip@@6BIClientRenderable@@@
 0x1025a330 data   ??_R4C_ItemMMoneyClip@@6BIClientNetworkable@@@ ??_R4C_ItemMMoneyClip@@6BIClientNetworkable@@@
 0x1025a344 data   ??_R4C_ItemMMoneyClip@@6BIClientCollideable@@@ ??_R4C_ItemMMoneyClip@@6BIClientCollideable@@@
