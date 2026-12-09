@@ -3181,6 +3181,21 @@ template <> int ClientClassInit<DT_OccultBloodBuff::ignored>(DT_OccultBloodBuff:
 int g_102e4ab0 = ClientClassInit((DT_OccultBloodBuff::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10013d10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10013d40();
+class CLinkEntity_10013d20
+{
+public:
+	CLinkEntity_10013d20()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_dodge", "C_OccultDodge", 2424, (void *(*)(void))sub_10013d40);
+	}
+};
+CLinkEntity_10013d20 g_CLinkEntity_10013d20;
+// END FUNCTION
+
 // FUNCTION: 0x10013e90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6e00;
