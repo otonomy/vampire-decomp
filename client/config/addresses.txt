@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy a659077e6e38; do not edit by hand
+# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
 10001000 ??_H@YGXPAXIHP6EX0@Z@Z
 10001000 ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z
 10001000 ?sub_10001000@@YGXPAXHH0@Z
@@ -9756,7 +9756,6 @@
 1009db80 ?sub_1009db80@@YADD@Z
 1009db80 ?sub_1009db80@@YAXH@Z
 1009db90 ??0C_BaseEntity@@QAE@XZ
-1009db90 ?sub_1009db90@C1009db90@lifted@@QAEHXZ
 1009db90 ?sub_1009db90@lifted@@YAHXZ
 1009dd20 ??_GIClientEntity@@UAEPAXI@Z
 1009dd60 ?sub_1009dd60@@YAXXZ
@@ -17503,7 +17502,7 @@
 10135c60 ?sub_10135c60@CUnknown10135c60@@QAEMH@Z
 10135ce0 i10135ce0/_$E2
 10135cf0 i10135ce0/_$E1
-10135d10 ?sub_10135d10@@YAHXZ
+10135d10 ?sub_10135d10@@YAPAVC_Sprite@@XZ
 10135d10 ?sub_10135d10@@YAXXZ
 10135d70 ?vfunc17@C_Sprite@@UAEHXZ
 10135d80 ?vfunc16@C_Sprite@@UAEHXZ
@@ -28402,15 +28401,10 @@
 1022f5a4 ??_7C_FireSmoke@@6BIClientRenderable@@@
 1022f5fc ??_7C_FireSmoke@@6BIClientUnknown@@@
 1022f7e0 ??_7C_Sprite@@6BIClientThinkable@@@
-1022f7e0 ?g_1022f7e0@lifted@@3DA
 1022f7f4 ??_7C_Sprite@@6BIClientCollideable@@@
-1022f7f4 ?g_1022f7f4@lifted@@3DA
 1022f830 ??_7C_Sprite@@6BIClientNetworkable@@@
-1022f830 ?g_1022f830@lifted@@3DA
 1022f864 ??_7C_Sprite@@6BIClientRenderable@@@
-1022f864 ?g_1022f864@lifted@@3DA
 1022f8bc ??_7C_Sprite@@6BIClientUnknown@@@
-1022f8bc ?g_1022f8bc@lifted@@3DA
 1022faac ??_7CFireOverlay@@6B@
 1022fac0 __real@3e000000
 1022fac4 __real@3b000000

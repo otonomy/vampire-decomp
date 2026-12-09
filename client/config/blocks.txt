@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy a659077e6e38; do not edit by hand
+# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
 10001000 0x2a b ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z aabe89532d9f
 10001030 0x31 b ?sub_10001030@@YGXPADIHP8CUnknown1004ddc0@@AEXXZ@Z fe7e4b765a67
 10001070 0x3f b ?sub_10001070@@YAMMMMM@Z c740585eda16
@@ -8053,7 +8053,7 @@
 10135720 0x1e9 b ?sub_10135720@CSplinePatch@@QAEXMM@Z 4b0c50dbc5a9
 10135910 0x344 b ?sub_10135910@CSplinePatch_10135910@@QBEXAAVVector@@0@Z f1d4b234a7bd
 10135c60 0x7b b ?sub_10135c60@CUnknown10135c60@@QAEMH@Z a19b64259f27
-10135d10 0x5a b ?sub_10135d10@@YAHXZ 2aada5540519
+10135d10 0x5a b ?sub_10135d10@@YAPAVC_Sprite@@XZ e7be24afced7
 10135d70 0x6 b ?vfunc17@C_Sprite@@UAEHXZ 555c65e4d654
 10135d80 0x6 b ?vfunc16@C_Sprite@@UAEHXZ 6ed442e430b9
 10135d90 0x3 b ?vfunc15@C_Sprite@@UAEHXZ 6c78fb5e82cb

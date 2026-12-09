@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy a659077e6e38; do not edit by hand
+# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 2 ?sub_1009d400@@YAHXZ ?sub_100011e0@@YAHXZ
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 5 ?OnDataChanged@C_BaseEntity@@UAEXH@Z ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 ??_7C_BaseCineCamera@@6BIClientRenderable@@@ 3 ?ShouldDraw@C_BaseEntity@@UAE_NXZ ?sub_100018f0@@YADXZ

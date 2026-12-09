@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy a659077e6e38; do not edit by hand
+# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
 ??0BigV_10142340@@QAE@H@Z ?sub_10142340@BigV_10142340@@QAEPAU1@H@Z
 ??0Button@vgui2@@QAE@HHH@Z ?sub_101b3630@Button_101b3630@@QAEPAU1@PAXPBD1@Z
 ??0CAutoGameSystem@@QAE@XZ ?sub_100f3f40@CUnknown100f3f40@@QAEPAXXZ
@@ -1332,10 +1332,6 @@
 ?g_1022e988@lifted@@3DA ??_7C_DynamicLight@@6BIClientCollideable@@@
 ?g_1022e9c4@lifted@@3DA ??_7C_DynamicLight@@6BIClientNetworkable@@@
 ?g_1022e9fc@lifted@@3DA ??_7C_DynamicLight@@6BIClientRenderable@@@
-?g_1022f7e0@lifted@@3DA ??_7C_Sprite@@6BIClientThinkable@@@
-?g_1022f7f4@lifted@@3DA ??_7C_Sprite@@6BIClientCollideable@@@
-?g_1022f830@lifted@@3DA ??_7C_Sprite@@6BIClientNetworkable@@@
-?g_1022f864@lifted@@3DA ??_7C_Sprite@@6BIClientRenderable@@@
 ?g_1023035c@lifted@@3DA ??_7C_Func_Dust@@6BIClientThinkable@@@
 ?g_10230370@lifted@@3DA ??_7C_Func_Dust@@6BIClientCollideable@@@
 ?g_102303ac@lifted@@3DA ??_7C_Func_Dust@@6BIClientNetworkable@@@
@@ -4441,7 +4437,6 @@
 ?sub_1009d500@@YAXPBVCRecvProxyData@@PAX1@Z ?sub_1009d500@@YAHHH@Z
 ?sub_1009db70@@YAXH@Z ?sub_1009db70@@YAXXZ
 ?sub_1009db80@@YAXH@Z ?sub_1009db80@@YADD@Z
-?sub_1009db90@C1009db90@lifted@@QAEHXZ ??0C_BaseEntity@@QAE@XZ
 ?sub_1009db90@lifted@@YAHXZ ??0C_BaseEntity@@QAE@XZ
 ?sub_1009dd60@@YAXXZ ?sub_1009dd60@CUnknown1009dd60@@QAEPAXXZ
 ?sub_1009deb0@C_BaseEntity@@QAEXXZ ?vfunc78@C_BaseEntity@@UAEXXZ
@@ -6406,7 +6401,7 @@
 ?sub_10135100@@YAPAUIObj135100@@XZ ?sub_10135100@@YAHXZ
 ?sub_10135100@@YAPAUSSoundCtl@@XZ ?sub_10135100@@YAHXZ
 ?sub_10135430@@YIXPAUMem4@@HH@Z ?sub_10135430@UtlMem@@QAEXH@Z
-?sub_10135d10@@YAXXZ ?sub_10135d10@@YAHXZ
+?sub_10135d10@@YAXXZ ?sub_10135d10@@YAPAVC_Sprite@@XZ
 ?sub_10135e00@@YAXXZ ?_C_Sprite_CreateObject@@YAPAVIClientNetworkable@@HH@Z
 ?sub_10136310@C10136310@lifted@@QAEHHH@Z ?sub_10136310@C_Sprite@@QAEXPBDABVVector@@@Z
 ?sub_101363c0@CSpriteView@@QAEXXZ ?sub_101363c0@@YIXPAUCSpriteView@@H@Z
