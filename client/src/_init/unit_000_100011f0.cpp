@@ -1571,6 +1571,21 @@ template <> int ClientClassInit<DT_WeaponMelee_ZombieFists::ignored>(DT_WeaponMe
 int g_102e7758 = ClientClassInit((DT_WeaponMelee_ZombieFists::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000ca10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000ca40();
+class CLinkEntity_1000ca20
+{
+public:
+	CLinkEntity_1000ca20()
+	{
+		sub_100cde00()->vfunc0("item_w_mingxiao_spit", "C_WeaponRanged_MingXiao_Spit", 2424, (void *(*)(void))sub_1000ca40);
+	}
+};
+CLinkEntity_1000ca20 g_CLinkEntity_1000ca20;
+// END FUNCTION
+
 // FUNCTION: 0x1000cb90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0018;
