@@ -7884,6 +7884,17 @@ template <> int ClientClassInit<DT_TEBeamPoints::ignored>(DT_TEBeamPoints::ignor
 int g_102ebf70 = ClientClassInit((DT_TEBeamPoints::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100339a0 size=0xa
+struct C100337f0 { void * sub_100337f0(); };
+struct C10033840 { void sub_10033840(); };
+struct G_102ec168	// constructed by 0x100337f0, destroyed by 0x10033840
+{
+	G_102ec168() { ((C100337f0 *)this)->sub_100337f0(); }
+	~G_102ec168() { ((C10033840 *)this)->sub_10033840(); }
+};
+G_102ec168 g_102ec168;
+// END FUNCTION
+
 // FUNCTION: 0x100339e0 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
