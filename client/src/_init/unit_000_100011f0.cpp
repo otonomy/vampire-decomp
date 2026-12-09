@@ -6436,6 +6436,21 @@ template <> int ClientClassInit<DT_ItemKMalcomOfficeKey::ignored>(DT_ItemKMalcom
 int g_102dfe9c = ClientClassInit((DT_ItemKMalcomOfficeKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10022590 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100225c0();
+class CLinkEntity_100225a0
+{
+public:
+	CLinkEntity_100225a0()
+	{
+		sub_100cde00()->vfunc0("item_k_gimble_key", "C_ItemKGimbleKey", 2424, (void *(*)(void))sub_100225c0);
+	}
+};
+CLinkEntity_100225a0 g_CLinkEntity_100225a0;
+// END FUNCTION
+
 // FUNCTION: 0x10022710 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0784;
