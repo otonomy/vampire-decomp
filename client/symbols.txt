@@ -18684,6 +18684,7 @@
 0x102698f4 data   ??_R2IKeyCacheable@@8 ??_R2IKeyCacheable@@8
 0x102698fc data   ??_R3IKeyCacheable@@8 ??_R3IKeyCacheable@@8
 0x1026990c data   ??_R4IKeyCacheable@@6B@ ??_R4IKeyCacheable@@6B@
+0x10269920 data   ??_R4IKeyValues@@6B0@@ ??_R4IKeyValues@@6B0@@
 0x10269920 data   ??_R4IKeyValues@@6B@ ??_R4IKeyValues@@6B@
 0x10269934 data   ??_R1A@33BA@IKeyCacheable@@8 ??_R1A@33BA@IKeyCacheable@@8
 0x1026994c data   ??_R1A@?0A@A@IKeyValues@@8 ??_R1A@?0A@A@IKeyValues@@8
