@@ -15603,6 +15603,7 @@
 0x1025af60 data   ??_R3C_OccultLockpicking@@8 ??_R3C_OccultLockpicking@@8
 0x1025af70 data   ??_R4C_OccultLockpicking@@6BIClientThinkable@@@ ??_R4C_OccultLockpicking@@6BIClientThinkable@@@
 0x1025af84 data   ??_R4C_OccultPresence@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultPresence@@6BC_BaseCombatWeapon@@@
+0x1025af84 data   ??_R4C_OccultPresence@@6BIClientUnknown@@@ ??_R4C_OccultPresence@@6BIClientUnknown@@@
 0x1025af98 data   ??_R4C_OccultPresence@@6BIClientRenderable@@@ ??_R4C_OccultPresence@@6BIClientRenderable@@@
 0x1025afac data   ??_R4C_OccultPresence@@6BIClientNetworkable@@@ ??_R4C_OccultPresence@@6BIClientNetworkable@@@
 0x1025afc0 data   ??_R4C_OccultPresence@@6BIClientCollideable@@@ ??_R4C_OccultPresence@@6BIClientCollideable@@@
