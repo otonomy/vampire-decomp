@@ -3951,6 +3951,21 @@ template <> int ClientClassInit<DT_ItemGDrugsPillBottle::ignored>(DT_ItemGDrugsP
 int g_102e44d0 = ClientClassInit((DT_ItemGDrugsPillBottle::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10017410 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10017440();
+class CLinkEntity_10017420
+{
+public:
+	CLinkEntity_10017420()
+	{
+		sub_100cde00()->vfunc0("item_g_drugs_drug_box", "C_ItemGDrugsDrugBox", 2424, (void *(*)(void))sub_10017440);
+	}
+};
+CLinkEntity_10017420 g_CLinkEntity_10017420;
+// END FUNCTION
+
 // FUNCTION: 0x10017590 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e7b20;
