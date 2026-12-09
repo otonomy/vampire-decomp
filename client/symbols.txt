@@ -9170,6 +9170,7 @@
 0x10153bd0 func   ??1VKeyValues@@UAE@XZ VKeyValues::~VKeyValues
 0x10153c10 func   ?sub_10153c10@@YIXPAD@Z sub_10153c10
 0x10153c20 func   ?sub_10153c20@E101f2140@@QAEXXZ E101f2140::sub_10153c20
+0x10153c50 func   ?sub_10153c50@VKeyValues@@QAE_NPBDPAX@Z VKeyValues::sub_10153c50
 0x10153dd0 func   ?sub_10153dd0@CUnknown101f2360@@QAEXPAPBDPAX@Z CUnknown101f2360::sub_10153dd0
 0x10153ee0 func   ?sub_10153ee0@CUnknown10153ee0@@QAEHXZ CUnknown10153ee0::sub_10153ee0
 0x10153ef0 func   ?sub_10153ef0@CUnknown10153ef0@@QAEHXZ CUnknown10153ef0::sub_10153ef0

@@ -165806,6 +165806,79 @@ void E101f2140::sub_10153c20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10153c50 size=0x180
+#include "VKeyValues.h"
+extern "C" int strcmp(const char *, const char *);
+#pragma intrinsic(strcmp)
+__declspec(dllimport) void DevMsg(const char *, ...);
+inline void *operator new(unsigned int, void *p) { return p; }
+struct IFS10153c50 { virtual int Open(const char *, const char *, int); virtual void Close(int); virtual int Read(void *, int, int); virtual void v3(); virtual void v4(); virtual void v5(); virtual int Size(int); };
+struct Pool105eb308 { void *sub_1010e3e0(int); };
+extern Pool105eb308 g_105eb308;
+void *sub_10154710(int);	// malloc wrapper (jmp malloc)
+void sub_10154700(void *);	// free wrapper (jmp free)
+const char *sub_10154690(char **, void *, int);	// ReadToken
+struct KVNextView { void sub_101544d0(VKeyValues *pNext); };	// SetNextKey
+struct KVLoadView { void sub_10153dd0(char **ppBuffer, void *pFileSystem); };	// RecursiveLoadFromBuffer
+// TARGET: VKeyValues::sub_10153c50
+bool VKeyValues::sub_10153c50(const char *resourceName, void *pFileSystem)
+{
+	bool retOK = false;
+	char *pfile = 0;
+	char *buffer = 0;
+	IFS10153c50 *filesystem = (IFS10153c50 *)pFileSystem;
+	int f = filesystem->Open(resourceName, "rb", 0);
+	if (f)
+	{
+		int fileSize = filesystem->Size(f);
+		buffer = (char *)sub_10154710(fileSize + 1);
+		if (buffer)
+		{
+			filesystem->Read(buffer, fileSize, f);
+			filesystem->Close(f);
+			buffer[fileSize] = 0;
+			pfile = buffer;
+			VKeyValues *pPreviousKey = 0;
+			VKeyValues *pCurrentKey = this;
+			while (true)
+			{
+				const char *s = sub_10154690(&pfile, pFileSystem, 0);
+				if (!pfile)
+					break;
+				if (!pCurrentKey)
+				{
+					void *mem = g_105eb308.sub_1010e3e0(0x38);
+					pCurrentKey = mem ? new (mem) VKeyValues(s) : 0;
+					if (pPreviousKey)
+						((KVNextView *)pPreviousKey)->sub_101544d0(pCurrentKey);
+				}
+				else
+				{
+					pCurrentKey->sub_10154480();
+					pCurrentKey->sub_10153ba0(s);
+				}
+				s = sub_10154690(&pfile, pFileSystem, 0);
+				if (!pfile)
+					break;
+				if (s && !strcmp(s, "{"))
+				{
+					((KVLoadView *)pCurrentKey)->sub_10153dd0(&pfile, pFileSystem);
+					pPreviousKey = pCurrentKey;
+					pCurrentKey = 0;
+				}
+				else
+				{
+					DevMsg("ERROR: parsing KeyValue in file %s, expecting {, got %s\n", resourceName, !s ? "(NULL)" : "{");
+				}
+			}
+			sub_10154700(buffer);
+			retOK = true;
+		}
+	}
+	return retOK;
+}
+// END FUNCTION
+
 // FUNCTION: 0x10153dd0 size=0x106
 #include "CUnknown101f2360.h"
 #include <string.h>
