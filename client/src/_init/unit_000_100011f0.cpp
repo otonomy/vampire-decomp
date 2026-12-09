@@ -7346,6 +7346,21 @@ template <> int ClientClassInit<DT_ItemKHannahsSafeKey::ignored>(DT_ItemKHannahs
 int g_102e1b84 = ClientClassInit((DT_ItemKHannahsSafeKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10026690 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100266c0();
+class CLinkEntity_100266a0
+{
+public:
+	CLinkEntity_100266a0()
+	{
+		sub_100cde00()->vfunc0("item_k_skyline_haven_key", "C_ItemKSkylineHavenKey", 2424, (void *(*)(void))sub_100266c0);
+	}
+};
+CLinkEntity_100266a0 g_CLinkEntity_100266a0;
+// END FUNCTION
+
 // FUNCTION: 0x10026810 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0ca4;
