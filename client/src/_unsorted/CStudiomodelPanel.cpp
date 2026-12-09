@@ -12,7 +12,7 @@ virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); 
 virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
 virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
 virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); };
-void CStudiomodelPanel::vfunc88() { ((V *)this)->v87(); }
+void CStudiomodelPanel::vfunc88(int a) { vfunc87(a); }
 // END FUNCTION
 
 // FUNCTION: 0x1018b250 size=0x1e

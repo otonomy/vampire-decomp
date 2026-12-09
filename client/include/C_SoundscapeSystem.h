@@ -27,7 +27,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     void sub_100c1c80(SSEntry *e);
 #ifdef PCD_INITIALIZERS	// the initializer unit (global 0x104a4160): built by the implicit constructor, destroyed by this
 				// destructor (vtable back, then the three vectors, then ~IGameSystem)
-    virtual void vfunc7();	// IGameSystem slot 7 as it declares it (abstract otherwise)
     ~C_SoundscapeSystem() {}
     int m_unk04;
     CUtlVector<int> m_vec08;	// 0x08

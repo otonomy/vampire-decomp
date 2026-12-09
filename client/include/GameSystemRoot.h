@@ -17,7 +17,7 @@ public:
 	virtual void vfunc4();
 	virtual void vfunc5();
 	virtual void vfunc6();
-	virtual void vfunc7();
+	virtual void vfunc7(int);
 };
 
 class CAutoGameSystem : public CBaseGameSystem
@@ -34,7 +34,7 @@ public:
 	virtual void vfunc4();
 	virtual void vfunc5();
 	virtual void vfunc6();
-	virtual void vfunc7();
+	virtual void vfunc7(int);
 	void sub_100f3f80();	// as in CDataObjectAccessSystem (transplant)
 	void *sub_10134fa0(unsigned int flags);
 

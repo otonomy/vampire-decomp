@@ -71,7 +71,7 @@ public:
 	virtual void vfunc18();
 	CSoundControllerImp() { m_commandList.SetLessFunc(sub_10134030); }	// the SDK constructor
 	virtual void vfunc4();	// the game system's slots 4 and 7 (0x10134f90, 0x10134f80)
-	virtual void vfunc7();
+	virtual void vfunc7(int);
 	CUtlVector<CSoundPatch *> m_soundList;	// 0x0c
 	SoundCommandQueue_t m_commandList;	// 0x20
 	float m_flLastTime;	// 0x38

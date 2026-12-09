@@ -641,8 +641,9 @@ struct Self_101c4600
 #define FLD_VIS (*(Vis_101c4600 **)((char *)this + 0xf0))
 
 // TARGET: vgui2::BuildModeDialog::vfunc78
-void vgui2::BuildModeDialog::vfunc78(const char *command)
+void vgui2::BuildModeDialog::vfunc78(int nCommand)
 {
+	const char *command = (const char *)nCommand;
 	if (!_strcmpi(command, "Save"))
 	{
 		if (sub_101c4810())

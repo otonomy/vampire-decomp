@@ -1,6 +1,9 @@
 // IViewRender: skeleton from the game's RTTI (vtable-slot skeletons, 2026-11-22)
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
+class C_BaseEntity;
+class Vector;
+struct EntView_1019a3f0;
 
 class IViewRender
 {
@@ -16,12 +19,12 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc7();
     virtual void vfunc8();
     virtual void vfunc9();
-    virtual void vfunc10();
+    virtual int vfunc10(class C_BaseEntity *pEntity);
     virtual char * vfunc11();
     virtual char * vfunc12();
     virtual bool vfunc13();
     virtual void *vfunc14();
-    virtual void vfunc15();
+    virtual void vfunc15(const class Vector &);
     virtual void vfunc16();
     virtual void vfunc17();
     virtual void vfunc18();
@@ -45,9 +48,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual int vfunc36();
     virtual int vfunc37();
     virtual int vfunc38();
-    virtual void vfunc39();
-    virtual void vfunc40();
+    virtual bool vfunc39(class C_BaseEntity *pEnt, bool *pbOut);
+    virtual bool vfunc40(Vector *pOut1, Vector *pOut2, float *pOut3);
     virtual void vfunc41();
-    virtual void vfunc42();
+    virtual void vfunc42(struct EntView_1019a3f0 *pEnt);
     virtual bool vfunc43();
 };
