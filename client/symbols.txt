@@ -15324,6 +15324,7 @@
 0x1025989c data   ??_R3C_WeaponRanged_Pistol_DesertEagle@@8 ??_R3C_WeaponRanged_Pistol_DesertEagle@@8
 0x102598ac data   ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientThinkable@@@
 0x102598c0 data   ??_R4C_WeaponRanged_Pistol_Glock@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponRanged_Pistol_Glock@@6BC_BaseCombatWeapon@@@
+0x102598c0 data   ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientUnknown@@@
 0x102598d4 data   ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientRenderable@@@
 0x102598e8 data   ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientNetworkable@@@
 0x102598fc data   ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientCollideable@@@
