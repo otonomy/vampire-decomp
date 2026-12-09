@@ -18380,6 +18380,11 @@ void BigMem::sub_1002b530(int num)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002b5b0 size=0xa
+#include "utllinkedlist.h"
+CUtlLinkedList<void *, unsigned short> g_102eacb4;
+// END FUNCTION
+
 // FUNCTION: 0x1002b6a0 size=0x70
 #include "FileSystemViews.h"
 
