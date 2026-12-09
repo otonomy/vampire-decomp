@@ -8216,6 +8216,11 @@ template <> int ClientClassInit<DT_TEFogRipple::ignored>(DT_TEFogRipple::ignored
 int g_102edd10 = ClientClassInit((DT_TEFogRipple::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10037860 size=0xa
+#include "C_TEFootprintDecal.h"
+C_TEFootprintDecal g_102edeb8;
+// END FUNCTION
+
 // FUNCTION: 0x100382e0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102edf80;
