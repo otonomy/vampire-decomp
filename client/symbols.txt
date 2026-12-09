@@ -4953,6 +4953,7 @@
 0x100af140 func   ?sub_100af140@CUnknown100af140@@QAEHH@Z CUnknown100af140::sub_100af140
 0x100af150 func   ?sub_100af150@C_EnvParticle@@QAEXXZ C_EnvParticle::sub_100af150
 0x100af710 func   ?sub_100af710@EnvPX@@QAEHPAFHHPAUEPMesh710@@H@Z EnvPX::sub_100af710
+0x100af810 func   ?sub_100af810@C_EnvParticle@@QAEXXZ C_EnvParticle::sub_100af810
 0x100b01a0 func   ?vfunc121@C_EnvParticle@@UAEXXZ C_EnvParticle::vfunc121
 0x100b02c0 func   ?sub_100b02c0@C_EnvParticle@@QAEXXZ C_EnvParticle::sub_100b02c0
 0x100b0460 func   ?sub_100b0460@C_EnvParticle@@QAEXXZ C_EnvParticle::sub_100b0460
