@@ -16775,6 +16775,7 @@
 0x10260ef0 data   ??_R3C_WeaponRanged_FlameThrower@@8 ??_R3C_WeaponRanged_FlameThrower@@8
 0x10260f00 data   ??_R4C_WeaponRanged_FlameThrower@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_FlameThrower@@6BIClientThinkable@@@
 0x10260f14 data   ??_R4C_WeaponGravityGun@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponGravityGun@@6BC_BaseCombatWeapon@@@
+0x10260f14 data   ??_R4C_WeaponGravityGun@@6BIClientUnknown@@@ ??_R4C_WeaponGravityGun@@6BIClientUnknown@@@
 0x10260f28 data   ??_R4C_WeaponGravityGun@@6BIClientRenderable@@@ ??_R4C_WeaponGravityGun@@6BIClientRenderable@@@
 0x10260f3c data   ??_R4C_WeaponGravityGun@@6BIClientNetworkable@@@ ??_R4C_WeaponGravityGun@@6BIClientNetworkable@@@
 0x10260f50 data   ??_R4C_WeaponGravityGun@@6BIClientCollideable@@@ ??_R4C_WeaponGravityGun@@6BIClientCollideable@@@
