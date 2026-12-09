@@ -7831,6 +7831,14 @@ int g_102ebef8 = ClientClassInit((DT_TEBeamLaser::ignored *)0);
 C_TEBeamPoints g_102ebf10;
 // END FUNCTION
 
+// FUNCTION: 0x10033670 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100336c0();
+extern RecvTable g_102ebf74;
+ClientClassReg g_102ec060("CTEBeamPoints", 0, (void *)sub_100336c0, &g_102ebf74);
+// END FUNCTION
+
 // FUNCTION: 0x100336d0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ebf74;
