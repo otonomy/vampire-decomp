@@ -14827,6 +14827,7 @@
 0x1025701c data   ??_R3C_ItemGKeyring@@8 ??_R3C_ItemGKeyring@@8
 0x1025702c data   ??_R4C_ItemGKeyring@@6BIClientThinkable@@@ ??_R4C_ItemGKeyring@@6BIClientThinkable@@@
 0x10257040 data   ??_R4C_ItemKeyGeneric@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKeyGeneric@@6BC_BaseCombatWeapon@@@
+0x10257040 data   ??_R4C_ItemKeyGeneric@@6BIClientUnknown@@@ ??_R4C_ItemKeyGeneric@@6BIClientUnknown@@@
 0x10257054 data   ??_R4C_ItemKeyGeneric@@6BIClientRenderable@@@ ??_R4C_ItemKeyGeneric@@6BIClientRenderable@@@
 0x10257068 data   ??_R4C_ItemKeyGeneric@@6BIClientNetworkable@@@ ??_R4C_ItemKeyGeneric@@6BIClientNetworkable@@@
 0x1025707c data   ??_R4C_ItemKeyGeneric@@6BIClientCollideable@@@ ??_R4C_ItemKeyGeneric@@6BIClientCollideable@@@
