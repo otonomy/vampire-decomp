@@ -6401,6 +6401,21 @@ template <> int ClientClassInit<DT_ItemKClinicCSKey::ignored>(DT_ItemKClinicCSKe
 int g_102e0e80 = ClientClassInit((DT_ItemKClinicCSKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10022310 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10022340();
+class CLinkEntity_10022320
+{
+public:
+	CLinkEntity_10022320()
+	{
+		sub_100cde00()->vfunc0("item_k_malcolm_office_key", "C_ItemKMalcomOfficeKey", 2424, (void *(*)(void))sub_10022340);
+	}
+};
+CLinkEntity_10022320 g_CLinkEntity_10022320;
+// END FUNCTION
+
 // FUNCTION: 0x10022490 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dfea0;
