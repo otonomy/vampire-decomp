@@ -16954,6 +16954,7 @@
 0x10261c50 data   ??_R3C_TEBloodSprite@@8 ??_R3C_TEBloodSprite@@8
 0x10261c60 data   ??_R4C_TEBloodSprite@@6BIClientNetworkable@@@ ??_R4C_TEBloodSprite@@6BIClientNetworkable@@@
 0x10261c74 data   ??_R4C_TEBloodStream@@6BC_TEParticleSystem@@@ ??_R4C_TEBloodStream@@6BC_TEParticleSystem@@@
+0x10261c74 data   ??_R4C_TEBloodStream@@6BIClientUnknown@@@ ??_R4C_TEBloodStream@@6BIClientUnknown@@@
 0x10261c88 data   ??_R1A@?0A@A@C_TEBloodStream@@8 ??_R1A@?0A@A@C_TEBloodStream@@8
 0x10261ca0 data   ??_R2C_TEBloodStream@@8 ??_R2C_TEBloodStream@@8
 0x10261cbc data   ??_R3C_TEBloodStream@@8 ??_R3C_TEBloodStream@@8
