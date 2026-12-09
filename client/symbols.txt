@@ -15441,6 +15441,7 @@
 0x1025a228 data   ??_R3C_WeaponWallet@@8 ??_R3C_WeaponWallet@@8
 0x1025a238 data   ??_R4C_WeaponWallet@@6BIClientThinkable@@@ ??_R4C_WeaponWallet@@6BIClientThinkable@@@
 0x1025a24c data   ??_R4C_ItemMWallet@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemMWallet@@6BC_BaseCombatWeapon@@@
+0x1025a24c data   ??_R4C_ItemMWallet@@6BIClientUnknown@@@ ??_R4C_ItemMWallet@@6BIClientUnknown@@@
 0x1025a260 data   ??_R4C_ItemMWallet@@6BIClientRenderable@@@ ??_R4C_ItemMWallet@@6BIClientRenderable@@@
 0x1025a274 data   ??_R4C_ItemMWallet@@6BIClientNetworkable@@@ ??_R4C_ItemMWallet@@6BIClientNetworkable@@@
 0x1025a288 data   ??_R4C_ItemMWallet@@6BIClientCollideable@@@ ??_R4C_ItemMWallet@@6BIClientCollideable@@@
