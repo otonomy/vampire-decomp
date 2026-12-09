@@ -11,3 +11,11 @@ void vgui2::RadioButton::vfunc98()
     lifted::sub_101b3900();
 }
 // END FUNCTION
+
+// FUNCTION: 0x101c6450 size=0x5
+#include "vgui2__RadioButton.h"
+void vgui2::RadioButton::vfunc91(int a)
+{
+	Panel::vfunc91(a);
+}
+// END FUNCTION
