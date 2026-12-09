@@ -109071,7 +109071,7 @@ int CUnknown101445f0::sub_101445f0()
 // END FUNCTION
 
 // FUNCTION: 0x10144600 size=0x137
-extern "C" int atexit(void (__cdecl *)(void));
+#include "CUnknown101439f0.h"
 extern "C" __declspec(dllimport) void DevMsg(int, const char *, ...);
 #pragma auto_inline(off)
 struct V3f60 { char pad[0x10]; int a[3]; int sub_10143f60(int v); };
@@ -109084,25 +109084,16 @@ struct IdRec
 	const char *m_pszName;
 	int m_n8;
 	int m_nCount;
-	IdRec *sub_101439f0(int);
 };
 extern int g_105e775c;
 extern IdRec **g_105e7760;
 extern int g_105e77a4[][3];
-extern unsigned char g_10680e28;
-extern IdRec g_10680e30;
-void sub_10144c90();
 inline IdRec *GetRec(int id)
 {
 	if (id >= 0 && id < g_105e775c)
 		return g_105e7760[id];
-	if (!(g_10680e28 & 1))
-	{
-		g_10680e28 |= 1;
-		g_10680e30.sub_101439f0(-1);
-		atexit(sub_10144c90);
-	}
-	return &g_10680e30;
+	static CUnknown101439f0 s_default(-1);
+	return (IdRec *)&s_default;
 }
 struct S144
 {
