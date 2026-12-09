@@ -19022,6 +19022,7 @@
 0x1026b334 data   ??_R3CViewRender@@8 ??_R3CViewRender@@8
 0x1026b344 data   ??_R4CViewRender@@6B@ ??_R4CViewRender@@6B@
 0x1026b358 data   ??_R4Beam_t@@6BCDefaultClientRenderable@@@ ??_R4Beam_t@@6BCDefaultClientRenderable@@@
+0x1026b358 data   ??_R4Beam_t@@6BIClientUnknown@@@ ??_R4Beam_t@@6BIClientUnknown@@@
 0x1026b36c data   ??_R1A@?0A@A@Beam_t@@8 ??_R1A@?0A@A@Beam_t@@8
 0x1026b384 data   ??_R2Beam_t@@8 ??_R2Beam_t@@8
 0x1026b39c data   ??_R3Beam_t@@8 ??_R3Beam_t@@8
