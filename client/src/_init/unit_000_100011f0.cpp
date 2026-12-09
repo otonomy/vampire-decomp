@@ -5456,6 +5456,21 @@ template <> int ClientClassInit<DT_ItemGWarrLedger1::ignored>(DT_ItemGWarrLedger
 int g_102e0fd0 = ClientClassInit((DT_ItemGWarrLedger1::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001df90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001dfc0();
+class CLinkEntity_1001dfa0
+{
+public:
+	CLinkEntity_1001dfa0()
+	{
+		sub_100cde00()->vfunc0("item_g_warr_ledger_2", "C_ItemGWarrLedger2", 2424, (void *(*)(void))sub_1001dfc0);
+	}
+};
+CLinkEntity_1001dfa0 g_CLinkEntity_1001dfa0;
+// END FUNCTION
+
 // FUNCTION: 0x1001e110 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1008;
