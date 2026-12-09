@@ -10443,6 +10443,7 @@
 0x10186d20 func   ?sub_10186d20@@YAHXZ sub_10186d20
 0x10186d30 func   ?sub_10186d30@@YAHXZ sub_10186d30
 0x10186d40 func   ?sub_10186d40@@YAHXZ sub_10186d40
+0x10186d50 func   ?sub_10186d50@@YAHXZ sub_10186d50
 0x10186d70 func   ?sub_10186d70@@YAXH@Z sub_10186d70
 0x10186da0 func   ?sub_10186da0@@YAXXZ sub_10186da0
 0x10186dd0 func   ?sub_10186dd0@@YAHHH@Z sub_10186dd0
