@@ -8101,6 +8101,14 @@ int g_102ed450 = ClientClassInit((DT_TEDecal::ignored *)0);
 C_TEDynamicLight g_102ed468;
 // END FUNCTION
 
+// FUNCTION: 0x100362e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10036330();
+extern RecvTable g_102ed6c4;
+ClientClassReg g_102ed4a0("CTEDynamicLight", 0, (void *)sub_10036330, &g_102ed6c4);
+// END FUNCTION
+
 // FUNCTION: 0x10036340 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ed6c4;
