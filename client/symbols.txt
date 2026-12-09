@@ -14818,6 +14818,7 @@
 0x10256f60 data   ??_R3C_ItemPhysicsHand@@8 ??_R3C_ItemPhysicsHand@@8
 0x10256f70 data   ??_R4C_ItemPhysicsHand@@6BIClientThinkable@@@ ??_R4C_ItemPhysicsHand@@6BIClientThinkable@@@
 0x10256f84 data   ??_R4C_ItemGKeyring@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGKeyring@@6BC_BaseCombatWeapon@@@
+0x10256f84 data   ??_R4C_ItemGKeyring@@6BIClientUnknown@@@ ??_R4C_ItemGKeyring@@6BIClientUnknown@@@
 0x10256f98 data   ??_R4C_ItemGKeyring@@6BIClientRenderable@@@ ??_R4C_ItemGKeyring@@6BIClientRenderable@@@
 0x10256fac data   ??_R4C_ItemGKeyring@@6BIClientNetworkable@@@ ??_R4C_ItemGKeyring@@6BIClientNetworkable@@@
 0x10256fc0 data   ??_R4C_ItemGKeyring@@6BIClientCollideable@@@ ??_R4C_ItemGKeyring@@6BIClientCollideable@@@
