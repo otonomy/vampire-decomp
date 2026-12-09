@@ -1501,6 +1501,21 @@ template <> int ClientClassInit<DT_WeaponMelee_MingXiaoMelee::ignored>(DT_Weapon
 int g_102e5fdc = ClientClassInit((DT_WeaponMelee_MingXiaoMelee::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000c510 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000c540();
+class CLinkEntity_1000c520
+{
+public:
+	CLinkEntity_1000c520()
+	{
+		sub_100cde00()->vfunc0("item_w_mingxiao_tentacle", "C_WeaponMelee_MingXiaoTentacle", 2424, (void *(*)(void))sub_1000c540);
+	}
+};
+CLinkEntity_1000c520 g_CLinkEntity_1000c520;
+// END FUNCTION
+
 // FUNCTION: 0x1000c690 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1d48;
