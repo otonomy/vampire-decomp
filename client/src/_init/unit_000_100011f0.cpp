@@ -8590,6 +8590,11 @@ extern RecvTable g_103eba4c;
 ClientClassReg g_103eba60("CTETextMessage", 0, (void *)sub_1003fda0, &g_103eba4c);
 // END FUNCTION
 
+// FUNCTION: 0x10040160 size=0xa
+#include "C_TETParticle.h"
+C_TETParticle g_103ec0d8;
+// END FUNCTION
+
 // FUNCTION: 0x10040200 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec0c4;
