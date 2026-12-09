@@ -17901,6 +17901,7 @@
 0x10265f84 data   ??_R3C_PhysBox@@8 ??_R3C_PhysBox@@8
 0x10265f94 data   ??_R4C_PhysBox@@6BIClientThinkable@@@ ??_R4C_PhysBox@@6BIClientThinkable@@@
 0x10265fa8 data   ??_R4C_PlayerResource@@6BC_BaseEntity@@@ ??_R4C_PlayerResource@@6BC_BaseEntity@@@
+0x10265fa8 data   ??_R4C_PlayerResource@@6BIClientUnknown@@@ ??_R4C_PlayerResource@@6BIClientUnknown@@@
 0x10265fbc data   ??_R4C_PlayerResource@@6BIClientRenderable@@@ ??_R4C_PlayerResource@@6BIClientRenderable@@@
 0x10265fd0 data   ??_R4C_PlayerResource@@6BIClientNetworkable@@@ ??_R4C_PlayerResource@@6BIClientNetworkable@@@
 0x10265fe4 data   ??_R4C_PlayerResource@@6BIClientCollideable@@@ ??_R4C_PlayerResource@@6BIClientCollideable@@@
