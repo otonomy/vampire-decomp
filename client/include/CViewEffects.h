@@ -8,11 +8,16 @@
 class CViewEffects : public IViewEffects
 {
 public:
+#ifdef PCD_INITIALIZERS	// the initializer unit: +4 is a CUtlVector (the global's implicit constructor and destructor
+				// run its own, inline)
+    CUtlVector<int> m_ShakeList;
+#else
     int m_unk04;
     int m_unk08;
     int m_unk0c;
     int m_unk10;
     int m_unk14;
+#endif
     // the screen shake (CalcShake: type 0 random offsets, 1 roll only, other: moved to the wave block at +0x50)
     struct screenshake_t
     {
