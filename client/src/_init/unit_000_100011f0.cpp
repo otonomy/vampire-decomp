@@ -11284,6 +11284,14 @@ extern RecvTable g_104e1b88;
 ClientClassReg g_104e1998("CRagdollProp", (void *)sub_10125ed0, 0, &g_104e1b88);
 // END FUNCTION
 
+// FUNCTION: 0x101260e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10126130();
+extern RecvTable g_104e196c;
+ClientClassReg g_104e1980("CRagdollPropAttached", (void *)sub_10126130, 0, &g_104e196c);
+// END FUNCTION
+
 // FUNCTION: 0x10126610 size=0xa
 #include "RecvTable.h"
 RecvTable g_104e196c;
