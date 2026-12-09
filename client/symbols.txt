@@ -16387,6 +16387,7 @@
 0x1025ef5c data   ??_R3C_ItemGGargoyleBook@@8 ??_R3C_ItemGGargoyleBook@@8
 0x1025ef6c data   ??_R4C_ItemGGargoyleBook@@6BIClientThinkable@@@ ??_R4C_ItemGGargoyleBook@@6BIClientThinkable@@@
 0x1025ef80 data   ??_R4C_ItemGVVPhoto@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGVVPhoto@@6BC_BaseCombatWeapon@@@
+0x1025ef80 data   ??_R4C_ItemGVVPhoto@@6BIClientUnknown@@@ ??_R4C_ItemGVVPhoto@@6BIClientUnknown@@@
 0x1025ef94 data   ??_R4C_ItemGVVPhoto@@6BIClientRenderable@@@ ??_R4C_ItemGVVPhoto@@6BIClientRenderable@@@
 0x1025efa8 data   ??_R4C_ItemGVVPhoto@@6BIClientNetworkable@@@ ??_R4C_ItemGVVPhoto@@6BIClientNetworkable@@@
 0x1025efbc data   ??_R4C_ItemGVVPhoto@@6BIClientCollideable@@@ ??_R4C_ItemGVVPhoto@@6BIClientCollideable@@@
