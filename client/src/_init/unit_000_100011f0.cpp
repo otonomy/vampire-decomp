@@ -9859,6 +9859,14 @@ void * sub_100c87b0(void);
 InterfaceReg g_104a4ffc(sub_100c87b0, "TextConsole_IMaterialProxy003");
 // END FUNCTION
 
+// FUNCTION: 0x100c8e40 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100c8e90();
+extern RecvTable g_104a5424;
+ClientClassReg g_104a5438("CVGuiScreen", (void *)sub_100c8e90, 0, &g_104a5424);
+// END FUNCTION
+
 // FUNCTION: 0x100cb2d0 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
