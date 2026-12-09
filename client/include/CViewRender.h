@@ -5,6 +5,13 @@
 #include "QAngle.h"
 #include "Vector.h"
 #include "CViewSetup.h"
+#ifdef PCD_INITIALIZERS
+#include "CMaterialReference.h"
+#include "utlvector.h"
+#endif
+#ifdef PCD_INITIALIZERS
+struct CViewRenderEntity_t { void *m_pEntity; };
+#endif
 
 class CViewRender : public IViewRender
 {
