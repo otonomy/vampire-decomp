@@ -17910,6 +17910,7 @@
 0x10266038 data   ??_R3C_PlayerResource@@8 ??_R3C_PlayerResource@@8
 0x10266048 data   ??_R4C_PlayerResource@@6BIClientThinkable@@@ ??_R4C_PlayerResource@@6BIClientThinkable@@@
 0x1026605c data   ??_R4C_DynamicProp@@6BC_BaseAnimating@@@ ??_R4C_DynamicProp@@6BC_BaseAnimating@@@
+0x1026605c data   ??_R4C_DynamicProp@@6BIClientUnknown@@@ ??_R4C_DynamicProp@@6BIClientUnknown@@@
 0x10266070 data   ??_R4C_DynamicProp@@6BIClientRenderable@@@ ??_R4C_DynamicProp@@6BIClientRenderable@@@
 0x10266084 data   ??_R4C_DynamicProp@@6BIClientNetworkable@@@ ??_R4C_DynamicProp@@6BIClientNetworkable@@@
 0x10266098 data   ??_R4C_DynamicProp@@6BIClientCollideable@@@ ??_R4C_DynamicProp@@6BIClientCollideable@@@
