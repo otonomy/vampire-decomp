@@ -29,6 +29,14 @@ extern RecvTable g_102de350;
 ClientClassReg g_102de588("CCameraAnimated", (void *)sub_10002620, 0, &g_102de350);
 // END FUNCTION
 
+// FUNCTION: 0x10002910 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10002960();
+extern RecvTable g_102de694;
+ClientClassReg g_102de74c("CHL2_Player", (void *)sub_10002960, 0, &g_102de694);
+// END FUNCTION
+
 // FUNCTION: 0x100029a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102de694;
