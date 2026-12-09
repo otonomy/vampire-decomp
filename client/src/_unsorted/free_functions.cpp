@@ -61094,6 +61094,12 @@ V2_100b4ea0 TV_100b4ea0::sub_100b4ea0(int idx)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b4f90 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+SmokeStackMaterials::ClientEffectRegister g_104a2174;
+// END FUNCTION
+
 // FUNCTION: 0x100b4fd0 size=0x3e
 struct A { int u0; float v; };
 struct B { char pad[0x414]; float cur; int u418, u41c, u420; float old; float prev; float prevv; };
