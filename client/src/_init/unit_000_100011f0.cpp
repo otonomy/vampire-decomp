@@ -6871,6 +6871,14 @@ public:
 CLinkEntity_100243a0 g_CLinkEntity_100243a0;
 // END FUNCTION
 
+// FUNCTION: 0x10024460 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100244b0();
+extern RecvTable g_102e0130;
+ClientClassReg g_102e1cf8("CItemKMalkavianRefrigeratorKey", (void *)sub_100244b0, 0, &g_102e0130);
+// END FUNCTION
+
 // FUNCTION: 0x10024510 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0130;
