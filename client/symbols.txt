@@ -16613,6 +16613,7 @@
 0x102601b8 data   ??_R3C_ItemKMalkavianRefrigeratorKey@@8 ??_R3C_ItemKMalkavianRefrigeratorKey@@8
 0x102601c8 data   ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientThinkable@@@ ??_R4C_ItemKMalkavianRefrigeratorKey@@6BIClientThinkable@@@
 0x102601dc data   ??_R4C_ItemKTutorialChopshopStairsKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKTutorialChopshopStairsKey@@6BC_BaseCombatWeapon@@@
+0x102601dc data   ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientUnknown@@@ ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientUnknown@@@
 0x102601f0 data   ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientRenderable@@@ ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientRenderable@@@
 0x10260204 data   ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientNetworkable@@@ ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientNetworkable@@@
 0x10260218 data   ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientCollideable@@@ ??_R4C_ItemKTutorialChopshopStairsKey@@6BIClientCollideable@@@
