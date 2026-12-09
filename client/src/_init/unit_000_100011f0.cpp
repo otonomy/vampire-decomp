@@ -4981,6 +4981,14 @@ public:
 CLinkEntity_1001bca0 g_CLinkEntity_1001bca0;
 // END FUNCTION
 
+// FUNCTION: 0x1001bd60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001bdb0();
+extern RecvTable g_102e520c;
+ClientClassReg g_102e66c8("CItemGBrotherhoodFlyer", (void *)sub_1001bdb0, 0, &g_102e520c);
+// END FUNCTION
+
 // FUNCTION: 0x1001be10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e520c;
