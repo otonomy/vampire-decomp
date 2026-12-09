@@ -9968,6 +9968,16 @@ struct N_104a3c90	// numbers set by an inline constructor
 N_104a3c90 g_104a3c90;
 // END FUNCTION
 
+// FUNCTION: 0x100be860 size=0x5
+struct N_104a3b38	// numbers set by an inline constructor
+{
+	int m_0;
+	int m_4;
+	N_104a3b38() { m_0 = 0x0; m_4 = 0x0; }
+};
+N_104a3b38 g_104a3b38;
+// END FUNCTION
+
 // FUNCTION: 0x100be880 size=0x5
 struct E_100be880	// an empty inline constructor
 {
