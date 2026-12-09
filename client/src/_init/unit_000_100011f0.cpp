@@ -7876,6 +7876,14 @@ int g_102ec1b8 = ClientClassInit((DT_TEBeamRing::ignored *)0);
 C_TEBeamRingPoint g_102ec308;
 // END FUNCTION
 
+// FUNCTION: 0x10033d50 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10033da0();
+extern RecvTable g_102ec2d8;
+ClientClassReg g_102ec2ec("CTEBeamRingPoint", 0, (void *)sub_10033da0, &g_102ec2d8);
+// END FUNCTION
+
 // FUNCTION: 0x10033db0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ec2d8;
