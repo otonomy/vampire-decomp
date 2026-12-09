@@ -16969,6 +16969,7 @@
 0x10261d64 data   ??_R3IRecipientFilter@@8 ??_R3IRecipientFilter@@8
 0x10261d74 data   ??_R4IRecipientFilter@@6B@ ??_R4IRecipientFilter@@6B@
 0x10261d88 data   ??_R4C_TEBreakModel@@6BC_BaseTempEntity@@@ ??_R4C_TEBreakModel@@6BC_BaseTempEntity@@@
+0x10261d88 data   ??_R4C_TEBreakModel@@6BIClientUnknown@@@ ??_R4C_TEBreakModel@@6BIClientUnknown@@@
 0x10261d9c data   ??_R1A@?0A@A@C_TEBreakModel@@8 ??_R1A@?0A@A@C_TEBreakModel@@8
 0x10261db4 data   ??_R2C_TEBreakModel@@8 ??_R2C_TEBreakModel@@8
 0x10261dcc data   ??_R3C_TEBreakModel@@8 ??_R3C_TEBreakModel@@8
