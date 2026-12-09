@@ -15585,6 +15585,7 @@
 0x1025ade8 data   ??_R3C_OccultHacking@@8 ??_R3C_OccultHacking@@8
 0x1025adf8 data   ??_R4C_OccultHacking@@6BIClientThinkable@@@ ??_R4C_OccultHacking@@6BIClientThinkable@@@
 0x1025ae0c data   ??_R4C_OccultFrenzy@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultFrenzy@@6BC_BaseCombatWeapon@@@
+0x1025ae0c data   ??_R4C_OccultFrenzy@@6BIClientUnknown@@@ ??_R4C_OccultFrenzy@@6BIClientUnknown@@@
 0x1025ae20 data   ??_R4C_OccultFrenzy@@6BIClientRenderable@@@ ??_R4C_OccultFrenzy@@6BIClientRenderable@@@
 0x1025ae34 data   ??_R4C_OccultFrenzy@@6BIClientNetworkable@@@ ??_R4C_OccultFrenzy@@6BIClientNetworkable@@@
 0x1025ae48 data   ??_R4C_OccultFrenzy@@6BIClientCollideable@@@ ??_R4C_OccultFrenzy@@6BIClientCollideable@@@
