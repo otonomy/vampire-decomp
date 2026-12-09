@@ -6872,6 +6872,7 @@
 0x10101d10 func   ?sub_10101d10@CInput@@QAEXPBDH@Z CInput::sub_10101d10
 0x10101d60 func   ??0CInput@@QAE@XZ CInput::CInput
 0x10101d60 func   ?sub_10101d60@CUnknown10101d60@@QAEPAXXZ CUnknown10101d60::sub_10101d60
+0x10101d90 func   ??1CInput@@QAE@XZ CInput::~CInput
 0x10101d90 func   ?sub_10101d90@CUnknown10101d90@@QAEXXZ CUnknown10101d90::sub_10101d90
 0x10101da0 func   ?vfunc56@CInput@@UAEHXZ CInput::vfunc56
 0x10101db0 func   ?sub_10101db0@CUnknown10101db0@@QAEHXZ CUnknown10101db0::sub_10101db0
