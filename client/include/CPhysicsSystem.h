@@ -2,6 +2,9 @@
 // Nine primary vtable slots (enginesystem); only what decompiled code needs is declared.
 #pragma once
 #include "CDirtySpatialPartitionEntityList.h"	// brings CAutoGameSystem (the game-system root)
+#ifdef PCD_INITIALIZERS
+#include "utlvector.h"
+#endif
 
 class CPhysicsSystem : public CAutoGameSystem
 {
