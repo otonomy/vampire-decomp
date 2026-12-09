@@ -17754,6 +17754,7 @@
 0x10265468 data   ??_R3C_Sprite@@8 ??_R3C_Sprite@@8
 0x10265478 data   ??_R4C_Sprite@@6BIClientThinkable@@@ ??_R4C_Sprite@@6BIClientThinkable@@@
 0x1026548c data   ??_R4C_FireSmoke@@6BC_BaseEntity@@@ ??_R4C_FireSmoke@@6BC_BaseEntity@@@
+0x1026548c data   ??_R4C_FireSmoke@@6BIClientUnknown@@@ ??_R4C_FireSmoke@@6BIClientUnknown@@@
 0x102654a0 data   ??_R4C_FireSmoke@@6BIClientRenderable@@@ ??_R4C_FireSmoke@@6BIClientRenderable@@@
 0x102654b4 data   ??_R4C_FireSmoke@@6BIClientNetworkable@@@ ??_R4C_FireSmoke@@6BIClientNetworkable@@@
 0x102654c8 data   ??_R4C_FireSmoke@@6BIClientCollideable@@@ ??_R4C_FireSmoke@@6BIClientCollideable@@@
