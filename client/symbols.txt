@@ -17948,6 +17948,7 @@
 0x10266318 data   ??_R3CPhysicsDelegate@C_RopeKeyframe@@8 ??_R3CPhysicsDelegate@C_RopeKeyframe@@8
 0x10266328 data   ??_R4CPhysicsDelegate@C_RopeKeyframe@@6B@ ??_R4CPhysicsDelegate@C_RopeKeyframe@@6B@
 0x1026633c data   ??_R4C_RopeKeyframe@@6BC_BaseEntity@@@ ??_R4C_RopeKeyframe@@6BC_BaseEntity@@@
+0x1026633c data   ??_R4C_RopeKeyframe@@6BIClientUnknown@@@ ??_R4C_RopeKeyframe@@6BIClientUnknown@@@
 0x10266350 data   ??_R4C_RopeKeyframe@@6BIClientRenderable@@@ ??_R4C_RopeKeyframe@@6BIClientRenderable@@@
 0x10266364 data   ??_R4C_RopeKeyframe@@6BIClientNetworkable@@@ ??_R4C_RopeKeyframe@@6BIClientNetworkable@@@
 0x10266378 data   ??_R4C_RopeKeyframe@@6BIClientCollideable@@@ ??_R4C_RopeKeyframe@@6BIClientCollideable@@@
