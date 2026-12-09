@@ -9319,6 +9319,14 @@ Vector g_1049da94[3] = { Vector(0.8164966f, 0.0f, 0.57735026f), Vector(-0.408248
 ConVar g_1049e1a8("cl_interpolate", "1.0", 0, "Interpolate entities on the client.");
 // END FUNCTION
 
+// FUNCTION: 0x1009d410 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1009d460();
+extern RecvTable g_1049dabc;
+ClientClassReg g_1049d9d8("CBaseEntity", (void *)sub_1009d460, 0, &g_1049dabc);
+// END FUNCTION
+
 // FUNCTION: 0x100a3b60 size=0xa
 #include "ConVar.h"
 ConVar g_104a0b88("zoom_sensitivity_ratio", "1.0", 0, "Additional mouse sensitivity scale factor applied when FOV is zoomed in.");
