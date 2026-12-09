@@ -5,7 +5,7 @@ option casemap:none
 EXTERN ??_GC_DisciplineProjectile@@UAEPAXI@Z:BYTE
 EXTERN ??_R4CCenterPrint@@6B@:BYTE
 EXTERN ??_R4CVTraitDependencyValue_t@@6B@:BYTE
-EXTERN ??_R4C_DisciplineProjectile@@6B@:BYTE
+EXTERN ??_R4C_DisciplineProjectile@@6BIClientUnknown@@@:BYTE
 EXTERN ??_R4IViewRender@@6B@:BYTE
 EXTERN ?GetAbsAngles@C_BaseEntity@@UBEABVQAngle@@XZ:BYTE
 EXTERN ?GetAbsOrigin@C_BaseEntity@@UBEABVVector@@XZ:BYTE
@@ -167,7 +167,7 @@ EXTERN __purecall:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
   DB 8 DUP (0)
 ; 0x10247cfc +592 prefix 4: ?g_10247cfc@lifted@@3DA
-  DD OFFSET ??_R4C_DisciplineProjectile@@6B@
+  DD OFFSET ??_R4C_DisciplineProjectile@@6BIClientUnknown@@@
 PUBLIC ?g_10247cfc@lifted@@3DA
 ?g_10247cfc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z

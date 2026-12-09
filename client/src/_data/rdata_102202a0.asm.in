@@ -72,76 +72,76 @@ EXTERN ??_GC_WeaponMelee_Torch@@UAEPAXI@Z:BYTE
 EXTERN ??_R4CClientModeDialog@@6B@:BYTE
 EXTERN ??_R4CCollisionProperty@@6B@:BYTE
 EXTERN ??_R4CPlayerLocalPredictedData@@6B@:BYTE
-EXTERN ??_R4CProgBar@@6B@:BYTE
+EXTERN ??_R4CProgBar@@6BCBasePanel@@@:BYTE
 EXTERN ??_R4CThermalMaterialProxy@@6B@:BYTE
 EXTERN ??_R4CTraceFilterSimple@@6B@:BYTE
 EXTERN ??_R4CTraceFilterSimpleList@@6B@:BYTE
-EXTERN ??_R4C_AI_BaseNPC@@6B@:BYTE
-EXTERN ??_R4C_AI_BaseNPCTroika@@6B@:BYTE
+EXTERN ??_R4C_AI_BaseNPC@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_AI_BaseNPCTroika@@6BIClientUnknown@@@:BYTE
 EXTERN ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@:BYTE
-EXTERN ??_R4C_BaseTempEntity@@6B@:BYTE
+EXTERN ??_R4C_BaseTempEntity@@6BIClientUnknown@@@:BYTE
 EXTERN ??_R4C_ClientStats@@6B@:BYTE
-EXTERN ??_R4C_DynamicLight@@6B@:BYTE
-EXTERN ??_R4C_ItemKAshCellKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKChineseTheatreKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKFUOfficeKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKHannahsSafeKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKHitmanJiKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKHitmanLuKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKKikiKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKMuseumOfficeKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKOHFrontKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKSarcophagusKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKShrekHubFourKey@@6B@:BYTE
-EXTERN ??_R4C_ItemKSkylineHavenKey@@6B@:BYTE
-EXTERN ??_R4C_LocalTempEntity@@6B@:BYTE
-EXTERN ??_R4C_Sprite@@6B@:BYTE
-EXTERN ??_R4C_TEBSPDecal@@6B@:BYTE
-EXTERN ??_R4C_TEBaseBeam@@6B@:BYTE
-EXTERN ??_R4C_TEBeamEntPoint@@6B@:BYTE
-EXTERN ??_R4C_TEBeamEnts@@6B@:BYTE
-EXTERN ??_R4C_TEBeamLaser@@6B@:BYTE
-EXTERN ??_R4C_TEBeamPoints@@6B@:BYTE
-EXTERN ??_R4C_TEBeamRing@@6B@:BYTE
-EXTERN ??_R4C_TEBeamRingPoint@@6B@:BYTE
-EXTERN ??_R4C_TEBeamSpline@@6B@:BYTE
-EXTERN ??_R4C_TEBloodSprite@@6B@:BYTE
-EXTERN ??_R4C_TEBloodStream@@6B@:BYTE
-EXTERN ??_R4C_TEBreakModel@@6B@:BYTE
-EXTERN ??_R4C_TEBubbleTrail@@6B@:BYTE
-EXTERN ??_R4C_TEBubbles@@6B@:BYTE
-EXTERN ??_R4C_TEDecal@@6B@:BYTE
-EXTERN ??_R4C_TEDynamicLight@@6B@:BYTE
-EXTERN ??_R4C_TEEnergySplash@@6B@:BYTE
-EXTERN ??_R4C_TEExplosion@@6B@:BYTE
-EXTERN ??_R4C_TEExplosiveGunshotDecal@@6B@:BYTE
-EXTERN ??_R4C_TEFizz@@6B@:BYTE
-EXTERN ??_R4C_TEFogRipple@@6B@:BYTE
-EXTERN ??_R4C_TEFootprintDecal@@6B@:BYTE
-EXTERN ??_R4C_TEGlowSprite@@6B@:BYTE
-EXTERN ??_R4C_TEGunshotDecal@@6B@:BYTE
-EXTERN ??_R4C_TEImpact@@6B@:BYTE
-EXTERN ??_R4C_TEInspectionFX@@6B@:BYTE
-EXTERN ??_R4C_TEKillPlayerAttachments@@6B@:BYTE
-EXTERN ??_R4C_TEMetalSparks@@6B@:BYTE
-EXTERN ??_R4C_TEMuzzleFlash@@6B@:BYTE
-EXTERN ??_R4C_TEPlayerDecal@@6B@:BYTE
-EXTERN ??_R4C_TEShatterSurface@@6B@:BYTE
-EXTERN ??_R4C_TEShowLine@@6B@:BYTE
-EXTERN ??_R4C_TESmoke@@6B@:BYTE
-EXTERN ??_R4C_TESparks@@6B@:BYTE
-EXTERN ??_R4C_TESprite@@6B@:BYTE
-EXTERN ??_R4C_TESpriteSpray@@6B@:BYTE
-EXTERN ??_R4C_TETParticle@@6B@:BYTE
-EXTERN ??_R4C_TETParticleAttached@@6B@:BYTE
-EXTERN ??_R4C_TETParticleHUD@@6B@:BYTE
-EXTERN ??_R4C_TETextMessage@@6B@:BYTE
-EXTERN ??_R4C_TETracer@@6B@:BYTE
-EXTERN ??_R4C_TEUserTracer@@6B@:BYTE
-EXTERN ??_R4C_TEWorldDecal@@6B@:BYTE
-EXTERN ??_R4C_TestTraceline@@6B@:BYTE
-EXTERN ??_R4C_WeaponGravityGun@@6B@:BYTE
-EXTERN ??_R4C_WeaponMelee_Torch@@6B@:BYTE
+EXTERN ??_R4C_DynamicLight@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKAshCellKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKChineseTheatreKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKFUOfficeKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKHannahsSafeKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKHitmanJiKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKHitmanLuKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKKikiKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKMuseumOfficeKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKOHFrontKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKSarcophagusKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKShrekHubFourKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemKSkylineHavenKey@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_LocalTempEntity@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_Sprite@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBSPDecal@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBaseBeam@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBeamEntPoint@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBeamEnts@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBeamLaser@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBeamPoints@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBeamRing@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBeamRingPoint@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBeamSpline@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBloodSprite@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBloodStream@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBreakModel@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBubbleTrail@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEBubbles@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEDecal@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEDynamicLight@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEEnergySplash@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEExplosion@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEExplosiveGunshotDecal@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEFizz@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEFogRipple@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEFootprintDecal@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEGlowSprite@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEGunshotDecal@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEImpact@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEInspectionFX@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEKillPlayerAttachments@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEMetalSparks@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEMuzzleFlash@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEPlayerDecal@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEShatterSurface@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEShowLine@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TESmoke@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TESparks@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TESprite@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TESpriteSpray@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TETParticle@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TETParticleAttached@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TETParticleHUD@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TETextMessage@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TETracer@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEUserTracer@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEWorldDecal@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TestTraceline@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponGravityGun@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponMelee_Torch@@6BIClientUnknown@@@:BYTE
 EXTERN ??_R4ClientModeHLNormal@@6B@:BYTE
 EXTERN ?GetAbsAngles@C_BaseEntity@@UBEABVQAngle@@XZ:BYTE
 EXTERN ?GetAbsOrigin@C_BaseEntity@@UBEABVVector@@XZ:BYTE
@@ -819,7 +819,7 @@ EXTERN ?vfunc9@Panel@vgui2@@UAEHHHHH@Z:BYTE
 EXTERN __purecall:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
 ; 0x102202a4 +1004 prefix 4: ?g_102202a4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKShrekHubFourKey@@6B@
+  DD OFFSET ??_R4C_ItemKShrekHubFourKey@@6BIClientUnknown@@@
 PUBLIC ?g_102202a4@lifted@@3DA
 ?g_102202a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1074,7 +1074,7 @@ PUBLIC ?g_102202a4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10220774 +1004 prefix 4: ?g_10220774@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKKikiKey@@6B@
+  DD OFFSET ??_R4C_ItemKKikiKey@@6BIClientUnknown@@@
 PUBLIC ?g_10220774@lifted@@3DA
 ?g_10220774@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1329,7 +1329,7 @@ PUBLIC ?g_10220774@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10220c44 +1004 prefix 4: ?g_10220c44@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKSarcophagusKey@@6B@
+  DD OFFSET ??_R4C_ItemKSarcophagusKey@@6BIClientUnknown@@@
 PUBLIC ?g_10220c44@lifted@@3DA
 ?g_10220c44@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1584,7 +1584,7 @@ PUBLIC ?g_10220c44@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10221114 +1004 prefix 4: ?g_10221114@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKOHFrontKey@@6B@
+  DD OFFSET ??_R4C_ItemKOHFrontKey@@6BIClientUnknown@@@
 PUBLIC ?g_10221114@lifted@@3DA
 ?g_10221114@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1839,7 +1839,7 @@ PUBLIC ?g_10221114@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102215e4 +1004 prefix 4: ?g_102215e4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKFUOfficeKey@@6B@
+  DD OFFSET ??_R4C_ItemKFUOfficeKey@@6BIClientUnknown@@@
 PUBLIC ?g_102215e4@lifted@@3DA
 ?g_102215e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2094,7 +2094,7 @@ PUBLIC ?g_102215e4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10221ab4 +1004 prefix 4: ?g_10221ab4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKChineseTheatreKey@@6B@
+  DD OFFSET ??_R4C_ItemKChineseTheatreKey@@6BIClientUnknown@@@
 PUBLIC ?g_10221ab4@lifted@@3DA
 ?g_10221ab4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2349,7 +2349,7 @@ PUBLIC ?g_10221ab4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10221f84 +1004 prefix 4: ?g_10221f84@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKHitmanLuKey@@6B@
+  DD OFFSET ??_R4C_ItemKHitmanLuKey@@6BIClientUnknown@@@
 PUBLIC ?g_10221f84@lifted@@3DA
 ?g_10221f84@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2604,7 +2604,7 @@ PUBLIC ?g_10221f84@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10222454 +1004 prefix 4: ?g_10222454@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKHitmanJiKey@@6B@
+  DD OFFSET ??_R4C_ItemKHitmanJiKey@@6BIClientUnknown@@@
 PUBLIC ?g_10222454@lifted@@3DA
 ?g_10222454@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2859,7 +2859,7 @@ PUBLIC ?g_10222454@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10222924 +1004 prefix 4: ?g_10222924@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKHannahsSafeKey@@6B@
+  DD OFFSET ??_R4C_ItemKHannahsSafeKey@@6BIClientUnknown@@@
 PUBLIC ?g_10222924@lifted@@3DA
 ?g_10222924@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3114,7 +3114,7 @@ PUBLIC ?g_10222924@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10222df4 +1004 prefix 4: ?g_10222df4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKSkylineHavenKey@@6B@
+  DD OFFSET ??_R4C_ItemKSkylineHavenKey@@6BIClientUnknown@@@
 PUBLIC ?g_10222df4@lifted@@3DA
 ?g_10222df4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3369,7 +3369,7 @@ PUBLIC ?g_10222df4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x102232c4 +1004 prefix 4: ?g_102232c4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKMuseumOfficeKey@@6B@
+  DD OFFSET ??_R4C_ItemKMuseumOfficeKey@@6BIClientUnknown@@@
 PUBLIC ?g_102232c4@lifted@@3DA
 ?g_102232c4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3624,7 +3624,7 @@ PUBLIC ?g_102232c4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10223794 +1004 prefix 4: ?g_10223794@lifted@@3DA
-  DD OFFSET ??_R4C_ItemKAshCellKey@@6B@
+  DD OFFSET ??_R4C_ItemKAshCellKey@@6BIClientUnknown@@@
 PUBLIC ?g_10223794@lifted@@3DA
 ?g_10223794@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3879,7 +3879,7 @@ PUBLIC ?g_10223794@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x10223c64 +1004 prefix 4: ?g_10223c64@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponMelee_Torch@@6B@
+  DD OFFSET ??_R4C_WeaponMelee_Torch@@6BIClientUnknown@@@
 PUBLIC ?g_10223c64@lifted@@3DA
 ?g_10223c64@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4138,7 +4138,7 @@ PUBLIC ?g_10224050@@3NA
 ?g_10224050@@3NA LABEL BYTE
 ORIGBYTES 0x10224050, 32
 ; 0x10224624 +1004 prefix 4: ?g_10224624@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponGravityGun@@6B@
+  DD OFFSET ??_R4C_WeaponGravityGun@@6BIClientUnknown@@@
 PUBLIC ?g_10224624@lifted@@3DA
 ?g_10224624@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4440,7 +4440,7 @@ PUBLIC ?g_10225160@@3NA
 ORIGBYTES 0x10225160, 8
   DB 8 DUP (0)
 ; 0x102251a4 +64 prefix 4: ?g_102251a4@lifted@@3DA
-  DD OFFSET ??_R4C_BaseTempEntity@@6B@
+  DD OFFSET ??_R4C_BaseTempEntity@@6BIClientUnknown@@@
 PUBLIC ?g_102251a4@lifted@@3DA
 ?g_102251a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4466,7 +4466,7 @@ PUBLIC ?g_1022559c@@3MB
 ORIGBYTES 0x1022559c, 16
   DB 4 DUP (0)
 ; 0x10225c64 +64 prefix 4: ?g_10225c64@lifted@@3DA
-  DD OFFSET ??_R4C_TEMetalSparks@@6B@
+  DD OFFSET ??_R4C_TEMetalSparks@@6BIClientUnknown@@@
 PUBLIC ?g_10225c64@lifted@@3DA
 ?g_10225c64@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4487,7 +4487,7 @@ PUBLIC ?g_10225c64@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 12 DUP (0)
 ; 0x10225d54 +64 prefix 4: ?g_10225d54@lifted@@3DA
-  DD OFFSET ??_R4C_TEBaseBeam@@6B@
+  DD OFFSET ??_R4C_TEBaseBeam@@6BIClientUnknown@@@
 PUBLIC ?g_10225d54@lifted@@3DA
 ?g_10225d54@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4508,7 +4508,7 @@ PUBLIC ?g_10225d54@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10225dcc +64 prefix 4: ?g_10225dcc@lifted@@3DA
-  DD OFFSET ??_R4C_TEBeamEntPoint@@6B@
+  DD OFFSET ??_R4C_TEBeamEntPoint@@6BIClientUnknown@@@
 PUBLIC ?g_10225dcc@lifted@@3DA
 ?g_10225dcc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4529,7 +4529,7 @@ PUBLIC ?g_10225dcc@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10225e44 +64 prefix 4: ?g_10225e44@lifted@@3DA
-  DD OFFSET ??_R4C_TEBeamEnts@@6B@
+  DD OFFSET ??_R4C_TEBeamEnts@@6BIClientUnknown@@@
 PUBLIC ?g_10225e44@lifted@@3DA
 ?g_10225e44@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4550,7 +4550,7 @@ PUBLIC ?g_10225e44@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10225ebc +64 prefix 4: ?g_10225ebc@lifted@@3DA
-  DD OFFSET ??_R4C_TEBeamLaser@@6B@
+  DD OFFSET ??_R4C_TEBeamLaser@@6BIClientUnknown@@@
 PUBLIC ?g_10225ebc@lifted@@3DA
 ?g_10225ebc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4571,7 +4571,7 @@ PUBLIC ?g_10225ebc@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10225f34 +64 prefix 4: ?g_10225f34@lifted@@3DA
-  DD OFFSET ??_R4C_TEBeamPoints@@6B@
+  DD OFFSET ??_R4C_TEBeamPoints@@6BIClientUnknown@@@
 PUBLIC ?g_10225f34@lifted@@3DA
 ?g_10225f34@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4592,7 +4592,7 @@ PUBLIC ?g_10225f34@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10225fac +64 prefix 4: ?g_10225fac@lifted@@3DA
-  DD OFFSET ??_R4C_TEBeamRing@@6B@
+  DD OFFSET ??_R4C_TEBeamRing@@6BIClientUnknown@@@
 PUBLIC ?g_10225fac@lifted@@3DA
 ?g_10225fac@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4613,7 +4613,7 @@ PUBLIC ?g_10225fac@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10226024 +64 prefix 4: ?g_10226024@lifted@@3DA
-  DD OFFSET ??_R4C_TEBeamRingPoint@@6B@
+  DD OFFSET ??_R4C_TEBeamRingPoint@@6BIClientUnknown@@@
 PUBLIC ?g_10226024@lifted@@3DA
 ?g_10226024@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4634,7 +4634,7 @@ PUBLIC ?g_10226024@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x1022609c +64 prefix 4: ?g_1022609c@lifted@@3DA
-  DD OFFSET ??_R4C_TEBeamSpline@@6B@
+  DD OFFSET ??_R4C_TEBeamSpline@@6BIClientUnknown@@@
 PUBLIC ?g_1022609c@lifted@@3DA
 ?g_1022609c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4655,7 +4655,7 @@ PUBLIC ?g_1022609c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10226114 +64 prefix 4: ?g_10226114@lifted@@3DA
-  DD OFFSET ??_R4C_TEBloodSprite@@6B@
+  DD OFFSET ??_R4C_TEBloodSprite@@6BIClientUnknown@@@
 PUBLIC ?g_10226114@lifted@@3DA
 ?g_10226114@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4676,7 +4676,7 @@ PUBLIC ?g_10226114@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x1022618c +96 prefix 4: ?g_1022618c@lifted@@3DA
-  DD OFFSET ??_R4C_TEBloodStream@@6B@
+  DD OFFSET ??_R4C_TEBloodStream@@6BIClientUnknown@@@
 PUBLIC ?g_1022618c@lifted@@3DA
 ?g_1022618c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4698,7 +4698,7 @@ PUBLIC ?g_1022618c@lifted@@3DA
 ORIGBYTES 0x102261cc, 32
   DB 12 DUP (0)
 ; 0x1022626c +64 prefix 4: ?g_1022626c@lifted@@3DA
-  DD OFFSET ??_R4C_TEBreakModel@@6B@
+  DD OFFSET ??_R4C_TEBreakModel@@6BIClientUnknown@@@
 PUBLIC ?g_1022626c@lifted@@3DA
 ?g_1022626c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4719,7 +4719,7 @@ PUBLIC ?g_1022626c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102262e4 +64 prefix 4: ?g_102262e4@lifted@@3DA
-  DD OFFSET ??_R4C_TEBSPDecal@@6B@
+  DD OFFSET ??_R4C_TEBSPDecal@@6BIClientUnknown@@@
 PUBLIC ?g_102262e4@lifted@@3DA
 ?g_102262e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4740,7 +4740,7 @@ PUBLIC ?g_102262e4@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x1022635c +64 prefix 4: ?g_1022635c@lifted@@3DA
-  DD OFFSET ??_R4C_TEBubbles@@6B@
+  DD OFFSET ??_R4C_TEBubbles@@6BIClientUnknown@@@
 PUBLIC ?g_1022635c@lifted@@3DA
 ?g_1022635c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4761,7 +4761,7 @@ PUBLIC ?g_1022635c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102263d4 +64 prefix 4: ?g_102263d4@lifted@@3DA
-  DD OFFSET ??_R4C_TEBubbleTrail@@6B@
+  DD OFFSET ??_R4C_TEBubbleTrail@@6BIClientUnknown@@@
 PUBLIC ?g_102263d4@lifted@@3DA
 ?g_102263d4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4782,7 +4782,7 @@ PUBLIC ?g_102263d4@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x1022644c +64 prefix 4: ?g_1022644c@lifted@@3DA
-  DD OFFSET ??_R4C_TEDecal@@6B@
+  DD OFFSET ??_R4C_TEDecal@@6BIClientUnknown@@@
 PUBLIC ?g_1022644c@lifted@@3DA
 ?g_1022644c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4803,7 +4803,7 @@ PUBLIC ?g_1022644c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102264c4 +64 prefix 4: ?g_102264c4@lifted@@3DA
-  DD OFFSET ??_R4C_TEDynamicLight@@6B@
+  DD OFFSET ??_R4C_TEDynamicLight@@6BIClientUnknown@@@
 PUBLIC ?g_102264c4@lifted@@3DA
 ?g_102264c4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4824,7 +4824,7 @@ PUBLIC ?g_102264c4@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x1022653c +64 prefix 4: ?g_1022653c@lifted@@3DA
-  DD OFFSET ??_R4C_TEEnergySplash@@6B@
+  DD OFFSET ??_R4C_TEEnergySplash@@6BIClientUnknown@@@
 PUBLIC ?g_1022653c@lifted@@3DA
 ?g_1022653c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4845,7 +4845,7 @@ PUBLIC ?g_1022653c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102265c4 +68 prefix 4: ?g_102265c4@lifted@@3DA
-  DD OFFSET ??_R4C_TEExplosion@@6B@
+  DD OFFSET ??_R4C_TEExplosion@@6BIClientUnknown@@@
 PUBLIC ?g_102265c4@lifted@@3DA
 ?g_102265c4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4867,7 +4867,7 @@ PUBLIC ?g_102265c4@lifted@@3DA
   DD OFFSET ?vfunc16@C_TEExplosion@@UAE_NHHH@Z
   DB 8 DUP (0)
 ; 0x10226664 +64 prefix 4: ?g_10226664@lifted@@3DA
-  DD OFFSET ??_R4C_TEFizz@@6B@
+  DD OFFSET ??_R4C_TEFizz@@6BIClientUnknown@@@
 PUBLIC ?g_10226664@lifted@@3DA
 ?g_10226664@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4888,7 +4888,7 @@ PUBLIC ?g_10226664@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102266dc +64 prefix 4: ?g_102266dc@lifted@@3DA
-  DD OFFSET ??_R4C_TEFogRipple@@6B@
+  DD OFFSET ??_R4C_TEFogRipple@@6BIClientUnknown@@@
 PUBLIC ?g_102266dc@lifted@@3DA
 ?g_102266dc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4913,7 +4913,7 @@ PUBLIC ?g_1022671c@lifted@@3MA
 ORIGBYTES 0x1022671c, 12
   DB 8 DUP (0)
 ; 0x10226764 +64 prefix 4: ?g_10226764@lifted@@3DA
-  DD OFFSET ??_R4C_TEFootprintDecal@@6B@
+  DD OFFSET ??_R4C_TEFootprintDecal@@6BIClientUnknown@@@
 PUBLIC ?g_10226764@lifted@@3DA
 ?g_10226764@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4934,7 +4934,7 @@ PUBLIC ?g_10226764@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 12 DUP (0)
 ; 0x102267e4 +84 prefix 4: ?g_102267e4@lifted@@3DA
-  DD OFFSET ??_R4C_TEShatterSurface@@6B@
+  DD OFFSET ??_R4C_TEShatterSurface@@6BIClientUnknown@@@
 PUBLIC ?g_102267e4@lifted@@3DA
 ?g_102267e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4956,7 +4956,7 @@ PUBLIC ?g_102267e4@lifted@@3DA
 ORIGBYTES 0x10226824, 20
   DB 8 DUP (0)
 ; 0x10226874 +76 prefix 4: ?g_10226874@lifted@@3DA
-  DD OFFSET ??_R4C_TEGlowSprite@@6B@
+  DD OFFSET ??_R4C_TEGlowSprite@@6BIClientUnknown@@@
 PUBLIC ?g_10226874@lifted@@3DA
 ?g_10226874@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -4978,7 +4978,7 @@ PUBLIC ?g_10226874@lifted@@3DA
 ORIGBYTES 0x102268b4, 12
   DB 8 DUP (0)
 ; 0x102268fc +76 prefix 4: ?g_102268fc@lifted@@3DA
-  DD OFFSET ??_R4C_TEGunshotDecal@@6B@
+  DD OFFSET ??_R4C_TEGunshotDecal@@6BIClientUnknown@@@
 PUBLIC ?g_102268fc@lifted@@3DA
 ?g_102268fc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5001,7 +5001,7 @@ PUBLIC ?g_102268fc@lifted@@3DA
   DD OFFSET ?vfunc17@C_TEGunshotDecal@@UAEXPAUCGameTrace@@PAVVector@@_N@Z
   DD OFFSET ?vfunc18@C_TEGunshotDecal@@UAEXPAUCGameTrace@@@Z
 ; 0x1022698c +76 prefix 4: ?g_1022698c@lifted@@3DA
-  DD OFFSET ??_R4C_TEExplosiveGunshotDecal@@6B@
+  DD OFFSET ??_R4C_TEExplosiveGunshotDecal@@6BIClientUnknown@@@
 PUBLIC ?g_1022698c@lifted@@3DA
 ?g_1022698c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5025,7 +5025,7 @@ PUBLIC ?g_1022698c@lifted@@3DA
   DD OFFSET ?vfunc18@C_TEGunshotDecal@@UAEXPAUCGameTrace@@@Z
   DB 8 DUP (0)
 ; 0x10226a14 +72 prefix 4: ?g_10226a14@lifted@@3DA
-  DD OFFSET ??_R4C_TEImpact@@6B@
+  DD OFFSET ??_R4C_TEImpact@@6BIClientUnknown@@@
 PUBLIC ?g_10226a14@lifted@@3DA
 ?g_10226a14@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5048,7 +5048,7 @@ PUBLIC ?g_10226a14@lifted@@3DA
   DD OFFSET ?vfunc17@C_TEImpact@@UAEXHH@Z
   DB 4 DUP (0)
 ; 0x10226a94 +64 prefix 4: ?g_10226a94@lifted@@3DA
-  DD OFFSET ??_R4C_TEInspectionFX@@6B@
+  DD OFFSET ??_R4C_TEInspectionFX@@6BIClientUnknown@@@
 PUBLIC ?g_10226a94@lifted@@3DA
 ?g_10226a94@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5069,7 +5069,7 @@ PUBLIC ?g_10226a94@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10226b0c +64 prefix 4: ?g_10226b0c@lifted@@3DA
-  DD OFFSET ??_R4C_TEKillPlayerAttachments@@6B@
+  DD OFFSET ??_R4C_TEKillPlayerAttachments@@6BIClientUnknown@@@
 PUBLIC ?g_10226b0c@lifted@@3DA
 ?g_10226b0c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5090,7 +5090,7 @@ PUBLIC ?g_10226b0c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10226c34 +652 prefix 4: ?g_10226c34@lifted@@3DA
-  DD OFFSET ??_R4C_LocalTempEntity@@6B@
+  DD OFFSET ??_R4C_LocalTempEntity@@6BIClientUnknown@@@
 PUBLIC ?g_10226c34@lifted@@3DA
 ?g_10226c34@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5246,7 +5246,7 @@ PUBLIC ?g_10226fd0@@3NA
 ORIGBYTES 0x10226fd0, 24
   DB 8 DUP (0)
 ; 0x10227024 +64 prefix 4: ?g_10227024@lifted@@3DA
-  DD OFFSET ??_R4C_TEMuzzleFlash@@6B@
+  DD OFFSET ??_R4C_TEMuzzleFlash@@6BIClientUnknown@@@
 PUBLIC ?g_10227024@lifted@@3DA
 ?g_10227024@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5267,7 +5267,7 @@ PUBLIC ?g_10227024@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 12 DUP (0)
 ; 0x10227154 +64 prefix 4: ?g_10227154@lifted@@3DA
-  DD OFFSET ??_R4C_TEPlayerDecal@@6B@
+  DD OFFSET ??_R4C_TEPlayerDecal@@6BIClientUnknown@@@
 PUBLIC ?g_10227154@lifted@@3DA
 ?g_10227154@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5288,7 +5288,7 @@ PUBLIC ?g_10227154@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102271cc +64 prefix 4: ?g_102271cc@lifted@@3DA
-  DD OFFSET ??_R4C_TEShowLine@@6B@
+  DD OFFSET ??_R4C_TEShowLine@@6BIClientUnknown@@@
 PUBLIC ?g_102271cc@lifted@@3DA
 ?g_102271cc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5309,7 +5309,7 @@ PUBLIC ?g_102271cc@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10227244 +64 prefix 4: ?g_10227244@lifted@@3DA
-  DD OFFSET ??_R4C_TESmoke@@6B@
+  DD OFFSET ??_R4C_TESmoke@@6BIClientUnknown@@@
 PUBLIC ?g_10227244@lifted@@3DA
 ?g_10227244@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5330,7 +5330,7 @@ PUBLIC ?g_10227244@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102272bc +64 prefix 4: ?g_102272bc@lifted@@3DA
-  DD OFFSET ??_R4C_TESparks@@6B@
+  DD OFFSET ??_R4C_TESparks@@6BIClientUnknown@@@
 PUBLIC ?g_102272bc@lifted@@3DA
 ?g_102272bc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5351,7 +5351,7 @@ PUBLIC ?g_102272bc@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10227334 +64 prefix 4: ?g_10227334@lifted@@3DA
-  DD OFFSET ??_R4C_TESprite@@6B@
+  DD OFFSET ??_R4C_TESprite@@6BIClientUnknown@@@
 PUBLIC ?g_10227334@lifted@@3DA
 ?g_10227334@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5372,7 +5372,7 @@ PUBLIC ?g_10227334@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102273ac +68 prefix 4: ?g_102273ac@lifted@@3DA
-  DD OFFSET ??_R4C_TESpriteSpray@@6B@
+  DD OFFSET ??_R4C_TESpriteSpray@@6BIClientUnknown@@@
 PUBLIC ?g_102273ac@lifted@@3DA
 ?g_102273ac@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5398,7 +5398,7 @@ PUBLIC ?g_102273f0@@3NA
 ORIGBYTES 0x102273f0, 8
   DB 8 DUP (0)
 ; 0x10227434 +64 prefix 4: ?g_10227434@lifted@@3DA
-  DD OFFSET ??_R4C_TETextMessage@@6B@
+  DD OFFSET ??_R4C_TETextMessage@@6BIClientUnknown@@@
 PUBLIC ?g_10227434@lifted@@3DA
 ?g_10227434@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5419,7 +5419,7 @@ PUBLIC ?g_10227434@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x102274ac +64 prefix 4: ?g_102274ac@lifted@@3DA
-  DD OFFSET ??_R4C_TETParticle@@6B@
+  DD OFFSET ??_R4C_TETParticle@@6BIClientUnknown@@@
 PUBLIC ?g_102274ac@lifted@@3DA
 ?g_102274ac@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5440,7 +5440,7 @@ PUBLIC ?g_102274ac@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10227524 +64 prefix 4: ?g_10227524@lifted@@3DA
-  DD OFFSET ??_R4C_TETParticleAttached@@6B@
+  DD OFFSET ??_R4C_TETParticleAttached@@6BIClientUnknown@@@
 PUBLIC ?g_10227524@lifted@@3DA
 ?g_10227524@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5461,7 +5461,7 @@ PUBLIC ?g_10227524@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x1022759c +64 prefix 4: ?g_1022759c@lifted@@3DA
-  DD OFFSET ??_R4C_TETParticleHUD@@6B@
+  DD OFFSET ??_R4C_TETParticleHUD@@6BIClientUnknown@@@
 PUBLIC ?g_1022759c@lifted@@3DA
 ?g_1022759c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5482,7 +5482,7 @@ PUBLIC ?g_1022759c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10227614 +64 prefix 4: ?g_10227614@lifted@@3DA
-  DD OFFSET ??_R4C_TETracer@@6B@
+  DD OFFSET ??_R4C_TETracer@@6BIClientUnknown@@@
 PUBLIC ?g_10227614@lifted@@3DA
 ?g_10227614@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5503,7 +5503,7 @@ PUBLIC ?g_10227614@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x1022768c +64 prefix 4: ?g_1022768c@lifted@@3DA
-  DD OFFSET ??_R4C_TEUserTracer@@6B@
+  DD OFFSET ??_R4C_TEUserTracer@@6BIClientUnknown@@@
 PUBLIC ?g_1022768c@lifted@@3DA
 ?g_1022768c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5524,7 +5524,7 @@ PUBLIC ?g_1022768c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
 ; 0x10227704 +64 prefix 4: ?g_10227704@lifted@@3DA
-  DD OFFSET ??_R4C_TEWorldDecal@@6B@
+  DD OFFSET ??_R4C_TEWorldDecal@@6BIClientUnknown@@@
 PUBLIC ?g_10227704@lifted@@3DA
 ?g_10227704@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -5545,7 +5545,7 @@ PUBLIC ?g_10227704@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 12 DUP (0)
 ; 0x10227824 +496 prefix 4: ?g_10227824@lifted@@3DA
-  DD OFFSET ??_R4C_TestTraceline@@6B@
+  DD OFFSET ??_R4C_TestTraceline@@6BIClientUnknown@@@
 PUBLIC ?g_10227824@lifted@@3DA
 ?g_10227824@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5811,7 +5811,7 @@ PUBLIC ?g_1022a388@@3NA
 ORIGBYTES 0x1022a388, 8
   DB 8 DUP (0)
 ; 0x1022a7ac +476 prefix 4: ?g_1022a7ac@lifted@@3DA
-  DD OFFSET ??_R4CProgBar@@6B@
+  DD OFFSET ??_R4CProgBar@@6BCBasePanel@@@
 PUBLIC ?g_1022a7ac@lifted@@3DA
 ?g_1022a7ac@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@Panel@vgui2@@UAEHXZ
@@ -5977,7 +5977,7 @@ PUBLIC ?g_1022cc40@@3NA
 ?g_1022cc40@@3NA LABEL BYTE
 ORIGBYTES 0x1022cc40, 8
 ; 0x1022cd2c +596 prefix 4: ?g_1022cd2c@lifted@@3DA
-  DD OFFSET ??_R4C_AI_BaseNPC@@6B@
+  DD OFFSET ??_R4C_AI_BaseNPC@@6BIClientUnknown@@@
 PUBLIC ?g_1022cd2c@lifted@@3DA
 ?g_1022cd2c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6130,7 +6130,7 @@ PUBLIC ?g_1022cd2c@lifted@@3DA
   DD OFFSET ?vfunc147@C_BaseCombatCharacter@@UAE_NPAVC_BaseCombatWeapon@@H@Z
   DD OFFSET ?vfunc148@C_BaseCombatCharacter@@UAEPAXXZ
 ; 0x1022d064 +596 prefix 4: ?g_1022d064@lifted@@3DA
-  DD OFFSET ??_R4C_AI_BaseNPCTroika@@6B@
+  DD OFFSET ??_R4C_AI_BaseNPCTroika@@6BIClientUnknown@@@
 PUBLIC ?g_1022d064@lifted@@3DA
 ?g_1022d064@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6338,7 +6338,7 @@ PUBLIC ?g_1022e914@lifted@@3DA
   DD OFFSET ?vfunc19@C_ClientStats@@UAENH@Z
 ORIGBYTES 0x1022e964, 12
 ; 0x1022ea54 +492 prefix 4: ?g_1022ea54@lifted@@3DA
-  DD OFFSET ??_R4C_DynamicLight@@6B@
+  DD OFFSET ??_R4C_DynamicLight@@6BIClientUnknown@@@
 PUBLIC ?g_1022ea54@lifted@@3DA
 ?g_1022ea54@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6464,7 +6464,7 @@ PUBLIC ?g_1022ea54@lifted@@3DA
 ORIGBYTES 0x1022ec34, 12
   DB 8 DUP (0)
 ; 0x1022f8bc +492 prefix 4: ?g_1022f8bc@lifted@@3DA
-  DD OFFSET ??_R4C_Sprite@@6B@
+  DD OFFSET ??_R4C_Sprite@@6BIClientUnknown@@@
 PUBLIC ?g_1022f8bc@lifted@@3DA
 ?g_1022f8bc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z

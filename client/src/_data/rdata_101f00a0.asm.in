@@ -56,60 +56,60 @@ EXTERN ??_GC_WeaponRanged_Smg_Mac10@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_WeaponRanged_Smg_Uzi@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_WeaponUnarmed@@UAEPAXI@Z:BYTE
 EXTERN ??_GC_WeaponWallet@@UAEPAXI@Z:BYTE
-EXTERN ??_R4C_ItemMMoneyClip@@6B@:BYTE
-EXTERN ??_R4C_ItemMMoneyEnvelope@@6B@:BYTE
-EXTERN ??_R4C_ItemMWallet@@6B@:BYTE
-EXTERN ??_R4C_OccultBloodBuff@@6B@:BYTE
-EXTERN ??_R4C_OccultDexterity@@6B@:BYTE
-EXTERN ??_R4C_OccultDodge@@6B@:BYTE
-EXTERN ??_R4C_OccultExperience@@6B@:BYTE
-EXTERN ??_R4C_OccultFrenzy@@6B@:BYTE
-EXTERN ??_R4C_OccultHacking@@6B@:BYTE
-EXTERN ??_R4C_OccultHealRate@@6B@:BYTE
-EXTERN ??_R4C_OccultLockpicking@@6B@:BYTE
-EXTERN ??_R4C_OccultObfuscate@@6B@:BYTE
-EXTERN ??_R4C_OccultPassiveDurations@@6B@:BYTE
-EXTERN ??_R4C_OccultPresence@@6B@:BYTE
-EXTERN ??_R4C_OccultStrength@@6B@:BYTE
-EXTERN ??_R4C_OccultThaumDamage@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_HG_COMP@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_HG_DODGE@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_HG_FIRE@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_HG_MELEE@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_LG_COMP@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_LG_DODGE@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_LG_FIREARMS@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_LG_STEALTH@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_MG_BRAWL@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_MG_FIN@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_MG_MELEE@@6B@:BYTE
-EXTERN ??_R4C_ResearchBook_MG_SEC@@6B@:BYTE
-EXTERN ??_R4C_WeaponIGeneric@@6B@:BYTE
-EXTERN ??_R4C_WeaponIWritten@@6B@:BYTE
-EXTERN ??_R4C_WeaponLockpick@@6B@:BYTE
-EXTERN ??_R4C_WeaponMelee_Claws_Ghoul@@6B@:BYTE
-EXTERN ??_R4C_WeaponMelee_ManBatClaw@@6B@:BYTE
-EXTERN ??_R4C_WeaponMelee_MingXiaoMelee@@6B@:BYTE
-EXTERN ??_R4C_WeaponMelee_MingXiaoTentacle@@6B@:BYTE
-EXTERN ??_R4C_WeaponMelee_Sheriff_Sword@@6B@:BYTE
-EXTERN ??_R4C_WeaponMelee_ZombieFists@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_MingXiao_Spit@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Pistol_Anaconda@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Pistol_DesertEagle@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Pistol_Glock@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Rifle_Crossbow@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Rifle_M37@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Rifle_Remington@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Rifle_SteyrAug@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Smg_Mac10@@6B@:BYTE
-EXTERN ??_R4C_WeaponRanged_Smg_Uzi@@6B@:BYTE
-EXTERN ??_R4C_WeaponUnarmed@@6B@:BYTE
-EXTERN ??_R4C_WeaponWallet@@6B@:BYTE
+EXTERN ??_R4C_ItemMMoneyClip@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemMMoneyEnvelope@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ItemMWallet@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultBloodBuff@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultDexterity@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultDodge@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultExperience@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultFrenzy@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultHacking@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultHealRate@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultLockpicking@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultObfuscate@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultPassiveDurations@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultPresence@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultStrength@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OccultThaumDamage@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_HG_COMP@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_HG_DODGE@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_HG_FIRE@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_HG_MELEE@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_LG_COMP@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_LG_DODGE@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_LG_STEALTH@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_MG_BRAWL@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_MG_FIN@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_MG_MELEE@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_ResearchBook_MG_SEC@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponIGeneric@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponIWritten@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponLockpick@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponMelee_ManBatClaw@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponMelee_ZombieFists@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Rifle_Crossbow@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Rifle_M37@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Smg_Mac10@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponRanged_Smg_Uzi@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponUnarmed@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_WeaponWallet@@6BIClientUnknown@@@:BYTE
 EXTERN ?GetAbsAngles@C_BaseEntity@@UBEABVQAngle@@XZ:BYTE
 EXTERN ?GetAbsOrigin@C_BaseEntity@@UBEABVVector@@XZ:BYTE
 EXTERN ?GetBaseEntity@C_BaseEntity@@UAEPAV1@XZ:BYTE
@@ -521,7 +521,7 @@ EXTERN ?vfunc98@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc99@C_BaseEntity@@UAEXH@Z:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
 ; 0x101f00a4 +1004 prefix 4: ?g_101f00a4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponMelee_ManBatClaw@@6B@
+  DD OFFSET ??_R4C_WeaponMelee_ManBatClaw@@6BIClientUnknown@@@
 PUBLIC ?g_101f00a4@lifted@@3DA
 ?g_101f00a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -776,7 +776,7 @@ PUBLIC ?g_101f00a4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f0574 +1004 prefix 4: ?g_101f0574@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponMelee_MingXiaoMelee@@6B@
+  DD OFFSET ??_R4C_WeaponMelee_MingXiaoMelee@@6BIClientUnknown@@@
 PUBLIC ?g_101f0574@lifted@@3DA
 ?g_101f0574@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1031,7 +1031,7 @@ PUBLIC ?g_101f0574@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f0a44 +1004 prefix 4: ?g_101f0a44@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponMelee_MingXiaoTentacle@@6B@
+  DD OFFSET ??_R4C_WeaponMelee_MingXiaoTentacle@@6BIClientUnknown@@@
 PUBLIC ?g_101f0a44@lifted@@3DA
 ?g_101f0a44@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1286,7 +1286,7 @@ PUBLIC ?g_101f0a44@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f0f14 +1004 prefix 4: ?g_101f0f14@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponMelee_ZombieFists@@6B@
+  DD OFFSET ??_R4C_WeaponMelee_ZombieFists@@6BIClientUnknown@@@
 PUBLIC ?g_101f0f14@lifted@@3DA
 ?g_101f0f14@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1541,7 +1541,7 @@ PUBLIC ?g_101f0f14@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f13e4 +1004 prefix 4: ?g_101f13e4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_MingXiao_Spit@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_MingXiao_Spit@@6BIClientUnknown@@@
 PUBLIC ?g_101f13e4@lifted@@3DA
 ?g_101f13e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1796,7 +1796,7 @@ PUBLIC ?g_101f13e4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f18b4 +1004 prefix 4: ?g_101f18b4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponMelee_Claws_Ghoul@@6B@
+  DD OFFSET ??_R4C_WeaponMelee_Claws_Ghoul@@6BIClientUnknown@@@
 PUBLIC ?g_101f18b4@lifted@@3DA
 ?g_101f18b4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2051,7 +2051,7 @@ PUBLIC ?g_101f18b4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f1d84 +1004 prefix 4: ?g_101f1d84@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Rifle_RemingtonBach@@6BIClientUnknown@@@
 PUBLIC ?g_101f1d84@lifted@@3DA
 ?g_101f1d84@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2306,7 +2306,7 @@ PUBLIC ?g_101f1d84@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f2254 +1004 prefix 4: ?g_101f2254@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponMelee_Sheriff_Sword@@6B@
+  DD OFFSET ??_R4C_WeaponMelee_Sheriff_Sword@@6BIClientUnknown@@@
 PUBLIC ?g_101f2254@lifted@@3DA
 ?g_101f2254@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2561,7 +2561,7 @@ PUBLIC ?g_101f2254@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f2724 +1004 prefix 4: ?g_101f2724@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged@@6B@
+  DD OFFSET ??_R4C_WeaponRanged@@6BIClientUnknown@@@
 PUBLIC ?g_101f2724@lifted@@3DA
 ?g_101f2724@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -2816,7 +2816,7 @@ PUBLIC ?g_101f2724@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f2bf4 +1004 prefix 4: ?g_101f2bf4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Pistol_Anaconda@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Pistol_Anaconda@@6BIClientUnknown@@@
 PUBLIC ?g_101f2bf4@lifted@@3DA
 ?g_101f2bf4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3071,7 +3071,7 @@ PUBLIC ?g_101f2bf4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f30c4 +1004 prefix 4: ?g_101f30c4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Rifle_Crossbow@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Rifle_Crossbow@@6BIClientUnknown@@@
 PUBLIC ?g_101f30c4@lifted@@3DA
 ?g_101f30c4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3326,7 +3326,7 @@ PUBLIC ?g_101f30c4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f3594 +1004 prefix 4: ?g_101f3594@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Rifle_Crossbow_Flaming@@6BIClientUnknown@@@
 PUBLIC ?g_101f3594@lifted@@3DA
 ?g_101f3594@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3581,7 +3581,7 @@ PUBLIC ?g_101f3594@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f3a64 +1004 prefix 4: ?g_101f3a64@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Pistol_DesertEagle@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Pistol_DesertEagle@@6BIClientUnknown@@@
 PUBLIC ?g_101f3a64@lifted@@3DA
 ?g_101f3a64@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -3836,7 +3836,7 @@ PUBLIC ?g_101f3a64@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f3f34 +1004 prefix 4: ?g_101f3f34@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Pistol_Glock@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Pistol_Glock@@6BIClientUnknown@@@
 PUBLIC ?g_101f3f34@lifted@@3DA
 ?g_101f3f34@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4091,7 +4091,7 @@ PUBLIC ?g_101f3f34@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f4404 +1004 prefix 4: ?g_101f4404@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Rifle_M37@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Rifle_M37@@6BIClientUnknown@@@
 PUBLIC ?g_101f4404@lifted@@3DA
 ?g_101f4404@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4346,7 +4346,7 @@ PUBLIC ?g_101f4404@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f48d4 +1004 prefix 4: ?g_101f48d4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Smg_Mac10@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Smg_Mac10@@6BIClientUnknown@@@
 PUBLIC ?g_101f48d4@lifted@@3DA
 ?g_101f48d4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4601,7 +4601,7 @@ PUBLIC ?g_101f48d4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f4da4 +1004 prefix 4: ?g_101f4da4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Rifle_Remington@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Rifle_Remington@@6BIClientUnknown@@@
 PUBLIC ?g_101f4da4@lifted@@3DA
 ?g_101f4da4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -4856,7 +4856,7 @@ PUBLIC ?g_101f4da4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f5274 +1004 prefix 4: ?g_101f5274@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Rifle_SteyrAug@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Rifle_SteyrAug@@6BIClientUnknown@@@
 PUBLIC ?g_101f5274@lifted@@3DA
 ?g_101f5274@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5111,7 +5111,7 @@ PUBLIC ?g_101f5274@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f5744 +1004 prefix 4: ?g_101f5744@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Rifle_SuperShotgun@@6BIClientUnknown@@@
 PUBLIC ?g_101f5744@lifted@@3DA
 ?g_101f5744@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5366,7 +5366,7 @@ PUBLIC ?g_101f5744@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f5c14 +1004 prefix 4: ?g_101f5c14@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Smg_Uzi@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Smg_Uzi@@6BIClientUnknown@@@
 PUBLIC ?g_101f5c14@lifted@@3DA
 ?g_101f5c14@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5621,7 +5621,7 @@ PUBLIC ?g_101f5c14@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f60e4 +1004 prefix 4: ?g_101f60e4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6B@
+  DD OFFSET ??_R4C_WeaponRanged_Pistol_Thirtyeight@@6BIClientUnknown@@@
 PUBLIC ?g_101f60e4@lifted@@3DA
 ?g_101f60e4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -5876,7 +5876,7 @@ PUBLIC ?g_101f60e4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f65b4 +1004 prefix 4: ?g_101f65b4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIWritten@@6B@
+  DD OFFSET ??_R4C_WeaponIWritten@@6BIClientUnknown@@@
 PUBLIC ?g_101f65b4@lifted@@3DA
 ?g_101f65b4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6131,7 +6131,7 @@ PUBLIC ?g_101f65b4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f6a84 +1004 prefix 4: ?g_101f6a84@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponIGeneric@@6B@
+  DD OFFSET ??_R4C_WeaponIGeneric@@6BIClientUnknown@@@
 PUBLIC ?g_101f6a84@lifted@@3DA
 ?g_101f6a84@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6386,7 +6386,7 @@ PUBLIC ?g_101f6a84@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f6f54 +1004 prefix 4: ?g_101f6f54@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponLockpick@@6B@
+  DD OFFSET ??_R4C_WeaponLockpick@@6BIClientUnknown@@@
 PUBLIC ?g_101f6f54@lifted@@3DA
 ?g_101f6f54@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6641,7 +6641,7 @@ PUBLIC ?g_101f6f54@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f7424 +1004 prefix 4: ?g_101f7424@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponUnarmed@@6B@
+  DD OFFSET ??_R4C_WeaponUnarmed@@6BIClientUnknown@@@
 PUBLIC ?g_101f7424@lifted@@3DA
 ?g_101f7424@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -6896,7 +6896,7 @@ PUBLIC ?g_101f7424@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f78f4 +1004 prefix 4: ?g_101f78f4@lifted@@3DA
-  DD OFFSET ??_R4C_WeaponWallet@@6B@
+  DD OFFSET ??_R4C_WeaponWallet@@6BIClientUnknown@@@
 PUBLIC ?g_101f78f4@lifted@@3DA
 ?g_101f78f4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7151,7 +7151,7 @@ PUBLIC ?g_101f78f4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f7dc4 +1004 prefix 4: ?g_101f7dc4@lifted@@3DA
-  DD OFFSET ??_R4C_ItemMWallet@@6B@
+  DD OFFSET ??_R4C_ItemMWallet@@6BIClientUnknown@@@
 PUBLIC ?g_101f7dc4@lifted@@3DA
 ?g_101f7dc4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7406,7 +7406,7 @@ PUBLIC ?g_101f7dc4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f8294 +1004 prefix 4: ?g_101f8294@lifted@@3DA
-  DD OFFSET ??_R4C_ItemMMoneyClip@@6B@
+  DD OFFSET ??_R4C_ItemMMoneyClip@@6BIClientUnknown@@@
 PUBLIC ?g_101f8294@lifted@@3DA
 ?g_101f8294@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7661,7 +7661,7 @@ PUBLIC ?g_101f8294@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f8764 +1004 prefix 4: ?g_101f8764@lifted@@3DA
-  DD OFFSET ??_R4C_ItemMMoneyEnvelope@@6B@
+  DD OFFSET ??_R4C_ItemMMoneyEnvelope@@6BIClientUnknown@@@
 PUBLIC ?g_101f8764@lifted@@3DA
 ?g_101f8764@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -7916,7 +7916,7 @@ PUBLIC ?g_101f8764@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f8c34 +1004 prefix 4: ?g_101f8c34@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_LG_COMP@@6B@
+  DD OFFSET ??_R4C_ResearchBook_LG_COMP@@6BIClientUnknown@@@
 PUBLIC ?g_101f8c34@lifted@@3DA
 ?g_101f8c34@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8171,7 +8171,7 @@ PUBLIC ?g_101f8c34@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f9104 +1004 prefix 4: ?g_101f9104@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_HG_COMP@@6B@
+  DD OFFSET ??_R4C_ResearchBook_HG_COMP@@6BIClientUnknown@@@
 PUBLIC ?g_101f9104@lifted@@3DA
 ?g_101f9104@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8426,7 +8426,7 @@ PUBLIC ?g_101f9104@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f95d4 +1004 prefix 4: ?g_101f95d4@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_MG_SEC@@6B@
+  DD OFFSET ??_R4C_ResearchBook_MG_SEC@@6BIClientUnknown@@@
 PUBLIC ?g_101f95d4@lifted@@3DA
 ?g_101f95d4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8681,7 +8681,7 @@ PUBLIC ?g_101f95d4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f9aa4 +1004 prefix 4: ?g_101f9aa4@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_MG_FIN@@6B@
+  DD OFFSET ??_R4C_ResearchBook_MG_FIN@@6BIClientUnknown@@@
 PUBLIC ?g_101f9aa4@lifted@@3DA
 ?g_101f9aa4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -8936,7 +8936,7 @@ PUBLIC ?g_101f9aa4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101f9f74 +1004 prefix 4: ?g_101f9f74@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_HG_FIRE@@6B@
+  DD OFFSET ??_R4C_ResearchBook_HG_FIRE@@6BIClientUnknown@@@
 PUBLIC ?g_101f9f74@lifted@@3DA
 ?g_101f9f74@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9191,7 +9191,7 @@ PUBLIC ?g_101f9f74@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fa444 +1004 prefix 4: ?g_101fa444@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_MG_BRAWL@@6B@
+  DD OFFSET ??_R4C_ResearchBook_MG_BRAWL@@6BIClientUnknown@@@
 PUBLIC ?g_101fa444@lifted@@3DA
 ?g_101fa444@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9446,7 +9446,7 @@ PUBLIC ?g_101fa444@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fa914 +1004 prefix 4: ?g_101fa914@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_LG_DODGE@@6B@
+  DD OFFSET ??_R4C_ResearchBook_LG_DODGE@@6BIClientUnknown@@@
 PUBLIC ?g_101fa914@lifted@@3DA
 ?g_101fa914@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9701,7 +9701,7 @@ PUBLIC ?g_101fa914@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fade4 +1004 prefix 4: ?g_101fade4@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_HG_MELEE@@6B@
+  DD OFFSET ??_R4C_ResearchBook_HG_MELEE@@6BIClientUnknown@@@
 PUBLIC ?g_101fade4@lifted@@3DA
 ?g_101fade4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -9956,7 +9956,7 @@ PUBLIC ?g_101fade4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fb2b4 +1004 prefix 4: ?g_101fb2b4@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_HG_DODGE@@6B@
+  DD OFFSET ??_R4C_ResearchBook_HG_DODGE@@6BIClientUnknown@@@
 PUBLIC ?g_101fb2b4@lifted@@3DA
 ?g_101fb2b4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10211,7 +10211,7 @@ PUBLIC ?g_101fb2b4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fb784 +1004 prefix 4: ?g_101fb784@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_MG_MELEE@@6B@
+  DD OFFSET ??_R4C_ResearchBook_MG_MELEE@@6BIClientUnknown@@@
 PUBLIC ?g_101fb784@lifted@@3DA
 ?g_101fb784@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10466,7 +10466,7 @@ PUBLIC ?g_101fb784@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fbc54 +1004 prefix 4: ?g_101fbc54@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_LG_STEALTH@@6B@
+  DD OFFSET ??_R4C_ResearchBook_LG_STEALTH@@6BIClientUnknown@@@
 PUBLIC ?g_101fbc54@lifted@@3DA
 ?g_101fbc54@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10721,7 +10721,7 @@ PUBLIC ?g_101fbc54@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fc124 +1004 prefix 4: ?g_101fc124@lifted@@3DA
-  DD OFFSET ??_R4C_ResearchBook_LG_FIREARMS@@6B@
+  DD OFFSET ??_R4C_ResearchBook_LG_FIREARMS@@6BIClientUnknown@@@
 PUBLIC ?g_101fc124@lifted@@3DA
 ?g_101fc124@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -10976,7 +10976,7 @@ PUBLIC ?g_101fc124@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fc5f4 +1004 prefix 4: ?g_101fc5f4@lifted@@3DA
-  DD OFFSET ??_R4C_OccultHacking@@6B@
+  DD OFFSET ??_R4C_OccultHacking@@6BIClientUnknown@@@
 PUBLIC ?g_101fc5f4@lifted@@3DA
 ?g_101fc5f4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11231,7 +11231,7 @@ PUBLIC ?g_101fc5f4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fcac4 +1004 prefix 4: ?g_101fcac4@lifted@@3DA
-  DD OFFSET ??_R4C_OccultFrenzy@@6B@
+  DD OFFSET ??_R4C_OccultFrenzy@@6BIClientUnknown@@@
 PUBLIC ?g_101fcac4@lifted@@3DA
 ?g_101fcac4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11486,7 +11486,7 @@ PUBLIC ?g_101fcac4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fcf94 +1004 prefix 4: ?g_101fcf94@lifted@@3DA
-  DD OFFSET ??_R4C_OccultLockpicking@@6B@
+  DD OFFSET ??_R4C_OccultLockpicking@@6BIClientUnknown@@@
 PUBLIC ?g_101fcf94@lifted@@3DA
 ?g_101fcf94@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11741,7 +11741,7 @@ PUBLIC ?g_101fcf94@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fd464 +1004 prefix 4: ?g_101fd464@lifted@@3DA
-  DD OFFSET ??_R4C_OccultPresence@@6B@
+  DD OFFSET ??_R4C_OccultPresence@@6BIClientUnknown@@@
 PUBLIC ?g_101fd464@lifted@@3DA
 ?g_101fd464@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -11996,7 +11996,7 @@ PUBLIC ?g_101fd464@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fd934 +1004 prefix 4: ?g_101fd934@lifted@@3DA
-  DD OFFSET ??_R4C_OccultObfuscate@@6B@
+  DD OFFSET ??_R4C_OccultObfuscate@@6BIClientUnknown@@@
 PUBLIC ?g_101fd934@lifted@@3DA
 ?g_101fd934@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -12251,7 +12251,7 @@ PUBLIC ?g_101fd934@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fde04 +1004 prefix 4: ?g_101fde04@lifted@@3DA
-  DD OFFSET ??_R4C_OccultDexterity@@6B@
+  DD OFFSET ??_R4C_OccultDexterity@@6BIClientUnknown@@@
 PUBLIC ?g_101fde04@lifted@@3DA
 ?g_101fde04@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -12506,7 +12506,7 @@ PUBLIC ?g_101fde04@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fe2d4 +1004 prefix 4: ?g_101fe2d4@lifted@@3DA
-  DD OFFSET ??_R4C_OccultStrength@@6B@
+  DD OFFSET ??_R4C_OccultStrength@@6BIClientUnknown@@@
 PUBLIC ?g_101fe2d4@lifted@@3DA
 ?g_101fe2d4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -12761,7 +12761,7 @@ PUBLIC ?g_101fe2d4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fe7a4 +1004 prefix 4: ?g_101fe7a4@lifted@@3DA
-  DD OFFSET ??_R4C_OccultExperience@@6B@
+  DD OFFSET ??_R4C_OccultExperience@@6BIClientUnknown@@@
 PUBLIC ?g_101fe7a4@lifted@@3DA
 ?g_101fe7a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13016,7 +13016,7 @@ PUBLIC ?g_101fe7a4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fec74 +1004 prefix 4: ?g_101fec74@lifted@@3DA
-  DD OFFSET ??_R4C_OccultBloodBuff@@6B@
+  DD OFFSET ??_R4C_OccultBloodBuff@@6BIClientUnknown@@@
 PUBLIC ?g_101fec74@lifted@@3DA
 ?g_101fec74@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13271,7 +13271,7 @@ PUBLIC ?g_101fec74@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101ff144 +1004 prefix 4: ?g_101ff144@lifted@@3DA
-  DD OFFSET ??_R4C_OccultDodge@@6B@
+  DD OFFSET ??_R4C_OccultDodge@@6BIClientUnknown@@@
 PUBLIC ?g_101ff144@lifted@@3DA
 ?g_101ff144@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13526,7 +13526,7 @@ PUBLIC ?g_101ff144@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101ff614 +1004 prefix 4: ?g_101ff614@lifted@@3DA
-  DD OFFSET ??_R4C_OccultThaumDamage@@6B@
+  DD OFFSET ??_R4C_OccultThaumDamage@@6BIClientUnknown@@@
 PUBLIC ?g_101ff614@lifted@@3DA
 ?g_101ff614@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -13781,7 +13781,7 @@ PUBLIC ?g_101ff614@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101ffae4 +1004 prefix 4: ?g_101ffae4@lifted@@3DA
-  DD OFFSET ??_R4C_OccultPassiveDurations@@6B@
+  DD OFFSET ??_R4C_OccultPassiveDurations@@6BIClientUnknown@@@
 PUBLIC ?g_101ffae4@lifted@@3DA
 ?g_101ffae4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -14036,7 +14036,7 @@ PUBLIC ?g_101ffae4@lifted@@3DA
   DD OFFSET ?vfunc249@C_BaseCombatWeapon@@UAEX_NHHHHHHH@Z
   DD OFFSET ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ
 ; 0x101fffb4 +1004 prefix 4: ?g_101fffb4@lifted@@3DA
-  DD OFFSET ??_R4C_OccultHealRate@@6B@
+  DD OFFSET ??_R4C_OccultHealRate@@6BIClientUnknown@@@
 PUBLIC ?g_101fffb4@lifted@@3DA
 ?g_101fffb4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z

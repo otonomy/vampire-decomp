@@ -24,16 +24,16 @@ EXTERN ??_R4CInput@@6B@:BYTE
 EXTERN ??_R4CLampBeamProxy@@6B@:BYTE
 EXTERN ??_R4CShadowModelProxy@@6B@:BYTE
 EXTERN ??_R4CTextConsoleRegenerator@@6B@:BYTE
-EXTERN ??_R4C_DynamicProp@@6B@:BYTE
-EXTERN ??_R4C_Func_Dust@@6B@:BYTE
-EXTERN ??_R4C_Func_LOD@@6B@:BYTE
-EXTERN ??_R4C_HudCounter@@6B@:BYTE
-EXTERN ??_R4C_LightGlow@@6B@:BYTE
-EXTERN ??_R4C_OrnamentProp@@6B@:BYTE
-EXTERN ??_R4C_PhysBox@@6B@:BYTE
-EXTERN ??_R4C_Sun@@6B@:BYTE
-EXTERN ??_R4C_TEDust@@6B@:BYTE
-EXTERN ??_R4C_VampireProjectile_MingXiaoSpit@@6B@:BYTE
+EXTERN ??_R4C_DynamicProp@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_Func_Dust@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_Func_LOD@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_HudCounter@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_LightGlow@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_OrnamentProp@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_PhysBox@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_Sun@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_TEDust@@6BIClientUnknown@@@:BYTE
+EXTERN ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientUnknown@@@:BYTE
 EXTERN ??_R4ConCommandBase@@6B@:BYTE
 EXTERN ??_R4IEntityDataInstantiator@@6B@:BYTE
 EXTERN ??_R4IGameMovement@@6B@:BYTE
@@ -412,7 +412,7 @@ EXTERN __purecall:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
   DB 8 DUP (0)
 ; 0x1023043c +480 prefix 4: ?g_1023043c@lifted@@3DA
-  DD OFFSET ??_R4C_Func_Dust@@6B@
+  DD OFFSET ??_R4C_Func_Dust@@6BIClientUnknown@@@
 PUBLIC ?g_1023043c@lifted@@3DA
 ?g_1023043c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -537,7 +537,7 @@ PUBLIC ?g_1023043c@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 12 DUP (0)
 ; 0x1023067c +68 prefix 4: ?g_1023067c@lifted@@3DA
-  DD OFFSET ??_R4C_TEDust@@6B@
+  DD OFFSET ??_R4C_TEDust@@6BIClientUnknown@@@
 PUBLIC ?g_1023067c@lifted@@3DA
 ?g_1023067c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseTempEntity@@UAEHH@Z
@@ -558,7 +558,7 @@ PUBLIC ?g_1023067c@lifted@@3DA
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DD OFFSET ?vfunc16@C_TEDust@@UAE_NXZ
 ; 0x102307a4 +480 prefix 4: ?g_102307a4@lifted@@3DA
-  DD OFFSET ??_R4C_Func_LOD@@6B@
+  DD OFFSET ??_R4C_Func_LOD@@6BIClientUnknown@@@
 PUBLIC ?g_102307a4@lifted@@3DA
 ?g_102307a4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -683,7 +683,7 @@ PUBLIC ?g_102307a4@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 12 DUP (0)
 ; 0x10230d84 +480 prefix 4: ?g_10230d84@lifted@@3DA
-  DD OFFSET ??_R4C_HudCounter@@6B@
+  DD OFFSET ??_R4C_HudCounter@@6BIClientUnknown@@@
 PUBLIC ?g_10230d84@lifted@@3DA
 ?g_10230d84@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -808,7 +808,7 @@ PUBLIC ?g_10230d84@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 4 DUP (0)
 ; 0x1023133c +484 prefix 4: ?g_1023133c@lifted@@3DA
-  DD OFFSET ??_R4C_LightGlow@@6B@
+  DD OFFSET ??_R4C_LightGlow@@6BIClientUnknown@@@
 PUBLIC ?g_1023133c@lifted@@3DA
 ?g_1023133c@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -933,7 +933,7 @@ PUBLIC ?g_1023133c@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
 ORIGBYTES 0x1023151c, 4
 ; 0x10231604 +480 prefix 4: ?g_10231604@lifted@@3DA
-  DD OFFSET ??_R4C_PhysBox@@6B@
+  DD OFFSET ??_R4C_PhysBox@@6BIClientUnknown@@@
 PUBLIC ?g_10231604@lifted@@3DA
 ?g_10231604@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1058,7 +1058,7 @@ PUBLIC ?g_10231604@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
   DB 12 DUP (0)
 ; 0x10231bd4 +572 prefix 4: ?g_10231bd4@lifted@@3DA
-  DD OFFSET ??_R4C_DynamicProp@@6B@
+  DD OFFSET ??_R4C_DynamicProp@@6BIClientUnknown@@@
 PUBLIC ?g_10231bd4@lifted@@3DA
 ?g_10231bd4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1205,7 +1205,7 @@ PUBLIC ?g_10231bd4@lifted@@3DA
   DD OFFSET ?vfunc141@C_BaseAnimating@@UAEXXZ
   DD OFFSET ?vfunc142@C_BaseAnimating@@UAE_NXZ
 ; 0x10231ef4 +572 prefix 4: ?g_10231ef4@lifted@@3DA
-  DD OFFSET ??_R4C_OrnamentProp@@6B@
+  DD OFFSET ??_R4C_OrnamentProp@@6BIClientUnknown@@@
 PUBLIC ?g_10231ef4@lifted@@3DA
 ?g_10231ef4@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1352,7 +1352,7 @@ PUBLIC ?g_10231ef4@lifted@@3DA
   DD OFFSET ?vfunc141@C_BaseAnimating@@UAEXXZ
   DD OFFSET ?vfunc142@C_BaseAnimating@@UAE_NXZ
 ; 0x10232914 +484 prefix 4: ?g_10232914@lifted@@3DA
-  DD OFFSET ??_R4C_Sun@@6B@
+  DD OFFSET ??_R4C_Sun@@6BIClientUnknown@@@
 PUBLIC ?g_10232914@lifted@@3DA
 ?g_10232914@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
@@ -1478,7 +1478,7 @@ PUBLIC ?g_10232914@lifted@@3DA
   DB 000h,000h,000h,000h
   DB 8 DUP (0)
 ; 0x10232c94 +596 prefix 4: ?g_10232c94@lifted@@3DA
-  DD OFFSET ??_R4C_VampireProjectile_MingXiaoSpit@@6B@
+  DD OFFSET ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientUnknown@@@
 PUBLIC ?g_10232c94@lifted@@3DA
 ?g_10232c94@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@C_BaseEntity@@UAEHH@Z
