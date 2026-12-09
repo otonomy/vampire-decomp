@@ -115,6 +115,21 @@ extern RecvTable g_102deabc;
 ClientClassReg g_102deaec("CItemGKeyring", (void *)sub_100035e0, 0, &g_102deabc);
 // END FUNCTION
 
+// FUNCTION: 0x10003930 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10003960();
+class CLinkEntity_10003940
+{
+public:
+	CLinkEntity_10003940()
+	{
+		sub_100cde00()->vfunc0("item_k_gallery_noir_key", "C_ItemKeyGeneric", 2496, (void *(*)(void))sub_10003960);
+	}
+};
+CLinkEntity_10003940 g_CLinkEntity_10003940;
+// END FUNCTION
+
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
