@@ -15522,6 +15522,7 @@
 0x1025a8c4 data   ??_R3C_ResearchBook_MG_BRAWL@@8 ??_R3C_ResearchBook_MG_BRAWL@@8
 0x1025a8d4 data   ??_R4C_ResearchBook_MG_BRAWL@@6BIClientThinkable@@@ ??_R4C_ResearchBook_MG_BRAWL@@6BIClientThinkable@@@
 0x1025a8e8 data   ??_R4C_ResearchBook_LG_DODGE@@6BC_BaseCombatWeapon@@@ ??_R4C_ResearchBook_LG_DODGE@@6BC_BaseCombatWeapon@@@
+0x1025a8e8 data   ??_R4C_ResearchBook_LG_DODGE@@6BIClientUnknown@@@ ??_R4C_ResearchBook_LG_DODGE@@6BIClientUnknown@@@
 0x1025a8fc data   ??_R4C_ResearchBook_LG_DODGE@@6BIClientRenderable@@@ ??_R4C_ResearchBook_LG_DODGE@@6BIClientRenderable@@@
 0x1025a910 data   ??_R4C_ResearchBook_LG_DODGE@@6BIClientNetworkable@@@ ??_R4C_ResearchBook_LG_DODGE@@6BIClientNetworkable@@@
 0x1025a924 data   ??_R4C_ResearchBook_LG_DODGE@@6BIClientCollideable@@@ ??_R4C_ResearchBook_LG_DODGE@@6BIClientCollideable@@@
