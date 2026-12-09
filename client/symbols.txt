@@ -15865,6 +15865,7 @@
 0x1025c4c4 data   ??_R3C_ItemGDrugsDrugBox@@8 ??_R3C_ItemGDrugsDrugBox@@8
 0x1025c4d4 data   ??_R4C_ItemGDrugsDrugBox@@6BIClientThinkable@@@ ??_R4C_ItemGDrugsDrugBox@@6BIClientThinkable@@@
 0x1025c4e8 data   ??_R4C_ItemGAstrolite@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGAstrolite@@6BC_BaseCombatWeapon@@@
+0x1025c4e8 data   ??_R4C_ItemGAstrolite@@6BIClientUnknown@@@ ??_R4C_ItemGAstrolite@@6BIClientUnknown@@@
 0x1025c4fc data   ??_R4C_ItemGAstrolite@@6BIClientRenderable@@@ ??_R4C_ItemGAstrolite@@6BIClientRenderable@@@
 0x1025c510 data   ??_R4C_ItemGAstrolite@@6BIClientNetworkable@@@ ??_R4C_ItemGAstrolite@@6BIClientNetworkable@@@
 0x1025c524 data   ??_R4C_ItemGAstrolite@@6BIClientCollideable@@@ ??_R4C_ItemGAstrolite@@6BIClientCollideable@@@
