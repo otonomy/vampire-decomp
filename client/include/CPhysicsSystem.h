@@ -6,10 +6,15 @@
 class CPhysicsSystem : public CAutoGameSystem
 {
 public:
+#ifdef PCD_INITIALIZERS	// the initializer unit: +8 is a CUtlVector (the global's implicit constructor and destructor
+				// run its own, inline)
+	CUtlVector<int> m_Objects;
+#else
 	int m_unk08;
 	int m_unk0c;
 	int m_unk10;
 	int m_unk14;
+#endif
 	void sub_10119140();
 	virtual void vfunc1();
 	virtual void vfunc2();
