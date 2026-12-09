@@ -2796,6 +2796,21 @@ template <> int ClientClassInit<DT_ResearchBook_MG_MELEE::ignored>(DT_ResearchBo
 int g_102e01e4 = ClientClassInit((DT_ResearchBook_MG_MELEE::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10012190 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100121c0();
+class CLinkEntity_100121a0
+{
+public:
+	CLinkEntity_100121a0()
+	{
+		sub_100cde00()->vfunc0("item_p_research_lg_stealth", "C_ResearchBook_LG_STEALTH", 2424, (void *(*)(void))sub_100121c0);
+	}
+};
+CLinkEntity_100121a0 g_CLinkEntity_100121a0;
+// END FUNCTION
+
 // FUNCTION: 0x10012310 size=0xa
 #include "RecvTable.h"
 RecvTable g_102dfffc;
