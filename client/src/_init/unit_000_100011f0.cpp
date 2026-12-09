@@ -5736,6 +5736,21 @@ template <> int ClientClassInit<DT_ItemGIdolElephant::ignored>(DT_ItemGIdolEleph
 int g_102e1424 = ClientClassInit((DT_ItemGIdolElephant::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001f390 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001f3c0();
+class CLinkEntity_1001f3a0
+{
+public:
+	CLinkEntity_1001f3a0()
+	{
+		sub_100cde00()->vfunc0("item_g_garys_cd", "C_ItemGGarysCD", 2424, (void *(*)(void))sub_1001f3c0);
+	}
+};
+CLinkEntity_1001f3a0 g_CLinkEntity_1001f3a0;
+// END FUNCTION
+
 // FUNCTION: 0x1001f510 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4778;
