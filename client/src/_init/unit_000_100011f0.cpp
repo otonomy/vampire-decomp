@@ -9948,6 +9948,16 @@ extern RecvTable g_104a3d40;
 ClientClassReg g_104a3d24("CRopeKeyframe", (void *)sub_100be330, 0, &g_104a3d40);
 // END FUNCTION
 
+// FUNCTION: 0x100be820 size=0x5
+struct N_104a3aa0	// numbers set by an inline constructor
+{
+	int m_0;
+	int m_4;
+	N_104a3aa0() { m_0 = 0x0; m_4 = 0x0; }
+};
+N_104a3aa0 g_104a3aa0;
+// END FUNCTION
+
 // FUNCTION: 0x100be880 size=0x5
 struct E_100be880	// an empty inline constructor
 {
