@@ -4491,6 +4491,14 @@ public:
 CLinkEntity_100199a0 g_CLinkEntity_100199a0;
 // END FUNCTION
 
+// FUNCTION: 0x10019a60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10019ab0();
+extern RecvTable g_102e4a84;
+ClientClassReg g_102e3b1c("CItemGWerewolfBlood", (void *)sub_10019ab0, 0, &g_102e4a84);
+// END FUNCTION
+
 // FUNCTION: 0x10019b10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4a84;
