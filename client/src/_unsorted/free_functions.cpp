@@ -74866,6 +74866,12 @@ struct SM_104cfdc0
 CUtlLinkedList<void *, unsigned short> SM_104cfdc0::g_104cfdc0;
 // END FUNCTION
 
+// FUNCTION: 0x100eec70 size=0x5
+#include <math.h>
+#define M_PI 3.14159265358979323846
+float g_104cfddc = cos( 40 * M_PI / 180 );	// g_flOverlayRange (glow_overlay.cpp: cos( DEG2RAD( 40 ) ))
+// END FUNCTION
+
 // FUNCTION: 0x100eec90 size=0x7c
 inline void SinCos(float radians, float *sine, float *cosine)
 {
