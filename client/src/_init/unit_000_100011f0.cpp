@@ -6786,6 +6786,21 @@ template <> int ClientClassInit<DT_ItemKEmpireJezebelKey::ignored>(DT_ItemKEmpir
 int g_102e60fc = ClientClassInit((DT_ItemKEmpireJezebelKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10023e90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10023ec0();
+class CLinkEntity_10023ea0
+{
+public:
+	CLinkEntity_10023ea0()
+	{
+		sub_100cde00()->vfunc0("item_k_carson_apartment_key", "C_ItemKCarsonApartmentKey", 2424, (void *(*)(void))sub_10023ec0);
+	}
+};
+CLinkEntity_10023ea0 g_CLinkEntity_10023ea0;
+// END FUNCTION
+
 // FUNCTION: 0x10024010 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0cbc;
