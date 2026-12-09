@@ -7741,6 +7741,14 @@ template <> int ClientClassInit<DT_TEArmorRicochet::ignored>(DT_TEArmorRicochet:
 int g_102eb628 = ClientClassInit((DT_TEArmorRicochet::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10032730 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10032780();
+extern RecvTable g_102eba70;
+ClientClassReg g_102eb748("CTEBaseBeam", (void *)sub_10032780, 0, &g_102eba70);
+// END FUNCTION
+
 // FUNCTION: 0x100327c0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eba70;
