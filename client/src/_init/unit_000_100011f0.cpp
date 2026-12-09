@@ -1291,6 +1291,21 @@ template <> int ClientClassInit<DT_WeaponMelee_Tzimisce2Claw::ignored>(DT_Weapon
 int g_102e7954 = ClientClassInit((DT_WeaponMelee_Tzimisce2Claw::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000b610 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000b640();
+class CLinkEntity_1000b620
+{
+public:
+	CLinkEntity_1000b620()
+	{
+		sub_100cde00()->vfunc0("item_w_tzimisce2_head", "C_WeaponRanged_Tzimisce2Head", 2424, (void *(*)(void))sub_1000b640);
+	}
+};
+CLinkEntity_1000b620 g_CLinkEntity_1000b620;
+// END FUNCTION
+
 // FUNCTION: 0x1000b790 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3794;
