@@ -2426,6 +2426,14 @@ public:
 CLinkEntity_10010620 g_CLinkEntity_10010620;
 // END FUNCTION
 
+// FUNCTION: 0x100106e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10010730();
+extern RecvTable g_102e4f04;
+ClientClassReg g_102e1548("CItemMMoneyEnvelope", (void *)sub_10010730, 0, &g_102e4f04);
+// END FUNCTION
+
 // FUNCTION: 0x10010790 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4f04;
