@@ -1816,6 +1816,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Rifle_Crossbow::ignored>(DT_Weap
 int g_102e2520 = ClientClassInit((DT_WeaponRanged_Rifle_Crossbow::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000db90 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000dbc0();
+class CLinkEntity_1000dba0
+{
+public:
+	CLinkEntity_1000dba0()
+	{
+		sub_100cde00()->vfunc0("item_w_crossbow_flaming", "C_WeaponRanged_Rifle_Crossbow_Flaming", 2424, (void *(*)(void))sub_1000dbc0);
+	}
+};
+CLinkEntity_1000dba0 g_CLinkEntity_1000dba0;
+// END FUNCTION
+
 // FUNCTION: 0x1000dd10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e5400;
