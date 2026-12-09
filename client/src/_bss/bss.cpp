@@ -1,5 +1,5 @@
 // Written by `pcdecomp bss`; do not edit it by hand, rerun the command instead.
-// 1354 items, 3622843 bytes, in 0x102df000-0x10682984.
+// 920 items, 2380870 bytes, in 0x102df000-0x10682984.
 // Each typed definition uses a name our objects use; neutral storage (`char g_<addr>[n]`) carries the names our objects use as aliases.
 
 class CCredits;
@@ -80,6 +80,7 @@ struct CVarY;
 struct CVar_10106560;
 struct CWaterVar;
 struct CallbackNode_104e0c9c;
+struct ClientClassReg;
 struct Color32_t;
 struct ConVarA;
 struct ConVarView;
@@ -174,1299 +175,17 @@ struct XView;
 #pragma bss_seg(".bss$00000000")
 double pcd_bss_base;
 #pragma bss_seg()
-// 0x102df14c +24
-#pragma bss_seg(".bss$102df14c0")
-namespace lifted { char g_102df14c; }
-#pragma bss_seg(".bss$102df14c1")
-char pcd_fill_102df14c[24];
-#pragma bss_seg()
-// 0x102df184 +288
-#pragma bss_seg(".bss$102df1840")
-namespace lifted { char g_102df184; }
-#pragma bss_seg(".bss$102df1841")
-char pcd_fill_102df184[284];
-#pragma bss_seg()
-// 0x102df68c +496
-#pragma bss_seg(".bss$102df68c0")
-namespace lifted { char g_102df68c; }
-#pragma bss_seg(".bss$102df68c1")
-char pcd_fill_102df68c[492];
-#pragma bss_seg()
-// 0x102df87c +24
-#pragma bss_seg(".bss$102df87c0")
-namespace lifted { char g_102df87c; }
-#pragma bss_seg(".bss$102df87c1")
-char pcd_fill_102df87c[20];
-#pragma bss_seg()
-// 0x102df8ac +496
-#pragma bss_seg(".bss$102df8ac0")
-namespace lifted { char g_102df8ac; }
-#pragma bss_seg(".bss$102df8ac1")
-char pcd_fill_102df8ac[496];
-#pragma bss_seg()
-// 0x102dfad0 +520
-#pragma bss_seg(".bss$102dfad00")
-namespace lifted { char g_102dfad0; }
-#pragma bss_seg(".bss$102dfad01")
-char pcd_fill_102dfad0[516];
-#pragma bss_seg()
 // 0x102dfcf4 +52
 #pragma bss_seg(".bss$102dfcf40")
 namespace lifted { char g_102dfcf4; }
 #pragma bss_seg(".bss$102dfcf41")
-char pcd_fill_102dfcf4[48];
+char pcd_fill_102dfcf4[52];
 #pragma bss_seg()
-// 0x102dfd28 +236
-#pragma bss_seg(".bss$102dfd280")
-namespace lifted { char g_102dfd28; }
-#pragma bss_seg(".bss$102dfd281")
-char pcd_fill_102dfd28[228];
-#pragma bss_seg()
-// 0x102dfe14 +136
-#pragma bss_seg(".bss$102dfe140")
-namespace lifted { char g_102dfe14; }
-#pragma bss_seg(".bss$102dfe141")
-char pcd_fill_102dfe14[132];
-#pragma bss_seg()
-// 0x102dfed4 +24
-#pragma bss_seg(".bss$102dfed40")
-namespace lifted { char g_102dfed4; }
-#pragma bss_seg(".bss$102dfed41")
-char pcd_fill_102dfed4[20];
-#pragma bss_seg()
-// 0x102dfeec +136
-#pragma bss_seg(".bss$102dfeec0")
-namespace lifted { char g_102dfeec; }
-#pragma bss_seg(".bss$102dfeec1")
-char pcd_fill_102dfeec[132];
-#pragma bss_seg()
-// 0x102dff74 +24
-#pragma bss_seg(".bss$102dff740")
-namespace lifted { char g_102dff74; }
-#pragma bss_seg(".bss$102dff741")
-char pcd_fill_102dff74[20];
-#pragma bss_seg()
-// 0x102dff8c +32
-#pragma bss_seg(".bss$102dff8c0")
-namespace lifted { char g_102dff8c; }
-#pragma bss_seg(".bss$102dff8c1")
-char pcd_fill_102dff8c[28];
-#pragma bss_seg()
-// 0x102dffac +24
-#pragma bss_seg(".bss$102dffac0")
-namespace lifted { char g_102dffac; }
-#pragma bss_seg(".bss$102dffac1")
-char pcd_fill_102dffac[20];
-#pragma bss_seg()
-// 0x102dffdc +28
-#pragma bss_seg(".bss$102dffdc0")
-namespace lifted { char g_102dffdc; }
-#pragma bss_seg(".bss$102dffdc1")
-char pcd_fill_102dffdc[28];
-#pragma bss_seg()
-// 0x102e008c +136
-#pragma bss_seg(".bss$102e008c0")
-namespace lifted { char g_102e008c; }
-#pragma bss_seg(".bss$102e008c1")
-char pcd_fill_102e008c[132];
-#pragma bss_seg()
-// 0x102e0114 +24
-#pragma bss_seg(".bss$102e01140")
-namespace lifted { char g_102e0114; }
-#pragma bss_seg(".bss$102e01141")
-char pcd_fill_102e0114[20];
-#pragma bss_seg()
-// 0x102e01b4 +24
-#pragma bss_seg(".bss$102e01b40")
-namespace lifted { char g_102e01b4; }
-#pragma bss_seg(".bss$102e01b41")
-char pcd_fill_102e01b4[20];
-#pragma bss_seg()
-// 0x102e01cc +24
-#pragma bss_seg(".bss$102e01cc0")
-namespace lifted { char g_102e01cc; }
-#pragma bss_seg(".bss$102e01cc1")
-char pcd_fill_102e01cc[24];
-#pragma bss_seg()
-// 0x102e0280 +28
-#pragma bss_seg(".bss$102e02800")
-namespace lifted { char g_102e0280; }
-#pragma bss_seg(".bss$102e02801")
-char pcd_fill_102e0280[28];
-#pragma bss_seg()
-// 0x102e0350 +24
-#pragma bss_seg(".bss$102e03500")
-namespace lifted { char g_102e0350; }
-#pragma bss_seg(".bss$102e03501")
-char pcd_fill_102e0350[20];
-#pragma bss_seg()
-// 0x102e0368 +24
-#pragma bss_seg(".bss$102e03680")
-namespace lifted { char g_102e0368; }
-#pragma bss_seg(".bss$102e03681")
-char pcd_fill_102e0368[20];
-#pragma bss_seg()
-// 0x102e0380 +28
-#pragma bss_seg(".bss$102e03800")
-namespace lifted { char g_102e0380; }
-#pragma bss_seg(".bss$102e03801")
-char pcd_fill_102e0380[24];
-#pragma bss_seg()
-// 0x102e039c +24
-#pragma bss_seg(".bss$102e039c0")
-namespace lifted { char g_102e039c; }
-#pragma bss_seg(".bss$102e039c1")
-char pcd_fill_102e039c[24];
-#pragma bss_seg()
-// 0x102e0458 +128
-#pragma bss_seg(".bss$102e04580")
-namespace lifted { char g_102e0458; }
-#pragma bss_seg(".bss$102e04581")
-char pcd_fill_102e0458[120];
-#pragma bss_seg()
-// 0x102e04f0 +24
-#pragma bss_seg(".bss$102e04f00")
-namespace lifted { char g_102e04f0; }
-#pragma bss_seg(".bss$102e04f01")
-char pcd_fill_102e04f0[24];
-#pragma bss_seg()
-// 0x102e053c +24
-#pragma bss_seg(".bss$102e053c0")
-namespace lifted { char g_102e053c; }
-#pragma bss_seg(".bss$102e053c1")
-char pcd_fill_102e053c[20];
-#pragma bss_seg()
-// 0x102e0554 +28
-#pragma bss_seg(".bss$102e05540")
-namespace lifted { char g_102e0554; }
-#pragma bss_seg(".bss$102e05541")
-char pcd_fill_102e0554[24];
-#pragma bss_seg()
-// 0x102e0570 +24
-#pragma bss_seg(".bss$102e05700")
-namespace lifted { char g_102e0570; }
-#pragma bss_seg(".bss$102e05701")
-char pcd_fill_102e0570[20];
-#pragma bss_seg()
-// 0x102e0588 +240
-#pragma bss_seg(".bss$102e05880")
-namespace lifted { char g_102e0588; }
-#pragma bss_seg(".bss$102e05881")
-char pcd_fill_102e0588[236];
-#pragma bss_seg()
-// 0x102e088c +28
-#pragma bss_seg(".bss$102e088c0")
-namespace lifted { char g_102e088c; }
-#pragma bss_seg(".bss$102e088c1")
-char pcd_fill_102e088c[28];
-#pragma bss_seg()
-// 0x102e09bc +136
-#pragma bss_seg(".bss$102e09bc0")
-namespace lifted { char g_102e09bc; }
-#pragma bss_seg(".bss$102e09bc1")
-char pcd_fill_102e09bc[132];
-#pragma bss_seg()
-// 0x102e0a44 +24
-#pragma bss_seg(".bss$102e0a440")
-namespace lifted { char g_102e0a44; }
-#pragma bss_seg(".bss$102e0a441")
-char pcd_fill_102e0a44[20];
-#pragma bss_seg()
-// 0x102e0a5c +132
-#pragma bss_seg(".bss$102e0a5c0")
-namespace lifted { char g_102e0a5c; }
-#pragma bss_seg(".bss$102e0a5c1")
-char pcd_fill_102e0a5c[128];
-#pragma bss_seg()
-// 0x102e0b10 +136
-#pragma bss_seg(".bss$102e0b100")
-namespace lifted { char g_102e0b10; }
-#pragma bss_seg(".bss$102e0b101")
-char pcd_fill_102e0b10[128];
-#pragma bss_seg()
-// 0x102e0b98 +24
-#pragma bss_seg(".bss$102e0b980")
-namespace lifted { char g_102e0b98; }
-#pragma bss_seg(".bss$102e0b981")
-char pcd_fill_102e0b98[20];
-#pragma bss_seg()
-// 0x102e0bb0 +28
-#pragma bss_seg(".bss$102e0bb00")
-namespace lifted { char g_102e0bb0; }
-#pragma bss_seg(".bss$102e0bb01")
-char pcd_fill_102e0bb0[24];
-#pragma bss_seg()
-// 0x102e0bcc +28
-#pragma bss_seg(".bss$102e0bcc0")
-namespace lifted { char g_102e0bcc; }
-#pragma bss_seg(".bss$102e0bcc1")
-char pcd_fill_102e0bcc[24];
-#pragma bss_seg()
-// 0x102e0c88 +24
-#pragma bss_seg(".bss$102e0c880")
-namespace lifted { char g_102e0c88; }
-#pragma bss_seg(".bss$102e0c881")
-char pcd_fill_102e0c88[24];
-#pragma bss_seg()
-// 0x102e0dc4 +132
-#pragma bss_seg(".bss$102e0dc40")
-namespace lifted { char g_102e0dc4; }
-#pragma bss_seg(".bss$102e0dc41")
-char pcd_fill_102e0dc4[128];
-#pragma bss_seg()
-// 0x102e0e48 +28
-#pragma bss_seg(".bss$102e0e480")
-namespace lifted { char g_102e0e48; }
-#pragma bss_seg(".bss$102e0e481")
-char pcd_fill_102e0e48[24];
-#pragma bss_seg()
-// 0x102e0e9c +28
-#pragma bss_seg(".bss$102e0e9c0")
-namespace lifted { char g_102e0e9c; }
-#pragma bss_seg(".bss$102e0e9c1")
-char pcd_fill_102e0e9c[28];
-#pragma bss_seg()
-// 0x102e0f14 +136
-#pragma bss_seg(".bss$102e0f140")
-namespace lifted { char g_102e0f14; }
-#pragma bss_seg(".bss$102e0f141")
-char pcd_fill_102e0f14[132];
-#pragma bss_seg()
-// 0x102e0f9c +28
-#pragma bss_seg(".bss$102e0f9c0")
-namespace lifted { char g_102e0f9c; }
-#pragma bss_seg(".bss$102e0f9c1")
-char pcd_fill_102e0f9c[24];
-#pragma bss_seg()
-// 0x102e0fb8 +24
-#pragma bss_seg(".bss$102e0fb80")
-namespace lifted { char g_102e0fb8; }
-#pragma bss_seg(".bss$102e0fb81")
-char pcd_fill_102e0fb8[24];
-#pragma bss_seg()
-// 0x102e1034 +136
-#pragma bss_seg(".bss$102e10340")
-namespace lifted { char g_102e1034; }
-#pragma bss_seg(".bss$102e10341")
-char pcd_fill_102e1034[136];
-#pragma bss_seg()
-// 0x102e1158 +24
-#pragma bss_seg(".bss$102e11580")
-namespace lifted { char g_102e1158; }
-#pragma bss_seg(".bss$102e11581")
-char pcd_fill_102e1158[24];
-#pragma bss_seg()
-// 0x102e11a4 +28
-#pragma bss_seg(".bss$102e11a40")
-namespace lifted { char g_102e11a4; }
-#pragma bss_seg(".bss$102e11a41")
-char pcd_fill_102e11a4[24];
-#pragma bss_seg()
-// 0x102e12d8 +24
-#pragma bss_seg(".bss$102e12d80")
-namespace lifted { char g_102e12d8; }
-#pragma bss_seg(".bss$102e12d81")
-char pcd_fill_102e12d8[20];
-#pragma bss_seg()
-// 0x102e1308 +24
-#pragma bss_seg(".bss$102e13080")
-namespace lifted { char g_102e1308; }
-#pragma bss_seg(".bss$102e13081")
-char pcd_fill_102e1308[20];
-#pragma bss_seg()
-// 0x102e1320 +24
-#pragma bss_seg(".bss$102e13200")
-namespace lifted { char g_102e1320; }
-#pragma bss_seg(".bss$102e13201")
-char pcd_fill_102e1320[20];
-#pragma bss_seg()
-// 0x102e1338 +128
-#pragma bss_seg(".bss$102e13380")
-namespace lifted { char g_102e1338; }
-#pragma bss_seg(".bss$102e13381")
-char pcd_fill_102e1338[120];
-#pragma bss_seg()
-// 0x102e13b8 +24
-#pragma bss_seg(".bss$102e13b80")
-namespace lifted { char g_102e13b8; }
-#pragma bss_seg(".bss$102e13b81")
-char pcd_fill_102e13b8[24];
-#pragma bss_seg()
-// 0x102e13ec +28
-#pragma bss_seg(".bss$102e13ec0")
-namespace lifted { char g_102e13ec; }
-#pragma bss_seg(".bss$102e13ec1")
-char pcd_fill_102e13ec[24];
-#pragma bss_seg()
-// 0x102e1548 +28
-#pragma bss_seg(".bss$102e15480")
-namespace lifted { char g_102e1548; }
-#pragma bss_seg(".bss$102e15481")
-char pcd_fill_102e1548[24];
-#pragma bss_seg()
-// 0x102e157c +28
-#pragma bss_seg(".bss$102e157c0")
-namespace lifted { char g_102e157c; }
-#pragma bss_seg(".bss$102e157c1")
-char pcd_fill_102e157c[24];
-#pragma bss_seg()
-// 0x102e1598 +24
-#pragma bss_seg(".bss$102e15980")
-namespace lifted { char g_102e1598; }
-#pragma bss_seg(".bss$102e15981")
-char pcd_fill_102e1598[20];
-#pragma bss_seg()
-// 0x102e15c8 +232
-#pragma bss_seg(".bss$102e15c80")
-namespace lifted { char g_102e15c8; }
-#pragma bss_seg(".bss$102e15c81")
-char pcd_fill_102e15c8[224];
-#pragma bss_seg()
-// 0x102e16b0 +28
-#pragma bss_seg(".bss$102e16b00")
-namespace lifted { char g_102e16b0; }
-#pragma bss_seg(".bss$102e16b01")
-char pcd_fill_102e16b0[24];
-#pragma bss_seg()
-// 0x102e16e4 +24
-#pragma bss_seg(".bss$102e16e40")
-namespace lifted { char g_102e16e4; }
-#pragma bss_seg(".bss$102e16e41")
-char pcd_fill_102e16e4[24];
-#pragma bss_seg()
-// 0x102e1780 +564
-#pragma bss_seg(".bss$102e17800")
-namespace lifted { char g_102e1780; }
-#pragma bss_seg(".bss$102e17801")
-char pcd_fill_102e1780[556];
-#pragma bss_seg()
-// 0x102e19b4 +24
-#pragma bss_seg(".bss$102e19b40")
-namespace lifted { char g_102e19b4; }
-#pragma bss_seg(".bss$102e19b41")
-char pcd_fill_102e19b4[20];
-#pragma bss_seg()
-// 0x102e19cc +24
-#pragma bss_seg(".bss$102e19cc0")
-namespace lifted { char g_102e19cc; }
-#pragma bss_seg(".bss$102e19cc1")
-char pcd_fill_102e19cc[20];
-#pragma bss_seg()
-// 0x102e19fc +24
-#pragma bss_seg(".bss$102e19fc0")
-namespace lifted { char g_102e19fc; }
-#pragma bss_seg(".bss$102e19fc1")
-char pcd_fill_102e19fc[24];
-#pragma bss_seg()
-// 0x102e1a30 +24
-#pragma bss_seg(".bss$102e1a300")
-namespace lifted { char g_102e1a30; }
-#pragma bss_seg(".bss$102e1a301")
-char pcd_fill_102e1a30[20];
-#pragma bss_seg()
-// 0x102e1a60 +24
-#pragma bss_seg(".bss$102e1a600")
-namespace lifted { char g_102e1a60; }
-#pragma bss_seg(".bss$102e1a601")
-char pcd_fill_102e1a60[20];
-#pragma bss_seg()
-// 0x102e1a90 +24
-#pragma bss_seg(".bss$102e1a900")
-namespace lifted { char g_102e1a90; }
-#pragma bss_seg(".bss$102e1a901")
-char pcd_fill_102e1a90[20];
-#pragma bss_seg()
-// 0x102e1b30 +28
-#pragma bss_seg(".bss$102e1b300")
-namespace lifted { char g_102e1b30; }
-#pragma bss_seg(".bss$102e1b301")
-char pcd_fill_102e1b30[24];
-#pragma bss_seg()
-// 0x102e1b4c +28
-#pragma bss_seg(".bss$102e1b4c0")
-namespace lifted { char g_102e1b4c; }
-#pragma bss_seg(".bss$102e1b4c1")
-char pcd_fill_102e1b4c[24];
-#pragma bss_seg()
-// 0x102e1bb8 +24
-#pragma bss_seg(".bss$102e1bb80")
-namespace lifted { char g_102e1bb8; }
-#pragma bss_seg(".bss$102e1bb81")
-char pcd_fill_102e1bb8[20];
-#pragma bss_seg()
-// 0x102e1c58 +24
-#pragma bss_seg(".bss$102e1c580")
-namespace lifted { char g_102e1c58; }
-#pragma bss_seg(".bss$102e1c581")
-char pcd_fill_102e1c58[20];
-#pragma bss_seg()
-// 0x102e1cf8 +24
-#pragma bss_seg(".bss$102e1cf80")
-namespace lifted { char g_102e1cf8; }
-#pragma bss_seg(".bss$102e1cf81")
-char pcd_fill_102e1cf8[20];
-#pragma bss_seg()
-// 0x102e1d10 +28
-#pragma bss_seg(".bss$102e1d100")
-namespace lifted { char g_102e1d10; }
-#pragma bss_seg(".bss$102e1d101")
-char pcd_fill_102e1d10[24];
-#pragma bss_seg()
-// 0x102e1e3c +28
-#pragma bss_seg(".bss$102e1e3c0")
-namespace lifted { char g_102e1e3c; }
-#pragma bss_seg(".bss$102e1e3c1")
-char pcd_fill_102e1e3c[24];
-#pragma bss_seg()
-// 0x102e1e58 +28
-#pragma bss_seg(".bss$102e1e580")
-namespace lifted { char g_102e1e58; }
-#pragma bss_seg(".bss$102e1e581")
-char pcd_fill_102e1e58[24];
-#pragma bss_seg()
-// 0x102e1e74 +24
-#pragma bss_seg(".bss$102e1e740")
-namespace lifted { char g_102e1e74; }
-#pragma bss_seg(".bss$102e1e741")
-char pcd_fill_102e1e74[24];
-#pragma bss_seg()
-// 0x102e1f10 +140
-#pragma bss_seg(".bss$102e1f100")
-namespace lifted { char g_102e1f10; }
-#pragma bss_seg(".bss$102e1f101")
-char pcd_fill_102e1f10[132];
-#pragma bss_seg()
-// 0x102e1f9c +24
-#pragma bss_seg(".bss$102e1f9c0")
-namespace lifted { char g_102e1f9c; }
-#pragma bss_seg(".bss$102e1f9c1")
-char pcd_fill_102e1f9c[20];
-#pragma bss_seg()
-// 0x102e1fb4 +24
-#pragma bss_seg(".bss$102e1fb40")
-namespace lifted { char g_102e1fb4; }
-#pragma bss_seg(".bss$102e1fb41")
-char pcd_fill_102e1fb4[20];
-#pragma bss_seg()
-// 0x102e1fcc +132
-#pragma bss_seg(".bss$102e1fcc0")
-namespace lifted { char g_102e1fcc; }
-#pragma bss_seg(".bss$102e1fcc1")
-char pcd_fill_102e1fcc[128];
-#pragma bss_seg()
-// 0x102e20d0 +136
-#pragma bss_seg(".bss$102e20d00")
-namespace lifted { char g_102e20d0; }
-#pragma bss_seg(".bss$102e20d01")
-char pcd_fill_102e20d0[128];
-#pragma bss_seg()
-// 0x102e2158 +24
-#pragma bss_seg(".bss$102e21580")
-namespace lifted { char g_102e2158; }
-#pragma bss_seg(".bss$102e21581")
-char pcd_fill_102e2158[20];
-#pragma bss_seg()
-// 0x102e2170 +24
-#pragma bss_seg(".bss$102e21700")
-namespace lifted { char g_102e2170; }
-#pragma bss_seg(".bss$102e21701")
-char pcd_fill_102e2170[20];
-#pragma bss_seg()
-// 0x102e21a0 +24
-#pragma bss_seg(".bss$102e21a00")
-namespace lifted { char g_102e21a0; }
-#pragma bss_seg(".bss$102e21a01")
-char pcd_fill_102e21a0[24];
-#pragma bss_seg()
-// 0x102e225c +24
-#pragma bss_seg(".bss$102e225c0")
-namespace lifted { char g_102e225c; }
-#pragma bss_seg(".bss$102e225c1")
-char pcd_fill_102e225c[24];
-#pragma bss_seg()
-// 0x102e22f8 +24
-#pragma bss_seg(".bss$102e22f80")
-namespace lifted { char g_102e22f8; }
-#pragma bss_seg(".bss$102e22f81")
-char pcd_fill_102e22f8[20];
-#pragma bss_seg()
-// 0x102e2310 +140
-#pragma bss_seg(".bss$102e23100")
-namespace lifted { char g_102e2310; }
-#pragma bss_seg(".bss$102e23101")
-char pcd_fill_102e2310[132];
-#pragma bss_seg()
-// 0x102e239c +28
-#pragma bss_seg(".bss$102e239c0")
-namespace lifted { char g_102e239c; }
-#pragma bss_seg(".bss$102e239c1")
-char pcd_fill_102e239c[24];
-#pragma bss_seg()
-// 0x102e23b8 +24
-#pragma bss_seg(".bss$102e23b80")
-namespace lifted { char g_102e23b8; }
-#pragma bss_seg(".bss$102e23b81")
-char pcd_fill_102e23b8[20];
-#pragma bss_seg()
-// 0x102e23e8 +28
-#pragma bss_seg(".bss$102e23e80")
-namespace lifted { char g_102e23e8; }
-#pragma bss_seg(".bss$102e23e81")
-char pcd_fill_102e23e8[24];
-#pragma bss_seg()
-// 0x102e241c +132
-#pragma bss_seg(".bss$102e241c0")
-namespace lifted { char g_102e241c; }
-#pragma bss_seg(".bss$102e241c1")
-char pcd_fill_102e241c[128];
-#pragma bss_seg()
-// 0x102e24a0 +128
-#pragma bss_seg(".bss$102e24a00")
-namespace lifted { char g_102e24a0; }
-#pragma bss_seg(".bss$102e24a01")
-char pcd_fill_102e24a0[124];
-#pragma bss_seg()
-// 0x102e253c +24
-#pragma bss_seg(".bss$102e253c0")
-namespace lifted { char g_102e253c; }
-#pragma bss_seg(".bss$102e253c1")
-char pcd_fill_102e253c[20];
-#pragma bss_seg()
-// 0x102e2554 +132
-#pragma bss_seg(".bss$102e25540")
-namespace lifted { char g_102e2554; }
-#pragma bss_seg(".bss$102e25541")
-char pcd_fill_102e2554[128];
-#pragma bss_seg()
-// 0x102e25d8 +24
-#pragma bss_seg(".bss$102e25d80")
-namespace lifted { char g_102e25d8; }
-#pragma bss_seg(".bss$102e25d81")
-char pcd_fill_102e25d8[20];
-#pragma bss_seg()
-// 0x102e25f0 +24
-#pragma bss_seg(".bss$102e25f00")
-namespace lifted { char g_102e25f0; }
-#pragma bss_seg(".bss$102e25f01")
-char pcd_fill_102e25f0[20];
-#pragma bss_seg()
-// 0x102e2620 +140
-#pragma bss_seg(".bss$102e26200")
-namespace lifted { char g_102e2620; }
-#pragma bss_seg(".bss$102e26201")
-char pcd_fill_102e2620[132];
-#pragma bss_seg()
-// 0x102e26ac +28
-#pragma bss_seg(".bss$102e26ac0")
-namespace lifted { char g_102e26ac; }
-#pragma bss_seg(".bss$102e26ac1")
-char pcd_fill_102e26ac[24];
-#pragma bss_seg()
-// 0x102e27c8 +28
-#pragma bss_seg(".bss$102e27c80")
-namespace lifted { char g_102e27c8; }
-#pragma bss_seg(".bss$102e27c81")
-char pcd_fill_102e27c8[28];
-#pragma bss_seg()
-// 0x102e29d0 +236
-#pragma bss_seg(".bss$102e29d00")
-namespace lifted { char g_102e29d0; }
-#pragma bss_seg(".bss$102e29d01")
-char pcd_fill_102e29d0[228];
-#pragma bss_seg()
-// 0x102e2abc +564
-#pragma bss_seg(".bss$102e2abc0")
-namespace lifted { char g_102e2abc; }
-#pragma bss_seg(".bss$102e2abc1")
-char pcd_fill_102e2abc[560];
-#pragma bss_seg()
-// 0x102e2cf0 +28
-#pragma bss_seg(".bss$102e2cf00")
-namespace lifted { char g_102e2cf0; }
-#pragma bss_seg(".bss$102e2cf01")
-char pcd_fill_102e2cf0[24];
-#pragma bss_seg()
-// 0x102e2d3c +24
-#pragma bss_seg(".bss$102e2d3c0")
-namespace lifted { char g_102e2d3c; }
-#pragma bss_seg(".bss$102e2d3c1")
-char pcd_fill_102e2d3c[20];
-#pragma bss_seg()
-// 0x102e2d54 +352
-#pragma bss_seg(".bss$102e2d540")
-namespace lifted { char g_102e2d54; }
-#pragma bss_seg(".bss$102e2d541")
-char pcd_fill_102e2d54[348];
-#pragma bss_seg()
-// 0x102e2eb4 +28
-#pragma bss_seg(".bss$102e2eb40")
-namespace lifted { char g_102e2eb4; }
-#pragma bss_seg(".bss$102e2eb41")
-char pcd_fill_102e2eb4[24];
-#pragma bss_seg()
-// 0x102e2ed0 +240
-#pragma bss_seg(".bss$102e2ed00")
-namespace lifted { char g_102e2ed0; }
-#pragma bss_seg(".bss$102e2ed01")
-char pcd_fill_102e2ed0[236];
-#pragma bss_seg()
-// 0x102e314c +24
-#pragma bss_seg(".bss$102e314c0")
-namespace lifted { char g_102e314c; }
-#pragma bss_seg(".bss$102e314c1")
-char pcd_fill_102e314c[20];
-#pragma bss_seg()
-// 0x102e3164 +136
-#pragma bss_seg(".bss$102e31640")
-namespace lifted { char g_102e3164; }
-#pragma bss_seg(".bss$102e31641")
-char pcd_fill_102e3164[132];
-#pragma bss_seg()
-// 0x102e3324 +28
-#pragma bss_seg(".bss$102e33240")
-namespace lifted { char g_102e3324; }
-#pragma bss_seg(".bss$102e33241")
-char pcd_fill_102e3324[28];
-#pragma bss_seg()
-// 0x102e338c +132
-#pragma bss_seg(".bss$102e338c0")
-namespace lifted { char g_102e338c; }
-#pragma bss_seg(".bss$102e338c1")
-char pcd_fill_102e338c[128];
-#pragma bss_seg()
-// 0x102e3410 +136
-#pragma bss_seg(".bss$102e34100")
-namespace lifted { char g_102e3410; }
-#pragma bss_seg(".bss$102e34101")
-char pcd_fill_102e3410[128];
-#pragma bss_seg()
-// 0x102e3498 +24
-#pragma bss_seg(".bss$102e34980")
-namespace lifted { char g_102e3498; }
-#pragma bss_seg(".bss$102e34981")
-char pcd_fill_102e3498[20];
-#pragma bss_seg()
-// 0x102e34b0 +128
-#pragma bss_seg(".bss$102e34b00")
-namespace lifted { char g_102e34b0; }
-#pragma bss_seg(".bss$102e34b01")
-char pcd_fill_102e34b0[124];
-#pragma bss_seg()
-// 0x102e3624 +24
-#pragma bss_seg(".bss$102e36240")
-namespace lifted { char g_102e3624; }
-#pragma bss_seg(".bss$102e36241")
-char pcd_fill_102e3624[20];
-#pragma bss_seg()
-// 0x102e36f4 +24
-#pragma bss_seg(".bss$102e36f40")
-namespace lifted { char g_102e36f4; }
-#pragma bss_seg(".bss$102e36f41")
-char pcd_fill_102e36f4[20];
-#pragma bss_seg()
-// 0x102e370c +132
-#pragma bss_seg(".bss$102e370c0")
-namespace lifted { char g_102e370c; }
-#pragma bss_seg(".bss$102e370c1")
-char pcd_fill_102e370c[132];
-#pragma bss_seg()
-// 0x102e3974 +28
-#pragma bss_seg(".bss$102e39740")
-namespace lifted { char g_102e3974; }
-#pragma bss_seg(".bss$102e39741")
-char pcd_fill_102e3974[24];
-#pragma bss_seg()
-// 0x102e3990 +28
-#pragma bss_seg(".bss$102e39900")
-namespace lifted { char g_102e3990; }
-#pragma bss_seg(".bss$102e39901")
-char pcd_fill_102e3990[24];
-#pragma bss_seg()
-// 0x102e39ac +136
-#pragma bss_seg(".bss$102e39ac0")
-namespace lifted { char g_102e39ac; }
-#pragma bss_seg(".bss$102e39ac1")
-char pcd_fill_102e39ac[132];
-#pragma bss_seg()
-// 0x102e3a34 +24
-#pragma bss_seg(".bss$102e3a340")
-namespace lifted { char g_102e3a34; }
-#pragma bss_seg(".bss$102e3a341")
-char pcd_fill_102e3a34[20];
-#pragma bss_seg()
-// 0x102e3a4c +132
-#pragma bss_seg(".bss$102e3a4c0")
-namespace lifted { char g_102e3a4c; }
-#pragma bss_seg(".bss$102e3a4c1")
-char pcd_fill_102e3a4c[128];
-#pragma bss_seg()
-// 0x102e3ad0 +28
-#pragma bss_seg(".bss$102e3ad00")
-namespace lifted { char g_102e3ad0; }
-#pragma bss_seg(".bss$102e3ad01")
-char pcd_fill_102e3ad0[24];
-#pragma bss_seg()
-// 0x102e3aec +24
-#pragma bss_seg(".bss$102e3aec0")
-namespace lifted { char g_102e3aec; }
-#pragma bss_seg(".bss$102e3aec1")
-char pcd_fill_102e3aec[20];
-#pragma bss_seg()
-// 0x102e3b1c +24
-#pragma bss_seg(".bss$102e3b1c0")
-namespace lifted { char g_102e3b1c; }
-#pragma bss_seg(".bss$102e3b1c1")
-char pcd_fill_102e3b1c[20];
-#pragma bss_seg()
-// 0x102e3c54 +24
-#pragma bss_seg(".bss$102e3c540")
-namespace lifted { char g_102e3c54; }
-#pragma bss_seg(".bss$102e3c541")
-char pcd_fill_102e3c54[20];
-#pragma bss_seg()
-// 0x102e3c84 +24
-#pragma bss_seg(".bss$102e3c840")
-namespace lifted { char g_102e3c84; }
-#pragma bss_seg(".bss$102e3c841")
-char pcd_fill_102e3c84[24];
-#pragma bss_seg()
-// 0x102e3d20 +128
-#pragma bss_seg(".bss$102e3d200")
-namespace lifted { char g_102e3d20; }
-#pragma bss_seg(".bss$102e3d201")
-char pcd_fill_102e3d20[120];
-#pragma bss_seg()
-// 0x102e3da0 +352
-#pragma bss_seg(".bss$102e3da00")
-namespace lifted { char g_102e3da0; }
-#pragma bss_seg(".bss$102e3da01")
-char pcd_fill_102e3da0[344];
-#pragma bss_seg()
-// 0x102e3f00 +24
-#pragma bss_seg(".bss$102e3f000")
-namespace lifted { char g_102e3f00; }
-#pragma bss_seg(".bss$102e3f001")
-char pcd_fill_102e3f00[20];
-#pragma bss_seg()
-// 0x102e3f18 +24
-#pragma bss_seg(".bss$102e3f180")
-namespace lifted { char g_102e3f18; }
-#pragma bss_seg(".bss$102e3f181")
-char pcd_fill_102e3f18[20];
-#pragma bss_seg()
-// 0x102e3fd0 +24
-#pragma bss_seg(".bss$102e3fd00")
-namespace lifted { char g_102e3fd0; }
-#pragma bss_seg(".bss$102e3fd01")
-char pcd_fill_102e3fd0[20];
-#pragma bss_seg()
-// 0x102e4000 +28
-#pragma bss_seg(".bss$102e40000")
-namespace lifted { char g_102e4000; }
-#pragma bss_seg(".bss$102e40001")
-char pcd_fill_102e4000[28];
-#pragma bss_seg()
-// 0x102e4108 +132
-#pragma bss_seg(".bss$102e41080")
-namespace lifted { char g_102e4108; }
-#pragma bss_seg(".bss$102e41081")
-char pcd_fill_102e4108[124];
-#pragma bss_seg()
-// 0x102e418c +132
-#pragma bss_seg(".bss$102e418c0")
-namespace lifted { char g_102e418c; }
-#pragma bss_seg(".bss$102e418c1")
-char pcd_fill_102e418c[128];
-#pragma bss_seg()
-// 0x102e4210 +24
-#pragma bss_seg(".bss$102e42100")
-namespace lifted { char g_102e4210; }
-#pragma bss_seg(".bss$102e42101")
-char pcd_fill_102e4210[24];
-#pragma bss_seg()
-// 0x102e435c +28
-#pragma bss_seg(".bss$102e435c0")
-namespace lifted { char g_102e435c; }
-#pragma bss_seg(".bss$102e435c1")
-char pcd_fill_102e435c[28];
-#pragma bss_seg()
-// 0x102e45e4 +24
-#pragma bss_seg(".bss$102e45e40")
-namespace lifted { char g_102e45e4; }
-#pragma bss_seg(".bss$102e45e41")
-char pcd_fill_102e45e4[20];
-#pragma bss_seg()
-// 0x102e464c +28
-#pragma bss_seg(".bss$102e464c0")
-namespace lifted { char g_102e464c; }
-#pragma bss_seg(".bss$102e464c1")
-char pcd_fill_102e464c[24];
-#pragma bss_seg()
-// 0x102e4668 +240
-#pragma bss_seg(".bss$102e46680")
-namespace lifted { char g_102e4668; }
-#pragma bss_seg(".bss$102e46681")
-char pcd_fill_102e4668[236];
-#pragma bss_seg()
-// 0x102e47fc +24
-#pragma bss_seg(".bss$102e47fc0")
-namespace lifted { char g_102e47fc; }
-#pragma bss_seg(".bss$102e47fc1")
-char pcd_fill_102e47fc[20];
-#pragma bss_seg()
-// 0x102e4814 +356
-#pragma bss_seg(".bss$102e48140")
-namespace lifted { char g_102e4814; }
-#pragma bss_seg(".bss$102e48141")
-char pcd_fill_102e4814[352];
-#pragma bss_seg()
-// 0x102e4978 +28
-#pragma bss_seg(".bss$102e49780")
-namespace lifted { char g_102e4978; }
-#pragma bss_seg(".bss$102e49781")
-char pcd_fill_102e4978[24];
-#pragma bss_seg()
-// 0x102e4994 +132
-#pragma bss_seg(".bss$102e49940")
-namespace lifted { char g_102e4994; }
-#pragma bss_seg(".bss$102e49941")
-char pcd_fill_102e4994[128];
-#pragma bss_seg()
-// 0x102e4a18 +24
-#pragma bss_seg(".bss$102e4a180")
-namespace lifted { char g_102e4a18; }
-#pragma bss_seg(".bss$102e4a181")
-char pcd_fill_102e4a18[20];
-#pragma bss_seg()
-// 0x102e4a30 +28
-#pragma bss_seg(".bss$102e4a300")
-namespace lifted { char g_102e4a30; }
-#pragma bss_seg(".bss$102e4a301")
-char pcd_fill_102e4a30[24];
-#pragma bss_seg()
-// 0x102e4a4c +28
-#pragma bss_seg(".bss$102e4a4c0")
-namespace lifted { char g_102e4a4c; }
-#pragma bss_seg(".bss$102e4a4c1")
-char pcd_fill_102e4a4c[24];
-#pragma bss_seg()
-// 0x102e4a68 +24
-#pragma bss_seg(".bss$102e4a680")
-namespace lifted { char g_102e4a68; }
-#pragma bss_seg(".bss$102e4a681")
-char pcd_fill_102e4a68[20];
-#pragma bss_seg()
-// 0x102e4a98 +24
-#pragma bss_seg(".bss$102e4a980")
-namespace lifted { char g_102e4a98; }
-#pragma bss_seg(".bss$102e4a981")
-char pcd_fill_102e4a98[20];
-#pragma bss_seg()
-// 0x102e4c60 +24
-#pragma bss_seg(".bss$102e4c600")
-namespace lifted { char g_102e4c60; }
-#pragma bss_seg(".bss$102e4c601")
-char pcd_fill_102e4c60[20];
-#pragma bss_seg()
-// 0x102e4d10 +336
-#pragma bss_seg(".bss$102e4d100")
-namespace lifted { char g_102e4d10; }
-#pragma bss_seg(".bss$102e4d101")
-char pcd_fill_102e4d10[332];
-#pragma bss_seg()
-// 0x102e4e7c +132
-#pragma bss_seg(".bss$102e4e7c0")
-namespace lifted { char g_102e4e7c; }
-#pragma bss_seg(".bss$102e4e7c1")
-char pcd_fill_102e4e7c[128];
-#pragma bss_seg()
-// 0x102e4fb8 +140
-#pragma bss_seg(".bss$102e4fb80")
-namespace lifted { char g_102e4fb8; }
-#pragma bss_seg(".bss$102e4fb81")
-char pcd_fill_102e4fb8[132];
-#pragma bss_seg()
-// 0x102e50cc +136
-#pragma bss_seg(".bss$102e50cc0")
-namespace lifted { char g_102e50cc; }
-#pragma bss_seg(".bss$102e50cc1")
-char pcd_fill_102e50cc[132];
-#pragma bss_seg()
-// 0x102e5154 +24
-#pragma bss_seg(".bss$102e51540")
-namespace lifted { char g_102e5154; }
-#pragma bss_seg(".bss$102e51541")
-char pcd_fill_102e5154[20];
-#pragma bss_seg()
-// 0x102e516c +28
-#pragma bss_seg(".bss$102e516c0")
-namespace lifted { char g_102e516c; }
-#pragma bss_seg(".bss$102e516c1")
-char pcd_fill_102e516c[28];
-#pragma bss_seg()
-// 0x102e52dc +24
-#pragma bss_seg(".bss$102e52dc0")
-namespace lifted { char g_102e52dc; }
-#pragma bss_seg(".bss$102e52dc1")
-char pcd_fill_102e52dc[20];
-#pragma bss_seg()
-// 0x102e5414 +136
-#pragma bss_seg(".bss$102e54140")
-namespace lifted { char g_102e5414; }
-#pragma bss_seg(".bss$102e54141")
-char pcd_fill_102e5414[132];
-#pragma bss_seg()
-// 0x102e5594 +24
-#pragma bss_seg(".bss$102e55940")
-namespace lifted { char g_102e5594; }
-#pragma bss_seg(".bss$102e55941")
-char pcd_fill_102e5594[20];
-#pragma bss_seg()
-// 0x102e55fc +24
-#pragma bss_seg(".bss$102e55fc0")
-namespace lifted { char g_102e55fc; }
-#pragma bss_seg(".bss$102e55fc1")
-char pcd_fill_102e55fc[20];
-#pragma bss_seg()
-// 0x102e56e4 +248
-#pragma bss_seg(".bss$102e56e40")
-namespace lifted { char g_102e56e4; }
-#pragma bss_seg(".bss$102e56e41")
-char pcd_fill_102e56e4[244];
-#pragma bss_seg()
-// 0x102e57dc +24
-#pragma bss_seg(".bss$102e57dc0")
-namespace lifted { char g_102e57dc; }
-#pragma bss_seg(".bss$102e57dc1")
-char pcd_fill_102e57dc[20];
-#pragma bss_seg()
-// 0x102e580c +136
-#pragma bss_seg(".bss$102e580c0")
-namespace lifted { char g_102e580c; }
-#pragma bss_seg(".bss$102e580c1")
-char pcd_fill_102e580c[132];
-#pragma bss_seg()
-// 0x102e59a4 +24
-#pragma bss_seg(".bss$102e59a40")
-namespace lifted { char g_102e59a4; }
-#pragma bss_seg(".bss$102e59a41")
-char pcd_fill_102e59a4[20];
-#pragma bss_seg()
-// 0x102e59d4 +24
-#pragma bss_seg(".bss$102e59d40")
-namespace lifted { char g_102e59d4; }
-#pragma bss_seg(".bss$102e59d41")
-char pcd_fill_102e59d4[20];
-#pragma bss_seg()
-// 0x102e59ec +24
-#pragma bss_seg(".bss$102e59ec0")
-namespace lifted { char g_102e59ec; }
-#pragma bss_seg(".bss$102e59ec1")
-char pcd_fill_102e59ec[20];
-#pragma bss_seg()
-// 0x102e5b9c +24
-#pragma bss_seg(".bss$102e5b9c0")
-namespace lifted { char g_102e5b9c; }
-#pragma bss_seg(".bss$102e5b9c1")
-char pcd_fill_102e5b9c[20];
-#pragma bss_seg()
-// 0x102e5bb4 +24
-#pragma bss_seg(".bss$102e5bb40")
-namespace lifted { char g_102e5bb4; }
-#pragma bss_seg(".bss$102e5bb41")
-char pcd_fill_102e5bb4[24];
-#pragma bss_seg()
-// 0x102e5be8 +28
-#pragma bss_seg(".bss$102e5be80")
-namespace lifted { char g_102e5be8; }
-#pragma bss_seg(".bss$102e5be81")
-char pcd_fill_102e5be8[28];
-#pragma bss_seg()
-// 0x102e5c88 +136
-#pragma bss_seg(".bss$102e5c880")
-namespace lifted { char g_102e5c88; }
-#pragma bss_seg(".bss$102e5c881")
-char pcd_fill_102e5c88[128];
-#pragma bss_seg()
-// 0x102e5db0 +24
-#pragma bss_seg(".bss$102e5db00")
-namespace lifted { char g_102e5db0; }
-#pragma bss_seg(".bss$102e5db01")
-char pcd_fill_102e5db0[20];
-#pragma bss_seg()
-// 0x102e5dc8 +132
-#pragma bss_seg(".bss$102e5dc80")
-namespace lifted { char g_102e5dc8; }
-#pragma bss_seg(".bss$102e5dc81")
-char pcd_fill_102e5dc8[124];
-#pragma bss_seg()
-// 0x102e5e64 +24
-#pragma bss_seg(".bss$102e5e640")
-namespace lifted { char g_102e5e64; }
-#pragma bss_seg(".bss$102e5e641")
-char pcd_fill_102e5e64[20];
-#pragma bss_seg()
-// 0x102e5e7c +24
-#pragma bss_seg(".bss$102e5e7c0")
-namespace lifted { char g_102e5e7c; }
-#pragma bss_seg(".bss$102e5e7c1")
-char pcd_fill_102e5e7c[20];
-#pragma bss_seg()
-// 0x102e5e94 +28
-#pragma bss_seg(".bss$102e5e940")
-namespace lifted { char g_102e5e94; }
-#pragma bss_seg(".bss$102e5e941")
-char pcd_fill_102e5e94[24];
-#pragma bss_seg()
-// 0x102e5eb0 +24
-#pragma bss_seg(".bss$102e5eb00")
-namespace lifted { char g_102e5eb0; }
-#pragma bss_seg(".bss$102e5eb01")
-char pcd_fill_102e5eb0[20];
-#pragma bss_seg()
-// 0x102e5ec8 +140
-#pragma bss_seg(".bss$102e5ec80")
-namespace lifted { char g_102e5ec8; }
-#pragma bss_seg(".bss$102e5ec81")
-char pcd_fill_102e5ec8[136];
-#pragma bss_seg()
-// 0x102e60c8 +24
-#pragma bss_seg(".bss$102e60c80")
-namespace lifted { char g_102e60c8; }
-#pragma bss_seg(".bss$102e60c81")
-char pcd_fill_102e60c8[20];
-#pragma bss_seg()
-// 0x102e60e0 +28
-#pragma bss_seg(".bss$102e60e00")
-namespace lifted { char g_102e60e0; }
-#pragma bss_seg(".bss$102e60e01")
-char pcd_fill_102e60e0[28];
-#pragma bss_seg()
-// 0x102e6118 +28
-#pragma bss_seg(".bss$102e61180")
-namespace lifted { char g_102e6118; }
-#pragma bss_seg(".bss$102e61181")
-char pcd_fill_102e6118[28];
-#pragma bss_seg()
-// 0x102e6290 +24
-#pragma bss_seg(".bss$102e62900")
-namespace lifted { char g_102e6290; }
-#pragma bss_seg(".bss$102e62901")
-char pcd_fill_102e6290[20];
-#pragma bss_seg()
-// 0x102e62a8 +24
-#pragma bss_seg(".bss$102e62a80")
-namespace lifted { char g_102e62a8; }
-#pragma bss_seg(".bss$102e62a81")
-char pcd_fill_102e62a8[20];
-#pragma bss_seg()
-// 0x102e62c0 +136
-#pragma bss_seg(".bss$102e62c00")
-namespace lifted { char g_102e62c0; }
-#pragma bss_seg(".bss$102e62c01")
-char pcd_fill_102e62c0[128];
-#pragma bss_seg()
-// 0x102e6360 +24
-#pragma bss_seg(".bss$102e63600")
-namespace lifted { char g_102e6360; }
-#pragma bss_seg(".bss$102e63601")
-char pcd_fill_102e6360[20];
-#pragma bss_seg()
-// 0x102e6378 +24
-#pragma bss_seg(".bss$102e63780")
-namespace lifted { char g_102e6378; }
-#pragma bss_seg(".bss$102e63781")
-char pcd_fill_102e6378[20];
-#pragma bss_seg()
-// 0x102e6390 +456
-#pragma bss_seg(".bss$102e63900")
-namespace lifted { char g_102e6390; }
-#pragma bss_seg(".bss$102e63901")
-char pcd_fill_102e6390[448];
-#pragma bss_seg()
-// 0x102e6558 +236
-#pragma bss_seg(".bss$102e65580")
-namespace lifted { char g_102e6558; }
-#pragma bss_seg(".bss$102e65581")
-char pcd_fill_102e6558[232];
-#pragma bss_seg()
-// 0x102e66c8 +140
-#pragma bss_seg(".bss$102e66c80")
-namespace lifted { char g_102e66c8; }
-#pragma bss_seg(".bss$102e66c81")
-char pcd_fill_102e66c8[132];
-#pragma bss_seg()
-// 0x102e6754 +28
-#pragma bss_seg(".bss$102e67540")
-namespace lifted { char g_102e6754; }
-#pragma bss_seg(".bss$102e67541")
-char pcd_fill_102e6754[24];
-#pragma bss_seg()
-// 0x102e6788 +24
-#pragma bss_seg(".bss$102e67880")
-namespace lifted { char g_102e6788; }
-#pragma bss_seg(".bss$102e67881")
-char pcd_fill_102e6788[24];
-#pragma bss_seg()
-// 0x102e67c4 +236
-#pragma bss_seg(".bss$102e67c40")
-namespace lifted { char g_102e67c4; }
-#pragma bss_seg(".bss$102e67c41")
-char pcd_fill_102e67c4[236];
-#pragma bss_seg()
-// 0x102e68cc +28
-#pragma bss_seg(".bss$102e68cc0")
-namespace lifted { char g_102e68cc; }
-#pragma bss_seg(".bss$102e68cc1")
-char pcd_fill_102e68cc[28];
-#pragma bss_seg()
-// 0x102e699c +24
-#pragma bss_seg(".bss$102e699c0")
-namespace lifted { char g_102e699c; }
-#pragma bss_seg(".bss$102e699c1")
-char pcd_fill_102e699c[20];
-#pragma bss_seg()
-// 0x102e69b4 +28
-#pragma bss_seg(".bss$102e69b40")
-namespace lifted { char g_102e69b4; }
-#pragma bss_seg(".bss$102e69b41")
-char pcd_fill_102e69b4[28];
-#pragma bss_seg()
-// 0x102e69ec +132
-#pragma bss_seg(".bss$102e69ec0")
-namespace lifted { char g_102e69ec; }
-#pragma bss_seg(".bss$102e69ec1")
-char pcd_fill_102e69ec[128];
-#pragma bss_seg()
-// 0x102e6a70 +140
-#pragma bss_seg(".bss$102e6a700")
-namespace lifted { char g_102e6a70; }
-#pragma bss_seg(".bss$102e6a701")
-char pcd_fill_102e6a70[132];
-#pragma bss_seg()
-// 0x102e6bec +24
-#pragma bss_seg(".bss$102e6bec0")
-namespace lifted { char g_102e6bec; }
-#pragma bss_seg(".bss$102e6bec1")
-char pcd_fill_102e6bec[24];
-#pragma bss_seg()
-// 0x102e6ec8 +140
-#pragma bss_seg(".bss$102e6ec80")
-namespace lifted { char g_102e6ec8; }
-#pragma bss_seg(".bss$102e6ec81")
-char pcd_fill_102e6ec8[132];
-#pragma bss_seg()
-// 0x102e6f54 +24
-#pragma bss_seg(".bss$102e6f540")
-namespace lifted { char g_102e6f54; }
-#pragma bss_seg(".bss$102e6f541")
-char pcd_fill_102e6f54[24];
-#pragma bss_seg()
-// 0x102e7090 +140
-#pragma bss_seg(".bss$102e70900")
-namespace lifted { char g_102e7090; }
-#pragma bss_seg(".bss$102e70901")
-char pcd_fill_102e7090[132];
-#pragma bss_seg()
-// 0x102e71bc +28
-#pragma bss_seg(".bss$102e71bc0")
-namespace lifted { char g_102e71bc; }
-#pragma bss_seg(".bss$102e71bc1")
-char pcd_fill_102e71bc[24];
-#pragma bss_seg()
-// 0x102e7268 +404
-#pragma bss_seg(".bss$102e72680")
-namespace lifted { char g_102e7268; }
-#pragma bss_seg(".bss$102e72681")
-char pcd_fill_102e7268[396];
-#pragma bss_seg()
-// 0x102e7534 +28
-#pragma bss_seg(".bss$102e75340")
-namespace lifted { char g_102e7534; }
-#pragma bss_seg(".bss$102e75341")
-char pcd_fill_102e7534[24];
-#pragma bss_seg()
-// 0x102e7568 +28
-#pragma bss_seg(".bss$102e75680")
-namespace lifted { char g_102e7568; }
-#pragma bss_seg(".bss$102e75681")
-char pcd_fill_102e7568[24];
-#pragma bss_seg()
-// 0x102e763c +24
-#pragma bss_seg(".bss$102e763c0")
-namespace lifted { char g_102e763c; }
-#pragma bss_seg(".bss$102e763c1")
-char pcd_fill_102e763c[20];
-#pragma bss_seg()
-// 0x102e766c +236
-#pragma bss_seg(".bss$102e766c0")
-namespace lifted { char g_102e766c; }
-#pragma bss_seg(".bss$102e766c1")
-char pcd_fill_102e766c[232];
-#pragma bss_seg()
-// 0x102e7868 +236
-#pragma bss_seg(".bss$102e78680")
-namespace lifted { char g_102e7868; }
-#pragma bss_seg(".bss$102e78681")
-char pcd_fill_102e7868[228];
-#pragma bss_seg()
-// 0x102e79dc +24
-#pragma bss_seg(".bss$102e79dc0")
-namespace lifted { char g_102e79dc; }
-#pragma bss_seg(".bss$102e79dc1")
-char pcd_fill_102e79dc[20];
-#pragma bss_seg()
-// 0x102e79f4 +244
-#pragma bss_seg(".bss$102e79f40")
-namespace lifted { char g_102e79f4; }
-#pragma bss_seg(".bss$102e79f41")
-char pcd_fill_102e79f4[240];
-#pragma bss_seg()
-// 0x102e7ae8 +28
-#pragma bss_seg(".bss$102e7ae80")
-namespace lifted { char g_102e7ae8; }
-#pragma bss_seg(".bss$102e7ae81")
-char pcd_fill_102e7ae8[24];
-#pragma bss_seg()
-// 0x102e7b04 +24
-#pragma bss_seg(".bss$102e7b040")
-namespace lifted { char g_102e7b04; }
-#pragma bss_seg(".bss$102e7b041")
-char pcd_fill_102e7b04[20];
-#pragma bss_seg()
-// 0x102e7c74 +24
-#pragma bss_seg(".bss$102e7c740")
-namespace lifted { char g_102e7c74; }
-#pragma bss_seg(".bss$102e7c741")
-char pcd_fill_102e7c74[24];
-#pragma bss_seg()
-// 0x102ea150 +232
-#pragma bss_seg(".bss$102ea1500")
-namespace lifted { char g_102ea150; }
-#pragma bss_seg(".bss$102ea1501")
-char pcd_fill_102ea150[224];
-#pragma bss_seg()
-// 0x102ea238 +24
-#pragma bss_seg(".bss$102ea2380")
-namespace lifted { char g_102ea238; }
-#pragma bss_seg(".bss$102ea2381")
-char pcd_fill_102ea238[20];
-#pragma bss_seg()
-// 0x102ea298 +288; also ?g_102ea298@@3VCCameraShotTable@@A ?g_102ea298@lifted@@3DA
+// 0x102ea298 +400; also ?g_102ea298@@3VCCameraShotTable@@A ?g_102ea298@lifted@@3DA
 #pragma bss_seg(".bss$102ea2980")
-char g_102ea298[288];
-#pragma bss_seg()
-// 0x102ea3b8 +8
-#pragma bss_seg(".bss$102ea3b80")
-namespace lifted { char g_102ea3b8; }
-#pragma bss_seg(".bss$102ea3b81")
-char pcd_fill_102ea3b8[4];
-#pragma bss_seg()
-// 0x102ea3c0 +104
-#pragma bss_seg(".bss$102ea3c00")
-namespace lifted { char g_102ea3c0; }
-#pragma bss_seg(".bss$102ea3c01")
-char pcd_fill_102ea3c0[100];
+char g_102ea298[400];
+#pragma bss_seg(".bss$102ea2981")
+char pcd_fill_102ea298[4];
 #pragma bss_seg()
 // 0x102ea42c +68
 #pragma bss_seg(".bss$102ea42c0")
@@ -1502,19 +221,7 @@ char pcd_fill_102ea54c[68];
 #pragma bss_seg(".bss$102ea5940")
 GS_102ea594 *g_102ea594;
 #pragma bss_seg(".bss$102ea5941")
-char pcd_fill_102ea594[68];
-#pragma bss_seg()
-// 0x102ea97c +440
-#pragma bss_seg(".bss$102ea97c0")
-namespace lifted { char g_102ea97c; }
-#pragma bss_seg(".bss$102ea97c1")
-char pcd_fill_102ea97c[436];
-#pragma bss_seg()
-// 0x102eab34 +28
-#pragma bss_seg(".bss$102eab340")
-namespace lifted { char g_102eab34; }
-#pragma bss_seg(".bss$102eab341")
-char pcd_fill_102eab34[24];
+char pcd_fill_102ea594[64];
 #pragma bss_seg()
 // 0x102eabb0 +260
 #pragma bss_seg(".bss$102eabb00")
@@ -1548,12 +255,6 @@ bool g_102ead00;
 #pragma bss_seg(".bss$102ead001")
 char pcd_fill_102ead00[56];
 #pragma bss_seg()
-// 0x102ead54 +24
-#pragma bss_seg(".bss$102ead540")
-namespace lifted { char g_102ead54; }
-#pragma bss_seg(".bss$102ead541")
-char pcd_fill_102ead54[20];
-#pragma bss_seg()
 // 0x102ead6c +4; also ?g_102ead6c@lifted@@3HA
 #pragma bss_seg(".bss$102ead6c0")
 C_BaseTempEntity *g_102ead6c;
@@ -1561,20 +262,6 @@ C_BaseTempEntity *g_102ead6c;
 // 0x102ead70 +4; also ?g_102ead70@lifted@@3HA
 #pragma bss_seg(".bss$102ead700")
 C_BaseTempEntity *g_102ead70;
-#pragma bss_seg(".bss$102ead701")
-char pcd_fill_102ead70[4];
-#pragma bss_seg()
-// 0x102eae78 +24
-#pragma bss_seg(".bss$102eae780")
-namespace lifted { char g_102eae78; }
-#pragma bss_seg(".bss$102eae781")
-char pcd_fill_102eae78[20];
-#pragma bss_seg()
-// 0x102eb568 +28
-#pragma bss_seg(".bss$102eb5680")
-namespace lifted { char g_102eb568; }
-#pragma bss_seg(".bss$102eb5681")
-char pcd_fill_102eb568[24];
 #pragma bss_seg()
 // 0x102eb584 +48
 #pragma bss_seg(".bss$102eb5840")
@@ -1586,31 +273,7 @@ char pcd_fill_102eb584[44];
 #pragma bss_seg(".bss$102eb5b40")
 namespace lifted { char g_102eb5b4; }
 #pragma bss_seg(".bss$102eb5b41")
-char pcd_fill_102eb5b4[40];
-#pragma bss_seg()
-// 0x102eb5e0 +24
-#pragma bss_seg(".bss$102eb5e00")
-namespace lifted { char g_102eb5e0; }
-#pragma bss_seg(".bss$102eb5e01")
-char pcd_fill_102eb5e0[20];
-#pragma bss_seg()
-// 0x102eb5f8 +24
-#pragma bss_seg(".bss$102eb5f80")
-namespace lifted { char g_102eb5f8; }
-#pragma bss_seg(".bss$102eb5f81")
-char pcd_fill_102eb5f8[20];
-#pragma bss_seg()
-// 0x102eb748 +804
-#pragma bss_seg(".bss$102eb7480")
-namespace lifted { char g_102eb748; }
-#pragma bss_seg(".bss$102eb7481")
-char pcd_fill_102eb748[796];
-#pragma bss_seg()
-// 0x102ebbdc +32
-#pragma bss_seg(".bss$102ebbdc0")
-namespace lifted { char g_102ebbdc; }
-#pragma bss_seg(".bss$102ebbdc1")
-char pcd_fill_102ebbdc[28];
+char pcd_fill_102eb5b4[44];
 #pragma bss_seg()
 // 0x102ebbfc +104
 #pragma bss_seg(".bss$102ebbfc0")
@@ -1618,23 +281,11 @@ namespace lifted { char g_102ebbfc; }
 #pragma bss_seg(".bss$102ebbfc1")
 char pcd_fill_102ebbfc[100];
 #pragma bss_seg()
-// 0x102ebc64 +32
-#pragma bss_seg(".bss$102ebc640")
-namespace lifted { char g_102ebc64; }
-#pragma bss_seg(".bss$102ebc641")
-char pcd_fill_102ebc64[28];
-#pragma bss_seg()
 // 0x102ebc84 +76
 #pragma bss_seg(".bss$102ebc840")
 namespace lifted { char g_102ebc84; }
 #pragma bss_seg(".bss$102ebc841")
 char pcd_fill_102ebc84[76];
-#pragma bss_seg()
-// 0x102ebdbc +240
-#pragma bss_seg(".bss$102ebdbc0")
-namespace lifted { char g_102ebdbc; }
-#pragma bss_seg(".bss$102ebdbc1")
-char pcd_fill_102ebdbc[236];
 #pragma bss_seg()
 // 0x102ebeac +76
 #pragma bss_seg(".bss$102ebeac0")
@@ -1646,19 +297,7 @@ char pcd_fill_102ebeac[76];
 #pragma bss_seg(".bss$102ebf140")
 namespace lifted { char g_102ebf14; }
 #pragma bss_seg(".bss$102ebf141")
-char pcd_fill_102ebf14[88];
-#pragma bss_seg()
-// 0x102ec060 +24
-#pragma bss_seg(".bss$102ec0600")
-namespace lifted { char g_102ec060; }
-#pragma bss_seg(".bss$102ec0601")
-char pcd_fill_102ec060[20];
-#pragma bss_seg()
-// 0x102ec078 +244
-#pragma bss_seg(".bss$102ec0780")
-namespace lifted { char g_102ec078; }
-#pragma bss_seg(".bss$102ec0781")
-char pcd_fill_102ec078[236];
+char pcd_fill_102ebf14[92];
 #pragma bss_seg()
 // 0x102ec16c +76
 #pragma bss_seg(".bss$102ec16c0")
@@ -1666,59 +305,29 @@ namespace lifted { char g_102ec16c; }
 #pragma bss_seg(".bss$102ec16c1")
 char pcd_fill_102ec16c[76];
 #pragma bss_seg()
-// 0x102ec2ec +32
-#pragma bss_seg(".bss$102ec2ec0")
-namespace lifted { char g_102ec2ec; }
-#pragma bss_seg(".bss$102ec2ec1")
-char pcd_fill_102ec2ec[28];
-#pragma bss_seg()
 // 0x102ec30c +96
 #pragma bss_seg(".bss$102ec30c0")
 namespace lifted { char g_102ec30c; }
 #pragma bss_seg(".bss$102ec30c1")
 char pcd_fill_102ec30c[92];
 #pragma bss_seg()
-// 0x102ec36c +32
-#pragma bss_seg(".bss$102ec36c0")
-namespace lifted { char g_102ec36c; }
-#pragma bss_seg(".bss$102ec36c1")
-char pcd_fill_102ec36c[28];
-#pragma bss_seg()
 // 0x102ec38c +208
 #pragma bss_seg(".bss$102ec38c0")
 namespace lifted { char g_102ec38c; }
 #pragma bss_seg(".bss$102ec38c1")
-char pcd_fill_102ec38c[208];
-#pragma bss_seg()
-// 0x102ec560 +36
-#pragma bss_seg(".bss$102ec5600")
-namespace lifted { char g_102ec560; }
-#pragma bss_seg(".bss$102ec5601")
-char pcd_fill_102ec560[32];
+char pcd_fill_102ec38c[204];
 #pragma bss_seg()
 // 0x102ec584 +1108
 #pragma bss_seg(".bss$102ec5840")
 namespace lifted { char g_102ec584; }
 #pragma bss_seg(".bss$102ec5841")
-char pcd_fill_102ec584[1104];
-#pragma bss_seg()
-// 0x102ec9d8 +28
-#pragma bss_seg(".bss$102ec9d80")
-namespace lifted { char g_102ec9d8; }
-#pragma bss_seg(".bss$102ec9d81")
-char pcd_fill_102ec9d8[24];
+char pcd_fill_102ec584[1108];
 #pragma bss_seg()
 // 0x102ec9f4 +60
 #pragma bss_seg(".bss$102ec9f40")
 namespace lifted { char g_102ec9f4; }
 #pragma bss_seg(".bss$102ec9f41")
-char pcd_fill_102ec9f4[56];
-#pragma bss_seg()
-// 0x102ecc50 +28
-#pragma bss_seg(".bss$102ecc500")
-namespace lifted { char g_102ecc50; }
-#pragma bss_seg(".bss$102ecc501")
-char pcd_fill_102ecc50[24];
+char pcd_fill_102ec9f4[60];
 #pragma bss_seg()
 // 0x102ecc6c +72
 #pragma bss_seg(".bss$102ecc6c0")
@@ -1732,18 +341,6 @@ namespace lifted { char g_102eccd4; }
 #pragma bss_seg(".bss$102eccd41")
 char pcd_fill_102eccd4[36];
 #pragma bss_seg()
-// 0x102eccfc +288
-#pragma bss_seg(".bss$102eccfc0")
-namespace lifted { char g_102eccfc; }
-#pragma bss_seg(".bss$102eccfc1")
-char pcd_fill_102eccfc[288];
-#pragma bss_seg()
-// 0x102ece38 +28
-#pragma bss_seg(".bss$102ece380")
-namespace lifted { char g_102ece38; }
-#pragma bss_seg(".bss$102ece381")
-char pcd_fill_102ece38[24];
-#pragma bss_seg()
 // 0x102ece54 +476
 #pragma bss_seg(".bss$102ece540")
 namespace lifted { char g_102ece54; }
@@ -1754,71 +351,31 @@ char pcd_fill_102ece54[476];
 #pragma bss_seg(".bss$102ed04c0")
 namespace lifted { char g_102ed04c; }
 #pragma bss_seg(".bss$102ed04c1")
-char pcd_fill_102ed04c[48];
-#pragma bss_seg()
-// 0x102ed238 +36
-#pragma bss_seg(".bss$102ed2380")
-namespace lifted { char g_102ed238; }
-#pragma bss_seg(".bss$102ed2381")
-char pcd_fill_102ed238[32];
+char pcd_fill_102ed04c[52];
 #pragma bss_seg()
 // 0x102ed25c +60
 #pragma bss_seg(".bss$102ed25c0")
 namespace lifted { char g_102ed25c; }
 #pragma bss_seg(".bss$102ed25c1")
-char pcd_fill_102ed25c[56];
-#pragma bss_seg()
-// 0x102ed298 +440
-#pragma bss_seg(".bss$102ed2980")
-namespace lifted { char g_102ed298; }
-#pragma bss_seg(".bss$102ed2981")
-char pcd_fill_102ed298[436];
+char pcd_fill_102ed25c[60];
 #pragma bss_seg()
 // 0x102ed46c +52
 #pragma bss_seg(".bss$102ed46c0")
 namespace lifted { char g_102ed46c; }
 #pragma bss_seg(".bss$102ed46c1")
-char pcd_fill_102ed46c[48];
-#pragma bss_seg()
-// 0x102ed4a0 +544
-#pragma bss_seg(".bss$102ed4a00")
-namespace lifted { char g_102ed4a0; }
-#pragma bss_seg(".bss$102ed4a01")
-char pcd_fill_102ed4a0[540];
+char pcd_fill_102ed46c[52];
 #pragma bss_seg()
 // 0x102ed7d4 +44
 #pragma bss_seg(".bss$102ed7d40")
 namespace lifted { char g_102ed7d4; }
 #pragma bss_seg(".bss$102ed7d41")
-char pcd_fill_102ed7d4[40];
-#pragma bss_seg()
-// 0x102ed800 +24
-#pragma bss_seg(".bss$102ed8000")
-namespace lifted { char g_102ed800; }
-#pragma bss_seg(".bss$102ed8001")
-char pcd_fill_102ed800[20];
-#pragma bss_seg()
-// 0x102ed818 +4; also ?g_102ed818@@3VC_TEExplosion@@A
-#pragma bss_seg(".bss$102ed8180")
-char g_102ed818[4];
+char pcd_fill_102ed7d4[44];
 #pragma bss_seg()
 // 0x102ed81c +596
 #pragma bss_seg(".bss$102ed81c0")
 namespace lifted { char g_102ed81c; }
 #pragma bss_seg(".bss$102ed81c1")
 char pcd_fill_102ed81c[592];
-#pragma bss_seg()
-// 0x102eda88 +284
-#pragma bss_seg(".bss$102eda880")
-namespace lifted { char g_102eda88; }
-#pragma bss_seg(".bss$102eda881")
-char pcd_fill_102eda88[276];
-#pragma bss_seg()
-// 0x102edba4 +28
-#pragma bss_seg(".bss$102edba40")
-namespace lifted { char g_102edba4; }
-#pragma bss_seg(".bss$102edba41")
-char pcd_fill_102edba4[24];
 #pragma bss_seg()
 // 0x102edbc0 +24
 #pragma bss_seg(".bss$102edbc00")
@@ -1857,18 +414,6 @@ namespace lifted { int g_102edc18; }
 namespace lifted { int g_102edc1c; }
 #pragma bss_seg(".bss$102edc1c1")
 char pcd_fill_102edc1c[4];
-#pragma bss_seg()
-// 0x102edc24 +236
-#pragma bss_seg(".bss$102edc240")
-namespace lifted { char g_102edc24; }
-#pragma bss_seg(".bss$102edc241")
-char pcd_fill_102edc24[236];
-#pragma bss_seg()
-// 0x102ede9c +32
-#pragma bss_seg(".bss$102ede9c0")
-namespace lifted { char g_102ede9c; }
-#pragma bss_seg(".bss$102ede9c1")
-char pcd_fill_102ede9c[28];
 #pragma bss_seg()
 // 0x102edebc +64
 #pragma bss_seg(".bss$102edebc0")
@@ -1977,12 +522,8 @@ char g_102edf78;
 // 0x102edf79 +3
 #pragma bss_seg(".bss$102edf790")
 char g_102edf79;
-#pragma bss_seg()
-// 0x102edf98 +860
-#pragma bss_seg(".bss$102edf980")
-namespace lifted { char g_102edf98; }
-#pragma bss_seg(".bss$102edf981")
-char pcd_fill_102edf98[852];
+#pragma bss_seg(".bss$102edf791")
+char pcd_fill_102edf79[4];
 #pragma bss_seg()
 // 0x102ee2f4 +40
 #pragma bss_seg(".bss$102ee2f40")
@@ -1990,13 +531,7 @@ namespace lifted { char g_102ee2f4; }
 #pragma bss_seg(".bss$102ee2f41")
 char pcd_fill_102ee2f4[36];
 #pragma bss_seg()
-// 0x102ee4a4 +32
-#pragma bss_seg(".bss$102ee4a40")
-namespace lifted { char g_102ee4a4; }
-#pragma bss_seg(".bss$102ee4a41")
-char pcd_fill_102ee4a4[28];
-#pragma bss_seg()
-// 0x102ee4c4 +88; also ?g_102ee4c4@@3VCUnknown10039ac0@@A ?g_102ee4c4@lifted@@3DA
+// 0x102ee4c4 +84; also ?g_102ee4c4@@3VCUnknown10039ac0@@A ?g_102ee4c4@lifted@@3DA
 #pragma bss_seg(".bss$102ee4c40")
 char g_102ee4c4[4];
 #pragma bss_seg(".bss$102ee4c41")
@@ -2006,19 +541,7 @@ char pcd_fill_102ee4c4[84];
 #pragma bss_seg(".bss$102ee51c0")
 char g_102ee51c[4];
 #pragma bss_seg(".bss$102ee51c1")
-char pcd_fill_102ee51c[76];
-#pragma bss_seg()
-// 0x102ee56c +24
-#pragma bss_seg(".bss$102ee56c0")
-namespace lifted { char g_102ee56c; }
-#pragma bss_seg(".bss$102ee56c1")
-char pcd_fill_102ee56c[24];
-#pragma bss_seg()
-// 0x102ee620 +768
-#pragma bss_seg(".bss$102ee6200")
-namespace lifted { char g_102ee620; }
-#pragma bss_seg(".bss$102ee6201")
-char pcd_fill_102ee620[760];
+char pcd_fill_102ee51c[80];
 #pragma bss_seg()
 // 0x102ee920 +44
 #pragma bss_seg(".bss$102ee9200")
@@ -2026,41 +549,23 @@ namespace lifted { char g_102ee920; }
 #pragma bss_seg(".bss$102ee9201")
 char pcd_fill_102ee920[40];
 #pragma bss_seg()
-// 0x102ee94c +340
-#pragma bss_seg(".bss$102ee94c0")
-namespace lifted { char g_102ee94c; }
-#pragma bss_seg(".bss$102ee94c1")
-char pcd_fill_102ee94c[340];
-#pragma bss_seg()
 // 0x102eeabc +28
 #pragma bss_seg(".bss$102eeabc0")
 namespace lifted { char g_102eeabc; }
 #pragma bss_seg(".bss$102eeabc1")
-char pcd_fill_102eeabc[24];
-#pragma bss_seg()
-// 0x102eead8 +128
-#pragma bss_seg(".bss$102eead80")
-namespace lifted { char g_102eead8; }
-#pragma bss_seg(".bss$102eead81")
-char pcd_fill_102eead8[124];
+char pcd_fill_102eeabc[28];
 #pragma bss_seg()
 // 0x102eeb74 +16
 #pragma bss_seg(".bss$102eeb740")
 namespace lifted { char g_102eeb74; }
 #pragma bss_seg(".bss$102eeb741")
-char pcd_fill_102eeb74[16];
+char pcd_fill_102eeb74[12];
 #pragma bss_seg()
-// 0x102eeba0 +184
-#pragma bss_seg(".bss$102eeba00")
-namespace lifted { char g_102eeba0; }
-#pragma bss_seg(".bss$102eeba01")
-char pcd_fill_102eeba0[180];
-#pragma bss_seg()
-// 0x102eec5c +1032156
+// 0x102eec5c +68
 #pragma bss_seg(".bss$102eec5c0")
 ConVar *g_102eec5c;
 #pragma bss_seg(".bss$102eec5c1")
-char pcd_fill_102eec5c[1032152];
+char pcd_fill_102eec5c[64];
 #pragma bss_seg()
 // 0x103ead10 +320
 #pragma bss_seg(".bss$103ead100")
@@ -2068,41 +573,17 @@ int g_103ead10;
 #pragma bss_seg(".bss$103ead101")
 char pcd_fill_103ead10[312];
 #pragma bss_seg()
-// 0x103eae50 +32
-#pragma bss_seg(".bss$103eae500")
-namespace lifted { char g_103eae50; }
-#pragma bss_seg(".bss$103eae501")
-char pcd_fill_103eae50[28];
-#pragma bss_seg()
 // 0x103eae70 +44
 #pragma bss_seg(".bss$103eae700")
 namespace lifted { char g_103eae70; }
 #pragma bss_seg(".bss$103eae701")
 char pcd_fill_103eae70[40];
 #pragma bss_seg()
-// 0x103eaf54 +24
-#pragma bss_seg(".bss$103eaf540")
-namespace lifted { char g_103eaf54; }
-#pragma bss_seg(".bss$103eaf541")
-char pcd_fill_103eaf54[20];
-#pragma bss_seg()
 // 0x103eaf8c +40
 #pragma bss_seg(".bss$103eaf8c0")
 namespace lifted { char g_103eaf8c; }
 #pragma bss_seg(".bss$103eaf8c1")
 char pcd_fill_103eaf8c[40];
-#pragma bss_seg()
-// 0x103eb108 +24
-#pragma bss_seg(".bss$103eb1080")
-namespace lifted { char g_103eb108; }
-#pragma bss_seg(".bss$103eb1081")
-char pcd_fill_103eb108[20];
-#pragma bss_seg()
-// 0x103eb120 +24
-#pragma bss_seg(".bss$103eb1200")
-namespace lifted { char g_103eb120; }
-#pragma bss_seg(".bss$103eb1201")
-char pcd_fill_103eb120[20];
 #pragma bss_seg()
 // 0x103eb1f0 +12
 #pragma bss_seg(".bss$103eb1f00")
@@ -2134,13 +615,7 @@ namespace lifted { int g_103eb20c; }
 #pragma bss_seg(".bss$103eb2100")
 namespace lifted { int g_103eb210; }
 #pragma bss_seg(".bss$103eb2101")
-char pcd_fill_103eb210[328];
-#pragma bss_seg()
-// 0x103eb360 +28
-#pragma bss_seg(".bss$103eb3600")
-namespace lifted { char g_103eb360; }
-#pragma bss_seg(".bss$103eb3601")
-char pcd_fill_103eb360[24];
+char pcd_fill_103eb210[332];
 #pragma bss_seg()
 // 0x103eb37c +36
 #pragma bss_seg(".bss$103eb37c0")
@@ -2152,13 +627,7 @@ char pcd_fill_103eb37c[36];
 #pragma bss_seg(".bss$103eb3bc0")
 namespace lifted { char g_103eb3bc; }
 #pragma bss_seg(".bss$103eb3bc1")
-char pcd_fill_103eb3bc[40];
-#pragma bss_seg()
-// 0x103eb3e8 +288
-#pragma bss_seg(".bss$103eb3e80")
-namespace lifted { char g_103eb3e8; }
-#pragma bss_seg(".bss$103eb3e81")
-char pcd_fill_103eb3e8[284];
+char pcd_fill_103eb3bc[44];
 #pragma bss_seg()
 // 0x103eb524 +528
 #pragma bss_seg(".bss$103eb5240")
@@ -2166,19 +635,7 @@ namespace lifted { char g_103eb524; }
 #pragma bss_seg(".bss$103eb5241")
 char pcd_fill_103eb524[524];
 #pragma bss_seg()
-// 0x103eb74c +28
-#pragma bss_seg(".bss$103eb74c0")
-namespace lifted { char g_103eb74c; }
-#pragma bss_seg(".bss$103eb74c1")
-char pcd_fill_103eb74c[24];
-#pragma bss_seg()
-// 0x103eb768 +440
-#pragma bss_seg(".bss$103eb7680")
-namespace lifted { char g_103eb768; }
-#pragma bss_seg(".bss$103eb7681")
-char pcd_fill_103eb768[436];
-#pragma bss_seg()
-// 0x103eb93c +64
+// 0x103eb93c +60
 #pragma bss_seg(".bss$103eb93c0")
 namespace lifted { char g_103eb93c; }
 #pragma bss_seg(".bss$103eb93c1")
@@ -2188,13 +645,7 @@ char pcd_fill_103eb93c[60];
 #pragma bss_seg(".bss$103eb97c0")
 namespace lifted { char g_103eb97c; }
 #pragma bss_seg(".bss$103eb97c1")
-char pcd_fill_103eb97c[200];
-#pragma bss_seg()
-// 0x103eba60 +1020
-#pragma bss_seg(".bss$103eba600")
-namespace lifted { char g_103eba60; }
-#pragma bss_seg(".bss$103eba601")
-char pcd_fill_103eba60[1012];
+char pcd_fill_103eb97c[204];
 #pragma bss_seg()
 // 0x103ebe5c +612
 #pragma bss_seg(".bss$103ebe5c0")
@@ -2206,39 +657,15 @@ char pcd_fill_103ebe5c[612];
 #pragma bss_seg(".bss$103ec0dc0")
 namespace lifted { char g_103ec0dc; }
 #pragma bss_seg(".bss$103ec0dc1")
-char pcd_fill_103ec0dc[352];
-#pragma bss_seg()
-// 0x103ec240 +28
-#pragma bss_seg(".bss$103ec2400")
-namespace lifted { char g_103ec240; }
-#pragma bss_seg(".bss$103ec2401")
-char pcd_fill_103ec240[24];
+char pcd_fill_103ec0dc[356];
 #pragma bss_seg()
 // 0x103ec25c +28
 #pragma bss_seg(".bss$103ec25c0")
 namespace lifted { char g_103ec25c; }
 #pragma bss_seg(".bss$103ec25c1")
-char pcd_fill_103ec25c[24];
+char pcd_fill_103ec25c[28];
 #pragma bss_seg()
-// 0x103ec290 +28
-#pragma bss_seg(".bss$103ec2900")
-namespace lifted { char g_103ec290; }
-#pragma bss_seg(".bss$103ec2901")
-char pcd_fill_103ec290[24];
-#pragma bss_seg()
-// 0x103ec2c4 +288
-#pragma bss_seg(".bss$103ec2c40")
-namespace lifted { char g_103ec2c4; }
-#pragma bss_seg(".bss$103ec2c41")
-char pcd_fill_103ec2c4[288];
-#pragma bss_seg()
-// 0x103ec400 +28
-#pragma bss_seg(".bss$103ec4000")
-namespace lifted { char g_103ec400; }
-#pragma bss_seg(".bss$103ec4001")
-char pcd_fill_103ec400[24];
-#pragma bss_seg()
-// 0x103ec41c +48
+// 0x103ec41c +44
 #pragma bss_seg(".bss$103ec41c0")
 namespace lifted { char g_103ec41c; }
 #pragma bss_seg(".bss$103ec41c1")
@@ -2250,39 +677,11 @@ namespace lifted { char g_103ec44c; }
 #pragma bss_seg(".bss$103ec44c1")
 char pcd_fill_103ec44c[52];
 #pragma bss_seg()
-// 0x103ec604 +32
-#pragma bss_seg(".bss$103ec6040")
-namespace lifted { char g_103ec604; }
-#pragma bss_seg(".bss$103ec6041")
-char pcd_fill_103ec604[28];
-#pragma bss_seg()
-// 0x103ec624 +24
-#pragma bss_seg(".bss$103ec6240")
-namespace lifted { char g_103ec624; }
-#pragma bss_seg(".bss$103ec6241")
-char pcd_fill_103ec624[20];
-#pragma bss_seg()
 // 0x103ec72c +40
 #pragma bss_seg(".bss$103ec72c0")
 namespace lifted { char g_103ec72c; }
 #pragma bss_seg(".bss$103ec72c1")
-char pcd_fill_103ec72c[36];
-#pragma bss_seg()
-// 0x103ec754 +600
-#pragma bss_seg(".bss$103ec7540")
-namespace lifted { char g_103ec754; }
-#pragma bss_seg(".bss$103ec7541")
-char pcd_fill_103ec754[600];
-#pragma bss_seg()
-// 0x103ec9c8 +100
-#pragma bss_seg(".bss$103ec9c80")
-namespace lifted { char g_103ec9c8; }
-#pragma bss_seg(".bss$103ec9c81")
-char pcd_fill_103ec9c8[92];
-#pragma bss_seg()
-// 0x103eca2c +4
-#pragma bss_seg(".bss$103eca2c0")
-namespace lifted { char g_103eca2c; }
+char pcd_fill_103ec72c[40];
 #pragma bss_seg()
 // 0x103eca30 +508; also ?g_103eca30@@3UHandleList@@A
 #pragma bss_seg(".bss$103eca300")
@@ -2403,24 +802,12 @@ char pcd_fill_103ee160[2316];
 // 0x103eea74 +4; also ?g_103eea74@lifted@@3HA
 #pragma bss_seg(".bss$103eea740")
 CHudInfoBar *g_103eea74;
-#pragma bss_seg(".bss$103eea741")
-char pcd_fill_103eea74[4];
-#pragma bss_seg()
-// 0x103eec94 +4
-#pragma bss_seg(".bss$103eec940")
-namespace lifted { char g_103eec94; }
 #pragma bss_seg()
 // 0x103eec98 +8
 #pragma bss_seg(".bss$103eec980")
 namespace lifted { int g_103eec98; }
 #pragma bss_seg(".bss$103eec981")
-char pcd_fill_103eec98[4];
-#pragma bss_seg()
-// 0x103eeca0 +24
-#pragma bss_seg(".bss$103eeca00")
-namespace lifted { char g_103eeca0; }
-#pragma bss_seg(".bss$103eeca01")
-char pcd_fill_103eeca0[24];
+char pcd_fill_103eec98[8];
 #pragma bss_seg()
 // 0x103eeddc +4
 #pragma bss_seg(".bss$103eeddc0")
@@ -2626,19 +1013,13 @@ char pcd_fill_103eefec[4];
 #pragma bss_seg(".bss$103eeff40")
 GView *g_103eeff4;
 #pragma bss_seg(".bss$103eeff41")
-char pcd_fill_103eeff4[60];
-#pragma bss_seg()
-// 0x103ef034 +4
-#pragma bss_seg(".bss$103ef0340")
-unsigned char *g_103ef034;
+char pcd_fill_103eeff4[64];
 #pragma bss_seg()
 // 0x103ef048 +64
 #pragma bss_seg(".bss$103ef0480")
 char g_103ef048[64];
-#pragma bss_seg()
-// 0x103ef088 +4
-#pragma bss_seg(".bss$103ef0880")
-namespace lifted { char g_103ef088; }
+#pragma bss_seg(".bss$103ef0481")
+char pcd_fill_103ef048[4];
 #pragma bss_seg()
 // 0x103ef0b4 +4; also ?g_103ef0b4@@3HA ?g_103ef0b4@@3PAUObj@@A ?g_103ef0b4@@3PAUSchemeView@@A ?g_103ef0b4@@3PAVCVMainMenu@@A ?g_103ef0b4@lifted@@3HA
 #pragma bss_seg(".bss$103ef0b40")
@@ -2657,10 +1038,6 @@ int g_103ef0bc;
 int g_103ef0c0;
 #pragma bss_seg(".bss$103ef0c01")
 char pcd_fill_103ef0c0[4];
-#pragma bss_seg()
-// 0x103ef0c8 +8; also ?g_103ef0c8@@3HA ?g_103ef0c8@@3UActPool@@A ?g_103ef0c8@@3UActivityStringPool@@A ?g_103ef0c8@@3UCActivityTable@@A ?g_103ef0c8@@3UCTreeHolder1024a120@@A ?g_103ef0c8@@3UCUnknown10249fc0@@A ?g_103ef0c8@@3VCUnknown10249fc0@@A
-#pragma bss_seg(".bss$103ef0c80")
-char g_103ef0c8[8];
 #pragma bss_seg()
 // 0x103ef0d0 +557056
 #pragma bss_seg(".bss$103ef0d00")
@@ -2694,43 +1071,13 @@ int g_10477168;
 #pragma bss_seg(".bss$104772ac0")
 GameRulesView *g_104772ac;
 #pragma bss_seg(".bss$104772ac1")
-char pcd_fill_104772ac[68];
-#pragma bss_seg()
-// 0x1047733c +28
-#pragma bss_seg(".bss$1047733c0")
-namespace lifted { char g_1047733c; }
-#pragma bss_seg(".bss$1047733c1")
-char pcd_fill_1047733c[24];
+char pcd_fill_104772ac[64];
 #pragma bss_seg()
 // 0x10477358 +61596; also ?g_10477358@@3UCWeaponCopy@@A
 #pragma bss_seg(".bss$104773580")
 char g_10477358[61596];
 #pragma bss_seg(".bss$104773581")
 char pcd_fill_10477358[4];
-#pragma bss_seg()
-// 0x104865a0 +24
-#pragma bss_seg(".bss$104865a00")
-namespace lifted { char g_104865a0; }
-#pragma bss_seg(".bss$104865a01")
-char pcd_fill_104865a0[20];
-#pragma bss_seg()
-// 0x104867c8 +660
-#pragma bss_seg(".bss$104867c80")
-namespace lifted { char g_104867c8; }
-#pragma bss_seg(".bss$104867c81")
-char pcd_fill_104867c8[656];
-#pragma bss_seg()
-// 0x10486a78 +1548
-#pragma bss_seg(".bss$10486a780")
-namespace lifted { char g_10486a78; }
-#pragma bss_seg(".bss$10486a781")
-char pcd_fill_10486a78[1540];
-#pragma bss_seg()
-// 0x10487084 +28
-#pragma bss_seg(".bss$104870840")
-namespace lifted { char g_10487084; }
-#pragma bss_seg(".bss$104870841")
-char pcd_fill_10487084[24];
 #pragma bss_seg()
 // 0x10487130 +128
 #pragma bss_seg(".bss$104871300")
@@ -2786,18 +1133,6 @@ char g_10498e7c;
 #pragma bss_seg(".bss$10498e7c1")
 char pcd_fill_10498e7c[4];
 #pragma bss_seg()
-// 0x10498e9c +240
-#pragma bss_seg(".bss$10498e9c0")
-namespace lifted { char g_10498e9c; }
-#pragma bss_seg(".bss$10498e9c1")
-char pcd_fill_10498e9c[236];
-#pragma bss_seg()
-// 0x10498fa4 +2212
-#pragma bss_seg(".bss$10498fa40")
-namespace lifted { char g_10498fa4; }
-#pragma bss_seg(".bss$10498fa41")
-char pcd_fill_10498fa4[2212];
-#pragma bss_seg()
 // 0x1049bee4 +68
 #pragma bss_seg(".bss$1049bee40")
 GlobalsX *g_1049bee4;
@@ -2814,11 +1149,7 @@ char pcd_fill_1049bfd8[104];
 #pragma bss_seg(".bss$1049c0480")
 float g_1049c048[256];
 #pragma bss_seg(".bss$1049c0481")
-char pcd_fill_1049c048[4];
-#pragma bss_seg()
-// 0x1049c48c +1; also ?g_1049c48c@@3FA ?g_1049c48c@lifted@@3DA
-#pragma bss_seg(".bss$1049c48c0")
-char g_1049c48c;
+char pcd_fill_1049c048[5];
 #pragma bss_seg()
 // 0x1049c48d +3; also ?g_1049c48d@lifted@@3DA
 #pragma bss_seg(".bss$1049c48d0")
@@ -2836,23 +1167,11 @@ int g_1049c4d4;
 #pragma bss_seg(".bss$1049c4d41")
 char pcd_fill_1049c4d4[12];
 #pragma bss_seg()
-// 0x1049c4fc +2160
-#pragma bss_seg(".bss$1049c4fc0")
-namespace lifted { char g_1049c4fc; }
-#pragma bss_seg(".bss$1049c4fc1")
-char pcd_fill_1049c4fc[2156];
-#pragma bss_seg()
 // 0x1049d5ac +68
 #pragma bss_seg(".bss$1049d5ac0")
 ConVarView *g_1049d5ac;
 #pragma bss_seg(".bss$1049d5ac1")
 char pcd_fill_1049d5ac[68];
-#pragma bss_seg()
-// 0x1049d79c +28
-#pragma bss_seg(".bss$1049d79c0")
-namespace lifted { char g_1049d79c; }
-#pragma bss_seg(".bss$1049d79c1")
-char pcd_fill_1049d79c[28];
 #pragma bss_seg()
 // 0x1049d8ec +4
 #pragma bss_seg(".bss$1049d8ec0")
@@ -2892,13 +1211,7 @@ char pcd_fill_1049d984[12];
 #pragma bss_seg(".bss$1049d9940")
 CUnkIface *g_1049d994;
 #pragma bss_seg(".bss$1049d9941")
-char pcd_fill_1049d994[64];
-#pragma bss_seg()
-// 0x1049d9d8 +188
-#pragma bss_seg(".bss$1049d9d80")
-namespace lifted { char g_1049d9d8; }
-#pragma bss_seg(".bss$1049d9d81")
-char pcd_fill_1049d9d8[180];
+char pcd_fill_1049d994[68];
 #pragma bss_seg()
 // 0x1049e33c +28; also ?g_1049e33c@@3DA ?g_1049e33c@@3UPredList1049e33c@@A ?g_1049e33c@@3VCPredictableList@@A
 #pragma bss_seg(".bss$1049e33c0")
@@ -2913,12 +1226,6 @@ namespace lifted { int g_1049e358; }
 namespace lifted { char g_1049e35c; }
 #pragma bss_seg(".bss$1049e35c1")
 char pcd_fill_1049e35c[40];
-#pragma bss_seg()
-// 0x1049e388 +24
-#pragma bss_seg(".bss$1049e3880")
-namespace lifted { char g_1049e388; }
-#pragma bss_seg(".bss$1049e3881")
-char pcd_fill_1049e388[20];
 #pragma bss_seg()
 // 0x1049e3f0 +264
 #pragma bss_seg(".bss$1049e3f00")
@@ -2948,13 +1255,7 @@ char pcd_fill_1049fb50[4];
 #pragma bss_seg(".bss$1049fd6c0")
 ConVar *g_1049fd6c;
 #pragma bss_seg(".bss$1049fd6c1")
-char pcd_fill_1049fd6c[60];
-#pragma bss_seg()
-// 0x1049fdac +28
-#pragma bss_seg(".bss$1049fdac0")
-namespace lifted { char g_1049fdac; }
-#pragma bss_seg(".bss$1049fdac1")
-char pcd_fill_1049fdac[24];
+char pcd_fill_1049fd6c[64];
 #pragma bss_seg()
 // 0x1049fdc8 +64
 #pragma bss_seg(".bss$1049fdc80")
@@ -3030,43 +1331,13 @@ char pcd_fill_104a0d70[8];
 #pragma bss_seg(".bss$104a0d7c0")
 int g_104a0d7c;
 #pragma bss_seg(".bss$104a0d7c1")
-char pcd_fill_104a0d7c[72];
-#pragma bss_seg()
-// 0x104a0fd0 +784
-#pragma bss_seg(".bss$104a0fd00")
-namespace lifted { char g_104a0fd0; }
-#pragma bss_seg(".bss$104a0fd01")
-char pcd_fill_104a0fd0[776];
-#pragma bss_seg()
-// 0x104a1508 +24
-#pragma bss_seg(".bss$104a15080")
-namespace lifted { char g_104a1508; }
-#pragma bss_seg(".bss$104a15081")
-char pcd_fill_104a1508[20];
-#pragma bss_seg()
-// 0x104a1520 +24
-#pragma bss_seg(".bss$104a15200")
-namespace lifted { char g_104a1520; }
-#pragma bss_seg(".bss$104a15201")
-char pcd_fill_104a1520[24];
+char pcd_fill_104a0d7c[76];
 #pragma bss_seg()
 // 0x104a1754 +64
 #pragma bss_seg(".bss$104a17540")
 V104a1754 *g_104a1754;
 #pragma bss_seg(".bss$104a17541")
 char pcd_fill_104a1754[64];
-#pragma bss_seg()
-// 0x104a1c00 +28
-#pragma bss_seg(".bss$104a1c000")
-namespace lifted { char g_104a1c00; }
-#pragma bss_seg(".bss$104a1c001")
-char pcd_fill_104a1c00[24];
-#pragma bss_seg()
-// 0x104a1c1c +236
-#pragma bss_seg(".bss$104a1c1c0")
-namespace lifted { char g_104a1c1c; }
-#pragma bss_seg(".bss$104a1c1c1")
-char pcd_fill_104a1c1c[232];
 #pragma bss_seg()
 // 0x104a1d08 +8
 #pragma bss_seg(".bss$104a1d080")
@@ -3082,49 +1353,13 @@ C_BaseEntity *g_104a1d10[128];
 #pragma bss_seg(".bss$104a1f100")
 EnvPV *g_104a1f10;
 #pragma bss_seg(".bss$104a1f101")
-char pcd_fill_104a1f10[8];
-#pragma bss_seg()
-// 0x104a1f4c +556
-#pragma bss_seg(".bss$104a1f4c0")
-namespace lifted { char g_104a1f4c; }
-#pragma bss_seg(".bss$104a1f4c1")
-char pcd_fill_104a1f4c[552];
-#pragma bss_seg()
-// 0x104a2178 +24
-#pragma bss_seg(".bss$104a21780")
-namespace lifted { char g_104a2178; }
-#pragma bss_seg(".bss$104a21781")
-char pcd_fill_104a2178[20];
-#pragma bss_seg()
-// 0x104a2190 +340
-#pragma bss_seg(".bss$104a21900")
-namespace lifted { char g_104a2190; }
-#pragma bss_seg(".bss$104a21901")
-char pcd_fill_104a2190[336];
-#pragma bss_seg()
-// 0x104a2318 +552
-#pragma bss_seg(".bss$104a23180")
-namespace lifted { char g_104a2318; }
-#pragma bss_seg(".bss$104a23181")
-char pcd_fill_104a2318[544];
+char pcd_fill_104a1f10[4];
 #pragma bss_seg()
 // 0x104a2670 +48
 #pragma bss_seg(".bss$104a26700")
 namespace lifted { char g_104a2670; }
 #pragma bss_seg(".bss$104a26701")
-char pcd_fill_104a2670[44];
-#pragma bss_seg()
-// 0x104a26a0 +28
-#pragma bss_seg(".bss$104a26a00")
-namespace lifted { char g_104a26a0; }
-#pragma bss_seg(".bss$104a26a01")
-char pcd_fill_104a26a0[24];
-#pragma bss_seg()
-// 0x104a26d4 +860
-#pragma bss_seg(".bss$104a26d40")
-namespace lifted { char g_104a26d4; }
-#pragma bss_seg(".bss$104a26d41")
-char pcd_fill_104a26d4[860];
+char pcd_fill_104a2670[48];
 #pragma bss_seg()
 // 0x104a2a34 +228
 #pragma bss_seg(".bss$104a2a340")
@@ -3136,67 +1371,13 @@ char pcd_fill_104a2a34[228];
 #pragma bss_seg(".bss$104a2b1c0")
 ConVar *g_104a2b1c;
 #pragma bss_seg(".bss$104a2b1c1")
-char pcd_fill_104a2b1c[60];
-#pragma bss_seg()
-// 0x104a2b5c +28
-#pragma bss_seg(".bss$104a2b5c0")
-namespace lifted { char g_104a2b5c; }
-#pragma bss_seg(".bss$104a2b5c1")
-char pcd_fill_104a2b5c[28];
-#pragma bss_seg()
-// 0x104a2c34 +24
-#pragma bss_seg(".bss$104a2c340")
-namespace lifted { char g_104a2c34; }
-#pragma bss_seg(".bss$104a2c341")
-char pcd_fill_104a2c34[20];
-#pragma bss_seg()
-// 0x104a2dd4 +28
-#pragma bss_seg(".bss$104a2dd40")
-namespace lifted { char g_104a2dd4; }
-#pragma bss_seg(".bss$104a2dd41")
-char pcd_fill_104a2dd4[28];
-#pragma bss_seg()
-// 0x104a302c +28
-#pragma bss_seg(".bss$104a302c0")
-namespace lifted { char g_104a302c; }
-#pragma bss_seg(".bss$104a302c1")
-char pcd_fill_104a302c[28];
-#pragma bss_seg()
-// 0x104a3064 +392
-#pragma bss_seg(".bss$104a30640")
-namespace lifted { char g_104a3064; }
-#pragma bss_seg(".bss$104a30641")
-char pcd_fill_104a3064[388];
-#pragma bss_seg()
-// 0x104a31ec +24
-#pragma bss_seg(".bss$104a31ec0")
-namespace lifted { char g_104a31ec; }
-#pragma bss_seg(".bss$104a31ec1")
-char pcd_fill_104a31ec[20];
-#pragma bss_seg()
-// 0x104a38dc +28
-#pragma bss_seg(".bss$104a38dc0")
-namespace lifted { char g_104a38dc; }
-#pragma bss_seg(".bss$104a38dc1")
-char pcd_fill_104a38dc[24];
+char pcd_fill_104a2b1c[64];
 #pragma bss_seg()
 // 0x104a38f8 +12; also ?g_104a38f8@lifted@@3HA
 #pragma bss_seg(".bss$104a38f80")
 C_PlayerResource *g_104a38f8;
 #pragma bss_seg(".bss$104a38f81")
 char pcd_fill_104a38f8[8];
-#pragma bss_seg()
-// 0x104a3904 +132
-#pragma bss_seg(".bss$104a39040")
-namespace lifted { char g_104a3904; }
-#pragma bss_seg(".bss$104a39041")
-char pcd_fill_104a3904[128];
-#pragma bss_seg()
-// 0x104a3a08 +24
-#pragma bss_seg(".bss$104a3a080")
-namespace lifted { char g_104a3a08; }
-#pragma bss_seg(".bss$104a3a081")
-char pcd_fill_104a3a08[24];
 #pragma bss_seg()
 // 0x104a3a3c +8; also ?g_104a3a3c@@3VC_TempEntsSystem@@A
 #pragma bss_seg(".bss$104a3a3c0")
@@ -3216,19 +1397,13 @@ char pcd_fill_104a3a4c[12];
 #pragma bss_seg(".bss$104a3a5c0")
 CV_104a3a5c *g_104a3a5c;
 #pragma bss_seg(".bss$104a3a5c1")
-char pcd_fill_104a3a5c[64];
-#pragma bss_seg()
-// 0x104a3aa0 +4; also ?g_104a3aa0@@3VCCycleCount@@A ?g_104a3aa0@lifted@@3HA
-#pragma bss_seg(".bss$104a3aa00")
-char g_104a3aa0[4];
+char pcd_fill_104a3a5c[68];
 #pragma bss_seg()
 // 0x104a3aa4 +4
 #pragma bss_seg(".bss$104a3aa40")
 namespace lifted { int g_104a3aa4; }
-#pragma bss_seg()
-// 0x104a3b38 +4; also ?g_104a3b38@@3UCCycleCountL@@A ?g_104a3b38@lifted@@3HA
-#pragma bss_seg(".bss$104a3b380")
-char g_104a3b38[4];
+#pragma bss_seg(".bss$104a3aa41")
+char pcd_fill_104a3aa4[4];
 #pragma bss_seg()
 // 0x104a3b3c +12
 #pragma bss_seg(".bss$104a3b3c0")
@@ -3239,22 +1414,14 @@ char pcd_fill_104a3b3c[8];
 // 0x104a3b90 +256; also ?g_104a3b90@@3PAY07MA
 #pragma bss_seg(".bss$104a3b900")
 char g_104a3b90[256];
-#pragma bss_seg()
-// 0x104a3c90 +4; also ?g_104a3c90@@3UCCycleCountV@@A ?g_104a3c90@lifted@@3HA
-#pragma bss_seg(".bss$104a3c900")
-char g_104a3c90[4];
+#pragma bss_seg(".bss$104a3b901")
+char pcd_fill_104a3b90[4];
 #pragma bss_seg()
 // 0x104a3c94 +4
 #pragma bss_seg(".bss$104a3c940")
 namespace lifted { int g_104a3c94; }
 #pragma bss_seg(".bss$104a3c941")
 char pcd_fill_104a3c94[4];
-#pragma bss_seg()
-// 0x104a3d24 +24
-#pragma bss_seg(".bss$104a3d240")
-namespace lifted { char g_104a3d24; }
-#pragma bss_seg(".bss$104a3d241")
-char pcd_fill_104a3d24[20];
 #pragma bss_seg()
 // 0x104a3d54 +12; also ?g_104a3d54@lifted@@3HA
 #pragma bss_seg(".bss$104a3d540")
@@ -3282,23 +1449,11 @@ char pcd_fill_104a417c[108];
 #pragma bss_seg(".bss$104a42ec0")
 ConVar *g_104a42ec;
 #pragma bss_seg(".bss$104a42ec1")
-char pcd_fill_104a42ec[68];
-#pragma bss_seg()
-// 0x104a444c +4
-#pragma bss_seg(".bss$104a444c0")
-char *g_104a444c;
+char pcd_fill_104a42ec[64];
 #pragma bss_seg()
 // 0x104a4498 +1024
 #pragma bss_seg(".bss$104a44980")
 char *g_104a4498[256];
-#pragma bss_seg(".bss$104a44981")
-char pcd_fill_104a4498[4];
-#pragma bss_seg()
-// 0x104a48dc +28
-#pragma bss_seg(".bss$104a48dc0")
-namespace lifted { char g_104a48dc; }
-#pragma bss_seg(".bss$104a48dc1")
-char pcd_fill_104a48dc[24];
 #pragma bss_seg()
 // 0x104a4a90 +512
 #pragma bss_seg(".bss$104a4a900")
@@ -3326,37 +1481,13 @@ char pcd_fill_104a4ce4[64];
 #pragma bss_seg(".bss$104a4d700")
 int g_104a4d70;
 #pragma bss_seg(".bss$104a4d701")
-char pcd_fill_104a4d70[4];
-#pragma bss_seg()
-// 0x104a4d78 +392
-#pragma bss_seg(".bss$104a4d780")
-namespace lifted { char g_104a4d78; }
-#pragma bss_seg(".bss$104a4d781")
-char pcd_fill_104a4d78[388];
-#pragma bss_seg()
-// 0x104a4fb4 +44
-#pragma bss_seg(".bss$104a4fb40")
-namespace lifted { char g_104a4fb4; }
-#pragma bss_seg(".bss$104a4fb41")
-char pcd_fill_104a4fb4[40];
-#pragma bss_seg()
-// 0x104a4fe0 +28
-#pragma bss_seg(".bss$104a4fe00")
-namespace lifted { char g_104a4fe0; }
-#pragma bss_seg(".bss$104a4fe01")
-char pcd_fill_104a4fe0[24];
+char pcd_fill_104a4d70[8];
 #pragma bss_seg()
 // 0x104a5214 +64
 #pragma bss_seg(".bss$104a52140")
 EngineView *g_104a5214;
 #pragma bss_seg(".bss$104a52141")
 char pcd_fill_104a5214[64];
-#pragma bss_seg()
-// 0x104a5438 +24
-#pragma bss_seg(".bss$104a54380")
-namespace lifted { char g_104a5438; }
-#pragma bss_seg(".bss$104a54381")
-char pcd_fill_104a5438[20];
 #pragma bss_seg()
 // 0x104a5450 +8
 #pragma bss_seg(".bss$104a54500")
@@ -3379,12 +1510,6 @@ char pcd_fill_104a5472[4];
 short g_104a5474;
 #pragma bss_seg(".bss$104a54741")
 char pcd_fill_104a5474[572];
-#pragma bss_seg()
-// 0x104a56b4 +24
-#pragma bss_seg(".bss$104a56b40")
-namespace lifted { char g_104a56b4; }
-#pragma bss_seg(".bss$104a56b41")
-char pcd_fill_104a56b4[20];
 #pragma bss_seg()
 // 0x104a56cc +12; also ?g_104a56cc@@3PAUE_100ca9c0@@A ?g_104a56cc@@3VCUtlLinkedList12@@A
 #pragma bss_seg(".bss$104a56cc0")
@@ -3449,10 +1574,8 @@ char pcd_fill_104a573c[28];
 // 0x104a579c +4; also ?g_104a579c@@3_NA ?g_104a579c@lifted@@3DA
 #pragma bss_seg(".bss$104a579c0")
 char g_104a579c;
-#pragma bss_seg()
-// 0x104a57a0 +4
-#pragma bss_seg(".bss$104a57a00")
-char *g_104a57a0;
+#pragma bss_seg(".bss$104a579c1")
+char pcd_fill_104a579c[4];
 #pragma bss_seg()
 // 0x104a57a4 +48; also ?g_104a57a4@@3VCGaussianRandomStream@@A
 #pragma bss_seg(".bss$104a57a40")
@@ -3578,17 +1701,11 @@ char pcd_fill_104a5848[4080];
 #pragma bss_seg(".bss$104a68400")
 char g_104a6840[1248];
 #pragma bss_seg()
-// 0x104a6d20 +8
+// 0x104a6d20 +8; also ?g_104a6d20@lifted@@3HA
 #pragma bss_seg(".bss$104a6d200")
-namespace lifted { int g_104a6d20; }
+ClientClassReg *g_104a6d20;
 #pragma bss_seg(".bss$104a6d201")
-char pcd_fill_104a6d20[4];
-#pragma bss_seg()
-// 0x104a6d28 +112; also ?g_104a6d28@@3UCClientThinkList_100d0140@@A ?g_104a6d28@lifted@@3DA
-#pragma bss_seg(".bss$104a6d280")
-char g_104a6d28[112];
-#pragma bss_seg(".bss$104a6d281")
-char pcd_fill_104a6d28[4];
+char pcd_fill_104a6d20[8];
 #pragma bss_seg()
 // 0x104bede4 +65580
 #pragma bss_seg(".bss$104bede40")
@@ -3666,11 +1783,11 @@ char pcd_fill_104cf0d8[212];
 #pragma bss_seg(".bss$104cf1b40")
 int g_104cf1b4;
 #pragma bss_seg()
-// 0x104cf1b8 +536
+// 0x104cf1b8 +8
 #pragma bss_seg(".bss$104cf1b80")
 bool g_104cf1b8;
 #pragma bss_seg(".bss$104cf1b81")
-char pcd_fill_104cf1b8[528];
+char pcd_fill_104cf1b8[4];
 #pragma bss_seg()
 // 0x104cf3d0 +4
 #pragma bss_seg(".bss$104cf3d00")
@@ -3692,12 +1809,6 @@ ConVar *g_104cf3e4;
 #pragma bss_seg(".bss$104cf3e41")
 char pcd_fill_104cf3e4[136];
 #pragma bss_seg()
-// 0x104cf470 +56
-#pragma bss_seg(".bss$104cf4700")
-namespace lifted { char g_104cf470; }
-#pragma bss_seg(".bss$104cf4701")
-char pcd_fill_104cf470[52];
-#pragma bss_seg()
 // 0x104cf4a8 +108
 #pragma bss_seg(".bss$104cf4a80")
 DetailPropLightstyle_100e0300 *g_104cf4a8;
@@ -3707,14 +1818,6 @@ char pcd_fill_104cf4a8[100];
 // 0x104cf514 +4
 #pragma bss_seg(".bss$104cf5140")
 int g_104cf514;
-#pragma bss_seg(".bss$104cf5141")
-char pcd_fill_104cf514[4];
-#pragma bss_seg()
-// 0x104cf524 +20
-#pragma bss_seg(".bss$104cf5240")
-namespace lifted { char g_104cf524; }
-#pragma bss_seg(".bss$104cf5241")
-char pcd_fill_104cf524[16];
 #pragma bss_seg()
 // 0x104cf548 +4; also ?g_104cf548@lifted@@3HA
 #pragma bss_seg(".bss$104cf5480")
@@ -3740,11 +1843,11 @@ char pcd_fill_104cf650[248];
 #pragma bss_seg(".bss$104cf7500")
 char g_104cf750;
 #pragma bss_seg()
-// 0x104cf751 +11
+// 0x104cf751 +7
 #pragma bss_seg(".bss$104cf7510")
 char g_104cf751;
 #pragma bss_seg(".bss$104cf7511")
-char pcd_fill_104cf751[12];
+char pcd_fill_104cf751[4];
 #pragma bss_seg()
 // 0x104cf75c +36
 #pragma bss_seg(".bss$104cf75c0")
@@ -3818,21 +1921,17 @@ float g_104cfddc;
 #pragma bss_seg(".bss$104cfddc1")
 char pcd_fill_104cfddc[4];
 #pragma bss_seg()
-// 0x104cfde4 +12
+// 0x104cfde4 +4
 #pragma bss_seg(".bss$104cfde40")
 float g_104cfde4;
 #pragma bss_seg(".bss$104cfde41")
-char pcd_fill_104cfde4[12];
+char pcd_fill_104cfde4[4];
 #pragma bss_seg()
 // 0x104cfdf4 +68
 #pragma bss_seg(".bss$104cfdf40")
 IUnkG4cfdf4 *g_104cfdf4;
 #pragma bss_seg(".bss$104cfdf41")
-char pcd_fill_104cfdf4[64];
-#pragma bss_seg()
-// 0x104cfe38 +4; also ?gHUD@@3VCHud@@A ?g_104cfe38@@3DA ?g_104cfe38@@3UCHud@@A ?g_104cfe38@@3UCHud_10177370@@A ?g_104cfe38@@3UCHud_10180950@@A ?g_104cfe38@@3UCUnk102036e0Table@@A ?g_104cfe38@@3UCUnkInputObj@@A ?g_104cfe38@@3UCUnknown100f10c0@@A ?g_104cfe38@@3UXHud@@A ?g_104cfe38@@3VCHud@@A ?g_104cfe38@lifted@@3DA
-#pragma bss_seg(".bss$104cfe380")
-char g_104cfe38[4];
+char pcd_fill_104cfdf4[68];
 #pragma bss_seg()
 // 0x104cfe3c +20; also ?g_104cfe3c@@3HA ?g_104cfe3c@lifted@@3HA
 #pragma bss_seg(".bss$104cfe3c0")
@@ -3890,9 +1989,11 @@ ConVar *g_104cff04;
 #pragma bss_seg(".bss$104cff041")
 char pcd_fill_104cff04[64];
 #pragma bss_seg()
-// 0x104cff48 +4108
+// 0x104cff48 +4096
 #pragma bss_seg(".bss$104cff480")
-char g_104cff48[4108];
+char g_104cff48[4096];
+#pragma bss_seg(".bss$104cff481")
+char pcd_fill_104cff48[4];
 #pragma bss_seg()
 // 0x104d0f54 +4; also ?g_104d0f54@lifted@@3HA
 #pragma bss_seg(".bss$104d0f540")
@@ -3910,11 +2011,11 @@ char g_104d0f60[16];
 #pragma bss_seg(".bss$104d0f601")
 char pcd_fill_104d0f60[4];
 #pragma bss_seg()
-// 0x104d0fbc +124
+// 0x104d0fbc +64
 #pragma bss_seg(".bss$104d0fbc0")
 G_104d0fbc *g_104d0fbc;
 #pragma bss_seg(".bss$104d0fbc1")
-char pcd_fill_104d0fbc[120];
+char pcd_fill_104d0fbc[64];
 #pragma bss_seg()
 // 0x104d1038 +12; also ?g_104d1038@@3PAPAUAutoSys@@A ?g_104d1038@@3PAPAXA ?g_104d1038@@3UIntVec@@A ?g_104d1038@@3UVec_100f4240@@A ?g_104d1038@@3V?$CUtlVector@PAXV?$CUtlMemory@PAX@@@@A
 #pragma bss_seg(".bss$104d10380")
@@ -4522,11 +2623,9 @@ int g_104df700;
 #pragma bss_seg(".bss$104df7001")
 char pcd_fill_104df700[12];
 #pragma bss_seg()
-// 0x104df710 +48; also ?g_104df710@@3P6AXPBDH@ZA ?g_104df710@lifted@@3HA
+// 0x104df710 +4; also ?g_104df710@@3P6AXPBDH@ZA ?g_104df710@lifted@@3HA
 #pragma bss_seg(".bss$104df7100")
-char g_104df710[48];
-#pragma bss_seg(".bss$104df7101")
-char pcd_fill_104df710[4];
+char g_104df710[4];
 #pragma bss_seg()
 // 0x104df784 +4; also ?g_104df784@@3HA ?g_104df784@@3PAUCFallSoundSys@@A ?g_104df784@@3PAUCPhysSys@@A ?g_104df784@@3PAUCPhysSysView@@A ?g_104df784@@3PAUCTouchNotifier@@A ?g_104df784@@3PAUIMoveHelperC@@A ?g_104df784@@3PAUIMoveHelper_100e70b0@@A ?g_104df784@@3PAUIMoveHelper_100edd80@@A ?g_104df784@@3PAUSMoveHelper_100ebf70@@A ?g_104df784@@3PAUSSound@@A ?g_104df784@@3PAVISoundSystem@@A ?g_104df784@@3PAXA ?g_104df784@lifted@@3HA
 #pragma bss_seg(".bss$104df7840")
@@ -4588,22 +2687,6 @@ ConVar *g_104dfdbc;
 #pragma bss_seg(".bss$104dfdbc1")
 char pcd_fill_104dfdbc[64];
 #pragma bss_seg()
-// 0x104dfe48 +208
-#pragma bss_seg(".bss$104dfe480")
-namespace lifted { char g_104dfe48; }
-#pragma bss_seg(".bss$104dfe481")
-char pcd_fill_104dfe48[200];
-#pragma bss_seg()
-// 0x104dff18 +32
-#pragma bss_seg(".bss$104dff180")
-namespace lifted { char g_104dff18; }
-#pragma bss_seg(".bss$104dff181")
-char pcd_fill_104dff18[28];
-#pragma bss_seg()
-// 0x104dff38 +24; also ?g_104dff38@@3Vbf_read_10114750@@A ?g_104dff38@lifted@@3DA
-#pragma bss_seg(".bss$104dff380")
-char g_104dff38[24];
-#pragma bss_seg()
 // 0x104dff50 +2048
 #pragma bss_seg(".bss$104dff500")
 namespace lifted { char g_104dff50; }
@@ -4618,11 +2701,7 @@ char g_104e0750[16];
 #pragma bss_seg(".bss$104e07600")
 int g_104e0760;
 #pragma bss_seg(".bss$104e07601")
-char pcd_fill_104e0760[4];
-#pragma bss_seg()
-// 0x104e0768 +364; also ?g_104e0768@@3DA ?g_104e0768@@3UCUnknown104e0768@@A ?g_104e0768@@3UParticleMgrView@@A ?g_104e0768@@3VCParticleMgr@@A
-#pragma bss_seg(".bss$104e07680")
-char g_104e0768[364];
+char pcd_fill_104e0760[8];
 #pragma bss_seg()
 // 0x104e08d4 +76; also ?g_104e08d4@@3VVMatrix@@A
 #pragma bss_seg(".bss$104e08d40")
@@ -4634,11 +2713,7 @@ char pcd_fill_104e08d4[76];
 #pragma bss_seg(".bss$104e096c0")
 G_101165f0 *g_104e096c;
 #pragma bss_seg(".bss$104e096c1")
-char pcd_fill_104e096c[72];
-#pragma bss_seg()
-// 0x104e09b8 +4; also ?g_104e09b8@@3VCCycleCount@@A ?g_104e09b8@@3_JA ?g_104e09b8@lifted@@3HA
-#pragma bss_seg(".bss$104e09b80")
-char g_104e09b8[4];
+char pcd_fill_104e096c[76];
 #pragma bss_seg()
 // 0x104e09bc +4
 #pragma bss_seg(".bss$104e09bc0")
@@ -4679,10 +2754,8 @@ char pcd_fill_104e0a94[64];
 // 0x104e0b20 +84; also ?g_104e0b20@@3UTraceDst@@A ?g_104e0b20@@3Utrace21@@A ?g_104e0b20@@3Utrace_1011c1b0@@A
 #pragma bss_seg(".bss$104e0b200")
 char g_104e0b20[84];
-#pragma bss_seg()
-// 0x104e0b74 +44; also ?g_104e0b74@@3UPool@@A ?g_104e0b74@@3UTouchLinkPool@@A
-#pragma bss_seg(".bss$104e0b740")
-char g_104e0b74[44];
+#pragma bss_seg(".bss$104e0b201")
+char pcd_fill_104e0b20[4];
 #pragma bss_seg()
 // 0x104e0ba0 +8; also ?g_104e0ba0@@3UDataSys_1011b730@@A
 #pragma bss_seg(".bss$104e0ba00")
@@ -4698,11 +2771,11 @@ int g_104e0c28;
 #pragma bss_seg(".bss$104e0c281")
 char pcd_fill_104e0c28[8];
 #pragma bss_seg()
-// 0x104e0c34 +12
+// 0x104e0c34 +4
 #pragma bss_seg(".bss$104e0c340")
 int g_104e0c34;
 #pragma bss_seg(".bss$104e0c341")
-char pcd_fill_104e0c34[12];
+char pcd_fill_104e0c34[4];
 #pragma bss_seg()
 // 0x104e0c44 +64
 #pragma bss_seg(".bss$104e0c440")
@@ -4791,18 +2864,6 @@ PredSystemView *g_104e17dc;
 int g_104e17e0;
 #pragma bss_seg(".bss$104e17e01")
 char pcd_fill_104e17e0[4];
-#pragma bss_seg()
-// 0x104e1980 +24
-#pragma bss_seg(".bss$104e19800")
-namespace lifted { char g_104e1980; }
-#pragma bss_seg(".bss$104e19801")
-char pcd_fill_104e1980[20];
-#pragma bss_seg()
-// 0x104e1998 +492
-#pragma bss_seg(".bss$104e19980")
-namespace lifted { char g_104e1998; }
-#pragma bss_seg(".bss$104e19981")
-char pcd_fill_104e1998[488];
 #pragma bss_seg()
 // 0x104e1bf0 +8; also ?g_104e1bf0@lifted@@3HA
 #pragma bss_seg(".bss$104e1bf00")
@@ -4928,16 +2989,6 @@ char pcd_fill_105e5a7c[4];
 #pragma bss_seg(".bss$105e5aac0")
 char g_105e5aac[44];
 #pragma bss_seg()
-// 0x105e5af0 +64; also ?g_105e5af0@@3VVMatrix@@A
-#pragma bss_seg(".bss$105e5af00")
-char g_105e5af0[64];
-#pragma bss_seg()
-// 0x105e5b30 +552
-#pragma bss_seg(".bss$105e5b300")
-namespace lifted { char g_105e5b30; }
-#pragma bss_seg(".bss$105e5b301")
-char pcd_fill_105e5b30[544];
-#pragma bss_seg()
 // 0x105e5d70 +4; also ?g_105e5d70@block_10137520@@3HA ?g_105e5d70@lifted@@3HA
 #pragma bss_seg(".bss$105e5d700")
 int g_105e5d70;
@@ -4987,10 +3038,8 @@ int g_105e74b8;
 // 0x105e74bc +4; also ?g_105e74bc@@3PAXA
 #pragma bss_seg(".bss$105e74bc0")
 IFS1013a5c0 *g_105e74bc;
-#pragma bss_seg()
-// 0x105e74d0 +4; also ?g_105e74d0@@3UCUtlSymbolLessCtx@@A
-#pragma bss_seg(".bss$105e74d00")
-char *g_105e74d0;
+#pragma bss_seg(".bss$105e74bc1")
+char pcd_fill_105e74bc[4];
 #pragma bss_seg()
 // 0x105e74d4 +4; also ?g_105e74d4@@3PAUStrTable@@A
 #pragma bss_seg(".bss$105e74d40")
@@ -5006,39 +3055,15 @@ char g_105e74dc;
 #pragma bss_seg(".bss$105e74dc1")
 char pcd_fill_105e74dc[8];
 #pragma bss_seg()
-// 0x105e74e8 +20; also ?g_105e74e8@@3UCNamedListY@@A ?g_105e74e8@lifted@@3DA
-#pragma bss_seg(".bss$105e74e80")
-char g_105e74e8[20];
-#pragma bss_seg()
-// 0x105e74fc +4; also ?g_105e74fc@@3UCNameTable@@A ?g_105e74fc@@3UCNamedListX@@A ?g_105e74fc@@3UCStatOwnerView_105e74fc@@A ?g_105e74fc@@3UNL@@A ?g_105e74fc@@3UNLV@@A ?g_105e74fc@@3UNamedList_105e74fc@@A ?g_105e74fc@@3VCNamedListX@@A ?g_105e74fc@@3VCStatDefault3List@@A ?g_105e74fc@@3VCUnit101d5e00@@A ?g_105e74fc@@3VCUnknown101d5bd0@@A ?g_105e74fc@lifted@@3DA
-#pragma bss_seg(".bss$105e74fc0")
-char g_105e74fc[4];
-#pragma bss_seg()
-// 0x105e7500 +464; also ?g_105e7500@lifted@@3HA
+// 0x105e7500 +472; also ?g_105e7500@lifted@@3HA
 #pragma bss_seg(".bss$105e75000")
 int g_105e7500;
 #pragma bss_seg(".bss$105e75001")
-char pcd_fill_105e7500[456];
+char pcd_fill_105e7500[464];
 #pragma bss_seg()
-// 0x105e76d0 +8
-#pragma bss_seg(".bss$105e76d00")
-namespace lifted { char g_105e76d0; }
-#pragma bss_seg(".bss$105e76d01")
-char pcd_fill_105e76d0[4];
-#pragma bss_seg()
-// 0x105e76d8 +64
+// 0x105e76d8 +124
 #pragma bss_seg(".bss$105e76d80")
-char g_105e76d8[64];
-#pragma bss_seg()
-// 0x105e7718 +60
-#pragma bss_seg(".bss$105e77180")
-namespace lifted { char g_105e7718; }
-#pragma bss_seg(".bss$105e77181")
-char pcd_fill_105e7718[56];
-#pragma bss_seg()
-// 0x105e7754 +8; also ?g_105e7754@@3UCUnknown10143e30@@A ?g_105e7754@@3UV3f60@@A ?g_105e7754@@3UWizSub2@@A ?g_105e7754@lifted@@3DA
-#pragma bss_seg(".bss$105e77540")
-char g_105e7754[8];
+char g_105e76d8[124];
 #pragma bss_seg()
 // 0x105e775c +4
 #pragma bss_seg(".bss$105e775c0")
@@ -5052,10 +3077,6 @@ CUnknown101439f0 *g_105e7760[7];
 #pragma bss_seg(".bss$105e777c0")
 namespace lifted { char g_105e777c; }
 #pragma bss_seg()
-// 0x105e7780 +8; also ?g_105e7780@@3UNameListV@@A ?g_105e7780@@3UObj101416b0@@A ?g_105e7780@@3USecListV@@A ?g_105e7780@@3UVUnk416a0@@A ?g_105e7780@@3V?$CDefaultedPtrVector@VCUnknown10141210@@@@A ?g_105e7780@lifted@@3DA
-#pragma bss_seg(".bss$105e77800")
-char g_105e7780[8];
-#pragma bss_seg()
 // 0x105e7788 +4
 #pragma bss_seg(".bss$105e77880")
 int g_105e7788;
@@ -5064,17 +3085,9 @@ int g_105e7788;
 #pragma bss_seg(".bss$105e778c0")
 CUnknown10141210 *g_105e778c[2];
 #pragma bss_seg()
-// 0x105e7794 +16; also ?g_105e7794@@3UClanList@@A ?g_105e7794@@3UG7794@@A ?g_105e7794@@3UStatMgrTailV@@A ?g_105e7794@@3UWizSub@@A ?g_105e7794@lifted@@3DA
-#pragma bss_seg(".bss$105e77940")
-char g_105e7794[16];
-#pragma bss_seg()
 // 0x105e77a4 +44; also ?g_105e77a4@@3PAY02HA
 #pragma bss_seg(".bss$105e77a40")
 char g_105e77a4[44];
-#pragma bss_seg()
-// 0x105e77d0 +8; also ?g_105e77d0@@3UClanPairTable@@A ?g_105e77d0@@3UPopUpMgr@@A ?g_105e77d0@lifted@@3DA
-#pragma bss_seg(".bss$105e77d00")
-char g_105e77d0[8];
 #pragma bss_seg()
 // 0x105e77d8 +4
 #pragma bss_seg(".bss$105e77d80")
@@ -5132,16 +3145,6 @@ char g_105e7808[136];
 #pragma bss_seg(".bss$105e78900")
 char g_105e7890[128];
 #pragma bss_seg()
-// 0x105e7910 +24; also ?g_105e7910@@3UCNameRecords@@A ?g_105e7910@@3VCUnknown101d7ec0@@A ?g_105e7910@lifted@@3DA
-#pragma bss_seg(".bss$105e79100")
-char g_105e7910[24];
-#pragma bss_seg(".bss$105e79101")
-char pcd_fill_105e7910[4];
-#pragma bss_seg()
-// 0x105e792c +4; also ?g_105e792c@@3UCUnknown101461c0@@A ?g_105e792c@@3VCUnknown101d9840@@A ?g_105e792c@block_1014bab0@@3UCUnknown101461c0@1@A ?g_105e792c@lifted@@3DA
-#pragma bss_seg(".bss$105e792c0")
-char g_105e792c[4];
-#pragma bss_seg()
 // 0x105e7930 +4; also ?g_105e7930@@3PBDB
 #pragma bss_seg(".bss$105e79300")
 char g_105e7930[4];
@@ -5166,45 +3169,13 @@ int g_105e7af8;
 #pragma bss_seg(".bss$105e7afc0")
 int g_105e7afc[10];
 #pragma bss_seg()
-// 0x105e7b24 +20; also ?g_105e7b24@@3P6AXPAUCRoll_10145660@@@ZA ?g_105e7b24@lifted@@3HA
+// 0x105e7b24 +4; also ?g_105e7b24@@3P6AXPAUCRoll_10145660@@@ZA ?g_105e7b24@lifted@@3HA
 #pragma bss_seg(".bss$105e7b240")
-char g_105e7b24[20];
+char g_105e7b24[4];
 #pragma bss_seg()
-// 0x105e7b38 +252
+// 0x105e7b38 +1380
 #pragma bss_seg(".bss$105e7b380")
-char g_105e7b38[252];
-#pragma bss_seg()
-// 0x105e7c34 +4
-#pragma bss_seg(".bss$105e7c340")
-namespace lifted { char g_105e7c34; }
-#pragma bss_seg()
-// 0x105e7c38 +888
-#pragma bss_seg(".bss$105e7c380")
-namespace lifted { char g_105e7c38; }
-#pragma bss_seg(".bss$105e7c381")
-char pcd_fill_105e7c38[880];
-#pragma bss_seg()
-// 0x105e7fb0 +233
-#pragma bss_seg(".bss$105e7fb00")
-namespace lifted { char g_105e7fb0; }
-#pragma bss_seg(".bss$105e7fb01")
-char pcd_fill_105e7fb0[225];
-#pragma bss_seg()
-// 0x105e8099 +3
-#pragma bss_seg(".bss$105e80990")
-namespace lifted { char g_105e8099; }
-#pragma bss_seg(".bss$105e80991")
-char pcd_fill_105e8099[4];
-#pragma bss_seg()
-// 0x105e809c +24
-#pragma bss_seg(".bss$105e809c0")
-namespace lifted { char g_105e809c; }
-#pragma bss_seg(".bss$105e809c1")
-char pcd_fill_105e809c[24];
-#pragma bss_seg()
-// 0x105e80d0 +36; also ?g_105e80d0@@3USList@@A ?g_105e80d0@@3VCStatusFlagList@@A ?g_105e80d0@@3VCUnknown101e0f00@@A ?g_105e80d0@lifted@@3DA
-#pragma bss_seg(".bss$105e80d00")
-char g_105e80d0[36];
+char g_105e7b38[1380];
 #pragma bss_seg()
 // 0x105e80f4 +4; also ?g_105e80f4@@3PAUGObj105e80f4@@A ?g_105e80f4@@3PAVCUnknown101e0940@@A ?g_105e80f4@@3PAVCUnknown101e09c0@@A
 #pragma bss_seg(".bss$105e80f40")
@@ -5243,10 +3214,8 @@ char pcd_fill_105e813c[980];
 // 0x105e8514 +48; also ?g_105e8514@@3P6AXHHHH@ZA ?g_105e8514@lifted@@3HA
 #pragma bss_seg(".bss$105e85140")
 char g_105e8514[48];
-#pragma bss_seg()
-// 0x105e8544 +4; also ?g_105e8544@@3UCHudPanel@@A ?g_105e8544@@3UCUnknown101f0e50@@A ?g_105e8544@@3UT10203710@@A ?g_105e8544@@3UT10203780@@A ?g_105e8544@@3VCUnknown101f0e50@@A ?g_105e8544@lifted@@3DA
-#pragma bss_seg(".bss$105e85440")
-char g_105e8544[4];
+#pragma bss_seg(".bss$105e85141")
+char pcd_fill_105e8514[4];
 #pragma bss_seg()
 // 0x105e8548 +12; also ?g_105e8548@@3UClanList_105e8548@@A
 #pragma bss_seg(".bss$105e85480")
@@ -5257,12 +3226,8 @@ char pcd_fill_105e8548[8];
 // 0x105e8554 +4; also ?g_105e8554@@3PBDB
 #pragma bss_seg(".bss$105e85540")
 char g_105e8554[4];
-#pragma bss_seg()
-// 0x105e8558 +20
-#pragma bss_seg(".bss$105e85580")
-namespace lifted { char g_105e8558; }
-#pragma bss_seg(".bss$105e85581")
-char pcd_fill_105e8558[16];
+#pragma bss_seg(".bss$105e85541")
+char pcd_fill_105e8554[4];
 #pragma bss_seg()
 // 0x105e856c +4
 #pragma bss_seg(".bss$105e856c0")
@@ -5271,12 +3236,8 @@ int g_105e856c;
 // 0x105e8570 +4; also ?g_105e8570@@3PAPAUCBotchName@@A ?g_105e8570@@3PAPAUItemV14@@A ?g_105e8570@@3PAPAUItemV_1014fd00@@A
 #pragma bss_seg(".bss$105e85700")
 int * *g_105e8570;
-#pragma bss_seg()
-// 0x105e8574 +12
-#pragma bss_seg(".bss$105e85740")
-namespace lifted { char g_105e8574; }
-#pragma bss_seg(".bss$105e85741")
-char pcd_fill_105e8574[8];
+#pragma bss_seg(".bss$105e85701")
+char pcd_fill_105e8570[4];
 #pragma bss_seg()
 // 0x105e8580 +8; also ?g_105e8580@@3PBDB
 #pragma bss_seg(".bss$105e85800")
@@ -5289,10 +3250,8 @@ int g_105e8588;
 // 0x105e858c +4; also ?g_105e858c@@3PAPAHA ?g_105e858c@@3PAPAVCEntryY@@A
 #pragma bss_seg(".bss$105e858c0")
 CInvSectionName * *g_105e858c;
-#pragma bss_seg()
-// 0x105e8590 +20; also ?g_105e8590@@3UCUnk101ec450@@A ?g_105e8590@lifted@@3DA
-#pragma bss_seg(".bss$105e85900")
-char g_105e8590[20];
+#pragma bss_seg(".bss$105e858c1")
+char pcd_fill_105e858c[4];
 #pragma bss_seg()
 // 0x105e85a4 +4; also ?g_105e85a4@@3HA ?g_105e85a4@@3UNamedList_101a3eb0@@A
 #pragma bss_seg(".bss$105e85a40")
@@ -5301,12 +3260,8 @@ char g_105e85a4[4];
 // 0x105e85a8 +4
 #pragma bss_seg(".bss$105e85a80")
 WeaponNamedRec * *g_105e85a8;
-#pragma bss_seg()
-// 0x105e85ac +20
-#pragma bss_seg(".bss$105e85ac0")
-namespace lifted { char g_105e85ac; }
-#pragma bss_seg(".bss$105e85ac1")
-char pcd_fill_105e85ac[16];
+#pragma bss_seg(".bss$105e85a81")
+char pcd_fill_105e85a8[4];
 #pragma bss_seg()
 // 0x105e85c0 +4
 #pragma bss_seg(".bss$105e85c00")
@@ -5315,12 +3270,8 @@ int g_105e85c0;
 // 0x105e85c4 +4; also ?g_105e85c4@@3PAPAVCUnknown10150700@@A
 #pragma bss_seg(".bss$105e85c40")
 SNamedEntry1015f600 * *g_105e85c4;
-#pragma bss_seg()
-// 0x105e85c8 +20
-#pragma bss_seg(".bss$105e85c80")
-namespace lifted { char g_105e85c8; }
-#pragma bss_seg(".bss$105e85c81")
-char pcd_fill_105e85c8[16];
+#pragma bss_seg(".bss$105e85c41")
+char pcd_fill_105e85c4[4];
 #pragma bss_seg()
 // 0x105e85dc +4
 #pragma bss_seg(".bss$105e85dc0")
@@ -5329,12 +3280,6 @@ int g_105e85dc;
 // 0x105e85e0 +4; also ?g_105e85e0@@3PAPAUSNameEntryX@@A ?g_105e85e0@@3PAPAUVIIItemTypeRec@@A ?g_105e85e0@@3PAPAVCUnknown1014f1d0@@A
 #pragma bss_seg(".bss$105e85e00")
 SNameEntry10259f80 * *g_105e85e0;
-#pragma bss_seg()
-// 0x105e85e4 +8
-#pragma bss_seg(".bss$105e85e40")
-namespace lifted { char g_105e85e4; }
-#pragma bss_seg(".bss$105e85e41")
-char pcd_fill_105e85e4[4];
 #pragma bss_seg()
 // 0x105e85ec +8; also ?g_105e85ec@@3UClanRecordTableV@@A
 #pragma bss_seg(".bss$105e85ec0")
@@ -5351,12 +3296,8 @@ int g_105e85f8;
 // 0x105e85fc +4; also ?g_105e85fc@@3PAPAUEquipPkg_1013f490@@A ?g_105e85fc@@3PAPAUStrRec@@A
 #pragma bss_seg(".bss$105e85fc0")
 CUnknown101ed170 * *g_105e85fc;
-#pragma bss_seg()
-// 0x105e8600 +20
-#pragma bss_seg(".bss$105e86000")
-namespace lifted { char g_105e8600; }
-#pragma bss_seg(".bss$105e86001")
-char pcd_fill_105e8600[16];
+#pragma bss_seg(".bss$105e85fc1")
+char pcd_fill_105e85fc[4];
 #pragma bss_seg()
 // 0x105e8614 +4
 #pragma bss_seg(".bss$105e86140")
@@ -5365,12 +3306,8 @@ int g_105e8614;
 // 0x105e8618 +4; also ?g_105e8618@@3PAPAVCUnknown10150220@@A
 #pragma bss_seg(".bss$105e86180")
 SNamedEntry1015f520 * *g_105e8618;
-#pragma bss_seg()
-// 0x105e861c +20
-#pragma bss_seg(".bss$105e861c0")
-namespace lifted { char g_105e861c; }
-#pragma bss_seg(".bss$105e861c1")
-char pcd_fill_105e861c[16];
+#pragma bss_seg(".bss$105e86181")
+char pcd_fill_105e8618[4];
 #pragma bss_seg()
 // 0x105e8630 +4; also ?g_105e8630@@3HA ?g_105e8630@@3UNamedList_101a3eb0@@A
 #pragma bss_seg(".bss$105e86300")
@@ -5427,28 +3364,14 @@ char g_105e8660[4];
 // 0x105e8664 +4; also ?g_105e8664@@3P6A_NXZA ?g_105e8664@lifted@@3HA
 #pragma bss_seg(".bss$105e86640")
 char g_105e8664[4];
-#pragma bss_seg()
-// 0x105e8668 +20; also ?g_105e8668@@3UCUnknown105e8668@@A ?g_105e8668@@3ULDTipMgr@@A ?g_105e8668@@3VCView@@A
-#pragma bss_seg(".bss$105e86680")
-char g_105e8668[20];
+#pragma bss_seg(".bss$105e86641")
+char pcd_fill_105e8664[4];
 #pragma bss_seg()
 // 0x105e867c +132
 #pragma bss_seg(".bss$105e867c0")
 char g_105e867c;
 #pragma bss_seg(".bss$105e867c1")
-char pcd_fill_105e867c[132];
-#pragma bss_seg()
-// 0x105e8894 +28
-#pragma bss_seg(".bss$105e88940")
-namespace lifted { char g_105e8894; }
-#pragma bss_seg(".bss$105e88941")
-char pcd_fill_105e8894[24];
-#pragma bss_seg()
-// 0x105e88b0 +32
-#pragma bss_seg(".bss$105e88b00")
-namespace lifted { char g_105e88b0; }
-#pragma bss_seg(".bss$105e88b01")
-char pcd_fill_105e88b0[28];
+char pcd_fill_105e867c[128];
 #pragma bss_seg()
 // 0x105e88d0 +264
 #pragma bss_seg(".bss$105e88d00")
@@ -5457,10 +3380,8 @@ char g_105e88d0[264];
 // 0x105e89d8 +128
 #pragma bss_seg(".bss$105e89d80")
 char g_105e89d8[128];
-#pragma bss_seg()
-// 0x105e8a58 +28; also ?g_105e8a58@@3UCReactionNames@@A ?g_105e8a58@@3UCUnknown1073a9a0@@A ?g_105e8a58@@3UItemMgrX@@A ?g_105e8a58@@3UNamedList9fd0_101608a0@@A ?g_105e8a58@@3USManager@@A ?g_105e8a58@@3VCUnknown101f0e50@@A ?g_105e8a58@lifted@@3DA
-#pragma bss_seg(".bss$105e8a580")
-char g_105e8a58[28];
+#pragma bss_seg(".bss$105e89d81")
+char pcd_fill_105e89d8[4];
 #pragma bss_seg()
 // 0x105e8a74 +4
 #pragma bss_seg(".bss$105e8a740")
@@ -5500,7 +3421,7 @@ char pcd_fill_105e8b08[8184];
 #pragma bss_seg(".bss$105eab080")
 char g_105eab08[2048];
 #pragma bss_seg()
-// 0x105eb308 +48; also ?g_105eb308@@3UPool105eb308@@A ?g_105eb308@@3UPool@@A ?g_105eb308@@3UVKeyValuesPool_10154780@@A
+// 0x105eb308 +48; also ?g_105eb308@@3UPool@@A
 #pragma bss_seg(".bss$105eb3080")
 char g_105eb308[48];
 #pragma bss_seg()
@@ -5513,30 +3434,18 @@ char pcd_fill_105eb338[4];
 // 0x105eb340 +260
 #pragma bss_seg(".bss$105eb3400")
 char g_105eb340[260];
+#pragma bss_seg(".bss$105eb3401")
+char pcd_fill_105eb340[4];
 #pragma bss_seg()
-// 0x105eb444 +20; also ?g_105eb444@@3VCUnknown101f5050@@A
-#pragma bss_seg(".bss$105eb4440")
-char g_105eb444[20];
-#pragma bss_seg()
-// 0x105eb458 +24; also ?g_105eb458@@3UList101a5c30@@A
+// 0x105eb458 +20; also ?g_105eb458@@3UList101a5c30@@A
 #pragma bss_seg(".bss$105eb4580")
-char g_105eb458[24];
-#pragma bss_seg()
-// 0x105eb470 +40; also ?g_105eb470@@3VCUnknown101f5050@@A
-#pragma bss_seg(".bss$105eb4700")
-char g_105eb470[40];
-#pragma bss_seg()
-// 0x105eb498 +40; also ?g_105eb498@@3VCUnknown101f5050@@A
-#pragma bss_seg(".bss$105eb4980")
-char g_105eb498[40];
+char g_105eb458[20];
+#pragma bss_seg(".bss$105eb4581")
+char pcd_fill_105eb458[4];
 #pragma bss_seg()
 // 0x105eb4c0 +264
 #pragma bss_seg(".bss$105eb4c00")
 char g_105eb4c0[264];
-#pragma bss_seg()
-// 0x105eb5c8 +53920; also ?g_105eb5c8@@3UCSoundTableC@@A ?g_105eb5c8@@3VCUnknown101f5f00@@A
-#pragma bss_seg(".bss$105eb5c80")
-char g_105eb5c8[53920];
 #pragma bss_seg()
 // 0x105f8868 +264
 #pragma bss_seg(".bss$105f88680")
@@ -5545,22 +3454,12 @@ char g_105f8868[264];
 // 0x105f8970 +260
 #pragma bss_seg(".bss$105f89700")
 char g_105f8970[260];
-#pragma bss_seg()
-// 0x105f8a74 +40; also ?g_105f8a74@@3VCUnknown101f5050@@A
-#pragma bss_seg(".bss$105f8a740")
-char g_105f8a74[40];
-#pragma bss_seg()
-// 0x105f8a9c +44; also ?g_105f8a9c@@3VCUnknown101f5050@@A
-#pragma bss_seg(".bss$105f8a9c0")
-char g_105f8a9c[44];
+#pragma bss_seg(".bss$105f89701")
+char pcd_fill_105f8970[4];
 #pragma bss_seg()
 // 0x105f8ac8 +208
 #pragma bss_seg(".bss$105f8ac80")
 char g_105f8ac8[208];
-#pragma bss_seg()
-// 0x105f8b98 +16; also ?g_105f8b98@@3UCDebugNameList@@A ?g_105f8b98@@3UCEffectTable@@A ?g_105f8b98@@3UCNamedList83a0@@A ?g_105f8b98@@3UCNamedListXB@@A ?g_105f8b98@@3UCReactionNames@@A ?g_105f8b98@@3UCTraitNameTable@@A ?g_105f8b98@@3UCUnknown101f0e50@@A ?g_105f8b98@@3UCVTraitIdList@@A ?g_105f8b98@@3UDbgTable@@A ?g_105f8b98@@3UModTable_101567e0@@A ?g_105f8b98@@3UNLV@@A ?g_105f8b98@@3UTraitMgrView@@A ?g_105f8b98@@3VCNamedListX@@A ?g_105f8b98@@3VCTraitEffectTable@@A ?g_105f8b98@@3VCUnknown101f0e50@@A ?g_105f8b98@lifted@@3DA
-#pragma bss_seg(".bss$105f8b980")
-char g_105f8b98[16];
 #pragma bss_seg()
 // 0x105f8ba8 +12
 #pragma bss_seg(".bss$105f8ba80")
@@ -5612,11 +3511,7 @@ namespace lifted { int g_105f8c44; }
 #pragma bss_seg(".bss$105f8c480")
 namespace lifted { int g_105f8c48; }
 #pragma bss_seg(".bss$105f8c481")
-char pcd_fill_105f8c48[20];
-#pragma bss_seg()
-// 0x105f8c60 +4; also ?g_105f8c60@@3PAHA ?g_105f8c60@@3VCVStatInfoList_t@@A ?g_105f8c60@lifted@@3DA
-#pragma bss_seg(".bss$105f8c600")
-char g_105f8c60[4];
+char pcd_fill_105f8c48[24];
 #pragma bss_seg()
 // 0x105f8c64 +32
 #pragma bss_seg(".bss$105f8c640")
@@ -5653,10 +3548,8 @@ char pcd_fill_105f8ee4[336];
 // 0x105f9038 +128
 #pragma bss_seg(".bss$105f90380")
 char g_105f9038[128];
-#pragma bss_seg()
-// 0x105f90b8 +4; also ?g_105f90b8@@3PAHA ?g_105f90b8@@3UCVStatInfoList_t@@A ?g_105f90b8@@3UVIIStatInfoList@@A ?g_105f90b8@@3VCVStatInfoList_t@@A ?g_105f90b8@lifted@@3DA
-#pragma bss_seg(".bss$105f90b80")
-char g_105f90b8[4];
+#pragma bss_seg(".bss$105f90381")
+char pcd_fill_105f9038[4];
 #pragma bss_seg()
 // 0x105f90bc +32
 #pragma bss_seg(".bss$105f90bc0")
@@ -5675,18 +3568,14 @@ char g_105f9110[132];
 // 0x105f9194 +52
 #pragma bss_seg(".bss$105f91940")
 char g_105f9194[52];
-#pragma bss_seg()
-// 0x105f91c8 +36; also ?g_105f91c8@@3PAHA ?g_105f91c8@@3VCVStatInfoList_t@@A ?g_105f91c8@lifted@@3DA
-#pragma bss_seg(".bss$105f91c80")
-char g_105f91c8[36];
+#pragma bss_seg(".bss$105f91941")
+char pcd_fill_105f9194[4];
 #pragma bss_seg()
 // 0x105f91ec +52; also ?g_105f91ec@@3PBDB
 #pragma bss_seg(".bss$105f91ec0")
 char g_105f91ec[52];
-#pragma bss_seg()
-// 0x105f9220 +4; also ?g_105f9220@@3PAHA ?g_105f9220@@3UStatInfoListView@@A ?g_105f9220@@3VCVStatInfoList_t@@A ?g_105f9220@lifted@@3DA
-#pragma bss_seg(".bss$105f92200")
-char g_105f9220[4];
+#pragma bss_seg(".bss$105f91ec1")
+char pcd_fill_105f91ec[4];
 #pragma bss_seg()
 // 0x105f9224 +32
 #pragma bss_seg(".bss$105f92240")
@@ -5738,14 +3627,6 @@ int g_105f93a0;
 #pragma bss_seg(".bss$105f93a01")
 char pcd_fill_105f93a0[28];
 #pragma bss_seg()
-// 0x105f93c0 +48; also ?g_105f93c0@@3HA ?g_105f93c0@@3UCStatNameTable@@A ?g_105f93c0@@3UCVDataStrings@@A ?g_105f93c0@@3UOwner@@A ?g_105f93c0@@3UToStrOwner@@A ?g_105f93c0@@3VStatOwner2@@A ?g_105f93c0@lifted@@3DA
-#pragma bss_seg(".bss$105f93c00")
-char g_105f93c0[48];
-#pragma bss_seg()
-// 0x105f93f0 +24; also ?g_105f93f0@@3VCStringPool@@A
-#pragma bss_seg(".bss$105f93f00")
-char g_105f93f0[24];
-#pragma bss_seg()
 // 0x105f9408 +24; also ?g_105f9408@@3PAY0M@DA
 #pragma bss_seg(".bss$105f94080")
 char g_105f9408[24];
@@ -5778,10 +3659,6 @@ int g_105f982c;
 #pragma bss_seg(".bss$105f98300")
 char g_105f9830[44];
 #pragma bss_seg()
-// 0x105f985c +16; also ?g_105f985c@@3UCNameTable@@A ?g_105f985c@@3UCStatOwner@@A ?g_105f985c@@3UCVDataTables@@A ?g_105f985c@@3UStatOwner@@A ?g_105f985c@@3UStatOwnerV@@A ?g_105f985c@@3UStatOwner_1017d930@@A ?g_105f985c@@3UStatTable_101a7fa0@@A ?g_105f985c@@3UVIIMapTables@@A ?g_105f985c@@3UWalletStat@@A ?g_105f985c@@3VCStatDefaultList@@A ?g_105f985c@@3VCUnknown1006cf30@@A ?g_105f985c@@3VStatOwner@@A ?g_105f985c@lifted@@3DA
-#pragma bss_seg(".bss$105f985c0")
-char g_105f985c[16];
-#pragma bss_seg()
 // 0x105f986c +4; also ?g_105f986c@@3P6AXPAUCVDmgBlock16_t@@PBD@ZA ?g_105f986c@lifted@@3HA
 #pragma bss_seg(".bss$105f986c0")
 char g_105f986c[4];
@@ -5793,14 +3670,10 @@ char g_105f9870[128];
 // 0x105f98f0 +128
 #pragma bss_seg(".bss$105f98f00")
 char g_105f98f0[128];
+#pragma bss_seg(".bss$105f98f01")
+char pcd_fill_105f98f0[4];
 #pragma bss_seg()
-// 0x105f9970 +32; also ?g_105f9970@@3UCVendorList105f9970@@A ?g_105f9970@lifted@@3DA
-#pragma bss_seg(".bss$105f99700")
-char g_105f9970[32];
-#pragma bss_seg(".bss$105f99701")
-char pcd_fill_105f9970[4];
-#pragma bss_seg()
-// 0x105f9994 +68
+// 0x105f9994 +64
 #pragma bss_seg(".bss$105f99940")
 G105V *g_105f9994;
 #pragma bss_seg(".bss$105f99941")
@@ -5810,11 +3683,7 @@ char pcd_fill_105f9994[64];
 #pragma bss_seg(".bss$105f99d80")
 IClientMode *g_105f99d8;
 #pragma bss_seg(".bss$105f99d81")
-char pcd_fill_105f99d8[4];
-#pragma bss_seg()
-// 0x105f99e0 +44; also ?g_105f99e0@@3VQuestJournal@@A ?g_105f99e0@lifted@@3DA
-#pragma bss_seg(".bss$105f99e00")
-char g_105f99e0[44];
+char pcd_fill_105f99d8[8];
 #pragma bss_seg()
 // 0x105f9a0c +4; also ?g_105f9a0c@@3UCExperienceAward@@A ?g_105f9a0c@lifted@@3HA
 #pragma bss_seg(".bss$105f9a0c0")
@@ -5831,24 +3700,14 @@ namespace lifted { int g_105f9a14; }
 // 0x105f9a18 +4096
 #pragma bss_seg(".bss$105f9a180")
 char g_105f9a18[4096];
-#pragma bss_seg()
-// 0x105faa18 +24; also ?g_105faa18@@3VCExperienceTable@@A ?g_105faa18@lifted@@3DA
-#pragma bss_seg(".bss$105faa180")
-char g_105faa18[24];
-#pragma bss_seg(".bss$105faa181")
-char pcd_fill_105faa18[4];
+#pragma bss_seg(".bss$105f9a181")
+char pcd_fill_105f9a18[4];
 #pragma bss_seg()
 // 0x105faa34 +68
 #pragma bss_seg(".bss$105faa340")
 CUnkMgr *g_105faa34;
 #pragma bss_seg(".bss$105faa341")
-char pcd_fill_105faa34[64];
-#pragma bss_seg()
-// 0x105faa78 +8
-#pragma bss_seg(".bss$105faa780")
-namespace lifted { char g_105faa78; }
-#pragma bss_seg(".bss$105faa781")
-char pcd_fill_105faa78[8];
+char pcd_fill_105faa34[68];
 #pragma bss_seg()
 // 0x105faa84 +68
 #pragma bss_seg(".bss$105faa840")
@@ -5862,11 +3721,11 @@ V105faacc *g_105faacc;
 #pragma bss_seg(".bss$105faacc1")
 char pcd_fill_105faacc[60];
 #pragma bss_seg()
-// 0x105fab3c +76
+// 0x105fab3c +64
 #pragma bss_seg(".bss$105fab3c0")
 ConVar *g_105fab3c;
 #pragma bss_seg(".bss$105fab3c1")
-char pcd_fill_105fab3c[76];
+char pcd_fill_105fab3c[60];
 #pragma bss_seg()
 // 0x105fab8c +68
 #pragma bss_seg(".bss$105fab8c0")
@@ -5914,11 +3773,11 @@ ConVar *g_105fad14;
 #pragma bss_seg(".bss$105fad141")
 char pcd_fill_105fad14[68];
 #pragma bss_seg()
-// 0x105fad5c +84; also ?g_105fad5c@@3PAUMeasureProfiler@@A
+// 0x105fad5c +64; also ?g_105fad5c@@3PAUMeasureProfiler@@A
 #pragma bss_seg(".bss$105fad5c0")
 ConVarA *g_105fad5c;
 #pragma bss_seg(".bss$105fad5c1")
-char pcd_fill_105fad5c[84];
+char pcd_fill_105fad5c[60];
 #pragma bss_seg()
 // 0x105fadb4 +68; also ?g_105fadb4@@3PAUNGGlobals@@A ?g_105fadb4@block_10169d40@@3PAUNGGlobals_d40@1@A
 #pragma bss_seg(".bss$105fadb40")
@@ -5938,39 +3797,11 @@ int g_105fae84;
 #pragma bss_seg(".bss$105fae841")
 char pcd_fill_105fae84[4];
 #pragma bss_seg()
-// 0x105faed4 +76
+// 0x105faed4 +64
 #pragma bss_seg(".bss$105faed40")
 IVar_10169550 *g_105faed4;
 #pragma bss_seg(".bss$105faed41")
-char pcd_fill_105faed4[76];
-#pragma bss_seg()
-// 0x105faf6c +4
-#pragma bss_seg(".bss$105faf6c0")
-unsigned int g_105faf6c;
-#pragma bss_seg()
-// 0x105faf98 +4
-#pragma bss_seg(".bss$105faf980")
-unsigned int g_105faf98;
-#pragma bss_seg()
-// 0x105faf9c +4
-#pragma bss_seg(".bss$105faf9c0")
-unsigned int g_105faf9c;
-#pragma bss_seg()
-// 0x105fafc8 +8
-#pragma bss_seg(".bss$105fafc80")
-unsigned int g_105fafc8;
-#pragma bss_seg(".bss$105fafc81")
-char pcd_fill_105fafc8[4];
-#pragma bss_seg()
-// 0x105fafd0 +4
-#pragma bss_seg(".bss$105fafd00")
-unsigned int g_105fafd0;
-#pragma bss_seg()
-// 0x105fafd4 +4
-#pragma bss_seg(".bss$105fafd40")
-unsigned int g_105fafd4;
-#pragma bss_seg(".bss$105fafd41")
-char pcd_fill_105fafd4[4];
+char pcd_fill_105faed4[60];
 #pragma bss_seg()
 // 0x105fb034 +12
 #pragma bss_seg(".bss$105fb0340")
@@ -6110,23 +3941,13 @@ void *g_105fb6f4;
 #pragma bss_seg(".bss$105fb6f80")
 void *g_105fb6f8;
 #pragma bss_seg()
-// 0x105fb6fc +12
+// 0x105fb6fc +4
 #pragma bss_seg(".bss$105fb6fc0")
 int g_105fb6fc;
-#pragma bss_seg(".bss$105fb6fc1")
-char pcd_fill_105fb6fc[8];
 #pragma bss_seg()
 // 0x105fb760 +4; also ?g_105fb760@lifted@@3DA
 #pragma bss_seg(".bss$105fb7600")
 char g_105fb760;
-#pragma bss_seg()
-// 0x105fb764 +4
-#pragma bss_seg(".bss$105fb7640")
-int g_105fb764;
-#pragma bss_seg()
-// 0x105fb768 +4
-#pragma bss_seg(".bss$105fb7680")
-int g_105fb768;
 #pragma bss_seg()
 // 0x105fb76c +4
 #pragma bss_seg(".bss$105fb76c0")
@@ -6144,14 +3965,6 @@ int g_105fb774;
 #pragma bss_seg(".bss$105fb7a80")
 int g_105fb7a8;
 #pragma bss_seg()
-// 0x105fb7d4 +4
-#pragma bss_seg(".bss$105fb7d40")
-int g_105fb7d4;
-#pragma bss_seg()
-// 0x105fb7d8 +4
-#pragma bss_seg(".bss$105fb7d80")
-int g_105fb7d8;
-#pragma bss_seg()
 // 0x105fb7dc +4; also ?g_105fb7dc@lifted@@3DA
 #pragma bss_seg(".bss$105fb7dc0")
 char g_105fb7dc;
@@ -6164,11 +3977,9 @@ int g_105fb7e0;
 #pragma bss_seg(".bss$105fb7e40")
 char g_105fb7e4;
 #pragma bss_seg()
-// 0x105fb7e8 +12; also ?g_105fb7e8@@3PAXA ?g_105fb7e8@lifted@@3HA
+// 0x105fb7e8 +4; also ?g_105fb7e8@@3PAXA ?g_105fb7e8@lifted@@3HA
 #pragma bss_seg(".bss$105fb7e80")
 int g_105fb7e8;
-#pragma bss_seg(".bss$105fb7e81")
-char pcd_fill_105fb7e8[8];
 #pragma bss_seg()
 // 0x105fb874 +4; also ?g_105fb874@@3DA ?g_105fb874@lifted@@3DA
 #pragma bss_seg(".bss$105fb8740")
@@ -6302,10 +4113,6 @@ bool g_105fc382;
 #pragma bss_seg(".bss$105fc3821")
 char pcd_fill_105fc382[88];
 #pragma bss_seg()
-// 0x105fc3d8 +16; also ?g_105fc3d8@@3VVector@@A ?g_105fc3d8@lifted@@3DA
-#pragma bss_seg(".bss$105fc3d80")
-char g_105fc3d8[16];
-#pragma bss_seg()
 // 0x105fc430 +12; also ?g_105fc430@@3VQAngle@@A
 #pragma bss_seg(".bss$105fc4300")
 char g_105fc430[12];
@@ -6365,12 +4172,6 @@ char pcd_fill_105fc7fc[64];
 // 0x105fc840 +64; also ?g_105fc840@@3VVMatrix@@A ?g_105fc840@lifted@@3DA
 #pragma bss_seg(".bss$105fc8400")
 char g_105fc840[64];
-#pragma bss_seg()
-// 0x105fcae0 +113696
-#pragma bss_seg(".bss$105fcae00")
-namespace lifted { char g_105fcae0; }
-#pragma bss_seg(".bss$105fcae01")
-char pcd_fill_105fcae0[113688];
 #pragma bss_seg()
 // 0x10618700 +8
 #pragma bss_seg(".bss$106187000")
@@ -6532,11 +4333,7 @@ char pcd_fill_1061960c[68];
 #pragma bss_seg(".bss$106196540")
 ConVar *g_10619654;
 #pragma bss_seg(".bss$106196541")
-char pcd_fill_10619654[60];
-#pragma bss_seg()
-// 0x10619694 +12; also ?g_10619694@@3VVector@@A ?g_10619694@lifted@@3DA
-#pragma bss_seg(".bss$106196940")
-char g_10619694[12];
+char pcd_fill_10619654[64];
 #pragma bss_seg()
 // 0x106196a0 +64; also ?g_106196a0@@3VVMatrix@@A ?g_106196a0@lifted@@3DA
 #pragma bss_seg(".bss$106196a00")
@@ -6702,11 +4499,9 @@ CGlobalsView100f0250 *g_10678d4c;
 #pragma bss_seg(".bss$10678d4c1")
 char pcd_fill_10678d4c[60];
 #pragma bss_seg()
-// 0x10678d8c +12
+// 0x10678d8c +4
 #pragma bss_seg(".bss$10678d8c0")
 int g_10678d8c;
-#pragma bss_seg(".bss$10678d8c1")
-char pcd_fill_10678d8c[8];
 #pragma bss_seg()
 // 0x10678d98 +8
 #pragma bss_seg(".bss$10678d980")
@@ -6721,10 +4516,8 @@ int g_10678dcc;
 // 0x10678dd0 +4
 #pragma bss_seg(".bss$10678dd00")
 int g_10678dd0;
-#pragma bss_seg()
-// 0x10678dd4 +4; also ?g_10678dd4@@3UHudObj10678dd4@@A ?g_10678dd4@@3UWeaponRes_100a5b60@@A ?g_10678dd4@@3UXRes101a8ca0@@A ?g_10678dd4@@3UXRes@@A ?g_10678dd4@lifted@@3DA
-#pragma bss_seg(".bss$10678dd40")
-char g_10678dd4[4];
+#pragma bss_seg(".bss$10678dd01")
+char pcd_fill_10678dd0[4];
 #pragma bss_seg()
 // 0x10678dd8 +4; also ?g_10678dd8@lifted@@3HA
 #pragma bss_seg(".bss$10678dd80")
@@ -6852,169 +4645,11 @@ namespace lifted { char g_1067bca0; }
 #pragma bss_seg(".bss$1067bca01")
 char pcd_fill_1067bca0[1016];
 #pragma bss_seg()
-// 0x1067c0a0 +8
+// 0x1067c0a0 +18032
 #pragma bss_seg(".bss$1067c0a00")
 namespace lifted { int g_1067c0a0; }
 #pragma bss_seg(".bss$1067c0a01")
-char pcd_fill_1067c0a0[4];
-#pragma bss_seg()
-// 0x1067c0a8 +8
-#pragma bss_seg(".bss$1067c0a80")
-double g_1067c0a8;
-#pragma bss_seg()
-// 0x1067c0b0 +384; also ?g_1067c0b0@@3PAY02NA
-#pragma bss_seg(".bss$1067c0b00")
-char g_1067c0b0[384];
-#pragma bss_seg()
-// 0x1067c230 +8
-#pragma bss_seg(".bss$1067c2300")
-double g_1067c230;
-#pragma bss_seg()
-// 0x1067c238 +8
-#pragma bss_seg(".bss$1067c2380")
-double g_1067c238;
-#pragma bss_seg()
-// 0x1067c240 +48; also ?g_1067c240@@3PAY02NA
-#pragma bss_seg(".bss$1067c2400")
-char g_1067c240[48];
-#pragma bss_seg()
-// 0x1067c270 +24
-#pragma bss_seg(".bss$1067c2700")
-double g_1067c270[3];
-#pragma bss_seg()
-// 0x1067c288 +16
-#pragma bss_seg(".bss$1067c2880")
-double g_1067c288;
-#pragma bss_seg(".bss$1067c2881")
-char pcd_fill_1067c288[8];
-#pragma bss_seg()
-// 0x1067c2a0 +72; also ?g_1067c2a0@@3PAY02NA
-#pragma bss_seg(".bss$1067c2a00")
-char g_1067c2a0[72];
-#pragma bss_seg()
-// 0x1067c2e8 +8
-#pragma bss_seg(".bss$1067c2e80")
-double g_1067c2e8;
-#pragma bss_seg()
-// 0x1067c2f0 +8
-#pragma bss_seg(".bss$1067c2f00")
-double g_1067c2f0;
-#pragma bss_seg()
-// 0x1067c2f8 +40
-#pragma bss_seg(".bss$1067c2f80")
-double g_1067c2f8[5];
-#pragma bss_seg()
-// 0x1067c4b8 +56; also ?g_1067c4b8@@3PAY02NA
-#pragma bss_seg(".bss$1067c4b80")
-char g_1067c4b8[56];
-#pragma bss_seg()
-// 0x1067c4f0 +128
-#pragma bss_seg(".bss$1067c4f00")
-double g_1067c4f0[16];
-#pragma bss_seg()
-// 0x1067c570 +384; also ?g_1067c570@@3PAY02NA
-#pragma bss_seg(".bss$1067c5700")
-char g_1067c570[384];
-#pragma bss_seg()
-// 0x1067c6f0 +8
-#pragma bss_seg(".bss$1067c6f00")
-double g_1067c6f0;
-#pragma bss_seg()
-// 0x1067c6f8 +6728; also ?g_1067c6f8@@3PAY02NA
-#pragma bss_seg(".bss$1067c6f80")
-char g_1067c6f8[6728];
-#pragma bss_seg()
-// 0x1067e140 +128
-#pragma bss_seg(".bss$1067e1400")
-double g_1067e140[16];
-#pragma bss_seg()
-// 0x1067e1c0 +16
-#pragma bss_seg(".bss$1067e1c00")
-double g_1067e1c0[2];
-#pragma bss_seg()
-// 0x1067e1d0 +1024; also ?g_1067e1d0@@3PAY0BA@NA
-#pragma bss_seg(".bss$1067e1d00")
-char g_1067e1d0[1024];
-#pragma bss_seg()
-// 0x1067e5d0 +8
-#pragma bss_seg(".bss$1067e5d00")
-double g_1067e5d0;
-#pragma bss_seg()
-// 0x1067e5d8 +24
-#pragma bss_seg(".bss$1067e5d80")
-double g_1067e5d8[3];
-#pragma bss_seg()
-// 0x1067e5f0 +6912; also ?g_1067e5f0@@3PAY122UOptEntry_101ce430@@A
-#pragma bss_seg(".bss$1067e5f00")
-char g_1067e5f0[6912];
-#pragma bss_seg()
-// 0x106800f0 +8
-#pragma bss_seg(".bss$106800f00")
-double g_106800f0;
-#pragma bss_seg()
-// 0x106800f8 +96; also ?g_106800f8@@3PAY112NA
-#pragma bss_seg(".bss$106800f80")
-char g_106800f8[96];
-#pragma bss_seg()
-// 0x10680158 +384; also ?g_10680158@@3PAY02NA
-#pragma bss_seg(".bss$106801580")
-char g_10680158[384];
-#pragma bss_seg()
-// 0x106802d8 +392
-#pragma bss_seg(".bss$106802d80")
-double g_106802d8;
-#pragma bss_seg(".bss$106802d81")
-char pcd_fill_106802d8[384];
-#pragma bss_seg()
-// 0x10680460 +128
-#pragma bss_seg(".bss$106804600")
-double g_10680460[16];
-#pragma bss_seg()
-// 0x106804e0 +16
-#pragma bss_seg(".bss$106804e00")
-double g_106804e0[2];
-#pragma bss_seg()
-// 0x106804f0 +8
-#pragma bss_seg(".bss$106804f00")
-double g_106804f0;
-#pragma bss_seg()
-// 0x106804f8 +8
-#pragma bss_seg(".bss$106804f80")
-double g_106804f8;
-#pragma bss_seg()
-// 0x10680500 +40
-#pragma bss_seg(".bss$106805000")
-double g_10680500[5];
-#pragma bss_seg()
-// 0x10680540 +48
-#pragma bss_seg(".bss$106805400")
-double g_10680540[6];
-#pragma bss_seg()
-// 0x10680570 +56
-#pragma bss_seg(".bss$106805700")
-double g_10680570[7];
-#pragma bss_seg()
-// 0x106805a8 +16
-#pragma bss_seg(".bss$106805a80")
-double g_106805a8[2];
-#pragma bss_seg()
-// 0x10680640 +24
-#pragma bss_seg(".bss$106806400")
-double g_10680640[3];
-#pragma bss_seg()
-// 0x10680658 +72; also ?g_10680658@@3PAY02NA
-#pragma bss_seg(".bss$106806580")
-char g_10680658[72];
-#pragma bss_seg()
-// 0x106806e8 +16
-#pragma bss_seg(".bss$106806e80")
-double g_106806e8[2];
-#pragma bss_seg()
-// 0x10680708 +8
-#pragma bss_seg(".bss$106807080")
-int g_10680708;
-#pragma bss_seg(".bss$106807081")
-char pcd_fill_10680708[4];
+char pcd_fill_1067c0a0[18024];
 #pragma bss_seg()
 // 0x10680710 +668
 #pragma bss_seg(".bss$106807100")
@@ -7054,19 +4689,9 @@ unsigned char g_10680c90;
 #pragma bss_seg(".bss$10680c901")
 char pcd_fill_10680c90[12];
 #pragma bss_seg()
-// 0x10680ca0 +392; also ?g_10680ca0@@3VCUnknown10141210@@A
+// 0x10680ca0 +416; also ?g_10680ca0@@3VCUnknown10141210@@A
 #pragma bss_seg(".bss$10680ca00")
-char g_10680ca0[392];
-#pragma bss_seg()
-// 0x10680e28 +8; also ?g_10680e28@@3DA
-#pragma bss_seg(".bss$10680e280")
-unsigned char g_10680e28;
-#pragma bss_seg(".bss$10680e281")
-char pcd_fill_10680e28[4];
-#pragma bss_seg()
-// 0x10680e30 +16; also ?g_10680e30@@3UIdRec@@A
-#pragma bss_seg(".bss$10680e300")
-char g_10680e30[16];
+char g_10680ca0[416];
 #pragma bss_seg()
 // 0x10680e40 +32
 #pragma bss_seg(".bss$10680e400")
