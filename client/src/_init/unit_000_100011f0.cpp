@@ -8076,6 +8076,14 @@ int g_102ed080 = ClientClassInit((DT_TEBubbleTrail::ignored *)0);
 C_TEDecal g_102ed258;
 // END FUNCTION
 
+// FUNCTION: 0x10035ee0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10035f30();
+extern RecvTable g_102ed454;
+ClientClassReg g_102ed298("CTEDecal", 0, (void *)sub_10035f30, &g_102ed454);
+// END FUNCTION
+
 // FUNCTION: 0x10035f40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ed454;
