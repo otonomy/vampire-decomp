@@ -14928,6 +14928,7 @@
 0x1025784c data   ??_R3C_WeaponRanged_Thaumaturgy@@8 ??_R3C_WeaponRanged_Thaumaturgy@@8
 0x1025785c data   ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Thaumaturgy@@6BIClientThinkable@@@
 0x10257870 data   ??_R4C_TEConcussiveExplosion@@6BC_TEParticleSystem@@@ ??_R4C_TEConcussiveExplosion@@6BC_TEParticleSystem@@@
+0x10257870 data   ??_R4C_TEConcussiveExplosion@@6BIClientUnknown@@@ ??_R4C_TEConcussiveExplosion@@6BIClientUnknown@@@
 0x10257884 data   ??_R13?0A@A@IClientNetworkable@@8 ??_R13?0A@A@IClientNetworkable@@8
 0x1025789c data   ??_R1A@?0A@A@C_BaseTempEntity@@8 ??_R1A@?0A@A@C_BaseTempEntity@@8
 0x102578b4 data   ??_R1A@?0A@A@C_TEParticleSystem@@8 ??_R1A@?0A@A@C_TEParticleSystem@@8
