@@ -4231,6 +4231,21 @@ template <> int ClientClassInit<DT_ItemGRingSilver::ignored>(DT_ItemGRingSilver:
 int g_102e0e64 = ClientClassInit((DT_ItemGRingSilver::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10018810 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10018840();
+class CLinkEntity_10018820
+{
+public:
+	CLinkEntity_10018820()
+	{
+		sub_100cde00()->vfunc0("item_g_watch_normal", "C_ItemGWatchNormal", 2424, (void *(*)(void))sub_10018840);
+	}
+};
+CLinkEntity_10018820 g_CLinkEntity_10018820;
+// END FUNCTION
+
 // FUNCTION: 0x10018990 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3138;
