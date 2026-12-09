@@ -17611,6 +17611,7 @@
 0x10264944 data   ??_R3C_AI_BaseNPCTroika@@8 ??_R3C_AI_BaseNPCTroika@@8
 0x10264954 data   ??_R4C_AI_BaseNPCTroika@@6BIClientThinkable@@@ ??_R4C_AI_BaseNPCTroika@@6BIClientThinkable@@@
 0x10264968 data   ??_R4C_BaseVCombatCharacter@@6BC_BaseCombatCharacter@@@ ??_R4C_BaseVCombatCharacter@@6BC_BaseCombatCharacter@@@
+0x10264968 data   ??_R4C_BaseVCombatCharacter@@6BIClientUnknown@@@ ??_R4C_BaseVCombatCharacter@@6BIClientUnknown@@@
 0x1026497c data   ??_R4C_BaseVCombatCharacter@@6BIClientRenderable@@@ ??_R4C_BaseVCombatCharacter@@6BIClientRenderable@@@
 0x10264990 data   ??_R4C_BaseVCombatCharacter@@6BIClientNetworkable@@@ ??_R4C_BaseVCombatCharacter@@6BIClientNetworkable@@@
 0x102649a4 data   ??_R4C_BaseVCombatCharacter@@6BIClientCollideable@@@ ??_R4C_BaseVCombatCharacter@@6BIClientCollideable@@@
