@@ -10670,6 +10670,7 @@
 0x1018b060 func   ?sub_1018b060@CAnimState@@QAEXXZ CAnimState::sub_1018b060
 0x1018b110 func   ?sub_1018b110@CAnimState@@QAEXXZ CAnimState::sub_1018b110
 0x1018b1f0 func   ?sub_1018b1f0@CStudiomodelPanel@@QAEPAXPAXPBD@Z CStudiomodelPanel::sub_1018b1f0
+0x1018b240 func   ?vfunc88@CStudiomodelPanel@@UAEXH@Z CStudiomodelPanel::vfunc88
 0x1018b240 func   ?vfunc88@CStudiomodelPanel@@UAEXXZ CStudiomodelPanel::vfunc88
 0x1018b250 func   ??_GCStudiomodelPanel@@UAEPAXI@Z ??_GCStudiomodelPanel@@UAEPAXI@Z
 0x1018b270 func   ??1CStudiomodelPanel@@UAE@XZ CStudiomodelPanel::~CStudiomodelPanel
