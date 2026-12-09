@@ -12194,6 +12194,7 @@
 0x101c6c70 func   ??1MenuItem@vgui2@@UAE@XZ vgui2::MenuItem::~MenuItem
 0x101c6cb0 func   ?vfunc166@MenuItem@vgui2@@UAEXXZ vgui2::MenuItem::vfunc166
 0x101c6de0 func   ?vfunc0@MenuItemCheckImage@@UAEHXZ MenuItemCheckImage::vfunc0
+0x101c6de0 func   ?vfunc0@MenuItemCheckImage@@UAEXXZ MenuItemCheckImage::vfunc0
 0x101c6ea0 func   ??_GMenuItemCheckImage@@UAEPAXI@Z ??_GMenuItemCheckImage@@UAEPAXI@Z
 0x101c6ec0 func   ?vfunc101@MenuItem@vgui2@@UAEXXZ vgui2::MenuItem::vfunc101
 0x101c6f00 func   ?sub_101c6f00@CUnknown101c6f00@@QAEXXZ CUnknown101c6f00::sub_101c6f00
