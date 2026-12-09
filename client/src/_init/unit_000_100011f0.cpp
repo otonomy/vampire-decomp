@@ -8910,6 +8910,11 @@ ConVar g_103eefa8("crosshair_rot", "0.0f", 0);
 ConVar g_103eeff0("mm_verbose", "0", 0);
 // END FUNCTION
 
+// FUNCTION: 0x10065520 size=0x5
+#include "CVMainMenuInterface.h"
+CVMainMenuInterface g_103ef088;
+// END FUNCTION
+
 // FUNCTION: 0x10065630 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
