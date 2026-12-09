@@ -15730,6 +15730,7 @@
 0x1025b9a8 data   ??_R3C_ElderVitaePack@@8 ??_R3C_ElderVitaePack@@8
 0x1025b9b8 data   ??_R4C_ElderVitaePack@@6BIClientThinkable@@@ ??_R4C_ElderVitaePack@@6BIClientThinkable@@@
 0x1025b9cc data   ??_R4C_WeaponIArmor@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponIArmor@@6BC_BaseCombatWeapon@@@
+0x1025b9cc data   ??_R4C_WeaponIArmor@@6BIClientUnknown@@@ ??_R4C_WeaponIArmor@@6BIClientUnknown@@@
 0x1025b9e0 data   ??_R4C_WeaponIArmor@@6BIClientRenderable@@@ ??_R4C_WeaponIArmor@@6BIClientRenderable@@@
 0x1025b9f4 data   ??_R4C_WeaponIArmor@@6BIClientNetworkable@@@ ??_R4C_WeaponIArmor@@6BIClientNetworkable@@@
 0x1025ba08 data   ??_R4C_WeaponIArmor@@6BIClientCollideable@@@ ??_R4C_WeaponIArmor@@6BIClientCollideable@@@
