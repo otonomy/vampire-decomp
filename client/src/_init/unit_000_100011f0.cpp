@@ -7516,6 +7516,21 @@ ConVar g_102e7220("torchlight_slow", "7", 0);
 ConVar g_102e0048("torchlight_exponent", "1", 0);
 // END FUNCTION
 
+// FUNCTION: 0x10027540 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10027570();
+class CLinkEntity_10027550
+{
+public:
+	CLinkEntity_10027550()
+	{
+		sub_100cde00()->vfunc0("item_w_flamethrower", "C_WeaponRanged_FlameThrower", 5744, (void *(*)(void))sub_10027570);
+	}
+};
+CLinkEntity_10027550 g_CLinkEntity_10027550;
+// END FUNCTION
+
 // FUNCTION: 0x10027650 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ea138;
