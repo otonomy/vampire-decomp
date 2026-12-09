@@ -4736,6 +4736,14 @@ public:
 CLinkEntity_1001ab20 g_CLinkEntity_1001ab20;
 // END FUNCTION
 
+// FUNCTION: 0x1001abe0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001ac30();
+extern RecvTable g_102e2244;
+ClientClassReg g_102e2620("CItemGVampyrApocrypha", (void *)sub_1001ac30, 0, &g_102e2244);
+// END FUNCTION
+
 // FUNCTION: 0x1001ac90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e2244;
