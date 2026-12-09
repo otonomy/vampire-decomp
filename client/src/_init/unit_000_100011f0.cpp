@@ -9043,6 +9043,14 @@ public:
 CLinkEntity_1007e490 g_CLinkEntity_1007e490;
 // END FUNCTION
 
+// FUNCTION: 0x1007f310 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1007f360();
+extern RecvTable g_104867b4;
+ClientClassReg g_104867c8("CBaseParticleEntity", (void *)sub_1007f360, 0, &g_104867b4);
+// END FUNCTION
+
 // FUNCTION: 0x1007f3a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104867b4;
