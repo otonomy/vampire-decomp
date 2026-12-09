@@ -16975,6 +16975,7 @@
 0x10261dcc data   ??_R3C_TEBreakModel@@8 ??_R3C_TEBreakModel@@8
 0x10261ddc data   ??_R4C_TEBreakModel@@6BIClientNetworkable@@@ ??_R4C_TEBreakModel@@6BIClientNetworkable@@@
 0x10261df0 data   ??_R4C_TEBSPDecal@@6BC_BaseTempEntity@@@ ??_R4C_TEBSPDecal@@6BC_BaseTempEntity@@@
+0x10261df0 data   ??_R4C_TEBSPDecal@@6BIClientUnknown@@@ ??_R4C_TEBSPDecal@@6BIClientUnknown@@@
 0x10261e04 data   ??_R1A@?0A@A@C_TEBSPDecal@@8 ??_R1A@?0A@A@C_TEBSPDecal@@8
 0x10261e1c data   ??_R2C_TEBSPDecal@@8 ??_R2C_TEBSPDecal@@8
 0x10261e34 data   ??_R3C_TEBSPDecal@@8 ??_R3C_TEBSPDecal@@8
