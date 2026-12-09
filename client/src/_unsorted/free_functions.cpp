@@ -19139,6 +19139,12 @@ int CUnknown1002d710::sub_1002d710(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002d770 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+PrecacheEffectImpacts::ClientEffectRegister g_102eada4;
+// END FUNCTION
+
 // FUNCTION: 0x1002dab0 size=0x222
 #include "CGameTrace.h"
 #include "Vector.h"
