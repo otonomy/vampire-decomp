@@ -4071,6 +4071,14 @@ public:
 CLinkEntity_10017ba0 g_CLinkEntity_10017ba0;
 // END FUNCTION
 
+// FUNCTION: 0x10017c60 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10017cb0();
+extern RecvTable g_102e3b54;
+ClientClassReg g_102e67c4("CItemGCarStereo", (void *)sub_10017cb0, 0, &g_102e3b54);
+// END FUNCTION
+
 // FUNCTION: 0x10017d10 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3b54;
