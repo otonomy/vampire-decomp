@@ -9723,6 +9723,14 @@ template <> int ClientClassInit<DT_OrnamentProp::ignored>(DT_OrnamentProp::ignor
 int g_104a3a20 = ClientClassInit((DT_OrnamentProp::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100be2e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100be330();
+extern RecvTable g_104a3d40;
+ClientClassReg g_104a3d24("CRopeKeyframe", (void *)sub_100be330, 0, &g_104a3d40);
+// END FUNCTION
+
 // FUNCTION: 0x100c0970 size=0xa
 #include "ConVar.h"
 ConVar g_104a4210("soundscape_fadetime", "3.0", 0, "Time to crossfade sound effects between soundscapes");
