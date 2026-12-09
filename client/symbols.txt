@@ -17377,6 +17377,7 @@
 0x102638e8 data   ??_R2CHudDialog@@8 ??_R2CHudDialog@@8
 0x10263904 data   ??_R3CHudDialog@@8 ??_R3CHudDialog@@8
 0x10263914 data   ??_R4CHudDialog@@6BIManagedHudElement@@@ ??_R4CHudDialog@@6BIManagedHudElement@@@
+0x10263928 data   ??_R4CHudInfo@@6BCBasePanel@@@ ??_R4CHudInfo@@6BCBasePanel@@@
 0x10263928 data   ??_R4CHudInfo@@6BCManagedHudElement@@@ ??_R4CHudInfo@@6BCManagedHudElement@@@
 0x1026393c data   ??_R1A@?0A@A@CHudInfo@@8 ??_R1A@?0A@A@CHudInfo@@8
 0x10263954 data   ??_R2CHudInfo@@8 ??_R2CHudInfo@@8
