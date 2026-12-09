@@ -84,6 +84,14 @@ public:
 CLinkEntity_10002f90 g_CLinkEntity_10002f90;
 // END FUNCTION
 
+// FUNCTION: 0x10003280 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100032d0();
+extern RecvTable g_102de8e0;
+ClientClassReg g_102de8c0("CItemPhysicsHand", (void *)sub_100032d0, 0, &g_102de8e0);
+// END FUNCTION
+
 // FUNCTION: 0x10003e40 size=0xa
 #include "RecvTable.h"
 RecvTable g_102decf0;
