@@ -29,8 +29,7 @@ public:
 		{
 			for (int i = 0; i < m_nUsed; i++)
 			{
-				if (m_ppData[i])
-					delete m_ppData[i];
+				delete m_ppData[i];
 				m_ppData[i] = 0;
 			}
 			delete m_ppData;
