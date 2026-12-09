@@ -48,7 +48,7 @@ public:
 	int m_nUsed;	// +0x14
 	T **m_ppData;	// +0x18
 };
-class CVFeatList_t : public VSupportList_t<CVFeat>
+class CVFeatList_t : public VSupportList_t<CUnknown1014ada0>
 {
 public:
 	virtual float vfunc0(int i);
