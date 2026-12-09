@@ -2007,6 +2007,7 @@
 0x10028d20 func   ?sub_10028d20@CCameraShotTable@@QAEXPAVCUnknown10248a50@@@Z CCameraShotTable::sub_10028d20
 0x100291b0 func   ??0CCameraShotAttach@@QAE@XZ CCameraShotAttach::CCameraShotAttach
 0x100291b0 func   ?sub_100291b0@CUnknown100291b0@@QAEPAXXZ CUnknown100291b0::sub_100291b0
+0x100291c0 func   ??0CCameraShotTable@@QAE@XZ CCameraShotTable::CCameraShotTable
 0x100291c0 func   ?sub_100291c0@@YIPAHPAH@Z sub_100291c0
 0x10029200 func   ?sub_10029200@CCameraShotTable@@QAEXPBD@Z CCameraShotTable::sub_10029200
 0x10029370 func   ?sub_10029370@@YIXPAUSVecHolder@@@Z sub_10029370
