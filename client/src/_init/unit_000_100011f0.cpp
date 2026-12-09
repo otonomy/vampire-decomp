@@ -9867,6 +9867,14 @@ extern RecvTable g_104a5424;
 ClientClassReg g_104a5438("CVGuiScreen", (void *)sub_100c8e90, 0, &g_104a5424);
 // END FUNCTION
 
+// FUNCTION: 0x100ca240 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100ca290();
+extern RecvTable g_104a545c;
+ClientClassReg g_104a56b4("CWorld", (void *)sub_100ca290, 0, &g_104a545c);
+// END FUNCTION
+
 // FUNCTION: 0x100cb2d0 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
