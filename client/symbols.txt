@@ -17892,6 +17892,7 @@
 0x10265ed0 data   ??_R3C_LightGlow@@8 ??_R3C_LightGlow@@8
 0x10265ee0 data   ??_R4C_LightGlow@@6BIClientThinkable@@@ ??_R4C_LightGlow@@6BIClientThinkable@@@
 0x10265ef4 data   ??_R4C_PhysBox@@6BC_BaseEntity@@@ ??_R4C_PhysBox@@6BC_BaseEntity@@@
+0x10265ef4 data   ??_R4C_PhysBox@@6BIClientUnknown@@@ ??_R4C_PhysBox@@6BIClientUnknown@@@
 0x10265f08 data   ??_R4C_PhysBox@@6BIClientRenderable@@@ ??_R4C_PhysBox@@6BIClientRenderable@@@
 0x10265f1c data   ??_R4C_PhysBox@@6BIClientNetworkable@@@ ??_R4C_PhysBox@@6BIClientNetworkable@@@
 0x10265f30 data   ??_R4C_PhysBox@@6BIClientCollideable@@@ ??_R4C_PhysBox@@6BIClientCollideable@@@
