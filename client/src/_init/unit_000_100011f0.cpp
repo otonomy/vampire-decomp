@@ -9399,6 +9399,21 @@ extern RecvTable g_1049fd54;
 ClientClassReg g_1049fdac("CBasePlayer", (void *)sub_100a4a70, 0, &g_1049fd54);
 // END FUNCTION
 
+// FUNCTION: 0x100a5230 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100a5260();
+class CLinkEntity_100a5240
+{
+public:
+	CLinkEntity_100a5240()
+	{
+		sub_100cde00()->vfunc0("player", "C_BasePlayer", 6928, (void *(*)(void))sub_100a5260);
+	}
+};
+CLinkEntity_100a5240 g_CLinkEntity_100a5240;
+// END FUNCTION
+
 // FUNCTION: 0x100ac790 size=0xa
 #include "ConVar.h"
 ConVar g_104a0f30("money", "1", 0);
