@@ -15973,6 +15973,7 @@
 0x1025cd94 data   ??_R3C_ItemGLillyPurse@@8 ??_R3C_ItemGLillyPurse@@8
 0x1025cda4 data   ??_R4C_ItemGLillyPurse@@6BIClientThinkable@@@ ??_R4C_ItemGLillyPurse@@6BIClientThinkable@@@
 0x1025cdb8 data   ??_R4C_ItemGBailbondReceipt@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGBailbondReceipt@@6BC_BaseCombatWeapon@@@
+0x1025cdb8 data   ??_R4C_ItemGBailbondReceipt@@6BIClientUnknown@@@ ??_R4C_ItemGBailbondReceipt@@6BIClientUnknown@@@
 0x1025cdcc data   ??_R4C_ItemGBailbondReceipt@@6BIClientRenderable@@@ ??_R4C_ItemGBailbondReceipt@@6BIClientRenderable@@@
 0x1025cde0 data   ??_R4C_ItemGBailbondReceipt@@6BIClientNetworkable@@@ ??_R4C_ItemGBailbondReceipt@@6BIClientNetworkable@@@
 0x1025cdf4 data   ??_R4C_ItemGBailbondReceipt@@6BIClientCollideable@@@ ??_R4C_ItemGBailbondReceipt@@6BIClientCollideable@@@
