@@ -7256,6 +7256,14 @@ public:
 CLinkEntity_10025f20 g_CLinkEntity_10025f20;
 // END FUNCTION
 
+// FUNCTION: 0x10025fe0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10026030();
+extern RecvTable g_102e36e0;
+ClientClassReg g_102e2d54("CItemKHitmanLuKey", (void *)sub_10026030, 0, &g_102e36e0);
+// END FUNCTION
+
 // FUNCTION: 0x10026090 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e36e0;
