@@ -9164,6 +9164,14 @@ extern RecvTable g_10498f90;
 ClientClassReg g_10498fa4("CBaseAnimating", (void *)sub_1008ee40, 0, &g_10498f90);
 // END FUNCTION
 
+// FUNCTION: 0x10097390 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100973e0();
+extern RecvTable g_1049cd70;
+ClientClassReg g_1049c4fc("CBaseAnimatingOverlay", (void *)sub_100973e0, 0, &g_1049cd70);
+// END FUNCTION
+
 // FUNCTION: 0x10098290 size=0xa
 #include "RecvTable.h"
 RecvTable g_1049d890;
