@@ -15702,6 +15702,7 @@
 0x1025b774 data   ??_R3C_GargoyleTalisman@@8 ??_R3C_GargoyleTalisman@@8
 0x1025b784 data   ??_R4C_GargoyleTalisman@@6BIClientThinkable@@@ ??_R4C_GargoyleTalisman@@6BIClientThinkable@@@
 0x1025b798 data   ??_R4C_BloodPack@@6BC_BaseCombatWeapon@@@ ??_R4C_BloodPack@@6BC_BaseCombatWeapon@@@
+0x1025b798 data   ??_R4C_BloodPack@@6BIClientUnknown@@@ ??_R4C_BloodPack@@6BIClientUnknown@@@
 0x1025b7ac data   ??_R4C_BloodPack@@6BIClientRenderable@@@ ??_R4C_BloodPack@@6BIClientRenderable@@@
 0x1025b7c0 data   ??_R4C_BloodPack@@6BIClientNetworkable@@@ ??_R4C_BloodPack@@6BIClientNetworkable@@@
 0x1025b7d4 data   ??_R4C_BloodPack@@6BIClientCollideable@@@ ??_R4C_BloodPack@@6BIClientCollideable@@@
