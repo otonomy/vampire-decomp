@@ -9437,6 +9437,14 @@ extern RecvTable g_104a12e4;
 ClientClassReg g_104a1508("CDynamicLight", (void *)sub_100addb0, 0, &g_104a12e4);
 // END FUNCTION
 
+// FUNCTION: 0x100ae5e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100ae630();
+extern RecvTable g_104a1798;
+ClientClassReg g_104a1520("CEnvParticle", (void *)sub_100ae630, 0, &g_104a1798);
+// END FUNCTION
+
 // FUNCTION: 0x100ae670 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a1798;
