@@ -11734,6 +11734,17 @@ int sub_101454a0(void);
 int g_105e7928 = ((int (*)(int))sub_101454a0)(0);
 // END FUNCTION
 
+// FUNCTION: 0x101462a0 size=0xa
+struct C10149860 { void * sub_10149860(); };
+struct C10149880 { void sub_10149880(); };
+struct G_105e80d0	// constructed by 0x10149860, destroyed by 0x10149880
+{
+	G_105e80d0() { ((C10149860 *)this)->sub_10149860(); }
+	~G_105e80d0() { ((C10149880 *)this)->sub_10149880(); }
+};
+G_105e80d0 g_105e80d0;
+// END FUNCTION
+
 // FUNCTION: 0x10146310 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
