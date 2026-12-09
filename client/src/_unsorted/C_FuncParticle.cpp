@@ -36,26 +36,15 @@ C_FuncParticle *pcd_emit_100b3110() { return new C_FuncParticle; }
 #include "Vector.h"
 #include "matrix3x4_t.h"
 
-// 100 bytes: one followed bone / hitbox box of C_EnvParticle
-struct FollowedElem_t
-{
-	int m_n00;
-	Vector m_v04;	// 0x04
-	Vector mins;	// 0x10
-	Vector maxs;	// 0x1c
-	Vector m_v28;	// 0x28
-	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
-};
-
 // TARGET: C_FuncParticle::vfunc121
 void C_FuncParticle::vfunc121()
 {
-	((CUtlVector<FollowedElem_t> *)m_unk0470)->RemoveAll();
-	CUtlVector<FollowedElem_t> &followed = *(CUtlVector<FollowedElem_t> *)m_unk0470;
+	m_vec470.RemoveAll();
+	CUtlVector<FollowedElem_t> &followed = m_vec470;
 	if (m_nState418 == 15) {
 		FollowedElem_t e;
-		e.mins = *(Vector *)(m_pad04c0 + 0x10);
-		e.maxs = *(Vector *)(m_pad04c0 + 0x4);
+		e.vOrg = *(Vector *)(m_pad04c0 + 0x10);
+		e.vDelta = *(Vector *)(m_pad04c0 + 0x4);
 		followed.AddToTail(e);
 	}
 }

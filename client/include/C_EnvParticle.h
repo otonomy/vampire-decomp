@@ -4,6 +4,23 @@
 #pragma once
 #include "C_BaseEntity.h"
 #include "CBaseHandle.h"
+#include "Vector.h"
+#include "matrix3x4_t.h"
+#include "utlvector.h"
+
+// 0x64 bytes: one followed bone / hitbox segment (C_EnvParticle::vfunc120 builds them, vfunc121 the box,
+// C_ThaumaturgyParticle reads vOrg/vDelta as the particle position/direction)
+struct FollowedElem_t
+{
+	int nBone;	// 0x00
+	int nHitbox;	// 0x04
+	int nAxis;	// 0x08
+	float flLen;	// 0x0c
+	Vector vOrg;	// 0x10
+	Vector vDelta;	// 0x1c
+	Vector vColor;	// 0x28
+	matrix3x4_t mat;	// 0x34
+};
 
 // the CUtlVector layout (memory, allocation count, grow size, size, debug elements) with its inline constructor
 struct CEnvParticleVec
@@ -62,8 +79,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	int m_nOld45c;	// 0x464
 	float m_f460;	// 0x468
 	int m_n464;	// 0x46c
-	CEnvParticleVec m_vec470;	// 0x470: CUtlVector<FollowedElem_t>
-#define m_unk0470 (m_vec470.m_data)
+	CUtlVector<FollowedElem_t> m_vec470;	// 0x470
 	int m_n47c;	// 0x484
 	int m_n480;	// 0x488
 	CEnvParticleVec m_vec48c;	// 0x48c

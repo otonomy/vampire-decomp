@@ -19855,6 +19855,61 @@ fail:
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002bde0 size=0x1c6
+#include "engineclient.h"
+#include "utllinkedlist.h"
+
+class ICommandLine
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual const char *CheckParm( const char *psz, const char **ppszValue = 0 ) const;
+};
+
+extern "C" {
+__declspec(dllimport) void Msg( const char *pMsg, ... );
+__declspec(dllimport) ICommandLine *CommandLine( void );
+}
+__declspec(dllimport) void Q_strncpy( char *pDest, char const *pSrc, int maxLen );
+__declspec(dllimport) int Q_snprintf( char *pDest, int destLen, char const *pFormat, ... );
+
+extern char g_102eabb0[260];
+// the map list of the pack-file / node-graph build: a file-static of the unit all its users share (VC6 allocates
+// registers differently around a file-static; with `extern` this function does not match)
+static CUtlLinkedList<const char *, unsigned short> g_102eacb4;
+extern bool g_102eacf8;
+extern bool g_102eacf9;
+extern int g_102eacfc;
+
+// TARGET: sub_1002bde0
+void sub_1002bde0()
+{
+	char cmd[512];
+	g_102eacfc = 0;
+	if ( g_102eacb4.Count() > 0 )
+	{
+		Q_strncpy( g_102eabb0, g_102eacb4.Element( g_102eacb4.Head() ), 260 );
+		g_102eacf8 = false;
+		Q_snprintf( cmd, sizeof( cmd ), "map \"%s\"", g_102eabb0 );
+		Msg( "BUILD COMMAND: %s\n", cmd );
+		engine->ClientCmd( cmd );
+		g_102eacb4.Remove( g_102eacb4.Head() );
+	}
+	else
+	{
+		filesystem->vfunc37();
+		if ( CommandLine()->CheckParm( "-packinglist_only" ) || CommandLine()->CheckParm( "-buildpackfiles" ) )
+		{
+			Msg( "BUILD COMMAND: %s\n", "packfiles" );
+			engine->ClientCmd( "packfiles" );
+		}
+		g_102eacf9 = false;
+		Msg( "BUILD COMMAND: %s\n", "quit" );
+		engine->ClientCmd( "quit" );
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002bfb0 size=0x63
 #include "engineclient.h"
 
@@ -45971,6 +46026,49 @@ void sub_10066780(Vector &pos, int b, int c, float *col, bool flag) {
   float y = -((((float)py / (float)s->h * 2.0f - 1.0f) * ((float)s->h / (float)s->w)) * s->f30);
   Vector dir = s->b * x + s->a + s->c * y;
   pos = dir * (s->f5c * 1.5) + s->org; }
+}
+// END FUNCTION
+
+// FUNCTION: 0x10066900 size=0x1ed
+// MM_menu_emitter create callback (CVMainMenu::sub_10067030 registers it after MM_cursor_emitter = 0x10066780).
+// Same shape as the matched cursor emitter: alpha clamp into col[3]/col[10], then a screen point -> world point
+// through the menu's CViewSetup (m_View at +0x318: width +0xc, height +0x10, tan(fov/2) +0x30, origin +0x38,
+// zNear +0x5c) and the camera basis m_vecForward/m_vecRight/m_vecUp (+0x384/+0x390/+0x39c = view +0x6c..).
+// The point is a random spot inside the highlighted menu item's text box (sub_10067990: GetPos + GetContentSize).
+#include "Vector.h"
+struct MMView_10066900 { char p0[0xc]; int width; int height; char p1[0x30 - 0x14]; float m_flTanHalfFov; char p2[0x38 - 0x34]; Vector origin; char p3[0x5c - 0x44]; float zNear; char p4[0x6c - 0x60]; Vector m_vecForward; Vector m_vecRight; Vector m_vecUp; };
+struct MMMenu_10066900
+{
+	char pad[0x2e0]; float m_flAlpha;
+	char pad2[0x318 - 0x2e4];
+	MMView_10066900 m_View;
+	bool sub_10067990(int *, int *, int *, int *);
+};
+extern MMMenu_10066900 *g_103ef0b4;
+extern "C" __declspec(dllimport) float RandomFloat(float flMinVal = 0.0f, float flMaxVal = 1.0f);
+
+#define REMAP(val, A, B, C, D) ((C) + ((D) - (C)) * ((val) - (A)) / ((B) - (A)))
+void sub_10066900(Vector &pos, int b, int c, float *col, bool flag)
+{
+	float v = g_103ef0b4->m_flAlpha * 0.003921569f;
+	v = v * 4.0f;
+	float r = v > 1.0f ? 1.0f : (v < 0.0f ? 0.0f : v);
+	col[3] = r;
+	col[10] = r;
+	if (flag) {
+		int x, y, w, h;
+		if (g_103ef0b4->sub_10067990(&x, &y, &w, &h)) {
+			MMView_10066900 *s = &g_103ef0b4->m_View;
+			float density = 500.0f / (w * h);
+			float px = x + REMAP(RandomFloat(0.0f, 1.0f), 0.0f, 1.0f, 0.0f, w);
+			float py = y + REMAP(RandomFloat(0.0f, 1.0f), 0.0f, 1.0f, 0.0f, h);
+			float sx = (px / s->width * 2.0f - 1.0f) * s->m_flTanHalfFov;
+			float sy = -((py / s->height * 2.0f - 1.0f) * ((float)s->height / s->width) * s->m_flTanHalfFov);
+			Vector dir = s->m_vecRight * sx + s->m_vecForward + s->m_vecUp * sy;
+			pos = dir * (s->zNear * 1.5) + s->origin;
+			col[10] = r * density;
+		}
+	}
 }
 // END FUNCTION
 
@@ -76809,17 +76907,6 @@ void C_EnvParticle::sub_100af810()
 #include "matrix3x4_t.h"
 extern "C" void (*g_101e3120)(int, const char *, ...);
 
-// 100 bytes: one followed bone / hitbox box of C_EnvParticle
-struct FollowedElem_t
-{
-	int m_n00;
-	Vector m_v04;	// 0x04
-	Vector mins;	// 0x10
-	Vector maxs;	// 0x1c
-	Vector m_v28;	// 0x28
-	matrix3x4_t matrix;	// 0x34 (AngleMatrix output, see C_EnvParticle::vfunc121)
-};
-
 struct ViewInfo_100b02c0 { char m_pad[0x38]; Vector m_origin; };
 struct ViewObj_100b02c0
 {
@@ -76833,19 +76920,19 @@ extern ViewObj_100b02c0 *g_102d43d8;
 void C_EnvParticle::sub_100b02c0()
 {
 	ViewInfo_100b02c0 *view = g_102d43d8->vfunc14();
-	CUtlVector<FollowedElem_t> *pVec = (CUtlVector<FollowedElem_t> *)&m_unk0470[0];
+	CUtlVector<FollowedElem_t> *pVec = &m_vec470;
 	pVec->RemoveAll();
-	CUtlVector<FollowedElem_t> &followed = *(CUtlVector<FollowedElem_t> *)m_unk0470;
+	CUtlVector<FollowedElem_t> &followed = m_vec470;
 	if (view && (m_nState418 == 10 || m_nState418 == 11)) {
 		Vector t(*(float *)&m_n444, *(float *)&m_n444, *(float *)&m_n444);
 		FollowedElem_t e;
-		e.mins = view->m_origin - t;
-		e.maxs = view->m_origin + t;
+		e.vOrg = view->m_origin - t;
+		e.vDelta = view->m_origin + t;
 		followed.AddToTail(e);
-		e.mins = view->m_origin - t;
+		e.vOrg = view->m_origin - t;
 		followed.AddToTail(e);
 		if (m_nState418 == 11)
-			followed[0].mins.z = view->m_origin.z;
+			followed[0].vOrg.z = view->m_origin.z;
 	} else {
 		g_101e3120(1, "C_EnvParticle::UpdateFollowedPlayerBox ERROR\n");
 	}
@@ -76857,15 +76944,6 @@ void C_EnvParticle::sub_100b02c0()
 #include "ehandle.h"
 #include "utlvector.h"
 
-struct FollowedElem_t
-{
-	int m_unk00;
-	int m_unk04;
-	int m_unk08;
-	int m_unk0c;
-	int m_unk10[21];
-};
-
 template <> void CUtlMemory<FollowedElem_t>::Grow(int num);	// out of line in the game (0x100b4e30)
 
 // TARGET: C_EnvParticle::sub_100b0460
@@ -76875,11 +76953,11 @@ void C_EnvParticle::sub_100b0460()
 	if (!pOwner)
 		return;
 	FollowedElem_t elem;
-	if (!pOwner->vfunc116(m_n41c, (int)elem.m_unk10))
+	if (!pOwner->vfunc116(m_n41c, (int)&elem.vOrg))
 		return;
-	CUtlVector<FollowedElem_t> *pVec = (CUtlVector<FollowedElem_t> *)&m_unk0470[0];
+	CUtlVector<FollowedElem_t> *pVec = &m_vec470;
 	pVec->RemoveAll();
-	((CUtlVector<FollowedElem_t> *)&m_unk0470[0])->AddToTail(elem);
+	m_vec470.AddToTail(elem);
 }
 // END FUNCTION
 
@@ -180757,6 +180835,684 @@ char __stdcall sub_1016d110(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016d150 size=0x1978
+#include "VBarterUI.h"
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "CHud.h"
+#include "ehandle.h"
+#include "utlvector.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define VS1(n) virtual void s##n();
+#define VS10(n) VS1(n##0) VS1(n##1) VS1(n##2) VS1(n##3) VS1(n##4) VS1(n##5) VS1(n##6) VS1(n##7) VS1(n##8) VS1(n##9)
+
+struct VBLPanel
+{
+	VS10(0) VS10(1) VS1(20)
+	virtual void SetVisible(bool b);	// 21
+	VS1(22) VS1(23) VS1(24) VS1(25) VS1(26) VS1(27) VS1(28) VS1(29)
+	VS10(3) VS1(40) VS1(41) VS1(42) VS1(43) VS1(44) VS1(45) VS1(46) VS1(47) VS1(48)
+	virtual void vfunc49();	// 49
+	VS10(5) VS10(6) VS10(7) VS10(8) VS10(9)
+	VS1(100) VS1(101) VS1(102) VS1(103) VS1(104) VS1(105) VS1(106) VS1(107)
+	virtual void SetText(const char *psz);	// 108
+	VS1(109) VS1(110)
+	virtual void SetFont(int n);	// 111
+	VS1(112) VS1(113) VS1(114) VS1(115) VS1(116)
+	virtual void vfunc117(int n);	// 117
+	VS1(118) VS1(119) VS1(120) VS1(121) VS1(122)
+	virtual void vfunc123(int a, int pImage, int c);	// 123
+};
+
+struct VBLabelData
+{
+	char m_pad[0xb8];
+	bool m_bb8;
+	bool m_bb9;
+	bool m_bSelected;
+	char m_padbb;
+	CBaseHandle m_hItem;
+	int m_nc0;
+	int m_nc4;
+	void sub_101a9980(int *x, int *y, int *w, int *h);
+	void sub_101a9950(int x, int y, int w, int h);
+};
+
+struct VBIconData { char m_pad[0x84]; struct VBStatInfo *m_p84; };
+struct VBStatInfo { const char *sub_1005d750(); };
+
+struct VBItemData
+{
+	char m_pad[0x2668];
+	int m_n2668;
+};
+
+struct VBItem
+{
+	VS1(00)
+	virtual const CBaseHandle &GetRefEHandle();	// 1
+	VS1(02) VS1(03) VS1(04) VS1(05) VS1(06) VS1(07) VS1(08) VS1(09)
+	VS10(1) VS10(2) VS10(3) VS10(4) VS10(5) VS10(6) VS10(7) VS10(8) VS10(9)
+	VS10(10) VS10(11) VS10(12) VS10(13) VS10(14) VS10(15)
+	VS1(1160) VS1(1161) VS1(1162) VS1(1163) VS1(1164) VS1(1165) VS1(1166) VS1(1167) VS1(1168)
+	virtual int vfunc169();	// 169
+	VS1(1170) VS1(1171) VS1(1172) VS1(1173) VS1(1174) VS1(1175) VS1(1176)
+	virtual bool vfunc177();	// 177
+	VS1(1178) VS1(1179) VS10(18) VS10(19) VS10(20) VS10(21)
+	VS1(1220) VS1(1221) VS1(1222)
+	virtual const char *GetItemName();	// 223
+	virtual VBIconData *vfunc224();	// 224
+	virtual VBIconData *vfunc225();	// 225
+	VS1(1226) VS1(1227) VS1(1228) VS1(1229) VS10(23) VS10(24)
+	virtual bool vfunc250();	// 250
+
+	void *sub_1007b160();
+	int sub_1007ccc0();
+	bool sub_1007cdc0();
+};
+
+struct VBInventory
+{
+	virtual void v0();
+	virtual int vfunc1(const char *pszName);
+	VS1(2) VS1(3) VS1(4) VS1(5) VS1(6) VS1(7) VS1(8) VS1(9)
+	VS10(1) VS10(2) VS10(3) VS10(4) VS10(5) VS10(6) VS10(7) VS10(8) VS10(9)
+	VS10(10) VS10(11) VS10(12) VS10(13) VS10(14) VS10(15)
+	VS1(1160) VS1(1161) VS1(1162) VS1(1163) VS1(1164) VS1(1165)
+	virtual VBItem *vfunc166(int cat, int k, int a);	// 166
+	virtual void vfunc167();	// 167
+	void sub_100aa480(int a);
+};
+
+struct VBInvOwner { VBInventory *sub_101ac830(); };
+struct VBPlayer : C_BasePlayer { void sub_100aa480(int a); int sub_10097f80(int idx); int sub_10097fd0(const char *pszName, int a); };
+struct VBSlotTable { int sub_10079050(int idx); };
+struct VBAmmoDefs { VS1(0) VS1(1) VS1(2) VS1(3) VS1(4) VS1(5) virtual VBSlotTable *vfunc6(); };
+struct VBItemInfoUI { void sub_10184bc0(VBItem *pItem, char bAlt, int bForce); void sub_101869c0(); };
+struct VBStatRec { int m_id; void sub_1014ada0(int id); int sub_1014b3b0(C_BasePlayer *pPlayer); };
+
+extern int g_105fb034;
+extern CUtlVector<CBaseHandle> g_1049d978;
+extern VBAmmoDefs *g_104a56fc;
+extern int g_105e8138;
+extern VBStatRec **g_105e813c;
+extern unsigned char g_10680f34;
+extern VBStatRec g_10680f40;
+extern char g_102cfaec[];
+
+void sub_1009c350();
+void __cdecl sub_1009c5b0(VBItem *pItem);
+void __cdecl sub_1016ead0(C_BasePlayer *pPlayer, VBItem *pItem);
+int sub_100cd0f0();
+int sub_100cd100();
+void __cdecl sub_1007db20();
+
+#define YRESD(v) ((double)(sub_100cd0f0() * (1.0 / 768.0)) * (v))
+#define XRESD(v) ((double)(sub_100cd100() * (1.0 / 1024.0)) * (v))
+#define XRES_MID(a, b) (((a) - (b)) * 0.5)
+#define BYTE_AT(off) (*(char *)((char *)this + (off)))
+#define ROW1(i) (m_Slots1[i])
+#define ROW2(i) (m_Slots2[i])
+#define LBL(p) ((VBLabelData *)(p))
+#define PNL(p) ((VBLPanel *)(p))
+#define HITEM(p) ((VBItem *)LBL(p)->m_hItem.Get())
+
+static __forceinline VBStatRec *GetStatRec(int id)
+{
+	for (int i = 0; i < g_105e8138; i++)
+		if (g_105e813c[i]->m_id == id)
+			return g_105e813c[i];
+	if (!(g_10680f34 & 1))
+	{
+		g_10680f34 |= 1;
+		g_10680f40.sub_1014ada0(-1);
+		atexit(sub_1007db20);
+	}
+	return &g_10680f40;
+}
+
+void VBarterUI::sub_1016d150()
+{
+	g_105fb034++;
+	PNL(m_p438)->vfunc49();
+	PNL(m_p43c)->vfunc49();
+	PNL(m_p440)->vfunc49();
+
+	VBPlayer *pPlayer = (VBPlayer *)C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
+		return;
+
+	if (BYTE_AT(0x181))
+		g_1049d978.RemoveAll();
+	else
+		sub_1009c350();
+
+	BYTE_AT(0x4d9) = 0;
+	BYTE_AT(0x4da) = 0;
+	m_b4e8 = 0;
+	int category = m_unk44c[0];
+	bool bSel1 = false;
+	bool bSel2 = false;
+	VBInventory *pScheme = ((VBInvOwner *)((char *)this + 0x10))->sub_101ac830();
+	bool bInfoShown = false;
+	int k;
+
+	if (category == 0)
+		category = 1;
+	else if (category == 7)
+		category = 1;
+	else if (category < 0)
+	{
+		if (BYTE_AT(0x181))
+		{
+			if (m_unk184 > 0)
+				category = m_unk184;
+			else
+				category = 5;
+			m_unk44c[0] = category;
+		}
+		else
+		{
+			for (k = 0; k < 0x18; k++)
+			{
+				VBLabelData *p = LBL(ROW1(k).a);
+				if (p && p->m_bSelected)
+					p->m_bSelected = false;
+			}
+			for (k = 0; k < g_1049d978.Count(); k++)
+			{
+				VBItem *pEnt = (VBItem *)g_1049d978[k].Get();
+				if (pEnt)
+				{
+					category = m_unk44c[0] = pEnt->sub_1007ccc0() + 1;
+					break;
+				}
+			}
+			if (category < 0)
+			{
+				category = 5;
+				m_unk44c[0] = category;
+			}
+		}
+	}
+
+	char szCat[0x20];
+	sprintf(szCat, "Category_%d", category);
+	VBIconData *pIcon = (VBIconData *)gHUD.GetIcon(szCat);
+	if (pIcon && pIcon->m_p84)
+	{
+		PNL(m_p42c)->vfunc123(0, pScheme->vfunc1(pIcon->m_p84->sub_1005d750()), 0);
+		PNL(m_p42c)->SetVisible(true);
+	}
+	pPlayer->vfunc167();
+
+	int nShown = 0;
+	int curY = (int)YRESD(100.0);
+	int accum = 0;
+	int xOff = 0;
+	int col = 0;
+
+	if (BYTE_AT(0x450))
+	{
+		int firstValid = -1;
+		int i;
+		if (!BYTE_AT(0x4d0))
+		{
+			for (i = 0; i < 0x20; i++)
+			{
+				VBLabelData *p = LBL(ROW2(i).a);
+				if (p && p->m_hItem.Get())
+				{
+					if (firstValid < 0)
+						firstValid = i;
+					if (!_strcmpi(((VBItem *)p->m_hItem.Get())->GetItemName(), (char *)this + 0x450))
+					{
+						LBL(ROW2(i).a)->m_bSelected = true;
+						sub_1016f5f0((C_BaseCombatWeapon *)HITEM(ROW2(i).a), !BYTE_AT(0x4d0));
+						break;
+					}
+				}
+			}
+			if (i >= 0x20 && firstValid >= 0)
+			{
+				LBL(ROW2(firstValid).a)->m_bSelected = true;
+				sub_1016f5f0((C_BaseCombatWeapon *)HITEM(ROW2(firstValid).a), !BYTE_AT(0x4d0));
+			}
+		}
+		else
+		{
+			for (i = 0; i < 0x18; i++)
+			{
+				VBLabelData *p = LBL(ROW1(i).a);
+				if (p && p->m_hItem.Get())
+				{
+					if (firstValid < 0)
+						firstValid = i;
+					if (!_strcmpi(((VBItem *)p->m_hItem.Get())->GetItemName(), (char *)this + 0x450))
+					{
+						LBL(ROW1(i).a)->m_bSelected = true;
+						sub_1016f5f0((C_BaseCombatWeapon *)HITEM(ROW1(i).a), !BYTE_AT(0x4d0));
+						break;
+					}
+				}
+			}
+			if (i >= 0x18 && firstValid >= 0)
+			{
+				LBL(ROW1(firstValid).a)->m_bSelected = true;
+				sub_1016f5f0((C_BaseCombatWeapon *)HITEM(ROW1(firstValid).a), !BYTE_AT(0x4d0));
+			}
+		}
+		BYTE_AT(0x450) = 0;
+	}
+
+	int j = category;
+	bool bOverflow = false;
+	bool bFull = false;
+	int savedK = 0;
+	int nPasses = BYTE_AT(0x181) ? (j == 5) + 1 : 1;
+	int x, y, w, h;
+
+	do
+	{
+		for (k = 0; k < 0x18; k++)
+		{
+			VBItem *pItem = (VBItem *)pPlayer->vfunc166(j - 1, k, false);
+			if (!sub_1016d110(pItem))
+				continue;
+			sub_1016ead0(pPlayer, pItem);
+			if (pItem->vfunc224())
+			{
+			char szText[0x60];
+			VBarterSlot *pRow = &ROW1(nShown);
+			if (pItem->vfunc224()->m_p84)
+			{
+				if (bOverflow)
+				{
+					bOverflow = false;
+					curY = (int)YRESD(100.0);
+					accum = 0;
+					xOff = (int)(xOff - (XRESD(100.0) + XRESD(2.0)));
+					if (++col >= 3)
+						goto done_merchant;
+				}
+				pItem->vfunc224()->m_p84->sub_1005d750();
+				if (LBL(pRow->a)->m_bb9)
+					PNL(pRow->c)->vfunc117(2);
+				else
+					PNL(pRow->c)->vfunc117(1);
+				if (LBL(pRow->a)->m_bSelected)
+				{
+					VBStatInfo *pSprite = pItem->vfunc225()->m_p84;
+					LBL(pRow->a)->m_nc0 = (int)pSprite;
+					pPlayer->sub_100aa480(0);
+					((VBItemInfoUI *)gHUD.FindElement("VItemInfoUI"))->sub_10184bc0(pItem, 0, 0);
+					bInfoShown = true;
+					sub_1016f5f0((C_BaseCombatWeapon *)pItem, true);
+					bSel1 = true;
+				}
+				else
+				{
+					VBStatInfo *pSprite = pItem->vfunc224()->m_p84;
+					LBL(pRow->a)->m_nc0 = (int)pSprite;
+				}
+				CBaseHandle &hItem = LBL(pRow->a)->m_hItem;
+				hItem = pItem->GetRefEHandle();
+				LBL(pRow->a)->m_bb8 = true;
+				int rowH;
+				if (pItem->sub_1007cdc0())
+				{
+					rowH = (int)YRESD(128.0);
+					if (LBL(pRow->a)->m_bSelected)
+						m_b4e8 = 1;
+				}
+				else
+				{
+					rowH = (int)YRESD(64.0);
+				}
+				LBL(pRow->a)->sub_101a9980(&x, &y, &w, &h);
+				y = curY;
+				x = (int)(xOff + XRES_MID(XRESD(306.0), XRESD(100.0)));
+				h = rowH;
+				LBL(pRow->a)->sub_101a9950(x, y, w, h);
+				LBL(pRow->b)->sub_101a9980(&x, &y, &w, &h);
+				y = curY;
+				x = (int)(xOff + XRES_MID(XRESD(306.0), XRESD(100.0)));
+				h = rowH;
+				LBL(pRow->b)->sub_101a9950(x, y, w, h);
+				LBL(pRow->c)->sub_101a9980(&x, &y, &w, &h);
+				y = curY;
+				x = (int)(xOff + ((XRESD(306.0) - XRESD(100.0)) * 0.5 + XRESD(0.0)));
+				LBL(pRow->c)->sub_101a9950(x, y, w, h);
+				curY += rowH;
+				accum += rowH;
+				if (accum >= YRESD(512.0))
+					bOverflow = true;
+			}
+
+			szText[0] = 0;
+			int nCount = *(int *)((char *)pItem + 0x954);
+			int ammoIdx = *(int *)((char *)pItem + 0x7a4);
+			if (pItem->vfunc250())
+			{
+				sprintf(szText, "\n%d/%d", nCount, *(int *)((char *)pItem->sub_1007b160() + 0x4fea8));
+				PNL(pRow->c)->SetFont(8);
+			}
+			else if (ammoIdx >= 0)
+			{
+				int nMax = g_104a56fc->vfunc6()->sub_10079050(ammoIdx) + ((VBItemData *)pItem->sub_1007b160())->m_n2668;
+				int nCur = pPlayer->sub_10097f80(ammoIdx);
+				sprintf(szText, "%s:%d/%d\n%s:%d", (char *)this + 0x4f9, *(int *)((char *)pItem + 0x7ac), nCur, (char *)this + 0x4e9, nMax);
+				PNL(pRow->c)->SetFont(6);
+			}
+			else
+			{
+				pItem->sub_1007b160();
+				GetStatRec(4)->sub_1014b3b0(pPlayer);
+				PNL(pRow->c)->SetFont(8);
+			}
+			PNL(pRow->c)->SetText(szText);
+			if (++nShown == 0x18)
+			{
+				nPasses = 1;
+				j--;
+				bFull = true;
+				savedK = k;
+				break;
+			}
+			}
+		}
+done_merchant:
+		nPasses--;
+		j++;
+	} while (col < 3 && nPasses);
+
+	if (nShown > 0x18)
+		nShown = 0x18;
+	if (nShown == 0x18)
+		BYTE_AT(0x4d9) = 1;
+
+	float fColW = (XRESD(100.0) + XRESD(2.0)) * 0.5;
+	int dx1 = (int)(fColW * col);
+	for (k = 0; k < nShown; k++)
+	{
+		PNL(ROW1(k).b)->SetVisible(true);
+		PNL(ROW1(k).a)->SetVisible(true);
+		PNL(ROW1(k).c)->SetVisible(true);
+		if (col)
+		{
+			LBL(ROW1(k).a)->sub_101a9980(&x, &y, &w, &h);
+			x += dx1;
+			LBL(ROW1(k).a)->sub_101a9950(x, y, w, h);
+			LBL(ROW1(k).b)->sub_101a9980(&x, &y, &w, &h);
+			x += dx1;
+			LBL(ROW1(k).b)->sub_101a9950(x, y, w, h);
+			LBL(ROW1(k).c)->sub_101a9980(&x, &y, &w, &h);
+			x += dx1;
+			LBL(ROW1(k).c)->sub_101a9950(x, y, w, h);
+		}
+	}
+	for (; k < 0x18; k++)
+	{
+		PNL(ROW1(k).b)->SetVisible(false);
+		PNL(ROW1(k).a)->SetVisible(false);
+		PNL(ROW1(k).c)->SetVisible(false);
+	}
+
+	nShown = 0;
+	curY = (int)YRESD(100.0);
+	accum = 0;
+	xOff = 0;
+	int col2 = 0;
+	bool bOverflow2 = false;
+	if (BYTE_AT(0x181) && bFull)
+	{
+		int i = savedK;
+		for (; j != 7; j++)
+		{
+			for (; i < 0x18; i++)
+			{
+				VBItem *p = (VBItem *)pPlayer->vfunc166(j - 1, i, false);
+				if (p)
+					sub_1009c5b0(p);
+			}
+			i = 0;
+		}
+	}
+
+	for (j = 0; j < g_1049d978.Count(); j++)
+	{
+		VBItem *pItem = (VBItem *)g_1049d978[j].Get();
+		void *pData = pItem->sub_1007b160();
+		bool bPair;
+		if (!pItem || !pItem->vfunc177() || !*(int *)((char *)pData + 0x2444))
+			goto next_item;
+		bPair = false;
+		if (pPlayer->sub_10097fd0(pItem->GetItemName(), pItem->vfunc169()))
+		{
+			if (*(int *)((char *)pItem->sub_1007b160() + 0x5ebd0) &&
+				((VBIconData *)*(int *)((char *)pItem->sub_1007b160() + 0x5ebd0))->m_p84 &&
+				*(int *)((char *)pItem->sub_1007b160() + 0x5ebd4) &&
+				((VBIconData *)*(int *)((char *)pItem->sub_1007b160() + 0x5ebd4))->m_p84)
+				bPair = true;
+			else if (!BYTE_AT(0x181))
+				goto next_item;
+		}
+
+		for (k = 0; k < nShown; k++)
+		{
+			if (!_strcmpi(HITEM(ROW2(k).a)->GetItemName(), pItem->GetItemName()))
+			{
+				if (pItem->vfunc250())
+				{
+					VBLabelData *p = LBL(ROW2(k).a);
+					if (p)
+					{
+						VBItem *pE = HITEM(p);
+						if (pE)
+							(*(int *)((char *)pE + 0x954))++;
+					}
+				}
+				else if (bPair)
+				{
+					LBL(ROW2(k).a)->m_nc4++;
+				}
+				goto next_item;
+			}
+		}
+
+		sub_1016ead0(pPlayer, pItem);
+		if (!pItem->vfunc224() || !pItem->vfunc225())
+			goto next_item;
+		VBarterSlot *pRow;
+		pRow = &ROW2(nShown);
+		if (pItem->vfunc224()->m_p84 && pItem->vfunc225()->m_p84)
+		{
+			if (bOverflow2)
+			{
+				bOverflow2 = false;
+				curY = (int)YRESD(100.0);
+				accum = 0;
+				xOff = (int)(xOff + (XRESD(100.0) + XRESD(2.0)));
+				col2++;
+			}
+			if (LBL(pRow->a)->m_bb9)
+				PNL(pRow->c)->vfunc117(2);
+			else
+				PNL(pRow->c)->vfunc117(1);
+			if (pItem->vfunc250())
+			{
+				if (LBL(pRow->a)->m_bSelected)
+				{
+					if (pItem->vfunc225())
+					{
+						VBStatInfo *pSprite = pItem->vfunc225()->m_p84;
+						LBL(pRow->a)->m_nc0 = (int)pSprite;
+					}
+					pPlayer->sub_100aa480(1);
+					((VBItemInfoUI *)gHUD.FindElement("VItemInfoUI"))->sub_10184bc0(pItem, 0, 0);
+					pPlayer->sub_100aa480(0);
+					bInfoShown = true;
+					bSel2 = true;
+					sub_1016f5f0((C_BaseCombatWeapon *)pItem, false);
+				}
+				else if (pItem->vfunc224())
+				{
+					VBStatInfo *pSprite = pItem->vfunc224()->m_p84;
+					LBL(pRow->a)->m_nc0 = (int)pSprite;
+				}
+			}
+			else if (bPair)
+			{
+				LBL(pRow->a)->m_nc4 = 1;
+				if (LBL(pRow->a)->m_bSelected)
+				{
+					VBStatInfo *pSprite = ((VBIconData *)*(int *)((char *)pItem->sub_1007b160() + 0x5ebd4))->m_p84;
+					LBL(pRow->a)->m_nc0 = (int)pSprite;
+					pPlayer->sub_100aa480(1);
+					((VBItemInfoUI *)gHUD.FindElement("VItemInfoUI"))->sub_10184bc0(pItem, bPair, 0);
+					pPlayer->sub_100aa480(0);
+					bInfoShown = true;
+					bSel2 = true;
+					sub_1016f5f0((C_BaseCombatWeapon *)pItem, false);
+				}
+				else
+				{
+					VBStatInfo *pSprite = ((VBIconData *)*(int *)((char *)pItem->sub_1007b160() + 0x5ebd0))->m_p84;
+					LBL(pRow->a)->m_nc0 = (int)pSprite;
+				}
+			}
+			else
+			{
+				LBL(pRow->a)->m_nc4 = 0;
+				if (LBL(pRow->a)->m_bSelected)
+				{
+					VBStatInfo *pSprite = pItem->vfunc225()->m_p84;
+					LBL(pRow->a)->m_nc0 = (int)pSprite;
+					pPlayer->sub_100aa480(1);
+					((VBItemInfoUI *)gHUD.FindElement("VItemInfoUI"))->sub_10184bc0(pItem, 0, 0);
+					bInfoShown = true;
+					pPlayer->sub_100aa480(0);
+					bSel2 = true;
+					sub_1016f5f0((C_BaseCombatWeapon *)pItem, false);
+				}
+				else
+				{
+					VBStatInfo *pSprite = pItem->vfunc224()->m_p84;
+					LBL(pRow->a)->m_nc0 = (int)pSprite;
+				}
+			}
+			CBaseHandle &hItem = LBL(pRow->a)->m_hItem;
+			hItem = pItem->GetRefEHandle();
+			LBL(pRow->a)->m_bb8 = false;
+			int rowH;
+			if (pItem->sub_1007cdc0())
+			{
+				rowH = (int)YRESD(128.0);
+				if (LBL(pRow->a)->m_bSelected)
+					m_b4e8 = 1;
+			}
+			else
+			{
+				rowH = (int)YRESD(64.0);
+			}
+			LBL(pRow->a)->sub_101a9980(&x, &y, &w, &h);
+			x = (int)(xOff + ((XRESD(1024.0) - XRESD(306.0)) + (XRESD(306.0) - XRESD(100.0)) * 0.5));
+			y = curY;
+			h = rowH;
+			LBL(pRow->a)->sub_101a9950(x, y, w, h);
+			LBL(pRow->b)->sub_101a9980(&x, &y, &w, &h);
+			x = (int)(xOff + ((XRESD(1024.0) - XRESD(306.0)) + (XRESD(306.0) - XRESD(100.0)) * 0.5));
+			y = curY;
+			h = rowH;
+			LBL(pRow->b)->sub_101a9950(x, y, w, h);
+			LBL(pRow->c)->sub_101a9980(&x, &y, &w, &h);
+			x = (int)(xOff + ((XRESD(1024.0) - XRESD(306.0)) + (XRESD(306.0) - XRESD(100.0)) * 0.5 + XRESD(0.0)));
+			y = curY;
+			LBL(pRow->c)->sub_101a9950(x, y, w, h);
+			curY += rowH;
+			accum += rowH;
+			if (accum >= YRESD(512.0))
+				bOverflow2 = true;
+		}
+		nShown++;
+next_item:
+		;
+	}
+	if (nShown == 0x20)
+		BYTE_AT(0x4da) = 1;
+
+	fColW = (XRESD(100.0) + XRESD(2.0)) * 0.5;
+	int dx2 = (int)(fColW * col2);
+	for (k = 0; k < nShown; k++)
+	{
+		VBarterSlot *pRow = &ROW2(k);
+		char szText[0x60];
+		szText[0] = 0;
+		int nStack = LBL(pRow->a)->m_nc4;
+		int ammoIdx = *(int *)((char *)HITEM(pRow->a) + 0x7a4);
+		VBItem *pE = HITEM(pRow->a);
+		if (pE && pE->vfunc250())
+		{
+			sprintf(szText, g_102cfaec, *(int *)((char *)pE + 0x954));
+		}
+		else if (nStack && ammoIdx >= 0)
+		{
+			int nMag = ((VBItemData *)HITEM(pRow->a)->sub_1007b160())->m_n2668;
+			sprintf(szText, "\n%d/%d", nMag, LBL(pRow->a)->m_nc4 * nMag);
+		}
+		else
+		{
+			HITEM(pRow->a)->sub_1007b160();
+			GetStatRec(4)->sub_1014b3b0(pPlayer);
+		}
+		PNL(pRow->c)->SetText(szText);
+		PNL(pRow->b)->SetVisible(true);
+		PNL(pRow->a)->SetVisible(true);
+		PNL(pRow->c)->SetVisible(true);
+		if (col2)
+		{
+			LBL(pRow->a)->sub_101a9980(&x, &y, &w, &h);
+			x -= dx2;
+			LBL(pRow->a)->sub_101a9950(x, y, w, h);
+			LBL(pRow->b)->sub_101a9980(&x, &y, &w, &h);
+			x -= dx2;
+			LBL(pRow->b)->sub_101a9950(x, y, w, h);
+			LBL(pRow->c)->sub_101a9980(&x, &y, &w, &h);
+			x -= dx2;
+			LBL(pRow->c)->sub_101a9950(x, y, w, h);
+		}
+	}
+	for (; k < 0x20; k++)
+	{
+		PNL(ROW2(k).b)->SetVisible(false);
+		PNL(ROW2(k).a)->SetVisible(false);
+		PNL(ROW2(k).c)->SetVisible(false);
+	}
+
+	if (!((bSel1 || bSel2 || BYTE_AT(0x4db)) && bInfoShown))
+	{
+		((VBItemInfoUI *)gHUD.FindElement("VItemInfoUI"))->sub_10184bc0(0, 0, 0);
+		sub_1016f5f0(0, false);
+	}
+	else if (bSel1 || bSel2)
+		BYTE_AT(0x4db) = 0;
+	((VBItemInfoUI *)gHUD.FindElement("VItemInfoUI"))->sub_101869c0();
+}
+
+/* judged with these header patches (not saved):
+[
+ {
+  "path": "VBarterUI.h",
+  "old": "\tvoid sub_1016d150();",
+  "new": "\tvoid sub_1016d150();\n\tbool sub_1016d110(void *pItem);"
+ }
+]
+*/
+// END FUNCTION
+
 // FUNCTION: 0x1016ead0 size=0x102
 #include "StatOwner2.h"
 #include "Tier1.h"
@@ -208217,6 +208973,331 @@ void CHudWeaponSelection::sub_101a7f20(const char *str, int x, int y, int w, int
 		255,
 		g_10678d44
 	);
+}
+// END FUNCTION
+
+// FUNCTION: 0x101a7fa0 size=0xb73
+#include "CHudWeaponSelection.h"
+#include "CHud.h"
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "CStatDefault3List.h"
+#include "StatOwner2.h"
+#include "Tier1.h"
+#include "CValRecord.h"
+#include <stdio.h>
+
+int sub_100cd100();
+int sub_100cd0f0();
+bool sub_10170bf0();
+void sub_100a2a90(int);
+void sub_100ccd10(int x, int y, void *pIcon, int r, int g, int b);
+int sub_100ccdc0(void *pIcon);
+C_BaseCombatWeapon *sub_1009b210();
+C_BaseCombatWeapon *sub_1009c950();
+
+struct HudImage_101a7fa0
+{
+	void sub_10059620(int x, int y, int w, int h);
+};
+
+struct HudIcon_101a7fa0
+{
+	int m_u[33];
+	HudImage_101a7fa0 *m_pImage;	// 0x84
+};
+
+struct StatItem_101a7fa0
+{
+	int sub_10160230(int index);
+};
+
+struct StatTable_101a7fa0
+{
+	int sub_10160500(const char *pName);
+	StatItem_101a7fa0 *sub_10160590(int id);
+};
+
+struct WeaponCost_101a7fa0
+{
+	int sub_10097f80(int n);
+};
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *pDest, int maxLen, const char *pFormat, ...);
+
+extern CStatDefault3List g_105e74fc;
+extern StatTable_101a7fa0 g_105f985c;
+
+#define XRES(x) (int)((x) * (sub_100cd100() / 1024.0))
+#define YRES(y) (int)((y) * (sub_100cd0f0() * (1.0 / 768.0)))
+#define PLAYER_INT(p, off) (*(int *)((char *)(p) + (off)))
+
+struct WpnAmmo_101a7fa0
+{
+	char m_pad[0x7a4];
+	int m_iPrimaryAmmoType;	// 0x7a4
+	int m_iSecondaryAmmoType;	// 0x7a8
+	int m_iClip1;	// 0x7ac
+};
+#define AMMO(p) ((WpnAmmo_101a7fa0 *)(p))
+
+void CHudWeaponSelection::sub_101a7fa0(int, C_BasePlayer *pPlayer, C_BaseCombatWeapon *pSelectedWeapon, int, int, int, int, int)
+{
+	HudIcon_101a7fa0 *pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon("Category_0");
+	int catW = XRES(100);
+	int catH = YRES(100);
+	HudIcon_101a7fa0 *pItemFrame = (HudIcon_101a7fa0 *)gHUD.GetIcon("ItemFrame");
+	HudIcon_101a7fa0 *pItemFrameActive = (HudIcon_101a7fa0 *)gHUD.GetIcon("ItemFrameActive");
+	HudIcon_101a7fa0 *pSelectionFrame = (HudIcon_101a7fa0 *)gHUD.GetIcon("SelectionFrame");
+	HudIcon_101a7fa0 *pSelectionArmr = (HudIcon_101a7fa0 *)gHUD.GetIcon("SelectionFrameArmr");
+	HudIcon_101a7fa0 *pSelectionArmrActive = (HudIcon_101a7fa0 *)gHUD.GetIcon("SelectionFrameArmrActive");
+
+	HudIcon_101a7fa0 *pSelection = pSelectionFrame;
+	if (sub_10170bf0())
+		sub_100a2a90(PLAYER_INT(pPlayer, 0x16d4));
+	if (pPlayer->m_n1624)
+		pSelection = 0;
+
+	int catX = XRES(100);
+	int slot = pPlayer->m_a1614[0].a;
+	int x = XRES(100);
+	int y = catH;
+	int w = XRES(100);
+	int h = YRES(64);
+	int selW = XRES(135);
+	int selH = YRES(135);
+	int selOff = YRES(30);
+	int armW = XRES(100);
+	int armH = YRES(128);
+	int armActW = XRES(127);
+	int armActH = YRES(128);
+	int armSelW = XRES(138);
+	int armSelH = YRES(184);
+	int armSelOff = YRES(30);
+
+	int curW = w;
+	int curH = h;
+	int actW = w;
+	int actH = h;
+	int curSelW = selW;
+	int curSelH = selH;
+	int curSelOff = selOff;
+
+	char buf[32];
+	char buf2[32];
+
+	if (slot == 0)
+	{
+		int n = pPlayer->sub_100a93e0();
+		for (int i = 0; i < n; i++)
+		{
+			bool bActive;
+			int idx = pPlayer->sub_100a94d0(i, &bActive);
+			if (idx < 0)
+				continue;
+			HudIcon_101a7fa0 *pDisc;
+			if (i == pPlayer->m_a1614[0].b)
+			{
+				Q_snprintf(buf, sizeof(buf), "discipline_sel_%d", idx);
+				pDisc = (HudIcon_101a7fa0 *)gHUD.GetIcon(buf);
+				if (pDisc && pDisc->m_pImage)
+				{
+					if (bActive)
+					{
+						if (pItemFrameActive->m_pImage)
+							pItemFrameActive->m_pImage->sub_10059620(x, y, w, h);
+					}
+					else if (pItemFrame->m_pImage)
+						pItemFrame->m_pImage->sub_10059620(x, y, w, h);
+					pDisc->m_pImage->sub_10059620(x, y, w, h);
+				}
+				if (pSelection && pSelection->m_pImage)
+					pSelection->m_pImage->sub_10059620(x, y - selOff, selW, selH);
+			}
+			else
+			{
+				Q_snprintf(buf, sizeof(buf), "discipline_unsel_%d", idx);
+				pDisc = (HudIcon_101a7fa0 *)gHUD.GetIcon(buf);
+				if (pDisc && pDisc->m_pImage)
+				{
+					if (bActive)
+					{
+						if (pItemFrameActive->m_pImage)
+							pItemFrameActive->m_pImage->sub_10059620(x, y, w, h);
+					}
+					else if (pItemFrame->m_pImage)
+						pItemFrame->m_pImage->sub_10059620(x, y, w, h);
+					pDisc->m_pImage->sub_10059620(x, y, w, h);
+				}
+			}
+			if (i + 1 <= 7)
+			{
+				Q_snprintf(buf2, 16, "F%d", i + 1);
+				sub_101a7f20(buf2, x, y, w, h);
+			}
+			y += h;
+		}
+
+		if (((C_BaseVCombatCharacter *)pPlayer)->sub_1008eb70())
+		{
+			const char *pszClan = g_105e74fc.sub_1013ffa0(pPlayer->sub_1008ebb0());
+			sprintf(buf2, "Category_0_%s", pszClan);
+			pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon(buf2);
+		}
+		else
+		{
+			pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon("Category_0");
+		}
+		if (pIcon && pIcon->m_pImage)
+			pIcon->m_pImage->sub_10059620(catX, 0, catW, catH);
+		return;
+	}
+
+	if (slot == 7)
+	{
+		for (int i = 0; i < 3; i++)
+		{
+			if (i == pPlayer->m_a1614[0].b)
+			{
+				Q_snprintf(buf, sizeof(buf), "maintenance_%ds", i);
+				void *pM = gHUD.GetIcon(buf);
+				if (pM)
+					sub_100ccd10(x, y, pM, 255, 208, 80);
+				if (pSelection && pSelection->m_pImage)
+					pSelection->m_pImage->sub_10059620(x, y - selOff, selW, selH);
+			}
+			else
+			{
+				Q_snprintf(buf, sizeof(buf), "maintenance_%d", i);
+				void *pM = gHUD.GetIcon(buf);
+				if (pM)
+					sub_100ccd10(x, y, pM, 255, 208, 80);
+			}
+			y += h;
+		}
+		pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon("Category_4");
+		if (pIcon && pIcon->m_pImage)
+			pIcon->m_pImage->sub_10059620(catX, 0, catW, catH);
+		return;
+	}
+
+	slot--;
+	if (slot == -1)
+	{
+		if (sub_10170bf0())
+			slot = pPlayer->m_a1614[pPlayer->m_n1624].a - 1;
+		if (slot < -1 || slot == -1)
+			slot = 0;
+	}
+	if (slot == 3)
+	{
+		curW = armW;
+		curH = armH;
+		curSelW = armSelW;
+		curSelH = armSelH;
+		curSelOff = armSelOff;
+		pSelection = pSelectionArmr;
+		pItemFrameActive = pSelectionArmrActive;
+		actW = armActW;
+		actH = armActH;
+	}
+
+	char catName[30];
+	sprintf(catName, "Category_%d", slot + 1);
+	for (int i = 0; i < 6; i++)
+	{
+		if (i != slot)
+			continue;
+		for (int j = 0; j < 7; j++)
+		{
+			C_BaseCombatWeapon *pWeapon = pPlayer->vfunc166(i, j, 1);
+			if (!pWeapon || !pWeapon->vfunc177())
+				continue;
+			if (pWeapon->vfunc150(0) || pWeapon->vfunc152())
+				pWeapon->vfunc148(0);
+
+			if (pItemFrame->m_pImage)
+			{
+				if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+					pItemFrameActive->m_pImage->sub_10059620(x, y, actW, actH);
+				else
+					pItemFrame->m_pImage->sub_10059620(x, y, curW, curH);
+			}
+
+			if (((CValRecord *)pWeapon->sub_1007b160())->i5f2f4[0])
+			{
+				static int s_iWalletScale = g_105f985c.sub_10160500("Wallet_Scale");
+				for (int k = 0; k < 4; k++)
+				{
+					if (PLAYER_INT(pPlayer, 0x14c8) >= g_105f985c.sub_10160590(s_iWalletScale)->sub_10160230(k))
+					{
+						CValRecord *pData = (CValRecord *)pWeapon->sub_1007b160();
+						pData->n5ebc8 = pData->i5f2f4[k];
+						pData->n5ebcc = pData->i5f304[k];
+						sprintf(pData->s108, "%s $%d\n\n%s",
+							g_105f93c0.sub_1015f2f0("UI_Wallet_Strings")->sub_1015ecd0(0),
+							PLAYER_INT(pPlayer, 0x14c8),
+							g_105f93c0.sub_1015f2f0("UI_Wallet_Strings")->sub_1015ecd0(k + 1));
+					}
+				}
+				Q_snprintf(buf2, 16, "$%d", PLAYER_INT(pPlayer, 0x14c8));
+				sub_101a7f20(buf2, x, y, curW, curH);
+			}
+
+			if (AMMO(pWeapon)->m_iPrimaryAmmoType > 0 && pWeapon->sub_1007cd80())
+			{
+				int nAmmo = AMMO(pWeapon)->m_iClip1;
+				if (nAmmo < 0)
+					nAmmo = 0;
+				Q_snprintf(buf, 16, "%d/%d", nAmmo, ((WeaponCost_101a7fa0 *)pPlayer)->sub_10097f80(AMMO(pWeapon)->m_iPrimaryAmmoType));
+				sub_101a7f20(buf, x, y, curW, curH);
+			}
+
+			if (pSelectedWeapon == pWeapon)
+			{
+				if (pWeapon->vfunc225() && ((HudIcon_101a7fa0 *)pWeapon->vfunc225())->m_pImage)
+				{
+					if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+						((HudIcon_101a7fa0 *)pWeapon->vfunc225())->m_pImage->sub_10059620(x, y, curW, curH);
+					else
+						((HudIcon_101a7fa0 *)pWeapon->vfunc225())->m_pImage->sub_10059620(x, y, curW, curH);
+				}
+				if (pSelection && pSelection->m_pImage)
+					pSelection->m_pImage->sub_10059620(x, y - curSelOff, curSelW, curSelH);
+			}
+			else
+			{
+				if (pWeapon->vfunc176())
+				{
+					if (pWeapon->vfunc224() && ((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage)
+					{
+						if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+							((HudIcon_101a7fa0 *)pWeapon->vfunc160())->m_pImage->sub_10059620(x, y, curW, curH);
+						else
+							((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage->sub_10059620(x, y, curW, curH);
+					}
+				}
+				else
+				{
+					if (pWeapon->vfunc224() && ((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage)
+					{
+						if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+							((HudIcon_101a7fa0 *)pWeapon->vfunc160())->m_pImage->sub_10059620(x, y, curW, curH);
+						else
+							((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage->sub_10059620(x, y, curW, curH);
+					}
+				}
+			}
+
+			bool bSelected = (pSelectedWeapon == pWeapon);
+			pWeapon->vfunc249(bSelected, x, y, sub_100ccdc0(pWeapon->vfunc224()), 0x40, 0xff, 0xd0, 0x50);
+			y += curH;
+		}
+
+		pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon(catName);
+		if (pIcon && pIcon->m_pImage)
+			pIcon->m_pImage->sub_10059620(catX, 0, catW, catH);
+	}
 }
 // END FUNCTION
 
