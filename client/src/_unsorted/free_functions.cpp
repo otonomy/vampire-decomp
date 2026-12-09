@@ -45974,6 +45974,49 @@ void sub_10066780(Vector &pos, int b, int c, float *col, bool flag) {
 }
 // END FUNCTION
 
+// FUNCTION: 0x10066900 size=0x1ed
+// MM_menu_emitter create callback (CVMainMenu::sub_10067030 registers it after MM_cursor_emitter = 0x10066780).
+// Same shape as the matched cursor emitter: alpha clamp into col[3]/col[10], then a screen point -> world point
+// through the menu's CViewSetup (m_View at +0x318: width +0xc, height +0x10, tan(fov/2) +0x30, origin +0x38,
+// zNear +0x5c) and the camera basis m_vecForward/m_vecRight/m_vecUp (+0x384/+0x390/+0x39c = view +0x6c..).
+// The point is a random spot inside the highlighted menu item's text box (sub_10067990: GetPos + GetContentSize).
+#include "Vector.h"
+struct MMView_10066900 { char p0[0xc]; int width; int height; char p1[0x30 - 0x14]; float m_flTanHalfFov; char p2[0x38 - 0x34]; Vector origin; char p3[0x5c - 0x44]; float zNear; char p4[0x6c - 0x60]; Vector m_vecForward; Vector m_vecRight; Vector m_vecUp; };
+struct MMMenu_10066900
+{
+	char pad[0x2e0]; float m_flAlpha;
+	char pad2[0x318 - 0x2e4];
+	MMView_10066900 m_View;
+	bool sub_10067990(int *, int *, int *, int *);
+};
+extern MMMenu_10066900 *g_103ef0b4;
+extern "C" __declspec(dllimport) float RandomFloat(float flMinVal = 0.0f, float flMaxVal = 1.0f);
+
+#define REMAP(val, A, B, C, D) ((C) + ((D) - (C)) * ((val) - (A)) / ((B) - (A)))
+void sub_10066900(Vector &pos, int b, int c, float *col, bool flag)
+{
+	float v = g_103ef0b4->m_flAlpha * 0.003921569f;
+	v = v * 4.0f;
+	float r = v > 1.0f ? 1.0f : (v < 0.0f ? 0.0f : v);
+	col[3] = r;
+	col[10] = r;
+	if (flag) {
+		int x, y, w, h;
+		if (g_103ef0b4->sub_10067990(&x, &y, &w, &h)) {
+			MMView_10066900 *s = &g_103ef0b4->m_View;
+			float density = 500.0f / (w * h);
+			float px = x + REMAP(RandomFloat(0.0f, 1.0f), 0.0f, 1.0f, 0.0f, w);
+			float py = y + REMAP(RandomFloat(0.0f, 1.0f), 0.0f, 1.0f, 0.0f, h);
+			float sx = (px / s->width * 2.0f - 1.0f) * s->m_flTanHalfFov;
+			float sy = -((py / s->height * 2.0f - 1.0f) * ((float)s->height / s->width) * s->m_flTanHalfFov);
+			Vector dir = s->m_vecRight * sx + s->m_vecForward + s->m_vecUp * sy;
+			pos = dir * (s->zNear * 1.5) + s->origin;
+			col[10] = r * density;
+		}
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x10066af0 size=0x537
 #include "engineclient.h"
 #include "ConVar.h"
