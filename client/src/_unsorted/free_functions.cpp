@@ -20870,6 +20870,11 @@ C_SteamJet *pcd_emit_10032170(const C_SteamJet &other) { return new C_SteamJet(o
 // TARGET: ??_EC_SteamJet@@WEBA@AEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x10032490 size=0xa
+#include "C_TEArmorRicochet.h"
+static C_TEArmorRicochet g_102eb5b0;
+// END FUNCTION
+
 // FUNCTION: 0x10032550 size=0x6
 namespace lifted {
 extern char g_102eb5b4;
