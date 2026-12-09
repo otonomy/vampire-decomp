@@ -2866,6 +2866,21 @@ template <> int ClientClassInit<DT_ResearchBook_LG_FIREARMS::ignored>(DT_Researc
 int g_102e1140 = ClientClassInit((DT_ResearchBook_LG_FIREARMS::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10012690 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100126c0();
+class CLinkEntity_100126a0
+{
+public:
+	CLinkEntity_100126a0()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_hacking", "C_OccultHacking", 2424, (void *(*)(void))sub_100126c0);
+	}
+};
+CLinkEntity_100126a0 g_CLinkEntity_100126a0;
+// END FUNCTION
+
 // FUNCTION: 0x10012810 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e6c08;
