@@ -18694,6 +18694,7 @@
 0x102699d8 data   ??_R1A@?0A@A@VKeyValues@@8 ??_R1A@?0A@A@VKeyValues@@8
 0x102699f0 data   ??_R2VKeyValues@@8 ??_R2VKeyValues@@8
 0x10269a00 data   ??_R3VKeyValues@@8 ??_R3VKeyValues@@8
+0x10269a10 data   ??_R4VKeyValues@@6BIKeyValues@@@ ??_R4VKeyValues@@6BIKeyValues@@@
 0x10269a24 data   ??_R1A@?0A@A@CVTraitEffectGroup_t@@8 ??_R1A@?0A@A@CVTraitEffectGroup_t@@8
 0x10269a3c data   ??_R2CVTraitEffectGroup_t@@8 ??_R2CVTraitEffectGroup_t@@8
 0x10269a44 data   ??_R3CVTraitEffectGroup_t@@8 ??_R3CVTraitEffectGroup_t@@8
