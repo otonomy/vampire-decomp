@@ -11758,6 +11758,30 @@ int sub_10133780(void);
 int g_105e5adc = ((int (*)(int))sub_10133780)(0);
 // END FUNCTION
 
+// FUNCTION: 0x101354a0 size=0x5
+struct N_105e5af0	// numbers set by an inline constructor
+{
+	float m_0;
+	float m_4;
+	float m_8;
+	float m_c;
+	float m_10;
+	float m_14;
+	float m_18;
+	float m_1c;
+	float m_20;
+	float m_24;
+	float m_28;
+	float m_2c;
+	float m_30;
+	float m_34;
+	float m_38;
+	float m_3c;
+	N_105e5af0() { m_0 = -0.5f; m_4 = 1.5f; m_8 = -1.5f; m_c = 0.5f; m_10 = 1.0f; m_14 = -2.5f; m_18 = 2.0f; m_1c = -0.5f; m_20 = -0.5f; m_24 = 0.0f; m_28 = 0.5f; m_2c = 0.0f; m_30 = 0.0f; m_34 = 1.0f; m_38 = 0.0f; m_3c = 0.0f; }
+};
+N_105e5af0 g_105e5af0;
+// END FUNCTION
+
 // FUNCTION: 0x10135ce0 size=0x5
 #include "CClassMap.h"
 CClassMap *sub_100cde00();
