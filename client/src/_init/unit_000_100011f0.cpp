@@ -11279,6 +11279,17 @@ ConVar g_104df670("game_speeds", "0", 0);
 ConVar g_104df740("cl_solid_players", "1", 0, "When predicting movements, determines whether the local player collides on the client with other player objects");
 // END FUNCTION
 
+// FUNCTION: 0x1010f120 size=0xa
+struct C1010f160 { void * sub_1010f160(); };
+struct C1010f1c0 { void sub_1010f1c0(); };
+struct G_104df720	// constructed by 0x1010f160, destroyed by 0x1010f1c0
+{
+	G_104df720() { ((C1010f160 *)this)->sub_1010f160(); }
+	~G_104df720() { ((C1010f1c0 *)this)->sub_1010f1c0(); }
+};
+G_104df720 g_104df720;
+// END FUNCTION
+
 // FUNCTION: 0x1010f930 size=0xa
 #include "ConVar.h"
 ConVar g_104dfce0("sv_gravity", "800", 8448, "World gravity.");
