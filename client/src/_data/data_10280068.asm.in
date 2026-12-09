@@ -7,7 +7,7 @@ EXTERN ?g_102de300@@3DA:BYTE
 EXTERN ?g_102eeaa4@@3VRecvTable@@A:BYTE
 EXTERN ?g_102eeb5c@@3VRecvTable@@A:BYTE
 EXTERN ?g_102eeb88@@3VRecvTable@@A:BYTE
-EXTERN ?g_102eec5c@@3PAVConVar@@A:BYTE
+EXTERN ?g_102eeca0@@3VCTempEnts@@A:BYTE
 EXTERN ?g_103eaea0@@3VRecvTable@@A:BYTE
 EXTERN ?g_103eaf70@@3VRecvTable@@A:BYTE
 EXTERN ?g_103eafb8@@3VRecvTable@@A:BYTE
@@ -24,9 +24,9 @@ EXTERN ?g_103ec3e8@@3VRecvTable@@A:BYTE
 EXTERN ?g_103ec484@@3VRecvTable@@A:BYTE
 EXTERN ?g_103ec640@@3VRecvTable@@A:BYTE
 EXTERN ?g_103ec9b0@@3VRecvTable@@A:BYTE
-EXTERN ?g_103eec94@lifted@@3DA:BYTE
+EXTERN ?g_103eec94@@3UG_103eec94@@A:BYTE
 EXTERN ?g_103eecbc@@3VRecvTable@@A:BYTE
-EXTERN ?g_103ef088@lifted@@3DA:BYTE
+EXTERN ?g_103ef088@@3VCVMainMenuInterface@@A:BYTE
 _DATA SEGMENT PARA PUBLIC USE32 'DATA'
   DB 8 DUP (0)
 ; 0x10280068 +420: ?g_10280068@lifted@@3DA
@@ -432,13 +432,13 @@ PUBLIC ?g_1028073c@@3PAXA
 ?g_1028073c@@3PAXA LABEL BYTE
 PUBLIC ?g_1028073c@lifted@@3HA
 ?g_1028073c@lifted@@3HA LABEL BYTE
-  DD OFFSET ?g_102eec5c@@3PAVConVar@@A + 68
+  DD OFFSET ?g_102eeca0@@3VCTempEnts@@A
 ORIGBYTES 0x10280740, 84
-; 0x10280794 +80: ??_R0?AVClientEffectRegister@PrecacheEffectMuzzleFlash@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectMuzzleFlash@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectMuzzleFlash@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x10280798, 76
+  DB 13 DUP (0)
+; 0x102807d1 +19: $rtti_tail_102807d1
+PUBLIC $rtti_tail_102807d1
+$rtti_tail_102807d1 LABEL BYTE
+ORIGBYTES 0x102807d1, 19
 ; 0x10280824 +72: $rtti_tail_10280824
 PUBLIC $rtti_tail_10280824
 $rtti_tail_10280824 LABEL BYTE
@@ -2173,11 +2173,11 @@ PUBLIC ?g_10282ff0@@3PAPBDA
   DD OFFSET ?g_10282ff0@@3PAPBDA + 40
   DD OFFSET ?g_10282ff0@@3PAPBDA + 16
 ORIGBYTES 0x10283000, 96
-; 0x10283060 +584: ??_R0?AVClientEffectRegister@PrecacheMuzzleFlash@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheMuzzleFlash@@@8
-??_R0?AVClientEffectRegister@PrecacheMuzzleFlash@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x10283064, 252
+  DB 7 DUP (0)
+; 0x10283097 +529: $rtti_tail_10283097
+PUBLIC $rtti_tail_10283097
+$rtti_tail_10283097 LABEL BYTE
+ORIGBYTES 0x10283097, 201
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -2437,19 +2437,14 @@ $rtti_tail_10283462 LABEL BYTE
 ; 0x102835b0 +124: ?g_102835b0@@3PAPBDA
 PUBLIC ?g_102835b0@@3PAPBDA
 ?g_102835b0@@3PAPBDA LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheMuzzleFlash@@@8 + 240
+  DD OFFSET $rtti_tail_10283097 + 185
   DD OFFSET ?g_102835b0@@3PAPBDA + 100
   DD OFFSET ?g_102835b0@@3PAPBDA + 80
   DD OFFSET ?g_102835b0@@3PAPBDA + 64
   DD OFFSET ?g_102835b0@@3PAPBDA + 44
   DD OFFSET ?g_102835b0@@3PAPBDA + 24
 ORIGBYTES 0x102835c8, 100
-; 0x1028362c +56: ??_R0?AVClientEffectRegister@PrecacheEffectSparks@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectSparks@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectSparks@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x10283630, 52
-  DB 14 DUP (0)
+  DB 6 DUP (0)
 ; 0x10283682 +766: $rtti_tail_10283682
 PUBLIC $rtti_tail_10283682
 $rtti_tail_10283682 LABEL BYTE
@@ -4342,7 +4337,7 @@ PUBLIC ?g_10286860@@3PAUSlot6V@@A
 ?g_10286860@@3PAUSlot6V@@A LABEL BYTE
 PUBLIC ?g_10286860@lifted@@3HA
 ?g_10286860@lifted@@3HA LABEL BYTE
-  DD OFFSET ?g_103eec94@lifted@@3DA
+  DD OFFSET ?g_103eec94@@3UG_103eec94@@A
 ORIGBYTES 0x10286864, 84
   DB 15 DUP (0)
 ; 0x102868f7 +189: $rtti_tail_102868f7
@@ -5308,7 +5303,7 @@ PUBLIC ?g_10288318@@3PAUObj6View@@A
 ?g_10288318@@3PAUObj6View@@A LABEL BYTE
 PUBLIC ?g_10288318@lifted@@3HA
 ?g_10288318@lifted@@3HA LABEL BYTE
-  DD OFFSET ?g_103ef088@lifted@@3DA
+  DD OFFSET ?g_103ef088@@3VCVMainMenuInterface@@A
 ; 0x1028831c +48: ?g_1028831c@@3PAPADA ?g_1028831c@@3PAPBDA
 PUBLIC ?g_1028831c@@3PAPADA
 ?g_1028831c@@3PAPADA LABEL BYTE
@@ -5362,16 +5357,11 @@ ORIGBYTES 0x102883b0, 332
 PUBLIC $rtti_tail_10288533
 $rtti_tail_10288533 LABEL BYTE
 ORIGBYTES 0x10288533, 13
-; 0x10288540 +24: ??_R0?AVIMainMenu@@@8
-PUBLIC ??_R0?AVIMainMenu@@@8
-??_R0?AVIMainMenu@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x10288544, 20
-; 0x10288558 +68: ??_R0?AVCVMainMenuInterface@@@8
-PUBLIC ??_R0?AVCVMainMenuInterface@@@8
-??_R0?AVCVMainMenuInterface@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1028855c, 64
+  DB 10 DUP (0)
+; 0x1028857a +34: $rtti_tail_1028857a
+PUBLIC $rtti_tail_1028857a
+$rtti_tail_1028857a LABEL BYTE
+ORIGBYTES 0x1028857a, 34
   DB 9 DUP (0)
 ; 0x102885b5 +555: $rtti_tail_102885b5
 PUBLIC $rtti_tail_102885b5

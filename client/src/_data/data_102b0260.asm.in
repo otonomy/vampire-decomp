@@ -46,12 +46,12 @@ EXTERN ?g_104a5424@@3VRecvTable@@A:BYTE
 EXTERN ?g_104a545c@@3VRecvTable@@A:BYTE
 EXTERN ?g_104a573c@lifted@@3DA:BYTE
 EXTERN ?g_104a57a4@@3PADA:BYTE
-EXTERN ?g_104a6d98@@3VInterfaceReg@@A:BYTE
+EXTERN ?g_104a6da8@@3VCClientEntityList@@A:BYTE
 EXTERN ?g_104cee10@lifted@@3DA:BYTE
 EXTERN ?g_104cf0d8@@3DA:BYTE
-EXTERN ?g_104cf1b8@@3_NA:BYTE
-EXTERN ?g_104cf524@lifted@@3DA:BYTE
-EXTERN ?g_104d0fbc@@3PAUG_104d0fbc@@A:BYTE
+EXTERN ?g_104cf1c0@@3UG_104cf1c0@@A:BYTE
+EXTERN ?g_104cf524@@3UG_104cf524@@A:BYTE
+EXTERN ?g_104d0ffc@@3UG_104d0ffc@@A:BYTE
 EXTERN ?g_104e0750@@3PADA:BYTE
 EXTERN ?sub_101073e0@@YAMM@Z:BYTE
 EXTERN ?sub_101073f0@@YAXMPAM0@Z:BYTE
@@ -887,11 +887,7 @@ PUBLIC ?g_102b37d8@@3PAPBDA
   DD OFFSET ?g_104a1f1c@@3VRecvTable@@A
   DD OFFSET ?g_104a1f34@@3VRecvTable@@A
 ORIGBYTES 0x102b37f8, 100
-; 0x102b385c +56: ??_R0?AVClientEffectRegister@SmokeStackMaterials@@@8
-PUBLIC ??_R0?AVClientEffectRegister@SmokeStackMaterials@@@8
-??_R0?AVClientEffectRegister@SmokeStackMaterials@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b3860, 52
+  DB 8 DUP (0)
 ; 0x102b3894 +92: ?g_102b3894@lifted@@3DA
 PUBLIC ?g_102b3894@lifted@@3DA
 ?g_102b3894@lifted@@3DA LABEL BYTE
@@ -1115,11 +1111,7 @@ PUBLIC ?g_102b3d80@@3PAPBDA
   DD OFFSET ?g_102b3d80@@3PAPBDA + 104
   DD OFFSET ?g_104a2304@@3VRecvTable@@A
 ORIGBYTES 0x102b3de8, 904
-; 0x102b4170 +68: ??_R0?AVClientEffectRegister@PrecacheEffectBreakableSurface@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectBreakableSurface@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectBreakableSurface@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b4174, 64
+  DB 4 DUP (0)
 ; 0x102b41b4 +292: ?g_102b41b4@lifted@@3DA
 PUBLIC ?g_102b41b4@lifted@@3DA
 ?g_102b41b4@lifted@@3DA LABEL BYTE
@@ -2517,11 +2509,11 @@ ORIGBYTES 0x102b6074, 364
   DD 0102701E0h ; unnamed pointer
   DD OFFSET ?g_102de300@@3DA
 ORIGBYTES 0x102b6328, 120
-; 0x102b63a0 +408: ??_R0?AVCLocalPlayerTraceFilter@@@8
-PUBLIC ??_R0?AVCLocalPlayerTraceFilter@@@8
-??_R0?AVCLocalPlayerTraceFilter@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b63a4, 76
+  DB 6 DUP (0)
+; 0x102b63c6 +370: $rtti_tail_102b63c6
+PUBLIC $rtti_tail_102b63c6
+$rtti_tail_102b63c6 LABEL BYTE
+ORIGBYTES 0x102b63c6, 42
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -2981,10 +2973,14 @@ PUBLIC ?g_102b6da4@lifted@@3DA
 ?g_102b6da4@lifted@@3DA LABEL BYTE
 ORIGBYTES 0x102b6da4, 68
   DB 3 DUP (0)
-; 0x102b6e3b +725: $rtti_tail_102b6e3b
+; 0x102b6e3b +37: $rtti_tail_102b6e3b
 PUBLIC $rtti_tail_102b6e3b
 $rtti_tail_102b6e3b LABEL BYTE
-ORIGBYTES 0x102b6e3b, 69
+ORIGBYTES 0x102b6e3b, 37
+; 0x102b6e60 +688: ?g_102b6e60@@3PADA
+PUBLIC ?g_102b6e60@@3PADA
+?g_102b6e60@@3PADA LABEL BYTE
+ORIGBYTES 0x102b6e60, 32
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -3349,12 +3345,7 @@ PUBLIC ?g_102b7cb8@@3PBDB
   DD OFFSET ?g_102b7cb8@@3PBDB + 8
   DD OFFSET ?g_104a5424@@3VRecvTable@@A
 ORIGBYTES 0x102b7cc0, 16
-; 0x102b7cd0 +60: ??_R0?AVClientEffectRegister@PrecacheEffectVGuiScreen@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectVGuiScreen@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectVGuiScreen@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b7cd4, 56
-  DB 3 DUP (0)
+  DB 15 DUP (0)
 ; 0x102b7d4f +65: $rtti_tail_102b7d4f
 PUBLIC $rtti_tail_102b7d4f
 $rtti_tail_102b7d4f LABEL BYTE
@@ -3691,16 +3682,11 @@ PUBLIC ?g_102b849c@@3PAUOverdrawRV@@A
 ?g_102b849c@@3PAUOverdrawRV@@A LABEL BYTE
   DD OFFSET ?g_104a573c@lifted@@3DA
 ORIGBYTES 0x102b84a0, 64
-; 0x102b84e0 +40: ??_R0?AVIConCommandBaseAccessor@@@8
-PUBLIC ??_R0?AVIConCommandBaseAccessor@@@8
-??_R0?AVIConCommandBaseAccessor@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b84e4, 36
-; 0x102b8508 +48: ??_R0?AVCDLL_ConVarAccessor@@@8
-PUBLIC ??_R0?AVCDLL_ConVarAccessor@@@8
-??_R0?AVCDLL_ConVarAccessor@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b850c, 44
+  DB 10 DUP (0)
+; 0x102b852a +14: $rtti_tail_102b852a
+PUBLIC $rtti_tail_102b852a
+$rtti_tail_102b852a LABEL BYTE
+ORIGBYTES 0x102b852a, 14
 ; 0x102b8538 +32: ??_R0?AVIBaseClientDLL@@@8
 PUBLIC ??_R0?AVIBaseClientDLL@@@8
 ??_R0?AVIBaseClientDLL@@@8 LABEL BYTE
@@ -4141,7 +4127,7 @@ PUBLIC ?g_102b8e98@@3PAUVMgr@@A
 ?g_102b8e98@@3PAUVMgr@@A LABEL BYTE
 PUBLIC ?g_pEntityList@@3PAVCBaseEntityList@@A
 ?g_pEntityList@@3PAVCBaseEntityList@@A LABEL BYTE
-  DD OFFSET ?g_104a6d98@@3VInterfaceReg@@A + 16
+  DD OFFSET ?g_104a6da8@@3VCClientEntityList@@A
 ; 0x102b8e9c +28: ?cl_entitylist@@3PAVCClientEntityList@@A ?g_102b8e9c@@3PAUBarterEntityList_10170aa0@@A ?g_102b8e9c@@3PAUEntListX@@A ?g_102b8e9c@@3PAVCEntityList_101030c0@@A
 PUBLIC ?cl_entitylist@@3PAVCClientEntityList@@A
 ?cl_entitylist@@3PAVCClientEntityList@@A LABEL BYTE
@@ -4151,7 +4137,7 @@ PUBLIC ?g_102b8e9c@@3PAUEntListX@@A
 ?g_102b8e9c@@3PAUEntListX@@A LABEL BYTE
 PUBLIC ?g_102b8e9c@@3PAVCEntityList_101030c0@@A
 ?g_102b8e9c@@3PAVCEntityList_101030c0@@A LABEL BYTE
-  DD OFFSET ?g_104a6d98@@3VInterfaceReg@@A + 16
+  DD OFFSET ?g_104a6da8@@3VCClientEntityList@@A
 ORIGBYTES 0x102b8ea0, 24
 ; 0x102b8f18 +328: $rtti_tail_102b8f18
 PUBLIC $rtti_tail_102b8f18
@@ -4608,7 +4594,7 @@ PUBLIC ?g_102b9850@@3PAUO9850@@A
 ?g_102b9850@@3PAUO9850@@A LABEL BYTE
 PUBLIC ?g_102b9850@@3PAXA
 ?g_102b9850@@3PAXA LABEL BYTE
-  DD OFFSET ?g_104cf1b8@@3_NA + 8
+  DD OFFSET ?g_104cf1c0@@3UG_104cf1c0@@A
   DB 7 DUP (0)
 ; 0x102b988b +485: $rtti_tail_102b988b
 PUBLIC $rtti_tail_102b988b
@@ -5094,7 +5080,7 @@ PUBLIC ?g_102ba388@@3PAUSGameCheck@@A
 ?g_102ba388@@3PAUSGameCheck@@A LABEL BYTE
 PUBLIC ?g_102ba388@lifted@@3HA
 ?g_102ba388@lifted@@3HA LABEL BYTE
-  DD OFFSET ?g_104cf524@lifted@@3DA
+  DD OFFSET ?g_104cf524@@3UG_104cf524@@A
 ORIGBYTES 0x102ba38c, 12
   DB 5 DUP (0)
 ; 0x102ba3cd +1079: $rtti_tail_102ba3cd
@@ -5532,11 +5518,7 @@ PUBLIC ?g_102baae8@@3PAPBDA
   DD OFFSET ?g_102baae8@@3PAPBDA + 40
   DD OFFSET ?g_102baae8@@3PAPBDA + 16
 ORIGBYTES 0x102baaf8, 92
-; 0x102bab54 +60: ??_R0?AVClientEffectRegister@PrecacheEffectExplosion@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectExplosion@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectExplosion@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102bab58, 56
+  DB 12 DUP (0)
 ; 0x102bab90 +36: ??_R0?AVC_BaseExplosionEffect@@@8
 PUBLIC ??_R0?AVC_BaseExplosionEffect@@@8
 ??_R0?AVC_BaseExplosionEffect@@@8 LABEL BYTE
@@ -6281,11 +6263,11 @@ ORIGBYTES 0x102bba90, 4
 PUBLIC ?g_102bba94@@3MA
 ?g_102bba94@@3MA LABEL BYTE
 ORIGBYTES 0x102bba94, 16
-; 0x102bbaa4 +452: ??_R0?AVClientEffectRegister@PrecacheEffectGlow@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectGlow@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectGlow@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102bbaa8, 120
+  DB 6 DUP (0)
+; 0x102bbada +398: $rtti_tail_102bbada
+PUBLIC $rtti_tail_102bbada
+$rtti_tail_102bbada LABEL BYTE
+ORIGBYTES 0x102bbada, 70
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
   DD 010270A5Ch ; unnamed pointer
@@ -6962,7 +6944,7 @@ PUBLIC ?g_102bc800@@3PAUSurf_100f29d0@@A
 ?g_102bc800@@3PAUSurf_100f29d0@@A LABEL BYTE
 PUBLIC ?g_102bc800@lifted@@3HA
 ?g_102bc800@lifted@@3HA LABEL BYTE
-  DD OFFSET ?g_104d0fbc@@3PAUG_104d0fbc@@A + 64
+  DD OFFSET ?g_104d0ffc@@3UG_104d0ffc@@A
 ; 0x102bc804 +12: ?g_102bc804@@3PADA
 PUBLIC ?g_102bc804@@3PADA
 ?g_102bc804@@3PADA LABEL BYTE

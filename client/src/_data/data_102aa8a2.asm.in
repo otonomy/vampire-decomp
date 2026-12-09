@@ -10,7 +10,7 @@ EXTERN ?g_102de300@@3DA:BYTE
 EXTERN ?g_104863f8@@3VRecvTable@@A:BYTE
 EXTERN ?g_104865bc@@3VRecvTable@@A:BYTE
 EXTERN ?g_104867b4@@3VRecvTable@@A:BYTE
-EXTERN ?g_104867c8@lifted@@3DA:BYTE
+EXTERN ?g_104867c8@@3UClientClassReg@@A:BYTE
 EXTERN ?g_10486a60@@3VRecvTable@@A:BYTE
 EXTERN ?g_104870a4@@3VRecvTable@@A:BYTE
 EXTERN ?g_10498e88@@3VRecvTable@@A:BYTE
@@ -967,7 +967,7 @@ PUBLIC ?g_102ac968@@3PAVRecvTable@@A
 ; 0x102ac96c +44: ?g_102ac96c@lifted@@3DA
 PUBLIC ?g_102ac96c@lifted@@3DA
 ?g_102ac96c@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_104867c8@lifted@@3DA + 136
+  DD OFFSET ?g_104867c8@@3UClientClassReg@@A + 136
 ORIGBYTES 0x102ac970, 4
   DD OFFSET ?g_102ac96c@lifted@@3DA + 24
   DD OFFSET ?g_102afb7c@lifted@@3DA

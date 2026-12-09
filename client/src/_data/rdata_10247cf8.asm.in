@@ -9,7 +9,6 @@ EXTERN ??_R4CVTraitDependencyValue_t@@6B@:BYTE
 EXTERN ??_R4CViewRender@@6B@:BYTE
 EXTERN ??_R4C_DisciplineProjectile@@6BC_VampireProjectile@@@:BYTE
 EXTERN ??_R4IViewRender@@6B@:BYTE
-EXTERN ??_R4VStdAllocator@@6B@:BYTE
 EXTERN ?GetAbsAngles@C_BaseEntity@@UBEABVQAngle@@XZ:BYTE
 EXTERN ?GetAbsOrigin@C_BaseEntity@@UBEABVVector@@XZ:BYTE
 EXTERN ?GetBaseEntity@C_BaseEntity@@UAEPAV1@XZ:BYTE
@@ -53,7 +52,6 @@ EXTERN ?vfunc0@CVFeatList_t@@UAEMH@Z:BYTE
 EXTERN ?vfunc0@CVTraitDependencyValue_t@@QAEXXZ:BYTE
 EXTERN ?vfunc0@CViewRender@@UAEXXZ:BYTE
 EXTERN ?vfunc0@C_BaseEntity@@UAEHH@Z:BYTE
-EXTERN ?vfunc0@VStdAllocator@@UAEHH@Z:BYTE
 EXTERN ?vfunc101@C_BaseEntity@@UAEXH@Z:BYTE
 EXTERN ?vfunc102@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc103@C_BaseEntity@@UAEXH@Z:BYTE
@@ -111,7 +109,6 @@ EXTERN ?vfunc1@CVFeatList_t@@UAEMH@Z:BYTE
 EXTERN ?vfunc1@CVTraitDependencyValue_t@@QAEXPBD@Z:BYTE
 EXTERN ?vfunc1@CViewRender@@UAEXXZ:BYTE
 EXTERN ?vfunc1@C_BaseEntity@@UAEPAIXZ:BYTE
-EXTERN ?vfunc1@VStdAllocator@@UAEXPAX@Z:BYTE
 EXTERN ?vfunc20@CViewRender@@UAEHXZ:BYTE
 EXTERN ?vfunc20@C_BaseEntity@@UAEXXZ:BYTE
 EXTERN ?vfunc21@CViewRender@@UAEHXZ:BYTE
@@ -437,14 +434,12 @@ ORIGBYTES 0x1024845c, 4
   DD OFFSET ?g_102cb140@@3PAPBDA + 76
 ORIGBYTES 0x10248464, 8
   DD OFFSET ??_R4CVTraitDependencyValue_t@@6B@
-; 0x10248470 +20: ?vt_10248470@@3PAHA
+; 0x10248470 +8: ?vt_10248470@@3PAHA
 PUBLIC ?vt_10248470@@3PAHA
 ?vt_10248470@@3PAHA LABEL BYTE
   DD OFFSET ?vfunc0@CVTraitDependencyValue_t@@QAEXXZ
   DD OFFSET ?vfunc1@CVTraitDependencyValue_t@@QAEXPBD@Z
-  DD OFFSET ??_R4VStdAllocator@@6B@
-  DD OFFSET ?vfunc0@VStdAllocator@@UAEHH@Z
-  DD OFFSET ?vfunc1@VStdAllocator@@UAEXPAX@Z
+  DB 12 DUP (0)
 ; 0x10248d78 +24 prefix 4: ?g_10248d78@lifted@@3DA
   DD OFFSET ??_R4CCenterPrint@@6B@
 PUBLIC ?g_10248d78@lifted@@3DA

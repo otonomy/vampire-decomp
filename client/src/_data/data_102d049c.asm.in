@@ -68,7 +68,7 @@ EXTERN ?g_102cd04c@@3PADA:BYTE
 EXTERN ?g_102cd404@@3PADA:BYTE
 EXTERN ?g_102cf850@lifted@@3DA:BYTE
 EXTERN ?g_105fbf38@@3PADA:BYTE
-EXTERN ?g_105fcae0@lifted@@3DA:BYTE
+EXTERN ?g_105fcae0@@3VCViewRenderBeams@@A:BYTE
 EXTERN ?g_10618750@lifted@@3DA:BYTE
 EXTERN ?g_10680710@@3HA:BYTE
 EXTERN ?g_10681808@@3PADA:BYTE
@@ -1677,7 +1677,7 @@ PUBLIC ?g_102d5050@@3PAXA
 ?g_102d5050@@3PAXA LABEL BYTE
 PUBLIC ?g_102d5050@lifted@@3HA
 ?g_102d5050@lifted@@3HA LABEL BYTE
-  DD OFFSET ?g_105fcae0@lifted@@3DA
+  DD OFFSET ?g_105fcae0@@3VCViewRenderBeams@@A
   DB 7 DUP (0)
 ; 0x102d50ab +397: $rtti_tail_102d50ab
 PUBLIC $rtti_tail_102d50ab
@@ -2838,30 +2838,10 @@ ORIGBYTES 0x102daed4, 4
   DD OFFSET ?g_102d8128@@3UPanelMessageMap_101ac570@@A
 ORIGBYTES 0x102daee0, 20
   DB 3 DUP (0)
-; 0x102daf17 +73: $rtti_tail_102daf17
+; 0x102daf17 +969: $rtti_tail_102daf17
 PUBLIC $rtti_tail_102daf17
 $rtti_tail_102daf17 LABEL BYTE
-ORIGBYTES 0x102daf17, 73
-; 0x102daf60 +16: ?g_102daf60@@3NA
-PUBLIC ?g_102daf60@@3NA
-?g_102daf60@@3NA LABEL BYTE
-ORIGBYTES 0x102daf60, 16
-; 0x102daf70 +12: ?g_102daf70@@3PAHA
-PUBLIC ?g_102daf70@@3PAHA
-?g_102daf70@@3PAHA LABEL BYTE
-ORIGBYTES 0x102daf70, 12
-; 0x102daf7c +48: ?g_102daf7c@@3PAY03HA
-PUBLIC ?g_102daf7c@@3PAY03HA
-?g_102daf7c@@3PAY03HA LABEL BYTE
-ORIGBYTES 0x102daf7c, 48
-; 0x102dafac +28: ?g_102dafac@@3PAHA
-PUBLIC ?g_102dafac@@3PAHA
-?g_102dafac@@3PAHA LABEL BYTE
-ORIGBYTES 0x102dafac, 28
-; 0x102dafc8 +792: ?g_102dafc8@@3PAY2511NA
-PUBLIC ?g_102dafc8@@3PAY2511NA
-?g_102dafc8@@3PAY2511NA LABEL BYTE
-ORIGBYTES 0x102dafc8, 776
+ORIGBYTES 0x102daf17, 953
   DD OFFSET ?sub_101d0d28@@YAXXZ
   DD OFFSET ?sub_101d0d28@@YAXXZ + 23
   DD OFFSET ?sub_101d0d28@@YAXXZ + 23
@@ -3100,48 +3080,10 @@ PUBLIC ?g_102de300@@3QBDB
 PUBLIC ?g_102de300@lifted@@3DA
 ?g_102de300@lifted@@3DA LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h
-; 0x102de588 +232: ?g_102de588@lifted@@3DA
-PUBLIC ?g_102de588@lifted@@3DA
-?g_102de588@lifted@@3DA LABEL BYTE
-  DB 232 DUP (0)
-; 0x102de670 +28: ?g_102de670@lifted@@3DA
-PUBLIC ?g_102de670@lifted@@3DA
-?g_102de670@lifted@@3DA LABEL BYTE
-  DB 28 DUP (0)
+  DB 4 DUP (0)
 ; 0x102de68c +4: ?g_102de68c@@3HA
 PUBLIC ?g_102de68c@@3HA
 ?g_102de68c@@3HA LABEL BYTE
   DB 000h,000h,000h,000h
-  DB 12 DUP (0)
-; 0x102de74c +28: ?g_102de74c@lifted@@3DA
-PUBLIC ?g_102de74c@lifted@@3DA
-?g_102de74c@lifted@@3DA LABEL BYTE
-  DB 28 DUP (0)
-; 0x102de768 +24: ?g_102de768@lifted@@3DA
-PUBLIC ?g_102de768@lifted@@3DA
-?g_102de768@lifted@@3DA LABEL BYTE
-  DB 24 DUP (0)
-; 0x102de8c0 +28: ?g_102de8c0@lifted@@3DA
-PUBLIC ?g_102de8c0@lifted@@3DA
-?g_102de8c0@lifted@@3DA LABEL BYTE
-  DB 28 DUP (0)
-  DB 4 DUP (0)
-; 0x102dead0 +28: ?g_102dead0@lifted@@3DA
-PUBLIC ?g_102dead0@lifted@@3DA
-?g_102dead0@lifted@@3DA LABEL BYTE
-  DB 28 DUP (0)
-; 0x102deaec +276: ?g_102deaec@lifted@@3DA
-PUBLIC ?g_102deaec@lifted@@3DA
-?g_102deaec@lifted@@3DA LABEL BYTE
-  DB 276 DUP (0)
-; 0x102dec00 +236: ?g_102dec00@lifted@@3DA
-PUBLIC ?g_102dec00@lifted@@3DA
-?g_102dec00@lifted@@3DA LABEL BYTE
-  DB 236 DUP (0)
-  DB 4 DUP (0)
-; 0x102ded50 +688: ?g_102ded50@lifted@@3DA
-PUBLIC ?g_102ded50@lifted@@3DA
-?g_102ded50@lifted@@3DA LABEL BYTE
-  DB 688 DUP (0)
 _DATA ENDS
 END

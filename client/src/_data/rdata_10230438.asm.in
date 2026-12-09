@@ -24,7 +24,6 @@ EXTERN ??_R4CHLClient@@6B@:BYTE
 EXTERN ??_R4CHudSprite@@6B@:BYTE
 EXTERN ??_R4CInput@@6B@:BYTE
 EXTERN ??_R4CLampBeamProxy@@6B@:BYTE
-EXTERN ??_R4CLocalPlayerTraceFilter@@6B@:BYTE
 EXTERN ??_R4CPhysicsSystem@@6B@:BYTE
 EXTERN ??_R4CShadowModelProxy@@6B@:BYTE
 EXTERN ??_R4CSoundControllerImp@@6BCAutoGameSystem@@@:BYTE
@@ -148,7 +147,6 @@ EXTERN ?vfunc0@CEmptyProxy@@UAE_NPAX0@Z:BYTE
 EXTERN ?vfunc0@CHLClient@@UAEHP6APAXPBDPAH@Z2PAVCGlobalVarsBase@@@Z:BYTE
 EXTERN ?vfunc0@CHudSprite@@UAEXXZ:BYTE
 EXTERN ?vfunc0@CLampBeamProxy@@UAE_NPAX0@Z:BYTE
-EXTERN ?vfunc0@CLocalPlayerTraceFilter@@UAE_NPAXH@Z:BYTE
 EXTERN ?vfunc0@CShadowModelProxy@@UAE_NPAX0@Z:BYTE
 EXTERN ?vfunc0@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc0@C_BaseTempEntity@@UAEHH@Z:BYTE
@@ -269,7 +267,6 @@ EXTERN ?vfunc1@CEmptyProxy@@UAEXH@Z:BYTE
 EXTERN ?vfunc1@CHLClient@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CHudSprite@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CLampBeamProxy@@UAEXH@Z:BYTE
-EXTERN ?vfunc1@CLocalPlayerTraceFilter@@UAEHXZ:BYTE
 EXTERN ?vfunc1@CPhysicsSystem@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CShadowModelProxy@@UAEXH@Z:BYTE
 EXTERN ?vfunc1@CSoundControllerImp@@UAEXXZ:BYTE
@@ -1460,7 +1457,7 @@ PUBLIC ?g_10231ef4@lifted@@3DA
   DD OFFSET ?vfunc141@C_BaseAnimating@@UAEXXZ
   DD OFFSET ?vfunc142@C_BaseAnimating@@UAE_NXZ
   DB 4 DUP (0)
-; 0x10232478 +112 prefix 4: ?vt_10232478@@3PAPAXA
+; 0x10232478 +44 prefix 4: ?vt_10232478@@3PAPAXA
   DD OFFSET ??_R4C_SoundscapeSystem@@6B@
 PUBLIC ?vt_10232478@@3PAPAXA
 ?vt_10232478@@3PAPAXA LABEL BYTE
@@ -1475,11 +1472,7 @@ PUBLIC ?vt_10232478@@3PAPAXA
   DD OFFSET ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z
   DD OFFSET ?vfunc9@C_SoundscapeSystem@@UAEXXZ
 ORIGBYTES 0x102324a0, 4
-  DD OFFSET ??_R4CLocalPlayerTraceFilter@@6B@
-  DD OFFSET ?vfunc0@CLocalPlayerTraceFilter@@UAE_NPAXH@Z
-  DD OFFSET ?vfunc1@CLocalPlayerTraceFilter@@UAEHXZ
-ORIGBYTES 0x102324b0, 56
-  DB 8 DUP (0)
+  DB 12 DUP (0)
 ; 0x10232914 +668 prefix 4: ?g_10232914@lifted@@3DA
   DD OFFSET ??_R4C_Sun@@6BC_BaseEntity@@@
 PUBLIC ?g_10232914@lifted@@3DA

@@ -10,7 +10,6 @@ EXTERN ?g_102de784@@3VRecvTable@@A:BYTE
 EXTERN ?g_102de8e0@@3VRecvTable@@A:BYTE
 EXTERN ?g_102dea38@@3VRecvTable@@A:BYTE
 EXTERN ?g_102deabc@@3VRecvTable@@A:BYTE
-EXTERN ?g_102deaec@lifted@@3DA:BYTE
 EXTERN ?g_102decf0@@3VRecvTable@@A:BYTE
 EXTERN ?g_102ded3c@@3VRecvTable@@A:BYTE
 EXTERN ?g_102df168@@3VRecvTable@@A:BYTE
@@ -19,7 +18,7 @@ EXTERN ?g_102df4a0@@3VRecvTable@@A:BYTE
 EXTERN ?g_102df898@@3VRecvTable@@A:BYTE
 EXTERN ?g_102dfaa0@@3VRecvTable@@A:BYTE
 EXTERN ?g_102dfab8@@3VRecvTable@@A:BYTE
-EXTERN ?g_102dfad0@lifted@@3DA:BYTE
+EXTERN ?g_102dfad0@@3UClientClassReg@@A:BYTE
 EXTERN ?g_102dfcdc@@3VRecvTable@@A:BYTE
 EXTERN ?g_102dfea0@@3VRecvTable@@A:BYTE
 EXTERN ?g_102dfebc@@3VRecvTable@@A:BYTE
@@ -225,11 +224,11 @@ EXTERN ?g_102e7958@@3VRecvTable@@A:BYTE
 EXTERN ?g_102e7b20@@3VRecvTable@@A:BYTE
 EXTERN ?g_102e7c90@@3VRecvTable@@A:BYTE
 EXTERN ?g_102ea138@@3VRecvTable@@A:BYTE
-EXTERN ?g_102ea150@lifted@@3DA:BYTE
+EXTERN ?g_102ea150@@3UClientClassReg@@A:BYTE
 EXTERN ?g_102ea254@@3VRecvTable@@A:BYTE
 EXTERN ?g_102ea5e8@@3VCGameMovement@@A:BYTE
 EXTERN ?g_102ea898@@3VInterfaceReg@@A:BYTE
-EXTERN ?g_102ea97c@lifted@@3DA:BYTE
+EXTERN ?g_102ea97c@@3UG_102ea97c@@A:BYTE
 EXTERN ?g_102eab98@@3VRecvTable@@A:BYTE
 EXTERN ?g_102ead40@@3VRecvTable@@A:BYTE
 EXTERN ?g_102eae94@@3VRecvTable@@A:BYTE
@@ -733,7 +732,7 @@ ORIGBYTES 0x10271450, 88
 ; 0x102715f0 +28: ?g_102715f0@lifted@@3DA
 PUBLIC ?g_102715f0@lifted@@3DA
 ?g_102715f0@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_102deaec@lifted@@3DA + 184
+  DD 0102DEBA4h ; unnamed pointer
 ORIGBYTES 0x102715f4, 4
   DD OFFSET ?g_10271628@lifted@@3DA + 20
   DD OFFSET ?g_102abc88@lifted@@3DA
@@ -742,7 +741,7 @@ ORIGBYTES 0x102715f4, 4
 ; 0x1027160c +28: ?g_1027160c@lifted@@3DA
 PUBLIC ?g_1027160c@lifted@@3DA
 ?g_1027160c@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_102deaec@lifted@@3DA + 228
+  DD 0102DEBD0h ; unnamed pointer
 ORIGBYTES 0x10271610, 4
   DD OFFSET ?g_10271628@lifted@@3DA
   DD OFFSET ?g_102abc88@lifted@@3DA
@@ -1216,7 +1215,7 @@ $rtti_tail_10271fb4 LABEL BYTE
 ; 0x10272100 +28: ?g_10272100@lifted@@3DA
 PUBLIC ?g_10272100@lifted@@3DA
 ?g_10272100@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_102dfad0@lifted@@3DA + 28
+  DD OFFSET ?g_102dfad0@@3UClientClassReg@@A + 28
 ORIGBYTES 0x10272104, 4
   DD OFFSET ?g_10272154@lifted@@3DA + 112
   DD OFFSET ?g_102abc88@lifted@@3DA
@@ -1225,7 +1224,7 @@ ORIGBYTES 0x10272104, 4
 ; 0x1027211c +28: ?g_1027211c@lifted@@3DA
 PUBLIC ?g_1027211c@lifted@@3DA
 ?g_1027211c@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_102dfad0@lifted@@3DA + 72
+  DD OFFSET ?g_102dfad0@@3UClientClassReg@@A + 72
 ORIGBYTES 0x10272120, 4
   DD OFFSET ?g_10272154@lifted@@3DA + 84
   DD OFFSET ?g_102abc88@lifted@@3DA
@@ -1234,7 +1233,7 @@ ORIGBYTES 0x10272120, 4
 ; 0x10272138 +28: ?g_10272138@lifted@@3DA
 PUBLIC ?g_10272138@lifted@@3DA
 ?g_10272138@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_102dfad0@lifted@@3DA + 116
+  DD OFFSET ?g_102dfad0@@3UClientClassReg@@A + 116
 ORIGBYTES 0x1027213c, 4
   DD OFFSET ?g_10272154@lifted@@3DA + 56
   DD OFFSET ?g_102abc88@lifted@@3DA
@@ -1243,7 +1242,7 @@ ORIGBYTES 0x1027213c, 4
 ; 0x10272154 +548: ?g_10272154@lifted@@3DA
 PUBLIC ?g_10272154@lifted@@3DA
 ?g_10272154@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_102dfad0@lifted@@3DA + 160
+  DD OFFSET ?g_102dfad0@@3UClientClassReg@@A + 160
 ORIGBYTES 0x10272158, 4
   DD OFFSET ?g_10272154@lifted@@3DA + 28
   DD OFFSET ?g_102abc88@lifted@@3DA
@@ -5192,7 +5191,7 @@ ORIGBYTES 0x1027a844, 4
 ; 0x1027a990 +28: ?g_1027a990@lifted@@3DA
 PUBLIC ?g_1027a990@lifted@@3DA
 ?g_1027a990@lifted@@3DA LABEL BYTE
-  DD OFFSET ?g_102ea150@lifted@@3DA + 24
+  DD OFFSET ?g_102ea150@@3UClientClassReg@@A + 24
 ORIGBYTES 0x1027a994, 4
   DD OFFSET ?g_1027a9ac@lifted@@3DA
   DD OFFSET ?g_102abc88@lifted@@3DA
@@ -5906,7 +5905,7 @@ PUBLIC ?g_1027bbf4@@3PAVG1027View@@A
 ?g_1027bbf4@@3PAVG1027View@@A LABEL BYTE
 PUBLIC ?g_1027bbf4@lifted@@3HA
 ?g_1027bbf4@lifted@@3HA LABEL BYTE
-  DD OFFSET ?g_102ea97c@lifted@@3DA
+  DD OFFSET ?g_102ea97c@@3UG_102ea97c@@A
 ORIGBYTES 0x1027bbf8, 24
   DD OFFSET ?g_102de300@@3DA
   DD 010270A78h ; unnamed pointer
@@ -6444,21 +6443,11 @@ PUBLIC ?g_1027c850@@3PAPBDA
   DD OFFSET ?g_1027c850@@3PAPBDA + 52
   DD OFFSET ?g_1027c850@@3PAPBDA + 24
 ORIGBYTES 0x1027c868, 140
-; 0x1027c8f4 +28: ??_R0?AVIClientEffect@@@8
-PUBLIC ??_R0?AVIClientEffect@@@8
-??_R0?AVIClientEffect@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1027c8f8, 24
-; 0x1027c910 +28: ??_R0?AVCClientEffect@@@8
-PUBLIC ??_R0?AVCClientEffect@@@8
-??_R0?AVCClientEffect@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1027c914, 24
-; 0x1027c92c +188: ??_R0?AVClientEffectRegister@PrecacheEffectImpacts@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectImpacts@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectImpacts@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1027c930, 184
+  DB 1 DUP (0)
+; 0x1027c965 +131: $rtti_tail_1027c965
+PUBLIC $rtti_tail_1027c965
+$rtti_tail_1027c965 LABEL BYTE
+ORIGBYTES 0x1027c965, 131
   DB 14 DUP (0)
 ; 0x1027ca06 +14: $rtti_tail_1027ca06
 PUBLIC $rtti_tail_1027ca06
@@ -8720,11 +8709,6 @@ PUBLIC ?g_1027f8b0@@3PAPBDA
   DD OFFSET ?g_1027f8b0@@3PAPBDA + 20
   DD OFFSET ?g_102edf80@@3VRecvTable@@A
 ORIGBYTES 0x1027f8c4, 88
-; 0x1027f91c +64: ??_R0?AVClientEffectRegister@PrecacheEffectGlassShatter@@@8
-PUBLIC ??_R0?AVClientEffectRegister@PrecacheEffectGlassShatter@@@8
-??_R0?AVClientEffectRegister@PrecacheEffectGlassShatter@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x1027f920, 60
   DB 1 DUP (0)
 ; 0x1027f97d +27: $rtti_tail_1027f97d
 PUBLIC $rtti_tail_1027f97d

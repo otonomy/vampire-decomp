@@ -144,9 +144,6 @@ EXTERN ??_R4C_TEWorldDecal@@6BC_BaseTempEntity@@@:BYTE
 EXTERN ??_R4C_TestTraceline@@6BC_BaseEntity@@@:BYTE
 EXTERN ??_R4C_WeaponGravityGun@@6BC_BaseCombatWeapon@@@:BYTE
 EXTERN ??_R4C_WeaponMelee_Torch@@6BC_BaseCombatWeapon@@@:BYTE
-EXTERN ??_R4ClientEffectRegister@PrecacheEffectGlassShatter@@6B@:BYTE
-EXTERN ??_R4ClientEffectRegister@PrecacheEffectMuzzleFlash@@6B@:BYTE
-EXTERN ??_R4ClientEffectRegister@PrecacheMuzzleFlash@@6B@:BYTE
 EXTERN ??_R4ClientModeHLNormal@@6B@:BYTE
 EXTERN ?GetAbsAngles@C_BaseEntity@@UBEABVQAngle@@XZ:BYTE
 EXTERN ?GetAbsOrigin@C_BaseEntity@@UBEABVVector@@XZ:BYTE
@@ -217,9 +214,6 @@ EXTERN ?vfunc0@CTraceFilterSimpleList@@QAE_NPBXH@Z:BYTE
 EXTERN ?vfunc0@C_BaseEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc0@C_BaseTempEntity@@UAEHH@Z:BYTE
 EXTERN ?vfunc0@C_ClientStats@@UAEXH@Z:BYTE
-EXTERN ?vfunc0@ClientEffectRegister@PrecacheEffectGlassShatter@@UAEX_N@Z:BYTE
-EXTERN ?vfunc0@ClientEffectRegister@PrecacheEffectMuzzleFlash@@UAEX_N@Z:BYTE
-EXTERN ?vfunc0@ClientEffectRegister@PrecacheMuzzleFlash@@UAEX_N@Z:BYTE
 EXTERN ?vfunc0@ClientModeHLNormal@@QAEPAXI@Z:BYTE
 EXTERN ?vfunc0@Panel@vgui2@@UAEHXZ:BYTE
 EXTERN ?vfunc100@Panel@vgui2@@UAEXXZ:BYTE
@@ -4930,7 +4924,7 @@ PUBLIC ?g_1022671c@lifted@@3MA
 ?g_1022671c@lifted@@3MA LABEL BYTE
 ORIGBYTES 0x1022671c, 12
   DB 8 DUP (0)
-; 0x10226764 +72 prefix 4: ?g_10226764@lifted@@3DA
+; 0x10226764 +64 prefix 4: ?g_10226764@lifted@@3DA
   DD OFFSET ??_R4C_TEFootprintDecal@@6BC_BaseTempEntity@@@
 PUBLIC ?g_10226764@lifted@@3DA
 ?g_10226764@lifted@@3DA LABEL BYTE
@@ -4950,9 +4944,7 @@ PUBLIC ?g_10226764@lifted@@3DA
   DD OFFSET ?vfunc13@C_TEFootprintDecal@@UAEXXZ
   DD OFFSET ?vfunc14@C_BaseTempEntity@@UAE_NXZ
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
-  DD OFFSET ??_R4ClientEffectRegister@PrecacheEffectGlassShatter@@6B@
-  DD OFFSET ?vfunc0@ClientEffectRegister@PrecacheEffectGlassShatter@@UAEX_N@Z
-  DB 4 DUP (0)
+  DB 12 DUP (0)
 ; 0x102267e4 +84 prefix 4: ?g_102267e4@lifted@@3DA
   DD OFFSET ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@
 PUBLIC ?g_102267e4@lifted@@3DA
@@ -5088,7 +5080,7 @@ PUBLIC ?g_10226a94@lifted@@3DA
   DD OFFSET ?vfunc14@C_BaseTempEntity@@UAE_NXZ
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
   DB 4 DUP (0)
-; 0x10226b0c +72 prefix 4: ?g_10226b0c@lifted@@3DA
+; 0x10226b0c +64 prefix 4: ?g_10226b0c@lifted@@3DA
   DD OFFSET ??_R4C_TEKillPlayerAttachments@@6BC_BaseTempEntity@@@
 PUBLIC ?g_10226b0c@lifted@@3DA
 ?g_10226b0c@lifted@@3DA LABEL BYTE
@@ -5108,9 +5100,7 @@ PUBLIC ?g_10226b0c@lifted@@3DA
   DD OFFSET ?vfunc13@C_BaseTempEntity@@UAEXXZ
   DD OFFSET ?vfunc14@C_BaseTempEntity@@UAE_NXZ
   DD OFFSET ?vfunc15@C_BaseTempEntity@@UAE_NXZ
-  DD OFFSET ??_R4ClientEffectRegister@PrecacheEffectMuzzleFlash@@6B@
-  DD OFFSET ?vfunc0@ClientEffectRegister@PrecacheEffectMuzzleFlash@@UAEX_N@Z
-  DB 12 DUP (0)
+  DB 4 DUP (0)
 ; 0x10226c34 +652 prefix 4: ?g_10226c34@lifted@@3DA
   DD OFFSET ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@
 PUBLIC ?g_10226c34@lifted@@3DA
@@ -5692,9 +5682,9 @@ PUBLIC ?g_10227824@lifted@@3DA
   DD OFFSET ?vfunc119@C_BaseEntity@@UAEXH@Z
 ORIGBYTES 0x10227a04, 12
   DD OFFSET ??_R4CClientModeDialog@@6B@
-; 0x10227a14 +200: ?g_10227a14@lifted@@3DA
-PUBLIC ?g_10227a14@lifted@@3DA
-?g_10227a14@lifted@@3DA LABEL BYTE
+; 0x10227a14 +200: ?g_10227a14@@3DA
+PUBLIC ?g_10227a14@@3DA
+?g_10227a14@@3DA LABEL BYTE
   DD OFFSET ?sub_10042a50@VDlg@@QAEPAXI@Z
   DD OFFSET ?vfunc1@ClientModeShared@@UAEXXZ
   DD OFFSET ?vfunc2@ClientModeShared@@UAEXXZ
@@ -5745,7 +5735,7 @@ PUBLIC ?g_10227a14@lifted@@3DA
   DD OFFSET ?vfunc8@CDirtySpatialPartitionEntityList@@UAEPAVCAutoGameSystem@@I@Z
   DB 000h,000h,000h,000h
   DD OFFSET ??_R4CCollisionProperty@@6B@
-; 0x10227adc +92: ?g_10227adc@lifted@@3DA
+; 0x10227adc +72: ?g_10227adc@lifted@@3DA
 PUBLIC ?g_10227adc@lifted@@3DA
 ?g_10227adc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@CCollisionProperty@@UAEPAXXZ
@@ -5766,10 +5756,7 @@ PUBLIC ?g_10227adc@lifted@@3DA
   DD OFFSET ?vfunc15@CCollisionProperty@@UAEXAAVVector@@0@Z
   DD OFFSET ?vfunc16@CCollisionProperty@@UAE_NXZ
   DD OFFSET ?vfunc17@CCollisionProperty@@UAEXXZ
-  DD OFFSET ??_R4ClientEffectRegister@PrecacheMuzzleFlash@@6B@
-  DD OFFSET ?vfunc0@ClientEffectRegister@PrecacheMuzzleFlash@@UAEX_N@Z
-ORIGBYTES 0x10227b2c, 12
-  DB 8 DUP (0)
+  DB 12 DUP (0)
 ; 0x10227bc0 +28: ?g_10227bc0@@3MB
 PUBLIC ?g_10227bc0@@3MB
 ?g_10227bc0@@3MB LABEL BYTE

@@ -19,24 +19,17 @@ EXTERN ??_R0?AVCBossHealthBar@@@8:BYTE
 EXTERN ??_R0?AVCBulletWhizTimer@@@8:BYTE
 EXTERN ??_R0?AVCCamTraceFilter@@@8:BYTE
 EXTERN ??_R0?AVCCenterPrint@@@8:BYTE
-EXTERN ??_R0?AVCClientEffect@@@8:BYTE
 EXTERN ??_R0?AVCClientLeafSystem@@@8:BYTE
 EXTERN ??_R0?AVCClientModeDialog@@@8:BYTE
 EXTERN ??_R0?AVCClientShadowMgr@@@8:BYTE
 EXTERN ??_R0?AVCCollisionProperty@@@8:BYTE
-EXTERN ??_R0?AVCConnectMsg@@@8:BYTE
-EXTERN ??_R0?AVCConsole@@@8:BYTE
 EXTERN ??_R0?AVCCopyRecipientFilter@@@8:BYTE
 EXTERN ??_R0?AVCCredits@@@8:BYTE
-EXTERN ??_R0?AVCDLL_ConVarAccessor@@@8:BYTE
 EXTERN ??_R0?AVCDataObjectAccessSystem@@@8:BYTE
-EXTERN ??_R0?AVCDebugOverlayPanel@@@8:BYTE
 EXTERN ??_R0?AVCDetailModel@@@8:BYTE
 EXTERN ??_R0?AVCDirtySpatialPartitionEntityList@@@8:BYTE
 EXTERN ??_R0?AVCDiscipline@@@8:BYTE
-EXTERN ??_R0?AVCDownloadSlider@@@8:BYTE
 EXTERN ??_R0?AVCEmptyProxy@@@8:BYTE
-EXTERN ??_R0?AVCFPS@@@8:BYTE
 EXTERN ??_R0?AVCFeedBar@@@8:BYTE
 EXTERN ??_R0?AVCFrenzyBar@@@8:BYTE
 EXTERN ??_R0?AVCGUIClientRenderable@@@8:BYTE
@@ -54,19 +47,14 @@ EXTERN ??_R0?AVCHudUseIcon@@@8:BYTE
 EXTERN ??_R0?AVCInput@@@8:BYTE
 EXTERN ??_R0?AVCItemInfo@@@8:BYTE
 EXTERN ??_R0?AVCLampBeamProxy@@@8:BYTE
-EXTERN ??_R0?AVCLoadingDisc@@@8:BYTE
 EXTERN ??_R0?AVCLocalDLLChain@@@8:BYTE
-EXTERN ??_R0?AVCLocalPlayerTraceFilter@@@8:BYTE
 EXTERN ??_R0?AVCMessageChars@@@8:BYTE
 EXTERN ??_R0?AVCMoneyBar@@@8:BYTE
-EXTERN ??_R0?AVCNetGraphPanelInterface@@@8:BYTE
 EXTERN ??_R0?AVCParticleEffectBinding@@@8:BYTE
-EXTERN ??_R0?AVCPhysicsGameTrace@@@8:BYTE
 EXTERN ??_R0?AVCPhysicsHand@@@8:BYTE
 EXTERN ??_R0?AVCPhysicsSystem@@@8:BYTE
 EXTERN ??_R0?AVCPlayerLocalPredictedData@@@8:BYTE
 EXTERN ??_R0?AVCPredictableList@@@8:BYTE
-EXTERN ??_R0?AVCProfiling@@@8:BYTE
 EXTERN ??_R0?AVCProgBar@@@8:BYTE
 EXTERN ??_R0?AVCSaveRestoreBlockSet@@@8:BYTE
 EXTERN ??_R0?AVCShadowModelProxy@@@8:BYTE
@@ -78,13 +66,11 @@ EXTERN ??_R0?AVCStealth@@@8:BYTE
 EXTERN ??_R0?AVCStringPool@@@8:BYTE
 EXTERN ??_R0?AVCTargeted@@@8:BYTE
 EXTERN ??_R0?AVCTextConsoleRegenerator@@@8:BYTE
-EXTERN ??_R0?AVCTextMessage@@@8:BYTE
 EXTERN ??_R0?AVCThermalMaterialProxy@@@8:BYTE
 EXTERN ??_R0?AVCTraceFilter@@@8:BYTE
 EXTERN ??_R0?AVCTraceFilterSimple@@@8:BYTE
 EXTERN ??_R0?AVCTraceFilterSimpleList@@@8:BYTE
 EXTERN ??_R0?AVCVFeatList_t@@@8:BYTE
-EXTERN ??_R0?AVCVMainMenuInterface@@@8:BYTE
 EXTERN ??_R0?AVCVTraitDependencyValue_t@@@8:BYTE
 EXTERN ??_R0?AVCVTraitSubDependency_t@@@8:BYTE
 EXTERN ??_R0?AVCViewEffects@@@8:BYTE
@@ -213,16 +199,6 @@ EXTERN ??_R0?AVC_WeaponMelee_Torch@@@8:BYTE
 EXTERN ??_R0?AVC_WeaponRanged_FlameThrower@@@8:BYTE
 EXTERN ??_R0?AVC_World@@@8:BYTE
 EXTERN $$??_R0?AVCaptionGripPanel@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CFrame$2Ecpp2557712697@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectBreakableSurface@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectExplosion@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectGlassShatter@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectGlow@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectImpacts@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectMuzzleFlash@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectSparks@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheEffectVGuiScreen@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@PrecacheMuzzleFlash@@@8:BYTE
-EXTERN ??_R0?AVClientEffectRegister@SmokeStackMaterials@@@8:BYTE
 EXTERN ??_R0?AVClientModeHLNormal@@@8:BYTE
 EXTERN ??_R0?AVConCommandBase@@@8:BYTE
 EXTERN $$??_R0?AVGripPanel@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CFrame$2Ecpp2557712697@@@8:BYTE
@@ -271,7 +247,6 @@ EXTERN $$??_R0?AVScrollBarButton@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5C
 EXTERN ??_R0?AVTreeNode@vgui2@@@8:BYTE
 EXTERN ??_R0?AVVAllocator@@@8:BYTE
 EXTERN ??_R0?AVVKeyValues@@@8:BYTE
-EXTERN ??_R0?AVVStdAllocator@@@8:BYTE
 EXTERN ??_R13?0A@A@IGameSystem@@8:BYTE
 EXTERN ??_R1A@?0A@A@Button@vgui2@@8:BYTE
 EXTERN ??_R1A@?0A@A@CAutoGameSystem@@8:BYTE
@@ -664,57 +639,12 @@ PUBLIC ??_R4C_Hairball@@6BC_BaseEntity@@@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_Hairball@@@8
   DD OFFSET ??_R3C_Hairball@@8
-; 0x102614c4 +12: ??_R2CClientEffect@@8
-PUBLIC ??_R2CClientEffect@@8
-??_R2CClientEffect@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x102614d0 +16: ??_R3CClientEffect@@8
-PUBLIC ??_R3CClientEffect@@8
-??_R3CClientEffect@@8 LABEL BYTE
-ORIGBYTES 0x102614d0, 12
-  DD OFFSET ??_R2CClientEffect@@8
-; 0x102614e0 +20: ??_R4CClientEffect@@6B@
-PUBLIC ??_R4CClientEffect@@6B@
-??_R4CClientEffect@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCClientEffect@@@8
-  DD OFFSET ??_R3CClientEffect@@8
 ; 0x102614f4 +24: ??_R1A@?0A@A@IClientEffect@@8
 PUBLIC ??_R1A@?0A@A@IClientEffect@@8
 ??_R1A@?0A@A@IClientEffect@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIClientEffect@@@8
 ORIGBYTES 0x102614f8, 20
-; 0x1026150c +24: ??_R1A@?0A@A@CClientEffect@@8
-PUBLIC ??_R1A@?0A@A@CClientEffect@@8
-??_R1A@?0A@A@CClientEffect@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCClientEffect@@@8
-ORIGBYTES 0x10261510, 20
-; 0x10261524 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectImpacts@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectImpacts@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectImpacts@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectImpacts@@@8
-ORIGBYTES 0x10261528, 20
-; 0x1026153c +16: ??_R2ClientEffectRegister@PrecacheEffectImpacts@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectImpacts@@8
-??_R2ClientEffectRegister@PrecacheEffectImpacts@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectImpacts@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x1026154c +16: ??_R3ClientEffectRegister@PrecacheEffectImpacts@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectImpacts@@8
-??_R3ClientEffectRegister@PrecacheEffectImpacts@@8 LABEL BYTE
-ORIGBYTES 0x1026154c, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectImpacts@@8
-; 0x1026155c +20: ??_R4ClientEffectRegister@PrecacheEffectImpacts@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectImpacts@@6B@
-??_R4ClientEffectRegister@PrecacheEffectImpacts@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectImpacts@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectImpacts@@8
-  DB 4 DUP (0)
+  DB 8 DUP (0)
 ; 0x10261674 +20: ??_R4C_SmokeStack@@6BIParticleEffect@@@
 PUBLIC ??_R4C_SmokeStack@@6BIParticleEffect@@@
 ??_R4C_SmokeStack@@6BIParticleEffect@@@ LABEL BYTE
@@ -893,30 +823,6 @@ PUBLIC ??_R4C_TEFootprintDecal@@6BC_BaseTempEntity@@@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEFootprintDecal@@@8
   DD OFFSET ??_R3C_TEFootprintDecal@@8
-  DB 4 DUP (0)
-; 0x102622e0 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlassShatter@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlassShatter@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlassShatter@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectGlassShatter@@@8
-ORIGBYTES 0x102622e4, 20
-; 0x102622f8 +16: ??_R2ClientEffectRegister@PrecacheEffectGlassShatter@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectGlassShatter@@8
-??_R2ClientEffectRegister@PrecacheEffectGlassShatter@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlassShatter@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x10262308 +16: ??_R3ClientEffectRegister@PrecacheEffectGlassShatter@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectGlassShatter@@8
-??_R3ClientEffectRegister@PrecacheEffectGlassShatter@@8 LABEL BYTE
-ORIGBYTES 0x10262308, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectGlassShatter@@8
-; 0x10262318 +20: ??_R4ClientEffectRegister@PrecacheEffectGlassShatter@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectGlassShatter@@6B@
-??_R4ClientEffectRegister@PrecacheEffectGlassShatter@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectGlassShatter@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectGlassShatter@@8
 ; 0x1026232c +20: ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@
 PUBLIC ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@
 ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@ LABEL BYTE
@@ -965,30 +871,6 @@ PUBLIC ??_R4C_TEKillPlayerAttachments@@6BC_BaseTempEntity@@@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_TEKillPlayerAttachments@@@8
   DD OFFSET ??_R3C_TEKillPlayerAttachments@@8
-  DB 4 DUP (0)
-; 0x10262654 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectMuzzleFlash@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectMuzzleFlash@@@8
-ORIGBYTES 0x10262658, 20
-; 0x1026266c +16: ??_R2ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-??_R2ClientEffectRegister@PrecacheEffectMuzzleFlash@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x1026267c +16: ??_R3ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-??_R3ClientEffectRegister@PrecacheEffectMuzzleFlash@@8 LABEL BYTE
-ORIGBYTES 0x1026267c, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
-; 0x1026268c +20: ??_R4ClientEffectRegister@PrecacheEffectMuzzleFlash@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectMuzzleFlash@@6B@
-??_R4ClientEffectRegister@PrecacheEffectMuzzleFlash@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectMuzzleFlash@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectMuzzleFlash@@8
 ; 0x102626a0 +20: ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@
 PUBLIC ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@
 ??_R4C_LocalTempEntity@@6BC_BaseAnimating@@@ LABEL BYTE
@@ -1195,54 +1077,6 @@ PUBLIC ??_R4CCollisionProperty@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCCollisionProperty@@@8
   DD OFFSET ??_R3CCollisionProperty@@8
-; 0x10263080 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheMuzzleFlash@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheMuzzleFlash@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheMuzzleFlash@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheMuzzleFlash@@@8
-ORIGBYTES 0x10263084, 20
-; 0x10263098 +16: ??_R2ClientEffectRegister@PrecacheMuzzleFlash@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheMuzzleFlash@@8
-??_R2ClientEffectRegister@PrecacheMuzzleFlash@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheMuzzleFlash@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x102630a8 +16: ??_R3ClientEffectRegister@PrecacheMuzzleFlash@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheMuzzleFlash@@8
-??_R3ClientEffectRegister@PrecacheMuzzleFlash@@8 LABEL BYTE
-ORIGBYTES 0x102630a8, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheMuzzleFlash@@8
-; 0x102630b8 +20: ??_R4ClientEffectRegister@PrecacheMuzzleFlash@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheMuzzleFlash@@6B@
-??_R4ClientEffectRegister@PrecacheMuzzleFlash@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheMuzzleFlash@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheMuzzleFlash@@8
-  DB 4 DUP (0)
-; 0x10263190 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectSparks@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectSparks@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectSparks@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectSparks@@@8
-ORIGBYTES 0x10263194, 20
-; 0x102631a8 +16: ??_R2ClientEffectRegister@PrecacheEffectSparks@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectSparks@@8
-??_R2ClientEffectRegister@PrecacheEffectSparks@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectSparks@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x102631b8 +16: ??_R3ClientEffectRegister@PrecacheEffectSparks@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectSparks@@8
-??_R3ClientEffectRegister@PrecacheEffectSparks@@8 LABEL BYTE
-ORIGBYTES 0x102631b8, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectSparks@@8
-; 0x102631c8 +20: ??_R4ClientEffectRegister@PrecacheEffectSparks@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectSparks@@6B@
-??_R4ClientEffectRegister@PrecacheEffectSparks@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectSparks@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectSparks@@8
-  DB 4 DUP (0)
 ; 0x10263380 +24: ??_R1A@?0A@A@CThermalMaterialProxy@@8
 PUBLIC ??_R1A@?0A@A@CThermalMaterialProxy@@8
 ??_R1A@?0A@A@CThermalMaterialProxy@@8 LABEL BYTE
@@ -1481,29 +1315,6 @@ PUBLIC ??_R1A@?0A@A@IMainMenu@@8
 ??_R1A@?0A@A@IMainMenu@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIMainMenu@@@8
 ORIGBYTES 0x10264148, 20
-; 0x1026415c +24: ??_R1A@?0A@A@CVMainMenuInterface@@8
-PUBLIC ??_R1A@?0A@A@CVMainMenuInterface@@8
-??_R1A@?0A@A@CVMainMenuInterface@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCVMainMenuInterface@@@8
-ORIGBYTES 0x10264160, 20
-; 0x10264174 +12: ??_R2CVMainMenuInterface@@8
-PUBLIC ??_R2CVMainMenuInterface@@8
-??_R2CVMainMenuInterface@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CVMainMenuInterface@@8
-  DD OFFSET ??_R1A@?0A@A@IMainMenu@@8
-  DB 000h,000h,000h,000h
-; 0x10264180 +16: ??_R3CVMainMenuInterface@@8
-PUBLIC ??_R3CVMainMenuInterface@@8
-??_R3CVMainMenuInterface@@8 LABEL BYTE
-ORIGBYTES 0x10264180, 12
-  DD OFFSET ??_R2CVMainMenuInterface@@8
-; 0x10264190 +20: ??_R4CVMainMenuInterface@@6B@
-PUBLIC ??_R4CVMainMenuInterface@@6B@
-??_R4CVMainMenuInterface@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCVMainMenuInterface@@@8
-  DD OFFSET ??_R3CVMainMenuInterface@@8
-  DB 8 DUP (0)
 ; 0x1026431c +20: ??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@
 PUBLIC ??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@
 ??_R4C_BaseCombatWeapon@@6BC_BaseAnimating@@@ LABEL BYTE
@@ -1704,30 +1515,6 @@ PUBLIC ??_R4C_FuncParticle@@6BC_EnvParticle@@@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_FuncParticle@@@8
   DD OFFSET ??_R3C_FuncParticle@@8
-  DB 4 DUP (0)
-; 0x10265370 +24: ??_R1A@?0A@A@ClientEffectRegister@SmokeStackMaterials@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@SmokeStackMaterials@@8
-??_R1A@?0A@A@ClientEffectRegister@SmokeStackMaterials@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@SmokeStackMaterials@@@8
-ORIGBYTES 0x10265374, 20
-; 0x10265388 +16: ??_R2ClientEffectRegister@SmokeStackMaterials@@8
-PUBLIC ??_R2ClientEffectRegister@SmokeStackMaterials@@8
-??_R2ClientEffectRegister@SmokeStackMaterials@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@SmokeStackMaterials@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x10265398 +16: ??_R3ClientEffectRegister@SmokeStackMaterials@@8
-PUBLIC ??_R3ClientEffectRegister@SmokeStackMaterials@@8
-??_R3ClientEffectRegister@SmokeStackMaterials@@8 LABEL BYTE
-ORIGBYTES 0x10265398, 12
-  DD OFFSET ??_R2ClientEffectRegister@SmokeStackMaterials@@8
-; 0x102653a8 +20: ??_R4ClientEffectRegister@SmokeStackMaterials@@6B@
-PUBLIC ??_R4ClientEffectRegister@SmokeStackMaterials@@6B@
-??_R4ClientEffectRegister@SmokeStackMaterials@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@SmokeStackMaterials@@@8
-  DD OFFSET ??_R3ClientEffectRegister@SmokeStackMaterials@@8
 ; 0x102653bc +20: ??_R4C_Sprite@@6BC_BaseEntity@@@
 PUBLIC ??_R4C_Sprite@@6BC_BaseEntity@@@
 ??_R4C_Sprite@@6BC_BaseEntity@@@ LABEL BYTE
@@ -1754,30 +1541,6 @@ PUBLIC ??_R4C_FuncAreaPortalWindow@@6BC_BaseEntity@@@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_FuncAreaPortalWindow@@@8
   DD OFFSET ??_R3C_FuncAreaPortalWindow@@8
-; 0x10265740 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectBreakableSurface@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectBreakableSurface@@@8
-ORIGBYTES 0x10265744, 20
-; 0x10265758 +16: ??_R2ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-??_R2ClientEffectRegister@PrecacheEffectBreakableSurface@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x10265768 +16: ??_R3ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-??_R3ClientEffectRegister@PrecacheEffectBreakableSurface@@8 LABEL BYTE
-ORIGBYTES 0x10265768, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-; 0x10265778 +20: ??_R4ClientEffectRegister@PrecacheEffectBreakableSurface@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectBreakableSurface@@6B@
-??_R4ClientEffectRegister@PrecacheEffectBreakableSurface@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectBreakableSurface@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectBreakableSurface@@8
-  DB 4 DUP (0)
 ; 0x102657d0 +20: ??_R4C_BreakableSurface@@6BC_BaseEntity@@@
 PUBLIC ??_R4C_BreakableSurface@@6BC_BaseEntity@@@
 ??_R4C_BreakableSurface@@6BC_BaseEntity@@@ LABEL BYTE
@@ -1890,28 +1653,7 @@ PUBLIC ??_R4C_SoundscapeSystem@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_SoundscapeSystem@@@8
   DD OFFSET ??_R3C_SoundscapeSystem@@8
-; 0x10266438 +24: ??_R1A@?0A@A@CLocalPlayerTraceFilter@@8
-PUBLIC ??_R1A@?0A@A@CLocalPlayerTraceFilter@@8
-??_R1A@?0A@A@CLocalPlayerTraceFilter@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCLocalPlayerTraceFilter@@@8
-ORIGBYTES 0x1026643c, 20
-; 0x10266450 +12: ??_R2CLocalPlayerTraceFilter@@8
-PUBLIC ??_R2CLocalPlayerTraceFilter@@8
-??_R2CLocalPlayerTraceFilter@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CLocalPlayerTraceFilter@@8
-  DD OFFSET ??_R1A@?0A@A@ITraceFilter@@8
-  DB 000h,000h,000h,000h
-; 0x1026645c +16: ??_R3CLocalPlayerTraceFilter@@8
-PUBLIC ??_R3CLocalPlayerTraceFilter@@8
-??_R3CLocalPlayerTraceFilter@@8 LABEL BYTE
-ORIGBYTES 0x1026645c, 12
-  DD OFFSET ??_R2CLocalPlayerTraceFilter@@8
-; 0x1026646c +20: ??_R4CLocalPlayerTraceFilter@@6B@
-PUBLIC ??_R4CLocalPlayerTraceFilter@@6B@
-??_R4CLocalPlayerTraceFilter@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCLocalPlayerTraceFilter@@@8
-  DD OFFSET ??_R3CLocalPlayerTraceFilter@@8
+  DB 8 DUP (0)
 ; 0x10266480 +20: ??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@
 PUBLIC ??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@
 ??_R4C_BaseFlex@@6BC_BaseAnimatingOverlay@@@ LABEL BYTE
@@ -1992,30 +1734,7 @@ PUBLIC ??_R4CTextConsoleRegenerator@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCTextConsoleRegenerator@@@8
   DD OFFSET ??_R3CTextConsoleRegenerator@@8
-; 0x10266998 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectVGuiScreen@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectVGuiScreen@@@8
-ORIGBYTES 0x1026699c, 20
-; 0x102669b0 +16: ??_R2ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-??_R2ClientEffectRegister@PrecacheEffectVGuiScreen@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x102669c0 +16: ??_R3ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-??_R3ClientEffectRegister@PrecacheEffectVGuiScreen@@8 LABEL BYTE
-ORIGBYTES 0x102669c0, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-; 0x102669d0 +20: ??_R4ClientEffectRegister@PrecacheEffectVGuiScreen@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectVGuiScreen@@6B@
-??_R4ClientEffectRegister@PrecacheEffectVGuiScreen@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectVGuiScreen@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectVGuiScreen@@8
-  DB 8 DUP (0)
+  DB 4 DUP (0)
 ; 0x10266a4c +24: ??_R1A@?0A@A@IPanelFactory@@8
 PUBLIC ??_R1A@?0A@A@IPanelFactory@@8
 ??_R1A@?0A@A@IPanelFactory@@8 LABEL BYTE
@@ -2061,28 +1780,7 @@ PUBLIC ??_R1A@?0A@A@IConCommandBaseAccessor@@8
 ??_R1A@?0A@A@IConCommandBaseAccessor@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIConCommandBaseAccessor@@@8
 ORIGBYTES 0x10266cf0, 20
-; 0x10266d04 +24: ??_R1A@?0A@A@CDLL_ConVarAccessor@@8
-PUBLIC ??_R1A@?0A@A@CDLL_ConVarAccessor@@8
-??_R1A@?0A@A@CDLL_ConVarAccessor@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCDLL_ConVarAccessor@@@8
-ORIGBYTES 0x10266d08, 20
-; 0x10266d1c +12: ??_R2CDLL_ConVarAccessor@@8
-PUBLIC ??_R2CDLL_ConVarAccessor@@8
-??_R2CDLL_ConVarAccessor@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CDLL_ConVarAccessor@@8
-  DD OFFSET ??_R1A@?0A@A@IConCommandBaseAccessor@@8
-  DB 000h,000h,000h,000h
-; 0x10266d28 +16: ??_R3CDLL_ConVarAccessor@@8
-PUBLIC ??_R3CDLL_ConVarAccessor@@8
-??_R3CDLL_ConVarAccessor@@8 LABEL BYTE
-ORIGBYTES 0x10266d28, 12
-  DD OFFSET ??_R2CDLL_ConVarAccessor@@8
-; 0x10266d38 +20: ??_R4CDLL_ConVarAccessor@@6B@
-PUBLIC ??_R4CDLL_ConVarAccessor@@6B@
-??_R4CDLL_ConVarAccessor@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCDLL_ConVarAccessor@@@8
-  DD OFFSET ??_R3CDLL_ConVarAccessor@@8
+  DB 8 DUP (0)
 ; 0x10266d4c +24: ??_R1A@?0A@A@IBaseClientDLL@@8
 PUBLIC ??_R1A@?0A@A@IBaseClientDLL@@8
 ??_R1A@?0A@A@IBaseClientDLL@@8 LABEL BYTE
@@ -2303,30 +2001,7 @@ PUBLIC ??_R4CLocalDLLChain@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCLocalDLLChain@@@8
   DD OFFSET ??_R3CLocalDLLChain@@8
-  DB 12 DUP (0)
-; 0x102678a4 +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectExplosion@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectExplosion@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectExplosion@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectExplosion@@@8
-ORIGBYTES 0x102678a8, 20
-; 0x102678bc +16: ??_R2ClientEffectRegister@PrecacheEffectExplosion@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectExplosion@@8
-??_R2ClientEffectRegister@PrecacheEffectExplosion@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectExplosion@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x102678cc +16: ??_R3ClientEffectRegister@PrecacheEffectExplosion@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectExplosion@@8
-??_R3ClientEffectRegister@PrecacheEffectExplosion@@8 LABEL BYTE
-ORIGBYTES 0x102678cc, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectExplosion@@8
-; 0x102678dc +20: ??_R4ClientEffectRegister@PrecacheEffectExplosion@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectExplosion@@6B@
-??_R4ClientEffectRegister@PrecacheEffectExplosion@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectExplosion@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectExplosion@@8
+  DB 8 DUP (0)
 ; 0x102678f0 +24: ??_R1A@?0A@A@C_BaseExplosionEffect@@8
 PUBLIC ??_R1A@?0A@A@C_BaseExplosionEffect@@8
 ??_R1A@?0A@A@C_BaseExplosionEffect@@8 LABEL BYTE
@@ -2395,30 +2070,6 @@ PUBLIC ??_R4CGameStringPool@@6B@
   DD OFFSET ??_R0?AVCGameStringPool@@@8
   DD OFFSET ??_R3CGameStringPool@@8
   DB 12 DUP (0)
-; 0x10267b3c +24: ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlow@@8
-PUBLIC ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlow@@8
-??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlow@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectGlow@@@8
-ORIGBYTES 0x10267b40, 20
-; 0x10267b54 +16: ??_R2ClientEffectRegister@PrecacheEffectGlow@@8
-PUBLIC ??_R2ClientEffectRegister@PrecacheEffectGlow@@8
-??_R2ClientEffectRegister@PrecacheEffectGlow@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@ClientEffectRegister@PrecacheEffectGlow@@8
-  DD OFFSET ??_R1A@?0A@A@CClientEffect@@8
-  DD OFFSET ??_R1A@?0A@A@IClientEffect@@8
-  DB 000h,000h,000h,000h
-; 0x10267b64 +16: ??_R3ClientEffectRegister@PrecacheEffectGlow@@8
-PUBLIC ??_R3ClientEffectRegister@PrecacheEffectGlow@@8
-??_R3ClientEffectRegister@PrecacheEffectGlow@@8 LABEL BYTE
-ORIGBYTES 0x10267b64, 12
-  DD OFFSET ??_R2ClientEffectRegister@PrecacheEffectGlow@@8
-; 0x10267b74 +20: ??_R4ClientEffectRegister@PrecacheEffectGlow@@6B@
-PUBLIC ??_R4ClientEffectRegister@PrecacheEffectGlow@@6B@
-??_R4ClientEffectRegister@PrecacheEffectGlow@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVClientEffectRegister@PrecacheEffectGlow@@@8
-  DD OFFSET ??_R3ClientEffectRegister@PrecacheEffectGlow@@8
-  DB 4 DUP (0)
 ; 0x10267c8c +24: ??_R1BA@?0A@A@IClientPanel@vgui2@@8
 PUBLIC ??_R1BA@?0A@A@IClientPanel@vgui2@@8
 ??_R1BA@?0A@A@IClientPanel@vgui2@@8 LABEL BYTE
@@ -2730,28 +2381,7 @@ PUBLIC ??_R1A@?0A@A@IPhysicsGameTrace@@8
 ??_R1A@?0A@A@IPhysicsGameTrace@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIPhysicsGameTrace@@@8
 ORIGBYTES 0x10268c1c, 20
-; 0x10268c30 +24: ??_R1A@?0A@A@CPhysicsGameTrace@@8
-PUBLIC ??_R1A@?0A@A@CPhysicsGameTrace@@8
-??_R1A@?0A@A@CPhysicsGameTrace@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCPhysicsGameTrace@@@8
-ORIGBYTES 0x10268c34, 20
-; 0x10268c48 +12: ??_R2CPhysicsGameTrace@@8
-PUBLIC ??_R2CPhysicsGameTrace@@8
-??_R2CPhysicsGameTrace@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CPhysicsGameTrace@@8
-  DD OFFSET ??_R1A@?0A@A@IPhysicsGameTrace@@8
-  DB 000h,000h,000h,000h
-; 0x10268c54 +16: ??_R3CPhysicsGameTrace@@8
-PUBLIC ??_R3CPhysicsGameTrace@@8
-??_R3CPhysicsGameTrace@@8 LABEL BYTE
-ORIGBYTES 0x10268c54, 12
-  DD OFFSET ??_R2CPhysicsGameTrace@@8
-; 0x10268c64 +20: ??_R4CPhysicsGameTrace@@6B@
-PUBLIC ??_R4CPhysicsGameTrace@@6B@
-??_R4CPhysicsGameTrace@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCPhysicsGameTrace@@@8
-  DD OFFSET ??_R3CPhysicsGameTrace@@8
+  DB 8 DUP (0)
 ; 0x10268f58 +20: ??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@
 PUBLIC ??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@
 ??_R4C_ServerRagdoll@@6BC_BaseAnimating@@@ LABEL BYTE
@@ -3014,28 +2644,7 @@ PUBLIC ??_R1A@?0A@A@VAllocator@@8
 ??_R1A@?0A@A@VAllocator@@8 LABEL BYTE
   DD OFFSET ??_R0?AVVAllocator@@@8
 ORIGBYTES 0x10269acc, 20
-; 0x10269ae0 +24: ??_R1A@?0A@A@VStdAllocator@@8
-PUBLIC ??_R1A@?0A@A@VStdAllocator@@8
-??_R1A@?0A@A@VStdAllocator@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVVStdAllocator@@@8
-ORIGBYTES 0x10269ae4, 20
-; 0x10269af8 +12: ??_R2VStdAllocator@@8
-PUBLIC ??_R2VStdAllocator@@8
-??_R2VStdAllocator@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@VStdAllocator@@8
-  DD OFFSET ??_R1A@?0A@A@VAllocator@@8
-  DB 000h,000h,000h,000h
-; 0x10269b04 +16: ??_R3VStdAllocator@@8
-PUBLIC ??_R3VStdAllocator@@8
-??_R3VStdAllocator@@8 LABEL BYTE
-ORIGBYTES 0x10269b04, 12
-  DD OFFSET ??_R2VStdAllocator@@8
-; 0x10269b14 +20: ??_R4VStdAllocator@@6B@
-PUBLIC ??_R4VStdAllocator@@6B@
-??_R4VStdAllocator@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVVStdAllocator@@@8
-  DD OFFSET ??_R3VStdAllocator@@8
+  DB 8 DUP (0)
 ; 0x10269b28 +24: ??_R1A@?0A@A@IVModeManager@@8
 PUBLIC ??_R1A@?0A@A@IVModeManager@@8
 ??_R1A@?0A@A@IVModeManager@@8 LABEL BYTE
@@ -3079,139 +2688,31 @@ PUBLIC ??_R1A@?0A@A@IConnectMsg@@8
 ??_R1A@?0A@A@IConnectMsg@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIConnectMsg@@@8
 ORIGBYTES 0x10269dd8, 20
-; 0x10269dec +24: ??_R1A@?0A@A@CConnectMsg@@8
-PUBLIC ??_R1A@?0A@A@CConnectMsg@@8
-??_R1A@?0A@A@CConnectMsg@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCConnectMsg@@@8
-ORIGBYTES 0x10269df0, 20
-; 0x10269e04 +12: ??_R2CConnectMsg@@8
-PUBLIC ??_R2CConnectMsg@@8
-??_R2CConnectMsg@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CConnectMsg@@8
-  DD OFFSET ??_R1A@?0A@A@IConnectMsg@@8
-  DB 000h,000h,000h,000h
-; 0x10269e10 +16: ??_R3CConnectMsg@@8
-PUBLIC ??_R3CConnectMsg@@8
-??_R3CConnectMsg@@8 LABEL BYTE
-ORIGBYTES 0x10269e10, 12
-  DD OFFSET ??_R2CConnectMsg@@8
-; 0x10269e20 +20: ??_R4CConnectMsg@@6B@
-PUBLIC ??_R4CConnectMsg@@6B@
-??_R4CConnectMsg@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCConnectMsg@@@8
-  DD OFFSET ??_R3CConnectMsg@@8
+  DB 8 DUP (0)
 ; 0x10269e34 +24: ??_R1A@?0A@A@IConsole@@8
 PUBLIC ??_R1A@?0A@A@IConsole@@8
 ??_R1A@?0A@A@IConsole@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIConsole@@@8
 ORIGBYTES 0x10269e38, 20
-; 0x10269e4c +24: ??_R1A@?0A@A@CConsole@@8
-PUBLIC ??_R1A@?0A@A@CConsole@@8
-??_R1A@?0A@A@CConsole@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCConsole@@@8
-ORIGBYTES 0x10269e50, 20
-; 0x10269e64 +12: ??_R2CConsole@@8
-PUBLIC ??_R2CConsole@@8
-??_R2CConsole@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CConsole@@8
-  DD OFFSET ??_R1A@?0A@A@IConsole@@8
-  DB 000h,000h,000h,000h
-; 0x10269e70 +16: ??_R3CConsole@@8
-PUBLIC ??_R3CConsole@@8
-??_R3CConsole@@8 LABEL BYTE
-ORIGBYTES 0x10269e70, 12
-  DD OFFSET ??_R2CConsole@@8
-; 0x10269e80 +20: ??_R4CConsole@@6B@
-PUBLIC ??_R4CConsole@@6B@
-??_R4CConsole@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCConsole@@@8
-  DD OFFSET ??_R3CConsole@@8
-  DB 12 DUP (0)
+  DB 4 DUP (0)
 ; 0x10269ee0 +24: ??_R1A@?0A@A@IDebugOverlayPanel@@8
 PUBLIC ??_R1A@?0A@A@IDebugOverlayPanel@@8
 ??_R1A@?0A@A@IDebugOverlayPanel@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIDebugOverlayPanel@@@8
 ORIGBYTES 0x10269ee4, 20
-; 0x10269ef8 +24: ??_R1A@?0A@A@CDebugOverlayPanel@@8
-PUBLIC ??_R1A@?0A@A@CDebugOverlayPanel@@8
-??_R1A@?0A@A@CDebugOverlayPanel@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCDebugOverlayPanel@@@8
-ORIGBYTES 0x10269efc, 20
-; 0x10269f10 +12: ??_R2CDebugOverlayPanel@@8
-PUBLIC ??_R2CDebugOverlayPanel@@8
-??_R2CDebugOverlayPanel@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CDebugOverlayPanel@@8
-  DD OFFSET ??_R1A@?0A@A@IDebugOverlayPanel@@8
-  DB 000h,000h,000h,000h
-; 0x10269f1c +16: ??_R3CDebugOverlayPanel@@8
-PUBLIC ??_R3CDebugOverlayPanel@@8
-??_R3CDebugOverlayPanel@@8 LABEL BYTE
-ORIGBYTES 0x10269f1c, 12
-  DD OFFSET ??_R2CDebugOverlayPanel@@8
-; 0x10269f2c +20: ??_R4CDebugOverlayPanel@@6B@
-PUBLIC ??_R4CDebugOverlayPanel@@6B@
-??_R4CDebugOverlayPanel@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCDebugOverlayPanel@@@8
-  DD OFFSET ??_R3CDebugOverlayPanel@@8
-  DB 12 DUP (0)
+  DB 4 DUP (0)
 ; 0x10269f8c +24: ??_R1A@?0A@A@IDownloadSlider@@8
 PUBLIC ??_R1A@?0A@A@IDownloadSlider@@8
 ??_R1A@?0A@A@IDownloadSlider@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIDownloadSlider@@@8
 ORIGBYTES 0x10269f90, 20
-; 0x10269fa4 +24: ??_R1A@?0A@A@CDownloadSlider@@8
-PUBLIC ??_R1A@?0A@A@CDownloadSlider@@8
-??_R1A@?0A@A@CDownloadSlider@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCDownloadSlider@@@8
-ORIGBYTES 0x10269fa8, 20
-; 0x10269fbc +12: ??_R2CDownloadSlider@@8
-PUBLIC ??_R2CDownloadSlider@@8
-??_R2CDownloadSlider@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CDownloadSlider@@8
-  DD OFFSET ??_R1A@?0A@A@IDownloadSlider@@8
-  DB 000h,000h,000h,000h
-; 0x10269fc8 +16: ??_R3CDownloadSlider@@8
-PUBLIC ??_R3CDownloadSlider@@8
-??_R3CDownloadSlider@@8 LABEL BYTE
-ORIGBYTES 0x10269fc8, 12
-  DD OFFSET ??_R2CDownloadSlider@@8
-; 0x10269fd8 +20: ??_R4CDownloadSlider@@6B@
-PUBLIC ??_R4CDownloadSlider@@6B@
-??_R4CDownloadSlider@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCDownloadSlider@@@8
-  DD OFFSET ??_R3CDownloadSlider@@8
-  DB 12 DUP (0)
+  DB 4 DUP (0)
 ; 0x1026a038 +24: ??_R1A@?0A@A@IFPSPanel@@8
 PUBLIC ??_R1A@?0A@A@IFPSPanel@@8
 ??_R1A@?0A@A@IFPSPanel@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIFPSPanel@@@8
 ORIGBYTES 0x1026a03c, 20
-; 0x1026a050 +24: ??_R1A@?0A@A@CFPS@@8
-PUBLIC ??_R1A@?0A@A@CFPS@@8
-??_R1A@?0A@A@CFPS@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCFPS@@@8
-ORIGBYTES 0x1026a054, 20
-; 0x1026a068 +12: ??_R2CFPS@@8
-PUBLIC ??_R2CFPS@@8
-??_R2CFPS@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CFPS@@8
-  DD OFFSET ??_R1A@?0A@A@IFPSPanel@@8
-  DB 000h,000h,000h,000h
-; 0x1026a074 +16: ??_R3CFPS@@8
-PUBLIC ??_R3CFPS@@8
-??_R3CFPS@@8 LABEL BYTE
-ORIGBYTES 0x1026a074, 12
-  DD OFFSET ??_R2CFPS@@8
-; 0x1026a084 +20: ??_R4CFPS@@6B@
-PUBLIC ??_R4CFPS@@6B@
-??_R4CFPS@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCFPS@@@8
-  DD OFFSET ??_R3CFPS@@8
+  DB 8 DUP (0)
 ; 0x1026a098 +24: ??_R1A@?0A@A@CViewportClientSystem@@8
 PUBLIC ??_R1A@?0A@A@CViewportClientSystem@@8
 ??_R1A@?0A@A@CViewportClientSystem@@8 LABEL BYTE
@@ -3240,57 +2741,13 @@ PUBLIC ??_R1A@?0A@A@ILoadingDisc@@8
 ??_R1A@?0A@A@ILoadingDisc@@8 LABEL BYTE
   DD OFFSET ??_R0?AVILoadingDisc@@@8
 ORIGBYTES 0x1026a17c, 20
-; 0x1026a190 +24: ??_R1A@?0A@A@CLoadingDisc@@8
-PUBLIC ??_R1A@?0A@A@CLoadingDisc@@8
-??_R1A@?0A@A@CLoadingDisc@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCLoadingDisc@@@8
-ORIGBYTES 0x1026a194, 20
-; 0x1026a1a8 +12: ??_R2CLoadingDisc@@8
-PUBLIC ??_R2CLoadingDisc@@8
-??_R2CLoadingDisc@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CLoadingDisc@@8
-  DD OFFSET ??_R1A@?0A@A@ILoadingDisc@@8
-  DB 000h,000h,000h,000h
-; 0x1026a1b4 +16: ??_R3CLoadingDisc@@8
-PUBLIC ??_R3CLoadingDisc@@8
-??_R3CLoadingDisc@@8 LABEL BYTE
-ORIGBYTES 0x1026a1b4, 12
-  DD OFFSET ??_R2CLoadingDisc@@8
-; 0x1026a1c4 +20: ??_R4CLoadingDisc@@6B@
-PUBLIC ??_R4CLoadingDisc@@6B@
-??_R4CLoadingDisc@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCLoadingDisc@@@8
-  DD OFFSET ??_R3CLoadingDisc@@8
-  DB 12 DUP (0)
+  DB 4 DUP (0)
 ; 0x1026a224 +24: ??_R1A@?0A@A@IProfiling@@8
 PUBLIC ??_R1A@?0A@A@IProfiling@@8
 ??_R1A@?0A@A@IProfiling@@8 LABEL BYTE
   DD OFFSET ??_R0?AVIProfiling@@@8
 ORIGBYTES 0x1026a228, 20
-; 0x1026a23c +24: ??_R1A@?0A@A@CProfiling@@8
-PUBLIC ??_R1A@?0A@A@CProfiling@@8
-??_R1A@?0A@A@CProfiling@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCProfiling@@@8
-ORIGBYTES 0x1026a240, 20
-; 0x1026a254 +12: ??_R2CProfiling@@8
-PUBLIC ??_R2CProfiling@@8
-??_R2CProfiling@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CProfiling@@8
-  DD OFFSET ??_R1A@?0A@A@IProfiling@@8
-  DB 000h,000h,000h,000h
-; 0x1026a260 +16: ??_R3CProfiling@@8
-PUBLIC ??_R3CProfiling@@8
-??_R3CProfiling@@8 LABEL BYTE
-ORIGBYTES 0x1026a260, 12
-  DD OFFSET ??_R2CProfiling@@8
-; 0x1026a270 +20: ??_R4CProfiling@@6B@
-PUBLIC ??_R4CProfiling@@6B@
-??_R4CProfiling@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCProfiling@@@8
-  DD OFFSET ??_R3CProfiling@@8
-  DB 12 DUP (0)
+  DB 4 DUP (0)
 ; 0x1026a2d0 +24: ??_R1A@?0A@A@IMessageChars@@8
 PUBLIC ??_R1A@?0A@A@IMessageChars@@8
 ??_R1A@?0A@A@IMessageChars@@8 LABEL BYTE
@@ -3324,57 +2781,12 @@ PUBLIC ??_R1A@?0A@A@INetGraphPanel@@8
 ??_R1A@?0A@A@INetGraphPanel@@8 LABEL BYTE
   DD OFFSET ??_R0?AVINetGraphPanel@@@8
 ORIGBYTES 0x1026a380, 20
-; 0x1026a394 +24: ??_R1A@?0A@A@CNetGraphPanelInterface@@8
-PUBLIC ??_R1A@?0A@A@CNetGraphPanelInterface@@8
-??_R1A@?0A@A@CNetGraphPanelInterface@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCNetGraphPanelInterface@@@8
-ORIGBYTES 0x1026a398, 20
-; 0x1026a3ac +12: ??_R2CNetGraphPanelInterface@@8
-PUBLIC ??_R2CNetGraphPanelInterface@@8
-??_R2CNetGraphPanelInterface@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CNetGraphPanelInterface@@8
-  DD OFFSET ??_R1A@?0A@A@INetGraphPanel@@8
-  DB 000h,000h,000h,000h
-; 0x1026a3b8 +16: ??_R3CNetGraphPanelInterface@@8
-PUBLIC ??_R3CNetGraphPanelInterface@@8
-??_R3CNetGraphPanelInterface@@8 LABEL BYTE
-ORIGBYTES 0x1026a3b8, 12
-  DD OFFSET ??_R2CNetGraphPanelInterface@@8
-; 0x1026a3c8 +20: ??_R4CNetGraphPanelInterface@@6B@
-PUBLIC ??_R4CNetGraphPanelInterface@@6B@
-??_R4CNetGraphPanelInterface@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCNetGraphPanelInterface@@@8
-  DD OFFSET ??_R3CNetGraphPanelInterface@@8
-  DB 12 DUP (0)
+  DB 4 DUP (0)
 ; 0x1026a428 +24: ??_R1A@?0A@A@ITextMessage@@8
 PUBLIC ??_R1A@?0A@A@ITextMessage@@8
 ??_R1A@?0A@A@ITextMessage@@8 LABEL BYTE
   DD OFFSET ??_R0?AVITextMessage@@@8
 ORIGBYTES 0x1026a42c, 20
-; 0x1026a440 +24: ??_R1A@?0A@A@CTextMessage@@8
-PUBLIC ??_R1A@?0A@A@CTextMessage@@8
-??_R1A@?0A@A@CTextMessage@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCTextMessage@@@8
-ORIGBYTES 0x1026a444, 20
-; 0x1026a458 +12: ??_R2CTextMessage@@8
-PUBLIC ??_R2CTextMessage@@8
-??_R2CTextMessage@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CTextMessage@@8
-  DD OFFSET ??_R1A@?0A@A@ITextMessage@@8
-  DB 000h,000h,000h,000h
-; 0x1026a464 +16: ??_R3CTextMessage@@8
-PUBLIC ??_R3CTextMessage@@8
-??_R3CTextMessage@@8 LABEL BYTE
-ORIGBYTES 0x1026a464, 12
-  DD OFFSET ??_R2CTextMessage@@8
-; 0x1026a474 +20: ??_R4CTextMessage@@6B@
-PUBLIC ??_R4CTextMessage@@6B@
-??_R4CTextMessage@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCTextMessage@@@8
-  DD OFFSET ??_R3CTextMessage@@8
-  DB 8 DUP (0)
 ; 0x1026b0f0 +20: ??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@
 PUBLIC ??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@
 ??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@ LABEL BYTE
