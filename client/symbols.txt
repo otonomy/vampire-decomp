@@ -17051,6 +17051,7 @@
 0x10262308 data   ??_R3ClientEffectRegister@PrecacheEffectGlassShatter@@8 ??_R3ClientEffectRegister@PrecacheEffectGlassShatter@@8
 0x10262318 data   ??_R4ClientEffectRegister@PrecacheEffectGlassShatter@@6B@ ??_R4ClientEffectRegister@PrecacheEffectGlassShatter@@6B@
 0x1026232c data   ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@ ??_R4C_TEShatterSurface@@6BC_BaseTempEntity@@@
+0x1026232c data   ??_R4C_TEShatterSurface@@6BIClientUnknown@@@ ??_R4C_TEShatterSurface@@6BIClientUnknown@@@
 0x10262340 data   ??_R1A@?0A@A@C_TEShatterSurface@@8 ??_R1A@?0A@A@C_TEShatterSurface@@8
 0x10262358 data   ??_R2C_TEShatterSurface@@8 ??_R2C_TEShatterSurface@@8
 0x10262370 data   ??_R3C_TEShatterSurface@@8 ??_R3C_TEShatterSurface@@8
