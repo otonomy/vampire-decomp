@@ -70175,6 +70175,12 @@ float sub_100d9750(const Vector &vLineA, const Vector &vLineB, const Vector &P, 
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d9af0 size=0xa
+#define PCD_INITIALIZERS
+#include "CBulletWhizTimer.h"
+static CBulletWhizTimer g_104cf3c8;
+// END FUNCTION
+
 // FUNCTION: 0x100da050 size=0x5a
 struct SVec3
 {
