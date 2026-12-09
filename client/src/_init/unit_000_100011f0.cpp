@@ -8527,6 +8527,11 @@ template <> int ClientClassInit<DT_TESparks::ignored>(DT_TESparks::ignored *);
 int g_103eb508 = ClientClassInit((DT_TESparks::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003f5b0 size=0xa
+#include "C_TESprite.h"
+C_TESprite g_103eb520;
+// END FUNCTION
+
 // FUNCTION: 0x1003f650 size=0xa
 #include "RecvTable.h"
 RecvTable g_103eb738;
