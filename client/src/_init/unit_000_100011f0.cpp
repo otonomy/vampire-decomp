@@ -10198,6 +10198,16 @@ InterfaceReg g_104cfd68(sub_100eea30, "GlobalWetness_IMaterialProxy003");
 ConVar g_104cfd78("cl_ShowSunVectors", "0", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100f0060 size=0x5
+int sub_100f0080(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_104cfde8	// constructed by 0x100f2720
+{
+	G_104cfde8() { ((C100f2720 *)this)->sub_100f2720(sub_100f0080); }
+};
+G_104cfde8 g_104cfde8;
+// END FUNCTION
+
 // FUNCTION: 0x100f0470 size=0xa
 #include "ConVar.h"
 ConVar g_104cfdf0("cl_hudenable", "1", 0, "Enable/disable the HUD drawing for profiling.");
