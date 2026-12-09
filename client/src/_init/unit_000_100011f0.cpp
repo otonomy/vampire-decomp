@@ -8710,6 +8710,14 @@ int g_103ec480 = ClientClassInit((DT_TEUserTracer::ignored *)0);
 C_TEWorldDecal g_103ec728;
 // END FUNCTION
 
+// FUNCTION: 0x100412c0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10041310();
+extern RecvTable g_103ec640;
+ClientClassReg g_103ec624("CTEWorldDecal", 0, (void *)sub_10041310, &g_103ec640);
+// END FUNCTION
+
 // FUNCTION: 0x10041320 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec640;
