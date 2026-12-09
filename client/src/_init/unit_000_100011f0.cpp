@@ -12033,6 +12033,17 @@ VStdAllocator g_105f998c;
 ConVar g_105f9990("default_fov", "75", 0);
 // END FUNCTION
 
+// FUNCTION: 0x10162450 size=0xa
+struct C10162310 { void * sub_10162310(); };
+struct C10162340 { void sub_10162340(); };
+struct G_105f99d4	// constructed by 0x10162310, destroyed by 0x10162340
+{
+	G_105f99d4() { ((C10162310 *)this)->sub_10162310(); }
+	~G_105f99d4() { ((C10162340 *)this)->sub_10162340(); }
+};
+G_105f99d4 g_105f99d4;
+// END FUNCTION
+
 // FUNCTION: 0x10164ab0 size=0xa
 #include "ConVar.h"
 ConVar g_105faac8("scr_printspeed", "8", 0);
