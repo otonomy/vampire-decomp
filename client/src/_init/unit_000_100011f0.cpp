@@ -4721,6 +4721,21 @@ template <> int ClientClassInit<DT_ItemGBachJournal::ignored>(DT_ItemGBachJourna
 int g_102dffc4 = ClientClassInit((DT_ItemGBachJournal::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001ab10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001ab40();
+class CLinkEntity_1001ab20
+{
+public:
+	CLinkEntity_1001ab20()
+	{
+		sub_100cde00()->vfunc0("item_g_vampyr_apocrypha", "C_ItemGVampyrApocrypha", 2424, (void *(*)(void))sub_1001ab40);
+	}
+};
+CLinkEntity_1001ab20 g_CLinkEntity_1001ab20;
+// END FUNCTION
+
 // FUNCTION: 0x1001ac90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e2244;
