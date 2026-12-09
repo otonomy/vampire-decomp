@@ -12380,6 +12380,16 @@ ConVar g_105fb2e0("vchar_edit_histories", "0", 128);
 ConVar g_105fb6a0("vchar_skip_intro", "0", 128);
 // END FUNCTION
 
+// FUNCTION: 0x10182560 size=0x5
+int sub_10182580(void);
+struct C100f2720 { void * sub_100f2720(int (*)(void)); };
+struct G_105fb758	// constructed by 0x100f2720
+{
+	G_105fb758() { ((C100f2720 *)this)->sub_100f2720(sub_10182580); }
+};
+G_105fb758 g_105fb758;
+// END FUNCTION
+
 // FUNCTION: 0x101843d0 size=0xa
 #include "ConCommand.h"
 void sub_10184360(void);
