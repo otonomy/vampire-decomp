@@ -6121,6 +6121,21 @@ template <> int ClientClassInit<DT_ItemKGalleryNoirKey::ignored>(DT_ItemKGallery
 int g_102e5614 = ClientClassInit((DT_ItemKGalleryNoirKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10020f10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10020f40();
+class CLinkEntity_10020f20
+{
+public:
+	CLinkEntity_10020f20()
+	{
+		sub_100cde00()->vfunc0("item_k_lilly_key", "C_ItemKLillyKey", 2424, (void *(*)(void))sub_10020f40);
+	}
+};
+CLinkEntity_10020f20 g_CLinkEntity_10020f20;
+// END FUNCTION
+
 // FUNCTION: 0x10021090 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e68ec;
