@@ -17973,6 +17973,7 @@
 0x10266500 data   ??_R3C_BaseFlex@@8 ??_R3C_BaseFlex@@8
 0x10266510 data   ??_R4C_BaseFlex@@6BIClientThinkable@@@ ??_R4C_BaseFlex@@6BIClientThinkable@@@
 0x10266524 data   ??_R4C_Sun@@6BC_BaseEntity@@@ ??_R4C_Sun@@6BC_BaseEntity@@@
+0x10266524 data   ??_R4C_Sun@@6BIClientUnknown@@@ ??_R4C_Sun@@6BIClientUnknown@@@
 0x10266538 data   ??_R4C_Sun@@6BIClientRenderable@@@ ??_R4C_Sun@@6BIClientRenderable@@@
 0x1026654c data   ??_R4C_Sun@@6BIClientNetworkable@@@ ??_R4C_Sun@@6BIClientNetworkable@@@
 0x10266560 data   ??_R4C_Sun@@6BIClientCollideable@@@ ??_R4C_Sun@@6BIClientCollideable@@@
