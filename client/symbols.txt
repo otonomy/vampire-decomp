@@ -17119,6 +17119,7 @@
 0x102627dc data   ??_R3CTempEnts@@8 ??_R3CTempEnts@@8
 0x102627ec data   ??_R4CTempEnts@@6B@ ??_R4CTempEnts@@6B@
 0x10262800 data   ??_R4C_TEMuzzleFlash@@6BC_BaseTempEntity@@@ ??_R4C_TEMuzzleFlash@@6BC_BaseTempEntity@@@
+0x10262800 data   ??_R4C_TEMuzzleFlash@@6BIClientUnknown@@@ ??_R4C_TEMuzzleFlash@@6BIClientUnknown@@@
 0x10262814 data   ??_R1A@?0A@A@C_TEMuzzleFlash@@8 ??_R1A@?0A@A@C_TEMuzzleFlash@@8
 0x1026282c data   ??_R2C_TEMuzzleFlash@@8 ??_R2C_TEMuzzleFlash@@8
 0x10262844 data   ??_R3C_TEMuzzleFlash@@8 ??_R3C_TEMuzzleFlash@@8
