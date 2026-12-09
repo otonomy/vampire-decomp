@@ -98295,6 +98295,23 @@ void SoundV_10133a20::sub_10133a20()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10133f90 size=0xa
+#define PCD_INITIALIZERS
+#include "Pool.h"
+struct CUnknown1010e2d0 { int sub_1010e2d0(); };
+struct PoolT_105e5a7c	// a class's fixed-size allocator (DEFINE_FIXEDSIZE_ALLOCATOR): the pool's constructor and destructor bodies
+{
+	PoolT_105e5a7c() { ((Pool *)this)->sub_1010e290(0x18, 0x20, 1); }
+	~PoolT_105e5a7c() { ((CUnknown1010e2d0 *)this)->sub_1010e2d0(); }
+	char m_data[sizeof(Pool)];
+};
+struct SM_105e5a7c
+{
+	static PoolT_105e5a7c g_105e5a7c;
+};
+PoolT_105e5a7c SM_105e5a7c::g_105e5a7c;
+// END FUNCTION
+
 // FUNCTION: 0x10134f80 size=0xc
 struct IV { virtual void v0(); virtual void v1(); };
 struct CView { void sub_10134f80(int); };
