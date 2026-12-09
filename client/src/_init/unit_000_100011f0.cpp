@@ -7951,6 +7951,14 @@ int g_102ec548 = ClientClassInit((DT_TEBloodSprite::ignored *)0);
 C_TEBloodStream g_102ec9f0;
 // END FUNCTION
 
+// FUNCTION: 0x10034c80 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10034cd0();
+extern RecvTable g_102eca34;
+ClientClassReg g_102ec9d8("CTEBloodStream", 0, (void *)sub_10034cd0, &g_102eca34);
+// END FUNCTION
+
 // FUNCTION: 0x10034ce0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102eca34;
