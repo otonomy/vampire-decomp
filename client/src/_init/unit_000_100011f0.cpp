@@ -9784,6 +9784,14 @@ extern RecvTable g_104a4940;
 ClientClassReg g_104a48dc("CBaseFlex", (void *)sub_100c36e0, 0, &g_104a4940);
 // END FUNCTION
 
+// FUNCTION: 0x100c4cb0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100c4d00();
+extern RecvTable g_104a4f04;
+ClientClassReg g_104a4d78("CSun", (void *)sub_100c4d00, 0, &g_104a4f04);
+// END FUNCTION
+
 // FUNCTION: 0x100c66a0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a4fa0;
