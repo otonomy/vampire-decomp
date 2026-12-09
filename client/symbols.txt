@@ -14901,6 +14901,7 @@
 0x1025760c data   ??_R3C_WeaponRanged_Animalism@@8 ??_R3C_WeaponRanged_Animalism@@8
 0x1025761c data   ??_R4C_WeaponRanged_Animalism@@6BIClientThinkable@@@ ??_R4C_WeaponRanged_Animalism@@6BIClientThinkable@@@
 0x10257630 data   ??_R4C_WeaponRanged_Dementation@@6BC_WeaponRanged_Targeted@@@ ??_R4C_WeaponRanged_Dementation@@6BC_WeaponRanged_Targeted@@@
+0x10257630 data   ??_R4C_WeaponRanged_Dementation@@6BIClientUnknown@@@ ??_R4C_WeaponRanged_Dementation@@6BIClientUnknown@@@
 0x10257644 data   ??_R4C_WeaponRanged_Dementation@@6BIClientRenderable@@@ ??_R4C_WeaponRanged_Dementation@@6BIClientRenderable@@@
 0x10257658 data   ??_R4C_WeaponRanged_Dementation@@6BIClientNetworkable@@@ ??_R4C_WeaponRanged_Dementation@@6BIClientNetworkable@@@
 0x1025766c data   ??_R4C_WeaponRanged_Dementation@@6BIClientCollideable@@@ ??_R4C_WeaponRanged_Dementation@@6BIClientCollideable@@@
