@@ -82,6 +82,14 @@ void C_Sprite::vfunc19()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10136210 size=0x5
+#include "C_Sprite.h"
+void C_Sprite::vfunc120(const char *name)
+{
+	sub_100a0710(name);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10136220 size=0xe8
 // needs header_patch.md (C_Sprite declares virtual void vfunc21();)
 // TARGET: C_Sprite::vfunc21

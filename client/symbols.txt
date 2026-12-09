@@ -8323,6 +8323,7 @@
 0x10135e00 func   ?_C_Sprite_CreateObject@@YAPAVIClientNetworkable@@HH@Z _C_Sprite_CreateObject
 0x10135ed0 func   ?ClientClassInit@@YAHPAUignored@DT_Sprite@@@Z ClientClassInit
 0x10136040 func   ?vfunc19@C_Sprite@@UAEXXZ C_Sprite::vfunc19
+0x10136210 func   ?vfunc120@C_Sprite@@UAEXPBD@Z C_Sprite::vfunc120
 0x10136220 func   ?vfunc21@C_Sprite@@UAEXXZ C_Sprite::vfunc21
 0x10136310 func   ?sub_10136310@C_Sprite@@QAEXPBDABVVector@@@Z C_Sprite::sub_10136310
 0x10136350 func   ?sub_10136350@@YAHHHHHD@Z sub_10136350
