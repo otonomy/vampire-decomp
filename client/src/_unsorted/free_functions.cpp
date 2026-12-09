@@ -65610,6 +65610,12 @@ struct LLElem12_104a571c { char m_data[12]; };
 CUtlLinkedList<LLElem12_104a571c, unsigned short> g_104a571c;
 // END FUNCTION
 
+// FUNCTION: 0x100cb4a0 size=0xa
+#define PCD_INITIALIZERS
+#include "CHLClient.h"
+static CHLClient g_104a573c;
+// END FUNCTION
+
 // FUNCTION: 0x100cb560 size=0x6
 namespace lifted {
 extern char g_104a573c;
