@@ -7970,6 +7970,7 @@
 0x10128fe0 func   ?vfunc10@CSave@@UAE_NPBXH@Z CSave::vfunc10
 0x10129000 func   ?vfunc12@CSave@@UAEXPBXH@Z CSave::vfunc12
 0x10129010 func   ?vfunc14@CSave@@UAE_NPBXH@Z CSave::vfunc14
+0x10129030 func   ?vfunc16@CSave@@UAEXPBXH@Z CSave::vfunc16
 0x10129040 func   ?vfunc20@CSave@@UAEXPBD@Z CSave::vfunc20
 0x10129070 func   ?vfunc19@CSave@@UAEXPAPBDH@Z CSave::vfunc19
 0x101290b0 func   ?vfunc24@CSave@@UAEXABVVector@@@Z CSave::vfunc24
