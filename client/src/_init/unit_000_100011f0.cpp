@@ -1361,6 +1361,21 @@ template <> int ClientClassInit<DT_WeaponMelee_Tzimisce3Claw::ignored>(DT_Weapon
 int g_102e15b0 = ClientClassInit((DT_WeaponMelee_Tzimisce3Claw::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1000bb10 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1000bb40();
+class CLinkEntity_1000bb20
+{
+public:
+	CLinkEntity_1000bb20()
+	{
+		sub_100cde00()->vfunc0("item_w_gargoyle_fist", "C_WeaponMelee_GargoyleFist", 2424, (void *(*)(void))sub_1000bb40);
+	}
+};
+CLinkEntity_1000bb20 g_CLinkEntity_1000bb20;
+// END FUNCTION
+
 // FUNCTION: 0x1000bc90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4634;
