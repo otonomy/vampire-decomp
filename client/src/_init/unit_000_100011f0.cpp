@@ -9695,6 +9695,14 @@ extern RecvTable g_104a33b4;
 ClientClassReg g_104a38dc("CPlayerResource", (void *)sub_100bceb0, 0, &g_104a33b4);
 // END FUNCTION
 
+// FUNCTION: 0x100bd730 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bd780();
+extern RecvTable g_104a398c;
+ClientClassReg g_104a3a08("CDynamicProp", (void *)sub_100bd780, 0, &g_104a398c);
+// END FUNCTION
+
 // FUNCTION: 0x100bd9f0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a3a24;
