@@ -212,6 +212,17 @@ int CharEditInfoPanel::vfunc21(int a0)
 }
 // END FUNCTION
 
+// FUNCTION: 0x1017c630 size=0x5
+#include "CharEditInfoPanel.h"
+namespace lifted {
+int sub_101a9f00();
+}
+void CharEditInfoPanel::vfunc98()
+{
+    lifted::sub_101a9f00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x1017c640 size=0xe
 #include "CharEditInfoPanel.h"
 namespace lifted {

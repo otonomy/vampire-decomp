@@ -10260,6 +10260,7 @@
 0x1017c580 func   ?sub_1017c580@CharEditInfoPanel@@QAEXXZ CharEditInfoPanel::sub_1017c580
 0x1017c5d0 func   ?vfunc123@CharEditInfoPanel@@UAEXXZ CharEditInfoPanel::vfunc123
 0x1017c600 func   ?vfunc21@CharEditInfoPanel@@UAEHH@Z CharEditInfoPanel::vfunc21
+0x1017c630 func   ?vfunc98@CharEditInfoPanel@@UAEXXZ CharEditInfoPanel::vfunc98
 0x1017c640 func   ?Think@CharEditInfoPanel@@UAEXXZ CharEditInfoPanel::Think
 0x1017c650 func   ?sub_1017c650@@YAXXZ sub_1017c650
 0x1017c660 func   ?sub_1017c660@CUnknown1017c660@@QAEHXZ CUnknown1017c660::sub_1017c660
