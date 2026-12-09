@@ -8234,6 +8234,14 @@ ClientClassReg g_102ede9c("CTEFootprintDecal", 0, (void *)sub_100378f0, &g_102ed
 C_TEShatterSurface g_102edf20;
 // END FUNCTION
 
+// FUNCTION: 0x10038280 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100382d0();
+extern RecvTable g_102edf80;
+ClientClassReg g_102edf98("CTEShatterSurface", 0, (void *)sub_100382d0, &g_102edf80);
+// END FUNCTION
+
 // FUNCTION: 0x100382e0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102edf80;
