@@ -18990,6 +18990,7 @@
 0x1026b0cc data   ??_R3VQTextEntry@@8 ??_R3VQTextEntry@@8
 0x1026b0dc data   ??_R4VQTextEntry@@6B@ ??_R4VQTextEntry@@6B@
 0x1026b0f0 data   ??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@ ??_R4CGUIClientRenderable@@6BCDefaultClientRenderable@@@
+0x1026b0f0 data   ??_R4CGUIClientRenderable@@6BIClientUnknown@@@ ??_R4CGUIClientRenderable@@6BIClientUnknown@@@
 0x1026b104 data   ??_R1A@?0A@A@CGUIClientRenderable@@8 ??_R1A@?0A@A@CGUIClientRenderable@@8
 0x1026b11c data   ??_R2CGUIClientRenderable@@8 ??_R2CGUIClientRenderable@@8
 0x1026b134 data   ??_R3CGUIClientRenderable@@8 ??_R3CGUIClientRenderable@@8
