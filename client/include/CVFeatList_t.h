@@ -17,11 +17,7 @@ class C_BaseVCombatCharacter;
 				// destructor: the followers vector (+0x2a8), then the base's owned feat records
 #include "utlvector.h"
 #include "CFeatList.h"
-class CVFeat	// a feat record (CUnknown1014ada0 is its view)
-{
-public:
-	~CVFeat();	// 0x1014add0
-};
+#include "CUnknown1014ada0.h"	// the feat record (RTTI: CVFeat); its destructor 0x1014add0
 template <class T>
 class VSupportList_t	// VtMB's owning pointer list
 {
