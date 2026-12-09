@@ -11410,6 +11410,15 @@ ConVar g_104dfbc0("sv_jump_maxspeed", "350.0", 8320, "Maximum attainable speed w
 ConVar g_104df938("sv_jump_boost_immediate", "0", 8320, "");
 // END FUNCTION
 
+// FUNCTION: 0x10114640 size=0x5
+struct C10087a30 { void * sub_10087a30(); };
+struct G_104dff38	// constructed by 0x10087a30
+{
+	G_104dff38() { ((C10087a30 *)this)->sub_10087a30(); }
+};
+G_104dff38 g_104dff38;
+// END FUNCTION
+
 // FUNCTION: 0x10115c60 size=0xa
 #include "ConVar.h"
 ConVar g_104e0920("r_DrawParticles", "1", 0, "Enable/disable particle rendering");
