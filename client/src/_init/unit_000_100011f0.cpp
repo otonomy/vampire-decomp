@@ -9572,6 +9572,15 @@ ConVar g_104a0dc8("bc_fade", "0.2", 0);
 ConVar g_104a0e58("bc_ground", "1", 0);
 // END FUNCTION
 
+// FUNCTION: 0x100ad740 size=0x5
+struct C100ad710 { void * sub_100ad710(); };
+struct G_104a0fd0	// constructed by 0x100ad710
+{
+	G_104a0fd0() { ((C100ad710 *)this)->sub_100ad710(); }
+};
+G_104a0fd0 g_104a0fd0;
+// END FUNCTION
+
 // FUNCTION: 0x100add60 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
