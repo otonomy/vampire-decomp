@@ -6381,6 +6381,14 @@ public:
 CLinkEntity_100220a0 g_CLinkEntity_100220a0;
 // END FUNCTION
 
+// FUNCTION: 0x10022160 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100221b0();
+extern RecvTable g_102e0e84;
+ClientClassReg g_102e008c("CItemKClinicCSKey", (void *)sub_100221b0, 0, &g_102e0e84);
+// END FUNCTION
+
 // FUNCTION: 0x10022210 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0e84;
