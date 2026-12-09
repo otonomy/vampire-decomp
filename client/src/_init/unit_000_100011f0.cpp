@@ -7921,6 +7921,11 @@ template <> int ClientClassInit<DT_TEBeamSpline::ignored>(DT_TEBeamSpline::ignor
 int g_102ec45c = ClientClassInit((DT_TEBeamSpline::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100343e0 size=0xa
+#include "C_TEBloodSprite.h"
+C_TEBloodSprite g_102ec580;
+// END FUNCTION
+
 // FUNCTION: 0x10034480 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ec54c;
