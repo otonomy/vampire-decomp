@@ -5961,6 +5961,14 @@ public:
 CLinkEntity_100202a0 g_CLinkEntity_100202a0;
 // END FUNCTION
 
+// FUNCTION: 0x10020360 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100203b0();
+extern RecvTable g_102e67a4;
+ClientClassReg g_102e6378("CItemGRingSerialKiller2", (void *)sub_100203b0, 0, &g_102e67a4);
+// END FUNCTION
+
 // FUNCTION: 0x10020410 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e67a4;
