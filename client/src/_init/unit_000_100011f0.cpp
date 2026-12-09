@@ -3461,6 +3461,21 @@ template <> int ClientClassInit<DT_ElderVitaePack::ignored>(DT_ElderVitaePack::i
 int g_102e5a1c = ClientClassInit((DT_ElderVitaePack::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10015110 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10015140();
+class CLinkEntity_10015120
+{
+public:
+	CLinkEntity_10015120()
+	{
+		sub_100cde00()->vfunc0("weaponiarmor", "C_WeaponIArmor", 2424, (void *(*)(void))sub_10015140);
+	}
+};
+CLinkEntity_10015120 g_CLinkEntity_10015120;
+// END FUNCTION
+
 // FUNCTION: 0x10015290 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1c74;
