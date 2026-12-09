@@ -208878,6 +208878,331 @@ void CHudWeaponSelection::sub_101a7f20(const char *str, int x, int y, int w, int
 }
 // END FUNCTION
 
+// FUNCTION: 0x101a7fa0 size=0xb73
+#include "CHudWeaponSelection.h"
+#include "CHud.h"
+#include "C_BasePlayer.h"
+#include "C_BaseCombatWeapon.h"
+#include "CStatDefault3List.h"
+#include "StatOwner2.h"
+#include "Tier1.h"
+#include "CValRecord.h"
+#include <stdio.h>
+
+int sub_100cd100();
+int sub_100cd0f0();
+bool sub_10170bf0();
+void sub_100a2a90(int);
+void sub_100ccd10(int x, int y, void *pIcon, int r, int g, int b);
+int sub_100ccdc0(void *pIcon);
+C_BaseCombatWeapon *sub_1009b210();
+C_BaseCombatWeapon *sub_1009c950();
+
+struct HudImage_101a7fa0
+{
+	void sub_10059620(int x, int y, int w, int h);
+};
+
+struct HudIcon_101a7fa0
+{
+	int m_u[33];
+	HudImage_101a7fa0 *m_pImage;	// 0x84
+};
+
+struct StatItem_101a7fa0
+{
+	int sub_10160230(int index);
+};
+
+struct StatTable_101a7fa0
+{
+	int sub_10160500(const char *pName);
+	StatItem_101a7fa0 *sub_10160590(int id);
+};
+
+struct WeaponCost_101a7fa0
+{
+	int sub_10097f80(int n);
+};
+
+extern "C" __declspec(dllimport) int Q_snprintf(char *pDest, int maxLen, const char *pFormat, ...);
+
+extern CStatDefault3List g_105e74fc;
+extern StatTable_101a7fa0 g_105f985c;
+
+#define XRES(x) (int)((x) * (sub_100cd100() / 1024.0))
+#define YRES(y) (int)((y) * (sub_100cd0f0() * (1.0 / 768.0)))
+#define PLAYER_INT(p, off) (*(int *)((char *)(p) + (off)))
+
+struct WpnAmmo_101a7fa0
+{
+	char m_pad[0x7a4];
+	int m_iPrimaryAmmoType;	// 0x7a4
+	int m_iSecondaryAmmoType;	// 0x7a8
+	int m_iClip1;	// 0x7ac
+};
+#define AMMO(p) ((WpnAmmo_101a7fa0 *)(p))
+
+void CHudWeaponSelection::sub_101a7fa0(int, C_BasePlayer *pPlayer, C_BaseCombatWeapon *pSelectedWeapon, int, int, int, int, int)
+{
+	HudIcon_101a7fa0 *pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon("Category_0");
+	int catW = XRES(100);
+	int catH = YRES(100);
+	HudIcon_101a7fa0 *pItemFrame = (HudIcon_101a7fa0 *)gHUD.GetIcon("ItemFrame");
+	HudIcon_101a7fa0 *pItemFrameActive = (HudIcon_101a7fa0 *)gHUD.GetIcon("ItemFrameActive");
+	HudIcon_101a7fa0 *pSelectionFrame = (HudIcon_101a7fa0 *)gHUD.GetIcon("SelectionFrame");
+	HudIcon_101a7fa0 *pSelectionArmr = (HudIcon_101a7fa0 *)gHUD.GetIcon("SelectionFrameArmr");
+	HudIcon_101a7fa0 *pSelectionArmrActive = (HudIcon_101a7fa0 *)gHUD.GetIcon("SelectionFrameArmrActive");
+
+	HudIcon_101a7fa0 *pSelection = pSelectionFrame;
+	if (sub_10170bf0())
+		sub_100a2a90(PLAYER_INT(pPlayer, 0x16d4));
+	if (pPlayer->m_n1624)
+		pSelection = 0;
+
+	int catX = XRES(100);
+	int slot = pPlayer->m_a1614[0].a;
+	int x = XRES(100);
+	int y = catH;
+	int w = XRES(100);
+	int h = YRES(64);
+	int selW = XRES(135);
+	int selH = YRES(135);
+	int selOff = YRES(30);
+	int armW = XRES(100);
+	int armH = YRES(128);
+	int armActW = XRES(127);
+	int armActH = YRES(128);
+	int armSelW = XRES(138);
+	int armSelH = YRES(184);
+	int armSelOff = YRES(30);
+
+	int curW = w;
+	int curH = h;
+	int actW = w;
+	int actH = h;
+	int curSelW = selW;
+	int curSelH = selH;
+	int curSelOff = selOff;
+
+	char buf[32];
+	char buf2[32];
+
+	if (slot == 0)
+	{
+		int n = pPlayer->sub_100a93e0();
+		for (int i = 0; i < n; i++)
+		{
+			bool bActive;
+			int idx = pPlayer->sub_100a94d0(i, &bActive);
+			if (idx < 0)
+				continue;
+			HudIcon_101a7fa0 *pDisc;
+			if (i == pPlayer->m_a1614[0].b)
+			{
+				Q_snprintf(buf, sizeof(buf), "discipline_sel_%d", idx);
+				pDisc = (HudIcon_101a7fa0 *)gHUD.GetIcon(buf);
+				if (pDisc && pDisc->m_pImage)
+				{
+					if (bActive)
+					{
+						if (pItemFrameActive->m_pImage)
+							pItemFrameActive->m_pImage->sub_10059620(x, y, w, h);
+					}
+					else if (pItemFrame->m_pImage)
+						pItemFrame->m_pImage->sub_10059620(x, y, w, h);
+					pDisc->m_pImage->sub_10059620(x, y, w, h);
+				}
+				if (pSelection && pSelection->m_pImage)
+					pSelection->m_pImage->sub_10059620(x, y - selOff, selW, selH);
+			}
+			else
+			{
+				Q_snprintf(buf, sizeof(buf), "discipline_unsel_%d", idx);
+				pDisc = (HudIcon_101a7fa0 *)gHUD.GetIcon(buf);
+				if (pDisc && pDisc->m_pImage)
+				{
+					if (bActive)
+					{
+						if (pItemFrameActive->m_pImage)
+							pItemFrameActive->m_pImage->sub_10059620(x, y, w, h);
+					}
+					else if (pItemFrame->m_pImage)
+						pItemFrame->m_pImage->sub_10059620(x, y, w, h);
+					pDisc->m_pImage->sub_10059620(x, y, w, h);
+				}
+			}
+			if (i + 1 <= 7)
+			{
+				Q_snprintf(buf2, 16, "F%d", i + 1);
+				sub_101a7f20(buf2, x, y, w, h);
+			}
+			y += h;
+		}
+
+		if (((C_BaseVCombatCharacter *)pPlayer)->sub_1008eb70())
+		{
+			const char *pszClan = g_105e74fc.sub_1013ffa0(pPlayer->sub_1008ebb0());
+			sprintf(buf2, "Category_0_%s", pszClan);
+			pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon(buf2);
+		}
+		else
+		{
+			pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon("Category_0");
+		}
+		if (pIcon && pIcon->m_pImage)
+			pIcon->m_pImage->sub_10059620(catX, 0, catW, catH);
+		return;
+	}
+
+	if (slot == 7)
+	{
+		for (int i = 0; i < 3; i++)
+		{
+			if (i == pPlayer->m_a1614[0].b)
+			{
+				Q_snprintf(buf, sizeof(buf), "maintenance_%ds", i);
+				void *pM = gHUD.GetIcon(buf);
+				if (pM)
+					sub_100ccd10(x, y, pM, 255, 208, 80);
+				if (pSelection && pSelection->m_pImage)
+					pSelection->m_pImage->sub_10059620(x, y - selOff, selW, selH);
+			}
+			else
+			{
+				Q_snprintf(buf, sizeof(buf), "maintenance_%d", i);
+				void *pM = gHUD.GetIcon(buf);
+				if (pM)
+					sub_100ccd10(x, y, pM, 255, 208, 80);
+			}
+			y += h;
+		}
+		pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon("Category_4");
+		if (pIcon && pIcon->m_pImage)
+			pIcon->m_pImage->sub_10059620(catX, 0, catW, catH);
+		return;
+	}
+
+	slot--;
+	if (slot == -1)
+	{
+		if (sub_10170bf0())
+			slot = pPlayer->m_a1614[pPlayer->m_n1624].a - 1;
+		if (slot < -1 || slot == -1)
+			slot = 0;
+	}
+	if (slot == 3)
+	{
+		curW = armW;
+		curH = armH;
+		curSelW = armSelW;
+		curSelH = armSelH;
+		curSelOff = armSelOff;
+		pSelection = pSelectionArmr;
+		pItemFrameActive = pSelectionArmrActive;
+		actW = armActW;
+		actH = armActH;
+	}
+
+	char catName[30];
+	sprintf(catName, "Category_%d", slot + 1);
+	for (int i = 0; i < 6; i++)
+	{
+		if (i != slot)
+			continue;
+		for (int j = 0; j < 7; j++)
+		{
+			C_BaseCombatWeapon *pWeapon = pPlayer->vfunc166(i, j, 1);
+			if (!pWeapon || !pWeapon->vfunc177())
+				continue;
+			if (pWeapon->vfunc150(0) || pWeapon->vfunc152())
+				pWeapon->vfunc148(0);
+
+			if (pItemFrame->m_pImage)
+			{
+				if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+					pItemFrameActive->m_pImage->sub_10059620(x, y, actW, actH);
+				else
+					pItemFrame->m_pImage->sub_10059620(x, y, curW, curH);
+			}
+
+			if (((CValRecord *)pWeapon->sub_1007b160())->i5f2f4[0])
+			{
+				static int s_iWalletScale = g_105f985c.sub_10160500("Wallet_Scale");
+				for (int k = 0; k < 4; k++)
+				{
+					if (PLAYER_INT(pPlayer, 0x14c8) >= g_105f985c.sub_10160590(s_iWalletScale)->sub_10160230(k))
+					{
+						CValRecord *pData = (CValRecord *)pWeapon->sub_1007b160();
+						pData->n5ebc8 = pData->i5f2f4[k];
+						pData->n5ebcc = pData->i5f304[k];
+						sprintf(pData->s108, "%s $%d\n\n%s",
+							g_105f93c0.sub_1015f2f0("UI_Wallet_Strings")->sub_1015ecd0(0),
+							PLAYER_INT(pPlayer, 0x14c8),
+							g_105f93c0.sub_1015f2f0("UI_Wallet_Strings")->sub_1015ecd0(k + 1));
+					}
+				}
+				Q_snprintf(buf2, 16, "$%d", PLAYER_INT(pPlayer, 0x14c8));
+				sub_101a7f20(buf2, x, y, curW, curH);
+			}
+
+			if (AMMO(pWeapon)->m_iPrimaryAmmoType > 0 && pWeapon->sub_1007cd80())
+			{
+				int nAmmo = AMMO(pWeapon)->m_iClip1;
+				if (nAmmo < 0)
+					nAmmo = 0;
+				Q_snprintf(buf, 16, "%d/%d", nAmmo, ((WeaponCost_101a7fa0 *)pPlayer)->sub_10097f80(AMMO(pWeapon)->m_iPrimaryAmmoType));
+				sub_101a7f20(buf, x, y, curW, curH);
+			}
+
+			if (pSelectedWeapon == pWeapon)
+			{
+				if (pWeapon->vfunc225() && ((HudIcon_101a7fa0 *)pWeapon->vfunc225())->m_pImage)
+				{
+					if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+						((HudIcon_101a7fa0 *)pWeapon->vfunc225())->m_pImage->sub_10059620(x, y, curW, curH);
+					else
+						((HudIcon_101a7fa0 *)pWeapon->vfunc225())->m_pImage->sub_10059620(x, y, curW, curH);
+				}
+				if (pSelection && pSelection->m_pImage)
+					pSelection->m_pImage->sub_10059620(x, y - curSelOff, curSelW, curSelH);
+			}
+			else
+			{
+				if (pWeapon->vfunc176())
+				{
+					if (pWeapon->vfunc224() && ((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage)
+					{
+						if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+							((HudIcon_101a7fa0 *)pWeapon->vfunc160())->m_pImage->sub_10059620(x, y, curW, curH);
+						else
+							((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage->sub_10059620(x, y, curW, curH);
+					}
+				}
+				else
+				{
+					if (pWeapon->vfunc224() && ((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage)
+					{
+						if (pWeapon == sub_1009b210() || pWeapon == sub_1009c950())
+							((HudIcon_101a7fa0 *)pWeapon->vfunc160())->m_pImage->sub_10059620(x, y, curW, curH);
+						else
+							((HudIcon_101a7fa0 *)pWeapon->vfunc224())->m_pImage->sub_10059620(x, y, curW, curH);
+					}
+				}
+			}
+
+			bool bSelected = (pSelectedWeapon == pWeapon);
+			pWeapon->vfunc249(bSelected, x, y, sub_100ccdc0(pWeapon->vfunc224()), 0x40, 0xff, 0xd0, 0x50);
+			y += curH;
+		}
+
+		pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon(catName);
+		if (pIcon && pIcon->m_pImage)
+			pIcon->m_pImage->sub_10059620(catX, 0, catW, catH);
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x101a8b20 size=0x10
 namespace lifted {
 extern int g_104a0d50;
