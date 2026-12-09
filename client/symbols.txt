@@ -18058,6 +18058,7 @@
 0x10266b84 data   ??_R3CVGuiScreenEnumerator@@8 ??_R3CVGuiScreenEnumerator@@8
 0x10266b94 data   ??_R4CVGuiScreenEnumerator@@6B@ ??_R4CVGuiScreenEnumerator@@6B@
 0x10266ba8 data   ??_R4C_World@@6BC_BaseEntity@@@ ??_R4C_World@@6BC_BaseEntity@@@
+0x10266ba8 data   ??_R4C_World@@6BIClientUnknown@@@ ??_R4C_World@@6BIClientUnknown@@@
 0x10266bbc data   ??_R4C_World@@6BIClientRenderable@@@ ??_R4C_World@@6BIClientRenderable@@@
 0x10266bd0 data   ??_R4C_World@@6BIClientNetworkable@@@ ??_R4C_World@@6BIClientNetworkable@@@
 0x10266be4 data   ??_R4C_World@@6BIClientCollideable@@@ ??_R4C_World@@6BIClientCollideable@@@
