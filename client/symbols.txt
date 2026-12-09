@@ -15468,6 +15468,7 @@
 0x1025a45c data   ??_R3C_ItemMMoneyEnvelope@@8 ??_R3C_ItemMMoneyEnvelope@@8
 0x1025a46c data   ??_R4C_ItemMMoneyEnvelope@@6BIClientThinkable@@@ ??_R4C_ItemMMoneyEnvelope@@6BIClientThinkable@@@
 0x1025a480 data   ??_R4C_ResearchBook_LG_COMP@@6BC_BaseCombatWeapon@@@ ??_R4C_ResearchBook_LG_COMP@@6BC_BaseCombatWeapon@@@
+0x1025a480 data   ??_R4C_ResearchBook_LG_COMP@@6BIClientUnknown@@@ ??_R4C_ResearchBook_LG_COMP@@6BIClientUnknown@@@
 0x1025a494 data   ??_R4C_ResearchBook_LG_COMP@@6BIClientRenderable@@@ ??_R4C_ResearchBook_LG_COMP@@6BIClientRenderable@@@
 0x1025a4a8 data   ??_R4C_ResearchBook_LG_COMP@@6BIClientNetworkable@@@ ??_R4C_ResearchBook_LG_COMP@@6BIClientNetworkable@@@
 0x1025a4bc data   ??_R4C_ResearchBook_LG_COMP@@6BIClientCollideable@@@ ??_R4C_ResearchBook_LG_COMP@@6BIClientCollideable@@@
