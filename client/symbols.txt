@@ -16866,6 +16866,7 @@
 0x102615ec data   ??_R3CDustParticle@@8 ??_R3CDustParticle@@8
 0x102615fc data   ??_R4CDustParticle@@6B@ ??_R4CDustParticle@@6B@
 0x10261610 data   ??_R4C_SmokeStack@@6BC_BaseParticleEntity@@@ ??_R4C_SmokeStack@@6BC_BaseParticleEntity@@@
+0x10261610 data   ??_R4C_SmokeStack@@6BIClientUnknown@@@ ??_R4C_SmokeStack@@6BIClientUnknown@@@
 0x10261624 data   ??_R4C_SmokeStack@@6BIClientRenderable@@@ ??_R4C_SmokeStack@@6BIClientRenderable@@@
 0x10261638 data   ??_R4C_SmokeStack@@6BIClientNetworkable@@@ ??_R4C_SmokeStack@@6BIClientNetworkable@@@
 0x1026164c data   ??_R4C_SmokeStack@@6BIClientCollideable@@@ ??_R4C_SmokeStack@@6BIClientCollideable@@@
