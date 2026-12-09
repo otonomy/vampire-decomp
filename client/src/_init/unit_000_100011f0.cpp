@@ -11216,6 +11216,11 @@ CSolidSetDefaults g_104e0c30;
 ConVar g_104e0c40("phys_rolling_drag", "1", 8192);
 // END FUNCTION
 
+// FUNCTION: 0x10120510 size=0x5
+#include "CPhysicsGameTrace.h"
+CPhysicsGameTrace g_104e0c38;
+// END FUNCTION
+
 // FUNCTION: 0x10120a90 size=0xa
 #include "ConVar.h"
 ConVar g_104e1708("cl_predict", "1", 0, "Perform client side prediction.");
