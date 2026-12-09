@@ -8284,6 +8284,14 @@ int g_102ee31c = ClientClassInit((DT_TEGlowSprite::ignored *)0);
 C_TEGunshotDecal g_102ee518;
 // END FUNCTION
 
+// FUNCTION: 0x10039750 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100397a0();
+extern RecvTable g_102ee60c;
+ClientClassReg g_102ee620("CTEGunshotDecal", 0, (void *)sub_100397a0, &g_102ee60c);
+// END FUNCTION
+
 // FUNCTION: 0x100397b0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102ee60c;
