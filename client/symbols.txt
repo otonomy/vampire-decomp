@@ -16513,6 +16513,7 @@
 0x1025f9a4 data   ??_R3C_ItemKLuckyStarMurderKey@@8 ??_R3C_ItemKLuckyStarMurderKey@@8
 0x1025f9b4 data   ??_R4C_ItemKLuckyStarMurderKey@@6BIClientThinkable@@@ ??_R4C_ItemKLuckyStarMurderKey@@6BIClientThinkable@@@
 0x1025f9c8 data   ??_R4C_ItemKLeopoldIntKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKLeopoldIntKey@@6BC_BaseCombatWeapon@@@
+0x1025f9c8 data   ??_R4C_ItemKLeopoldIntKey@@6BIClientUnknown@@@ ??_R4C_ItemKLeopoldIntKey@@6BIClientUnknown@@@
 0x1025f9dc data   ??_R4C_ItemKLeopoldIntKey@@6BIClientRenderable@@@ ??_R4C_ItemKLeopoldIntKey@@6BIClientRenderable@@@
 0x1025f9f0 data   ??_R4C_ItemKLeopoldIntKey@@6BIClientNetworkable@@@ ??_R4C_ItemKLeopoldIntKey@@6BIClientNetworkable@@@
 0x1025fa04 data   ??_R4C_ItemKLeopoldIntKey@@6BIClientCollideable@@@ ??_R4C_ItemKLeopoldIntKey@@6BIClientCollideable@@@
