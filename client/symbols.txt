@@ -18689,6 +18689,7 @@
 0x1026994c data   ??_R1A@?0A@A@IKeyValues@@8 ??_R1A@?0A@A@IKeyValues@@8
 0x10269964 data   ??_R2IKeyValues@@8 ??_R2IKeyValues@@8
 0x10269970 data   ??_R3IKeyValues@@8 ??_R3IKeyValues@@8
+0x10269980 data   ??_R4IKeyValues@@6BIKeyCacheable@@@ ??_R4IKeyValues@@6BIKeyCacheable@@@
 0x10269994 data   ??_R4VKeyValues@@6BIKeyCacheable@@@ ??_R4VKeyValues@@6BIKeyCacheable@@@
 0x102699a8 data   ??_R1A@A@3BA@IKeyCacheable@@8 ??_R1A@A@3BA@IKeyCacheable@@8
 0x102699c0 data   ??_R1A@A@7BA@IKeyValues@@8 ??_R1A@A@7BA@IKeyValues@@8
