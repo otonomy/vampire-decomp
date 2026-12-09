@@ -5576,6 +5576,14 @@ public:
 CLinkEntity_1001e720 g_CLinkEntity_1001e720;
 // END FUNCTION
 
+// FUNCTION: 0x1001e7e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_1001e830();
+extern RecvTable g_102e0cd8;
+ClientClassReg g_102e0e9c("CItemGJunkyardBusinesscard", (void *)sub_1001e830, 0, &g_102e0cd8);
+// END FUNCTION
+
 // FUNCTION: 0x1001e890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e0cd8;
