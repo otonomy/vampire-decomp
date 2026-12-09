@@ -291,6 +291,21 @@ template <> int ClientClassInit<DT_WeaponRanged_Dementation::ignored>(DT_WeaponR
 int g_102df894 = ClientClassInit((DT_WeaponRanged_Dementation::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100066e0 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10006710();
+class CLinkEntity_100066f0
+{
+public:
+	CLinkEntity_100066f0()
+	{
+		sub_100cde00()->vfunc0("item_d_dominate", "C_WeaponRanged_Domination", 2472, (void *(*)(void))sub_10006710);
+	}
+};
+CLinkEntity_100066f0 g_CLinkEntity_100066f0;
+// END FUNCTION
+
 // FUNCTION: 0x100067f0 size=0xa
 #include "RecvTable.h"
 RecvTable g_102df4a0;
