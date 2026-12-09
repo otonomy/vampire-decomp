@@ -90705,6 +90705,12 @@ void CMem8b_t::sub_10117d70(int num)
 CUtlLinkedList<void *, int> g_104e09d4;
 // END FUNCTION
 
+// FUNCTION: 0x10118b90 size=0xa
+#define PCD_INITIALIZERS
+#include "CCollisionEvent.h"
+static CCollisionEvent g_104e09f8;
+// END FUNCTION
+
 // FUNCTION: 0x10118c80 size=0x66
 #include "FileSystemViews.h"
 
