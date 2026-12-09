@@ -16135,6 +16135,7 @@
 0x1025dacc data   ??_R3C_ItemGMilligansBuisnesscard@@8 ??_R3C_ItemGMilligansBuisnesscard@@8
 0x1025dadc data   ??_R4C_ItemGMilligansBuisnesscard@@6BIClientThinkable@@@ ??_R4C_ItemGMilligansBuisnesscard@@6BIClientThinkable@@@
 0x1025daf0 data   ??_R4C_ItemGPishaBook@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGPishaBook@@6BC_BaseCombatWeapon@@@
+0x1025daf0 data   ??_R4C_ItemGPishaBook@@6BIClientUnknown@@@ ??_R4C_ItemGPishaBook@@6BIClientUnknown@@@
 0x1025db04 data   ??_R4C_ItemGPishaBook@@6BIClientRenderable@@@ ??_R4C_ItemGPishaBook@@6BIClientRenderable@@@
 0x1025db18 data   ??_R4C_ItemGPishaBook@@6BIClientNetworkable@@@ ??_R4C_ItemGPishaBook@@6BIClientNetworkable@@@
 0x1025db2c data   ??_R4C_ItemGPishaBook@@6BIClientCollideable@@@ ??_R4C_ItemGPishaBook@@6BIClientCollideable@@@
