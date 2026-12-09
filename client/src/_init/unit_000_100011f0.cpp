@@ -8595,6 +8595,14 @@ ClientClassReg g_103eba60("CTETextMessage", 0, (void *)sub_1003fda0, &g_103eba4c
 C_TETParticle g_103ec0d8;
 // END FUNCTION
 
+// FUNCTION: 0x100401a0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100401f0();
+extern RecvTable g_103ec0c4;
+ClientClassReg g_103ec240("CTETParticle", 0, (void *)sub_100401f0, &g_103ec0c4);
+// END FUNCTION
+
 // FUNCTION: 0x10040200 size=0xa
 #include "RecvTable.h"
 RecvTable g_103ec0c4;
