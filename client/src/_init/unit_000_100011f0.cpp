@@ -2901,6 +2901,21 @@ template <> int ClientClassInit<DT_OccultHacking::ignored>(DT_OccultHacking::ign
 int g_102e6c04 = ClientClassInit((DT_OccultHacking::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10012910 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10012940();
+class CLinkEntity_10012920
+{
+public:
+	CLinkEntity_10012920()
+	{
+		sub_100cde00()->vfunc0("item_p_occult_frenzy", "C_OccultFrenzy", 2424, (void *(*)(void))sub_10012940);
+	}
+};
+CLinkEntity_10012920 g_CLinkEntity_10012920;
+// END FUNCTION
+
 // FUNCTION: 0x10012a90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e27e8;
