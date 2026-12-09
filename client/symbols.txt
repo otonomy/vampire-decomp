@@ -8783,6 +8783,7 @@
 0x10146880 func   ?sub_10146880@CUnknown101daec0@@QAE_NXZ CUnknown101daec0::sub_10146880
 0x10146890 func   ?sub_10146890@CUnknown101daf60@@QAEXXZ CUnknown101daf60::sub_10146890
 0x10146950 func   ??0StatDefault60@@QAE@H@Z StatDefault60::StatDefault60
+0x10146980 func   ?sub_10146980@@YAHXZ sub_10146980
 0x10146990 func   ?sub_10146990@CUnknown101db210@@QAE_NPAVIKVNodeView@@PBUCUnknown101db210Filter@@@Z CUnknown101db210::sub_10146990
 0x10146a90 func   ?sub_10146a90@CUnknown101db210@@QAEPAUS6@@XZ CUnknown101db210::sub_10146a90
 0x10146b90 func   ?sub_10146b90@ListV@@QAEXXZ ListV::sub_10146b90
