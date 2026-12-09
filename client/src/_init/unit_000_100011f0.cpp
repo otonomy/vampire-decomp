@@ -11990,6 +11990,17 @@ ConVar g_105f9280("vdiscipline_use_new", "1", 8448);
 ConVar g_105f9348("vdiscipline_allow_renewables", "0", 8576);
 // END FUNCTION
 
+// FUNCTION: 0x1015ec60 size=0xa
+struct C1015ee80 { void * sub_1015ee80(); };
+struct C1015ee90 { void sub_1015ee90(); };
+struct G_105f93c0	// constructed by 0x1015ee80, destroyed by 0x1015ee90
+{
+	G_105f93c0() { ((C1015ee80 *)this)->sub_1015ee80(); }
+	~G_105f93c0() { ((C1015ee90 *)this)->sub_1015ee90(); }
+};
+G_105f93c0 g_105f93c0;
+// END FUNCTION
+
 // FUNCTION: 0x10162270 size=0x5
 #include "VStdAllocator.h"
 VStdAllocator g_105f998c;
