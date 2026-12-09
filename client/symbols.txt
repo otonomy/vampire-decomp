@@ -15693,6 +15693,7 @@
 0x1025b6b8 data   ??_R3C_OccultHealRate@@8 ??_R3C_OccultHealRate@@8
 0x1025b6c8 data   ??_R4C_OccultHealRate@@6BIClientThinkable@@@ ??_R4C_OccultHealRate@@6BIClientThinkable@@@
 0x1025b6dc data   ??_R4C_GargoyleTalisman@@6BC_BaseCombatWeapon@@@ ??_R4C_GargoyleTalisman@@6BC_BaseCombatWeapon@@@
+0x1025b6dc data   ??_R4C_GargoyleTalisman@@6BIClientUnknown@@@ ??_R4C_GargoyleTalisman@@6BIClientUnknown@@@
 0x1025b6f0 data   ??_R4C_GargoyleTalisman@@6BIClientRenderable@@@ ??_R4C_GargoyleTalisman@@6BIClientRenderable@@@
 0x1025b704 data   ??_R4C_GargoyleTalisman@@6BIClientNetworkable@@@ ??_R4C_GargoyleTalisman@@6BIClientNetworkable@@@
 0x1025b718 data   ??_R4C_GargoyleTalisman@@6BIClientCollideable@@@ ??_R4C_GargoyleTalisman@@6BIClientCollideable@@@
