@@ -61281,6 +61281,12 @@ float __fastcall sub_100b6d50(CFadeView *self, int)
 }
 // END FUNCTION
 
+// FUNCTION: 0x100b6e30 size=0x5
+#define PCD_INITIALIZERS
+#include "CClientEffect.h"
+PrecacheEffectBreakableSurface::ClientEffectRegister g_104a254c;
+// END FUNCTION
+
 // FUNCTION: 0x100b9cd0 size=0x18
 #include "CBreakableSurfaceProxy.h"
 
