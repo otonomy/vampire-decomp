@@ -117296,6 +117296,44 @@ struct L105e85ac	// an owning list of pointers: deletes its elements, then the a
 L105e85ac g_105e85ac;
 // END FUNCTION
 
+// FUNCTION: 0x1014ec10 size=0xa
+struct V10150bc0 { void sub_10150bc0(); };
+struct E10150bc0
+{
+	~E10150bc0() { ((V10150bc0 *)this)->sub_10150bc0(); }
+};
+struct L105e85e4	// an owning list of pointers: deletes its elements, then the array
+{
+	int m_n0;
+	int m_n4;
+	int m_n8;
+	int m_nC;
+	int m_n10;
+	int m_nCount;	// 0x14
+	E10150bc0 **m_pData;	// 0x18
+	L105e85e4() { m_n0 = 1; m_n4 = 0; m_n10 = 0; m_nCount = 0; m_pData = 0; }
+	~L105e85e4()
+	{
+		if (m_pData)
+		{
+			for (int i = 0; i < m_nCount; i++)
+			{
+				E10150bc0 *p = m_pData[i];
+				if (p)
+					delete p;
+				m_pData[i] = 0;
+			}
+			::operator delete(m_pData);
+			m_pData = 0;
+		}
+		m_n4 = 0;
+		m_nCount = 0;
+		m_n10 = 0;
+	}
+};
+L105e85e4 g_105e85e4;
+// END FUNCTION
+
 // FUNCTION: 0x1014edb0 size=0xa
 namespace lifted {
 extern int g_105e8638;
