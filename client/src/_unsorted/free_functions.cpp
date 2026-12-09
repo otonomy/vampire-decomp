@@ -65531,6 +65531,16 @@ void * CUnknown100cb570::sub_100cb570()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100cc630 size=0x5
+namespace lifted {
+int sub_101275e0();
+}
+int sub_100cc630()
+{
+    return lifted::sub_101275e0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100ccaa0 size=0x8c
 #include "CUtlLinkedList16.h"
 
