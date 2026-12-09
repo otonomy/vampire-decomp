@@ -16297,6 +16297,7 @@
 0x1025e804 data   ??_R3C_ItemGIdolCrane@@8 ??_R3C_ItemGIdolCrane@@8
 0x1025e814 data   ??_R4C_ItemGIdolCrane@@6BIClientThinkable@@@ ??_R4C_ItemGIdolCrane@@6BIClientThinkable@@@
 0x1025e828 data   ??_R4C_ItemGIdolDragon@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemGIdolDragon@@6BC_BaseCombatWeapon@@@
+0x1025e828 data   ??_R4C_ItemGIdolDragon@@6BIClientUnknown@@@ ??_R4C_ItemGIdolDragon@@6BIClientUnknown@@@
 0x1025e83c data   ??_R4C_ItemGIdolDragon@@6BIClientRenderable@@@ ??_R4C_ItemGIdolDragon@@6BIClientRenderable@@@
 0x1025e850 data   ??_R4C_ItemGIdolDragon@@6BIClientNetworkable@@@ ??_R4C_ItemGIdolDragon@@6BIClientNetworkable@@@
 0x1025e864 data   ??_R4C_ItemGIdolDragon@@6BIClientCollideable@@@ ??_R4C_ItemGIdolDragon@@6BIClientCollideable@@@
