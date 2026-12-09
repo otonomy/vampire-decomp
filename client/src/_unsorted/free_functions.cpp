@@ -130190,6 +130190,16 @@ void CUnk_1006ca50::sub_101601f0(int a)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10160230 size=0x5
+namespace lifted {
+int sub_10160100();
+}
+int sub_10160230()
+{
+    return lifted::sub_10160100();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10160240 size=0x5
 namespace lifted {
 int sub_10160160();
