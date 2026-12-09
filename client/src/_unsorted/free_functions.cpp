@@ -19855,6 +19855,61 @@ fail:
 }
 // END FUNCTION
 
+// FUNCTION: 0x1002bde0 size=0x1c6
+#include "engineclient.h"
+#include "utllinkedlist.h"
+
+class ICommandLine
+{
+public:
+	virtual void v0(); virtual void v1(); virtual void v2();
+	virtual const char *CheckParm( const char *psz, const char **ppszValue = 0 ) const;
+};
+
+extern "C" {
+__declspec(dllimport) void Msg( const char *pMsg, ... );
+__declspec(dllimport) ICommandLine *CommandLine( void );
+}
+__declspec(dllimport) void Q_strncpy( char *pDest, char const *pSrc, int maxLen );
+__declspec(dllimport) int Q_snprintf( char *pDest, int destLen, char const *pFormat, ... );
+
+extern char g_102eabb0[260];
+// the map list of the pack-file / node-graph build: a file-static of the unit all its users share (VC6 allocates
+// registers differently around a file-static; with `extern` this function does not match)
+static CUtlLinkedList<const char *, unsigned short> g_102eacb4;
+extern bool g_102eacf8;
+extern bool g_102eacf9;
+extern int g_102eacfc;
+
+// TARGET: sub_1002bde0
+void sub_1002bde0()
+{
+	char cmd[512];
+	g_102eacfc = 0;
+	if ( g_102eacb4.Count() > 0 )
+	{
+		Q_strncpy( g_102eabb0, g_102eacb4.Element( g_102eacb4.Head() ), 260 );
+		g_102eacf8 = false;
+		Q_snprintf( cmd, sizeof( cmd ), "map \"%s\"", g_102eabb0 );
+		Msg( "BUILD COMMAND: %s\n", cmd );
+		engine->ClientCmd( cmd );
+		g_102eacb4.Remove( g_102eacb4.Head() );
+	}
+	else
+	{
+		filesystem->vfunc37();
+		if ( CommandLine()->CheckParm( "-packinglist_only" ) || CommandLine()->CheckParm( "-buildpackfiles" ) )
+		{
+			Msg( "BUILD COMMAND: %s\n", "packfiles" );
+			engine->ClientCmd( "packfiles" );
+		}
+		g_102eacf9 = false;
+		Msg( "BUILD COMMAND: %s\n", "quit" );
+		engine->ClientCmd( "quit" );
+	}
+}
+// END FUNCTION
+
 // FUNCTION: 0x1002bfb0 size=0x63
 #include "engineclient.h"
 
