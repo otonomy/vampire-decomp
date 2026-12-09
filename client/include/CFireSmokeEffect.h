@@ -14,7 +14,6 @@ public:
     virtual void vfunc6();
     virtual void vfunc7();
     virtual float vfunc8(struct FireSmokeParticle_10118a50 *p, float dt);
-    virtual void vfunc10();
     virtual void vfunc11(int, int);
     char m_pad0070[0x88 - 0x70];
 };
