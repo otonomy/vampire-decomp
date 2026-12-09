@@ -14973,6 +14973,7 @@
 0x10257bf8 data   ??_R3C_WeaponMelee@@8 ??_R3C_WeaponMelee@@8
 0x10257c08 data   ??_R4C_WeaponMelee@@6BIClientThinkable@@@ ??_R4C_WeaponMelee@@6BIClientThinkable@@@
 0x10257c1c data   ??_R4C_WeaponMelee_BaseballBat@@6BC_BaseCombatWeapon@@@ ??_R4C_WeaponMelee_BaseballBat@@6BC_BaseCombatWeapon@@@
+0x10257c1c data   ??_R4C_WeaponMelee_BaseballBat@@6BIClientUnknown@@@ ??_R4C_WeaponMelee_BaseballBat@@6BIClientUnknown@@@
 0x10257c30 data   ??_R4C_WeaponMelee_BaseballBat@@6BIClientRenderable@@@ ??_R4C_WeaponMelee_BaseballBat@@6BIClientRenderable@@@
 0x10257c44 data   ??_R4C_WeaponMelee_BaseballBat@@6BIClientNetworkable@@@ ??_R4C_WeaponMelee_BaseballBat@@6BIClientNetworkable@@@
 0x10257c58 data   ??_R4C_WeaponMelee_BaseballBat@@6BIClientCollideable@@@ ??_R4C_WeaponMelee_BaseballBat@@6BIClientCollideable@@@
