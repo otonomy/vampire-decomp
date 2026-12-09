@@ -6471,6 +6471,21 @@ template <> int ClientClassInit<DT_ItemKGimbleKey::ignored>(DT_ItemKGimbleKey::i
 int g_102e0780 = ClientClassInit((DT_ItemKGimbleKey::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10022810 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10022840();
+class CLinkEntity_10022820
+{
+public:
+	CLinkEntity_10022820()
+	{
+		sub_100cde00()->vfunc0("item_k_lucky_star_murder_key", "C_ItemKLuckyStarMurderKey", 2424, (void *(*)(void))sub_10022840);
+	}
+};
+CLinkEntity_10022820 g_CLinkEntity_10022820;
+// END FUNCTION
+
 // FUNCTION: 0x10022990 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3f34;
