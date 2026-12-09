@@ -4036,6 +4036,14 @@ public:
 CLinkEntity_10017920 g_CLinkEntity_10017920;
 // END FUNCTION
 
+// FUNCTION: 0x100179e0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_10017a30();
+extern RecvTable g_102e1174;
+ClientClassReg g_102e2d3c("CItemGCashBox", (void *)sub_10017a30, 0, &g_102e1174);
+// END FUNCTION
+
 // FUNCTION: 0x10017a90 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1174;
