@@ -1,0 +1,5 @@
+LIBRARY WINMM.dll
+EXPORTS
+	joyGetPosEx
+	joyGetNumDevs
+	joyGetDevCapsA

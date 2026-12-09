@@ -1,0 +1,561 @@
+# written by pcdecomp standalone from copy 80e59ac6efb0; do not edit by hand
+b100010f0 localize ?sub_100010b0@@YAMMM@Z
+b100010f0 localize ?sub_100010d0@@YAMMMM@Z
+b100010f0 localize ?sub_100010e0@@YAMMM@Z
+b10001c80 localize ?sub_100010b0@@YAMMM@Z
+b10001fe0 localize ?sub_100010b0@@YAMMM@Z
+b1002c400 localize ?sub_1002c3b0@CUnknown1002c3b0@@QAEHXZ
+b10059b70 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005a080 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005a510 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005a9e0 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005b420 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005b420 localize ?sub_1005a9e0@CHUDSprite@@QAEXHHHHHHHH@Z
+b1005bad0 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005bad0 localize ?sub_1005a9e0@CHUDSprite@@QAEXHHHHHHHH@Z
+b1005bf30 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005c430 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005c430 localize ?sub_1005a9e0@CHUDSprite@@QAEXHHHHHHHH@Z
+b1005c8c0 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005c8c0 localize ?sub_1005a9e0@CHUDSprite@@QAEXHHHHHHHH@Z
+b1005c8c0 localize ?sub_1005c430@CHUDSprite@@QAEXHHHHHH@Z
+b1005cda0 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005cda0 localize ?sub_1005a9e0@CHUDSprite@@QAEXHHHHHHHH@Z
+b1005d280 localize ?sub_100594b0@CHUDSprite@@QAEXPAM000PAH1PAX@Z
+b1005d280 localize ?sub_1005a9e0@CHUDSprite@@QAEXHHHHHHHH@Z
+b100a8f90 localize ?sub_100a8dc0@CUnknown100a8dc0@@QAEDXZ
+b100a9190 localize ?sub_100a5290@CUnknown100a5290@@QAEHH@Z
+b100be090 localize ?sub_100bde40@CUnknown100bde40@@QAEXXZ
+b100d84a0 localize ?sub_100d5140@CUnknown100d5140@@QAEHXZ
+b100e0250 localize ??0CBaseStaticModel@@QAE@XZ
+b100f1e20 localize ?sub_100f1850@CUnknown100f1850@@QAEMXZ
+b100f2510 localize ?sub_100f1850@CUnknown100f1850@@QAEMXZ
+b10109fc0 localize ?sub_10109f00@@YAMMM@Z
+b10109fc0 localize ?sub_10109f40@@YAMMM@Z
+b10109fc0 localize ?sub_10109fa0@@YANM@Z
+b1010b400 localize ?sub_10108080@@YAXPBMQAY03$$CBMPAM@Z
+b10129e90 localize ?sub_10129a20@@YGHH@Z
+b10129ef0 localize ?sub_10129a20@@YGHH@Z
+b10134110 localize ?sub_10133c80@CUnknown10133c80@@QAEXXZ
+b10142710 localize ?sub_10141bd0@CUnknown10141bd0@@QAEHXZ
+b10144600 localize ?sub_10143f60@V3f60@@QAEHH@Z
+b1014e030 localize ?sub_1014e000@VFlt@@QAE_NHH@Z
+b1014e600 localize ?sub_1014e590@CUnknown101e9f10@@QAEDH@Z
+b10153770 localize ?sub_10153640@CUnknown101f0e50@@QAE_NH@Z
+b10157c20 localize ?sub_10157af0@CUnknown101f0e50@@QAE_NH@Z
+b10180950 localize ?sub_101808d0@CharEditStatsPanel@@QAEPAXPBDPAH@Z
+b10180d20 localize ?sub_10180cd0@@YAHH@Z
+b10190a70 localize ?sub_10190640@CViewRender@@QAEXXZ
+b101ab750 localize ?sub_101ab460@CUnknown101ab460@@QAEHXZ
+b101ab750 localize ?sub_101ab480@CUnknown101ab480@@QAEHXZ
+b101b08c0 localize ?sub_101b0650@TextEntry@vgui2@@QAEXXZ
+b1002bde0 promote _g_102eacb4
+b101988f0 promote _g_10619918
+i10198080 inner ?g_106198ac@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_106198ac@@3PAVConVar@@A
+i100c76d0 inner ?g_104a5214@@3PAUEngineView@@A 4 .bss 0x4
+bss_bss localize ?g_104a5214@@3PAUEngineView@@A
+i1010f930 inner ?g_104dfce4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104dfce4@@3PAVConVar@@A
+i10101850 inner ?g_104d39b4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104d39b4@@3PAVConVar@@A
+i100dfd60 inner ?g_104cf3e4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104cf3e4@@3PAVConVar@@A
+i1010fcf0 inner ?g_104dfaa4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104dfaa4@@3PAVConVar@@A
+i1003a6b0 inner ?g_102eec5c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_102eec5c@@3PAVConVar@@A
+i100dfdb0 inner ?g_104cf4a8@@3PAUDetailPropLightstyle_100e0300@@A 4 .bss 0x38
+bss_bss localize ?g_104cf4a8@@3PAUDetailPropLightstyle_100e0300@@A
+i1004b1d0 inner ?g_103edd9c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_103edd9c@@3PAVConVar@@A
+i100e6c40 inner ?g_104cf7cc@@3PAUSVarA@@A 4 .bss 0x4
+bss_bss localize ?g_104cf7cc@@3PAUSVarA@@A
+i1010f9d0 inner ?g_104dfdbc@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104dfdbc@@3PAVConVar@@A
+i101a7460 inner ?g_10678d4c@@3PAUCGlobalsView100f0250@@A 4 .bss 0x4
+bss_bss localize ?g_10678d4c@@3PAUCGlobalsView100f0250@@A
+i10115d00 inner ?g_104e08d4@@3PADA 4 .bss 0x16c
+bss_bss localize ?g_104e08d4@@3PADA
+i1019f0f0 inner ?g_106190ac@@3PAUICvar@@A 4 .bss 0x4
+bss_bss localize ?g_106190ac@@3PAUICvar@@A
+i10198120 inner ?g_106192f4@@3PAUIEngineV@@A 4 .bss 0x4
+bss_bss localize ?g_106192f4@@3PAUIEngineV@@A
+i10107410 inner ?g_104d4978@@3HA 4 .bss 0x8
+bss_bss localize ?g_104d4978@@3HA
+i10120c70 inner ?g_104e1584@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104e1584@@3PAVConVar@@A
+i10038240 inner ?g_102edf24@@3DA 4 .bss 0x4
+bss_bss localize ?g_102edf24@@3DA
+i10038240 inner ?g_102edf30@@3HA 4 .bss 0x10
+bss_bss localize ?g_102edf30@@3HA
+i10029a50 inner ?g_102ea474@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_102ea474@@3PAVConVar@@A
+i10038240 inner ?g_102edf34@@3HA 4 .bss 0x14
+bss_bss localize ?g_102edf34@@3HA
+i10038240 inner ?g_102edf40@@3HA 4 .bss 0x20
+bss_bss localize ?g_102edf40@@3HA
+i10029aa0 inner ?g_102ea504@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_102ea504@@3PAVConVar@@A
+i101019e0 inner ?g_104d33e4@@3PAUCVar_10106560@@A 4 .bss 0x4
+bss_bss localize ?g_104d33e4@@3PAUCVar_10106560@@A
+i1010fb60 inner ?g_104dfd74@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104dfd74@@3PAVConVar@@A
+i100e29e0 inner ?g_104cf54c@@3MA 4 .bss 0x8
+bss_bss localize ?g_104cf54c@@3MA
+i100a7350 inner ?g_1049e7f4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_1049e7f4@@3PAVConVar@@A
+i101622c0 inner ?g_105f9994@@3PAUG105V@@A 4 .bss 0x4
+bss_bss localize ?g_105f9994@@3PAUG105V@@A
+i100fb280 inner ?g_104d24f4@@3PAUInputView@@A 4 .bss 0x4
+bss_bss localize ?g_104d24f4@@3PAUInputView@@A
+i100b4580 inner ?g_104a1754@@3PAUV104a1754@@A 4 .bss 0x4
+bss_bss localize ?g_104a1754@@3PAUV104a1754@@A
+i10120c20 inner ?g_104e1624@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104e1624@@3PAVConVar@@A
+i10107410 inner ?g_104d4974@@3HA 4 .bss 0x4
+bss_bss localize ?g_104d4974@@3HA
+i10101990 inner ?g_104d31f4@@3PAUXG2@@A 4 .bss 0x4
+bss_bss localize ?g_104d31f4@@3PAUXG2@@A
+i10197af0 inner ?g_106196e0@@3PADA 4 .bss 0x4c
+bss_bss localize ?g_106196e0@@3PADA
+i10038240 inner ?g_102edf3c@@3HA 4 .bss 0x1c
+bss_bss localize ?g_102edf3c@@3HA
+i10067c10 inner ?g_10477160@@3HA 4 .bss 0xc
+bss_bss localize ?g_10477160@@3HA
+i1019c650 inner ?g_106193cc@@3PAUFogCvarView@@A 4 .bss 0x4
+bss_bss localize ?g_106193cc@@3PAUFogCvarView@@A
+i10197c70 inner ?g_106194ec@@3PADA 4 .bss 0x4
+bss_bss localize ?g_106194ec@@3PADA
+i100299b0 inner ?g_102ea54c@@3PAUCVarW@@A 4 .bss 0x4
+bss_bss localize ?g_102ea54c@@3PAUCVarW@@A
+i10038240 inner ?g_102edf4c@@3HA 4 .bss 0x2c
+bss_bss localize ?g_102edf4c@@3HA
+i100c3b90 inner ?g_104a4ce4@@3PAUCVarView@@A 4 .bss 0x4
+bss_bss localize ?g_104a4ce4@@3PAUCVarView@@A
+i10038240 inner ?g_102edf5c@@3HA 4 .bss 0x3c
+bss_bss localize ?g_102edf5c@@3HA
+i10115cb0 inner ?g_104e096c@@3PAUG_101165f0@@A 4 .bss 0x4
+bss_bss localize ?g_104e096c@@3PAUG_101165f0@@A
+i10038240 inner ?g_102edf58@@3HA 4 .bss 0x38
+bss_bss localize ?g_102edf58@@3HA
+i10038240 inner ?g_102edf64@@3HA 4 .bss 0x44
+bss_bss localize ?g_102edf64@@3HA
+i10038240 inner ?g_102edf70@@3HA 4 .bss 0x50
+bss_bss localize ?g_102edf70@@3HA
+i10038240 inner ?g_102edf68@@3HA 4 .bss 0x48
+bss_bss localize ?g_102edf68@@3HA
+i10038240 inner ?g_102edf74@@3DA 4 .bss 0x54
+bss_bss localize ?g_102edf74@@3DA
+i10038240 inner ?g_102edf38@@3HA 4 .bss 0x18
+bss_bss localize ?g_102edf38@@3HA
+i10038240 inner ?g_102edf44@@3HA 4 .bss 0x24
+bss_bss localize ?g_102edf44@@3HA
+i10038240 inner ?g_102edf50@@3HA 4 .bss 0x30
+bss_bss localize ?g_102edf50@@3HA
+i10038240 inner ?g_102edf48@@3HA 4 .bss 0x28
+bss_bss localize ?g_102edf48@@3HA
+i10038240 inner ?g_102edf54@@3HA 4 .bss 0x34
+bss_bss localize ?g_102edf54@@3HA
+i10038240 inner ?g_102edf60@@3HA 4 .bss 0x40
+bss_bss localize ?g_102edf60@@3HA
+i10029b40 inner ?g_102ea42c@@3PAUXG@@A 4 .bss 0x4
+bss_bss localize ?g_102ea42c@@3PAUXG@@A
+i10120b80 inner ?g_104e166c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104e166c@@3PAVConVar@@A
+i10067b30 inner ?g_10477104@@3HA 4 .bss 0xc
+bss_bss localize ?g_10477104@@3HA
+i1019c830 inner ?g_106189e4@@3PAUFogCvarView@@A 4 .bss 0x4
+bss_bss localize ?g_106189e4@@3PAUFogCvarView@@A
+i10197af0 inner ?g_106196a0@@3PADA 4 .bss 0xc
+bss_bss localize ?g_106196a0@@3PADA
+i10067cb0 inner ?g_10477114@@3PAUActivityList@@A 4 .bss 0x4
+bss_bss localize ?g_10477114@@3PAUActivityList@@A
+i10038240 inner ?g_102edf75@@3DA 4 .bss 0x55
+bss_bss localize ?g_102edf75@@3DA
+i10038240 inner ?g_102edf76@@3DA 4 .bss 0x56
+bss_bss localize ?g_102edf76@@3DA
+i10038240 inner ?g_102edf77@@3DA 4 .bss 0x57
+bss_bss localize ?g_102edf77@@3DA
+i10120a90 inner ?g_104e170c@@3PAUCV_10120e90@@A 4 .bss 0x4
+bss_bss localize ?g_104e170c@@3PAUCV_10120e90@@A
+i10038240 inner ?g_102edf78@@3DA 4 .bss 0x58
+bss_bss localize ?g_102edf78@@3DA
+i10038240 inner ?g_102edf79@@3DA 4 .bss 0x59
+bss_bss localize ?g_102edf79@@3DA
+i10029af0 inner ?g_102ea594@@3PAUGS_102ea594@@A 4 .bss 0x4
+bss_bss localize ?g_102ea594@@3PAUGS_102ea594@@A
+i10197f40 inner ?g_10619654@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_10619654@@3PAVConVar@@A
+i100ecaf0 inner ?g_104cfbbc@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104cfbbc@@3PAVConVar@@A
+i1018ef80 inner ?g_105fc5fc@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fc5fc@@3PAVConVar@@A
+i10101800 inner ?g_104d351c@@3PAUCVar_10106560@@A 4 .bss 0x4
+bss_bss localize ?g_104d351c@@3PAUCVar_10106560@@A
+i1015bd60 inner ?g_105f934c@@3PAUStatMgr@@A 4 .bss 0x4
+bss_bss localize ?g_105f934c@@3PAUStatMgr@@A
+i10127540 inner ?g_104e1bf0@@3HA 4 .bss 0xc
+bss_bss localize ?g_104e1bf0@@3HA
+i100f0470 inner ?g_104cfdf4@@3PAUIUnkG4cfdf4@@A 4 .bss 0x4
+bss_bss localize ?g_104cfdf4@@3PAUIUnkG4cfdf4@@A
+i100a7300 inner ?g_104a0cec@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104a0cec@@3PAVConVar@@A
+i1015bc70 inner ?g_105f9284@@3PAUStatMgr@@A 4 .bss 0x4
+bss_bss localize ?g_105f9284@@3PAUStatMgr@@A
+i1019c7e0 inner ?g_10619534@@3PAUFogCvarView@@A 4 .bss 0x4
+bss_bss localize ?g_10619534@@3PAUFogCvarView@@A
+i10197d60 inner ?g_1061921c@@3PAUGV1@@A 4 .bss 0x4
+bss_bss localize ?g_1061921c@@3PAUGV1@@A
+i10106150 inner ?g_104d3eec@@3PAUCVar_10106560@@A 4 .bss 0x4
+bss_bss localize ?g_104d3eec@@3PAUCVar_10106560@@A
+i10106780 inner ?g_104d400c@@3PAUGv_101067d0@@A 4 .bss 0x4
+bss_bss localize ?g_104d400c@@3PAUGv_101067d0@@A
+i101981c0 inner ?g_1061918c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_1061918c@@3PAVConVar@@A
+i10101710 inner ?g_104d326c@@3PAUCVar101025f0@@A 4 .bss 0x4
+bss_bss localize ?g_104d326c@@3PAUCVar101025f0@@A
+i100d5210 inner ?g_104cf064@@3PAUV104cf064_100d7c60@@A 4 .bss 0x4
+bss_bss localize ?g_104cf064@@3PAUV104cf064_100d7c60@@A
+i10197fe0 inner ?g_10618954@@3PAUDOGate@@A 4 .bss 0x4
+bss_bss localize ?g_10618954@@3PAUDOGate@@A
+i100e29e0 inner ?g_104cf548@@3MA 4 .bss 0x4
+bss_bss localize ?g_104cf548@@3MA
+i10107440 inner ?g_104d5194@@3MA 4 .bss 0x4
+bss_bss localize ?g_104d5194@@3MA
+i1019ee80 inner ?g_1061973c@@3PAUConVarView_1019ef20@@A 4 .bss 0x4
+bss_bss localize ?g_1061973c@@3PAUConVarView_1019ef20@@A
+i100fbfb0 inner ?g_104d17b4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104d17b4@@3PAVConVar@@A
+i10107440 inner ?g_104d5198@@3MA 4 .bss 0x8
+bss_bss localize ?g_104d5198@@3MA
+b1002bde0 inner ?g_102eacc6@@3GA 7 .bss 0x12
+bss_bss localize ?g_102eacc6@@3GA
+i1010fa70 inner ?g_104dfa5c@@3PAUG104dfa5cV@@A 4 .bss 0x4
+bss_bss localize ?g_104dfa5c@@3PAUG104dfa5cV@@A
+i100c3b40 inner ?g_104a4c9c@@3PAUCVarView@@A 4 .bss 0x4
+bss_bss localize ?g_104a4c9c@@3PAUCVarView@@A
+i1019fe50 inner ?g_10619784@@3PAUPCvF@@A 4 .bss 0x4
+bss_bss localize ?g_10619784@@3PAUPCvF@@A
+i10197af0 inner ?g_10619854@@3PADA 4 .bss 0x1c0
+bss_bss localize ?g_10619854@@3PADA
+i1018efd0 inner ?g_105fc7fc@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fc7fc@@3PAVConVar@@A
+i1019c8d0 inner ?g_1061957c@@3PAUFogCvarView@@A 4 .bss 0x4
+bss_bss localize ?g_1061957c@@3PAUFogCvarView@@A
+i100987b0 inner ?g_1049d5ac@@3PAUConVarView@@A 4 .bss 0x4
+bss_bss localize ?g_1049d5ac@@3PAUConVarView@@A
+i1010ffc0 inner ?g_104dfa14@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104dfa14@@3PAVConVar@@A
+i1019eed0 inner ?g_1061960c@@3PAUConVarView_1019ef20@@A 4 .bss 0x4
+bss_bss localize ?g_1061960c@@3PAUConVarView_1019ef20@@A
+i100f04c0 inner ?g_104cfebc@@3PAUIObj_100f10d0@@A 4 .bss 0x4
+bss_bss localize ?g_104cfebc@@3PAUIObj_100f10d0@@A
+i101984d0 inner ?g_1061899c@@3PAUS1061899c@@A 4 .bss 0x4
+bss_bss localize ?g_1061899c@@3PAUS1061899c@@A
+i1009b170 inner ?g_1049d970@@3HA 4 .bss 0xc
+bss_bss localize ?g_1049d970@@3HA
+i100faf60 inner ?g_104d205c@@3PAUCvarV@@A 4 .bss 0x4
+bss_bss localize ?g_104d205c@@3PAUCvarV@@A
+i1014ec10 inner ?g_105e85f4@@3PADA 4 .bss 0x10
+bss_bss localize ?g_105e85f4@@3PADA
+i1014eb40 inner ?g_105e85c4@@3PAPAUSNamedEntry1015f600@@A 4 .bss 0x18
+bss_bss localize ?g_105e85c4@@3PAPAUSNamedEntry1015f600@@A
+i1014e800 inner ?g_105e85e0@@3PAPAUSNameEntry10259f80@@A 4 .bss 0x18
+bss_bss localize ?g_105e85e0@@3PAPAUSNameEntry10259f80@@A
+i100fbd20 inner ?g_104d220c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104d220c@@3PAVConVar@@A
+i101017b0 inner ?g_104d3044@@3PAUCVar_10106560@@A 4 .bss 0x4
+bss_bss localize ?g_104d3044@@3PAUCVar_10106560@@A
+i100bb480 inner ?g_104a2b1c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104a2b1c@@3PAVConVar@@A
+i1019c6a0 inner ?g_10618fd4@@3PAUFogCvarView@@A 4 .bss 0x4
+bss_bss localize ?g_10618fd4@@3PAUFogCvarView@@A
+i1014ec10 inner ?g_105e85f8@@3HA 4 .bss 0x14
+bss_bss localize ?g_105e85f8@@3HA
+i1009c1b0 inner ?g_1049d994@@3PAUCUnkIface@@A 4 .bss 0x4
+bss_bss localize ?g_1049d994@@3PAUCUnkIface@@A
+i1017f2f0 inner ?g_105fb6a4@@3PAUGObj@@A 4 .bss 0x4
+bss_bss localize ?g_105fb6a4@@3PAUGObj@@A
+i1018ee40 inner ?g_105fc68c@@3PAUCWaterVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fc68c@@3PAUCWaterVar@@A
+i100bb430 inner ?g_104a2a34@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104a2a34@@3PAVConVar@@A
+i100fb230 inner ?g_104d2134@@3PAUInputView@@A 4 .bss 0x4
+bss_bss localize ?g_104d2134@@3PAUInputView@@A
+i1014e9a0 inner ?g_105e85a4@@3PADA 4 .bss 0x14
+bss_bss localize ?g_105e85a4@@3PADA
+i1014e9a0 inner ?g_105e85a8@@3PAPAUWeaponNamedRec@@A 4 .bss 0x18
+bss_bss localize ?g_105e85a8@@3PAPAUWeaponNamedRec@@A
+i1014eb40 inner ?g_105e85c0@@3HA 4 .bss 0x14
+bss_bss localize ?g_105e85c0@@3HA
+i1019c790 inner ?g_10618abc@@3PAUV1@@A 4 .bss 0x4
+bss_bss localize ?g_10618abc@@3PAUV1@@A
+i1009c200 inner ?g_1049d914@@3PAUCUnkIface@@A 4 .bss 0x4
+bss_bss localize ?g_1049d914@@3PAUCUnkIface@@A
+i1018ecb0 inner ?g_105fc5b4@@3PAUVarV@@A 4 .bss 0x4
+bss_bss localize ?g_105fc5b4@@3PAUVarV@@A
+i1018e5c0 inner ?g_105fc4c4@@3PADA 4 .bss 0xec
+bss_bss localize ?g_105fc4c4@@3PADA
+i10199790 inner ?g_1061901c@@3PAUConVar_101997e0@@A 4 .bss 0x4
+bss_bss localize ?g_1061901c@@3PAUConVar_101997e0@@A
+i101018f0 inner ?g_104d308c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104d308c@@3PAVConVar@@A
+i100a7260 inner ?g_1049e83c@@3PAUVBase1049@@A 4 .bss 0x4
+bss_bss localize ?g_1049e83c@@3PAUVBase1049@@A
+i100be5e0 inner ?g_104a3a5c@@3PAUCV_104a3a5c@@A 4 .bss 0x4
+bss_bss localize ?g_104a3a5c@@3PAUCV_104a3a5c@@A
+i10198170 inner ?g_10618834@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_10618834@@3PAVConVar@@A
+i100d60a0 inner ?g_104cf014@@3PAUObjView_100d60f0@@A 4 .bss 0x4
+bss_bss localize ?g_104cf014@@3PAUObjView_100d60f0@@A
+i101060f0 inner ?g_104d3fc4@@3PAUScaleCvarView@@A 4 .bss 0x4
+bss_bss localize ?g_104d3fc4@@3PAUScaleCvarView@@A
+i1019c6f0 inner ?g_10619414@@3PAUFogCvarView@@A 4 .bss 0x4
+bss_bss localize ?g_10619414@@3PAUFogCvarView@@A
+i100a3c00 inner ?g_104a0ca4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104a0ca4@@3PAVConVar@@A
+i1019fe00 inner ?g_10618cfc@@3PAUPCvF@@A 4 .bss 0x4
+bss_bss localize ?g_10618cfc@@3PAUPCvF@@A
+i1014ec10 inner ?g_105e85ec@@3PADA 4 .bss 0x8
+bss_bss localize ?g_105e85ec@@3PADA
+i101060a0 inner ?g_104d3ea4@@3PAUCVarY@@A 4 .bss 0x4
+bss_bss localize ?g_104d3ea4@@3PAUCVarY@@A
+i1014ec10 inner ?g_105e85fc@@3PAPAVCUnknown101ed170@@A 4 .bss 0x18
+bss_bss localize ?g_105e85fc@@3PAPAVCUnknown101ed170@@A
+i1014e800 inner ?g_105e85dc@@3HA 4 .bss 0x14
+bss_bss localize ?g_105e85dc@@3HA
+i100a72b0 inner ?g_1049fd6c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_1049fd6c@@3PAVConVar@@A
+i1014e730 inner ?g_105e858c@@3PAPAUCInvSectionName@@A 4 .bss 0x18
+bss_bss localize ?g_105e858c@@3PAPAUCInvSectionName@@A
+i10101940 inner ?g_104d3c1c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104d3c1c@@3PAVConVar@@A
+i1018ed00 inner ?g_105fc554@@3PAUVarV@@A 4 .bss 0x4
+bss_bss localize ?g_105fc554@@3PAUVarV@@A
+i10118b40 inner ?g_104e0a94@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104e0a94@@3PAVConVar@@A
+i10092380 inner ?g_1049c48d@@3DA 4 .bss 0x1
+bss_bss localize ?g_1049c48d@@3DA
+i1019f0a0 inner ?g_10618f8c@@3PAUICvar@@A 4 .bss 0x4
+bss_bss localize ?g_10618f8c@@3PAUICvar@@A
+i101061a0 inner ?g_104d3f34@@3PAUCVar_10106560@@A 4 .bss 0x4
+bss_bss localize ?g_104d3f34@@3PAUCVar_10106560@@A
+i10090f30 inner ?g_1049c494@@3PAUGlobalV@@A 4 .bss 0x4
+bss_bss localize ?g_1049c494@@3PAUGlobalV@@A
+i10176270 inner ?g_105fb29c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fb29c@@3PAVConVar@@A
+i100a3c50 inner ?g_1049fe0c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_1049fe0c@@3PAVConVar@@A
+i10101760 inner ?g_104d3d54@@3PAUCPitchSpeed@@A 4 .bss 0x4
+bss_bss localize ?g_104d3d54@@3PAUCPitchSpeed@@A
+i1014e8d0 inner ?g_105e856c@@3HA 4 .bss 0x14
+bss_bss localize ?g_105e856c@@3HA
+i1018e5c0 inner ?g_105fc430@@3PADA 4 .bss 0x58
+bss_bss localize ?g_105fc430@@3PADA
+i100322c0 inner ?g_102eb584@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102eb584@lifted@@3DA
+i10040160 inner ?g_103ec0dc@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103ec0dc@lifted@@3DA
+i1003f5b0 inner ?g_103eb524@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103eb524@lifted@@3DA
+i10033630 inner ?g_102ebf14@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ebf14@lifted@@3DA
+i1003ec20 inner ?g_103eb20c@lifted@@3HA 4 .bss 0x20
+bss_bss localize ?g_103eb20c@lifted@@3HA
+i1003ec20 inner ?g_103eb208@lifted@@3HA 4 .bss 0x1c
+bss_bss localize ?g_103eb208@lifted@@3HA
+i1003ec20 inner ?g_103eb200@lifted@@3HA 4 .bss 0x14
+bss_bss localize ?g_103eb200@lifted@@3HA
+i100be840 inner ?g_104a3c94@lifted@@3HA 4 .bss 0x4
+bss_bss localize ?g_104a3c94@lifted@@3HA
+i1003ec20 inner ?g_103eb204@lifted@@3HA 4 .bss 0x18
+bss_bss localize ?g_103eb204@lifted@@3HA
+i1003ec20 inner ?g_103eb210@lifted@@3HA 4 .bss 0x24
+bss_bss localize ?g_103eb210@lifted@@3HA
+i100be860 inner ?g_104a3b3c@lifted@@3HA 4 .bss 0x4
+bss_bss localize ?g_104a3b3c@lifted@@3HA
+i10035430 inner ?g_102eccd4@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102eccd4@lifted@@3DA
+i10039f80 inner ?g_102ee920@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ee920@lifted@@3DA
+i1003db40 inner ?g_103eae70@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103eae70@lifted@@3DA
+i10034c40 inner ?g_102ec9f4@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ec9f4@lifted@@3DA
+i100343e0 inner ?g_102ec584@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ec584@lifted@@3DA
+i10037620 inner ?g_102edbfc@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102edbfc@lifted@@3DA
+i10115c40 inner ?g_104e09bc@lifted@@3HA 4 .bss 0x4
+bss_bss localize ?g_104e09bc@lifted@@3HA
+i10036600 inner ?g_102ed7d4@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ed7d4@lifted@@3DA
+i10037620 inner ?g_102edc10@lifted@@3HA 4 .bss 0x18
+bss_bss localize ?g_102edc10@lifted@@3HA
+i10035720 inner ?g_102ece54@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ece54@lifted@@3DA
+i10033fe0 inner ?g_102ec38c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ec38c@lifted@@3DA
+i10035a60 inner ?g_102ed04c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ed04c@lifted@@3DA
+i10038790 inner ?g_102ee2f4@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ee2f4@lifted@@3DA
+i1003e870 inner ?g_103eaf8c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103eaf8c@lifted@@3DA
+i1003ef10 inner ?g_103eb37c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103eb37c@lifted@@3DA
+i10033d10 inner ?g_102ec30c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ec30c@lifted@@3DA
+i10037620 inner ?g_102edc0c@lifted@@3HA 4 .bss 0x14
+bss_bss localize ?g_102edc0c@lifted@@3HA
+i10040ea0 inner ?g_103ec44c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103ec44c@lifted@@3DA
+i100922e0 inner ?g_1049bfd8@lifted@@3HA 4 .bss 0xc
+bss_bss localize ?g_1049bfd8@lifted@@3HA
+i100362a0 inner ?g_102ed46c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ed46c@lifted@@3DA
+i1009b030 inner ?g_1049d984@lifted@@3HA 4 .bss 0xc
+bss_bss localize ?g_1049d984@lifted@@3HA
+i10037620 inner ?g_102edc1c@lifted@@3HA 4 .bss 0x24
+bss_bss localize ?g_102edc1c@lifted@@3HA
+i1003f940 inner ?g_103eb93c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103eb93c@lifted@@3DA
+i10037620 inner ?g_102edc08@lifted@@3HA 4 .bss 0x10
+bss_bss localize ?g_102edc08@lifted@@3HA
+i10037620 inner ?g_102edc14@lifted@@3HA 4 .bss 0x1c
+bss_bss localize ?g_102edc14@lifted@@3HA
+i100be820 inner ?g_104a3aa4@lifted@@3HA 4 .bss 0x4
+bss_bss localize ?g_104a3aa4@lifted@@3HA
+i10034fd0 inner ?g_102ecc6c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ecc6c@lifted@@3DA
+i10037620 inner ?g_102edc18@lifted@@3HA 4 .bss 0x20
+bss_bss localize ?g_102edc18@lifted@@3HA
+i10035ea0 inner ?g_102ed25c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ed25c@lifted@@3DA
+i10037860 inner ?g_102edebc@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102edebc@lifted@@3DA
+i10040b20 inner ?g_103ec41c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103ec41c@lifted@@3DA
+i10036d50 inner ?g_102ed81c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ed81c@lifted@@3DA
+i1003ec20 inner ?g_103eb1fc@lifted@@3HA 4 .bss 0x10
+bss_bss localize ?g_103eb1fc@lifted@@3HA
+i10032bb0 inner ?g_102ebbfc@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_102ebbfc@lifted@@3DA
+i1003ec20 inner ?g_103eb1f0@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103eb1f0@lifted@@3DA
+i10041280 inner ?g_103ec72c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103ec72c@lifted@@3DA
+i1003fd10 inner ?g_103eb97c@lifted@@3DA 4 .bss 0x4
+bss_bss localize ?g_103eb97c@lifted@@3DA
+i101061f0 inner ?g_104d3f7c@@3PAUCVar_10106560@@A 4 .bss 0x4
+bss_bss localize ?g_104d3f7c@@3PAUCVar_10106560@@A
+i100d1300 inner ?g_104cef4c@@3PAUCV_13@@A 4 .bss 0x4
+bss_bss localize ?g_104cef4c@@3PAUCV_13@@A
+i100f1350 inner ?g_104cff04@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104cff04@@3PAVConVar@@A
+i1018e5c0 inner ?g_105fc594@@3PADA 4 .bss 0x1bc
+bss_bss localize ?g_105fc594@@3PADA
+i100a7840 inner ?g_104a0c5c@@3PAUGameRulesV@@A 4 .bss 0x4
+bss_bss localize ?g_104a0c5c@@3PAUGameRulesV@@A
+i1011fed0 inner ?g_104e0c34@@3HA 4 .bss 0x4
+bss_bss localize ?g_104e0c34@@3HA
+i1018f110 inner ?g_105fc644@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fc644@@3PAVConVar@@A
+i1011fef0 inner ?g_104e0c44@@3PAUCGlobal104e0c44@@A 4 .bss 0x4
+bss_bss localize ?g_104e0c44@@3PAUCGlobal104e0c44@@A
+i100f35f0 inner ?g_104d0fbc@@3PAUG_104d0fbc@@A 4 .bss 0x4
+bss_bss localize ?g_104d0fbc@@3PAUG_104d0fbc@@A
+i101016c0 inner ?g_104d3d9c@@3PAUObjX@@A 4 .bss 0x4
+bss_bss localize ?g_104d3d9c@@3PAUObjX@@A
+i10106050 inner ?g_104d3e5c@@3PAUCVar_10106560@@A 4 .bss 0x4
+bss_bss localize ?g_104d3e5c@@3PAUCVar_10106560@@A
+i10100950 inner ?g_104d2aa4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104d2aa4@@3PAVConVar@@A
+i1018f1b0 inner ?g_105fc764@@3PAUXView@@A 4 .bss 0x4
+bss_bss localize ?g_105fc764@@3PAUXView@@A
+i1013d160 inner ?g_105e74d4@@3PAUPool@@A 4 .bss 0x4
+bss_bss localize ?g_105e74d4@@3PAUPool@@A
+i1008ec30 inner ?g_1049bee4@@3PAUGlobalsX@@A 4 .bss 0x4
+bss_bss localize ?g_1049bee4@@3PAUGlobalsX@@A
+i1010fde0 inner ?g_104df9cc@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104df9cc@@3PAVConVar@@A
+i1018f0c0 inner ?g_105fbea4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fbea4@@3PAVConVar@@A
+i1018f020 inner ?g_105fbdc4@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fbdc4@@3PAVConVar@@A
+i10168a60 inner ?g_105faed4@@3PAUIVar_10169550@@A 4 .bss 0x4
+bss_bss localize ?g_105faed4@@3PAUIVar_10169550@@A
+i1010fa20 inner ?g_104df8ac@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104df8ac@@3PAVConVar@@A
+i10189f30 inner ?g_105fbae4@@3PAUCVarX@@A 4 .bss 0x4
+bss_bss localize ?g_105fbae4@@3PAUCVarX@@A
+i10053030 inner ?g_103ee0f4@@3HA 4 .bss 0x4
+bss_bss localize ?g_103ee0f4@@3HA
+i10197db0 inner ?g_10618b4c@@3PAUSkyConVarView@@A 4 .bss 0x4
+bss_bss localize ?g_10618b4c@@3PAUSkyConVarView@@A
+i1014e8d0 inner ?g_105e8570@@3PAPAHA 4 .bss 0x18
+bss_bss localize ?g_105e8570@@3PAPAHA
+i1014ea70 inner ?g_105e8618@@3PAPAUSNamedEntry1015f520@@A 4 .bss 0x18
+bss_bss localize ?g_105e8618@@3PAPAUSNamedEntry1015f520@@A
+i1014ece0 inner ?g_105e8630@@3PADA 4 .bss 0x14
+bss_bss localize ?g_105e8630@@3PADA
+i1014ece0 inner ?g_105e8634@@3PAPAUWeaponNamedRec@@A 4 .bss 0x18
+bss_bss localize ?g_105e8634@@3PAPAUWeaponNamedRec@@A
+i1014ea70 inner ?g_105e8614@@3HA 4 .bss 0x14
+bss_bss localize ?g_105e8614@@3HA
+i1014e730 inner ?g_105e8588@@3HA 4 .bss 0x14
+bss_bss localize ?g_105e8588@@3HA
+i1014e730 inner ?g_105e8580@@3PADA 4 .bss 0xc
+bss_bss localize ?g_105e8580@@3PADA
+i1012c930 inner ?g_105e54d4@@3PAXA 4 .bss 0x4
+bss_bss localize ?g_105e54d4@@3PAXA
+i10197c20 inner ?g_10618d44@@3PADA 4 .bss 0x4
+bss_bss localize ?g_10618d44@@3PADA
+i1018f070 inner ?g_105fbd7c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fbd7c@@3PAVConVar@@A
+i10189ee0 inner ?g_105fba9c@@3PAUCVarX@@A 4 .bss 0x4
+bss_bss localize ?g_105fba9c@@3PAUCVarX@@A
+i100646b0 inner ?g_103eefac@@3PAUTimeObj103eefac@@A 4 .bss 0x4
+bss_bss localize ?g_103eefac@@3PAUTimeObj103eefac@@A
+i1010fe80 inner ?g_104df8f4@@3PAUSConVarView@@A 4 .bss 0x4
+bss_bss localize ?g_104df8f4@@3PAUSConVarView@@A
+i10168970 inner ?g_105fadb4@@3PAUConVar_10169ab0@@A 4 .bss 0x4
+bss_bss localize ?g_105fadb4@@3PAUConVar_10169ab0@@A
+i10164ab0 inner ?g_105faacc@@3PAUV105faacc@@A 4 .bss 0x4
+bss_bss localize ?g_105faacc@@3PAUV105faacc@@A
+i10167bf0 inner ?g_105fad14@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fad14@@3PAVConVar@@A
+i10167930 inner ?g_105fad00@@3PADA 4 .bss 0x4
+bss_bss localize ?g_105fad00@@3PADA
+i10163ba0 inner ?g_105faa34@@3PAUCUnkMgr@@A 4 .bss 0x4
+bss_bss localize ?g_105faa34@@3PAUCUnkMgr@@A
+i10029a00 inner ?g_102ea4bc@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_102ea4bc@@3PAVConVar@@A
+i1010de10 inner ?g_104df674@@3PAUConVarA@@A 4 .bss 0x4
+bss_bss localize ?g_104df674@@3PAUConVarA@@A
+i10164b00 inner ?g_105faa84@@3PAUIA10164e00@@A 4 .bss 0x4
+bss_bss localize ?g_105faa84@@3PAUIA10164e00@@A
+i10167c50 inner ?g_105fad5c@@3PAUConVarA@@A 4 .bss 0x4
+bss_bss localize ?g_105fad5c@@3PAUConVarA@@A
+i1007a9a0 inner ?g_104772ac@@3PAUGameRulesView@@A 4 .bss 0x4
+bss_bss localize ?g_104772ac@@3PAUGameRulesView@@A
+i1018c720 inner ?g_105fbb74@@3PAUCUnkIface@@A 4 .bss 0x4
+bss_bss localize ?g_105fbb74@@3PAUCUnkIface@@A
+i100c2060 inner ?g_104a42ec@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_104a42ec@@3PAVConVar@@A
+i10189e90 inner ?g_105fbb2c@@3PAUCVarX@@A 4 .bss 0x4
+bss_bss localize ?g_105fbb2c@@3PAUCVarX@@A
+i10039710 inner ?g_102ee51c@@3PADA 4 .bss 0x4
+bss_bss localize ?g_102ee51c@@3PADA
+i100654d0 inner ?g_103eeff4@@3PAUGView@@A 4 .bss 0x4
+bss_bss localize ?g_103eeff4@@3PAUGView@@A
+i1004deb0 inner ?g_103eddfc@@3PAUCreditsSpeed_103eddfc@@A 4 .bss 0x4
+bss_bss localize ?g_103eddfc@@3PAUCreditsSpeed_103eddfc@@A
+i10165e40 inner ?g_105fab3c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fab3c@@3PAVConVar@@A
+i101688d0 inner ?g_105fae44@@3PAUNObj@@A 4 .bss 0x4
+bss_bss localize ?g_105fae44@@3PAUNObj@@A
+i10165e90 inner ?g_105fab8c@@3PAVConVar@@A 4 .bss 0x4
+bss_bss localize ?g_105fab8c@@3PAVConVar@@A
