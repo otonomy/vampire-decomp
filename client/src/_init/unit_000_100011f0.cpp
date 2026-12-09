@@ -12012,6 +12012,17 @@ struct G_105f93f0	// constructed by 0x10137d40, destroyed by 0x10137d90
 G_105f93f0 g_105f93f0;
 // END FUNCTION
 
+// FUNCTION: 0x1015fef0 size=0xa
+struct C10160330 { void * sub_10160330(); };
+struct C10160340 { void sub_10160340(); };
+struct G_105f985c	// constructed by 0x10160330, destroyed by 0x10160340
+{
+	G_105f985c() { ((C10160330 *)this)->sub_10160330(); }
+	~G_105f985c() { ((C10160340 *)this)->sub_10160340(); }
+};
+G_105f985c g_105f985c;
+// END FUNCTION
+
 // FUNCTION: 0x10162270 size=0x5
 #include "VStdAllocator.h"
 VStdAllocator g_105f998c;
