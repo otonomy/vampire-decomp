@@ -9599,6 +9599,14 @@ extern RecvTable g_104a2b7c;
 ClientClassReg g_104a2b5c("CFunc_LOD", (void *)sub_100bb550, 0, &g_104a2b7c);
 // END FUNCTION
 
+// FUNCTION: 0x100bb9b0 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bba00();
+extern RecvTable g_104a2c50;
+ClientClassReg g_104a2c34("CFuncMonitor", (void *)sub_100bba00, 0, &g_104a2c50);
+// END FUNCTION
+
 // FUNCTION: 0x100bba80 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a2c50;
