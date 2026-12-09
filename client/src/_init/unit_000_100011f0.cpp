@@ -12076,6 +12076,15 @@ ConVar g_105faac8("scr_printspeed", "8", 0);
 ConVar g_105faa80("scr_centertime", "2", 0);
 // END FUNCTION
 
+// FUNCTION: 0x10165110 size=0x5
+struct C10164ff0 { void * sub_10164ff0(); };
+struct G_105faa78	// constructed by 0x10164ff0
+{
+	G_105faa78() { ((C10164ff0 *)this)->sub_10164ff0(); }
+};
+G_105faa78 g_105faa78;
+// END FUNCTION
+
 // FUNCTION: 0x10165130 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
