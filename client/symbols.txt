@@ -17883,6 +17883,7 @@
 0x10265e1c data   ??_R3C_HudEntity@@8 ??_R3C_HudEntity@@8
 0x10265e2c data   ??_R4C_HudEntity@@6BIClientThinkable@@@ ??_R4C_HudEntity@@6BIClientThinkable@@@
 0x10265e40 data   ??_R4C_LightGlow@@6BC_BaseEntity@@@ ??_R4C_LightGlow@@6BC_BaseEntity@@@
+0x10265e40 data   ??_R4C_LightGlow@@6BIClientUnknown@@@ ??_R4C_LightGlow@@6BIClientUnknown@@@
 0x10265e54 data   ??_R4C_LightGlow@@6BIClientRenderable@@@ ??_R4C_LightGlow@@6BIClientRenderable@@@
 0x10265e68 data   ??_R4C_LightGlow@@6BIClientNetworkable@@@ ??_R4C_LightGlow@@6BIClientNetworkable@@@
 0x10265e7c data   ??_R4C_LightGlow@@6BIClientCollideable@@@ ??_R4C_LightGlow@@6BIClientCollideable@@@
