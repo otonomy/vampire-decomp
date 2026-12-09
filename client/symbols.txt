@@ -17474,6 +17474,7 @@
 0x10263f5c data   ??_R2CSignLabel@@8 ??_R2CSignLabel@@8
 0x10263f70 data   ??_R3CSignLabel@@8 ??_R3CSignLabel@@8
 0x10263f80 data   ??_R4CSignLabel@@6B@ ??_R4CSignLabel@@6B@
+0x10263f94 data   ??_R4CSignUI@@6BCBasePanel@@@ ??_R4CSignUI@@6BCBasePanel@@@
 0x10263f94 data   ??_R4CSignUI@@6BCManagedHudElement@@@ ??_R4CSignUI@@6BCManagedHudElement@@@
 0x10263fa8 data   ??_R1A@?0A@A@CSignUI@@8 ??_R1A@?0A@A@CSignUI@@8
 0x10263fc0 data   ??_R2CSignUI@@8 ??_R2CSignUI@@8
