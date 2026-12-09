@@ -3321,6 +3321,21 @@ template <> int ClientClassInit<DT_OccultHealRate::ignored>(DT_OccultHealRate::i
 int g_102e6984 = ClientClassInit((DT_OccultHealRate::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10014710 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10014740();
+class CLinkEntity_10014720
+{
+public:
+	CLinkEntity_10014720()
+	{
+		sub_100cde00()->vfunc0("item_p_gargoyle_talisman", "C_GargoyleTalisman", 2424, (void *(*)(void))sub_10014740);
+	}
+};
+CLinkEntity_10014720 g_CLinkEntity_10014720;
+// END FUNCTION
+
 // FUNCTION: 0x10014890 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e1a7c;
