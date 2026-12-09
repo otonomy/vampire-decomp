@@ -11831,6 +11831,17 @@ public:
 CLinkEntity_101464b0 g_CLinkEntity_101464b0;
 // END FUNCTION
 
+// FUNCTION: 0x101464f0 size=0x5
+int sub_101206d0(void);
+extern char g_102c7d48[];
+struct C10120690 { void * sub_10120690(int (*)(void), void *); };
+struct G_105e7b28	// constructed by 0x10120690
+{
+	G_105e7b28() { ((C10120690 *)this)->sub_10120690(sub_101206d0, (void *)g_102c7d48); }
+};
+G_105e7b28 g_105e7b28;
+// END FUNCTION
+
 // FUNCTION: 0x1014de40 size=0xa
 struct C1014e070 { void * sub_1014e070(); };
 struct C1014e080 { void sub_1014e080(); };
