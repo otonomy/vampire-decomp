@@ -15666,6 +15666,7 @@
 0x1025b484 data   ??_R3C_OccultDodge@@8 ??_R3C_OccultDodge@@8
 0x1025b494 data   ??_R4C_OccultDodge@@6BIClientThinkable@@@ ??_R4C_OccultDodge@@6BIClientThinkable@@@
 0x1025b4a8 data   ??_R4C_OccultThaumDamage@@6BC_BaseCombatWeapon@@@ ??_R4C_OccultThaumDamage@@6BC_BaseCombatWeapon@@@
+0x1025b4a8 data   ??_R4C_OccultThaumDamage@@6BIClientUnknown@@@ ??_R4C_OccultThaumDamage@@6BIClientUnknown@@@
 0x1025b4bc data   ??_R4C_OccultThaumDamage@@6BIClientRenderable@@@ ??_R4C_OccultThaumDamage@@6BIClientRenderable@@@
 0x1025b4d0 data   ??_R4C_OccultThaumDamage@@6BIClientNetworkable@@@ ??_R4C_OccultThaumDamage@@6BIClientNetworkable@@@
 0x1025b4e4 data   ??_R4C_OccultThaumDamage@@6BIClientCollideable@@@ ??_R4C_OccultThaumDamage@@6BIClientCollideable@@@
