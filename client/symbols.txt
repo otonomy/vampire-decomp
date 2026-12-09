@@ -17158,6 +17158,7 @@
 0x10262a88 data   ??_R3C_TESparks@@8 ??_R3C_TESparks@@8
 0x10262a98 data   ??_R4C_TESparks@@6BIClientNetworkable@@@ ??_R4C_TESparks@@6BIClientNetworkable@@@
 0x10262aac data   ??_R4C_TESprite@@6BC_BaseTempEntity@@@ ??_R4C_TESprite@@6BC_BaseTempEntity@@@
+0x10262aac data   ??_R4C_TESprite@@6BIClientUnknown@@@ ??_R4C_TESprite@@6BIClientUnknown@@@
 0x10262ac0 data   ??_R1A@?0A@A@C_TESprite@@8 ??_R1A@?0A@A@C_TESprite@@8
 0x10262ad8 data   ??_R2C_TESprite@@8 ??_R2C_TESprite@@8
 0x10262af0 data   ??_R3C_TESprite@@8 ??_R3C_TESprite@@8
