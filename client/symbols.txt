@@ -16948,6 +16948,7 @@
 0x10261be8 data   ??_R3C_TEBeamSpline@@8 ??_R3C_TEBeamSpline@@8
 0x10261bf8 data   ??_R4C_TEBeamSpline@@6BIClientNetworkable@@@ ??_R4C_TEBeamSpline@@6BIClientNetworkable@@@
 0x10261c0c data   ??_R4C_TEBloodSprite@@6BC_BaseTempEntity@@@ ??_R4C_TEBloodSprite@@6BC_BaseTempEntity@@@
+0x10261c0c data   ??_R4C_TEBloodSprite@@6BIClientUnknown@@@ ??_R4C_TEBloodSprite@@6BIClientUnknown@@@
 0x10261c20 data   ??_R1A@?0A@A@C_TEBloodSprite@@8 ??_R1A@?0A@A@C_TEBloodSprite@@8
 0x10261c38 data   ??_R2C_TEBloodSprite@@8 ??_R2C_TEBloodSprite@@8
 0x10261c50 data   ??_R3C_TEBloodSprite@@8 ??_R3C_TEBloodSprite@@8
