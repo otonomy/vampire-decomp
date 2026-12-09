@@ -12580,6 +12580,18 @@ ConVar g_105fb2e0("vchar_edit_histories", "0", 128);
 ConVar g_105fb6a0("vchar_skip_intro", "0", 128);
 // END FUNCTION
 
+// FUNCTION: 0x10182500 size=0x5
+struct N_105fb704	// numbers set by an inline constructor
+{
+	unsigned char m_0;
+	unsigned char m_1;
+	unsigned char m_2;
+	unsigned char m_3;
+	N_105fb704() { m_2 = 0x0; m_0 = 0xff; m_1 = 0xff; m_3 = 0xff; }
+};
+N_105fb704 g_105fb704;
+// END FUNCTION
+
 // FUNCTION: 0x10182560 size=0x5
 int sub_10182580(void);
 struct C100f2720 { void * sub_100f2720(int (*)(void)); };
