@@ -121376,8 +121376,6 @@ extern "C" int strcmp(const char *, const char *);
 __declspec(dllimport) void DevMsg(const char *, ...);
 inline void *operator new(unsigned int, void *p) { return p; }
 struct IFS10153c50 { virtual int Open(const char *, const char *, int); virtual void Close(int); virtual int Read(void *, int, int); virtual void v3(); virtual void v4(); virtual void v5(); virtual int Size(int); };
-struct Pool105eb308 { void *sub_1010e3e0(int); };
-extern Pool105eb308 g_105eb308;
 void *sub_10154710(int);	// malloc wrapper (jmp malloc)
 void sub_10154700(void *);	// free wrapper (jmp free)
 const char *sub_10154690(char **, void *, int);	// ReadToken
@@ -122135,14 +122133,6 @@ int CUnknown10154750::sub_10154750()
 
 // FUNCTION: 0x10154780 size=0x44
 #include "VKeyValues.h"
-
-struct VKeyValuesPool_10154780 { void sub_1010e440(void *p); };	// the pool VKeyValues are freed into
-extern VKeyValuesPool_10154780 g_105eb308;
-
-inline void VKeyValues::operator delete(void *p)
-{
-	g_105eb308.sub_1010e440(p);
-}
 
 // the constructor is compiled here only so that the compiler emits VKeyValues' vtables and
 // its scalar deleting destructor (with the virtual bases' destruction) in this object
