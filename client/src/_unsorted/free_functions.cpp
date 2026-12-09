@@ -95973,6 +95973,12 @@ void CUnknown102496a0::sub_1012c770(CRopeNode *pNodes, int nNodes, CBaseRopePhys
 }
 // END FUNCTION
 
+// FUNCTION: 0x1012c980 size=0xa
+#define PCD_INITIALIZERS
+#include "CSoundEmitterSystem.h"
+static CSoundEmitterSystem g_105e5540;
+// END FUNCTION
+
 // FUNCTION: 0x1012c9c0 size=0xf
 struct I_1012c9c0 { virtual void v0(); virtual void v1(); };
 // TARGET: sub_1012c9c0
