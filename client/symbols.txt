@@ -9955,6 +9955,7 @@
 0x1016b020 func   ?sub_1016b020@CUnknown1016b020@@QAEPAXHHHH@Z CUnknown1016b020::sub_1016b020
 0x1016b050 func   ??_GVBarterFrameLabel@@UAEPAXI@Z ??_GVBarterFrameLabel@@UAEPAXI@Z
 0x1016b070 func   ??1VBarterFrameLabel@@UAE@XZ VBarterFrameLabel::~VBarterFrameLabel
+0x1016b0a0 func   ?vfunc74@VBarterFrameLabel@@UAEHH@Z VBarterFrameLabel::vfunc74
 0x1016b0b0 func   ?vfunc98@VBarterFrameLabel@@UAEXXZ VBarterFrameLabel::vfunc98
 0x1016b120 func   ??0VBarterLabel@@QAE@PAVPanel@vgui2@@PBD1_N@Z VBarterLabel::VBarterLabel
 0x1016b120 func   ??0VBarterLabel@@QAE@PAVPanel@vgui2@@PBD_N@Z VBarterLabel::VBarterLabel
