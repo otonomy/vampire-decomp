@@ -9899,6 +9899,11 @@ void * sub_100cb560(void);
 InterfaceReg g_104a5710(sub_100cb560, "VClient008");
 // END FUNCTION
 
+// FUNCTION: 0x100d0940 size=0xa
+#include "CClientEntityList.h"
+CClientEntityList g_104a6da8;
+// END FUNCTION
+
 // FUNCTION: 0x100d0980 size=0x5
 #define PCD_INITIALIZERS
 #include "InterfaceReg.h"
