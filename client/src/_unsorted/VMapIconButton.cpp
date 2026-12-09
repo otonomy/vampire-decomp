@@ -25,6 +25,15 @@ VMapIconButton::~VMapIconButton()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10187060 size=0x5
+#include "VMapIconButton.h"
+#include "vgui2__Label.h"
+int VMapIconButton::vfunc74(int a)
+{
+	return Label::vfunc74(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x10187070 size=0x93
 #include "VMapIconButton.h"
 struct PV_10187070 { void sub_101ab130(); };
