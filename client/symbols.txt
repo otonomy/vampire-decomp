@@ -5634,6 +5634,7 @@
 0x100cb220 func   ?sub_100cb220@RandArrayView@@QAEXXZ RandArrayView::sub_100cb220
 0x100cb300 func   ?sub_100cb300@@YAHXZ sub_100cb300
 0x100cb560 func   ?sub_100cb560@@YAHXZ sub_100cb560
+0x100cb570 func   ??0CHLClient@@QAE@XZ CHLClient::CHLClient
 0x100cb570 func   ?sub_100cb570@CUnknown100cb570@@QAEPAXXZ CUnknown100cb570::sub_100cb570
 0x100cb590 func   ?vfunc41@CHLClient@@UAEHH@Z CHLClient::vfunc41
 0x100cb5a0 func   ?vfunc0@CHLClient@@UAEHP6APAXPBDPAH@Z2PAVCGlobalVarsBase@@@Z CHLClient::vfunc0
