@@ -105546,13 +105546,13 @@ bool CUnknown101d7380::sub_10140cb0(const char *name, int *pIndex)
 // END FUNCTION
 
 // FUNCTION: 0x10140d50 size=0x4b
-namespace lifted {
-extern char g_10140da0;
-extern char g_105e76d0;
-extern char g_105e7718;
-struct C10140500 { int sub_10140500(int); };
-int sub_101d0df5(int);
-}
+struct C10140500 { void *sub_10140500(int); };
+struct C10140530 { void sub_10140530(); };
+struct S_105e7718
+{
+	S_105e7718(int n) { ((C10140500 *)this)->sub_10140500(n); }
+	~S_105e7718() { ((C10140530 *)this)->sub_10140530(); }
+};
 struct CUnknown10140d50 { int sub_10140d50(int); };
 int CUnknown10140d50::sub_10140d50(int a0)
 {
@@ -105561,12 +105561,8 @@ int CUnknown10140d50::sub_10140d50(int a0)
             return *(int *)((char *)(*(int *)((char *)this + 8)) + a0 * 4);
         }
     }
-    if ((1 & lifted::g_105e76d0) == 0) {
-        lifted::g_105e76d0 = (char)(lifted::g_105e76d0 | 1);
-        ((lifted::C10140500 *)((int)&lifted::g_105e7718))->sub_10140500(-1);
-        lifted::sub_101d0df5((int)&lifted::g_10140da0);
-    }
-    return (int)&lifted::g_105e7718;
+    static S_105e7718 s(-1);
+    return (int)&s;
 }
 // END FUNCTION
 
