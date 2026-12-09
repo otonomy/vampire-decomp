@@ -6016,6 +6016,21 @@ template <> int ClientClassInit<DT_ItemGGargoyleBook::ignored>(DT_ItemGGargoyleB
 int g_102e043c = ClientClassInit((DT_ItemGGargoyleBook::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10020790 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_100207c0();
+class CLinkEntity_100207a0
+{
+public:
+	CLinkEntity_100207a0()
+	{
+		sub_100cde00()->vfunc0("item_g_vv_photo", "C_ItemGVVPhoto", 2424, (void *(*)(void))sub_100207c0);
+	}
+};
+CLinkEntity_100207a0 g_CLinkEntity_100207a0;
+// END FUNCTION
+
 // FUNCTION: 0x10020910 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3b08;
