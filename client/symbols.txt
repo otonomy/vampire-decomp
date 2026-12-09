@@ -16739,6 +16739,7 @@
 0x10260c00 data   ??_R3C_ItemKSkylineHavenKey@@8 ??_R3C_ItemKSkylineHavenKey@@8
 0x10260c10 data   ??_R4C_ItemKSkylineHavenKey@@6BIClientThinkable@@@ ??_R4C_ItemKSkylineHavenKey@@6BIClientThinkable@@@
 0x10260c24 data   ??_R4C_ItemKMuseumOfficeKey@@6BC_BaseCombatWeapon@@@ ??_R4C_ItemKMuseumOfficeKey@@6BC_BaseCombatWeapon@@@
+0x10260c24 data   ??_R4C_ItemKMuseumOfficeKey@@6BIClientUnknown@@@ ??_R4C_ItemKMuseumOfficeKey@@6BIClientUnknown@@@
 0x10260c38 data   ??_R4C_ItemKMuseumOfficeKey@@6BIClientRenderable@@@ ??_R4C_ItemKMuseumOfficeKey@@6BIClientRenderable@@@
 0x10260c4c data   ??_R4C_ItemKMuseumOfficeKey@@6BIClientNetworkable@@@ ??_R4C_ItemKMuseumOfficeKey@@6BIClientNetworkable@@@
 0x10260c60 data   ??_R4C_ItemKMuseumOfficeKey@@6BIClientCollideable@@@ ??_R4C_ItemKMuseumOfficeKey@@6BIClientCollideable@@@
