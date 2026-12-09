@@ -8446,6 +8446,17 @@ template <> int ClientClassInit<DT_TEInspectionFX::ignored>(DT_TEInspectionFX::i
 int g_102eeb58 = ClientClassInit((DT_TEInspectionFX::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1003a480 size=0xa
+struct C1003a3b0 { void * sub_1003a3b0(); };
+struct C1003a3f0 { void sub_1003a3f0(); };
+struct G_102eeb70	// constructed by 0x1003a3b0, destroyed by 0x1003a3f0
+{
+	G_102eeb70() { ((C1003a3b0 *)this)->sub_1003a3b0(); }
+	~G_102eeb70() { ((C1003a3f0 *)this)->sub_1003a3f0(); }
+};
+G_102eeb70 g_102eeb70;
+// END FUNCTION
+
 // FUNCTION: 0x1003a4c0 size=0x5
 #include "ClientClassReg.h"
 #include "RecvTable.h"
