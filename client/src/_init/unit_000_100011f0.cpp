@@ -9619,6 +9619,14 @@ template <> int ClientClassInit<DT_FuncMonitor::ignored>(DT_FuncMonitor::ignored
 int g_104a2c4c = ClientClassInit((DT_FuncMonitor::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x100bbe50 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100bbea0();
+extern RecvTable g_104a2df4;
+ClientClassReg g_104a2dd4("CHudCounter", (void *)sub_100bbea0, 0, &g_104a2df4);
+// END FUNCTION
+
 // FUNCTION: 0x100bbee0 size=0xa
 #include "RecvTable.h"
 RecvTable g_104a2df4;
