@@ -6661,6 +6661,14 @@ public:
 CLinkEntity_100234a0 g_CLinkEntity_100234a0;
 // END FUNCTION
 
+// FUNCTION: 0x10023560 size=0x5
+#include "ClientClassReg.h"
+#include "RecvTable.h"
+void sub_100235b0();
+extern RecvTable g_102e3534;
+ClientClassReg g_102e59ec("CItemKNetcafeOfficeKey", (void *)sub_100235b0, 0, &g_102e3534);
+// END FUNCTION
+
 // FUNCTION: 0x10023610 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e3534;
