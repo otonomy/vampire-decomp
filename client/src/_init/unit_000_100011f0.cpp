@@ -4371,6 +4371,21 @@ template <> int ClientClassInit<DT_ItemGLillyDiary::ignored>(DT_ItemGLillyDiary:
 int g_102e143c = ClientClassInit((DT_ItemGLillyDiary::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10019210 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10019240();
+class CLinkEntity_10019220
+{
+public:
+	CLinkEntity_10019220()
+	{
+		sub_100cde00()->vfunc0("item_g_lilly_purse", "C_ItemGLillyPurse", 2424, (void *(*)(void))sub_10019240);
+	}
+};
+CLinkEntity_10019220 g_CLinkEntity_10019220;
+// END FUNCTION
+
 // FUNCTION: 0x10019390 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e7588;
