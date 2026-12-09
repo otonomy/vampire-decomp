@@ -5351,6 +5351,21 @@ template <> int ClientClassInit<DT_ItemGHattersScreenplay::ignored>(DT_ItemGHatt
 int g_102e4c90 = ClientClassInit((DT_ItemGHattersScreenplay::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x1001d810 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_1001d840();
+class CLinkEntity_1001d820
+{
+public:
+	CLinkEntity_1001d820()
+	{
+		sub_100cde00()->vfunc0("item_g_stake", "C_ItemGStake", 2424, (void *(*)(void))sub_1001d840);
+	}
+};
+CLinkEntity_1001d820 g_CLinkEntity_1001d820;
+// END FUNCTION
+
 // FUNCTION: 0x1001d990 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e7554;
