@@ -2411,6 +2411,21 @@ template <> int ClientClassInit<DT_ItemMMoneyClip::ignored>(DT_ItemMMoneyClip::i
 int g_102e03b4 = ClientClassInit((DT_ItemMMoneyClip::ignored *)0);
 // END FUNCTION
 
+// FUNCTION: 0x10010610 size=0x5
+#include "CClassMap.h"
+CClassMap *sub_100cde00();
+void sub_10010640();
+class CLinkEntity_10010620
+{
+public:
+	CLinkEntity_10010620()
+	{
+		sub_100cde00()->vfunc0("item_m_money_envelope", "C_ItemMMoneyEnvelope", 2424, (void *(*)(void))sub_10010640);
+	}
+};
+CLinkEntity_10010620 g_CLinkEntity_10010620;
+// END FUNCTION
+
 // FUNCTION: 0x10010790 size=0xa
 #include "RecvTable.h"
 RecvTable g_102e4f04;
