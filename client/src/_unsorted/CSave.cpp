@@ -16,3 +16,11 @@ void CSave::vfunc16(const void *pData, int nBytes)
 	sub_101299c0(pData, nBytes);
 }
 // END FUNCTION
+
+// FUNCTION: 0x101290e0 size=0x5
+#include "CSave.h"
+void CSave::vfunc15(int a, int b, int c)
+{
+	sub_10129830(a, b, c);
+}
+// END FUNCTION
