@@ -10114,6 +10114,17 @@ void * sub_100d8530(void);
 InterfaceReg g_104cf0cc(sub_100d8530, "ShadowModel_IMaterialProxy003");
 // END FUNCTION
 
+// FUNCTION: 0x100d91a0 size=0xa
+struct C100d91e0 { void * sub_100d91e0(); };
+struct C100d9210 { void sub_100d9210(); };
+struct G_104cf1c0	// constructed by 0x100d91e0, destroyed by 0x100d9210
+{
+	G_104cf1c0() { ((C100d91e0 *)this)->sub_100d91e0(); }
+	~G_104cf1c0() { ((C100d9210 *)this)->sub_100d9210(); }
+};
+G_104cf1c0 g_104cf1c0;
+// END FUNCTION
+
 // FUNCTION: 0x100dfd60 size=0xa
 #include "ConVar.h"
 ConVar g_104cf3e0("mat_fullbright", "0", 0);
