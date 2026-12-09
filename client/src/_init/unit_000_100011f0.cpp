@@ -11477,6 +11477,11 @@ ConVar g_105f9280("vdiscipline_use_new", "1", 8448);
 ConVar g_105f9348("vdiscipline_allow_renewables", "0", 8576);
 // END FUNCTION
 
+// FUNCTION: 0x10162270 size=0x5
+#include "VStdAllocator.h"
+VStdAllocator g_105f998c;
+// END FUNCTION
+
 // FUNCTION: 0x101622c0 size=0xa
 #include "ConVar.h"
 ConVar g_105f9990("default_fov", "75", 0);
