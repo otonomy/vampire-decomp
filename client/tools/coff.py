@@ -34,6 +34,7 @@ class Section:
     characteristics: int
     data: bytes
     relocations: list[Reloc] = field(default_factory=list)
+    reloc_ptr: int = 0  # the file offset of the first relocation record (after the count record, when it overflowed)
 
 
 @dataclass
@@ -92,7 +93,7 @@ class Coff:
             if chars & SCN_LNK_NRELOC_OVFL and nrelocs == 0xFFFF:
                 nrelocs, first = struct.unpack_from("<I", b, reloc_ptr)[0], 1
             relocs = [Reloc(*struct.unpack_from("<IIH", b, reloc_ptr + 10 * k)) for k in range(first, nrelocs)]
-            sections.append(Section(i + 1, name, chars, data, relocs))
+            sections.append(Section(i + 1, name, chars, data, relocs, reloc_ptr + 10 * first))
 
         symbols = []
         idx = 0
@@ -132,6 +133,16 @@ class Coff:
         self.symbols.append(Symbol(index, name, value, section, type_, storage_class))
         return index
 
+    def retarget(self, old: int, new: int) -> int:
+        """Every relocation that names symbol `old` names `new` instead; returns how many."""
+        n = 0
+        for section in self.sections:
+            for r in section.relocations:
+                if r.symbol_index == old:
+                    r.symbol_index = new
+                    n += 1
+        return n
+
     def symbol(self, index: int) -> Symbol:
         for s in self.symbols:
             if s.index == index:
@@ -151,6 +162,9 @@ class Coff:
                 encoded = section.name.encode("latin1")
                 field_ = encoded.ljust(8, b"\0") if len(encoded) <= 8 else f"/{self._string(section.name)}".encode()
                 out[o:o + 8] = field_.ljust(8, b"\0")
+        for section in self.sections:  # in place: a relocation's record keeps its size
+            for k, r in enumerate(section.relocations):
+                struct.pack_into("<IIH", out, section.reloc_ptr + 10 * k, r.offset, r.symbol_index, r.type)
         count = 0
         records = bytearray()
         for s in self.symbols:

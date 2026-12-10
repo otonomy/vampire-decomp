@@ -7,7 +7,7 @@
 - promote NAME: the object's static definition of NAME becomes external (a file static other blocks name);
 - extern NAME: the object's external definition of NAME becomes a reference to the one definition the link keeps (a
   copy of another object's function whose bytes differ from it, or a stand-in no object needs: link.exe would stop
-  with LNK2005); the copy's section keeps its bytes under a static `NAME$copy`, its COMDAT key, that nothing names;
+  with LNK2005); the copy keeps its bytes under a static `NAME$copy` (its COMDAT key) that nothing refers to;
 - inner NAME SECTION SECTION-NAME VALUE: a public symbol NAME inside the object (code addresses a game global that
   lies inside another object, at A + offset);
 - rename OBJ SECTION CURRENT-NAME NAME (bss_layout.txt): a `.bss` section takes a `.bss$<addr>` name, so the linker
@@ -44,15 +44,16 @@ def promote(c: Coff, names: set[str]) -> set[str]:
 
 
 def extern(c: Coff, names: set[str]) -> set[str]:
-    """Returns the names it found. A definition with auxiliary records (a function's /Zi record) is left alone:
-    an undefined symbol takes none."""
+    """Returns the names it found. The definition's record stays where it is, renamed `NAME$copy` and static (link.exe
+    reads a COMDAT's key from the record right after its section's); a new undefined external NAME at the end of the
+    table takes the object's relocations to it."""
     done = set()
     for s in list(c.symbols):
-        if s.name in names and s.storage_class == SYM_CLASS_EXTERNAL and s.is_defined and not s.aux:
-            section, value = s.section_number, s.value
-            s.section_number, s.value = 0, 0
-            c.add_symbol(f"{s.name}$copy", section, value, SYM_CLASS_STATIC, s.type)
-            done.add(s.name)
+        if s.name in names and s.storage_class == SYM_CLASS_EXTERNAL and s.is_defined:
+            reference = c.add_symbol(s.name, 0, 0, SYM_CLASS_EXTERNAL, s.type)
+            c.retarget(s.index, reference)
+            s.name, s.raw_name, s.storage_class = f"{s.name}$copy", b"", SYM_CLASS_STATIC
+            done.add(s.name[:-len("$copy")])
     return done
 
 
