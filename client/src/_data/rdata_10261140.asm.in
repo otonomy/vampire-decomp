@@ -33,8 +33,6 @@ EXTERN ??_R0?AVConCommandBase@@@8:BYTE
 EXTERN $$??_R0?AVGripPanel@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CFrame$2Ecpp2557712697@@@8:BYTE
 EXTERN ??_R0?AVIBaseClientDLL@@@8:BYTE
 EXTERN ??_R0?AVICenterPrint@@@8:BYTE
-EXTERN ??_R0?AVIClientLeafShadowEnum@@@8:BYTE
-EXTERN ??_R0?AVIClientShadowMgr@@@8:BYTE
 EXTERN ??_R0?AVIClientStats@@@8:BYTE
 EXTERN ??_R0?AVICollideable@@@8:BYTE
 EXTERN ??_R0?AVIEntityDataInstantiator@@@8:BYTE
@@ -51,7 +49,6 @@ EXTERN ??_R1A@?0A@A@ConCommandBase@@8:BYTE
 EXTERN ??_R1A@?0A@A@IClientMode@@8:BYTE
 EXTERN ??_R1A@?0A@A@IClientPanel@vgui2@@8:BYTE
 EXTERN ??_R1A@?0A@A@IGameMovement@@8:BYTE
-EXTERN ??_R1A@?0A@A@IGameSystem@@8:BYTE
 EXTERN ??_R1A@?0A@A@IInput@@8:BYTE
 EXTERN ??_R1A@?0A@A@IMaterialProxy@@8:BYTE
 EXTERN ??_R1A@?0A@A@IMoveHelper@@8:BYTE
@@ -61,6 +58,7 @@ EXTERN ??_R1A@?0A@A@ITraceFilter@@8:BYTE
 EXTERN ??_R1A@?0A@A@IViewRender@@8:BYTE
 EXTERN ??_R1A@?0A@A@Label@vgui2@@8:BYTE
 EXTERN ??_R1A@?0A@A@Panel@vgui2@@8:BYTE
+EXTERN ??_R3CClientShadowMgr@@8:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
 ; 0x10261140 +24: ??_R1A@?0A@A@ClientModeHLNormal@@8
 PUBLIC ??_R1A@?0A@A@ClientModeHLNormal@@8
@@ -318,83 +316,11 @@ PUBLIC ??_R4CHLClient@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHLClient@@@8
   DD OFFSET ??_R3CHLClient@@8
-  DB 8 DUP (0)
-; 0x102671d4 +12: ??_R2IClientShadowMgr@@8
-PUBLIC ??_R2IClientShadowMgr@@8
-??_R2IClientShadowMgr@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@IClientShadowMgr@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DB 000h,000h,000h,000h
-; 0x102671e0 +16: ??_R3IClientShadowMgr@@8
-PUBLIC ??_R3IClientShadowMgr@@8
-??_R3IClientShadowMgr@@8 LABEL BYTE
-ORIGBYTES 0x102671e0, 12
-  DD OFFSET ??_R2IClientShadowMgr@@8
-; 0x102671f0 +20: ??_R4IClientShadowMgr@@6B@
-PUBLIC ??_R4IClientShadowMgr@@6B@
-??_R4IClientShadowMgr@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVIClientShadowMgr@@@8
-  DD OFFSET ??_R3IClientShadowMgr@@8
-; 0x10267204 +24: ??_R1A@?0A@A@IClientLeafShadowEnum@@8
-PUBLIC ??_R1A@?0A@A@IClientLeafShadowEnum@@8
-??_R1A@?0A@A@IClientLeafShadowEnum@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIClientLeafShadowEnum@@@8
-ORIGBYTES 0x10267208, 20
-; 0x1026721c +8: ??_R2IClientLeafShadowEnum@@8
-PUBLIC ??_R2IClientLeafShadowEnum@@8
-??_R2IClientLeafShadowEnum@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@IClientLeafShadowEnum@@8
-  DB 000h,000h,000h,000h
-; 0x10267224 +16: ??_R3IClientLeafShadowEnum@@8
-PUBLIC ??_R3IClientLeafShadowEnum@@8
-??_R3IClientLeafShadowEnum@@8 LABEL BYTE
-ORIGBYTES 0x10267224, 12
-  DD OFFSET ??_R2IClientLeafShadowEnum@@8
-; 0x10267234 +20: ??_R4IClientLeafShadowEnum@@6B@
-PUBLIC ??_R4IClientLeafShadowEnum@@6B@
-??_R4IClientLeafShadowEnum@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVIClientLeafShadowEnum@@@8
-  DD OFFSET ??_R3IClientLeafShadowEnum@@8
+  DB 12 DUP (0)
 ; 0x10267248 +20: ??_R4CClientShadowMgr@@6B@
 PUBLIC ??_R4CClientShadowMgr@@6B@
 ??_R4CClientShadowMgr@@6B@ LABEL BYTE
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCClientShadowMgr@@@8
-  DD OFFSET ??_R3CClientShadowMgr@@8
-; 0x1026725c +24: ??_R13?0A@A@IClientLeafShadowEnum@@8
-PUBLIC ??_R13?0A@A@IClientLeafShadowEnum@@8
-??_R13?0A@A@IClientLeafShadowEnum@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIClientLeafShadowEnum@@@8
-ORIGBYTES 0x10267260, 20
-; 0x10267274 +24: ??_R1A@?0A@A@IClientShadowMgr@@8
-PUBLIC ??_R1A@?0A@A@IClientShadowMgr@@8
-??_R1A@?0A@A@IClientShadowMgr@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVIClientShadowMgr@@@8
-ORIGBYTES 0x10267278, 20
-; 0x1026728c +24: ??_R1A@?0A@A@CClientShadowMgr@@8
-PUBLIC ??_R1A@?0A@A@CClientShadowMgr@@8
-??_R1A@?0A@A@CClientShadowMgr@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVCClientShadowMgr@@@8
-ORIGBYTES 0x10267290, 20
-; 0x102672a4 +20: ??_R2CClientShadowMgr@@8
-PUBLIC ??_R2CClientShadowMgr@@8
-??_R2CClientShadowMgr@@8 LABEL BYTE
-  DD OFFSET ??_R1A@?0A@A@CClientShadowMgr@@8
-  DD OFFSET ??_R1A@?0A@A@IClientShadowMgr@@8
-  DD OFFSET ??_R1A@?0A@A@IGameSystem@@8
-  DD OFFSET ??_R13?0A@A@IClientLeafShadowEnum@@8
-  DB 000h,000h,000h,000h
-; 0x102672b8 +16: ??_R3CClientShadowMgr@@8
-PUBLIC ??_R3CClientShadowMgr@@8
-??_R3CClientShadowMgr@@8 LABEL BYTE
-ORIGBYTES 0x102672b8, 12
-  DD OFFSET ??_R2CClientShadowMgr@@8
-; 0x102672c8 +20: ??_R4CClientShadowMgr@@6BIClientLeafShadowEnum@@@
-PUBLIC ??_R4CClientShadowMgr@@6BIClientLeafShadowEnum@@@
-??_R4CClientShadowMgr@@6BIClientLeafShadowEnum@@@ LABEL BYTE
-ORIGBYTES 0x102672c8, 12
   DD OFFSET ??_R0?AVCClientShadowMgr@@@8
   DD OFFSET ??_R3CClientShadowMgr@@8
   DB 8 DUP (0)

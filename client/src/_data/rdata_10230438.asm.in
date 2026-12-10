@@ -1729,8 +1729,18 @@ PUBLIC ?g_10234c38@lifted@@3DA
   DD OFFSET __purecall
   DD OFFSET __purecall
 ORIGBYTES 0x10234c4c, 108
-; 0x102351cc +80 prefix 4: ?g_102351cc@lifted@@3DA
+  DB 4 DUP (0)
+; 0x10234d5c +4: $target_10234d5c
+PUBLIC $target_10234d5c
+$target_10234d5c LABEL BYTE
+ORIGBYTES 0x10234d5c, 4
+  DB 12 DUP (0)
+; 0x102351bc +16: $target_102351bc
+PUBLIC $target_102351bc
+$target_102351bc LABEL BYTE
+ORIGBYTES 0x102351bc, 12
   DD OFFSET ??_R4CHudSprite@@6B@
+; 0x102351cc +80: ?g_102351cc@lifted@@3DA
 PUBLIC ?g_102351cc@lifted@@3DA
 ?g_102351cc@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@CHudSprite@@UAEXXZ
