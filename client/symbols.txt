@@ -7350,6 +7350,7 @@
 0x1010f0a0 func   ?sub_1010f0a0@@YAHHHH@Z sub_1010f0a0
 0x1010f160 func   ?sub_1010f160@CUnknown1010f160@@QAEPAXXZ CUnknown1010f160::sub_1010f160
 0x1010f180 func   ?sub_1010f180@@YAXXZ sub_1010f180
+0x1010f180 func   ?vfunc11@CMoveHelperClient@@UAEXXZ CMoveHelperClient::vfunc11
 0x1010f190 func   ?vfunc12@CMoveHelperClient@@UAEXXZ CMoveHelperClient::vfunc12
 0x1010f1a0 func   ??_GCMoveHelperClient@@UAEPAXI@Z ??_GCMoveHelperClient@@UAEPAXI@Z
 0x1010f1c0 func   ??1CMoveHelperClient@@UAE@XZ CMoveHelperClient::~CMoveHelperClient
