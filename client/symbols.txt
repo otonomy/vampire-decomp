@@ -3455,6 +3455,7 @@
 0x1005f6e0 func   ??_GCPhysicsHand@@UAEPAXI@Z ??_GCPhysicsHand@@UAEPAXI@Z
 0x1005f700 func   ??1CPhysicsHand@@UAE@XZ CPhysicsHand::~CPhysicsHand
 0x1005f750 func   ?sub_1005f750@CPhysicsHand@@QAEXXZ CPhysicsHand::sub_1005f750
+0x1005f7c0 func   ?ShouldDraw@CPhysicsHand@@UAE_NXZ CPhysicsHand::ShouldDraw
 0x1005f7c0 func   ?vfunc107@CPhysicsHand@@UAE_NXZ CPhysicsHand::vfunc107
 0x1005f7f0 func   ?sub_1005f7f0@@YAXXZ sub_1005f7f0
 0x1005f800 func   ?sub_1005f800@CUnknown1005f800@@QAEHXZ CUnknown1005f800::sub_1005f800
