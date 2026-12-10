@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 749af8b39e0f; do not edit by hand
+# written by pcdecomp standalone from vtmb-client 749af8b39e0f; do not edit by hand
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:2 patched after the link: the build's ?sub_1009d400@@YAHXZ is not the game's ?sub_100011e0@@YAHXZ
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:5 patched after the link: the build's ?OnDataChanged@C_BaseEntity@@UAEXH@Z is not the game's ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 slot ??_7C_BaseCineCamera@@6BIClientRenderable@@@:3 patched after the link: the build's ?ShouldDraw@C_BaseEntity@@UAE_NXZ is not the game's ?sub_100018f0@@YADXZ

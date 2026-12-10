@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 749af8b39e0f; do not edit by hand
+# written by pcdecomp standalone from vtmb-client 749af8b39e0f; do not edit by hand
 [target]
 name = "client.dll"
 sha1 = "39a2d2556f08090542f2d186320b9012a83ffb6b"
