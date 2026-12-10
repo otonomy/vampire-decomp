@@ -117422,7 +117422,7 @@ class CUnknown101f0b50
 public:
 	void *sub_1014de80(int n);
 	CUnknown101f0b50(int n) { sub_1014de80(n); }
-	~CUnknown101f0b50() {}
+	~CUnknown101f0b50();	// out of line (0x101451d0): the static's destroy jumps to it
 	int m_f00;
 	int m_f04;
 	int m_f08;
