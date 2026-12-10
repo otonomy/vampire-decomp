@@ -5,10 +5,63 @@
 #include "QAngle.h"
 #include "Vector.h"
 #include "CViewSetup.h"
+#ifdef PCD_INITIALIZERS
+#include "CMaterialReference.h"
+#include "utlvector.h"
+#endif
+#ifdef PCD_INITIALIZERS
+struct CViewRenderEntity_t { void *m_pEntity; };
+#endif
 
 class CViewRender : public IViewRender
 {
 public:
+#ifdef PCD_INITIALIZERS	// the initializer unit: the global 0x105fbf38, built by the constructor 0x10198a90 and destroyed by
+				// the destructor (vtable back, then the members, last first: the entity list, the material references)
+	CViewRender();
+	~CViewRender() {}
+	char m_pad004[0x384];
+	CMaterialReference m_ref388;
+	CMaterialReference m_ref38c;
+	CMaterialReference m_refs390[8];
+	CMaterialReference m_ref3b0;
+	CMaterialReference m_ref3b4;
+	CMaterialReference m_ref3b8;
+	CMaterialReference m_ref3bc;
+	CMaterialReference m_ref3c0;
+	CMaterialReference m_ref3c4;
+	CMaterialReference m_ref3c8;
+	CMaterialReference m_ref3cc;
+	CMaterialReference m_ref3d0;
+	CMaterialReference m_ref3d4;
+	CMaterialReference m_ref3d8;
+	CMaterialReference m_ref3dc;
+	CMaterialReference m_ref3e0;
+	CMaterialReference m_ref3e4;
+	CMaterialReference m_ref3e8;
+	CMaterialReference m_ref3ec;
+	CMaterialReference m_ref3f0;
+	CMaterialReference m_ref3f4;
+	CMaterialReference m_ref3f8;
+	CMaterialReference m_ref3fc;
+	CMaterialReference m_ref400;
+	CMaterialReference m_ref404;
+	CMaterialReference m_ref408;
+	CMaterialReference m_ref40c;
+	CMaterialReference m_ref410;
+	int m_unk414[4];
+	CMaterialReference m_ref424;
+	CMaterialReference m_ref428;
+	CMaterialReference m_ref42c;
+	CMaterialReference m_ref430;
+	CMaterialReference m_ref434;
+	CMaterialReference m_ref438;
+	CMaterialReference m_ref43c;
+	CMaterialReference m_ref440;
+	CMaterialReference m_ref444;
+	int m_unk448[7];
+	CUtlVector<CViewRenderEntity_t> m_ObfuscatedEntities;	// 0x464: the entities sub_1019a560 draws
+#endif
     void sub_1019ac50(bool, int, int);
     void sub_1019a7d0(CViewSetup &view, float waterZ, int flags);
     bool sub_1019ef20(int arg);

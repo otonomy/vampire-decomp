@@ -11,7 +11,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc2();
     virtual void vfunc5(float fTime);
     virtual void vfunc7();
-    virtual bool vfunc9();
+    virtual bool ShouldDraw();
     float sub_1010e600(float fadein, float fadeout, float hold, float localTime);
     int sub_1010e6a0(float f, int width, int totalWidth);
     int sub_1010e740(float f, int totalHeight);

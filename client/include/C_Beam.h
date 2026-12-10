@@ -36,7 +36,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the slots C_Beam adds to its base's vtable: 120-121, vfuncK at slot K
 	virtual void vfunc120(const char *szModelName);
 	virtual int vfunc121();
-	int m_unk0014[(0x41c - 0x14) / 4];
+	int m_unk0410[(0x41c - 0x410) / 4];
 	int m_nNumBeamEnts;	// 0x41c
 	int m_unk0420;
 	int m_nBeamType;	// 0x424: the type in the low 4 bits

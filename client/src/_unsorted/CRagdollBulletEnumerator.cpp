@@ -9,8 +9,9 @@
 #include "IPhysicsObject.h"
 
 // TARGET: CRagdollBulletEnumerator::vfunc0
-int CRagdollBulletEnumerator::vfunc0(CBaseEntity *pEnt)
+int CRagdollBulletEnumerator::vfunc0(IHandleEntity *pHandleEntity)
 {
+    CBaseEntity *pEnt = (CBaseEntity *)pHandleEntity;
     if (pEnt)
     {
         IPhysicsObject *pPhysics = (IPhysicsObject *)((C_BaseAnimating *)pEnt)->vfunc133();

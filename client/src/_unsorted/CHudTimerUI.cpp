@@ -88,7 +88,7 @@ void CHudTimerUI::vfunc98()
 	else
 		m_unk188 = sub_100cd9e0(m_unk188, 0.0f, engine->vfunc41(1), 105.0f);
 
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 
 	if (TIMER_TARGET.Get())
@@ -125,7 +125,7 @@ struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(in
 extern IUnkG286860 *g_10286860;
 bool sub_10163bf0();
 // TARGET: ?vfunc107@CHudTimerUI@@UAE_NXZ
-bool CHudTimerUI::vfunc107()
+bool CHudTimerUI::ShouldDraw()
 {
 	if (*(float *)&m_unk188 < 1.0 && !m_unk18c)
 		return false;

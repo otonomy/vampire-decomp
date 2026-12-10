@@ -13,14 +13,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc77();
 	virtual void ClientThink();	// IClientThinkable slot 0 (this = the thinkable at +0x10)
 	union {
-    char m_pad0014[0x438 - 0x14];
+    char m_pad0410[0x438 - 0x410];
 	struct {
-		int m_unk14[(0x44 - 0x14) / 4];
-		int m_index;	// 0x44 (C_BaseEntity::index)
-		int m_unk48;
-		int m_unk4c;
-		unsigned char m_clrRender[4];	// 0x50 (C_BaseEntity::m_clrRender: r, g, b, a)
-		int m_unk54[(0x410 - 0x54) / 4];
 		unsigned char m_Flags;	// 0x410
 		unsigned char m_LightStyle;	// 0x411
 		short m_unk412;

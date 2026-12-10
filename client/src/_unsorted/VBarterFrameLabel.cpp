@@ -23,6 +23,15 @@ VBarterFrameLabel::~VBarterFrameLabel()
 }
 // END FUNCTION
 
+// FUNCTION: 0x1016b0a0 size=0x5
+#include "VBarterFrameLabel.h"
+#include "vgui2__Label.h"
+int VBarterFrameLabel::vfunc74(int a)
+{
+	return Label::vfunc74(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016b0b0 size=0x62
 #include "VBarterFrameLabel.h"
 

@@ -20,7 +20,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CHudDialog's own function
 	virtual void vfunc97();
 	virtual void vfunc98();
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();
 	virtual void vfunc112();
 	// the slots CHudDialog adds to its base's vtable: 114-116, vfuncK at slot K
 	virtual int vfunc114(int, int, int);

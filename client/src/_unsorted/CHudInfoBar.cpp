@@ -126,7 +126,7 @@ struct IUnkG286860
 extern int sub_1004dc30();
 extern IUnkG286860 *g_10286860;
 
-bool CHudInfoBar::vfunc107()
+bool CHudInfoBar::ShouldDraw()
 {
 	InfoBarView *v = (InfoBarView *)this;
 	if (!v->m_n1b8)
@@ -150,7 +150,7 @@ struct InfoBarRect { int a, b, c, d; };
 
 void CHudInfoBar::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	m_unk19c = sub_100cd9e0(m_unk19c, m_unk1a0, engine->vfunc41(1), 420.0f);
 	sub_10056700();

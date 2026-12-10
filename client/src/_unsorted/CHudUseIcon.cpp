@@ -61,7 +61,7 @@ CHudUseIcon::~CHudUseIcon()
 #include "CHudUseIcon.h"
 bool sub_1018c770();
 bool sub_10170bf0();
-bool CHudUseIcon::vfunc107()
+bool CHudUseIcon::ShouldDraw()
 {
 	if (!m_b1ac)
 		return false;
@@ -98,7 +98,7 @@ void CHudUseIcon::vfunc98()
 	m_f1a8 = engine->Time(0);
 	g_103eeddc = false;
 
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 
 	float flAlpha;

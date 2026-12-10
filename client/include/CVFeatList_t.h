@@ -13,6 +13,53 @@ struct VFeatEntry_t
 
 class C_BaseVCombatCharacter;
 
+#ifdef PCD_INITIALIZERS	// the initializer unit: the global 0x105e8120, built and destroyed by the implicit constructor and
+				// destructor: the followers vector (+0x2a8), then the base's owned feat records
+#include "utlvector.h"
+#include "CFeatList.h"
+#include "CUnknown1014ada0.h"	// the feat record (RTTI: CVFeat); its destructor 0x1014add0
+template <class T>
+class VSupportList_t	// VtMB's owning pointer list
+{
+public:
+	VSupportList_t() : m_nGrowSize(1), m_nNextId(0), m_nAllocated(0), m_nUsed(0), m_ppData(0) {}
+	~VSupportList_t()
+	{
+		if (m_ppData)
+		{
+			for (int i = 0; i < m_nUsed; i++)
+			{
+				delete m_ppData[i];
+				m_ppData[i] = 0;
+			}
+			delete m_ppData;
+			m_ppData = 0;
+		}
+		m_nNextId = 0;
+		m_nUsed = 0;
+		m_nAllocated = 0;
+	}
+	int m_nGrowSize;	// +0x00
+	int m_nNextId;	// +0x04
+	int m_unk08;
+	int m_unk0c;
+	int m_nAllocated;	// +0x10
+	int m_nUsed;	// +0x14
+	T **m_ppData;	// +0x18
+};
+class CVFeatList_t : public VSupportList_t<CVFeat>
+{
+public:
+	virtual float vfunc0(int i);
+	virtual float vfunc1(int i);
+	virtual int vfunc2();
+	virtual float vfunc3(int i);
+	virtual float vfunc4(int i);
+	virtual float vfunc5(int i);
+	char m_pad20[0x288];
+	CUtlVector<CFeatFollower> m_Followers;	// 0x2a8
+};
+#else
 class CVFeatList_t
 {
 public:
@@ -28,3 +75,4 @@ public:
 	virtual float vfunc4(int i);
 	virtual float vfunc5(int i);
 };
+#endif

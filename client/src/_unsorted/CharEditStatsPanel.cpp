@@ -301,6 +301,17 @@ int CharEditStatsPanel::vfunc21(int bShow)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10182430 size=0x5
+#include "CharEditStatsPanel.h"
+namespace lifted {
+int sub_101a9f00();
+}
+void CharEditStatsPanel::vfunc98()
+{
+    lifted::sub_101a9f00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10182440 size=0x1
 #include "CharEditStatsPanel.h"
 void CharEditStatsPanel::Think()

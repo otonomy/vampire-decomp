@@ -133,7 +133,7 @@ void CSignUI::vfunc98()
 		return;
 	}
 	*(float *)&m_unk178 = sub_100cd9e0(*(float *)&m_unk178, *(float *)&m_unk17c, engine->vfunc41(1), ((CView *)this)->sub_10060d60());
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	float alpha = *(float *)&m_unk178 * (1.0f / 255.0f);
 	vfunc109(alpha);
@@ -271,6 +271,17 @@ void CSignUI::vfunc5_hud(bool on)
 		g_103eee44 = 0;
 		m_unk17c = 0;
 	}
+}
+// END FUNCTION
+
+// FUNCTION: 0x10061290 size=0x5
+#include "CSignUI.h"
+namespace lifted {
+bool sub_10163bf0();
+}
+bool CSignUI::ShouldDraw()
+{
+    return lifted::sub_10163bf0();
 }
 // END FUNCTION
 

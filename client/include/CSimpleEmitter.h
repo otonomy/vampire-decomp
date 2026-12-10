@@ -27,8 +27,10 @@ class CSimpleEmitter : public CParticleEffect
 public:
 	CSimpleEmitter(const char *name);
 	virtual ~CSimpleEmitter();
-	float vfunc8(struct SimpleParticle8 *p, int unused);
-	float vfunc9(struct XSP *p, int unused);
+	// slots 8-12: Source's UpdateAlpha, UpdateScale, UpdateRoll, UpdateVelocity, UpdateColor
+	virtual float vfunc8(struct SimpleParticle8 *p, int unused);
+	virtual float vfunc9(struct XSP *p, int unused);
 	virtual float vfunc10(SimpleParticleAux_t *p, float dt);
-	Vector vfunc12(const SimpleParticleC_t *p, float unused);
+	virtual void vfunc11(struct ParticleV *pParticle, float timeDelta);	// 0x101182b0 (written as the free __stdcall sub_101182b0: this is not used)
+	virtual Vector vfunc12(const SimpleParticleC_t *p, float unused);
 };

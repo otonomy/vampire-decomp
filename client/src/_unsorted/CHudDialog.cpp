@@ -161,7 +161,7 @@ struct CHudDialogView
 
 extern int g_103ee0f4;
 
-bool CHudDialog::vfunc107()
+bool CHudDialog::ShouldDraw()
 {
 	CHudDialogView *v = (CHudDialogView *)this;
 
@@ -203,7 +203,7 @@ void CHudDialog::vfunc98()
 		return;
 	g_10285ad4 = engine->vfunc44();
 	sub_10053200();
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	if (m_flAlpha != 0.0f || m_flAlpha1a8 != 0.0f || m_flAlpha1ac != 0.0f)
 	{

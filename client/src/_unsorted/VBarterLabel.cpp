@@ -11,6 +11,15 @@ VBarterLabel *pcd_emit_1016b180(const VBarterLabel &other) { return new VBarterL
 // TARGET: ??_GVBarterLabel@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x1016b1b0 size=0x5
+#include "VBarterLabel.h"
+#include "vgui2__Label.h"
+int VBarterLabel::vfunc74(int a)
+{
+	return Label::vfunc74(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016b1c0 size=0xdd
 #include "VBarterLabel.h"
 #include "CHud.h"

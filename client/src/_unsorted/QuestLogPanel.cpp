@@ -178,6 +178,17 @@ int QuestLogPanel::vfunc21(int bVisible)
 }
 // END FUNCTION
 
+// FUNCTION: 0x10189a00 size=0x5
+#include "QuestLogPanel.h"
+namespace lifted {
+int sub_101a9f00();
+}
+void QuestLogPanel::vfunc98()
+{
+    lifted::sub_101a9f00();
+}
+// END FUNCTION
+
 // FUNCTION: 0x10189a10 size=0xe
 #include "QuestLogPanel.h"
 namespace lifted {

@@ -11,5 +11,8 @@ public:
 	virtual void vfunc3_hud() {}
 	virtual void vfunc4_hud() {}
 	virtual void vfunc5_hud(bool) {}
+	virtual char vfunc6_hud() { return 0; }	// slots 6-8: each element's slot 6, CManagedHudElement's 0x1005f150 / 0x1005f160
+	virtual int vfunc7_hud(int) { return 0; }
+	virtual int vfunc8_hud() { return 0; }
 	void * vfunc0(char);	// as in IParticleEffect (transplant)
 };

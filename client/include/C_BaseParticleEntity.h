@@ -6,10 +6,10 @@
 
 #include "CParticleEffectBinding.h"
 // C_BaseEntity's members (not declared in C_BaseEntity.h yet): the entity is 0x410 bytes
-struct C_BaseEntityPadPE : public C_BaseEntity { char m_padEnt[0x410 - 0x14]; };
+typedef C_BaseEntity C_BaseEntityPadPE;	// the pad class sources were written against (C_BaseEntity is 0x410)
 // the CParticleEffectBinding m_ParticleEffect at +0x414 (abstract in the header, so held as its bytes)
 struct CPEBindingMember { char m_bytes[0x54]; ~CPEBindingMember() { ((CParticleEffectBinding *)this)->~CParticleEffectBinding(); } };
-class C_BaseParticleEntity : public C_BaseEntityPadPE, public IParticleEffect
+class C_BaseParticleEntity : public C_BaseEntity, public IParticleEffect
 {
 public:
 	C_BaseParticleEntity();

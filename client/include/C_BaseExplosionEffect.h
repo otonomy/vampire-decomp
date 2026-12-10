@@ -17,4 +17,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     Vector m_vecDirection;	// 0x10
     float m_flForce;	// 0x1c (SDK name)
     int m_fFlags;	// 0x20
+#ifdef PCD_INITIALIZERS	// the initializer unit: the singleton m_instance (0x104cf75c, a static member: guarded destroy) is built
+				// by the implicit constructor and destroyed by this one (it puts the vtable back)
+	~C_BaseExplosionEffect() {}
+#endif
 };

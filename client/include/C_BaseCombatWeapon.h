@@ -35,7 +35,7 @@ public:
 	void sub_1009c250();
 	void sub_100a06f0(int modelIndex);
 	virtual ~C_BaseCombatWeapon();
-	char m_pad0014[0x7dc - 0x14];
+	char m_pad0790[0x7dc - 0x790];
 	CVDmg_t m_dmg[3];	// 0x7dc
 	char m_pad08a8[0x8f8 - 0x8a8];
 	CBaseHandle m_h8f8;	// 0x8f8

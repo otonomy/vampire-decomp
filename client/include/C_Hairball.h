@@ -31,7 +31,6 @@ public:
 	class CHairballDelegate : public CSimplePhysics::IHelper { public: virtual void vfunc0(int, int, Vector *); virtual void vfunc1(void *, int); };
 	C_Hairball();
 	void sub_1002ca30();
-	char m_pad14[0x410 - 0x14];
 	float m_flRadius;	// 0x410
 	int m_nCount;	// 0x414
 	int m_unk418;

@@ -24,6 +24,6 @@ public:
 	virtual void vfunc2();
 	virtual ~VMapScreenUI();
 	virtual void Think();	// slot 6 of CHudElement and slot 3 of vgui2::Panel: one function
-	virtual bool vfunc9();
+	virtual bool ShouldDraw();
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
 };

@@ -8,6 +8,10 @@
 class CInput : public IInput
 {
 public:
+#ifdef PCD_INITIALIZERS	// the constructor and destructor CHLInput's implicit ones call (0x10101d60, 0x10101d90)
+    CInput();
+    ~CInput();
+#endif
     void sub_10106880(int);
     void sub_10106560(float *, float *, int, int);
     void sub_10106860(int *, int *);

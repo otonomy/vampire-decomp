@@ -61,4 +61,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 
 	void sub_100cbf60(const char *pMaterialName);	// PrecacheMaterial
 	CUtlVector<IMaterial *> m_CachedMaterials;	// +4
+#ifdef PCD_INITIALIZERS	// the initializer unit: the global's constructor is out of line (0x100cb570); the destroy is
+				// the implicit destructor (the vector's, inline)
+	CHLClient();
+#endif
 };

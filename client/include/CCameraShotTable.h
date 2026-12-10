@@ -16,6 +16,18 @@ struct CCameraShot_t	// one shot record (0x104 bytes; the dword at +0x20 is the 
 	char m_data[0x104];
 };
 
+#ifdef PCD_INITIALIZERS	// the initializer unit: the records are a CUtlVector (the global's destroy is the implicit
+				// destructor: CUtlVector's, inline); the constructor is out of line (0x100291c0)
+#include "utlvector.h"
+class CCameraShotTable
+{
+public:
+	CCameraShotTable();
+	CUtlVector<CCameraShot_t> m_Shots;	// 0x00
+	CCameraShot_t m_default;	// 0x14
+	char m_bLoaded;	// 0x118
+};
+#else
 class CCameraShotTable
 {
 public:
@@ -33,3 +45,4 @@ public:
 	void sub_10028d20(CUnknown10248a50 *pShot);	// stub 0x10007379: parses one shot description
 	void sub_10028a10(CKeyValuesX *pKey, void *pOut);	// stub 0x10003120: parses one attach position
 };
+#endif

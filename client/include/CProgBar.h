@@ -16,7 +16,7 @@ public:
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CProgBar's own function
 	virtual void vfunc98();
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();
 	virtual void vfunc112();
 	int m_unk174;
 	union { int m_n178; float m_fl178; };	// 0x178: alpha 0..255

@@ -1,0 +1,27 @@
+LIBRARY vstdlib.dll
+EXPORTS
+	Q_strncpy
+	Q_trimspace
+	Q_snprintf
+	Q_strnicmp
+	Q_StripExtension
+	CommandLine
+	RandomFloat
+	RandomInt
+	Q_vsnprintf
+	?Q_stristr@@YAPBDPBD0@Z
+	Q_strcat
+	Q_strcasecmp
+	Q_stristr
+	Q_strncmp
+	??0CGaussianRandomStream@@QAE@PAVIUniformRandomStream@@@Z
+	?AttachToStream@CGaussianRandomStream@@QAEXPAVIUniformRandomStream@@@Z
+	RandomSeed
+	Q_isprint
+	Q_FixSlashes
+	keycache_Add
+	??0CUniformRandomStream@@QAE@XZ
+	Q_strncasecmp
+	Q_strnlwr
+	?RandomFloat@CGaussianRandomStream@@QAEMMM@Z
+	keycache_Lookup

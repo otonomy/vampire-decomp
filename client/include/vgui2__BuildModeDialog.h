@@ -23,7 +23,7 @@ public:
 	virtual ~BuildModeDialog();
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with BuildModeDialog's own function
-	virtual void vfunc78(const char *command);
+	virtual void vfunc78(int nCommand);	// Panel slot 78 (OnCommand) as Panel declares it
 	virtual void vfunc92(int);
 	virtual int vfunc102();
 	// the slots BuildModeDialog adds to its base's vtable: 145-148, vfuncK at slot K

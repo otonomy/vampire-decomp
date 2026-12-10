@@ -16,7 +16,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc15();
 	virtual int vfunc16();
 	virtual void vfunc37();
-	char m_pad0014[0x410 - 0x14];
 	float m_flSize;
 	CSmartPtr<CParticleEffect> m_Effect;
 	float m_flA;

@@ -14,7 +14,7 @@ public:
 	virtual void vfunc0(int pEnt, int handle);	// OnAddEntity
 	virtual void vfunc1(int pEnt, int handle);	// OnRemoveEntity
 	~CClientEntityList();
-	void *vfunc2(char);
+	virtual void *vfunc2(char);	// slot 2: the deleting destructor
 	class C_BaseEntity *sub_100d0dc0(CBaseHandle h);	// GetBaseEntityFromHandle
 
 	// the SDK's CBaseEntityList::FirstHandle / NextHandle (inline): the live list's handles in order

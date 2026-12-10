@@ -28,7 +28,7 @@ public:
 	int sub_1004ecb0(int id);
 	void sub_1004ed00(int id);
 	void sub_1004ed80(int id, int a, int b);
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();
 	virtual void vfunc114(int id, int val);
 	void sub_1004fa40();
 	void sub_1004ff90(const char *pszText, int index, int level);	// draws the slot's title text

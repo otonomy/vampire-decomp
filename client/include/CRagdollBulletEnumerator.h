@@ -2,6 +2,7 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "IPartitionEnumerator.h"
+class IHandleEntity;
 #include "Ray_t.h"
 class CBaseEntity;
 
@@ -28,7 +29,7 @@ public:
 
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CRagdollBulletEnumerator adds to its base's vtable: 0-0, vfuncK at slot K
-    virtual int vfunc0(CBaseEntity *pEnt);
+    virtual int vfunc0(IHandleEntity *pHandleEntity);
 
 	Ray_t m_rayShot;
 	float m_flForce;

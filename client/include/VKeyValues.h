@@ -4,6 +4,9 @@
 #pragma once
 
 #include "IKeyValues.h"	// the virtual base (IKeyValues : virtual IKeyCacheable)
+#include "Pool.h"
+
+extern Pool g_105eb308;	// the pool VKeyValues are allocated from and freed into
 
 struct VKeyValuesCacheable	// the IKeyCacheable part: slot 2 is the scalar deleting destructor
 {
@@ -54,7 +57,7 @@ public:
 	virtual void kv14(); virtual void kv15(); virtual void kv16(); virtual void kv17(); virtual void kv18();
 	virtual void kv19(); virtual void kv20();
 	VKeyValues *sub_101544e0(const char *pszName);
-	static void operator delete(void *p);	// frees into the pool g_105eb308 (sub_1010e440), see ??_GVKeyValues 0x10154780
+	static void operator delete(void *p) { g_105eb308.sub_1010e440(p); }	// inline in every deleting destructor (??_GVKeyValues 0x10154780)
 	void sub_10154480();	// clears the sub keys, the string and the name
 	bool sub_10153c50(const char *resourceName, void *pFileSystem);	// KeyValues::LoadFromFile (0x10153c50)
 

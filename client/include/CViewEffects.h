@@ -2,17 +2,25 @@
 // declared: its bases, the game's vtable slots it adds or fills (vtable-slot layer, 2026-11-22) (its vtable has no deleting destructor: no virtual destructor)
 #pragma once
 #include "IViewEffects.h"
+#ifdef PCD_INITIALIZERS
+#include "utlvector.h"
+#endif
 #include "Vector.h"
 #include "QAngle.h"
 
 class CViewEffects : public IViewEffects
 {
 public:
+#ifdef PCD_INITIALIZERS	// the initializer unit: +4 is a CUtlVector (the global's implicit constructor and destructor
+				// run its own, inline)
+    CUtlVector<int> m_ShakeList;
+#else
     int m_unk04;
     int m_unk08;
     int m_unk0c;
     int m_unk10;
     int m_unk14;
+#endif
     // the screen shake (CalcShake: type 0 random offsets, 1 roll only, other: moved to the wave block at +0x50)
     struct screenshake_t
     {

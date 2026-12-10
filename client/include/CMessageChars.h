@@ -16,4 +16,9 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual int vfunc6();
     virtual void vfunc7(int a1, int a2, int a3, const char *fmt, ...);
     virtual void vfunc8();
+#ifdef PCD_INITIALIZERS	// the initializer unit: the global's inline constructor zeroes the two pointers after the vtable
+	CMessageChars() { m_p08 = 0; m_p04 = 0; }
+	void *m_p04;	// 0x04
+	void *m_p08;	// 0x08: the font convar the draw functions read
+#endif
 };

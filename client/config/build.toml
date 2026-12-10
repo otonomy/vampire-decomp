@@ -1,0 +1,46 @@
+# written by pcdecomp standalone from vtmb-client 749af8b39e0f; do not edit by hand
+[target]
+name = "client.dll"
+sha1 = "39a2d2556f08090542f2d186320b9012a83ffb6b"
+base = 268435456
+
+[compiler]
+prelude = "client.h"
+flags = ["/O2", "/GR"]
+ranges = [{ start = 269570672, end = 269571584, cl = "12.00.8804", flags = ["/Od", "/GR"] }, { start = 270315696, end = 270339392, cl = "12.00.8168", flags = ["/O2", "/GR"] }]
+
+[link]
+options = ["/DLL", "/INCREMENTAL:NO", "/OPT:NOREF", "/OPT:NOICF", "/NODEFAULTLIB", "/BASE:0x10000000"]
+libs = ["LIBC.LIB", "KERNEL32.LIB", "USER32.LIB", "s3tc.lib"]
+
+[imports]
+dlls = ["WINMM.dll", "tier0.dll", "vstdlib.dll"]
+
+[verify]
+xc_a = 270983168
+xc_z = 270991440
+
+[identical]
+pe_header = 248
+timestamp = 1102032739
+characteristics = 8462
+linker = [6, 0]
+entry = "__DllMainCRTStartup@12"
+os_version = [4, 0]
+image_version = [0, 0]
+subsystem_version = [4, 0]
+subsystem = 2
+dll_characteristics = 0
+stack = [1048576, 4096]
+heap = [1048576, 4096]
+section_align = 4096
+file_align = 4096
+rich = [[12, 7291, 6], [11, 8047, 12], [14, 7299, 34], [10, 8047, 110], [10, 8447, 2], [1, 0, 119], [19, 8034, 7], [49, 9044, 384], [4, 8447, 5]]
+export_directory = 270979488
+export_timestamp = 1102032738
+export_name = "client.dll"
+debug_directory = 270414320
+debug_timestamp = 1102032739
+pdb = "E:\\Vampire\\main\\cl_dll\\cl_dll___Win32_Release\\client.pdb"
+pdb_signature = 1101258421
+pdb_age = 5

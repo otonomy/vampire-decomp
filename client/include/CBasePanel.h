@@ -61,7 +61,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc90(int);
 	virtual void vfunc97();
 	// the slots CBasePanel adds to its base's vtable: 107-111, vfuncK at slot K
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();	// slot 107; CHudElement's slot 9 has the same name
 	virtual void vfunc108(const char *name, char b);
 	virtual void vfunc109(float);
 	virtual void vfunc110();

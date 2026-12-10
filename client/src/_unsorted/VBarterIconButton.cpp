@@ -11,6 +11,15 @@ VBarterIconButton *pcd_emit_1016ae60(const VBarterIconButton &other) { return ne
 // TARGET: ??_GVBarterIconButton@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x1016ae90 size=0x5
+#include "VBarterIconButton.h"
+#include "vgui2__Label.h"
+int VBarterIconButton::vfunc74(int a)
+{
+	return Label::vfunc74(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x1016aea0 size=0x10b
 #include "VBarterIconButton.h"
 #include "CVStatInfo_t.h"

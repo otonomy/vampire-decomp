@@ -73,6 +73,17 @@ char ConVar::vfunc1()
 }
 // END FUNCTION
 
+// FUNCTION: 0x100df720 size=0x5
+#include "ConVar.h"
+namespace lifted {
+int sub_100df2a0();
+}
+void ConVar::vfunc3()
+{
+    lifted::sub_100df2a0();
+}
+// END FUNCTION
+
 // FUNCTION: 0x100df730 size=0x6e
 #include "ConVar.h"
 extern "C" double atof(const char *);

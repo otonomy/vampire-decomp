@@ -36,12 +36,8 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual int vfunc51();
 	virtual void vfunc144();
 	virtual void *vfunc145();
-	char m_pad0014[0xa8 - 0x14];
-	int m_unka8;
-	char m_pad00ac[0x650 - 0xac];
-	float m_fl650;
-	float m_fl654;
-	char m_pad0658[0x7bc - 0x658];
+#define m_unka8 (*(int *)&m_vecVelocityA8)	// C_BaseEntity's +0xa8 read as an int
+	char m_pad0790[0x7bc - 0x790];
 	void *m_pMem; int m_allocCount; int m_growSize; int m_size; void *m_pElements;
 	void sub_100ab890(void *p);
 	// constructs the members at 0x7bc..0x7cc before the vptr store (stand-in for their own constructor)

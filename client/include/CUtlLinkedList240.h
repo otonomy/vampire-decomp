@@ -23,6 +23,16 @@ public:
 	unsigned short m_TotalElements;	// 0x14
 	unsigned short m_pad16;
 	CUtlLinkedList240Node *m_pElements;	// 0x18 (debug pointer)
+#ifdef PCD_INITIALIZERS	// the initializer unit: CClientShadowMgr's m_Shadows is built inline (the SDK's constructor:
+				// the memory's, ConstructList, ResetDbgInfo)
+	CUtlLinkedList240()
+	{
+		m_pMemory = 0; m_allocationCount = 0; m_growSize = 0;
+		m_Head = InvalidIndex(); m_Tail = InvalidIndex(); m_FirstFree = InvalidIndex();
+		m_TotalElements = 0; m_ElementCount = 0;
+		m_pElements = 0;
+	}
+#endif
 
 	static unsigned short InvalidIndex() { return (unsigned short)~0; }
 	CUtlLinkedList240Node &InternalElement(unsigned short i) { return m_pMemory[i]; }

@@ -12,6 +12,6 @@ public:
 	C_BaseTerminal *m_pTerminal;
 	// vtable-slot layer (2026-11-22), from the game's vtables
     // the slots CTextConsoleRegenerator adds to its base's vtable: 0-1, vfuncK at slot K
-    virtual void vfunc0();
+    virtual void vfunc0(int, int, int);
     virtual void vfunc1();
 };

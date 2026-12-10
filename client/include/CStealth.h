@@ -15,7 +15,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CStealth's own function
 	virtual void vfunc97();
 	virtual void vfunc98();
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();
 	void sub_10062610();
 	void sub_10063210();
 	void sub_101a9890(int, int);

@@ -51,10 +51,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc121();
 	virtual void vfunc122(int);
 	virtual void vfunc123(int);
-	int m_unk0014[(0x188 - 0x14) / 4];
-	int m_unk0188;	// 0x188: C_BaseEntity's owner handle (built by CBaseEntityHead)
-#define m_hOwner180 (*(CBaseHandle *)&m_unk0188)
-	int m_unk018c[(0x410 - 0x18c) / 4];
+#define m_hOwner180 (*(CBaseHandle *)&m_pcd188)	// C_BaseEntity's owner handle
 	int m_n408;	// 0x410
 	int m_n40c;	// 0x414
 	int m_nEffect410;	// 0x418

@@ -26,6 +26,7 @@ struct Pool
 	Pool *sub_1010e290(unsigned int cbItem, unsigned int nItemsPerBlock, unsigned int nMode);	// constructor body (stub-called by the pool owners): m_cbItem = max(cbItem, 4), the other two stored, m_nPeak = 0, sub_1013db10() (empty the block list), then sub_1013dbb0 (make the first block); returns this
 	void sub_1010e2f0();	// stub 0x100101d1: empties the block list (sentinel points to itself), no blocks, no free items, no items in use
 	unsigned int *sub_1010e3e0(unsigned int cb);	// allocate an item of at most m_cbItem bytes (null when too big or the pool is exhausted), updating the use counts
+	void sub_1010e440(void *p);	// frees an item back into the pool
 };
 
 void __fastcall sub_1010e360(Pool *pPool);	// stub 0x10010f41: carves a new block into free items when the pool has none (see m_nMode)

@@ -11,6 +11,18 @@ VQTextEntry *pcd_emit_101882a0(const VQTextEntry &other) { return new VQTextEntr
 // TARGET: ??_GVQTextEntry@@UAEPAXI@Z
 // END FUNCTION
 
+// FUNCTION: 0x101882d0 size=0x5
+#include "VQTextEntry.h"
+struct TEV
+{
+	int sub_101ace00(int a);	// TextEntry's ApplySchemeSettings (TextEntry.cpp's TEV view)
+};
+int VQTextEntry::vfunc74(int a)
+{
+	return ((TEV *)this)->sub_101ace00(a);
+}
+// END FUNCTION
+
 // FUNCTION: 0x101882e0 size=0x36
 #include "VQTextEntry.h"
 namespace lifted {

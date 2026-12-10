@@ -45,6 +45,7 @@ public:
 	int m_unk0f0[(0x170 - 0xf0) / 4];
 	CHudChat(int a);
 	virtual ~CHudChat();
+	virtual void vfunc4();	// CHudElement's slot 4: 0x100f2600 on this
 	void sub_100f1bb0();
 	virtual void Think();	// slot 6 of CHudElement and slot 3 of vgui2::Panel: one function
 	virtual void vfunc13(int, int);

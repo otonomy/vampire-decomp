@@ -7,14 +7,6 @@
 #include "matrix3x4_t.h"
 #include "CBaseHandle.h"
 
-struct CBoneAccessor	// Source's bone accessor: the entity, its bone matrices and the readable / writable bone masks
-{
-	void *m_pAnimating;	// 0x00
-	matrix3x4_t *m_pBones;	// 0x04
-	int m_ReadableBones;	// 0x08
-	int m_WritableBones;	// 0x0c
-};
-
 class C_ServerRagdoll : public C_BaseAnimating
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
@@ -30,9 +22,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual int vfunc126();
     virtual void vfunc131(int, int, int, int, int, int);
     virtual void GetRenderBoundsWorldspace(Vector &mins, Vector &maxs);	// IClientRenderable slot 19
-    char m_pad0014[0x6e4 - 0x14];
-    CBoneAccessor m_BoneAccessor;	// 0x6e4
-    char m_pad06f4[0x790 - 0x6f4];
     Vector m_ragPos[30];	// 0x790
     QAngle m_ragAngles[30];	// 0x8f8
     int m_elementCount;	// 0xa60

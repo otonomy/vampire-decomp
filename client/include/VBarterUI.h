@@ -47,5 +47,5 @@ public:
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
 public:
     virtual bool vfunc10();
-    virtual bool vfunc9();
+    virtual bool ShouldDraw();
 };

@@ -142,7 +142,7 @@ extern CvarSystemV *g_104a57e0;
 extern GV52 *g_1027ba58;
 extern GV2 *g_10286860;
 
-bool CTargeted::vfunc107()
+bool CTargeted::ShouldDraw()
 {
 	if (g_104a0d50 && g_104a0d50->sub_100a7890())
 		return false;
@@ -232,7 +232,7 @@ struct TgtRect { int a, b, c, d; };
 // TARGET: CTargeted::vfunc98
 void CTargeted::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	TgtPlayerView *pPlayer = (TgtPlayerView *)C_BasePlayer::GetLocalPlayer();
 	if (pPlayer && pPlayer->sub_100a5a80())

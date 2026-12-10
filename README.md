@@ -83,7 +83,7 @@ rule: the jump-stub table, the padding, `.idata`, the exports, `.reloc` and the 
 
 | Part | State |
 |---|---|
-| `client.dll` (client game code) | Matched in [`client/`](client/): all 16,509 functions (100%), 1,695,832 of 1,695,832 code bytes (100%) as of 2026-12-09 |
+| `client.dll` (client game code) | Matched in [`client/`](client/): all 16,509 functions (100%), 1,695,832 of 1,695,832 code bytes (100%). Its `ninja identical` writes a `client.dll` with the original's SHA-1 (`39a2d2556f08090542f2d186320b9012a83ffb6b`), and its standalone build links and passes `ninja verify` (not yet played in the game), as of 2026-12-10 |
 | `GameUI.dll`, `vampire_python21.dll` | Not started |
 | Engine and its modules (`engine.dll`, `launcher.dll`, `materialsystem.dll`, `studiorender.dll`, `shaderapidx9.dll`, `stdshader_*.dll`, `vgui2.dll`, `vguimatsurface.dll`, `vphysics.dll`, `vstdlib.dll`, `tier0.dll`, `filesystem_stdio.dll`, `vaudio_miles.dll`, `voice_miles.dll`), `Vampire.exe` | Not started |
 | Third-party libraries (Miles, Bink, zlib, Microsoft runtime) | Out of scope |
@@ -106,7 +106,7 @@ databases and the game's files, so that option only works where the tool ran.
 | `docs/` | How the build works ([building.md](docs/building.md)), plus research notes on VC6 register allocation and the standalone link |
 | `CLAUDE.md` | The working guide the agents followed: the VC6 code-generation idioms that decide a match |
 | `phase0/` | The first experiments, which tested whether matching was possible at all |
-| `client/` | `client.dll`, in progress: a project of its own with the same layout (`src/`, `include/`, `symbols.txt`, `project.toml`, `CLAUDE.md`) |
+| `client/` | `client.dll`: a project of its own with the same layout (`src/`, `include/`, `config/`, `configure.py`, `tools/`, `symbols.txt`, `project.toml`, `CLAUDE.md`), built the same way |
 | `LICENSE` | CC0 1.0 Universal (see [License](#license-cc0-10)) |
 
 **No game files are included.** To build or check anything you need your own legally obtained copy of the game, namely

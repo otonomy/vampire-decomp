@@ -40,6 +40,15 @@ struct TexAllocTextures
 	unsigned short m_pad16;
 	void *m_pElements;	// 0x18
 
+#ifdef PCD_INITIALIZERS	// the initializer unit (CClientShadowMgr's global): built inline as the SDK's linked list
+	TexAllocTextures()
+	{
+		m_Memory.m_pMemory = 0; m_Memory.m_nAllocationCount = 0; m_Memory.m_nGrowSize = 0;
+		m_Head = 0xffff; m_Tail = 0xffff; m_FirstFree = 0xffff;
+		m_TotalElements = 0; m_ElementCount = 0;
+		m_pElements = 0;
+	}
+#endif
 	void sub_100d8640();	// RemoveAll
 	__forceinline ~TexAllocTextures() { sub_100d8640(); }
 };
@@ -59,6 +68,9 @@ struct TexAllocFragLists
 	TexAllocFragListMemory m_Memory;	// 0x00
 	char m_rest[0x10];
 	void sub_100d8af0();	// RemoveAll
+#ifdef PCD_INITIALIZERS
+	TexAllocFragLists(int growSize, int initSize);	// 0x100d8860
+#endif
 	__forceinline ~TexAllocFragLists() { sub_100d8af0(); }
 };
 
@@ -68,6 +80,9 @@ struct TexAllocFragMemory
 	unsigned char *m_pMemory;	// 16-byte nodes
 	int m_nAllocationCount;
 	int m_nGrowSize;
+#ifdef PCD_INITIALIZERS
+	TexAllocFragMemory(int growSize, int initSize);	// 0x100d8790
+#endif
 	__forceinline ~TexAllocFragMemory() { ((UtlMem *)this)->sub_100d8830(); }
 };
 
@@ -82,6 +97,10 @@ struct TexAllocFragments
 	unsigned short m_nCount;	// 0x30
 	void *m_pElements;	// 0x34
 
+#ifdef PCD_INITIALIZERS
+	int sub_100d8770();	// the list's setup after its members are built
+	TexAllocFragments() : m_Memory(0, 0), m_List(0, 0), m_pElementList(0) { sub_100d8770(); }
+#endif
 	void sub_100d86c0();	// RemoveAll
 	__forceinline ~TexAllocFragments()
 	{

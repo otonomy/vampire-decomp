@@ -17,7 +17,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc19();
 	virtual void vfunc21();
 	virtual int vfunc66();
-	char m_pad0014[0x410 - 0x14];
 	int m_n410;
 	Vector m_WorldMins;	// 0x414: the world bounds (CViewRender::Render's cl_leveloverview path, 0x10191f10)
 	Vector m_WorldMaxs;	// 0x420

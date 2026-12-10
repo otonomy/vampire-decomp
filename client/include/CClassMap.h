@@ -24,7 +24,6 @@ public:
         : m_pfnLess((void *)sub_100ce3d0), m_Memory(0, 0), m_Root(0xffff), m_NumElements(0), m_FirstFree(0xffff), m_TotalElements(0), m_Symbols(0, 0, 1)
     {
     }
-    ~CClassMap() { m_Symbols.sub_1013d330(); }
     union {
         void *m_pfnLess;
         ClassMapEntry *m_pElements;

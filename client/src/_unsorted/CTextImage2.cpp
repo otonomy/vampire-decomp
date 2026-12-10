@@ -41,8 +41,10 @@ struct IImageSize
 	virtual void GetContentSize(int *w, int *h) = 0;
 };
 
-int CTextImage2::vfunc2(int *w, int *h)
+int CTextImage2::vfunc2(int a0, int a1)
 {
+	int *w = (int *)a0;
+	int *h = (int *)a1;
 	int w1, w2, h1, h2;
 	((IImageSize *)m_p1c)->GetContentSize(&w1, &h1);
 	((IImageSize *)m_p20)->GetContentSize(&w2, &h2);
@@ -57,10 +59,10 @@ int CTextImage2::vfunc2(int *w, int *h)
 namespace lifted {
 struct V { virtual int f0(); };
 }
-int CTextImage2::vfunc0()
+void CTextImage2::vfunc0()
 {
     ((lifted::V *)(*(int *)((char *)this + 0x1c)))->f0();
-    return ((lifted::V *)(*(int *)((char *)this + 0x20)))->f0();
+    ((lifted::V *)(*(int *)((char *)this + 0x20)))->f0();
 }
 // END FUNCTION
 
@@ -86,12 +88,9 @@ int CTextImage2::vfunc1(int x, int y)
 
 // FUNCTION: 0x101722c0 size=0x8
 #include "CTextImage2.h"
-namespace lifted {
-struct V { virtual void u0(); virtual void u1(); virtual void u2(); virtual int f3(); };
-}
-void CTextImage2::vfunc3()
+void CTextImage2::vfunc3(Color4b c)
 {
-    ((lifted::V *)(*(int *)((char *)this + 0x1c)))->f3();
+    m_p1c->vfunc3(c);
 }
 // END FUNCTION
 

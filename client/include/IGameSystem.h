@@ -14,7 +14,7 @@ public:
 	virtual void vfunc4() = 0;
 	virtual void vfunc5() = 0;
 	virtual void vfunc6() = 0;
-	virtual void vfunc7() = 0;
+	virtual void vfunc7(int) = 0;	// Update(float frametime): every client system's slot 7 returns with ret 4
 	virtual ~IGameSystem();
 
 	IGameSystem *vfunc8(unsigned int flags);	// 0x1042c2e0 written out: the scalar deleting destructor

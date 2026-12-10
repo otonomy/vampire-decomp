@@ -7,5 +7,5 @@ class CHudEntityElement : public CHudElement
 {
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the base slots the game's vtable fills with CHudEntityElement's own function
-    virtual void vfunc5(int);
+    virtual void vfunc5(float);
 };

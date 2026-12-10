@@ -15,7 +15,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc79();
 	virtual void vfunc84(int, int);
 	virtual void vfunc87(int);
-	virtual void vfunc88();
+	virtual void vfunc88(int a);	// Panel slot 88 as Panel declares it
 	virtual void vfunc89(int);
 	virtual void vfunc98();
 	// moved from vgui2::Panel (class-sizes push-down)

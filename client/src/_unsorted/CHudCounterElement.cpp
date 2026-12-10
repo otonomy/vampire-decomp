@@ -8,7 +8,7 @@ struct ISurf6 { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 extern ISurf6 *g_102bc800;
 int sub_100cd0f0();
 int sub_100cd100();
-void CHudCounterElement::vfunc5(int a)
+void CHudCounterElement::vfunc5(float flTime)
 {
 	int r = m_pDef->m_r;
 	int g = m_pDef->m_g;

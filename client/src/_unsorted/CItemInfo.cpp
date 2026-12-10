@@ -43,7 +43,7 @@ CItemInfo::~CItemInfo()
 bool sub_10163bf0();
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CItemInfo::vfunc107()
+bool CItemInfo::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->Check(0);
 }
@@ -60,7 +60,7 @@ struct COwnedV
 // TARGET: CItemInfo::vfunc98
 void CItemInfo::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 
 	sub_1005eef0();

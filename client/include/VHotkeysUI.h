@@ -17,11 +17,12 @@ public:
 	void sub_10183a20();
 	void sub_10182750();
 	void sub_10183e90();
+	virtual void vfunc112();	// slot 112: OnCommand(const char *command) (0x101840d0), a placeholder: declared with its parameter it moves 0x10182750's register choice
 	char m_pad0000[0x1c88 - 0x170 - sizeof(CHudElement)];
 	vgui2::Label m_Label;
 	VHotkeysUI(int a);
 	virtual int vfunc21(int);
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();
 	virtual void vfunc78(int);
 	VHotkeysTail *Tail() { return (VHotkeysTail *)((char *)this + 0x1d40); }
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }

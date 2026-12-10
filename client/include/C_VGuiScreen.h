@@ -9,7 +9,6 @@
 class C_VGuiScreen : public C_BaseEntity
 {
 public:
-	char m_pad0014[0x410 - 0x14];
 	int m_nPixelWidth;	// 0x410
 	int m_nPixelHeight;	// 0x414
 	float m_flWidth;	// 0x418: the screen's world width

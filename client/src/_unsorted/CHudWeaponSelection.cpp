@@ -255,7 +255,7 @@ void CHudWeaponSelection::Think()
 // FUNCTION: 0x101a7ba0 size=0x1e
 #include "CHudWeaponSelection.h"
 // TARGET: CHudWeaponSelection::vfunc9
-bool CHudWeaponSelection::vfunc9()
+bool CHudWeaponSelection::ShouldDraw()
 {
 	return CHudElement::sub_100f05b0() && *((char *)this + 0x1c) != 0;
 }
@@ -267,7 +267,7 @@ bool CHudWeaponSelection::vfunc9()
 #include "C_BasePlayer.h"
 bool sub_1018c770();
 // TARGET: CHudWeaponSelection::vfunc5
-void CHudWeaponSelection::vfunc5(int a)
+void CHudWeaponSelection::vfunc5(float a)
 {
     C_BasePlayer *p = C_BasePlayer::GetLocalPlayer();
     if (p && !sub_1018c770()) {

@@ -17,7 +17,7 @@ struct ImageColor { unsigned char r, g, b, a; ImageColor() { r = 0; g = 0; b = 0
 	bool m_b18;
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the slots Image adds to its base's vtable: 0-25, vfuncK at slot K
-	virtual int vfunc0();
+	virtual void vfunc0();
 	virtual int vfunc1(int, int);
 	virtual int vfunc2(int, int);
 	virtual void vfunc3(Color4b c);

@@ -77,7 +77,7 @@ struct CUnkIface10286860 { virtual void v0(); virtual void v1(); virtual bool v2
 extern CUnkIface10286860 *g_10286860;
 bool sub_10163bf0();
 // TARGET: CBloodBar::vfunc107
-bool CBloodBar::vfunc107()
+bool CBloodBar::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->v2(0);
 }
@@ -98,7 +98,7 @@ float sub_100cd9e0(float, float, float, float);
 
 void CBloodBar::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	if (!m_p1a4)
 	{

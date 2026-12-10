@@ -34,7 +34,6 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     // the base slots the game's vtable fills with C_RopeKeyframe's own function
     virtual int vfunc15();
     virtual int vfunc16();
-    char m_pad0014[0x410 - 0x14];
     bool m_b410;
     char m_b411;
     short m_n412;
