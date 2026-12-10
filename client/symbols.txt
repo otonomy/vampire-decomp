@@ -6087,6 +6087,7 @@
 0x100d8790 func   ?sub_100d8790@CUtlMemory16@@QAEPAV1@HH@Z CUtlMemory16::sub_100d8790
 0x100d87c0 func   ?sub_100d87c0@CMem16_t@@QAEXH@Z CMem16_t::sub_100d87c0
 0x100d8830 func   ?sub_100d8830@UtlMem@@QAEXXZ UtlMem::sub_100d8830
+0x100d8860 func   ??0TexAllocFragLists@@QAE@HH@Z TexAllocFragLists::TexAllocFragLists
 0x100d8860 func   ?sub_100d8860@@YIPAUCUtlList10@@PAU1@HHH@Z sub_100d8860
 0x100d88c0 func   ?sub_100d88c0@@YIHPAUM@@HG@Z sub_100d88c0
 0x100d8900 func   ?sub_100d8900@CUtlLinkedList10@@QAEXG@Z CUtlLinkedList10::sub_100d8900
