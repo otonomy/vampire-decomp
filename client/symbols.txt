@@ -2184,6 +2184,7 @@
 0x1002fed0 func   ?sub_1002fed0@CUnknown1002fed0@@QAEXM@Z CUnknown1002fed0::sub_1002fed0
 0x10030380 func   ?sub_10030380@C_SmokeStackS@@UAE_NPAUParticle@@PAUParticleDraw@@AAM@Z C_SmokeStackS::sub_10030380
 0x10030790 func   ?sub_10030790@CLitSmokeEmitter@@QAEXHHHH@Z CLitSmokeEmitter::sub_10030790
+0x10030790 func   ?sub_10030790@CLitSmokeEmitter@@UAEXHHHH@Z CLitSmokeEmitter::sub_10030790
 0x100307e0 func   ?vfunc14@CLitSmokeEmitter@@UAEXHHHHHHH@Z CLitSmokeEmitter::vfunc14
 0x10030830 func   ?sub_10030830@SmokeView@@QAEXHHHHHHHH@Z SmokeView::sub_10030830
 0x10030890 func   ?vfunc1@CLitSmokeEmitter@@UAEXH@Z CLitSmokeEmitter::vfunc1
