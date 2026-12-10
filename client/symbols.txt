@@ -10495,6 +10495,7 @@
 0x10183b90 func   ?sub_10183b90@CHotkeyWindow@@QAEXXZ CHotkeyWindow::sub_10183b90
 0x10183e90 func   ?sub_10183e90@CHotkeyWindow@@QAEXXZ CHotkeyWindow::sub_10183e90
 0x101840d0 func   ?sub_101840d0@HK_101840d0@@QAEXPBD@Z HK_101840d0::sub_101840d0
+0x101840d0 func   ?vfunc112@VHotkeysUI@@UAEXPBD@Z VHotkeysUI::vfunc112
 0x10184350 func   ?vfunc102@VHotkeysUI@@UAEHXZ VHotkeysUI::vfunc102
 0x10184360 func   ?sub_10184360@@YAXXZ sub_10184360
 0x10184420 func   ?sub_10184420@@YAXXZ sub_10184420
