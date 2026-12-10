@@ -5908,6 +5908,7 @@
 0x100d1770 func   ?vfunc15@CClientLeafSystem@@QAE_ND@Z CClientLeafSystem::vfunc15
 0x100d1770 func   ?vfunc15@CClientLeafSystem@@UAE_ND@Z CClientLeafSystem::vfunc15
 0x100d1780 func   ?vfunc16@CClientLeafSystem@@QAE_ND@Z CClientLeafSystem::vfunc16
+0x100d1780 func   ?vfunc16@CClientLeafSystem@@UAE_ND@Z CClientLeafSystem::vfunc16
 0x100d1790 func   ?sub_100d1790@CClientLeafSystem@@QAEXXZ CClientLeafSystem::sub_100d1790
 0x100d1960 func   ?sub_100d1960@@YAXXZ sub_100d1960
 0x100d1970 func   ?sub_100d1970@LeafSysIGS@@QAEXXZ LeafSysIGS::sub_100d1970
