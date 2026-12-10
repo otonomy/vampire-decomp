@@ -69518,6 +69518,13 @@ void TexAlloc_100d5050::sub_100d5170(unsigned short idx, int *px, int *py, int *
 }
 // END FUNCTION
 
+// FUNCTION: 0x100d5260 size=0xa
+#define PCD_INITIALIZERS
+#include "CClientShadowMgr.h"
+// clientshadowmgr.cpp's s_ClientShadowMgr
+CClientShadowMgr g_104cf0d8;
+// END FUNCTION
+
 // FUNCTION: 0x100d8530 size=0x18
 namespace lifted {
 struct C100d8330 { int sub_100d8330(); };
