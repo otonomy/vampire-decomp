@@ -6379,6 +6379,7 @@
 0x100e2040 func   ?sub_100e2040@@YAHXZ sub_100e2040
 0x100e2040 func   ?vfunc9@CEffectsClient@@UAEHXZ CEffectsClient::vfunc9
 0x100e2060 func   ?sub_100e2060@@YA_NXZ sub_100e2060
+0x100e2060 func   ?vfunc10@CEffectsClient@@UAE_NXZ CEffectsClient::vfunc10
 0x100e2070 func   ??0CBaseEntityList@@QAE@XZ CBaseEntityList::CBaseEntityList
 0x100e21f0 func   ??1CBaseEntityList@@QAE@XZ CBaseEntityList::~CBaseEntityList
 0x100e21f0 func   ?sub_100e21f0@CBaseEntityList@@QAEXXZ CBaseEntityList::sub_100e21f0
