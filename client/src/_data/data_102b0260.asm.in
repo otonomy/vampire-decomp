@@ -52,7 +52,7 @@ EXTERN ?g_104cf0d8@@3DA:BYTE
 EXTERN ?g_104cf1c0@@3UG_104cf1c0@@A:BYTE
 EXTERN ?g_104cf524@@3UG_104cf524@@A:BYTE
 EXTERN ?g_104d0ffc@@3UG_104d0ffc@@A:BYTE
-EXTERN ?g_104e0750@@3PADA:BYTE
+EXTERN ?g_104e0750@@3VInterfaceReg@@A:BYTE
 EXTERN ?sub_101073e0@@YAMM@Z:BYTE
 EXTERN ?sub_101073f0@@YAXMPAM0@Z:BYTE
 EXTERN ?sub_101074d0@@YAMM@Z:BYTE
@@ -8438,11 +8438,11 @@ ORIGBYTES 0x102bf5e0, 264
   DD 0102701E0h ; unnamed pointer
   DD OFFSET ?g_102de300@@3DA
   DB 5 DUP (0)
-; 0x102bf9bd +2611: $rtti_tail_102bf9bd
+; 0x102bf9bd +2651: $rtti_tail_102bf9bd
 PUBLIC $rtti_tail_102bf9bd
 $rtti_tail_102bf9bd LABEL BYTE
 ORIGBYTES 0x102bf9bd, 167
-  DD OFFSET ?g_104e0750@@3PADA + 12
+  DD OFFSET ?g_104e0750@@3VInterfaceReg@@A + 12
   DD OFFSET $rtti_tail_102bf9bd + 3
   DD OFFSET $rtti_tail_102bf9bd + 23
   DD OFFSET $rtti_tail_102bf9bd + 51
@@ -8451,7 +8451,7 @@ ORIGBYTES 0x102bf9bd, 167
   DD OFFSET $rtti_tail_102bf9bd + 123
   DD OFFSET $rtti_tail_102bf9bd + 147
 ORIGBYTES 0x102bfa84, 2116
-  DD OFFSET ?g_104e0750@@3PADA + 13
+  DD OFFSET ?g_104e0750@@3VInterfaceReg@@A + 13
   DD OFFSET $rtti_tail_102bf9bd + 199
   DD OFFSET $rtti_tail_102bf9bd + 227
   DD OFFSET $rtti_tail_102bf9bd + 255
@@ -8524,10 +8524,7 @@ ORIGBYTES 0x102bfa84, 2116
   DD OFFSET $rtti_tail_102bf9bd + 2235
   DD OFFSET $rtti_tail_102bf9bd + 2263
   DD OFFSET $rtti_tail_102bf9bd + 2291
-  DD OFFSET ?g_104e0750@@3PADA + 14
-; 0x102c03f0 +40: ?g_102c03f0@@3QBDB
-PUBLIC ?g_102c03f0@@3QBDB
-?g_102c03f0@@3QBDB LABEL BYTE
+  DD OFFSET ?g_104e0750@@3VInterfaceReg@@A + 14
 ORIGBYTES 0x102c03f0, 40
 _DATA ENDS
 END

@@ -26,7 +26,6 @@ EXTERN ??_R0?AVCTraceFilterSimple@@@8:BYTE
 EXTERN ??_R0?AVCTraceFilterSimpleList@@@8:BYTE
 EXTERN ??_R0?AVCVTraitDependencyValue_t@@@8:BYTE
 EXTERN ??_R0?AVCVTraitSubDependency_t@@@8:BYTE
-EXTERN ??_R0?AVC_BaseParticleEntity@@@8:BYTE
 EXTERN ??_R0?AVC_ClientStats@@@8:BYTE
 EXTERN $$??_R0?AVCaptionGripPanel@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CFrame$2Ecpp2557712697@@@8:BYTE
 EXTERN ??_R0?AVClientModeHLNormal@@@8:BYTE
@@ -62,7 +61,6 @@ EXTERN ??_R1A@?0A@A@ITraceFilter@@8:BYTE
 EXTERN ??_R1A@?0A@A@IViewRender@@8:BYTE
 EXTERN ??_R1A@?0A@A@Label@vgui2@@8:BYTE
 EXTERN ??_R1A@?0A@A@Panel@vgui2@@8:BYTE
-EXTERN ??_R3C_BaseParticleEntity@@8:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
 ; 0x10261140 +24: ??_R1A@?0A@A@ClientModeHLNormal@@8
 PUBLIC ??_R1A@?0A@A@ClientModeHLNormal@@8
@@ -215,13 +213,6 @@ PUBLIC ??_R4CTraceFilterSimpleList@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCTraceFilterSimpleList@@@8
   DD OFFSET ??_R3CTraceFilterSimpleList@@8
-  DB 12 DUP (0)
-; 0x10264654 +20: ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@
-PUBLIC ??_R4C_BaseParticleEntity@@6BIParticleEffect@@@
-??_R4C_BaseParticleEntity@@6BIParticleEffect@@@ LABEL BYTE
-ORIGBYTES 0x10264654, 12
-  DD OFFSET ??_R0?AVC_BaseParticleEntity@@@8
-  DD OFFSET ??_R3C_BaseParticleEntity@@8
 ; 0x10264fd8 +24: ??_R1A@?0A@A@CPlayerLocalPredictedData@@8
 PUBLIC ??_R1A@?0A@A@CPlayerLocalPredictedData@@8
 ??_R1A@?0A@A@CPlayerLocalPredictedData@@8 LABEL BYTE

@@ -155,7 +155,6 @@ EXTERN ?vfunc124@C_BaseAnimating@@UAEXHH@Z:BYTE
 EXTERN ?vfunc125@C_BaseAnimating@@UAEHHH@Z:BYTE
 EXTERN ?vfunc127@C_BaseAnimating@@UAEXABVVector@@ABVQAngle@@HPBD@Z:BYTE
 EXTERN ?vfunc129@C_BaseAnimating@@UAEMHMMM@Z:BYTE
-EXTERN ?vfunc12@CFireParticle@@AAE?AVVector@@PBUSimpleParticleC_t@@M@Z:BYTE
 EXTERN ?vfunc12@CHLClient@@UAEXH@Z:BYTE
 EXTERN ?vfunc12@CHudSprite@@UAEXHHHHHH@Z:BYTE
 EXTERN ?vfunc12@C_BaseTempEntity@@UAE_NHH@Z:BYTE
@@ -215,7 +214,7 @@ EXTERN ?vfunc1@?$CEntityDataInstantiator@UModelWidthScale@@@@UAEHI@Z:BYTE
 EXTERN ?vfunc1@?$CEntityDataInstantiator@UStepSimulationData@@@@UAEHI@Z:BYTE
 EXTERN ?vfunc1@?$CEntityDataInstantiator@Ugroundlink_t@@@@UAEHI@Z:BYTE
 EXTERN ?vfunc1@?$CEntityDataInstantiator@Utouchlink_t@@@@UAEHI@Z:BYTE
-EXTERN ?vfunc1@CCopyRecipientFilter@@UAEHXZ:BYTE
+EXTERN ?vfunc1@CCopyRecipientFilter@@UAE_NXZ:BYTE
 EXTERN ?vfunc1@CEmptyProxy@@UAEXH@Z:BYTE
 EXTERN ?vfunc1@CHLClient@@UAEXXZ:BYTE
 EXTERN ?vfunc1@CHudSprite@@UAEXXZ:BYTE
@@ -1948,9 +1947,8 @@ PUBLIC ?vt_10235714@@3DA
   DD OFFSET __purecall
   DD OFFSET __purecall
   DD OFFSET ?vfunc14@IMoveHelper@@QAEPAXD@Z
-  DB 8 DUP (0)
-; 0x10235a3c +4 prefix 4: ?g_10235a3c@@3MA
-  DD OFFSET ?vfunc12@CFireParticle@@AAE?AVVector@@PBUSimpleParticleC_t@@M@Z
+  DB 12 DUP (0)
+; 0x10235a3c +4: ?g_10235a3c@@3MA
 PUBLIC ?g_10235a3c@@3MA
 ?g_10235a3c@@3MA LABEL BYTE
 ORIGBYTES 0x10235a3c, 4
@@ -2019,7 +2017,7 @@ ORIGBYTES 0x1023668c, 4
 PUBLIC ?g_102366ac@lifted@@3DA
 ?g_102366ac@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@CCopyRecipientFilter@@QAEPAXE@Z
-  DD OFFSET ?vfunc1@CCopyRecipientFilter@@UAEHXZ
+  DD OFFSET ?vfunc1@CCopyRecipientFilter@@UAE_NXZ
   DD OFFSET ?vfunc2@CCopyRecipientFilter@@UAEHXZ
   DD OFFSET ?sub_10134840@@YIHPAUV_10134840@@HH@Z
   DD OFFSET ?vfunc4@CCopyRecipientFilter@@UAE_NXZ
