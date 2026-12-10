@@ -1638,7 +1638,7 @@ struct TempEntView {
     void sub_100a1a70(int a);
 };
 extern EngTimeView *g_104a57d4;
-void (*g_101e3120)(int, const char *, ...);
+extern void (*g_101e3120)(int, const char *, ...);	// the import slot of tier0's DevWarning
 
 // TARGET: CTempEnts::sub_1003cdd0
 TempEntView *CTempEnts::sub_1003cdd0(const void *org, void *model)
