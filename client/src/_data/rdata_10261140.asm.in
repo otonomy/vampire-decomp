@@ -42,9 +42,6 @@ EXTERN ??_R0?AVIEntityDataInstantiator@@@8:BYTE
 EXTERN ??_R0?AVIGameMovement@@@8:BYTE
 EXTERN ??_R0?AVIHudSprite@@@8:BYTE
 EXTERN ??_R0?AVIMoveHelper@@@8:BYTE
-EXTERN ??_R0?AVISaveRestoreBlockHandler@@@8:BYTE
-EXTERN ??_R0?AVISaveRestoreBlockSet@@@8:BYTE
-EXTERN ??_R0?AVITempEntsSystem@@@8:BYTE
 EXTERN ??_R0?AVIViewRender@@@8:BYTE
 EXTERN $$??_R0?AVScrollBarButton@?$25E$3A$5CVampire$5Cmain$5Cvgui2$5Ccontrols$5CScrollBar$2Ecpp2970024886@@@8:BYTE
 EXTERN ??_R0?AVTreeNode@vgui2@@@8:BYTE
@@ -279,16 +276,6 @@ PUBLIC ??_R4C_ClientStats@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVC_ClientStats@@@8
   DD OFFSET ??_R3C_ClientStats@@8
-; 0x102665d8 +24: ??_R1A@?0A@A@ITempEntsSystem@@8
-PUBLIC ??_R1A@?0A@A@ITempEntsSystem@@8
-??_R1A@?0A@A@ITempEntsSystem@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVITempEntsSystem@@@8
-ORIGBYTES 0x102665dc, 20
-  DB 1 DUP (0)
-; 0x10266611 +7: $rtti_tail_10266611
-PUBLIC $rtti_tail_10266611
-$rtti_tail_10266611 LABEL BYTE
-ORIGBYTES 0x10266611, 7
   DB 8 DUP (0)
 ; 0x102667e0 +24: ??_R1A@?0A@A@CTextConsoleRegenerator@@8
 PUBLIC ??_R1A@?0A@A@CTextConsoleRegenerator@@8
@@ -693,29 +680,6 @@ PUBLIC ??_R4?$CEntityDataInstantiator@UModelWidthScale@@@@6B@
   DD OFFSET ??_R0?AV?$CEntityDataInstantiator@UModelWidthScale@@@@@8
   DD OFFSET ??_R3?$CEntityDataInstantiator@UModelWidthScale@@@@8
   DB 8 DUP (0)
-; 0x10269240 +24: ??_R1A@?0A@A@ISaveRestoreBlockHandler@@8
-PUBLIC ??_R1A@?0A@A@ISaveRestoreBlockHandler@@8
-??_R1A@?0A@A@ISaveRestoreBlockHandler@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVISaveRestoreBlockHandler@@@8
-ORIGBYTES 0x10269244, 20
-  DB 13 DUP (0)
-; 0x10269275 +7: $rtti_tail_10269275
-PUBLIC $rtti_tail_10269275
-$rtti_tail_10269275 LABEL BYTE
-ORIGBYTES 0x10269275, 7
-  DB 4 DUP (0)
-; 0x102692a0 +24: ??_R1A@?0A@A@ISaveRestoreBlockSet@@8
-PUBLIC ??_R1A@?0A@A@ISaveRestoreBlockSet@@8
-??_R1A@?0A@A@ISaveRestoreBlockSet@@8 LABEL BYTE
-  DD OFFSET ??_R0?AVISaveRestoreBlockSet@@@8
-ORIGBYTES 0x102692a4, 20
-  DB 13 DUP (0)
-; 0x102692d5 +11: $rtti_tail_102692d5
-PUBLIC $rtti_tail_102692d5
-$rtti_tail_102692d5 LABEL BYTE
-ORIGBYTES 0x102692d5, 3
-  DD OFFSET ??_R1A@?0A@A@ISaveRestoreBlockHandler@@8
-  DB 000h,000h,000h,000h
 ; 0x10269520 +24: ??_R1A@?0A@A@CCopyRecipientFilter@@8
 PUBLIC ??_R1A@?0A@A@CCopyRecipientFilter@@8
 ??_R1A@?0A@A@CCopyRecipientFilter@@8 LABEL BYTE

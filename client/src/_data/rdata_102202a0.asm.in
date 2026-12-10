@@ -159,6 +159,7 @@ EXTERN ?GetMouth@C_BaseEntity@@UAEPAVCMouthInfo@@XZ:BYTE
 EXTERN ?GetSoundSpatialization@C_BaseEntity@@UAE_NAAUSpatializationInfo_t@@@Z:BYTE
 EXTERN ?Init@C_BaseEntity@@UAE_NHH@Z:BYTE
 EXTERN ?SetLocalOrigin@C_BaseEntity@@UAEXABVVector@@@Z:BYTE
+EXTERN ?ShouldDraw@CProgBar@@UAE_NXZ:BYTE
 EXTERN ?Think@Panel@vgui2@@UAEXXZ:BYTE
 EXTERN ?sub_10001700@@YIXPAUV_10001700@@@Z:BYTE
 EXTERN ?sub_100018d0@@YIXPAUV_100018d0@@@Z:BYTE
@@ -220,7 +221,6 @@ EXTERN ?vfunc105@C_BaseEntity@@UAE?AUCGameTrace@@ABVVector@@@Z:BYTE
 EXTERN ?vfunc105@Panel@vgui2@@UAEXPAV12@@Z:BYTE
 EXTERN ?vfunc106@C_BaseEntity@@UAE_NXZ:BYTE
 EXTERN ?vfunc106@Panel@vgui2@@UAEX_N@Z:BYTE
-EXTERN ?vfunc107@CProgBar@@UAE_NXZ:BYTE
 EXTERN ?vfunc108@CBasePanel@@UAEXPBDD@Z:BYTE
 EXTERN ?vfunc108@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc109@CBasePanel@@UAEXM@Z:BYTE
@@ -451,7 +451,7 @@ EXTERN ?vfunc1@CThermalMaterialProxy@@UAEXH@Z:BYTE
 EXTERN ?vfunc1@C_BaseEntity@@UAEPAIXZ:BYTE
 EXTERN ?vfunc1@C_BaseTempEntity@@UAEPAIXZ:BYTE
 EXTERN ?vfunc1@C_ClientStats@@UAEXXZ:BYTE
-EXTERN ?vfunc1@ClientModeShared@@UAEXXZ:BYTE
+EXTERN ?vfunc1@ClientModeHLNormal@@UAEXXZ:BYTE
 EXTERN ?vfunc1@IParticleEffect@@UAEXH@Z:BYTE
 EXTERN ?vfunc1@Panel@vgui2@@UAEPAXXZ:BYTE
 EXTERN ?vfunc200@C_BaseCombatWeapon@@UAEXXZ:BYTE
@@ -520,7 +520,7 @@ EXTERN ?vfunc24@ClientModeHLNormal@@UAEXH@Z:BYTE
 EXTERN ?vfunc24@Panel@vgui2@@UAEXHHM@Z:BYTE
 EXTERN ?vfunc250@C_BaseCombatWeapon@@UAE_NXZ:BYTE
 EXTERN ?vfunc25@C_BaseEntity@@UAE_NH@Z:BYTE
-EXTERN ?vfunc25@ClientModeShared@@UAEXXZ:BYTE
+EXTERN ?vfunc25@ClientModeHLNormal@@UAEXXZ:BYTE
 EXTERN ?vfunc25@Panel@vgui2@@UAE_NHH@Z:BYTE
 EXTERN ?vfunc26@C_BaseEntity@@UAEHXZ:BYTE
 EXTERN ?vfunc26@ClientModeShared@@UAE_NXZ:BYTE
@@ -4388,7 +4388,7 @@ PUBLIC ?g_10224624@lifted@@3DA
 PUBLIC ?g_10224cac@lifted@@3DA
 ?g_10224cac@lifted@@3DA LABEL BYTE
   DD OFFSET ?vfunc0@ClientModeHLNormal@@QAEPAXI@Z
-  DD OFFSET ?vfunc1@ClientModeShared@@UAEXXZ
+  DD OFFSET ?vfunc1@ClientModeHLNormal@@UAEXXZ
   DD OFFSET ?vfunc2@ClientModeShared@@UAEXXZ
   DD OFFSET ?vfunc3@ClientModeHLNormal@@UAEXXZ
   DD OFFSET ?vfunc4@ClientModeHLNormal@@UAEXXZ
@@ -4412,7 +4412,7 @@ PUBLIC ?g_10224cac@lifted@@3DA
   DD OFFSET ?vfunc22@ClientModeHLNormal@@UAEXHH@Z
   DD OFFSET ?vfunc23@ClientModeShared@@UAEXH@Z
   DD OFFSET ?vfunc24@ClientModeHLNormal@@UAEXH@Z
-  DD OFFSET ?vfunc25@ClientModeShared@@UAEXXZ
+  DD OFFSET ?vfunc25@ClientModeHLNormal@@UAEXXZ
   DD OFFSET ?vfunc26@ClientModeShared@@UAE_NXZ
   DD OFFSET ?vfunc27@ClientModeHLNormal@@UAE_NXZ
   DD OFFSET ?vfunc28@ClientModeShared@@UAEXHHHH@Z
@@ -5664,7 +5664,7 @@ ORIGBYTES 0x10227a04, 12
 PUBLIC ?g_10227a14@@3DA
 ?g_10227a14@@3DA LABEL BYTE
   DD OFFSET ?sub_10042a50@VDlg@@QAEPAXI@Z
-  DD OFFSET ?vfunc1@ClientModeShared@@UAEXXZ
+  DD OFFSET ?vfunc1@ClientModeHLNormal@@UAEXXZ
   DD OFFSET ?vfunc2@ClientModeShared@@UAEXXZ
   DD OFFSET ?vfunc3@ClientModeHLNormal@@UAEXXZ
   DD OFFSET ?vfunc4@ClientModeHLNormal@@UAEXXZ
@@ -5688,7 +5688,7 @@ PUBLIC ?g_10227a14@@3DA
   DD OFFSET ?vfunc22@CClientModeDialog@@UAEXHH@Z
   DD OFFSET ?vfunc23@ClientModeShared@@UAEXH@Z
   DD OFFSET ?vfunc24@ClientModeHLNormal@@UAEXH@Z
-  DD OFFSET ?vfunc25@ClientModeShared@@UAEXXZ
+  DD OFFSET ?vfunc25@ClientModeHLNormal@@UAEXXZ
   DD OFFSET ?vfunc26@ClientModeShared@@UAE_NXZ
   DD OFFSET ?vfunc27@ClientModeHLNormal@@UAE_NXZ
   DD OFFSET ?vfunc28@ClientModeShared@@UAEXHHHH@Z
@@ -5911,7 +5911,7 @@ PUBLIC ?g_1022a7ac@lifted@@3DA
   DD OFFSET ?vfunc104@Panel@vgui2@@UAE_ND@Z
   DD OFFSET ?vfunc105@Panel@vgui2@@UAEXPAV12@@Z
   DD OFFSET ?vfunc106@Panel@vgui2@@UAEX_N@Z
-  DD OFFSET ?vfunc107@CProgBar@@UAE_NXZ
+  DD OFFSET ?ShouldDraw@CProgBar@@UAE_NXZ
   DD OFFSET ?vfunc108@CBasePanel@@UAEXPBDD@Z
   DD OFFSET ?vfunc109@CBasePanel@@UAEXM@Z
   DD OFFSET ?vfunc110@CBasePanel@@UAEXXZ

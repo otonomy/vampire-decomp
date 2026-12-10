@@ -2792,11 +2792,6 @@ PUBLIC ?g_102b6980@@3PAUCTEIface@@A
 PUBLIC ?g_102b6980@@3PAUCTEIface_1007e4f0@@A
 ?g_102b6980@@3PAUCTEIface_1007e4f0@@A LABEL BYTE
   DD OFFSET ?g_104a4f04@@3VRecvTable@@A + 20
-; 0x102b6984 +32: ??_R0?AVITempEntsSystem@@@8
-PUBLIC ??_R0?AVITempEntsSystem@@@8
-??_R0?AVITempEntsSystem@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102b6988, 28
   DB 15 DUP (0)
 ; 0x102b69c3 +645: $rtti_tail_102b69c3
 PUBLIC $rtti_tail_102b69c3

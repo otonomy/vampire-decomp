@@ -1758,21 +1758,12 @@ ORIGBYTES 0x102c389c, 168
 PUBLIC ?g_102c3974@@3PADA
 ?g_102c3974@@3PADA LABEL BYTE
 ORIGBYTES 0x102c3974, 56
-; 0x102c39ac +40: ??_R0?AVISaveRestoreBlockHandler@@@8
-PUBLIC ??_R0?AVISaveRestoreBlockHandler@@@8
-??_R0?AVISaveRestoreBlockHandler@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102c39b0, 36
+  DB 8 DUP (0)
 ; 0x102c3a04 +20: ?g_102c3a04@lifted@@3DA
 PUBLIC ?g_102c3a04@lifted@@3DA
 ?g_102c3a04@lifted@@3DA LABEL BYTE
 ORIGBYTES 0x102c3a04, 20
-; 0x102c3a18 +36: ??_R0?AVISaveRestoreBlockSet@@@8
-PUBLIC ??_R0?AVISaveRestoreBlockSet@@@8
-??_R0?AVISaveRestoreBlockSet@@@8 LABEL BYTE
-  DD OFFSET ??_7type_info@@6B@
-ORIGBYTES 0x102c3a1c, 32
-  DB 3 DUP (0)
+  DB 7 DUP (0)
 ; 0x102c3a5f +9: $rtti_tail_102c3a5f
 PUBLIC $rtti_tail_102c3a5f
 $rtti_tail_102c3a5f LABEL BYTE
