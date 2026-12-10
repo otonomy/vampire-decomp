@@ -10162,6 +10162,7 @@
 0x10173110 func   ?sub_10173110@CharEditPanel@@QAEXXZ CharEditPanel::sub_10173110
 0x10173210 func   ?sub_10173210@@YIXPAX0PAH10PAUCStatList@@@Z sub_10173210
 0x10173270 func   ?sub_10173270@Panel@vgui2@@QAEXXZ vgui2::Panel::sub_10173270
+0x10173320 func   ?ShouldDraw@CharEditPanel@@UAE_NXZ CharEditPanel::ShouldDraw
 0x10173320 func   ?vfunc9@CharEditPanel@@UAE_NXZ CharEditPanel::vfunc9
 0x10173350 func   ?sub_10173350@ObjV@@QAEXXZ ObjV::sub_10173350
 0x101733b0 func   ?sub_101733b0@CUnknown101733b0@@QAEXXZ CUnknown101733b0::sub_101733b0
