@@ -5916,6 +5916,7 @@
 0x100d1c70 func   ?sub_100d1c70@V1c70@@QAEXID@Z V1c70::sub_100d1c70
 0x100d1c70 func   ?vfunc3@CClientLeafSystem@@UAEXID@Z CClientLeafSystem::vfunc3
 0x100d1c90 func   ?vfunc4@CClientLeafSystem@@QAEGPAVIClientRenderable@@H@Z CClientLeafSystem::vfunc4
+0x100d1c90 func   ?vfunc4@CClientLeafSystem@@UAEGPAVIClientRenderable@@H@Z CClientLeafSystem::vfunc4
 0x100d1cf0 func   ?vfunc1@CClientLeafSystem@@QAEXG@Z CClientLeafSystem::vfunc1
 0x100d1cf0 func   ?vfunc1@CClientLeafSystem@@UAEXG@Z CClientLeafSystem::vfunc1
 0x100d1de0 func   ?vfunc5@CClientLeafSystem@@UAE_NG@Z CClientLeafSystem::vfunc5
