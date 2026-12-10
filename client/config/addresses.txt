@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
+# written by pcdecomp standalone from copy 1f847dc92020; do not edit by hand
 10001000 ??_H@YGXPAXIHP6EX0@Z@Z
 10001000 ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z
 10001000 ?sub_10001000@@YGXPAXHH0@Z
@@ -7119,7 +7119,7 @@
 1004bbf0 ??1CAmmoCounter@@UAE@XZ
 1004bc30 ?vfunc112@CAmmoCounter@@UAEXXZ
 1004bc40 ?sub_1004bc40@CAmmoCounter@@QAEXXZ
-1004bda0 ?vfunc107@CAmmoCounter@@UAE_NXZ
+1004bda0 ?ShouldDraw@CAmmoCounter@@UAE_NXZ
 1004bdd0 ?sub_1004bdd0@CAmmoCounter@@QAEXXZ
 1004bdd0 ?sub_1004bdd0@CUnknown1004bdd0@@QAEXXZ
 1004bde0 ?sub_1004bde0@CAmmoCounter@@QAEXXZ
@@ -7158,7 +7158,7 @@
 1004c6b0 ??1CBloodBar@@UAE@XZ
 1004c770 ?vfunc112@CBloodBar@@UAEXXZ
 1004c780 ?sub_1004c780@CBloodBar@@QAEXXZ
-1004c9c0 ?vfunc107@CBloodBar@@UAE_NXZ
+1004c9c0 ?ShouldDraw@CBloodBar@@UAE_NXZ
 1004c9f0 ?vfunc98@CBloodBar@@UAEXXZ
 1004d2f0 ?vfunc97@CBloodBar@@UAEXXZ
 1004d300 ?sub_1004d300@C1004d300@lifted@@QAEHXZ
@@ -7183,7 +7183,7 @@
 1004d610 ?sub_1004d610@CBossHealthBar@@QAEXXZ
 1004d710 ?sub_1004d710@CBossHealthBar@@QAEXHHHH@Z
 1004d710 ?vfunc114@CBossHealthBar@@UAEXHPBDPBH_N@Z
-1004d820 ?vfunc107@CBossHealthBar@@UAE_NXZ
+1004d820 ?ShouldDraw@CBossHealthBar@@UAE_NXZ
 1004d850 ?sub_1004d850@CBossHealthBar@@QAEXXZ
 1004d850 ?vfunc112@CBossHealthBar@@UAEXXZ
 1004d880 ?vfunc113@CBossHealthBar@@UAEXXZ
@@ -7201,7 +7201,7 @@
 1004ddd0 ?sub_1004ddd0@CUnknown1004ddd0@@QAEHXZ
 1004ddd0 ?sub_1004ddd0@CUnknown1004ddd0@@QAEXXZ
 1004ddf0 ?vfunc114@CCredits@@UAEXPBD@Z
-1004de50 ?vfunc107@CCredits@@UAE_NXZ
+1004de50 ?ShouldDraw@CCredits@@UAE_NXZ
 1004de80 ?vfunc112@CCredits@@UAEXXZ
 1004dea0 ?vfunc113@CCredits@@UAEXXZ
 1004deb0 i1004deb0/_$E4
@@ -7244,7 +7244,7 @@
 1004f0c0 ?sub_1004f0c0@CHudStatSound@@QAEXHMHH@Z
 1004f1b0 ?sub_1004f1b0@CHudStatSound@@QAEXHMHH@Z
 1004f270 ?vfunc114@CDiscipline@@UAEXHH@Z
-1004f2e0 ?vfunc107@CDiscipline@@UAE_NXZ
+1004f2e0 ?ShouldDraw@CDiscipline@@UAE_NXZ
 1004f310 ?vfunc98@CDiscipline@@UAEXXZ
 1004f700 ?vfunc97@CDiscipline@@UAEXXZ
 1004f710 ?sub_1004f710@CUnkFade@@QAEX_N@Z
@@ -7272,7 +7272,7 @@
 10050270 ?sub_10050270@CFeedBar@@QAEXXZ
 100503d0 ?sub_100503d0@CFeedBar@@QAEXHH@Z
 100503d0 ?vfunc114@CFeedBar@@UAEXH_N@Z
-10050500 ?vfunc107@CFeedBar@@UAE_NXZ
+10050500 ?ShouldDraw@CFeedBar@@UAE_NXZ
 10050530 ?sub_10050530@CFeedBar@@QAEXXZ
 10050530 ?sub_10050530@V0530@@QAEXXZ
 10050550 ?vfunc113@CFeedBar@@UAEXXZ
@@ -7290,7 +7290,7 @@
 10050aa0 ??1CFrenzyBar@@UAE@XZ
 10050af0 ?sub_10050af0@CFrenzyBar@@QAEXXZ
 10050ba0 ?sub_10050ba0@CFrenzyBar@@QAEXH_N@Z
-10050c80 ?vfunc107@CFrenzyBar@@UAE_NXZ
+10050c80 ?ShouldDraw@CFrenzyBar@@UAE_NXZ
 10050cb0 ?vfunc112@CFrenzyBar@@UAEXXZ
 10050cd0 ?vfunc113@CFrenzyBar@@UAEXXZ
 10050ce0 ?vfunc98@CFrenzyBar@@UAEXXZ
@@ -7306,7 +7306,7 @@
 10051100 ?sub_10051100@CHealthAnkh@@QAEXXZ
 100511b0 ?vfunc114@CHealthAnkh@@UAEXH@Z
 100511d0 ?vfunc115@CHealthAnkh@@UAEXH@Z
-10051210 ?vfunc107@CHealthAnkh@@UAE_NXZ
+10051210 ?ShouldDraw@CHealthAnkh@@UAE_NXZ
 10051240 ?vfunc98@CHealthAnkh@@UAEXXZ
 10051ad0 ?vfunc97@CHealthAnkh@@UAEXXZ
 10051ae0 ?sub_10051ae0@XKey1c@@QAEXD@Z
@@ -7356,7 +7356,7 @@
 10052480 i10052450/_$E3
 10052490 i10052450/_$E2
 100524a0 ?vfunc98@CHudAreaIcon@@UAEXXZ
-10052760 ?vfunc107@CHudAreaIcon@@UAE_NXZ
+10052760 ?ShouldDraw@CHudAreaIcon@@UAE_NXZ
 100527a0 ?sub_100527a0@CUnknown100527a0@@QAEXD@Z
 100527c0 ?sub_100527c0@CHudAreaIcon@@QAEXXZ
 100527c0 ?vfunc114@CHudAreaIcon@@UAEXXZ
@@ -7377,7 +7377,7 @@
 10053040 i10053030/_$E1
 10053060 i10053030/_$E3
 10053070 i10053030/_$E2
-10053080 ?vfunc107@CHudDialog@@UAE_NXZ
+10053080 ?ShouldDraw@CHudDialog@@UAE_NXZ
 100530f0 ?sub_100530f0@CHudDialog@@QAEXXZ
 10053200 ?sub_10053200@CHudDialog@@QAEXXZ
 100534d0 ?vfunc98@CHudDialog@@UAEXXZ
@@ -7459,7 +7459,7 @@
 100565b0 ?sub_100565b0@CHudInfoBar@@QAEXXZ
 10056700 ?sub_10056700@CHudInfoBar@@QAEXXZ
 10056860 ?sub_10056860@CHudInfoBar@@QAEXXZ
-100568b0 ?vfunc107@CHudInfoBar@@UAE_NXZ
+100568b0 ?ShouldDraw@CHudInfoBar@@UAE_NXZ
 10056910 ?vfunc98@CHudInfoBar@@UAEXXZ
 10056b20 ?vfunc116@CHudInfoBar@@UAEHHH@Z
 10056b40 ?vfunc115@CHudInfoBar@@UAEHHH@Z
@@ -7791,7 +7791,7 @@
 1005db50 ?sub_1005db50@CHudTimerUI@@QAEXXZ
 1005dc60 ?vfunc98@CHudTimerUI@@UAEXXZ
 1005df10 ?sub_1005df10@CUnknown1005df10@@QAEDD@Z
-1005df20 ?vfunc107@CHudTimerUI@@UAE_NXZ
+1005df20 ?ShouldDraw@CHudTimerUI@@UAE_NXZ
 1005df70 ?vfunc114@CHudTimerUI@@UAEXHHH@Z
 1005dff0 ??_ECHudTimerUI@@WBHA@AEPAXI@Z
 1005e000 ?sub_1005e000@@YAHXZ
@@ -7802,7 +7802,7 @@
 1005e120 ??1CHudUseIcon@@UAE@XZ
 1005e1a0 ?sub_1005e1a0@CHudUseIcon@@QAEXXZ
 1005e3c0 ?sub_1005e3c0@CUnknown1005e3c0@@QAEDD@Z
-1005e3d0 ?vfunc107@CHudUseIcon@@UAE_NXZ
+1005e3d0 ?ShouldDraw@CHudUseIcon@@UAE_NXZ
 1005e400 ?sub_1005e400@CHudUseIcon@@QAEPBDH@Z
 1005e4a0 ?sub_1005e4a0@CHudUseIcon@@QAEX_N@Z
 1005e720 ?sub_1005e720@CHudUseIcon@@QAE_NPAVC_BaseEntity@@@Z
@@ -7817,7 +7817,7 @@
 1005edc0 ??_GCItemInfo@@UAEPAXI@Z
 1005ede0 ??1CItemInfo@@UAE@XZ
 1005ee20 ?sub_1005ee20@CItemInfo@@QAEXXZ
-1005eeb0 ?vfunc107@CItemInfo@@UAE_NXZ
+1005eeb0 ?ShouldDraw@CItemInfo@@UAE_NXZ
 1005eee0 ?sub_1005eee0@CItemInfo@@QAEXXZ
 1005eee0 ?sub_1005eee0@CUnknown1005eee0@@QAEXXZ
 1005eef0 ?sub_1005eef0@CItemInfo@@QAEXXZ
@@ -7842,7 +7842,7 @@
 1005f2a0 ??_ECMoneyBar@@UAEPAXI@Z
 1005f2a0 ??_GCMoneyBar@@UAEPAXI@Z
 1005f2c0 ??1CMoneyBar@@UAE@XZ
-1005f2f0 ?vfunc107@CMoneyBar@@UAE_NXZ
+1005f2f0 ?ShouldDraw@CMoneyBar@@UAE_NXZ
 1005f320 ?vfunc112@CMoneyBar@@UAEXXZ
 1005f340 ?vfunc98@CMoneyBar@@UAEXXZ
 1005f540 ?vfunc97@CMoneyBar@@UAEXXZ
@@ -7860,7 +7860,7 @@
 1005f6e0 ??_GCPhysicsHand@@UAEPAXI@Z
 1005f700 ??1CPhysicsHand@@UAE@XZ
 1005f750 ?sub_1005f750@CPhysicsHand@@QAEXXZ
-1005f7c0 ?vfunc107@CPhysicsHand@@UAE_NXZ
+1005f7c0 ?ShouldDraw@CPhysicsHand@@UAE_NXZ
 1005f7f0 ?sub_1005f7f0@@YAXXZ
 1005f800 ?sub_1005f800@CPhysicsHand@@QAEXXZ
 1005f800 ?sub_1005f800@CUnknown1005f800@@QAEHXZ
@@ -7889,7 +7889,7 @@
 1005fcb0 ?sub_1005fcb0@CProgBar@@QAEXXZ
 1005fcb0 ?sub_1005fcb0@CUnknown1005fcb0@@QAEXXZ
 1005fcf0 ?sub_1005fcf0@CProgBar@@QAE_NXZ
-1005fd90 ?vfunc107@CProgBar@@UAE_NXZ
+1005fd90 ?ShouldDraw@CProgBar@@UAE_NXZ
 1005fdd0 ?sub_1005fdd0@XKey0c@@QAEXD@Z
 1005fe10 ?sub_1005fe10@C1005fe10@lifted@@QAEHXZ
 1005fe10 ?vfunc112@CProgBar@@UAEXXZ
@@ -7917,7 +7917,7 @@
 10060d60 ?sub_10060d60@CView@@QAEMXZ
 10060d70 ?vfunc98@CSignUI@@UAEXXZ
 10061260 ?vfunc5_hud@CSignUI@@UAEX_N@Z
-10061290 ?vfunc107@CSignUI@@UAE_NXZ
+10061290 ?ShouldDraw@CSignUI@@UAE_NXZ
 100612a0 ?vfunc114@CSignUI@@UAEXHHH@Z
 10061370 ?sub_10061370@CUnknown10061370@@QAEXXZ
 10061370 ?sub_10061370@SignUIView_100612a0@@QAEXXZ
@@ -7949,7 +7949,7 @@
 100624e0 ??_GCStealth@@UAEPAXI@Z
 10062500 ??1CStealth@@UAE@XZ
 10062610 ?sub_10062610@CStealth@@QAEXXZ
-10062660 ?vfunc107@CStealth@@UAE_NXZ
+10062660 ?ShouldDraw@CStealth@@UAE_NXZ
 10062690 ?vfunc98@CStealth@@UAEXXZ
 10063210 ?sub_10063210@CStealth@@QAEXXZ
 10063580 ?vfunc97@CStealth@@UAEXXZ
@@ -7966,7 +7966,7 @@
 10063980 ??_GCTargeted@@UAEPAXI@Z
 100639a0 ??1CTargeted@@UAE@XZ
 10063a70 ?sub_10063a70@CTargeted@@QAEXXZ
-10063c80 ?vfunc107@CTargeted@@UAE_NXZ
+10063c80 ?ShouldDraw@CTargeted@@UAE_NXZ
 10063d40 ?sub_10063d40@CTargeted@@QAEXXZ
 10063d40 ?vfunc112@CTargeted@@UAEXXZ
 10063d70 ?vfunc98@CTargeted@@UAEXXZ
@@ -11203,7 +11203,7 @@
 100bbc70 ?vfunc2@C_GameRules@@UAEXXZ
 100bbc80 ?vfunc3@C_GameRules@@UAEXXZ
 100bbc90 ?vfunc4@C_GameRules@@UAE_NHH@Z
-100bbca0 ?vfunc5@CHudCounterElement@@UAEXH@Z
+100bbca0 ?vfunc5@CHudCounterElement@@UAEXM@Z
 100bbd50 ?sub_100bbd50@CUnknown100bbd50@@QAEPAV1@PAXPBD@Z
 100bbd50 ?sub_100bbd50@CUnknown100bbd50@@QAEPAXHH@Z
 100bbd80 ?vfunc1@CHudElement@@UAEXXZ
@@ -11241,7 +11241,7 @@
 100bc150 ?sub_100bc150@C_HudCounter@@QAEXXZ
 100bc170 ?sub_100bc170@@YGHHH@Z
 100bc180 ?sub_100bc180@CUnknown100bc180@@QAEHH@Z
-100bc1c0 ?vfunc5@CHudEntityElement@@UAEXH@Z
+100bc1c0 ?vfunc5@CHudEntityElement@@UAEXM@Z
 100bc2c0 ?sub_100bc2c0@CUnknown100bc2c0@@QAEPAXHH@Z
 100bc2c0 ?sub_100bc2c0@CUnknown100bc2c0@@QAEPAXPAXPBD@Z
 100bc2f0 ??_GCHudEntityElement@@UAEPAXI@Z
@@ -13430,7 +13430,7 @@
 100f03e0 ?sub_100f03e0@HistoryResource@@QAEXHHH@Z
 100f0410 ?sub_100f0410@Hist_100f0410@@QAEXXZ
 100f0430 ?sub_100f0430@CHudHistoryResource@@QAE_NXZ
-100f0460 ?vfunc5@CHudHistoryResource@@UAEXH@Z
+100f0460 ?vfunc5@CHudHistoryResource@@UAEXM@Z
 100f0470 i100f0470/_$E4
 100f0480 i100f0470/_$E1
 100f04a0 i100f0470/_$E3
@@ -13443,13 +13443,14 @@
 100f0510 ?sub_100f0510@C100f0510@lifted@@QAEHH@Z
 100f0510 ?sub_100f0510@CUnknown100f0510@@QAEPAXH@Z
 100f0510 ?sub_100f0510@lifted@@YGHH@Z
-100f0540 ?vfunc5@CHudElement@@UAEXH@Z
+100f0540 ?vfunc5@CHudElement@@UAEXM@Z
 100f0550 ??_GCHudElement@@UAEPAXI@Z
 100f0570 ??1CHudElement@@UAE@XZ
 100f0570 ?sub_100f0570@CUnknown100f0570@@QAEHXZ
 100f0590 ?sub_100f0590@C100f0590@lifted@@QAEHH@Z
 100f0590 ?vfunc11@CHudElement@@UAE_ND@Z
 100f05a0 ?vfunc12@CHudElement@@UAEHH@Z
+100f05b0 ?ShouldDraw@CHudElement@@UAE_NXZ
 100f05b0 ?sub_100f05b0@C100f05b0@lifted@@QAE_NXZ
 100f05b0 ?sub_100f05b0@CHudElement@@QAE_NXZ
 100f05d0 i100f05d0/_$E4
@@ -15545,7 +15546,7 @@
 1010e7f0 ?sub_1010e7f0@CHudMessage@@QAEXXZ
 1010e9b0 ?sub_1010e9b0@CHudMessage@@QAEXXZ
 1010eb20 ?sub_1010eb20@CHudMessage@@QAEXPAUclient_textmessage_s@@M@Z
-1010ed10 ?vfunc9@CHudMessage@@UAE_NXZ
+1010ed10 ?ShouldDraw@CHudMessage@@UAE_NXZ
 1010ed40 ?vfunc5@CHudMessage@@UAEXM@Z
 1010eff0 ?sub_1010eff0@CView1010eff0@@QAEXHH@Z
 1010eff0 ?sub_1010eff0@CView1010eff0@@QAEXHM@Z
@@ -17085,7 +17086,7 @@
 1012b4f0 ?vfunc7@CEntitySaveRestoreBlockHandler@@UAEXPAVCRestore@@HH@Z
 1012b5d0 i1012b5d0/_$E2
 1012b5e0 i1012b5d0/_$E1
-1012b5f0 ?vfunc0@CEntitySaveRestoreBlockHandler@@UAEHXZ
+1012b5f0 ?GetBlockName@CEntitySaveRestoreBlockHandler@@UAEPBDXZ
 1012b600 ?vfunc1@CEntitySaveRestoreBlockHandler@@UAE_NPAVCUnknown101a2c30@@@Z
 1012b610 ?vfunc2@CEntitySaveRestoreBlockHandler@@UAEXPAVCSave@@@Z
 1012b6e0 ?vfunc3@CEntitySaveRestoreBlockHandler@@UAEXPAVCSave@@@Z
@@ -18311,6 +18312,7 @@
 101451c0 ?sub_101451c0@CUnk101d8230@@QAEXXZ
 101451c0 ?sub_101451c0@CUnknown101451c0@@QAEPAXXZ
 101451c0 ?sub_101451c0@CUnknown101d82d0@@QAEPAXXZ
+101451d0 ??1CUnknown101f0b50@@QAE@XZ
 101451d0 ?sub_101451d0@@YIXPAH@Z
 101451d0 ?sub_101451d0@CUnknown101e98c0ItemSub@@QAEXXZ
 10145200 ?sub_10145200@CUnkDelete101d7c90@@QAEPAXE@Z
@@ -19388,6 +19390,7 @@
 10156f00 ?vfunc0@CVTraitEffectGroup_t@@UAEPAV1@I@Z
 10156f20 ??1CVTraitEffectGroup_t@@QAE@XZ
 10156f20 ?sub_10156f20@lifted@@YAHXZ
+10156f20 b10157c20/??1CUnknown101f0b50@@QAE@XZ
 10156f40 ?sub_10156f40@CReactionItem@@QAEXPAUCReactionKV@@H@Z
 10156f40 ?sub_10156f40@CUnknown101f73b0@@QAEXHH@Z
 10156f70 ?sub_10156f70@CVTraitEffectGroup_t@@QAEXPAUCVStatKV@@@Z
@@ -19498,6 +19501,7 @@
 101586e0 i101586a0/_$E2
 101586f0 ??0CVDmg_t@@QAE@XZ
 101586f0 ?sub_101586f0@C101586f0@lifted@@QAEHXZ
+10158790 ??1CVDmgStatic_1007b180@@QAE@XZ
 10158790 ??1CVDmg_t@@QAE@XZ
 10158790 ?sub_10158790@@YAXXZ
 10158790 ?sub_10158790@C10158790@lifted@@QAEHXZ
@@ -20163,6 +20167,7 @@
 10163bb0 i10163ba0/_$E1
 10163bd0 i10163ba0/_$E3
 10163be0 i10163ba0/_$E2
+10163bf0 ?ShouldDraw@CBasePanel@@UAE_NXZ
 10163bf0 ?sub_10163bf0@@YAHXZ
 10163bf0 ?sub_10163bf0@@YA_NXZ
 10163bf0 ?sub_10163bf0@CHudAreaIcon@@QAE_NXZ
@@ -20643,7 +20648,7 @@
 1016eef0 ?Think@VBarterUI@@UAEXXZ
 1016ef00 ?sub_1016ef00@@YAXXZ
 1016ef00 ?sub_1016ef00@CDerived10_102cf760@@QAEXXZ
-1016ef10 ?vfunc9@VBarterUI@@UAE_NXZ
+1016ef10 ?ShouldDraw@VBarterUI@@UAE_NXZ
 1016ef40 ?sub_1016ef40@C1016ef40@lifted@@QAEHXZ
 1016ef40 ?sub_1016ef40@VBarterUI@@QAEXXZ
 1016f0c0 ?sub_1016f0c0@C1016f0c0@lifted@@QAEHXZ
@@ -20714,6 +20719,7 @@
 10170c30 ?sub_10170c30@@YAXH@Z
 10170c60 ?Think@VBarterUI@@WBA@AEXXZ
 10170c70 ??_EVBarterUI@@WBA@AEPAXI@Z
+10170c80 ?ShouldDraw@VBarterUI@@WBA@AE_NXZ
 10170c90 ?vfunc10@VBarterUI@@UAE_NXZ
 10170ca0 i10170ca0/_$E2
 10170cb0 i10170ca0/_$E1
@@ -20817,7 +20823,7 @@
 10173210 ?sub_10173210@@YIXPAX0PAH10PAUCStatList@@@Z
 10173210 ?sub_10173210@CharEditPanel@@QAEXPAX000@Z
 10173270 ?sub_10173270@Panel@vgui2@@QAEXXZ
-10173320 ?vfunc9@CharEditPanel@@UAE_NXZ
+10173320 ?ShouldDraw@CharEditPanel@@UAE_NXZ
 10173350 ?sub_10173350@C10173350@lifted@@QAEHXZ
 10173350 ?sub_10173350@CUnknown10173350@@QAEXXZ
 10173350 ?sub_10173350@ObjV@@QAEXXZ
@@ -20920,7 +20926,7 @@
 10174c30 ?Think@VCharWizardUI@@UAEXXZ
 10174c40 ?sub_10174c40@@YAXXZ
 10174c50 ?sub_10174c50@CView@@QAEXXZ
-10174c60 ?sub_10174c60@VCharWizardUI@@QAEHXZ
+10174c60 ?ShouldDraw@VCharWizardUI@@UAE_NXZ
 10174c80 ?sub_10174c80@CScorePanelTemp@@QAEXH@Z
 10174c80 ?sub_10174c80@CScorePanelTemp@@QAEXPBD@Z
 10174cd0 ?sub_10174cd0@C10174cd0@lifted@@QAEHXZ
@@ -20990,6 +20996,7 @@
 101760a0 i10176060/_$E2
 101760b0 ?Think@VCharWizardUI@@WBA@AEXXZ
 101760c0 ??_EVCharWizardUI@@WBA@AEPAXI@Z
+101760d0 ?ShouldDraw@VCharWizardUI@@WBA@AE_NXZ
 101760e0 i101760e0/_$E4
 101760f0 i101760e0/_$E1
 10176110 i101760e0/_$E3
@@ -21429,7 +21436,7 @@
 101839a0 ?vfunc21@VHotkeysUI@@UAEHH@Z
 101839d0 ?Think@VHotkeysUI@@UAEXXZ
 101839e0 ?sub_101839e0@CUnknown101839e0@@QAEHXZ
-101839f0 ?vfunc107@VHotkeysUI@@UAE_NXZ
+101839f0 ?ShouldDraw@VHotkeysUI@@UAE_NXZ
 10183a20 ?sub_10183a20@C10183a20@lifted@@QAEHXZ
 10183a20 ?sub_10183a20@CUnknown10183a20@@QAEXXZ
 10183a20 ?sub_10183a20@VHotkeysUI@@QAEXXZ
@@ -21480,6 +21487,7 @@
 10184540 ?sub_10184540@CUnknown10184540@@QAEHXZ
 10184550 ??_EVHotkeysUI@@WBHA@AEPAXI@Z
 10184560 ?Think@VHotkeysUI@@WBHA@AEXXZ
+10184570 ?ShouldDraw@VHotkeysUI@@WBHA@AE_NXZ
 10184580 i10184580/_$E2
 10184590 i10184580/_$E1
 101845b0 i101845b0/_$E2
@@ -21523,7 +21531,7 @@
 101869c0 ?sub_101869c0@@YIXPAUV_101869c0@@@Z
 101869c0 ?sub_101869c0@HudItemInfo@@QAEXXZ
 101869c0 ?sub_101869c0@VBItemInfoUI@@QAEXXZ
-101869d0 ?vfunc9@VItemInfoUI@@UAE_NXZ
+101869d0 ?ShouldDraw@VItemInfoUI@@UAE_NXZ
 10186a00 ?sub_10186a00@C10186a00@lifted@@QAEHXZ
 10186a00 ?sub_10186a00@CUnknown10186a00@@QAEHXZ
 10186a50 ?sub_10186a50@C10186a50@lifted@@QAEHXZ
@@ -21580,6 +21588,7 @@
 10186e20 ?sub_10186e20@@YAXPAVC_BasePlayer@@_N@Z
 10186e80 ?Think@VItemInfoUI@@WBA@AEXXZ
 10186e90 ??_EVItemInfoUI@@WBA@AEPAXI@Z
+10186ea0 ?ShouldDraw@VItemInfoUI@@WBA@AE_NXZ
 10186eb0 i10186eb0/_$E2
 10186ec0 i10186eb0/_$E1
 10186ee0 i10186ee0/_$E2
@@ -21624,7 +21633,7 @@
 10187a90 ?sub_10187a90@CUnknown10187a90@@QAEHH@Z
 10187ad0 ?Think@VMapScreenUI@@UAEXXZ
 10187ae0 ?sub_10187ae0@CView@@QAEXXZ
-10187af0 ?vfunc9@VMapScreenUI@@UAE_NXZ
+10187af0 ?ShouldDraw@VMapScreenUI@@UAE_NXZ
 10187b20 ?sub_10187b20@C10187b20@lifted@@QAEHXZ
 10187b20 ?sub_10187b20@CScorePanelSetup@@QAEXXZ
 10187b20 ?sub_10187b20@VMapScreenUI@@QAEXXZ
@@ -21673,6 +21682,7 @@
 10187ff0 ?sub_10187ff0@@YAHXZ
 10188000 ?Think@VMapScreenUI@@WBA@AEXXZ
 10188010 ??_EVMapScreenUI@@WBA@AEPAXI@Z
+10188020 ?ShouldDraw@VMapScreenUI@@WBA@AE_NXZ
 10188030 ??1QuestLogPanel@@UAE@XZ
 10188050 ??_GQuestLogPanel@@UAEPAXI@Z
 10188070 ??0VQQuestButton@@QAE@HHH@Z
@@ -22917,8 +22927,8 @@
 101a7ac0 ?sub_101a7ac0@lifted@@YAHH@Z
 101a7b40 ?sub_101a7b40@@YAXPAVCHudElement@@@Z
 101a7b70 ?sub_101a7b70@@YAXPAVCHudElement@@@Z
-101a7ba0 ?vfunc9@CHudWeaponSelection@@UAE_NXZ
-101a7bc0 ?vfunc5@CHudWeaponSelection@@UAEXH@Z
+101a7ba0 ?ShouldDraw@CHudWeaponSelection@@UAE_NXZ
+101a7bc0 ?vfunc5@CHudWeaponSelection@@UAEXM@Z
 101a7c00 ?sub_101a7c00@@YAPAUElemView@@PAU1@PBDHH@Z
 101a7c00 ?sub_101a7c00@@YAPAUXTex@@PAXPBDHH@Z
 101a7c80 ?sub_101a7c80@@YAPAUHudSprite_t@@PBDPAH@Z
@@ -22927,7 +22937,7 @@
 101a7e90 ?sub_101a7e90@@YGXHHPAH0HH@Z
 101a7e90 ?sub_101a7e90@CHudWeaponSelection@@QAEXHPBDAAH1HH@Z
 101a7f20 ?sub_101a7f20@CHudWeaponSelection@@QAEXPBDHHHH@Z
-101a7fa0 ?sub_101a7fa0@CHudWeaponSelection@@QAEXHPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z
+101a7fa0 ?sub_101a7fa0@CHudWeaponSelection@@QAEXMPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z
 101a8b20 ?sub_101a8b20@@YAXXZ
 101a8b20 ?sub_101a8b20@C101a8b20@lifted@@QAEHXZ
 101a8b30 ?sub_101a8b30@@YAHXZ
@@ -32241,7 +32251,6 @@
 102665d8 ??_R1A@?0A@A@ITempEntsSystem@@8
 102665f0 ??_R1A@?0A@A@C_TempEntsSystem@@8
 10266608 ??_R2C_TempEntsSystem@@8
-10266611 $rtti_tail_10266611
 10266618 ??_R3C_TempEntsSystem@@8
 10266628 ??_R4C_TempEntsSystem@@6B@
 1026663c ??_R4C_VampireProjectile_MingXiaoSpit@@6BIClientUnknown@@@
@@ -32843,13 +32852,11 @@
 10269240 ??_R1A@?0A@A@ISaveRestoreBlockHandler@@8
 10269258 ??_R1A@?0A@A@CEntitySaveRestoreBlockHandler@@8
 10269270 ??_R2CEntitySaveRestoreBlockHandler@@8
-10269275 $rtti_tail_10269275
 1026927c ??_R3CEntitySaveRestoreBlockHandler@@8
 1026928c ??_R4CEntitySaveRestoreBlockHandler@@6B@
 102692a0 ??_R1A@?0A@A@ISaveRestoreBlockSet@@8
 102692b8 ??_R1A@?0A@A@CSaveRestoreBlockSet@@8
 102692d0 ??_R2CSaveRestoreBlockSet@@8
-102692d5 $rtti_tail_102692d5
 102692e0 ??_R3CSaveRestoreBlockSet@@8
 102692f0 ??_R4CSaveRestoreBlockSet@@6B@
 10269304 ??_R1A@?0A@A@ISaveRestoreOps@@8
@@ -50634,7 +50641,7 @@
 103eee48 ?g_103eee48@lifted@@3DA
 103eee50 ?g_103eee50@@3PAVCHUDSprite@@A
 103eee54 ?g_103eee54@@3HA
-103eee58 b10063c80/?$S3@?3??vfunc107@CTargeted@@UAE_NXZ@4EA
+103eee58 b10063c80/?$S3@?3??ShouldDraw@CTargeted@@UAE_NXZ@4EA
 103eee59 ?g_103eee59@@3DA
 103eee59 ?g_103eee59@lifted@@3DA
 103eee5c ?g_103eee5c@@3HA
@@ -50644,7 +50651,7 @@
 103eee64 ?g_103eee64@@3HA
 103eee68 ?g_103eee68@@3DA
 103eee68 ?g_103eee68@@3PADA
-103eeea8 b10063c80/?s_p@?3??vfunc107@CTargeted@@UAE_NXZ@4PAUCvarV@@A
+103eeea8 b10063c80/?s_p@?3??ShouldDraw@CTargeted@@UAE_NXZ@4PAUCvarV@@A
 103eeeb4 ?g_103eeeb4@@3PAHA
 103eeedc ?g_103eeedc@@3HA
 103eeeec ?g_103eeeec@@3HA
@@ -50757,7 +50764,7 @@
 1047733c ?g_1047733c@lifted@@3DA
 10477358 ?g_10477358@@3PADA
 10477358 ?g_10477358@@3UCWeaponCopy@@A
-104774f0 b1007b180/?s_dmg@?1??sub_1007b180@C_BaseCombatWeapon@@QAEPADXZ@4VCVDmg_t@@A
+104774f0 b1007b180/?s_dmg@?1??sub_1007b180@C_BaseCombatWeapon@@QAEPADXZ@4UCVDmgStatic_1007b180@@A
 10485fe0 b1007d1c0/?RecvProps@?1??ClientClassInit@@YAHPAUignored@DT_BaseCombatWeapon@@@Z@4PAVRecvProp@@A
 104863f0 b1007cf60/?$S1@?1??ClientClassInit@@YAHPAUignored@DT_LocalActiveWeaponData@@@Z@4EA
 104863f4 ?g_104863f4@@3HA
@@ -53749,9 +53756,9 @@
 10678d8c ?g_10678d8c@@3HA
 10678d90 ?g_10678d90@@3UG_10678d90@@A
 10678d98 ?g_10678d98@@3HA
-10678d9c b101a7fa0/?$S3@?GD@??sub_101a7fa0@CHudWeaponSelection@@QAEXHPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z@4EA
+10678d9c b101a7fa0/?$S3@?GD@??sub_101a7fa0@CHudWeaponSelection@@QAEXMPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z@4EA
 10678da0 ?g_10678da0@@3VConCommand@@A
-10678dc8 b101a7fa0/?s_iWalletScale@?GD@??sub_101a7fa0@CHudWeaponSelection@@QAEXHPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z@4HA
+10678dc8 b101a7fa0/?s_iWalletScale@?GD@??sub_101a7fa0@CHudWeaponSelection@@QAEXMPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z@4HA
 10678dcc ?g_10678dcc@@3HA
 10678dd0 ?g_10678dd0@@3HA
 10678dd4 ?g_10678dd4@@3UG_10678dd4@@A

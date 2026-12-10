@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
+# written by pcdecomp standalone from copy 1f847dc92020; do not edit by hand
 10001000 0x2a b ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z aabe89532d9f
 10001030 0x31 b ?sub_10001030@@YGXPADIHP8CUnknown1004ddc0@@AEXXZ@Z fe7e4b765a67
 10001070 0x3f b ?sub_10001070@@YAMMMMM@Z c740585eda16
@@ -2906,10 +2906,10 @@
 1004bbf0 0x35 b ??1CAmmoCounter@@UAE@XZ bdd7ce716acb
 1004bc30 0xb b ?vfunc112@CAmmoCounter@@UAEXXZ 72b33c79a383
 1004bc40 0x155 b ?sub_1004bc40@CAmmoCounter@@QAEXXZ 0567fcb39a90
-1004bda0 0x23 b ?vfunc107@CAmmoCounter@@UAE_NXZ b77cb06e532f
+1004bda0 0x23 b ?ShouldDraw@CAmmoCounter@@UAE_NXZ cf82f270d6ef
 1004bdd0 0xb b ?sub_1004bdd0@CUnknown1004bdd0@@QAEXXZ a50e96983cac
 1004bde0 0x51 b ?sub_1004bde0@CAmmoCounter@@QAEXXZ ff9ceb0c6660
-1004be40 0x457 b ?vfunc98@CAmmoCounter@@UAEXXZ 7423e24c6012
+1004be40 0x457 b ?vfunc98@CAmmoCounter@@UAEXXZ ad91bf874e07
 1004c2a0 0x1 b ?vfunc97@CAmmoCounter@@UAEXXZ 759d1fb1cbc0
 1004c2b0 0x32 b ?sub_1004c2b0@XKey@@QAEXD@Z 0f6081b61bd4
 1004c2f0 0xf4 b ?sub_1004c2f0@CAmmoCounter@@QAEXPBD@Z 7d7e7dd33eca
@@ -2922,8 +2922,8 @@
 1004c6b0 0xb2 b ??1CBloodBar@@UAE@XZ c43544299a18
 1004c770 0xb b ?vfunc112@CBloodBar@@UAEXXZ 3ca5ad794a7d
 1004c780 0x240 b ?sub_1004c780@CBloodBar@@QAEXXZ 9f9b5780b8b2
-1004c9c0 0x23 b ?vfunc107@CBloodBar@@UAE_NXZ 45cbb3bce637
-1004c9f0 0x8f4 b ?vfunc98@CBloodBar@@UAEXXZ 5381d892c665
+1004c9c0 0x23 b ?ShouldDraw@CBloodBar@@UAE_NXZ 436ccec3a2d3
+1004c9f0 0x8f4 b ?vfunc98@CBloodBar@@UAEXXZ b2e81fa139c2
 1004d2f0 0x1 b ?vfunc97@CBloodBar@@UAEXXZ a08248bfcd53
 1004d300 0x8a b ?sub_1004d300@CBloodBar@@QAEXXZ b0677be92830
 1004d390 0x27 b ?vfunc114@CBloodBar@@UAEHH@Z 2c9f0fc719e2
@@ -2942,7 +2942,7 @@
 1004d5c0 0x42 b ??1CBossHealthBar@@UAE@XZ 873c309a4852
 1004d610 0xfd b ?sub_1004d610@CBossHealthBar@@QAEXXZ 781aa757e444
 1004d710 0x108 b ?vfunc114@CBossHealthBar@@UAEXHPBDPBH_N@Z d8f8034021ae
-1004d820 0x23 b ?vfunc107@CBossHealthBar@@UAE_NXZ b25355952ede
+1004d820 0x23 b ?ShouldDraw@CBossHealthBar@@UAE_NXZ c850089d9391
 1004d850 0x2a b ?vfunc112@CBossHealthBar@@UAEXXZ 4cb0c3122abd
 1004d880 0x8 b ?vfunc113@CBossHealthBar@@UAEXXZ c89d8bec5f31
 1004d890 0x33e b ?vfunc98@CBossHealthBar@@UAEXXZ 8a8c4929eee7
@@ -2955,7 +2955,7 @@
 1004dd40 0x87 b ??1CCredits@@UAE@XZ ed41d766df90
 1004ddd0 0x1b b ?sub_1004ddd0@CUnknown1004ddd0@@QAEHXZ 8a0601f2463e
 1004ddf0 0x57 b ?vfunc114@CCredits@@UAEXPBD@Z 854666551729
-1004de50 0x23 b ?vfunc107@CCredits@@UAE_NXZ ce3287a69c2d
+1004de50 0x23 b ?ShouldDraw@CCredits@@UAE_NXZ 6300b7560a80
 1004de80 0x1e b ?vfunc112@CCredits@@UAEXXZ c7c7362535b6
 1004dea0 0x8 b ?vfunc113@CCredits@@UAEXXZ a937208f9250
 1004df00 0x2e1 b ?vfunc98@CCredits@@UAEXXZ 0a862006a2e5
@@ -2985,7 +2985,7 @@
 1004f0c0 0xe1 b ?sub_1004f0c0@CHudStatSound@@QAEXHMHH@Z 667b2792b849
 1004f1b0 0xbd b ?sub_1004f1b0@CHudStatSound@@QAEXHMHH@Z b0e6b8ece0ba
 1004f270 0x62 b ?vfunc114@CDiscipline@@UAEXHH@Z 38ade5b44282
-1004f2e0 0x23 b ?vfunc107@CDiscipline@@UAE_NXZ b43b630eb6b5
+1004f2e0 0x23 b ?ShouldDraw@CDiscipline@@UAE_NXZ 47d7630a1902
 1004f310 0x3e3 b ?vfunc98@CDiscipline@@UAEXXZ 4e1821d4b7c9
 1004f700 0x1 b ?vfunc97@CDiscipline@@UAEXXZ 790c22af7680
 1004f710 0x40 b ?sub_1004f710@CUnkFade@@QAEX_N@Z 5806645aae02
@@ -3006,7 +3006,7 @@
 10050220 0x42 b ??1CFeedBar@@UAE@XZ 555062c32515
 10050270 0x159 b ?sub_10050270@CFeedBar@@QAEXXZ 42d996c71380
 100503d0 0x125 b ?vfunc114@CFeedBar@@UAEXH_N@Z c5b8a6206ff8
-10050500 0x23 b ?vfunc107@CFeedBar@@UAE_NXZ 04edc2c169f2
+10050500 0x23 b ?ShouldDraw@CFeedBar@@UAE_NXZ 81de224015f5
 10050530 0x1c b ?sub_10050530@V0530@@QAEXXZ afad572bb49e
 10050550 0x8 b ?vfunc113@CFeedBar@@UAEXXZ 152812c9153f
 10050560 0x3c0 b ?vfunc98@CFeedBar@@UAEXXZ 2a1d5d10a2e8
@@ -3022,7 +3022,7 @@
 10050aa0 0x42 b ??1CFrenzyBar@@UAE@XZ 274f2cfab8e1
 10050af0 0xa5 b ?sub_10050af0@CFrenzyBar@@QAEXXZ df17ef5b0f68
 10050ba0 0xdd b ?sub_10050ba0@CFrenzyBar@@QAEXH_N@Z 215bcec7e9c0
-10050c80 0x23 b ?vfunc107@CFrenzyBar@@UAE_NXZ 931f7ad0a568
+10050c80 0x23 b ?ShouldDraw@CFrenzyBar@@UAE_NXZ ef09b2db08f8
 10050cb0 0x1a b ?vfunc112@CFrenzyBar@@UAEXXZ d64cbdb6f895
 10050cd0 0x8 b ?vfunc113@CFrenzyBar@@UAEXXZ baeb30478958
 10050ce0 0x22d b ?vfunc98@CFrenzyBar@@UAEXXZ c793b51bbce8
@@ -3037,8 +3037,8 @@
 10051100 0xb0 b ?sub_10051100@CHealthAnkh@@QAEXXZ 3e3eba8c78db
 100511b0 0x20 b ?vfunc114@CHealthAnkh@@UAEXH@Z df9e78c6b608
 100511d0 0x36 b ?vfunc115@CHealthAnkh@@UAEXH@Z 1df83c89735c
-10051210 0x23 b ?vfunc107@CHealthAnkh@@UAE_NXZ 14766ae0548b
-10051240 0x887 b ?vfunc98@CHealthAnkh@@UAEXXZ 20d20ef3274e
+10051210 0x23 b ?ShouldDraw@CHealthAnkh@@UAE_NXZ e2825fe69747
+10051240 0x887 b ?vfunc98@CHealthAnkh@@UAEXXZ dcc15c867c4b
 10051ad0 0x1 b ?vfunc97@CHealthAnkh@@UAEXXZ fd640cbc733a
 10051ae0 0x32 b ?sub_10051ae0@XKey1c@@QAEXD@Z 59f5f23da721
 10051b20 0x3 b ?sub_10051b20@@YGXH@Z 747a54fae2a6
@@ -3053,8 +3053,8 @@
 10051d40 0x5b b ??1CHudAreaIcon@@UAE@XZ d0f3431bf5bd
 10051da0 0x47 b ?sub_10051da0@CHudAreaIcon@@QAEPBDXZ 88f2f40a4526
 10051df0 0x51f b ?sub_10051df0@CHudAreaIcon@@QAEXXZ 96f03c368b5b
-100524a0 0x2ba b ?vfunc98@CHudAreaIcon@@UAEXXZ 51de221d9313
-10052760 0x37 b ?vfunc107@CHudAreaIcon@@UAE_NXZ abcd00456148
+100524a0 0x2ba b ?vfunc98@CHudAreaIcon@@UAEXXZ d6bea7070a00
+10052760 0x37 b ?ShouldDraw@CHudAreaIcon@@UAE_NXZ e5bb5a3c3079
 100527a0 0x1f b ?sub_100527a0@CUnknown100527a0@@QAEXD@Z 6daf84ae63d8
 100527c0 0x1a5 b ?vfunc114@CHudAreaIcon@@UAEXXZ 1cdd0320a12b
 10052970 0xb b ??_ECHudAreaIcon@@WBHA@AEPAXI@Z ec03bfffafb1
@@ -3065,10 +3065,10 @@
 10052ed0 0x15 b ?sub_10052ed0@@YA_NXZ 229ac167e546
 10052ef0 0x6 b ?sub_10052ef0@@YAHXZ 45bb0c9fa05d
 10052f00 0x12c b ??1CHudDialog@@UAE@XZ d14ea0b5e5f5
-10053080 0x6f b ?vfunc107@CHudDialog@@UAE_NXZ 760fbb7f7a57
+10053080 0x6f b ?ShouldDraw@CHudDialog@@UAE_NXZ 99023a0b61e1
 100530f0 0x10e b ?sub_100530f0@CHudDialog@@QAEXXZ c6d8c6196fd2
 10053200 0x2ca b ?sub_10053200@CHudDialog@@QAEXXZ 248dbf2157aa
-100534d0 0x294 b ?vfunc98@CHudDialog@@UAEXXZ 8b8c3e9d939f
+100534d0 0x294 b ?vfunc98@CHudDialog@@UAEXXZ 6ce7b19b8a36
 10053770 0x3d8 b ?sub_10053770@CHudDialog@@QAEH_N@Z 63439c8602d4
 10053b50 0x11e b ?sub_10053b50@CHudDialog@@QAEH_N@Z 849a179099b0
 10053c70 0x292 b ?sub_10053c70@CHudDialog@@QAEX_NHPBDHHPAH@Z 088818ca75fb
@@ -3108,7 +3108,7 @@
 10055980 0x71 b ??0CHudInfo@@QAE@H@Z 4941d81f9909
 10055a00 0x1e b ??_GCHudInfo@@UAEPAXI@Z 1c7effa33463
 10055a20 0x22 b ??1CHudInfo@@UAE@XZ 08d4fabd90b9
-10055a50 0x1b7 b ?vfunc98@CHudInfo@@UAEXXZ a89f8136b3d8
+10055a50 0x1b7 b ?vfunc98@CHudInfo@@UAEXXZ 95718b7e9133
 10055c10 0x102 b ?sub_10055c10@CHudInfo@@QAEXXZ be80a9ed98be
 10055d20 0xe b ?sub_10055d20@@YIHPAUV_10055d20@@@Z 6dd4162ec061
 10055d30 0x1d4 b ?sub_10055d30@CHudInfo_10055d30@@QAEXHHH@Z ba5d48aefc15
@@ -3129,8 +3129,8 @@
 100565b0 0x14c b ?sub_100565b0@CHudInfoBar@@QAEXXZ 87be5b2caa56
 10056700 0x151 b ?sub_10056700@CHudInfoBar@@QAEXXZ 8cd884dcadf7
 10056860 0x44 b ?sub_10056860@CHudInfoBar@@QAEXXZ 3a5b71718a79
-100568b0 0x5d b ?vfunc107@CHudInfoBar@@UAE_NXZ b41aff988050
-10056910 0x210 b ?vfunc98@CHudInfoBar@@UAEXXZ d71fe11b458b
+100568b0 0x5d b ?ShouldDraw@CHudInfoBar@@UAE_NXZ 6fecfdf43e1d
+10056910 0x210 b ?vfunc98@CHudInfoBar@@UAEXXZ 91d38cf65d3d
 10056b20 0x14 b ?vfunc116@CHudInfoBar@@UAEHHH@Z e872003a1de1
 10056b40 0x14 b ?vfunc115@CHudInfoBar@@UAEHHH@Z f5baab5ce967
 10056b60 0x54 b ?vfunc114@CHudInfoBar@@UAEHHHH@Z bf8c1704d558
@@ -3287,9 +3287,9 @@
 1005db00 0x1e b ??_GCHudTimerUI@@UAEPAXI@Z 6acef0f1f28f
 1005db20 0x22 b ??1CHudTimerUI@@UAE@XZ 67c7aa31239e
 1005db50 0x10e b ?sub_1005db50@CHudTimerUI@@QAEXXZ 325761316833
-1005dc60 0x2a8 b ?vfunc98@CHudTimerUI@@UAEXXZ 1d951061f474
+1005dc60 0x2a8 b ?vfunc98@CHudTimerUI@@UAEXXZ a118cba5bace
 1005df10 0xa b ?sub_1005df10@CUnknown1005df10@@QAEDD@Z dcaf10013c4c
-1005df20 0x43 b ?vfunc107@CHudTimerUI@@UAE_NXZ 4202eaa7fe5b
+1005df20 0x43 b ?ShouldDraw@CHudTimerUI@@UAE_NXZ 74dfcf330812
 1005df70 0x79 b ?vfunc114@CHudTimerUI@@UAEXHHH@Z 2e22eddbf12b
 1005dff0 0xb b ??_ECHudTimerUI@@WBHA@AEPAXI@Z c9d56c5861bc
 1005e000 0x6 b ?sub_1005e000@@YAHXZ ea7e23834f43
@@ -3299,11 +3299,11 @@
 1005e120 0x7c b ??1CHudUseIcon@@UAE@XZ b305243d3dc8
 1005e1a0 0x214 b ?sub_1005e1a0@CHudUseIcon@@QAEXXZ e704cf8e75e4
 1005e3c0 0xa b ?sub_1005e3c0@CUnknown1005e3c0@@QAEDD@Z bdcd1bfde7fc
-1005e3d0 0x30 b ?vfunc107@CHudUseIcon@@UAE_NXZ ca855a533c54
+1005e3d0 0x30 b ?ShouldDraw@CHudUseIcon@@UAE_NXZ eb27a8981d14
 1005e400 0x91 b ?sub_1005e400@CHudUseIcon@@QAEPBDH@Z cb5e5d00c66d
 1005e4a0 0x276 b ?sub_1005e4a0@CHudUseIcon@@QAEX_N@Z 55cf8716fe34
 1005e720 0x1c1 b ?sub_1005e720@UseIcon_1005e720@@QAE_NPAVC_BaseEntity@@@Z 53452da22d53
-1005e8f0 0x3f3 b ?vfunc98@CHudUseIcon@@UAEXXZ 15bf4f993e71
+1005e8f0 0x3f3 b ?vfunc98@CHudUseIcon@@UAEXXZ 8ab9c263cfff
 1005ecf0 0xb b ??_ECHudUseIcon@@WBHA@AEPAXI@Z 03a160db2e3b
 1005ed00 0x6 b ?sub_1005ed00@@YAHXZ fbece0d15bd4
 1005ed10 0x4 b ?sub_1005ed10@CUnknown1005ed10@@QAEDXZ af6eb8db2d8c
@@ -3312,10 +3312,10 @@
 1005edc0 0x1e b ??_GCItemInfo@@UAEPAXI@Z 3900cf356b2a
 1005ede0 0x32 b ??1CItemInfo@@UAE@XZ 7900537c8b53
 1005ee20 0x89 b ?sub_1005ee20@CItemInfo@@QAEXXZ 76be11b200b2
-1005eeb0 0x23 b ?vfunc107@CItemInfo@@UAE_NXZ d0229a33a574
+1005eeb0 0x23 b ?ShouldDraw@CItemInfo@@UAE_NXZ 28c298479b7d
 1005eee0 0xb b ?sub_1005eee0@CUnknown1005eee0@@QAEXXZ f478610e4963
 1005eef0 0x51 b ?sub_1005eef0@CItemInfo@@QAEXXZ 6b6ba8898889
-1005ef50 0xd8 b ?vfunc98@CItemInfo@@UAEXXZ 65f61775e405
+1005ef50 0xd8 b ?vfunc98@CItemInfo@@UAEXXZ 1a148598b332
 1005f030 0x1 b ?vfunc97@CItemInfo@@UAEXXZ 00b9ef188e3d
 1005f040 0x40 b ?sub_1005f040@CUnkFade@@QAEX_N@Z 2cd7a281f4b0
 1005f080 0x4 b ?sub_1005f080@CUnknown1005f080@@QAEDXZ 1f529840d9b5
@@ -3332,9 +3332,9 @@
 1005f290 0x4 b ?sub_1005f290@CUnknown1005f290@@QAEDXZ 1cccafac23df
 1005f2a0 0x1e b ??_GCMoneyBar@@UAEPAXI@Z f4add8fc9cab
 1005f2c0 0x22 b ??1CMoneyBar@@UAE@XZ c762da9c5ef4
-1005f2f0 0x23 b ?vfunc107@CMoneyBar@@UAE_NXZ ee8fb28a06c4
+1005f2f0 0x23 b ?ShouldDraw@CMoneyBar@@UAE_NXZ c7d305a9b660
 1005f320 0x12 b ?vfunc112@CMoneyBar@@UAEXXZ 2da03f46cbf8
-1005f340 0x1fc b ?vfunc98@CMoneyBar@@UAEXXZ 82d940aceeec
+1005f340 0x1fc b ?vfunc98@CMoneyBar@@UAEXXZ 6072f6e36e45
 1005f540 0x1 b ?vfunc97@CMoneyBar@@UAEXXZ e5355a42cedf
 1005f550 0x40 b ?sub_1005f550@CUnkFadeF@@QAEX_N@Z 589456570597
 1005f590 0x4d b ?sub_1005f590@@YGXHHPAH@Z b315bcb458e2
@@ -3346,11 +3346,11 @@
 1005f6e0 0x1e b ??_GCPhysicsHand@@UAEPAXI@Z 99f06653f76c
 1005f700 0x42 b ??1CPhysicsHand@@UAE@XZ e63872faf204
 1005f750 0x6e b ?sub_1005f750@CPhysicsHand@@QAEXXZ e55ee7473d44
-1005f7c0 0x23 b ?vfunc107@CPhysicsHand@@UAE_NXZ 5d64f7fd0043
+1005f7c0 0x23 b ?ShouldDraw@CPhysicsHand@@UAE_NXZ 3d3affb1ef2b
 1005f7f0 0xd b ?sub_1005f7f0@@YAXXZ e50c47763e04
 1005f800 0xf b ?sub_1005f800@CUnknown1005f800@@QAEHXZ e41b2c100b9b
 1005f810 0x81 b ?sub_1005f810@CPhysicsHand@@QAEXXZ 064fb4c9bb5e
-1005f8a0 0x183 b ?vfunc98@CPhysicsHand@@UAEXXZ c92979568117
+1005f8a0 0x183 b ?vfunc98@CPhysicsHand@@UAEXXZ f0fff054e38b
 1005fa30 0x1 b ?vfunc97@CPhysicsHand@@UAEXXZ 8c98ba46bcc8
 1005fa40 0xa b ?sub_1005fa40@@YADD@Z 382143fbf502
 1005fa50 0xa b ?sub_1005fa50@@YADD@Z af232e04d00c
@@ -3364,12 +3364,12 @@
 1005fc80 0x29 b ??1CProgBar@@UAE@XZ aab2f95734c5
 1005fcb0 0x35 b ?sub_1005fcb0@CUnknown1005fcb0@@QAEXXZ ab03cfd5d42e
 1005fcf0 0x9d b ?sub_1005fcf0@CProgBar@@QAE_NXZ d68e900127ca
-1005fd90 0x3c b ?vfunc107@CProgBar@@UAE_NXZ dfc569857579
+1005fd90 0x3c b ?ShouldDraw@CProgBar@@UAE_NXZ cfff89948382
 1005fdd0 0x32 b ?sub_1005fdd0@XKey0c@@QAEXD@Z 5b844acf2d24
 1005fe10 0x27 b ?vfunc112@CProgBar@@UAEXXZ fcbb3ffe0306
 1005fe40 0x5d b ?sub_1005fe40@CProgBar@@QAEXHHH@Z f5a15b1976a8
 1005fea0 0xc6 b ?sub_1005fea0@@YGPBDH@Z 584edc6192c1
-1005ff70 0x414 b ?vfunc98@CProgBar@@UAEXXZ 1abedd86fcaf
+1005ff70 0x414 b ?vfunc98@CProgBar@@UAEXXZ b51d3e7a4dfe
 10060390 0xb b ??_ECProgBar@@WBHA@AEPAXI@Z 59b41bd8b5d8
 100603a0 0x52 b ??0CSignTextBlock@@QAE@PAVPanel@vgui2@@PBD@Z b63dc018036d
 10060400 0x1e b ??_GCSignTextBlock@@UAEPAXI@Z b7f626e58137
@@ -3386,9 +3386,9 @@
 10060ab0 0x177 b ?sub_10060ab0@CSignUI@@QAEXXZ cc3c12fec06a
 10060c30 0x121 b ?sub_10060c30@CSignUI@@QAEXXZ 752ec171a775
 10060d60 0xd b ?sub_10060d60@CView@@QAEMXZ 598366611d43
-10060d70 0x4f0 b ?vfunc98@CSignUI@@UAEXXZ 23eaa8454ab5
+10060d70 0x4f0 b ?vfunc98@CSignUI@@UAEXXZ 1c30f0f2bd73
 10061260 0x25 b ?vfunc5_hud@CSignUI@@UAEX_N@Z 36943fa69185
-10061290 0x5 b ?vfunc107@CSignUI@@UAE_NXZ 25dda5127b95
+10061290 0x5 b ?ShouldDraw@CSignUI@@UAE_NXZ bbdb66a36510
 100612a0 0xca b ?vfunc114@CSignUI@@UAEXHHH@Z f297b99e35cb
 10061370 0x26 b ?sub_10061370@CUnknown10061370@@QAEXXZ d3769c29f07c
 100613a0 0x26 b ?sub_100613a0@CUnknown100613a0@@QAEXXZ f9ee49ea4044
@@ -3413,8 +3413,8 @@
 100624e0 0x1e b ??_GCStealth@@UAEPAXI@Z 366fb65a05c0
 10062500 0x110 b ??1CStealth@@UAE@XZ 4a72208d6a73
 10062610 0x4f b ?sub_10062610@CStealth@@QAEXXZ 1c14955b3f04
-10062660 0x23 b ?vfunc107@CStealth@@UAE_NXZ 0cb84e4d3ae3
-10062690 0xb78 b ?vfunc98@CStealth@@UAEXXZ 52a7de381673
+10062660 0x23 b ?ShouldDraw@CStealth@@UAE_NXZ e3b972d32833
+10062690 0xb78 b ?vfunc98@CStealth@@UAEXXZ 1f09b65b4363
 10063210 0x36c b ?sub_10063210@CStealth@@QAEXXZ c5e848d34f7b
 10063580 0x1 b ?vfunc97@CStealth@@UAEXXZ 7f26e99390c4
 10063590 0x32 b ?sub_10063590@XKey14@@QAEXD@Z d58b8fcc6492
@@ -3427,9 +3427,9 @@
 10063980 0x1e b ??_GCTargeted@@UAEPAXI@Z 8e86e30de026
 100639a0 0xd0 b ??1CTargeted@@UAE@XZ 676539adef19
 10063a70 0x20b b ?sub_10063a70@CTargeted@@QAEXXZ 85b3fcd4aaa9
-10063c80 0xb4 b ?vfunc107@CTargeted@@UAE_NXZ e47a49e36933
+10063c80 0xb4 b ?ShouldDraw@CTargeted@@UAE_NXZ 049301d7b2d1
 10063d40 0x23 b ?vfunc112@CTargeted@@UAEXXZ ec4a9ebb2381
-10063d70 0x938 b ?vfunc98@CTargeted@@UAEXXZ 02f0e2ebe366
+10063d70 0x938 b ?vfunc98@CTargeted@@UAEXXZ 206a54d4ae9f
 10064700 0x1b6 b ?sub_10064700@@YGXPAVCHUDSprite@@HM@Z 3be589aafc09
 100648c0 0x99 b ?sub_100648c0@@YGXPAVCHUDSprite@@@Z b8b98b44fbe5
 10064960 0x9e b ?sub_10064960@@YGXPAVCHUDSprite@@H@Z e17bad755969
@@ -3612,7 +3612,7 @@
 1007ad90 0x3b5 b ?vfunc21@C_BaseCombatWeapon@@UAEXXZ 93e157b1687c
 1007b150 0xc b ?sub_1007b150@@YAMXZ 2d7a7c415028
 1007b160 0x11 b ?sub_1007b160@C_BaseCombatWeapon@@QAEPAXXZ cee0af547aba
-1007b180 0xb4 b ?sub_1007b180@C_BaseCombatWeapon@@QAEPADXZ 4432feb3e044
+1007b180 0xb4 b ?sub_1007b180@C_BaseCombatWeapon@@QAEPADXZ af0bb318c7bf
 1007b250 0x351 b ?sub_1007b250@CWeaponCopy@@QAEPAU1@PBU1@@Z fb879ffb5644
 1007b5b0 0x3f b ?sub_1007b5b0@C_BaseCombatWeapon@@QAEPAUWpnSlot_t@@XZ 610b03feaef2
 1007b5f0 0xd b ?vfunc215@C_BaseCombatWeapon@@UAEHH@Z ac9db8cdcba5
@@ -4630,7 +4630,7 @@
 100a7b80 0xaf b ?vfunc158@C_BasePlayer@@UAEXXZ a82c1e4925c9
 100a7c30 0xb b ?vfunc163@C_BasePlayer@@UAE_NXZ cbcfaaa7ce20
 100a7c40 0x288 b ?vfunc159@C_BasePlayer@@UAEXHHH@Z cca623813aa5
-100a7ed0 0x160 b ?vfunc160@C_BasePlayer@@UAE_N_N@Z e6e6936ef2f5
+100a7ed0 0x160 b ?vfunc160@C_BasePlayer@@UAE_N_N@Z dda1d1ca4734
 100a8030 0x8 b ?vfunc171@C_BasePlayer@@UAEHXZ 73d925a8d101
 100a8040 0x30 b ?vfunc173@C_BasePlayer@@UAEHXZ cbdf0d78e6c4
 100a8070 0x3a3 b ?vfunc161@C_BasePlayer@@UAEXXZ c3583186de44
@@ -5016,7 +5016,7 @@
 100bbc70 0x1 b ?vfunc2@C_GameRules@@UAEXXZ 697015e511ba
 100bbc80 0x1 b ?vfunc3@C_GameRules@@UAEXXZ fe2d4e3df534
 100bbc90 0x5 b ?vfunc4@C_GameRules@@UAE_NHH@Z 4a2669e3b4d0
-100bbca0 0xb0 b ?vfunc5@CHudCounterElement@@UAEXH@Z d0c355ceb8ab
+100bbca0 0xb0 b ?vfunc5@CHudCounterElement@@UAEXM@Z 7793ed6e72b2
 100bbd50 0x30 b ?sub_100bbd50@CUnknown100bbd50@@QAEPAXHH@Z e9f627b83d0a
 100bbd80 0x1 b ?vfunc1@CHudElement@@UAEXXZ b90fcb7f382e
 100bbd90 0x1 b ?vfunc2@CHudElement@@UAEXXZ 321fad3106af
@@ -5039,7 +5039,7 @@
 100bc150 0x1f b ?sub_100bc150@CUnknown100bc150@@QAEXXZ 0d0318bc26bb
 100bc170 0x5 b ?sub_100bc170@@YGHHH@Z 2196e994dd9b
 100bc180 0x3b b ?sub_100bc180@CUnknown100bc180@@QAEHH@Z 165ceaa6a1f3
-100bc1c0 0xfe b ?vfunc5@CHudEntityElement@@UAEXH@Z 35845e9c17e2
+100bc1c0 0xfe b ?vfunc5@CHudEntityElement@@UAEXM@Z 1c326a332db2
 100bc2c0 0x30 b ?sub_100bc2c0@CUnknown100bc2c0@@QAEPAXHH@Z e72f4471d9a2
 100bc2f0 0x1e b ??_GCHudEntityElement@@UAEPAXI@Z f21ffa4810cc
 100bc310 0x6 b ?sub_100bc310@@YAPBDXZ 76ea6c2c5646
@@ -6297,9 +6297,9 @@
 100f03e0 0x2a b ?sub_100f03e0@HistoryResource@@QAEXHHH@Z bd6e13944e0b
 100f0410 0x1e b ?sub_100f0410@Hist_100f0410@@QAEXXZ 1ba1634b59e9
 100f0430 0x21 b ?sub_100f0430@CHudHistoryResource@@QAE_NXZ 8ff190e6cd38
-100f0460 0x3 b ?vfunc5@CHudHistoryResource@@UAEXH@Z 09426684234d
+100f0460 0x3 b ?vfunc5@CHudHistoryResource@@UAEXM@Z 686b37350fb9
 100f0510 0x29 b ?sub_100f0510@CUnknown100f0510@@QAEPAXH@Z b897a93d0980
-100f0540 0x3 b ?vfunc5@CHudElement@@UAEXH@Z 98b59c7513cc
+100f0540 0x3 b ?vfunc5@CHudElement@@UAEXM@Z 8b799206438b
 100f0550 0x1e b ??_GCHudElement@@UAEPAXI@Z 79c6d8fc8279
 100f0570 0x12 b ?sub_100f0570@CUnknown100f0570@@QAEHXZ c2219e4161e9
 100f0590 0xa b ?vfunc11@CHudElement@@UAE_ND@Z 0b684534af11
@@ -6380,7 +6380,7 @@
 100f27b0 0x26 b ?sub_100f27b0@VHud2@@QAEXHHH@Z b8056322f61a
 100f27e0 0x2d b ?sub_100f27e0@@YGXHHH@Z 44cc874f6f89
 100f2850 0x5a b ?sub_100f2850@@YAXPAUFovVar@@@Z 30ee43dd7e1c
-100f28d0 0xfd b ?sub_100f28d0@CHud@@QAEXXZ 07e035d05609
+100f28d0 0xfd b ?sub_100f28d0@CHud@@QAEXXZ b360b52ba2d1
 100f29d0 0x221 b ?sub_100f29d0@CHud@@QAEHMH@Z 726bfef515d0
 100f2c00 0x3c b ?sub_100f2c00@@YAXPAH00H@Z 118786917935
 100f2c40 0xb4 b ?sub_100f2c40@CUnknown100f2c40@@QAEHHHHPBDHHHH@Z c3a20ed81ed1
@@ -7028,7 +7028,7 @@
 1010e7f0 0x1b4 b ?sub_1010e7f0@CHudMessage@@QAEXXZ 2efa3479524d
 1010e9b0 0x169 b ?sub_1010e9b0@CHudMessage@@QAEXXZ eb9fa100ec78
 1010eb20 0x1e6 b ?sub_1010eb20@CHudMessage@@QAEXPAUclient_textmessage_s@@M@Z e25f04e33f0c
-1010ed10 0x21 b ?vfunc9@CHudMessage@@UAE_NXZ 77a8ed259f09
+1010ed10 0x21 b ?ShouldDraw@CHudMessage@@UAE_NXZ 9178d6d3979f
 1010ed40 0x2af b ?vfunc5@CHudMessage@@UAEXM@Z 5594e9413957
 1010eff0 0x3a b ?sub_1010eff0@CView1010eff0@@QAEXHM@Z d8850e223839
 1010f030 0x3f b ?sub_1010f030@CView1010eff0@@QAEXHHH@Z 034c0a7d39bd
@@ -7807,7 +7807,7 @@
 1012b3d0 0x1a b ?sub_1012b3d0@@YAHXZ 41f151ef3567
 1012b3f0 0xf7 b ?sub_1012b3f0@CSRHandlerView@@QAE_NPAVCSaveRestoreData@@@Z dec2c4d120a1
 1012b4f0 0xd1 b ?vfunc7@CEntitySaveRestoreBlockHandler@@UAEXPAVCRestore@@HH@Z c563d7d88e20
-1012b5f0 0x6 b ?vfunc0@CEntitySaveRestoreBlockHandler@@UAEHXZ 313a6ec46a1d
+1012b5f0 0x6 b ?GetBlockName@CEntitySaveRestoreBlockHandler@@UAEPBDXZ c93f0f05f9bc
 1012b600 0x5 b ?vfunc1@CEntitySaveRestoreBlockHandler@@UAE_NPAVCUnknown101a2c30@@@Z 41b63fb3ce84
 1012b610 0xc1 b ?vfunc2@CEntitySaveRestoreBlockHandler@@UAEXPAVCSave@@@Z dc9bb8743c73
 1012b6e0 0x73 b ?vfunc3@CEntitySaveRestoreBlockHandler@@UAEXPAVCSave@@@Z 7c30637d9ccc
@@ -8739,7 +8739,7 @@
 1014e600 0x30 b ?sub_1014e600@CUnknown101e9f10@@QAEDHHHH@Z 9199c8156797
 1014e630 0x4d b ?sub_1014e630@CNamedList9fd0@@QAEHPBD@Z 98758a00e1cb
 1014e680 0x4d b ?sub_1014e680@CNamedList9fd0@@QAEHPBD@Z e474a5410003
-1014e6d0 0x4c b ?sub_1014e6d0@CUnknown101f0e50@@QAEPAVCVTraitEffectGroup_t@@H@Z b2b9d32fefab
+1014e6d0 0x4c b ?sub_1014e6d0@CUnknown101f0e50@@QAEPAVCVTraitEffectGroup_t@@H@Z fd91c882af3c
 1014edb0 0xa b ?sub_1014edb0@@YAHH@Z 4878777792ff
 1014edc0 0xa b ?sub_1014edc0@@YAHH@Z 2bc626dd5e8e
 1014edd0 0xa b ?sub_1014edd0@@YAHH@Z 36ac5366de2a
@@ -9047,7 +9047,7 @@
 10157b30 0x4d b ?sub_10157b30@CNamedListX@@QAEHPBD@Z 60d0376dc38a
 10157b80 0x4d b ?sub_10157b80@CNamedListX@@QAEHPBD@Z ee9abb3ba569
 10157bd0 0x41 b ?sub_10157bd0@CUnknown101f1a30@@QAEHPBD@Z 1b05d1c106a7
-10157c20 0x4c b ?sub_10157c20@CUnknown101f0e50@@QAEPAVCVTraitEffectGroup_t@@H@Z 3522bbb48b1d
+10157c20 0x4c b ?sub_10157c20@CUnknown101f0e50@@QAEPAVCVTraitEffectGroup_t@@H@Z abb67816d5b2
 10157c80 0xa b ?sub_10157c80@@YAHH@Z 0b347b70bdb9
 10157c90 0xa b ?sub_10157c90@@YAHH@Z e01a18f3a688
 10157ca0 0xa b ?sub_10157ca0@@YAHH@Z 51ec15a5fa94
@@ -9669,7 +9669,7 @@
 1016eea0 0x48 b ?sub_1016eea0@CUnknown1016eea0@@QAEHH@Z 49d1321fd16e
 1016eef0 0x5 b ?Think@VBarterUI@@UAEXXZ 89d35ba7fe2f
 1016ef00 0x1 b ?sub_1016ef00@@YAXXZ 65e3af022428
-1016ef10 0x21 b ?vfunc9@VBarterUI@@UAE_NXZ 0e016bad0e43
+1016ef10 0x21 b ?ShouldDraw@VBarterUI@@UAE_NXZ ae9beb6601b9
 1016ef40 0x180 b ?sub_1016ef40@VBarterUI@@QAEXXZ 45387bf295d3
 1016f0c0 0xe9 b ?sub_1016f0c0@VBarterView@@QAEXXZ a430a31b1e59
 1016f1b0 0x10a b ?sub_1016f1b0@VBarterUI@@QAEXH@Z d371c9dd30fd
@@ -9756,7 +9756,7 @@
 10173110 0xf7 b ?sub_10173110@CharEditPanel@@QAEXXZ 7e4ff805724a
 10173210 0x60 b ?sub_10173210@@YIXPAX0PAH10PAUCStatList@@@Z 4fc869dd1afa
 10173270 0xa8 b ?sub_10173270@Panel@vgui2@@QAEXXZ 977d626cf0a2
-10173320 0x21 b ?vfunc9@CharEditPanel@@UAE_NXZ 5f0802567556
+10173320 0x21 b ?ShouldDraw@CharEditPanel@@UAE_NXZ 197be62bd788
 10173350 0x54 b ?sub_10173350@ObjV@@QAEXXZ 0f5cda3680cc
 101733b0 0x12 b ?sub_101733b0@CUnknown101733b0@@QAEXXZ 3c5ac7d05a75
 101733d0 0xb0 b ?sub_101733d0@CharEditPanel@@QAEX_N@Z d6939d030880
@@ -9805,7 +9805,7 @@
 10174c30 0x1 b ?Think@VCharWizardUI@@UAEXXZ aa9e34ac37b0
 10174c40 0x1 b ?sub_10174c40@@YAXXZ 896ff897246d
 10174c50 0xc b ?sub_10174c50@CView@@QAEXXZ b2418fd6f34a
-10174c60 0x1b b ?sub_10174c60@VCharWizardUI@@QAEHXZ 166254c9fb04
+10174c60 0x1b b ?ShouldDraw@VCharWizardUI@@UAE_NXZ e823659371d1
 10174c80 0x41 b ?sub_10174c80@CScorePanelTemp@@QAEXH@Z 954e7617ffe5
 10174cd0 0x3f b ?sub_10174cd0@CUnknown10175020@@QAEXXZ cfb528bf6bec
 10174d10 0x27 b ?sub_10174d10@S10174d10@@QAEXXZ 21e6ea1176bf
@@ -10063,7 +10063,7 @@
 101839a0 0x28 b ?vfunc21@VHotkeysUI@@UAEHH@Z 715e7cdac8ad
 101839d0 0x1 b ?Think@VHotkeysUI@@UAEXXZ 3ac4c9de291a
 101839e0 0x8 b ?sub_101839e0@CUnknown101839e0@@QAEHXZ 17dcdd24bd0d
-101839f0 0x27 b ?vfunc107@VHotkeysUI@@UAE_NXZ 3c858d5393b5
+101839f0 0x27 b ?ShouldDraw@VHotkeysUI@@UAE_NXZ b0a2151a8ab6
 10183a20 0x75 b ?sub_10183a20@CUnknown10183a20@@QAEXXZ 9c12bd8d9c0a
 10183aa0 0x1a b ?sub_10183aa0@CUnknown10183aa0@@QAEHXZ e48fabcc0138
 10183ac0 0x7 b ?sub_10183ac0@CUnknown10183ac0@@QAEDXZ 97286c46b9c8
@@ -10106,7 +10106,7 @@
 101869a0 0x1 b ?Think@VItemInfoUI@@UAEXXZ f2bbaeadb5a3
 101869b0 0x1 b ?sub_101869b0@@YAXXZ 78a1ad125031
 101869c0 0xc b ?sub_101869c0@@YIXPAUV_101869c0@@@Z dc118b874e66
-101869d0 0x21 b ?vfunc9@VItemInfoUI@@UAE_NXZ d7ba4712e567
+101869d0 0x21 b ?ShouldDraw@VItemInfoUI@@UAE_NXZ 4c3b38f1bb14
 10186a00 0x42 b ?sub_10186a00@CUnknown10186a00@@QAEHXZ e60f31de6433
 10186a50 0x22 b ?sub_10186a50@CView@@QAEXXZ 405312e88cec
 10186a80 0x7 b ?sub_10186a80@CUnknown10186a80@@QAEDXZ 7aa702732e6a
@@ -10162,7 +10162,7 @@
 10187a90 0x3c b ?sub_10187a90@CUnknown10187a90@@QAEHH@Z 96705e027049
 10187ad0 0x1 b ?Think@VMapScreenUI@@UAEXXZ 89e795c36ae9
 10187ae0 0xc b ?sub_10187ae0@CView@@QAEXXZ 92ac235ff21b
-10187af0 0x21 b ?vfunc9@VMapScreenUI@@UAE_NXZ 6277a64c141e
+10187af0 0x21 b ?ShouldDraw@VMapScreenUI@@UAE_NXZ a0421717a595
 10187b20 0xc1 b ?sub_10187b20@CScorePanelSetup@@QAEXXZ 2f3e101231bd
 10187bf0 0x13 b ?sub_10187bf0@CUnknown10187bf0@@QAEXXZ 36659c8bad7d
 10187c10 0x7 b ?sub_10187c10@CUnknown10187c10@@QAEDXZ 87a5f6a3e45a
@@ -10683,13 +10683,13 @@
 101a7ac0 0x76 b ?sub_101a7ac0@@YAXPAX@Z 3ada5d992efd
 101a7b40 0x30 b ?sub_101a7b40@@YAXPAVCHudElement@@@Z 03555fa9fe60
 101a7b70 0x30 b ?sub_101a7b70@@YAXPAVCHudElement@@@Z 89e6730b11ea
-101a7ba0 0x1e b ?vfunc9@CHudWeaponSelection@@UAE_NXZ 1ee1c79d3db0
-101a7bc0 0x3e b ?vfunc5@CHudWeaponSelection@@UAEXH@Z 83ec31e40f5d
+101a7ba0 0x1e b ?ShouldDraw@CHudWeaponSelection@@UAE_NXZ e4f3c5235b03
+101a7bc0 0x3e b ?vfunc5@CHudWeaponSelection@@UAEXM@Z d22b13aeae19
 101a7c00 0x74 b ?sub_101a7c00@@YAPAUElemView@@PAU1@PBDHH@Z 90cbf40d5ac6
 101a7c80 0x206 b ?sub_101a7c80@@YAPAUHudTex_7c80@@PBDPAH@Z f241af9f6daa
 101a7e90 0x8d b ?sub_101a7e90@@YGXHHPAH0HH@Z 661291653b07
 101a7f20 0x7f b ?sub_101a7f20@CHudWeaponSelection@@QAEXPBDHHHH@Z f6b8fbe442fb
-101a7fa0 0xb73 b ?sub_101a7fa0@CHudWeaponSelection@@QAEXHPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z 1ce8aeec92be
+101a7fa0 0xb73 b ?sub_101a7fa0@CHudWeaponSelection@@QAEXMPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z 989f6c6e6320
 101a8b20 0x10 b ?sub_101a8b20@@YAXXZ 78ce8e5bc6e7
 101a8b30 0x16 b ?sub_101a8b30@@YAHXZ 3050e438c8e2
 101a8ba0 0x10 b ?sub_101a8ba0@@YAXXZ 4580a983cc86

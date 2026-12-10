@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
+# written by pcdecomp standalone from copy 1f847dc92020; do not edit by hand
 descriptors 1026c588
 iat 101e3000 0x1f0
 dll USER32.dll 1026c6e4 101e30e4 1026c808

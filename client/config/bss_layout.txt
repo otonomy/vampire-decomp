@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy e71eece2b95c; do not edit by hand
+# written by pcdecomp standalone from copy 1f847dc92020; do not edit by hand
 rename bss_bss 7 .bss$104d27441 .bss$z04d27441
 rename bss_bss 9 .bss$104a3a5c1 .bss$z04a3a5c1
 rename bss_bss 12 .bss$1049d5ac1 .bss$z049d5ac1
@@ -1922,7 +1922,7 @@ rename i100c3b90 4 .bss .bss$104a4ce00
 rename i100c4cb0 4 .bss .bss$104a4d780
 rename i100c4d40 4 .bss .bss$104a4f040
 rename i100c4d80 4 .bss .bss$104a4f000
-rename i100c5090 15 .bss .bss$104a4f180
+rename i100c5090 17 .bss .bss$104a4f180
 rename i100c65d0 4 .bss .bss$104a4fb40
 rename i100c66a0 4 .bss .bss$104a4fa00
 rename i100c66e0 4 .bss .bss$104a4f9c0
