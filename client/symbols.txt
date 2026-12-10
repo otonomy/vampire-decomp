@@ -3501,6 +3501,7 @@
 0x10060d60 func   ?sub_10060d60@CView@@QAEMXZ CView::sub_10060d60
 0x10060d70 func   ?vfunc98@CSignUI@@UAEXXZ CSignUI::vfunc98
 0x10061260 func   ?vfunc5_hud@CSignUI@@UAEX_N@Z CSignUI::vfunc5_hud
+0x10061290 func   ?ShouldDraw@CSignUI@@UAE_NXZ CSignUI::ShouldDraw
 0x10061290 func   ?vfunc107@CSignUI@@UAE_NXZ CSignUI::vfunc107
 0x100612a0 func   ?vfunc114@CSignUI@@UAEXHHH@Z CSignUI::vfunc114
 0x10061370 func   ?sub_10061370@CUnknown10061370@@QAEXXZ CUnknown10061370::sub_10061370
