@@ -7377,6 +7377,7 @@
 0x1010f7f0 func   ?sub_1010f7f0@CView@@QAEXPAX@Z CView::sub_1010f7f0
 0x1010f800 func   ?vfunc7@CMoveHelperClient@@UAE_NXZ CMoveHelperClient::vfunc7
 0x1010f810 func   ?sub_1010f810@@YGXH@Z sub_1010f810
+0x1010f810 func   ?vfunc8@CMoveHelperClient@@UAEXH@Z CMoveHelperClient::vfunc8
 0x1010f820 func   ?sub_1010f820@@YGNH@Z sub_1010f820
 0x1010f830 func   ?sub_1010f830@@YG_NPBUH@@@Z sub_1010f830
 0x1010f870 func   ?sub_1010f870@CUtlVector96@@QAEXHH@Z CUtlVector96::sub_1010f870
