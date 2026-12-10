@@ -267,7 +267,7 @@ bool CHudWeaponSelection::vfunc9()
 #include "C_BasePlayer.h"
 bool sub_1018c770();
 // TARGET: CHudWeaponSelection::vfunc5
-void CHudWeaponSelection::vfunc5(int a)
+void CHudWeaponSelection::vfunc5(float a)
 {
     C_BasePlayer *p = C_BasePlayer::GetLocalPlayer();
     if (p && !sub_1018c770()) {

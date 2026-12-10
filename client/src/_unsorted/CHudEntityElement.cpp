@@ -27,7 +27,7 @@ int sub_100ccbd0(const char *);
 int sub_100cd100();
 int sub_100cd0f0();
 struct HudEntView { int pad[4]; int m_i10; HudEntData *m_pData; };
-void CHudEntityElement::vfunc5(int)
+void CHudEntityElement::vfunc5(float)
 {
 	HudEntView *self = (HudEntView *)this;
 	if (!self->m_i10)

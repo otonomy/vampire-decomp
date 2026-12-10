@@ -227,7 +227,7 @@ bool CHudHistoryResource::sub_100f0430()
 
 // FUNCTION: 0x100f0460 size=0x3
 #include "CHudHistoryResource.h"
-void CHudHistoryResource::vfunc5(int a0)
+void CHudHistoryResource::vfunc5(float flTime)
 {
 }
 // END FUNCTION

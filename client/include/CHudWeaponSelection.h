@@ -11,13 +11,13 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     void *m_pSelection;
     virtual void vfunc1();
     virtual void vfunc2();
-    virtual void vfunc5(int);
+    virtual void vfunc5(float);
     virtual void Think();
     virtual void vfunc7();
     virtual bool vfunc9();
     void sub_101a7a00();
     void sub_101a79f0();
-    void sub_101a7fa0(int, class C_BasePlayer *, class C_BaseCombatWeapon *, int, int, int, int, int);
+    void sub_101a7fa0(float, class C_BasePlayer *, class C_BaseCombatWeapon *, int, int, int, int, int);
     void sub_101a7e90(int font, const char *str, int &ox, int &oy, int w, int h);
     void sub_101a7f20(const char *str, int x, int y, int w, int h);
 };

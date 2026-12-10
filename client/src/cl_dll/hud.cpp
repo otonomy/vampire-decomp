@@ -62,7 +62,7 @@ bool CHudElement::vfunc10()
 
 // FUNCTION: 0x100f0540 size=0x3
 #include "CHudElement.h"
-void CHudElement::vfunc5(int a0)
+void CHudElement::vfunc5(float flTime)
 {
 }
 // END FUNCTION

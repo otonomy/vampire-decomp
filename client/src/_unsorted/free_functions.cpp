@@ -158488,7 +158488,7 @@ struct WpnAmmo_101a7fa0
 };
 #define AMMO(p) ((WpnAmmo_101a7fa0 *)(p))
 
-void CHudWeaponSelection::sub_101a7fa0(int, C_BasePlayer *pPlayer, C_BaseCombatWeapon *pSelectedWeapon, int, int, int, int, int)
+void CHudWeaponSelection::sub_101a7fa0(float, C_BasePlayer *pPlayer, C_BaseCombatWeapon *pSelectedWeapon, int, int, int, int, int)
 {
 	HudIcon_101a7fa0 *pIcon = (HudIcon_101a7fa0 *)gHUD.GetIcon("Category_0");
 	int catW = XRES(100);
