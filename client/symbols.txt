@@ -11121,6 +11121,7 @@
 0x101a7e90 func   ?sub_101a7e90@@YGXHHPAH0HH@Z sub_101a7e90
 0x101a7f20 func   ?sub_101a7f20@CHudWeaponSelection@@QAEXPBDHHHH@Z CHudWeaponSelection::sub_101a7f20
 0x101a7fa0 func   ?sub_101a7fa0@CHudWeaponSelection@@QAEXHPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z CHudWeaponSelection::sub_101a7fa0
+0x101a7fa0 func   ?sub_101a7fa0@CHudWeaponSelection@@QAEXMPAVC_BasePlayer@@PAVC_BaseCombatWeapon@@HHHHH@Z CHudWeaponSelection::sub_101a7fa0
 0x101a8b20 func   ?sub_101a8b20@@YAXXZ sub_101a8b20
 0x101a8b30 func   ?sub_101a8b30@@YAHXZ sub_101a8b30
 0x101a8ba0 func   ?sub_101a8ba0@@YAXXZ sub_101a8ba0
