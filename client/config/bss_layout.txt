@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy b159bb3bcc7a; do not edit by hand
+# written by pcdecomp standalone from copy 3b504e358414; do not edit by hand
 rename bss_bss 7 .bss$104d27441 .bss$z04d27441
 rename bss_bss 9 .bss$104a3a5c1 .bss$z04a3a5c1
 rename bss_bss 12 .bss$1049d5ac1 .bss$z049d5ac1

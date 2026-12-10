@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy b159bb3bcc7a; do not edit by hand
+# written by pcdecomp standalone from copy 3b504e358414; do not edit by hand
 10001000 ??_H@YGXPAXIHP6EX0@Z@Z
 10001000 ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z
 10001000 ?sub_10001000@@YGXPAXHH0@Z
@@ -48678,6 +48678,7 @@
 102de8e0 ?g_102de8e0@@3VRecvTable@@A
 102de8f8 b10003390/?RecvProps@?1??ClientClassInit@@YAHPAUignored@DT_ItemPhysicsHand@@@Z@4PAVRecvProp@@A
 102de9fc b10003390/?$S1@?1??ClientClassInit@@YAHPAUignored@DT_ItemPhysicsHand@@@Z@4EA
+102dea00 $target_102dea00
 102dea30 b10003680/?$S1@?1??ClientClassInit@@YAHPAUignored@DT_ItemGKeyring@@@Z@4EA
 102dea34 ?g_102dea34@@3HA
 102dea38 ?g_102dea38@@3VRecvTable@@A
@@ -48690,12 +48691,15 @@
 102deaec ?g_102deaec@lifted@@3DA
 102deb04 b10003aa0/?$S1@?1??ClientClassInit@@YAHPAUignored@DT_ItemKeyGeneric@@@Z@4EA
 102deb08 b10003aa0/?RecvProps@?1??ClientClassInit@@YAHPAUignored@DT_ItemKeyGeneric@@@Z@4PAVRecvProp@@A
+102deba4 $target_102deba4
+102debd0 $target_102debd0
 102dec00 ?g_102dec00@@3UClientClassReg@@A
 102dec00 ?g_102dec00@lifted@@3DA
 102dec18 b10003ea0/?RecvProps@?1??ClientClassInit@@YAHPAUignored@DT_OccultRegen@@@Z@4PAVRecvProp@@A
 102decec ?g_102decec@@3HA
 102decf0 ?g_102decf0@@3VRecvTable@@A
 102ded04 b10003ea0/?$S1@?1??ClientClassInit@@YAHPAUignored@DT_OccultRegen@@@Z@4EA
+102ded08 $target_102ded08
 102ded38 ?g_102ded38@@3HA
 102ded3c ?g_102ded3c@@3VRecvTable@@A
 102ded50 ?g_102ded50@@3UClientClassReg@@A
