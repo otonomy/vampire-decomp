@@ -7564,6 +7564,7 @@
 0x101182b0 func   ?sub_101182b0@@YGXPAUParticleV@@M@Z sub_101182b0
 0x10118360 func   ?vfunc10@CSimpleEmitter@@UAEMPAUSimpleParticleAux_t@@M@Z CSimpleEmitter::vfunc10
 0x10118380 func   ?vfunc12@CSimpleEmitter@@QAE?AVVector@@PBUSimpleParticleC_t@@M@Z CSimpleEmitter::vfunc12
+0x10118380 func   ?vfunc12@CSimpleEmitter@@UAE?AVVector@@PBUSimpleParticleC_t@@M@Z CSimpleEmitter::vfunc12
 0x10118430 func   ?sub_10118430@SE@@QAE_NPAUSimpleParticle@@PAUParticleDraw@@AAM@Z SE::sub_10118430
 0x101187e0 func   ?sub_101187e0@CUnknown101187e0@@QAEPAXH@Z CUnknown101187e0::sub_101187e0
 0x10118800 func   ??_GCEmberEffect@@UAEPAXI@Z ??_GCEmberEffect@@UAEPAXI@Z
