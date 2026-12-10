@@ -5958,6 +5958,7 @@
 0x100d2e00 func   ?vfunc13@CClientLeafSystem@@QAEXPAXHH0@Z CClientLeafSystem::vfunc13
 0x100d2e00 func   ?vfunc13@CClientLeafSystem@@UAEXPAXHH0@Z CClientLeafSystem::vfunc13
 0x100d3310 func   ?vfunc21@CClientLeafSystem@@QAEPAXG@Z CClientLeafSystem::vfunc21
+0x100d3310 func   ?vfunc21@CClientLeafSystem@@UAEPAXG@Z CClientLeafSystem::vfunc21
 0x100d3330 func   ?sub_100d3330@LLView2@@QAEHG@Z LLView2::sub_100d3330
 0x100d3370 func   ?sub_100d3370@CUnknown100d3370@@QAEXXZ CUnknown100d3370::sub_100d3370
 0x100d3380 func   ?sub_100d3380@UtlMem@@QAEXXZ UtlMem::sub_100d3380
