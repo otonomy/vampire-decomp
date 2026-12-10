@@ -10600,6 +10600,7 @@
 0x10187ff0 func   ?sub_10187ff0@@YAHXZ sub_10187ff0
 0x10188000 func   ?Think@VMapScreenUI@@WBA@AEXXZ VMapScreenUI::Think
 0x10188010 func   ??_EVMapScreenUI@@WBA@AEPAXI@Z ??_EVMapScreenUI@@WBA@AEPAXI@Z
+0x10188020 func   ?ShouldDraw@VMapScreenUI@@WBA@AE_NXZ VMapScreenUI::ShouldDraw
 0x10188030 func   ??1QuestLogPanel@@UAE@XZ QuestLogPanel::~QuestLogPanel
 0x10188050 func   ??_GQuestLogPanel@@UAEPAXI@Z ??_GQuestLogPanel@@UAEPAXI@Z
 0x10188070 func   ??0VQQuestButton@@QAE@HHH@Z VQQuestButton::VQQuestButton
