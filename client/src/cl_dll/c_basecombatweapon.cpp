@@ -1169,9 +1169,13 @@ void *C_BaseCombatWeapon::sub_1007b160()
 #include "CVDmg_t.h"
 #include "CWeaponCopy.h"
 extern CWeaponCopy g_10477358;
+struct CVDmgStatic_1007b180 : public CVDmg_t	// the static destroys itself with CVDmg_t's destructor (0x10158790)
+{
+	~CVDmgStatic_1007b180();
+};
 char *C_BaseCombatWeapon::sub_1007b180()
 {
-	static CVDmg_t s_dmg;
+	static CVDmgStatic_1007b180 s_dmg;
 	char *p = (char *)sub_1007b160();
 	int *w = (int *)(*(int *)((char *)this + 0x8a8));
 	int i;
