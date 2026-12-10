@@ -5940,6 +5940,7 @@
 0x100d2a10 func   ?vfunc10@CClientLeafSystem@@QAEHHHH@Z CClientLeafSystem::vfunc10
 0x100d2a10 func   ?vfunc10@CClientLeafSystem@@UAEHHHH@Z CClientLeafSystem::vfunc10
 0x100d2a40 func   ?sub_100d2a40@CClientLeafSystem@@QAEXHH@Z CClientLeafSystem::sub_100d2a40
+0x100d2a40 func   ?sub_100d2a40@CClientLeafSystem@@UAEXHH@Z CClientLeafSystem::sub_100d2a40
 0x100d2b00 func   ?vfunc8@CClientLeafSystem@@QAEXHHPAI0@Z CClientLeafSystem::vfunc8
 0x100d2b00 func   ?vfunc8@CClientLeafSystem@@UAEXHHPAI0@Z CClientLeafSystem::vfunc8
 0x100d2b30 func   ?vfunc9@CClientLeafSystem@@QAE_NHH@Z CClientLeafSystem::vfunc9
