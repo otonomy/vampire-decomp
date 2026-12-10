@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 36eb82ea1682; do not edit by hand
+# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
 101cb0c0 s3tc.lib 1 .\Release\s3_intrf.obj 5
 101cb0f0 s3tc.lib 1 .\Release\s3_intrf.obj 7
 101cb120 s3tc.lib 1 .\Release\s3_intrf.obj 9
@@ -776,6 +776,7 @@
 102ca87c LIBC.LIB 289 build\intel\st_obj\initnum.obj 3
 102cb8b0 LIBC.LIB 564 build\intel\st_obj\strftime.obj 20
 102cd404 LIBC.LIB 75 build\intel\st_obj\undname.obj 48
+102d0940 LIBC.LIB 81 build\intel\st_obj\fileinfo.obj 1
 102d8db4 LIBC.LIB 90 build\intel\st_obj\execvpe.obj 2
 102d968c LIBC.LIB 75 build\intel\st_obj\undname.obj 61
 102d9708 LIBC.LIB 75 build\intel\st_obj\undname.obj 62

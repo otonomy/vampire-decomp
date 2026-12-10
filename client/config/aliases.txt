@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 36eb82ea1682; do not edit by hand
+# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
 ??0BigV_10142340@@QAE@H@Z ?sub_10142340@BigV_10142340@@QAEPAU1@H@Z
 ??0Button@vgui2@@QAE@HHH@Z ?sub_101b3630@Button_101b3630@@QAEPAU1@PAXPBD1@Z
 ??0CAutoGameSystem@@QAE@XZ ?sub_100f3f40@CUnknown100f3f40@@QAEPAXXZ
@@ -70,6 +70,8 @@
 ??0KeyValues@vgui2@@QAE@PBD@Z ?sub_101b5670@CUnknown101b5670@@QAEPAXH@Z
 ??0Panel@vgui2@@QAE@PAV01@@Z ?sub_101a9480@Panel@vgui2@@QAEPAXPAX@Z
 ??0PropertyPage@vgui2@@QAE@XZ ?sub_101bb3d0@CUnknown101bb3d0@@QAEPAXXZ
+??0TexAllocFragLists@@QAE@HH@Z ?sub_100d8860@@YIPAUCUtlList10@@PAU1@HHH@Z
+??0TexAllocFragMemory@@QAE@HH@Z ?sub_100d8790@CUtlMemory16@@QAEPAV1@HH@Z
 ??0ToggleButton@vgui2@@QAE@HHH@Z ??0ToggleButton@vgui2@@QAE@PAVPanel@1@PBD1@Z
 ??0VMapBkg@@QAE@PAVCBasePanel@@PBDPAXH@Z ?sub_101871c0@CUnknown101871c0@@QAEPAXHHHH@Z
 ??1BigV_10142340@@QAE@XZ ?sub_101423a0@S101423a0@@QAEXXZ
@@ -2173,7 +2175,6 @@
 ?g_104cef94@@3PAXA ?g_104cef94@@3HA
 ?g_104cef94@lifted@@3HA ?g_104cef94@@3HA
 ?g_104cf0d8@@3UShadowMgrView@@A ?g_104cf0d8@@3DA
-?g_104cf0d8@@3VCClientShadowMgr@@A ?g_104cf0d8@@3DA
 ?g_104cf0d8@lifted@@3DA ?g_104cf0d8@@3DA
 ?g_104cf3d4@@3PAUCNode102461d0@@A ?g_104cf3d4@@3PAUCConCmdView@@A
 ?g_104cf3d4@@3PAUCUnknown10245720Node@@A ?g_104cf3d4@@3PAUCConCmdView@@A
@@ -5183,6 +5184,7 @@
 ?sub_100d8740@MultiListView@@QAE_NG@Z ?sub_100d8740@Pool_100d8740@@QAEHG@Z
 ?sub_100d8740@Pool_100d8740@@QAE_NG@Z ?sub_100d8740@Pool_100d8740@@QAEHG@Z
 ?sub_100d8740@Pool_100d8740@@QAE_NH@Z ?sub_100d8740@Pool_100d8740@@QAEHG@Z
+?sub_100d8770@TexAllocFragments@@QAEHXZ ?sub_100d8770@CUnknown100d8770@@QAEHXZ
 ?sub_100d88c0@CUtlLinkedList240@@QAE_NG@Z ?sub_100d88c0@@YIHPAUM@@HG@Z
 ?sub_100d8af0@TexAllocFragLists@@QAEXXZ ?sub_100d8af0@CUtlLinkedList10@@QAEXXZ
 ?sub_100d8dc0@CUtlLinkedList240Node@@QAEXXZ ?sub_100d8dc0@CUnknown100d8dc0@@QAEPAXXZ
@@ -8919,6 +8921,7 @@
 ?vfunc0@CBaseStaticModel@@UAEHH@Z __purecall
 ?vfunc0@CCamTraceFilter@@UAE_NPAXH@Z ?sub_100fbf30@@YG_NPAX0@Z
 ?vfunc0@CClientEffect@@UAEX_N@Z __purecall
+?vfunc0@CClientShadowMgr@@UAE_NXZ ?sub_100d5830@SM_100d5830@@QAE_NXZ
 ?vfunc0@CCollisionEvent@@UAEXXZ ?sub_10119460@@YGXH@Z
 ?vfunc0@CDefaultClientRenderable@@UAEHH@Z ?sub_100286b0@@YGXH@Z
 ?vfunc0@CDetailObjectSystem@@UAE_NXZ ?sub_100e0520@@YA_NXZ
@@ -8930,6 +8933,7 @@
 ?vfunc0@IBrushRenderer@@UAEXXZ __purecall
 ?vfunc0@IClassMap@@UAEXPBD0HP6APAXXZ@Z __purecall
 ?vfunc0@IClientEntityList@@UAEXXZ __purecall
+?vfunc0@IClientLeafShadowEnum@@UAE_NG@Z __purecall
 ?vfunc0@IMaterialProxy@@UAE_NPAX0@Z __purecall
 ?vfunc0@ISpatialLeafEnumerator@@UAE_NHH@Z __purecall
 ?vfunc0@ITempEnts@@UAEXXZ __purecall
@@ -8944,6 +8948,7 @@
 ?vfunc10@CMoveHelperClient@@UAE_NPBX@Z ?sub_1010f830@@YG_NPBUH@@@Z
 ?vfunc10@C_TempEntsSystem@@UAEXHHHHHHHHHHHHHHHHH@Z ?vfunc10@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHH@Z
 ?vfunc10@IClientMode@@UAE_NXZ __purecall
+?vfunc10@IClientShadowMgr@@UAEXG@Z __purecall
 ?vfunc10@IPrediction@@UAEXPAVVector@@@Z __purecall
 ?vfunc10@ITempEnts@@UAEXXZ __purecall
 ?vfunc10@IViewRenderBeams@@UAEPAVBeam_t@@PAUBeamInfoV@@@Z __purecall
@@ -8960,6 +8965,7 @@
 ?vfunc11@CSimpleEmitter@@UAEXPAUParticleV@@M@Z ?sub_101182b0@@YGXPAUParticleV@@M@Z
 ?vfunc11@C_TempEntsSystem@@UAEXHHHHHHHHHHHHHHHHHH@Z ?vfunc11@C_TempEntsSystem@@QAEXHHHHHHHHHHHHHHHHHH@Z
 ?vfunc11@IClientMode@@UAE_NH@Z __purecall
+?vfunc11@IClientShadowMgr@@UAEXXZ __purecall
 ?vfunc11@IPrediction@@UAEXPBVVector@@@Z __purecall
 ?vfunc11@ITempEnts@@UAEXPAVC_BaseEntity@@HH@Z __purecall
 ?vfunc11@IViewRenderBeams@@UAEXAAVVector@@0HHMMMMMMMMHMMMM@Z __purecall
@@ -8972,6 +8978,7 @@
 ?vfunc12@CViewEffects@@UAE_NXZ ?sub_101977a0@CViewEffects@@QAE_NXZ
 ?vfunc12@C_TempEntsSystem@@UAEXHHHH@Z ?vfunc12@C_TempEntsSystem@@QAEXHHHH@Z
 ?vfunc12@IClientMode@@UAE_NPAX@Z __purecall
+?vfunc12@IClientShadowMgr@@UAEXXZ __purecall
 ?vfunc12@IPrediction@@UAE_NXZ __purecall
 ?vfunc12@ITempEnts@@UAEPAVC_LocalTempEntity@@ABVVector@@HM@Z __purecall
 ?vfunc12@IViewRenderBeams@@UAEPAVBeam_t@@PAUBeamInfoV@@@Z __purecall
@@ -8983,6 +8990,7 @@
 ?vfunc13@CViewRender@@UAE_NXZ ?sub_101995b0@VView384@@QAEDXZ
 ?vfunc13@C_TempEntsSystem@@UAEXHHHHHHHHH@Z ?vfunc13@C_TempEntsSystem@@QAEXHHHHHHHHH@Z
 ?vfunc13@IClientMode@@UAE_NXZ __purecall
+?vfunc13@IClientShadowMgr@@UAEXXZ __purecall
 ?vfunc13@IPrediction@@UAEHXZ __purecall
 ?vfunc13@ITempEnts@@UAEXXZ __purecall
 ?vfunc13@IViewRenderBeams@@UAEXHHHHMMMMMMMMHMMMM@Z __purecall
@@ -8993,6 +9001,7 @@
 ?vfunc14@CSoundControllerImp@@UAEXXZ ?sub_10134d40@@YGXPAX@Z
 ?vfunc14@C_TempEntsSystem@@UAEXHHPAVVector@@0HHHHH@Z ?vfunc14@C_TempEntsSystem@@QAEXHHPAVVector@@0HHHHH@Z
 ?vfunc14@IClientMode@@UAE_NXZ __purecall
+?vfunc14@IClientShadowMgr@@UAEXXZ __purecall
 ?vfunc14@IPrediction@@UAE_NXZ __purecall
 ?vfunc14@ITempEnts@@UAEPAVC_LocalTempEntity@@ABVVector@@0MHHHMMHHHH@Z __purecall
 ?vfunc14@IViewRenderBeams@@UAEPAVBeam_t@@PAUBeamInfoV@@@Z __purecall
@@ -9003,11 +9012,13 @@
 ?vfunc15@CViewRenderBeams@@UAEXXZ ?sub_10194370@CViewRenderBeams@@QAEXPAVVector@@HHHHHHHHHHHHHHHHH@Z
 ?vfunc15@C_TempEntsSystem@@UAEXHHHHHHHHHH@Z ?vfunc15@C_TempEntsSystem@@QAEXHHHHHHHHHH@Z
 ?vfunc15@IClientMode@@UAEXH@Z __purecall
+?vfunc15@IClientShadowMgr@@UAEXXZ __purecall
 ?vfunc15@IPrediction@@UAEHXZ __purecall
 ?vfunc15@ITempEnts@@UAEXXZ __purecall
 ?vfunc15@IViewRenderBeams@@UAEXXZ __purecall
 ?vfunc16@C_TempEntsSystem@@UAEXHHHHH@Z ?vfunc16@C_TempEntsSystem@@QAEXHHHHH@Z
 ?vfunc16@IClientMode@@UAEHHHPBD@Z __purecall
+?vfunc16@IClientShadowMgr@@UAEXXZ __purecall
 ?vfunc16@ITempEnts@@UAEXH@Z __purecall
 ?vfunc16@IViewRenderBeams@@UAEPAVBeam_t@@PAUBeamInfoV@@@Z __purecall
 ?vfunc170@C_BasePlayer@@UAEXXZ ?sub_10002b40@View_10002b40@@QAEPAXXZ
@@ -9036,6 +9047,7 @@
 ?vfunc1@CBaseGameSystem@@UAEXXZ ?vfunc1@CAutoGameSystem@@UAEXXZ
 ?vfunc1@CBaseStaticModel@@UAEPAIXZ __purecall
 ?vfunc1@CCamTraceFilter@@UAEHXZ ?sub_100fbfa0@CCamTraceFilter@@QAEHXZ
+?vfunc1@CClientShadowMgr@@UAEXXZ ?vfunc1@CClientShadowMgr@@QAEXXZ
 ?vfunc1@CClientSideEffect@@UAEXN@Z __purecall
 ?vfunc1@CDataObjectAccessSystem@@UAEXXZ ?sub_1011b150@@YIXPAUSys@@@Z
 ?vfunc1@CEffectsClient@@UAEXHHHHHHHHHHHHHHHH@Z ?sub_100e1b10@@YGXHHHHHHHHHHHHHHHH@Z
@@ -9083,6 +9095,7 @@
 ?vfunc29@IClientMode@@UAEXH@Z __purecall
 ?vfunc2@?$CUtlVectorDataOps@V?$CUtlVector@HV?$CUtlMemory@H@@@@$03@@UAE_NPAUSaveRestoreFieldInfo_t@@@Z ?sub_101352c0@@YG_NPAPAUS_101352c0@@@Z
 ?vfunc2@CBaseGameSystem@@UAEXXZ ?vfunc2@CAutoGameSystem@@UAEXXZ
+?vfunc2@CClientShadowMgr@@UAEXXZ ?vfunc2@CClientShadowMgr@@QAEXXZ
 ?vfunc2@CDataObjectAccessSystem@@UAEXXZ ?vfunc2@CAutoGameSystem@@UAEXXZ
 ?vfunc2@CExplosionOverlay@@UAEXMPAVCGlowSprite@@PAM1PAVVector@@@Z ?vfunc2@CGlowOverlay@@UAEXMPAVCGlowSprite@@PAM1PAVVector@@@Z
 ?vfunc2@CMessageChars@@UAEXXZ ?sub_10168820@@YAXPAUIMsg_10168820@@HHHHH@Z
@@ -9120,6 +9133,7 @@
 ?vfunc3@?$CUtlVectorDataOps@V?$CUtlVector@USaveRestoreBlockHeader_t@@V?$CUtlMemory@USaveRestoreBlockHeader_t@@@@@@$08@@UAEXPAUSaveRestoreFieldInfo_t@@@Z ?sub_1012c3a0@@YGPAUS12c@@PAPAU1@@Z
 ?vfunc3@CBaseGameSystem@@UAEXXZ ?vfunc3@CAutoGameSystem@@UAEXXZ
 ?vfunc3@CClientLeafSystem@@UAEXID@Z ?sub_100d1c70@V1c70@@QAEXID@Z
+?vfunc3@CClientShadowMgr@@UAEXXZ ?vfunc3@CClientShadowMgr@@QAEXXZ
 ?vfunc3@CDataObjectAccessSystem@@UAEXXZ ?vfunc3@CAutoGameSystem@@UAEXXZ
 ?vfunc3@CExplosionOverlay@@UAEXABVVector@@MMAAV2@11@Z ?vfunc3@CGlowOverlay@@UAEXABVVector@@MMAAV2@11@Z
 ?vfunc3@CPanelMetaClassMgrImp@@UAEXXZ ?sub_10110f50@@YGXPAUSubP@@@Z
@@ -9149,6 +9163,7 @@
 ?vfunc4@CAnimatedEntityTextureProxy@@UAEMH@Z ?sub_10079380@CView@@QAEXPAUIV@@@Z
 ?vfunc4@CBaseAnimatedTextureProxy@@UAEMH@Z __purecall
 ?vfunc4@CBaseGameSystem@@UAEXXZ ?vfunc4@CAutoGameSystem@@UAEXXZ
+?vfunc4@CClientShadowMgr@@UAEXXZ ?vfunc4@CClientShadowMgr@@QAEXXZ
 ?vfunc4@CDataObjectAccessSystem@@UAEXXZ ?vfunc4@CAutoGameSystem@@UAEXXZ
 ?vfunc4@CRagdoll@@UAEXXZ ?sub_10125200@CView@@QAEHH@Z
 ?vfunc4@CSoundControllerImp@@UAEXXZ ?sub_10134f90@@YIXPADH@Z
@@ -9165,6 +9180,7 @@
 ?vfunc53@C_BaseEntity@@UAEABVVector@@XZ ?sub_100018e0@@YIXPAUV_100018e0@@@Z
 ?vfunc57@Panel@vgui2@@UAEHHH@Z ?sub_101ab300@Panel@vgui2@@QAEX_N0@Z
 ?vfunc5@CBaseGameSystem@@UAEXXZ ?vfunc5@CAutoGameSystem@@UAEXXZ
+?vfunc5@CClientShadowMgr@@UAEXXZ ?vfunc5@CClientShadowMgr@@QAEXXZ
 ?vfunc5@CDataObjectAccessSystem@@UAEXXZ ?vfunc5@CAutoGameSystem@@UAEXXZ
 ?vfunc5@CFXQuad@@UAEXN@Z ?sub_100e6570@@YIXPAUV_100e6570@@HN@Z
 ?vfunc5@CGameStringPool@@UAEXXZ ?vfunc5@CGameStringPool@@QAEXXZ
@@ -9178,6 +9194,7 @@
 ?vfunc64@C_BaseEntity@@UAEHHHH@Z ?sub_100a0df0@@YGXPAVC_BaseEntity@@PAM1@Z
 ?vfunc65@Panel@vgui2@@UAEXAAH0@Z ?sub_101ab0d0@Panel@vgui2@@QAEXPAH0@Z
 ?vfunc6@CBaseGameSystem@@UAEXXZ ?vfunc6@CAutoGameSystem@@UAEXXZ
+?vfunc6@CClientShadowMgr@@UAEXXZ ?vfunc6@CClientShadowMgr@@QAEXXZ
 ?vfunc6@CDataObjectAccessSystem@@UAEXXZ ?vfunc6@CAutoGameSystem@@UAEXXZ
 ?vfunc6@CMoveHelperClient@@UAEXHHHHHHHHHHHH@Z ?sub_1010f670@@YGXHHHHHHHHHHHH@Z
 ?vfunc6@CRagdoll@@UAEXXZ ?sub_10125510@Ragdoll_10125510@@QAEXH@Z
@@ -9198,6 +9215,7 @@
 ?vfunc7@CAutoGameSystem@@UAEXH@Z ?sub_10044620@@YGXH@Z
 ?vfunc7@CBaseGameSystem@@UAEXH@Z ?sub_10044620@@YGXH@Z
 ?vfunc7@CClientEffectPrecacheSystem@@UAEXH@Z ?sub_100d08b0@@YGXH@Z
+?vfunc7@CClientShadowMgr@@UAEXH@Z ?vfunc7@CClientShadowMgr@@QAEXH@Z
 ?vfunc7@CDataObjectAccessSystem@@UAEXH@Z ?sub_10044620@@YGXH@Z
 ?vfunc7@CDetailObjectSystem@@UAEXH@Z ?sub_100e0560@@YGXH@Z
 ?vfunc7@CHudHistoryResource@@UAEXXZ ?sub_100f0160@@YIXPAUS_100f0160@@@Z
@@ -9238,6 +9256,7 @@
 ?vfunc9@CMoveHelperClient@@UAEPAVCPhysSurfacePropsIface@@XZ ?sub_1010f680@@YAPAVCPhysSurfacePropsIface@@XZ
 ?vfunc9@C_TempEntsSystem@@UAEXPAXHHHHHHHHHHHHHHHHH@Z ?vfunc9@C_TempEntsSystem@@QAEXPAXHHHHHHHHHHHHHHHHH@Z
 ?vfunc9@IClientMode@@UAEHH@Z __purecall
+?vfunc9@IClientShadowMgr@@UAEXXZ __purecall
 ?vfunc9@IPrediction@@UAEXH@Z __purecall
 ?vfunc9@ITempEnts@@UAEXABVVector@@0MHHM@Z __purecall
 ?vfunc9@IViewRenderBeams@@UAEXHPBVVector@@H0HHMMMMMMMMHMMMM@Z __purecall

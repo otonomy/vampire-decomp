@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 36eb82ea1682; do not edit by hand
+# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 2 ?sub_1009d400@@YAHXZ ?sub_100011e0@@YAHXZ
 ??_7C_BaseCineCamera@@6BIClientNetworkable@@@ 5 ?OnDataChanged@C_BaseEntity@@UAEXH@Z ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 ??_7C_BaseCineCamera@@6BIClientRenderable@@@ 3 ?ShouldDraw@C_BaseEntity@@UAE_NXZ ?sub_100018f0@@YADXZ
@@ -4382,6 +4382,17 @@
 ??_7ComboBox@vgui2@@6B@ 185 ?vfunc184@ComboBox@vgui2@@UAEXXZ ??_R4PropertySheet@vgui2@@6B@
 ??_7CDirtySpatialPartitionEntityList@@6BCAutoGameSystem@@@ 8 ??_GCDirtySpatialPartitionEntityList@@UAEPAXI@Z ?vfunc8@CDirtySpatialPartitionEntityList@@UAEPAVCAutoGameSystem@@I@Z
 ??_7C_SoundscapeSystem@@6B@ 8 ??_GC_SoundscapeSystem@@UAEPAXI@Z ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z
+??_7CClientShadowMgr@@6BIClientLeafShadowEnum@@@ 0 __purecall ?sub_100d7990@IClientLeafShadowEnum@@QAE_NG@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 8 ??_GCClientShadowMgr@@UAEPAXI@Z ?vfunc8@CClientShadowMgr@@QAEPAXI@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 9 __purecall ?vfunc9@CClientShadowMgr@@QAEGVCBaseHandle@@H@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 10 __purecall ?vfunc10@CClientShadowMgr@@QAEXG@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 11 __purecall ?sub_100d71d0@CClientShadowMgr_100d71d0@@QAEXIABVVector@@00PBUBounds_100d71d0@@_N@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 12 __purecall ?vfunc12@CClientShadowMgr@@QAEXHH@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 13 __purecall ?vfunc13@CClientShadowMgr@@QAEXHH@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 14 __purecall ?vfunc14@CClientShadowMgr@@QAEXPBX@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 15 __purecall ?vfunc15@CClientShadowMgr@@QAEXHHH@Z
+??_7CClientShadowMgr@@6BIClientShadowMgr@@@ 16 __purecall ?vfunc16@CClientShadowMgr@@QAEPAXG@Z
+??_7IClientShadowMgr@@6B@ 8 ??_GIClientShadowMgr@@UAEPAXI@Z ?vfunc8@IClientShadowMgr@@QAEPAV1@I@Z
 ??_7CBulletWhizTimer@@6B@ 8 ??_GCBulletWhizTimer@@UAEPAXI@Z ?vfunc8@CBulletWhizTimer@@QAEPAV1@I@Z
 ??_7CGameStringPool@@6B@ 8 ??_GCGameStringPool@@UAEPAXI@Z ?vfunc8@CGameStringPool@@QAEPAV1@I@Z
 ??_7CPhysicsSystem@@6B@ 0 ?vfunc0@CAutoGameSystem@@UAE_NXZ ?sub_101190e0@@YA_NXZ

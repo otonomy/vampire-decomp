@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 36eb82ea1682; do not edit by hand
+# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:2 patched after the link: the build's ?sub_1009d400@@YAHXZ is not the game's ?sub_100011e0@@YAHXZ
 slot ??_7C_BaseCineCamera@@6BIClientNetworkable@@@:5 patched after the link: the build's ?OnDataChanged@C_BaseEntity@@UAEXH@Z is not the game's ?sub_100024c0@CUnknown100024c0@@QAEXH@Z
 slot ??_7C_BaseCineCamera@@6BIClientRenderable@@@:3 patched after the link: the build's ?ShouldDraw@C_BaseEntity@@UAE_NXZ is not the game's ?sub_100018f0@@YADXZ
@@ -4382,6 +4382,17 @@ slot ??_7ComboBox@vgui2@@6B@:184 patched after the link: the build's ?vfunc183@C
 slot ??_7ComboBox@vgui2@@6B@:185 patched after the link: the build's ?vfunc184@ComboBox@vgui2@@UAEXXZ is not the game's ??_R4PropertySheet@vgui2@@6B@
 slot ??_7CDirtySpatialPartitionEntityList@@6BCAutoGameSystem@@@:8 patched after the link: the build's ??_GCDirtySpatialPartitionEntityList@@UAEPAXI@Z is not the game's ?vfunc8@CDirtySpatialPartitionEntityList@@UAEPAVCAutoGameSystem@@I@Z
 slot ??_7C_SoundscapeSystem@@6B@:8 patched after the link: the build's ??_GC_SoundscapeSystem@@UAEPAXI@Z is not the game's ?sub_100c0a90@C_SoundscapeSystem@@QAEPAXI@Z
+slot ??_7CClientShadowMgr@@6BIClientLeafShadowEnum@@@:0 patched after the link: the build's __purecall is not the game's ?sub_100d7990@IClientLeafShadowEnum@@QAE_NG@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:8 patched after the link: the build's ??_GCClientShadowMgr@@UAEPAXI@Z is not the game's ?vfunc8@CClientShadowMgr@@QAEPAXI@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:9 patched after the link: the build's __purecall is not the game's ?vfunc9@CClientShadowMgr@@QAEGVCBaseHandle@@H@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:10 patched after the link: the build's __purecall is not the game's ?vfunc10@CClientShadowMgr@@QAEXG@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:11 patched after the link: the build's __purecall is not the game's ?sub_100d71d0@CClientShadowMgr_100d71d0@@QAEXIABVVector@@00PBUBounds_100d71d0@@_N@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:12 patched after the link: the build's __purecall is not the game's ?vfunc12@CClientShadowMgr@@QAEXHH@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:13 patched after the link: the build's __purecall is not the game's ?vfunc13@CClientShadowMgr@@QAEXHH@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:14 patched after the link: the build's __purecall is not the game's ?vfunc14@CClientShadowMgr@@QAEXPBX@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:15 patched after the link: the build's __purecall is not the game's ?vfunc15@CClientShadowMgr@@QAEXHHH@Z
+slot ??_7CClientShadowMgr@@6BIClientShadowMgr@@@:16 patched after the link: the build's __purecall is not the game's ?vfunc16@CClientShadowMgr@@QAEPAXG@Z
+slot ??_7IClientShadowMgr@@6B@:8 patched after the link: the build's ??_GIClientShadowMgr@@UAEPAXI@Z is not the game's ?vfunc8@IClientShadowMgr@@QAEPAV1@I@Z
 slot ??_7CBulletWhizTimer@@6B@:8 patched after the link: the build's ??_GCBulletWhizTimer@@UAEPAXI@Z is not the game's ?vfunc8@CBulletWhizTimer@@QAEPAV1@I@Z
 slot ??_7CGameStringPool@@6B@:8 patched after the link: the build's ??_GCGameStringPool@@UAEPAXI@Z is not the game's ?vfunc8@CGameStringPool@@QAEPAV1@I@Z
 slot ??_7CPhysicsSystem@@6B@:0 patched after the link: the build's ?vfunc0@CAutoGameSystem@@UAE_NXZ is not the game's ?sub_101190e0@@YA_NXZ

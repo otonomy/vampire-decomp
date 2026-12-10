@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 36eb82ea1682; do not edit by hand
+# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
 10001000 0x2a b ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z aabe89532d9f
 10001030 0x31 b ?sub_10001030@@YGXPADIHP8CUnknown1004ddc0@@AEXXZ@Z fe7e4b765a67
 10001070 0x3f b ?sub_10001070@@YAMMMMM@Z c740585eda16
@@ -13348,6 +13348,7 @@
 100d1350 0xa i - a39c15877850
 100d13a0 0x5 i - e5a10eb4bc74
 100d5210 0xa i - a2fff67d7afe
+100d5260 0xa i - 276aa0d2cc5a
 100d5690 0xa i - cab84e455462
 100d5760 0xa i - bf5dec3197c7
 100d60a0 0xa i - 5ed6731c0fd4

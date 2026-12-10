@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 36eb82ea1682; do not edit by hand
+# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
 101a93b0 USER32.dll SystemParametersInfoA
 101a93b6 WINMM.dll joyGetDevCapsA
 101a93bc WINMM.dll joyGetPosEx

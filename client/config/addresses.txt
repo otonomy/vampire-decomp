@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 36eb82ea1682; do not edit by hand
+# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
 10001000 ??_H@YGXPAXIHP6EX0@Z@Z
 10001000 ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z
 10001000 ?sub_10001000@@YGXPAXHH0@Z
@@ -12615,9 +12615,13 @@
 100d5220 i100d5210/_$E1
 100d5240 i100d5210/_$E3
 100d5250 i100d5210/_$E2
+100d5260 i100d5260/_$E4
+100d5270 i100d5260/_$E1
 100d5390 ?vfunc3@CClientShadowMgr@@QAEXXZ
 100d53a0 ?vfunc4@CClientShadowMgr@@QAEXXZ
 100d53b0 ?vfunc7@CClientShadowMgr@@QAEXH@Z
+100d53c0 i100d5260/_$E3
+100d53d0 i100d5260/_$E2
 100d5530 ?vfunc8@CClientShadowMgr@@QAEPAXI@Z
 100d5670 ?vfunc8@IClientShadowMgr@@QAEPAV1@I@Z
 100d5690 i100d5690/_$E4
@@ -12724,9 +12728,12 @@
 100d8740 ?sub_100d8740@Pool_100d8740@@QAE_NG@Z
 100d8740 ?sub_100d8740@Pool_100d8740@@QAE_NH@Z
 100d8770 ?sub_100d8770@CUnknown100d8770@@QAEHXZ
+100d8770 ?sub_100d8770@TexAllocFragments@@QAEHXZ
+100d8790 ??0TexAllocFragMemory@@QAE@HH@Z
 100d8790 ?sub_100d8790@CUtlMemory16@@QAEPAV1@HH@Z
 100d87c0 ?sub_100d87c0@CMem16_t@@QAEXH@Z
 100d8830 ?sub_100d8830@UtlMem@@QAEXXZ
+100d8860 ??0TexAllocFragLists@@QAE@HH@Z
 100d8860 ?sub_100d8860@@YIPAUCUtlList10@@PAU1@HHH@Z
 100d88c0 ?sub_100d88c0@@YIHPAUM@@HG@Z
 100d88c0 ?sub_100d88c0@CUtlLinkedList240@@QAE_NG@Z
@@ -28685,6 +28692,10 @@
 10234760 __real@bcf5c28f
 10234764 __real@bd0f5c29
 10234768 __real@41c00000
+10234770 ??_7CClientShadowMgr@@6BIClientLeafShadowEnum@@@
+1023477c ??_7CClientShadowMgr@@6BIClientShadowMgr@@@
+102347c4 ??_7IClientLeafShadowEnum@@6B@
+102347cc ??_7IClientShadowMgr@@6B@
 10234814 ??_7CShadowProxy@@6B@
 10234814 ?g_10234814@lifted@@3DA
 10234828 ?g_10234828@lifted@@3DA
@@ -28764,6 +28775,7 @@
 10234d0c ??_7CGlowOverlay@@6B@
 10234d20 __real@467a0000
 10234d28 ??_7CHudHistoryResource@@6B@
+10234d5c $target_10234d5c
 10234d64 ??_7CHudElement@@6B@
 10234d64 ?g_10234d64@lifted@@3DA
 10234d9c ??_7CHudChatLine@@6B@
@@ -28772,6 +28784,7 @@
 10234fcc ??_7CHudChat@@6BPanel@vgui2@@@
 1023517c ??_7CHudChat@@6BCHudElement@@@
 102351b4 __real@42fe0000
+102351bc $target_102351bc
 102351cc ?g_102351cc@lifted@@3DA
 10235220 ??_7CAutoGameSystem@@6B@
 10235220 ?g_10235220@lifted@@3DA
@@ -34931,6 +34944,7 @@
 1026f640 i100d1350/#3
 1026f644 i100d13a0/#3
 1026f648 i100d5210/#3
+1026f64c i100d5260/#3
 1026f650 i100d5690/#3
 1026f654 i100d5760/#3
 1026f658 i100d60a0/#3
@@ -35570,6 +35584,7 @@
 10270044 i101c9470/#3
 10270048 i101c9aa0/#3
 1027004c i101cb020/#3
+10270090 $target_10270090
 10270a8c ?g_10270a8c@lifted@@3DA
 10270aa0 ??_C@_0N@OLOO@CBaseCineCam?$AA@
 10270ab0 ??_C@_0P@HALF@DT_BaseCineCam?$AA@
@@ -44248,6 +44263,7 @@
 102b5c60 ?g_102b5c60@@3PAMA
 102b5c80 b100beb90/__real@3e99999a
 102b5c84 ?g_102b5c84@@3MA
+102b5c8c $target_102b5c8c
 102b5c8c b100bf3f0/_g_102b5c8c
 102b5c90 ?g_102b5c90@@3MA
 102b5c94 ?g_102b5c94@lifted@@3DA
@@ -44653,6 +44669,7 @@
 102b94c4 ??_R0?AVIClientLeafShadowEnum@@@8
 102b94e8 ??_R0?AVIClientShadowMgr@@@8
 102b9508 ??_R0?AVCClientShadowMgr@@@8
+102b9527 $rtti_tail_102b9527
 102b9528 ??_C@_0M@BCLH@r_shadowdir?$AA@
 102b9534 ??_C@_0O@PELI@r_shadowcolor?$AA@
 102b9544 ??_C@_0BD@GAIB@engine?1shadowbuild?$AA@
@@ -46813,12 +46830,14 @@
 102cc848 ??_C@_0BA@OBLD@TraitDependency?$AA@
 102cc858 ??_C@_0O@ILIM@?$CI?$CFd?$CJ?3?7?7?$CF8?43f?6?$AA@
 102cc868 ??_C@_05FELB@Table?$AA@
+102cc9b8 $target_102cc9b8
 102cc9b8 b101608a0/_g_102cc9b8
 102cc9bc ??_C@_06CLNP@?$DMNone?$DO?$AA@
 102cc9c4 ??_C@_0BA@NFND@ObfuscateCanInc?$AA@
 102cc9d4 ??_C@_0M@DCEE@TraitFxStrs?$AA@
 102cc9e0 ??_C@_02ILEO@m_?$AA@
 102cc9e4 ??_C@_02FOF@f_?$AA@
+102cc9e8 $target_102cc9e8
 102ccb30 ??_C@_0L@ECLA@?$DMFunction?$DO?$AA@
 102ccb3c ??_R0?AVCVTraitSubDependency_t@@@8
 102ccb64 ??_R0?AVCVTraitDependencyValue_t@@@8
@@ -47248,6 +47267,7 @@
 102d0820 ?g_102d0820@@3HA
 102d0838 ?g_102d0838@@3UMessageMap_102d0838@@A
 102d0928 ?g_102d0928@lifted@@3DA
+102d093c $target_102d093c
 102d093c b10177a20/_g_102d093c
 102d0940 b10177a20/_g_102d0940
 102d0944 ?g_102d0944@@3HA
