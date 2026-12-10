@@ -8341,6 +8341,7 @@
 0x10134820 func   ?vfunc1@CCopyRecipientFilter@@UAE_NXZ CCopyRecipientFilter::vfunc1
 0x10134830 func   ?vfunc2@CCopyRecipientFilter@@UAEHXZ CCopyRecipientFilter::vfunc2
 0x10134840 func   ?sub_10134840@@YIHPAUV_10134840@@HH@Z sub_10134840
+0x10134840 func   ?vfunc3@CCopyRecipientFilter@@UAEHH@Z CCopyRecipientFilter::vfunc3
 0x10134850 func   ?sub_10134850@CUnknown10134850@@QAEHXZ CUnknown10134850::sub_10134850
 0x10134860 func   ?vfunc4@CCopyRecipientFilter@@UAE_NXZ CCopyRecipientFilter::vfunc4
 0x10134870 func   ?vfunc5@CCopyRecipientFilter@@UAEHXZ CCopyRecipientFilter::vfunc5
