@@ -3079,6 +3079,7 @@
 0x1004f0c0 func   ?sub_1004f0c0@CHudStatSound@@QAEXHMHH@Z CHudStatSound::sub_1004f0c0
 0x1004f1b0 func   ?sub_1004f1b0@CHudStatSound@@QAEXHMHH@Z CHudStatSound::sub_1004f1b0
 0x1004f270 func   ?vfunc114@CDiscipline@@UAEXHH@Z CDiscipline::vfunc114
+0x1004f2e0 func   ?ShouldDraw@CDiscipline@@UAE_NXZ CDiscipline::ShouldDraw
 0x1004f2e0 func   ?vfunc107@CDiscipline@@UAE_NXZ CDiscipline::vfunc107
 0x1004f310 func   ?vfunc98@CDiscipline@@UAEXXZ CDiscipline::vfunc98
 0x1004f700 func   ?vfunc97@CDiscipline@@UAEXXZ CDiscipline::vfunc97
