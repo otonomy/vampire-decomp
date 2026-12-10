@@ -3034,6 +3034,7 @@
 0x1004d5c0 func   ??1CBossHealthBar@@UAE@XZ CBossHealthBar::~CBossHealthBar
 0x1004d610 func   ?sub_1004d610@CBossHealthBar@@QAEXXZ CBossHealthBar::sub_1004d610
 0x1004d710 func   ?vfunc114@CBossHealthBar@@UAEXHPBDPBH_N@Z CBossHealthBar::vfunc114
+0x1004d820 func   ?ShouldDraw@CBossHealthBar@@UAE_NXZ CBossHealthBar::ShouldDraw
 0x1004d820 func   ?vfunc107@CBossHealthBar@@UAE_NXZ CBossHealthBar::vfunc107
 0x1004d850 func   ?vfunc112@CBossHealthBar@@UAEXXZ CBossHealthBar::vfunc112
 0x1004d880 func   ?vfunc113@CBossHealthBar@@UAEXXZ CBossHealthBar::vfunc113
