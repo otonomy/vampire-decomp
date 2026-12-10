@@ -3120,6 +3120,7 @@
 0x10050aa0 func   ??1CFrenzyBar@@UAE@XZ CFrenzyBar::~CFrenzyBar
 0x10050af0 func   ?sub_10050af0@CFrenzyBar@@QAEXXZ CFrenzyBar::sub_10050af0
 0x10050ba0 func   ?sub_10050ba0@CFrenzyBar@@QAEXH_N@Z CFrenzyBar::sub_10050ba0
+0x10050c80 func   ?ShouldDraw@CFrenzyBar@@UAE_NXZ CFrenzyBar::ShouldDraw
 0x10050c80 func   ?vfunc107@CFrenzyBar@@UAE_NXZ CFrenzyBar::vfunc107
 0x10050cb0 func   ?vfunc112@CFrenzyBar@@UAEXXZ CFrenzyBar::vfunc112
 0x10050cd0 func   ?vfunc113@CFrenzyBar@@UAEXXZ CFrenzyBar::vfunc113
