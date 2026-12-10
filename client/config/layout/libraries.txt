@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 339521f3449e; do not edit by hand
+# written by pcdecomp standalone from copy 749af8b39e0f; do not edit by hand
 101cb0c0 s3tc.lib 1 .\Release\s3_intrf.obj 5
 101cb0f0 s3tc.lib 1 .\Release\s3_intrf.obj 7
 101cb120 s3tc.lib 1 .\Release\s3_intrf.obj 9
@@ -129,8 +129,8 @@
 101d33be LIBC.LIB 44 build\intel\st_obj\mkdir.obj 1
 101d33ea LIBC.LIB 391 build\intel\st_obj\fclose.obj 1
 101d3440 LIBC.LIB 396 build\intel\st_obj\fprintf.obj 1
-101d3472 LIBC.LIB 444 build\intel\st_obj\wfopen.obj 1
-101d3492 LIBC.LIB 444 build\intel\st_obj\wfopen.obj 3
+101d3472 LIBC.LIB 395 build\intel\st_obj\fopen.obj 1
+101d3492 LIBC.LIB 395 build\intel\st_obj\fopen.obj 3
 101d34a5 LIBC.LIB 488 build\intel\st_obj\wcscat.obj 1
 101d34cf LIBC.LIB 488 build\intel\st_obj\wcscat.obj 3
 101d34f4 LIBC.LIB 501 build\intel\st_obj\wcsncpy.obj 1

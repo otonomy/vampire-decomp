@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 339521f3449e; do not edit by hand
+# written by pcdecomp standalone from copy 749af8b39e0f; do not edit by hand
 10001000 0x2a b ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z aabe89532d9f
 10001030 0x31 b ?sub_10001030@@YGXPADIHP8CUnknown1004ddc0@@AEXXZ@Z fe7e4b765a67
 10001070 0x3f b ?sub_10001070@@YAMMMMM@Z c740585eda16
@@ -2533,7 +2533,7 @@
 1003cc90 0x39 b ?vfunc6@CTempEnts@@UAEHHHHHDHHHH@Z 151f4114e268
 1003ccd0 0xb0 b ?vfunc10@CTempEnts@@UAEXPAVC_LocalTempEntity@@MH@Z f2bf94b30e97
 1003cd80 0x4c b ?vfunc3@CTempEnts@@UAEHXZ 696fb9ba5a8a
-1003cdd0 0xb2 b ?sub_1003cdd0@CTempEnts@@QAEPAUTempEntView@@PBXPAX@Z 8dc0ff7bbd9f
+1003cdd0 0xb2 b ?sub_1003cdd0@CTempEnts@@QAEPAUTempEntView@@PBXPAX@Z 9dbc2744c253
 1003ce90 0x48 b ?sub_1003ce90@CUnknown1003ce90@@QAEXHH@Z 1f9ba1edd375
 1003cee0 0x32 b ?sub_1003cee0@Mgr_1003cee0@@QAE_NXZ b790e5216c43
 1003cf20 0xbc b ?sub_1003cf20@CTempEnts@@QAEPAXPBX0@Z 17cb16770f3a
@@ -11312,7 +11312,7 @@
 101b9bc0 0x70 b ??0TextImage@vgui2@@QAE@PBDK@Z 96957f667d24
 101b9c30 0x1e b ??_GTextImage@vgui2@@UAEPAXI@Z 0a76a9d79f9c
 101b9c50 0x1d b ??1TextImage@vgui2@@UAE@XZ 611b061e103f
-101b9c70 0xdb b ?vfunc27@TextImage@vgui2@@UAEXPBD@Z 519cbbf39c36
+101b9c70 0xdb b ?vfunc27@TextImage@vgui2@@UAEXPBD@Z 52b1a5bfa8b9
 101b9d50 0xa b ?sub_101b9d50@CUnknown101b9d50@@QAEHH@Z 040563d70e24
 101b9d60 0xc b ?sub_101b9d60@CUnknown101b9d60@@QAEHH@Z c526200caf8a
 101b9d70 0x7c b ?vfunc26@TextImage@vgui2@@UAEXPBG@Z d4d7060c609e

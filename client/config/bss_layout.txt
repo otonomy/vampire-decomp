@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 339521f3449e; do not edit by hand
+# written by pcdecomp standalone from copy 749af8b39e0f; do not edit by hand
 rename bss_bss 7 .bss$104d27441 .bss$z04d27441
 rename bss_bss 9 .bss$104a3a5c1 .bss$z04a3a5c1
 rename bss_bss 12 .bss$1049d5ac1 .bss$z049d5ac1
@@ -755,7 +755,6 @@ rename bss_bss 1370 .bss$105fab8c0 .bss$z05fab8c0
 rename bss_bss 1372 .bss$104cff481 .bss$z04cff481
 rename bss_bss 1373 .bss$104d4f901 .bss$z04d4f901
 rename b1002bde0 7 .bss .bss$102eacb40
-rename b1003cdd0 3 .bss .bss$101e31200
 rename b100813c0 5 .bss .bss$104871240
 rename b100bf3f0 7 .bss .bss$102b5c8c0
 rename b101608a0 5 .bss .bss$102cc9b80
@@ -2556,7 +2555,6 @@ rename i101c80c0 4 .bss .bss$102dab400
 rename i101c9470 4 .bss .bss$102dac800
 rename i101c9aa0 4 .bss .bss$102dad980
 rename i101cb020 4 .bss .bss$102daea00
-gap 101e3120 0xd2b64
 gap 102b5c8c 0x16d28
 gap 102cc9b8 0x2da0
 gap 102cf760 0x570

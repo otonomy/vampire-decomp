@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy 339521f3449e; do not edit by hand
+# written by pcdecomp standalone from copy 749af8b39e0f; do not edit by hand
 10001000 ??_H@YGXPAXIHP6EX0@Z@Z
 10001000 ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z
 10001000 ?sub_10001000@@YGXPAXHH0@Z
@@ -25282,7 +25282,7 @@
 101d33be __mkdir
 101d33ea _fclose
 101d3440 _fprintf
-101d3492 __wfopen
+101d3492 _fopen
 101d34cf _wcscpy
 101d34f4 _wcsncpy
 101d3531 ?sub_101d3531@@YAXXZ
@@ -25312,7 +25312,6 @@
 101ddf82 ?length@DNameStatusNode@@UBEHXZ
 101ddf86 ?getLastChar@DNameStatusNode@@UBEDXZ
 101ddf95 ?getString@DNameStatusNode@@UBEPADPADH@Z
-101deafb __wopenfile
 101df4f4 __fptrap
 101dfd42 ___crtGetStringTypeA
 101e08c8 ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z
