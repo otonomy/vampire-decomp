@@ -5930,6 +5930,7 @@
 0x100d1f10 func   ?vfunc17@CClientLeafSystem@@QAEGG@Z CClientLeafSystem::vfunc17
 0x100d1f10 func   ?vfunc17@CClientLeafSystem@@UAEGG@Z CClientLeafSystem::vfunc17
 0x100d1f60 func   ?vfunc18@CClientLeafSystem@@QAEXG@Z CClientLeafSystem::vfunc18
+0x100d1f60 func   ?vfunc18@CClientLeafSystem@@UAEXG@Z CClientLeafSystem::vfunc18
 0x100d2010 func   ?sub_100d2010@LeafSysY@@QAEXHG@Z LeafSysY::sub_100d2010
 0x100d2220 func   ?sub_100d2220@CClientLeafSystem@@QAEXH@Z CClientLeafSystem::sub_100d2220
 0x100d2390 func   ?vfunc19@CClientLeafSystem@@QAEXGABVVector@@0PBMM@Z CClientLeafSystem::vfunc19
