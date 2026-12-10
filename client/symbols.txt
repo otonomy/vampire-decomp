@@ -7337,6 +7337,7 @@
 0x1010e7f0 func   ?sub_1010e7f0@CHudMessage@@QAEXXZ CHudMessage::sub_1010e7f0
 0x1010e9b0 func   ?sub_1010e9b0@CHudMessage@@QAEXXZ CHudMessage::sub_1010e9b0
 0x1010eb20 func   ?sub_1010eb20@CHudMessage@@QAEXPAUclient_textmessage_s@@M@Z CHudMessage::sub_1010eb20
+0x1010ed10 func   ?ShouldDraw@CHudMessage@@UAE_NXZ CHudMessage::ShouldDraw
 0x1010ed10 func   ?vfunc9@CHudMessage@@UAE_NXZ CHudMessage::vfunc9
 0x1010ed40 func   ?vfunc5@CHudMessage@@UAEXM@Z CHudMessage::vfunc5
 0x1010eff0 func   ?sub_1010eff0@CView1010eff0@@QAEXHM@Z CView1010eff0::sub_1010eff0
