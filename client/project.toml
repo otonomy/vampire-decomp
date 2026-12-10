@@ -31,3 +31,6 @@ vector_calls = []
 [cache]
 prune_every_hours = 1
 keep_hours = 2
+
+[data]
+keep = ["10234d5c", "102351bc", "10270090", "102b5c8c", "102cc9b8", "102cc9e8", "102d093c", "102dea00", "102deba4", "102debd0", "102ded08"]
