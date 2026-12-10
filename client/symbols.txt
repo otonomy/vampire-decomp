@@ -10226,6 +10226,7 @@
 0x10174c30 func   ?Think@VCharWizardUI@@UAEXXZ VCharWizardUI::Think
 0x10174c40 func   ?sub_10174c40@@YAXXZ sub_10174c40
 0x10174c50 func   ?sub_10174c50@CView@@QAEXXZ CView::sub_10174c50
+0x10174c60 func   ?ShouldDraw@VCharWizardUI@@UAE_NXZ VCharWizardUI::ShouldDraw
 0x10174c60 func   ?sub_10174c60@VCharWizardUI@@QAEHXZ VCharWizardUI::sub_10174c60
 0x10174c80 func   ?sub_10174c80@CScorePanelTemp@@QAEXH@Z CScorePanelTemp::sub_10174c80
 0x10174cd0 func   ?sub_10174cd0@CUnknown10175020@@QAEXXZ CUnknown10175020::sub_10174cd0
