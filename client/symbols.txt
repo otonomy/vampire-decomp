@@ -6091,6 +6091,7 @@
 0x100d8860 func   ??0TexAllocFragLists@@QAE@HH@Z TexAllocFragLists::TexAllocFragLists
 0x100d8860 func   ?sub_100d8860@@YIPAUCUtlList10@@PAU1@HHH@Z sub_100d8860
 0x100d88c0 func   ?sub_100d88c0@@YIHPAUM@@HG@Z sub_100d88c0
+0x100d88c0 func   ?sub_100d88c0@CUtlLinkedList240@@QAE_NG@Z CUtlLinkedList240::sub_100d88c0
 0x100d8900 func   ?sub_100d8900@CUtlLinkedList10@@QAEXG@Z CUtlLinkedList10::sub_100d8900
 0x100d89a0 func   ?sub_100d89a0@LLView@@QAEHG@Z LLView::sub_100d89a0
 0x100d89e0 func   ?sub_100d89e0@CUtlLinkedList10@@QAEG_N@Z CUtlLinkedList10::sub_100d89e0
