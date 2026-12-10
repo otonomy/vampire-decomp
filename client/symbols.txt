@@ -3013,6 +3013,7 @@
 0x1004c6b0 func   ??1CBloodBar@@UAE@XZ CBloodBar::~CBloodBar
 0x1004c770 func   ?vfunc112@CBloodBar@@UAEXXZ CBloodBar::vfunc112
 0x1004c780 func   ?sub_1004c780@CBloodBar@@QAEXXZ CBloodBar::sub_1004c780
+0x1004c9c0 func   ?ShouldDraw@CBloodBar@@UAE_NXZ CBloodBar::ShouldDraw
 0x1004c9c0 func   ?vfunc107@CBloodBar@@UAE_NXZ CBloodBar::vfunc107
 0x1004c9f0 func   ?vfunc98@CBloodBar@@UAEXXZ CBloodBar::vfunc98
 0x1004d2f0 func   ?vfunc97@CBloodBar@@UAEXXZ CBloodBar::vfunc97
