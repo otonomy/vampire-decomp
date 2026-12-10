@@ -17304,6 +17304,7 @@
 0x10264590 data   ??_R3C_BaseGrenade@@8 ??_R3C_BaseGrenade@@8
 0x102645a0 data   ??_R4C_BaseGrenade@@6BIClientThinkable@@@ ??_R4C_BaseGrenade@@6BIClientThinkable@@@
 0x102645b4 data   ??_R4C_BaseParticleEntity@@6B@ ??_R4C_BaseParticleEntity@@6B@
+0x102645b4 data   ??_R4C_BaseParticleEntity@@6BIClientUnknown@@@ ??_R4C_BaseParticleEntity@@6BIClientUnknown@@@
 0x102645c8 data   ??_R4C_BaseParticleEntity@@6BIClientRenderable@@@ ??_R4C_BaseParticleEntity@@6BIClientRenderable@@@
 0x102645dc data   ??_R4C_BaseParticleEntity@@6BIClientNetworkable@@@ ??_R4C_BaseParticleEntity@@6BIClientNetworkable@@@
 0x102645f0 data   ??_R4C_BaseParticleEntity@@6BIClientCollideable@@@ ??_R4C_BaseParticleEntity@@6BIClientCollideable@@@
