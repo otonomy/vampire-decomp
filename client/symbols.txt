@@ -6079,6 +6079,7 @@
 0x100d8550 func   ?sub_100d8550@CUtlMultiList16@@QAEXHH@Z CUtlMultiList16::sub_100d8550
 0x100d8620 func   ?sub_100d8620@ShadowArray_100d8620@@QAEPAUShadow240@@I@Z ShadowArray_100d8620::sub_100d8620
 0x100d8640 func   ?sub_100d8640@CUtlLinkedList10@@QAEXXZ CUtlLinkedList10::sub_100d8640
+0x100d8640 func   ?sub_100d8640@TexAllocTextures@@QAEXXZ TexAllocTextures::sub_100d8640
 0x100d8690 func   ?sub_100d8690@UtlMem@@QAEXXZ UtlMem::sub_100d8690
 0x100d86c0 func   ?sub_100d86c0@CUtlMultiList16@@QAEXXZ CUtlMultiList16::sub_100d86c0
 0x100d86c0 func   ?sub_100d86c0@TexAllocFragments@@QAEXXZ TexAllocFragments::sub_100d86c0
