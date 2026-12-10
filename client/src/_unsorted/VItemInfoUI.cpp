@@ -97,7 +97,7 @@ void VItemInfoUI::Think() {}
 
 // FUNCTION: 0x101869d0 size=0x21
 #include "VItemInfoUI.h"
-bool VItemInfoUI::vfunc9()
+bool VItemInfoUI::ShouldDraw()
 {
 	return CHudElement::sub_100f05b0() && m_b420;
 }

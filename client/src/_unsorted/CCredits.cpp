@@ -74,7 +74,7 @@ void CCredits::vfunc114(const char *a1)
 bool sub_10163bf0();
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CCredits::vfunc107()
+bool CCredits::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->Check(0);
 }

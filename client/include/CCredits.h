@@ -17,7 +17,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CCredits's own function
 	virtual void vfunc97();
 	virtual void vfunc98();
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();
 	virtual void vfunc112();
 	virtual void vfunc113();
 	// the slots CCredits adds to its base's vtable: 114-115, vfuncK at slot K

@@ -133,7 +133,7 @@ void CSignUI::vfunc98()
 		return;
 	}
 	*(float *)&m_unk178 = sub_100cd9e0(*(float *)&m_unk178, *(float *)&m_unk17c, engine->vfunc41(1), ((CView *)this)->sub_10060d60());
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	float alpha = *(float *)&m_unk178 * (1.0f / 255.0f);
 	vfunc109(alpha);
@@ -279,7 +279,7 @@ void CSignUI::vfunc5_hud(bool on)
 namespace lifted {
 bool sub_10163bf0();
 }
-bool CSignUI::vfunc107()
+bool CSignUI::ShouldDraw()
 {
     return lifted::sub_10163bf0();
 }

@@ -24,7 +24,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void Think();	// slot 6; vgui2::Panel's slot 3 has the same name
 	virtual void vfunc7();
 	virtual int vfunc8();
-	virtual bool vfunc9();
+	virtual bool ShouldDraw();	// slot 9; CBasePanel's slot 107 has the same name
 	virtual bool vfunc10();
 	virtual bool vfunc11(char);
 	virtual int vfunc12(int);

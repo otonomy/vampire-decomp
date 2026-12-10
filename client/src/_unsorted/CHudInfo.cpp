@@ -54,7 +54,7 @@ extern VSurf_10055a50 *sub_101ac8d0();
 // TARGET: CHudInfo::vfunc98
 void CHudInfo::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	float flFrame = engine->vfunc41(1);
 	if (m_unk31c == 1)

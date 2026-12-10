@@ -18,7 +18,7 @@ public:
 	void sub_10174b20();
 	virtual void Think();	// slot 6 of CHudElement and slot 3 of vgui2::Panel: one function
 	void sub_101749c0();
-	int sub_10174c60();
+	virtual bool ShouldDraw();	// CHudElement slot 9 and CBasePanel slot 107
 	static void operator delete(void *pMem) { CHudElement::operator delete(pMem); }
 	struct PanelGroup
 	{

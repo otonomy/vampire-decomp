@@ -145,7 +145,7 @@ void VBarterUI::Think()
 // FUNCTION: 0x1016ef10 size=0x21
 #include "VBarterUI.h"
 // TARGET: VBarterUI::vfunc9
-bool VBarterUI::vfunc9()
+bool VBarterUI::ShouldDraw()
 {
 	return CHudElement::sub_100f05b0() && *(bool *)((char *)this + 0x4d8);
 }

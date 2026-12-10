@@ -351,7 +351,7 @@ void CharEditPanel::sub_10172ae0()
 // FUNCTION: 0x10173320 size=0x21
 #include "CharEditPanel.h"
 // TARGET: CharEditPanel::vfunc9
-bool CharEditPanel::vfunc9()
+bool CharEditPanel::ShouldDraw()
 {
 	return CHudElement::sub_100f05b0() && m_bEd8;
 }

@@ -75653,7 +75653,7 @@ int sub_1009b210();
 void CHud::sub_100f28d0()
 {
 	for (int i = 0; i < m_HudListSize; i++) {
-		if (m_HudListMem[i]->vfunc9()) {
+		if (m_HudListMem[i]->ShouldDraw()) {
 			m_HudListMem[i]->vfunc11(1);
 			CHudElement *ce = m_HudListMem[i];
 			PanelV *p = (PanelV *)dynamic_cast<vgui2::Panel *>(ce);

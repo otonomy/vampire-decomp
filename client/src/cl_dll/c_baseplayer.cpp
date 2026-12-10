@@ -2255,7 +2255,7 @@ bool C_BasePlayer::vfunc160(bool noSound)
 			result = true;
 		}
 	}
-	if (pHud->vfunc9()) {
+	if (pHud->ShouldDraw()) {
 		pHud->sub_101a7a00();
 		((WSlot_100a7ed0 *)((char *)this + 0x1614 + *(int *)((char *)this + 0x1624) * 8))->sub_100a8fd0(this);
 		enginesound->vfunc0("player/UI/SelectionFrame.wav", 0);

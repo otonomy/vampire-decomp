@@ -72,7 +72,7 @@ extern ConVar g_103ee008;
 
 void CHudAreaIcon::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 
 	sub_10051df0();
@@ -103,7 +103,7 @@ void CHudAreaIcon::vfunc98()
 #include "CHudAreaIcon.h"
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CHudAreaIcon::vfunc107()
+bool CHudAreaIcon::ShouldDraw()
 {
 	if (!sub_100ca9c0())
 		return false;

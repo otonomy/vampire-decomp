@@ -14,7 +14,7 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
     virtual void vfunc5(float);
     virtual void Think();
     virtual void vfunc7();
-    virtual bool vfunc9();
+    virtual bool ShouldDraw();
     void sub_101a7a00();
     void sub_101a79f0();
     void sub_101a7fa0(float, class C_BasePlayer *, class C_BaseCombatWeapon *, int, int, int, int, int);

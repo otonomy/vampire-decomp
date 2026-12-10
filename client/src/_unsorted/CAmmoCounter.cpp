@@ -60,7 +60,7 @@ void CAmmoCounter::vfunc112()
 bool sub_10163bf0();
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CAmmoCounter::vfunc107()
+bool CAmmoCounter::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->Check(0);
 }
@@ -90,7 +90,7 @@ extern char g_102de300[];
 
 void CAmmoCounter::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	sub_1004bde0();
 	int x, y;

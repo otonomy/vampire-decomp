@@ -81,7 +81,7 @@ void VHotkeysUI::Think()
 
 // FUNCTION: 0x101839f0 size=0x27
 #include "VHotkeysUI.h"
-bool VHotkeysUI::vfunc107()
+bool VHotkeysUI::ShouldDraw()
 {
 	return sub_100f05b0() && Tail()->m_b1e14;
 }

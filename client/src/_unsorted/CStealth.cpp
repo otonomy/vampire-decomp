@@ -94,7 +94,7 @@ CStealth::~CStealth()
 bool sub_10163bf0();
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CStealth::vfunc107()
+bool CStealth::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->Check(0);
 }
@@ -146,7 +146,7 @@ inline CVStatList_t *FindStatList(CVStatListManager_t *m, int type)
 
 void CStealth::vfunc98()
 {
-    if (!vfunc107())
+    if (!ShouldDraw())
         return;
     C_BasePlayer *player = C_BasePlayer::GetLocalPlayer();
     if (!player)

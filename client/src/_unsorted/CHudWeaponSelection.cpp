@@ -255,7 +255,7 @@ void CHudWeaponSelection::Think()
 // FUNCTION: 0x101a7ba0 size=0x1e
 #include "CHudWeaponSelection.h"
 // TARGET: CHudWeaponSelection::vfunc9
-bool CHudWeaponSelection::vfunc9()
+bool CHudWeaponSelection::ShouldDraw()
 {
 	return CHudElement::sub_100f05b0() && *((char *)this + 0x1c) != 0;
 }

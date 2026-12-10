@@ -59,7 +59,7 @@ CMoneyBar::~CMoneyBar()
 bool sub_10163bf0();
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CMoneyBar::vfunc107()
+bool CMoneyBar::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->Check(0);
 }
@@ -97,7 +97,7 @@ int sub_100cd0f0(int, int, int, int, char *);
 void CMoneyBar::vfunc98()
 {
 	int x, y, w;
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	PlayerLike *pl = ((PlayerLike *)C_BasePlayer::GetLocalPlayer());
 	if (!pl)

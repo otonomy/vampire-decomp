@@ -108,7 +108,7 @@ void CDiscipline::vfunc114(int id, int val)
 bool sub_10163bf0();
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CDiscipline::vfunc107()
+bool CDiscipline::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->Check(0);
 }

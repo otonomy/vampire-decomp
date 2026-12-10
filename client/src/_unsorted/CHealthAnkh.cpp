@@ -89,7 +89,7 @@ void CHealthAnkh::vfunc115(int a)
 bool sub_10163bf0();
 struct IUnkG286860 { virtual void v0(); virtual void v1(); virtual bool Check(int); };
 extern IUnkG286860 *g_10286860;
-bool CHealthAnkh::vfunc107()
+bool CHealthAnkh::ShouldDraw()
 {
 	return sub_10163bf0() && !g_10286860->Check(0);
 }
@@ -110,7 +110,7 @@ float sub_100cd9e0(float, float, float, float);
 
 void CHealthAnkh::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 		return;
 	if (!m_unk1a0)
 	{

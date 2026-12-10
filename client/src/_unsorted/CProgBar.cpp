@@ -22,7 +22,7 @@ CProgBar::~CProgBar()
 
 // FUNCTION: 0x1005fd90 size=0x3c
 #include "CProgBar.h"
-bool CProgBar::vfunc107()
+bool CProgBar::ShouldDraw()
 {
 	return m_b17c || m_b17d || m_b17e || m_fl178 > 5.0f;
 }
@@ -59,7 +59,7 @@ struct wrect_1005ff70 { int left; int right; int top; int bottom; };
 
 void CProgBar::vfunc98()
 {
-	if (!vfunc107())
+	if (!ShouldDraw())
 	{
 		sub_1005fcb0();
 		return;

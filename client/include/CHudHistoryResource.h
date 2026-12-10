@@ -20,5 +20,5 @@ public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	virtual void vfunc1();
 	virtual void vfunc5(float);
 	virtual void vfunc7();
-	virtual bool vfunc9();
+	virtual bool ShouldDraw();
 };

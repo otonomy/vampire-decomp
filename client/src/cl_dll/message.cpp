@@ -377,7 +377,7 @@ void CHudMessage::sub_1010eb20(client_textmessage_s *pMessage, float time)
 // FUNCTION: 0x1010ed10 size=0x21
 #include "CHudMessage.h"
 // TARGET: CHudMessage::vfunc9
-bool CHudMessage::vfunc9()
+bool CHudMessage::ShouldDraw()
 {
 	return CHudElement::sub_100f05b0() && m_bHaveMessage;
 }

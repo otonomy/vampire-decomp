@@ -26,7 +26,7 @@ public:
 public:	// vtable-slot layer (2026-11-22), from the game's vtables
 	// the base slots the game's vtable fills with CSignUI's own function
 	virtual void vfunc98();
-	virtual bool vfunc107();
+	virtual bool ShouldDraw();
 	// the slots CSignUI adds to its base's vtable: 114-114, vfuncK at slot K
 	virtual void vfunc114(int, int, int);
 	// IManagedHudElement slot 5 (secondary vtable at +0x170): 0x10061260
