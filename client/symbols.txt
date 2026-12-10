@@ -7560,6 +7560,7 @@
 0x10118240 func   ?vfunc8@CSimpleEmitter@@QAEMPAUSimpleParticle8@@H@Z CSimpleEmitter::vfunc8
 0x10118240 func   ?vfunc8@CSimpleEmitter@@UAEMPAUSimpleParticle8@@H@Z CSimpleEmitter::vfunc8
 0x10118280 func   ?vfunc9@CSimpleEmitter@@QAEMPAUXSP@@H@Z CSimpleEmitter::vfunc9
+0x10118280 func   ?vfunc9@CSimpleEmitter@@UAEMPAUXSP@@H@Z CSimpleEmitter::vfunc9
 0x101182b0 func   ?sub_101182b0@@YGXPAUParticleV@@M@Z sub_101182b0
 0x10118360 func   ?vfunc10@CSimpleEmitter@@UAEMPAUSimpleParticleAux_t@@M@Z CSimpleEmitter::vfunc10
 0x10118380 func   ?vfunc12@CSimpleEmitter@@QAE?AVVector@@PBUSimpleParticleC_t@@M@Z CSimpleEmitter::vfunc12
