@@ -5191,6 +5191,7 @@
 0x100bbc80 func   ?vfunc3@C_GameRules@@UAEXXZ C_GameRules::vfunc3
 0x100bbc90 func   ?vfunc4@C_GameRules@@UAE_NHH@Z C_GameRules::vfunc4
 0x100bbca0 func   ?vfunc5@CHudCounterElement@@UAEXH@Z CHudCounterElement::vfunc5
+0x100bbca0 func   ?vfunc5@CHudCounterElement@@UAEXM@Z CHudCounterElement::vfunc5
 0x100bbd50 func   ?sub_100bbd50@CUnknown100bbd50@@QAEPAXHH@Z CUnknown100bbd50::sub_100bbd50
 0x100bbd80 func   ?vfunc1@CHudElement@@UAEXXZ CHudElement::vfunc1
 0x100bbd90 func   ?vfunc2@CHudElement@@UAEXXZ CHudElement::vfunc2
