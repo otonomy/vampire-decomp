@@ -7374,6 +7374,7 @@
 0x1010f690 func   ?vfunc15@CMoveHelperClient@@UAAX_NPBDZZ CMoveHelperClient::vfunc15
 0x1010f700 func   ?vfunc4@CMoveHelperClient@@UAAXHPBDZZ CMoveHelperClient::vfunc4
 0x1010f750 func   ?sub_1010f750@CView@@QAEXXZ CView::sub_1010f750
+0x1010f750 func   ?vfunc17@CMoveHelperClient@@UAEXXZ CMoveHelperClient::vfunc17
 0x1010f760 func   ?sub_1010f760@CView@@QAEXXZ CView::sub_1010f760
 0x1010f770 func   ?vfunc19@CMoveHelperClient@@QAEXXZ CMoveHelperClient::vfunc19
 0x1010f780 func   ?vfunc20@CMoveHelperClient@@UAEPAXPBDPAH@Z CMoveHelperClient::vfunc20
