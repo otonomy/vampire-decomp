@@ -9,7 +9,6 @@ EXTERN ??_R0?AV?$CEntityDataInstantiator@Ugroundlink_t@@@@@8:BYTE
 EXTERN ??_R0?AV?$CEntityDataInstantiator@Utouchlink_t@@@@@8:BYTE
 EXTERN ??_R0?AVCCenterPrint@@@8:BYTE
 EXTERN ??_R0?AVCClientModeDialog@@@8:BYTE
-EXTERN ??_R0?AVCClientShadowMgr@@@8:BYTE
 EXTERN ??_R0?AVCCollisionProperty@@@8:BYTE
 EXTERN ??_R0?AVCCopyRecipientFilter@@@8:BYTE
 EXTERN ??_R0?AVCEmptyProxy@@@8:BYTE
@@ -58,7 +57,6 @@ EXTERN ??_R1A@?0A@A@ITraceFilter@@8:BYTE
 EXTERN ??_R1A@?0A@A@IViewRender@@8:BYTE
 EXTERN ??_R1A@?0A@A@Label@vgui2@@8:BYTE
 EXTERN ??_R1A@?0A@A@Panel@vgui2@@8:BYTE
-EXTERN ??_R3CClientShadowMgr@@8:BYTE
 CONST SEGMENT PARA PUBLIC USE32 'CONST'
 ; 0x10261140 +24: ??_R1A@?0A@A@ClientModeHLNormal@@8
 PUBLIC ??_R1A@?0A@A@ClientModeHLNormal@@8
@@ -316,13 +314,6 @@ PUBLIC ??_R4CHLClient@@6B@
   DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
   DD OFFSET ??_R0?AVCHLClient@@@8
   DD OFFSET ??_R3CHLClient@@8
-  DB 12 DUP (0)
-; 0x10267248 +20: ??_R4CClientShadowMgr@@6B@
-PUBLIC ??_R4CClientShadowMgr@@6B@
-??_R4CClientShadowMgr@@6B@ LABEL BYTE
-  DB 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h
-  DD OFFSET ??_R0?AVCClientShadowMgr@@@8
-  DD OFFSET ??_R3CClientShadowMgr@@8
   DB 8 DUP (0)
 ; 0x10267324 +24: ??_R1A@?0A@A@CShadowModelProxy@@8
 PUBLIC ??_R1A@?0A@A@CShadowModelProxy@@8
