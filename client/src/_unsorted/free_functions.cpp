@@ -89991,6 +89991,17 @@ void * CUnknown10114770::sub_10114770()
 }
 // END FUNCTION
 
+// FUNCTION: 0x10115270 size=0xa
+#define PCD_INITIALIZERS
+#include "InterfaceReg.h"
+void *sub_10115293();
+#pragma optimize("", off)
+// EXPOSE_INTERFACE(ParticleSphereProxy, IMaterialProxy, "ParticleSphereProxy" IMATERIAL_PROXY_INTERFACE_VERSION): the
+// unit is built /Od, so the construct is a function of its own (0x1011527a) the entry calls
+InterfaceReg g_104e0750(sub_10115293, "ParticleSphereProxy_IMaterialProxy003");
+#pragma optimize("", on)
+// END FUNCTION
+
 // FUNCTION: 0x10115293 size=0x37
 #include "ParticleSphereProxy.h"
 
