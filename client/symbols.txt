@@ -8338,6 +8338,7 @@
 0x10134680 func   ?sub_10134680@CSoundControllerImpH3@@QAEXPAPAUCSoundPatch@@PAVIRestore@@@Z CSoundControllerImpH3::sub_10134680
 0x101347f0 func   ?sub_101347f0@CUnknown101bcef0@@QAEPAXXZ CUnknown101bcef0::sub_101347f0
 0x10134820 func   ?vfunc1@CCopyRecipientFilter@@UAEHXZ CCopyRecipientFilter::vfunc1
+0x10134820 func   ?vfunc1@CCopyRecipientFilter@@UAE_NXZ CCopyRecipientFilter::vfunc1
 0x10134830 func   ?vfunc2@CCopyRecipientFilter@@UAEHXZ CCopyRecipientFilter::vfunc2
 0x10134840 func   ?sub_10134840@@YIHPAUV_10134840@@HH@Z sub_10134840
 0x10134850 func   ?sub_10134850@CUnknown10134850@@QAEHXZ CUnknown10134850::sub_10134850
