@@ -1009,7 +1009,7 @@ void * CUnknown101bcef0::sub_101347f0()
 
 // FUNCTION: 0x10134820 size=0x9
 #include "CCopyRecipientFilter.h"
-int CCopyRecipientFilter::vfunc1() { return ((unsigned)m_unk04 >> 1) & 1; }
+bool CCopyRecipientFilter::vfunc1() { return ((unsigned)m_unk04 >> 1) & 1; }
 // END FUNCTION
 
 // FUNCTION: 0x10134830 size=0x4

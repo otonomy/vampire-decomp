@@ -48,6 +48,10 @@ public:
 	virtual void vfunc37(int, int, int, int, int, int, int, int);	// 0x100c5f40
 	virtual void vfunc38(int, int, int, int);	// 0x100c5fb0
 	virtual void vfunc39(int, int, int, int, int);	// 0x100c6010
+	virtual void vfunc40(int, int, int, int, int, int, int);	// 0x100c6070
+	virtual void vfunc41(int, int, int, int);	// 0x100c60e0
+	virtual void vfunc42(int, int, int, int, int, int);	// 0x100c6140
+	virtual void vfunc43(int, int, int, int, int, int);	// 0x100c61b0
 };
 #else
 class C_TempEntsSystem
