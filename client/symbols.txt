@@ -14287,6 +14287,7 @@
 0x1022c34c vtable ??_7C_BaseParticleEntity@@6BIClientNetworkable@@@ C_BaseParticleEntity::vftable
 0x1022c384 vtable ??_7C_BaseParticleEntity@@6BIClientRenderable@@@ C_BaseParticleEntity::vftable
 0x1022c3dc vtable ??_7C_BaseParticleEntity@@6B@ C_BaseParticleEntity::vftable
+0x1022c3dc data   ??_7C_BaseParticleEntity@@6BIClientUnknown@@@ ??_7C_BaseParticleEntity@@6BIClientUnknown@@@
 0x1022c5c4 vtable ??_7C_BaseViewModel@@6BIClientThinkable@@@ C_BaseViewModel::vftable
 0x1022c5d8 vtable ??_7C_BaseViewModel@@6BIClientCollideable@@@ C_BaseViewModel::vftable
 0x1022c614 vtable ??_7C_BaseViewModel@@6BIClientNetworkable@@@ C_BaseViewModel::vftable
