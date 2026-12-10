@@ -5783,6 +5783,7 @@
 0x100cd240 func   ?Init@CMaterialReference@@QAEXAAV1@@Z CMaterialReference::Init
 0x100cd240 func   ?sub_100cd240@Holder_100cd240@@QAEXPBU1@@Z Holder_100cd240::sub_100cd240
 0x100cd260 func   ?sub_100cd260@CUnknown100cd260@@QAEXXZ CUnknown100cd260::sub_100cd260
+0x100cd290 func   ?sub_100cd290@CTextureReference@@QAEPAXXZ CTextureReference::sub_100cd290
 0x100cd290 func   ?sub_100cd290@CUnknown100cd290@@QAEPAXXZ CUnknown100cd290::sub_100cd290
 0x100cd2a0 func   ?sub_100cd2a0@@YAHXZ sub_100cd2a0
 0x100cd2b0 func   ?sub_100cd2b0@CHolder@@QAEXPAUIObj@@@Z CHolder::sub_100cd2b0
