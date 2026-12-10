@@ -3048,6 +3048,7 @@
 0x1004dd40 func   ??1CCredits@@UAE@XZ CCredits::~CCredits
 0x1004ddd0 func   ?sub_1004ddd0@CUnknown1004ddd0@@QAEHXZ CUnknown1004ddd0::sub_1004ddd0
 0x1004ddf0 func   ?vfunc114@CCredits@@UAEXPBD@Z CCredits::vfunc114
+0x1004de50 func   ?ShouldDraw@CCredits@@UAE_NXZ CCredits::ShouldDraw
 0x1004de50 func   ?vfunc107@CCredits@@UAE_NXZ CCredits::vfunc107
 0x1004de80 func   ?vfunc112@CCredits@@UAEXXZ CCredits::vfunc112
 0x1004dea0 func   ?vfunc113@CCredits@@UAEXXZ CCredits::vfunc113
