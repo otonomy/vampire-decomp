@@ -90715,6 +90715,17 @@ void CMem8b_t::sub_10117d70(int num)
 CUtlLinkedList<void *, int> g_104e09d4;
 // END FUNCTION
 
+// FUNCTION: 0x10117ed0 size=0xa
+// particles_simple.cpp's g_EffectChecker: its destructor only asserts that no particle effect is left
+// (Assert is empty in release), so the object is constructed by an empty step and destroyed by an empty one
+class CEffectChecker
+{
+public:
+	~CEffectChecker() {}
+};
+CEffectChecker g_104e09f4;	// g_EffectChecker (the 4 bytes after g_ParticleEffects, 0x104e09d4 + 0x20)
+// END FUNCTION
+
 // FUNCTION: 0x10118b90 size=0xa
 #define PCD_INITIALIZERS
 #include "CCollisionEvent.h"
