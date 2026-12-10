@@ -3475,6 +3475,7 @@
 0x1005fc80 func   ??1CProgBar@@UAE@XZ CProgBar::~CProgBar
 0x1005fcb0 func   ?sub_1005fcb0@CUnknown1005fcb0@@QAEXXZ CUnknown1005fcb0::sub_1005fcb0
 0x1005fcf0 func   ?sub_1005fcf0@CProgBar@@QAE_NXZ CProgBar::sub_1005fcf0
+0x1005fd90 func   ?ShouldDraw@CProgBar@@UAE_NXZ CProgBar::ShouldDraw
 0x1005fd90 func   ?vfunc107@CProgBar@@UAE_NXZ CProgBar::vfunc107
 0x1005fdd0 func   ?sub_1005fdd0@XKey0c@@QAEXD@Z XKey0c::sub_1005fdd0
 0x1005fe10 func   ?vfunc112@CProgBar@@UAEXXZ CProgBar::vfunc112
