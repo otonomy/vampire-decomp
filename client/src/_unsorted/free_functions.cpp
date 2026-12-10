@@ -117417,17 +117417,26 @@ int CNamedList9fd0::sub_1014e680(const char *name)
 // FUNCTION: 0x1014e6d0 size=0x4c
 #include "CUnknown101f0e50.h"
 
-class CUnknown101f0b50
+class CUnknown101f0b50	// 0x28 bytes (the static spans 0x105e851c..0x105e8544); no destructor of its own
 {
 public:
+	struct CBuffer_101451d0	// +0x1c: set up by 0x101451c0, freed by its destructor 0x101451d0 (the static's destroy
+	{				// is `mov ecx, &s+0x1c; jmp 0x101451d0`)
+		~CBuffer_101451d0();
+		int m_n0;
+		int m_p4;
+	};
 	void *sub_1014de80(int n);
 	CUnknown101f0b50(int n) { sub_1014de80(n); }
-	~CUnknown101f0b50();	// out of line (0x101451d0): the static's destroy jumps to it
 	int m_f00;
 	int m_f04;
 	int m_f08;
 	int m_f0c;
 	int m_f10;
+	int m_f14;
+	int m_f18;
+	CBuffer_101451d0 m_buf1c;
+	int m_f24;
 };
 
 bool CUnknown101f0e50::sub_1014e590(int index)
