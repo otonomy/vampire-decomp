@@ -83,7 +83,7 @@ rule: the jump-stub table, the padding, `.idata`, the exports, `.reloc` and the 
 
 | Part | State |
 |---|---|
-| `client.dll` (client game code) | Matched in a separate project: all 16,509 functions (100%), 1,695,832 of 1,695,832 code bytes (100%) as of 2026-12-09 |
+| `client.dll` (client game code) | Matched in a separate project: all 16,509 functions (100%), 1,695,832 of 1,695,832 code bytes (100%). Its `ninja identical` writes a `client.dll` with the original's SHA-1 (`39a2d2556f08090542f2d186320b9012a83ffb6b`), and its standalone build links and passes `ninja verify` (not yet played in the game), as of 2026-12-10 |
 | `GameUI.dll`, `vampire_python21.dll` | Not started |
 | Engine and its modules (`engine.dll`, `launcher.dll`, `materialsystem.dll`, `studiorender.dll`, `shaderapidx9.dll`, `stdshader_*.dll`, `vgui2.dll`, `vguimatsurface.dll`, `vphysics.dll`, `vstdlib.dll`, `tier0.dll`, `filesystem_stdio.dll`, `vaudio_miles.dll`, `voice_miles.dll`), `Vampire.exe` | Not started |
 | Third-party libraries (Miles, Bink, zlib, Microsoft runtime) | Out of scope |
