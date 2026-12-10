@@ -5786,6 +5786,7 @@
 0x100cd290 func   ?sub_100cd290@CTextureReference@@QAEPAXXZ CTextureReference::sub_100cd290
 0x100cd290 func   ?sub_100cd290@CUnknown100cd290@@QAEPAXXZ CUnknown100cd290::sub_100cd290
 0x100cd2a0 func   ?sub_100cd2a0@@YAHXZ sub_100cd2a0
+0x100cd2a0 func   ?sub_100cd2a0@CTextureReference@@QAEXXZ CTextureReference::sub_100cd2a0
 0x100cd2b0 func   ?sub_100cd2b0@CHolder@@QAEXPAUIObj@@@Z CHolder::sub_100cd2b0
 0x100cd2e0 func   ?sub_100cd2e0@CUnknown100cd2e0@@QAEHHHHH@Z CUnknown100cd2e0::sub_100cd2e0
 0x100cd310 func   ?sub_100cd310@CUnknown100cd310@@QAEXXZ CUnknown100cd310::sub_100cd310
