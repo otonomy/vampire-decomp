@@ -9780,6 +9780,7 @@
 0x10163b30 func   ?sub_10163b30@CUnknown10163b30@@QAEPAXHHHHHH@Z CUnknown10163b30::sub_10163b30
 0x10163b90 func   ??1CBasePanel@@UAE@XZ CBasePanel::~CBasePanel
 0x10163b90 func   ?sub_10163b90@CUnknown10163b90@@QAEHXZ CUnknown10163b90::sub_10163b90
+0x10163bf0 func   ?ShouldDraw@CBasePanel@@UAE_NXZ CBasePanel::ShouldDraw
 0x10163bf0 func   ?sub_10163bf0@@YAHXZ sub_10163bf0
 0x10163c30 func   ?vfunc97@CBasePanel@@UAEXXZ CBasePanel::vfunc97
 0x10163d90 func   ?vfunc110@CBasePanel@@UAEXXZ CBasePanel::vfunc110
