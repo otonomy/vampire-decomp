@@ -3136,6 +3136,7 @@
 0x10051100 func   ?sub_10051100@CHealthAnkh@@QAEXXZ CHealthAnkh::sub_10051100
 0x100511b0 func   ?vfunc114@CHealthAnkh@@UAEXH@Z CHealthAnkh::vfunc114
 0x100511d0 func   ?vfunc115@CHealthAnkh@@UAEXH@Z CHealthAnkh::vfunc115
+0x10051210 func   ?ShouldDraw@CHealthAnkh@@UAE_NXZ CHealthAnkh::ShouldDraw
 0x10051210 func   ?vfunc107@CHealthAnkh@@UAE_NXZ CHealthAnkh::vfunc107
 0x10051240 func   ?vfunc98@CHealthAnkh@@UAEXXZ CHealthAnkh::vfunc98
 0x10051ad0 func   ?vfunc97@CHealthAnkh@@UAEXXZ CHealthAnkh::vfunc97
