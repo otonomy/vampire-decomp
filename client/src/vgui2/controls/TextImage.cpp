@@ -77,7 +77,7 @@ public:
 LocalizeView_101b9c70 *sub_101ac920();
 
 struct _FILE_101b9c70;
-extern "C" _FILE_101b9c70 *_wfopen(const char *name, const char *mode);
+extern "C" _FILE_101b9c70 *fopen(const char *name, const char *mode);
 extern "C" int fprintf(_FILE_101b9c70 *f, const char *fmt, ...);
 extern "C" int fclose(_FILE_101b9c70 *f);
 
@@ -101,11 +101,11 @@ void vgui2::TextImage::vfunc27(const char *text)
 			if ( first )
 			{
 				first = false;
-				f = _wfopen("unfound.txt", "wt");
+				f = fopen("unfound.txt", "wt");
 			}
 			else
 			{
-				f = _wfopen("unfound.txt", "at");
+				f = fopen("unfound.txt", "at");
 			}
 			fprintf(f, "\"%s\"\n", text);
 			fclose(f);
