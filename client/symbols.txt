@@ -5896,6 +5896,7 @@
 0x100d14f0 func   ?sub_100d14f0@@YGXH@Z sub_100d14f0
 0x100d1500 func   ?sub_100d1500@@YAXXZ sub_100d1500
 0x100d1510 func   ?vfunc22@CClientLeafSystem@@QAEXXZ CClientLeafSystem::vfunc22
+0x100d1510 func   ?vfunc22@CClientLeafSystem@@UAEXXZ CClientLeafSystem::vfunc22
 0x100d1520 func   ?vfunc23@CClientLeafSystem@@QAEXXZ CClientLeafSystem::vfunc23
 0x100d1530 func   ?sub_100d1530@@YAPAUS12_100d1530@@H@Z sub_100d1530
 0x100d1550 func   ?sub_100d1550@@YAPAUCUnknown104cee30Elem@@I@Z sub_100d1550
