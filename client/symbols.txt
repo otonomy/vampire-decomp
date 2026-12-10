@@ -10598,6 +10598,7 @@
 0x10187a90 func   ?sub_10187a90@CUnknown10187a90@@QAEHH@Z CUnknown10187a90::sub_10187a90
 0x10187ad0 func   ?Think@VMapScreenUI@@UAEXXZ VMapScreenUI::Think
 0x10187ae0 func   ?sub_10187ae0@CView@@QAEXXZ CView::sub_10187ae0
+0x10187af0 func   ?ShouldDraw@VMapScreenUI@@UAE_NXZ VMapScreenUI::ShouldDraw
 0x10187af0 func   ?vfunc9@VMapScreenUI@@UAE_NXZ VMapScreenUI::vfunc9
 0x10187b20 func   ?sub_10187b20@CScorePanelSetup@@QAEXXZ CScorePanelSetup::sub_10187b20
 0x10187bf0 func   ?sub_10187bf0@CUnknown10187bf0@@QAEXXZ CUnknown10187bf0::sub_10187bf0
