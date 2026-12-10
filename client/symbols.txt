@@ -10085,6 +10085,7 @@
 0x1016eea0 func   ?sub_1016eea0@CUnknown1016eea0@@QAEHH@Z CUnknown1016eea0::sub_1016eea0
 0x1016eef0 func   ?Think@VBarterUI@@UAEXXZ VBarterUI::Think
 0x1016ef00 func   ?sub_1016ef00@@YAXXZ sub_1016ef00
+0x1016ef10 func   ?ShouldDraw@VBarterUI@@UAE_NXZ VBarterUI::ShouldDraw
 0x1016ef10 func   ?vfunc9@VBarterUI@@UAE_NXZ VBarterUI::vfunc9
 0x1016ef40 func   ?sub_1016ef40@VBarterUI@@QAEXXZ VBarterUI::sub_1016ef40
 0x1016f0c0 func   ?sub_1016f0c0@VBarterView@@QAEXXZ VBarterView::sub_1016f0c0
