@@ -3154,6 +3154,7 @@
 0x10051da0 func   ?sub_10051da0@CHudAreaIcon@@QAEPBDXZ CHudAreaIcon::sub_10051da0
 0x10051df0 func   ?sub_10051df0@CHudAreaIcon@@QAEXXZ CHudAreaIcon::sub_10051df0
 0x100524a0 func   ?vfunc98@CHudAreaIcon@@UAEXXZ CHudAreaIcon::vfunc98
+0x10052760 func   ?ShouldDraw@CHudAreaIcon@@UAE_NXZ CHudAreaIcon::ShouldDraw
 0x10052760 func   ?vfunc107@CHudAreaIcon@@UAE_NXZ CHudAreaIcon::vfunc107
 0x100527a0 func   ?sub_100527a0@CUnknown100527a0@@QAEXD@Z CUnknown100527a0::sub_100527a0
 0x100527c0 func   ?vfunc114@CHudAreaIcon@@UAEXXZ CHudAreaIcon::vfunc114
