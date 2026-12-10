@@ -48,11 +48,11 @@ public:
     unsigned short vfunc17(unsigned short);
     bool vfunc15(char);
     bool vfunc16(char);
-    void vfunc22();
+    virtual void vfunc22();	// slot 22 (its own)
     virtual void vfunc2(unsigned short, int, unsigned short *);
     void sub_100d2560(unsigned int, unsigned short);
     void sub_100d2800(unsigned short, float *, float *);
-    void vfunc23();
+    virtual void vfunc23();	// slot 23 (its own)
     void vfunc1(unsigned short);
     void sub_100d28a0(unsigned short);
     void vfunc19(unsigned short, const class Vector &, const class Vector &, const float *, float);
@@ -70,6 +70,8 @@ public:
     bool vfunc9(int, int);
     void vfunc14(class CUtlVector4 *out);
     unsigned short vfunc4(class IClientRenderable *, int);
+    void vfunc3(unsigned int, char);	// slot 3: 0x100d1c70 (written on the view V1c70)
+    void vfunc20(int, int *, void *);	// slot 20: 0x100d2490 (written as the __fastcall sub_100d2490)
     void vfunc0(class IClientRenderable *pRenderable, bool bRenderWithViewModels);
     void sub_100d2a40(int handle, int group);
     void sub_100d28a0(int handle);
