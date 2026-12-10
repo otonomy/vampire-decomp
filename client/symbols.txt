@@ -7366,6 +7366,7 @@
 0x1010f5b0 func   ?sub_1010f5b0@CMoveHelperClient@@QAEXABVVector@@HPBDMHHH@Z CMoveHelperClient::sub_1010f5b0
 0x1010f5b0 func   ?sub_1010f5b0@CMoveHelperClient@@UAEXABVVector@@HPBDMHHH@Z CMoveHelperClient::sub_1010f5b0
 0x1010f670 func   ?sub_1010f670@@YGXHHHHHHHHHHHH@Z sub_1010f670
+0x1010f670 func   ?vfunc6@CMoveHelperClient@@UAEXHHHHHHHHHHHH@Z CMoveHelperClient::vfunc6
 0x1010f680 func   ?sub_1010f680@@YAPAVCPhysSurfacePropsIface@@XZ sub_1010f680
 0x1010f690 func   ?vfunc15@CMoveHelperClient@@UAAX_NPBDZZ CMoveHelperClient::vfunc15
 0x1010f700 func   ?vfunc4@CMoveHelperClient@@UAAXHPBDZZ CMoveHelperClient::vfunc4
