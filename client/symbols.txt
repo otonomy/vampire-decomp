@@ -7362,6 +7362,7 @@
 0x1010f390 func   ?sub_1010f390@SCopy@@QAEAAU1@ABU1@@Z SCopy::sub_1010f390
 0x1010f3e0 func   ?vfunc3@CMoveHelperClient@@UAEXXZ CMoveHelperClient::vfunc3
 0x1010f3f0 func   ?vfunc22@CMoveHelperClient@@QAEHABVVector@@@Z CMoveHelperClient::vfunc22
+0x1010f3f0 func   ?vfunc22@CMoveHelperClient@@UAEHABVVector@@@Z CMoveHelperClient::vfunc22
 0x1010f480 func   ?vfunc0@CWaterEnum@@UAEHPAVIHandleEntity@@@Z CWaterEnum::vfunc0
 0x1010f530 func   ?vfunc16@CMoveHelperClient@@QAEHPAVVector@@@Z CMoveHelperClient::vfunc16
 0x1010f530 func   ?vfunc16@CMoveHelperClient@@UAEHPAVVector@@@Z CMoveHelperClient::vfunc16
