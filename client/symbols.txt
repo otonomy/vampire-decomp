@@ -5934,6 +5934,7 @@
 0x100d2010 func   ?sub_100d2010@LeafSysY@@QAEXHG@Z LeafSysY::sub_100d2010
 0x100d2220 func   ?sub_100d2220@CClientLeafSystem@@QAEXH@Z CClientLeafSystem::sub_100d2220
 0x100d2390 func   ?vfunc19@CClientLeafSystem@@QAEXGABVVector@@0PBMM@Z CClientLeafSystem::vfunc19
+0x100d2390 func   ?vfunc19@CClientLeafSystem@@UAEXGABVVector@@0PBMM@Z CClientLeafSystem::vfunc19
 0x100d2470 func   ?vfunc0@CShadowLeafEnum@@UAE_NHH@Z CShadowLeafEnum::vfunc0
 0x100d2490 func   ?sub_100d2490@@YIXPAUCLSView@@HHPAHPAULeafEnumV@@@Z sub_100d2490
 0x100d2560 func   ?sub_100d2560@LeafSysX@@QAEXHG@Z LeafSysX::sub_100d2560
