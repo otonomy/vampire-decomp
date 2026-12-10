@@ -31,6 +31,24 @@ struct ClientShadow_t
 
 class Vector;
 
+#ifdef PCD_INITIALIZERS	// the initializer unit: the global 0x104cf0d8 (built by 0x100d5270, destroyed by 0x100d53d0, whose
+				// implicit destructor destroys the members last to first, then IGameSystem's)
+#include "IClientShadowMgr.h"
+#include "IClientLeafShadowEnum.h"
+class CClientShadowMgr : public IClientShadowMgr, public IClientLeafShadowEnum
+{
+public:
+	virtual bool vfunc0(); virtual void vfunc1(); virtual void vfunc2(); virtual void vfunc3(); virtual void vfunc4();
+	virtual void vfunc5(); virtual void vfunc6(); virtual void vfunc7(int);	// IGameSystem's slots 0-7 (pure there)
+	int m_unk08; int m_unk0c; int m_unk10; int m_unk14;
+	CMaterialReference m_unk18; CMaterialReference m_unk1c; CMaterialReference m_unk20; CMaterialReference m_unk24;
+	CMaterialReference m_pRenderShadow;	// 0x28
+	CUtlLinkedList240 m_Shadows;	// 0x2c
+	TexAlloc_100d5050 m_ShadowAllocator;	// 0x48
+	bool m_unkd8;
+	bool m_bRenderTargetNeedsClear;
+};
+#else
 class CClientShadowMgr
 {
 public:
@@ -80,3 +98,4 @@ public:
 	void sub_100f3f80();	// IGameSystem::~IGameSystem, as matched code calls it
 	void vfunc13(int w, int h);	// "RenderShadowTexture": the shadow render target as a quad of w x h
 };
+#endif
