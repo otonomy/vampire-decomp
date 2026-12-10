@@ -3339,5 +3339,22 @@ PUBLIC ?g_102de300@lifted@@3DA
 PUBLIC ?g_102de68c@@3HA
 ?g_102de68c@@3HA LABEL BYTE
   DB 000h,000h,000h,000h
+; 0x102dea00 +52: $target_102dea00
+PUBLIC $target_102dea00
+$target_102dea00 LABEL BYTE
+  DB 52 DUP (0)
+; 0x102deba4 +44: $target_102deba4
+PUBLIC $target_102deba4
+$target_102deba4 LABEL BYTE
+  DB 44 DUP (0)
+; 0x102debd0 +48: $target_102debd0
+PUBLIC $target_102debd0
+$target_102debd0 LABEL BYTE
+  DB 48 DUP (0)
+  DB 8 DUP (0)
+; 0x102ded08 +48: $target_102ded08
+PUBLIC $target_102ded08
+$target_102ded08 LABEL BYTE
+  DB 48 DUP (0)
 _DATA ENDS
 END
