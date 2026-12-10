@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
+# written by pcdecomp standalone from copy b159bb3bcc7a; do not edit by hand
 ??0BigV_10142340@@QAE@H@Z ?sub_10142340@BigV_10142340@@QAEPAU1@H@Z
 ??0Button@vgui2@@QAE@HHH@Z ?sub_101b3630@Button_101b3630@@QAEPAU1@PAXPBD1@Z
 ??0CAutoGameSystem@@QAE@XZ ?sub_100f3f40@CUnknown100f3f40@@QAEPAXXZ
@@ -8959,6 +8959,7 @@
 ?vfunc112@CHealthAnkh@@UAEXXZ ?sub_100510e0@V10e0@@QAEXXZ
 ?vfunc112@CPhysicsHand@@UAEXXZ ?sub_1005f7f0@@YAXXZ
 ?vfunc112@CTextMessagePanel@@UAEXXZ ?sub_1016a9c0@@YI_NPAUV_1016a9c0@@@Z
+?vfunc112@VHotkeysUI@@UAEXXZ ?sub_101840d0@HK_101840d0@@QAEXPBD@Z
 ?vfunc114@CFrenzyBar@@UAEXXZ ?sub_10050ba0@CFrenzyBar@@QAEXH_N@Z
 ?vfunc117@EditablePanel@vgui2@@UAEXXZ ?sub_101b4930@CEditablePanel_101b4930@@QAEXH@Z
 ?vfunc11@CMoveHelperClient@@UAEXXZ ?sub_1010f180@@YAXXZ

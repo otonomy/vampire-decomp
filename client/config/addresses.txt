@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
+# written by pcdecomp standalone from copy b159bb3bcc7a; do not edit by hand
 10001000 ??_H@YGXPAXIHP6EX0@Z@Z
 10001000 ?sub_10001000@@YGXPADIHP8CUnkElem@@AEXXZ@Z
 10001000 ?sub_10001000@@YGXPAXHH0@Z
@@ -21487,6 +21487,7 @@
 10183e90 ?sub_10183e90@CHotkeyWindow@@QAEXXZ
 10183e90 ?sub_10183e90@VHotkeysUI@@QAEXXZ
 101840d0 ?sub_101840d0@HK_101840d0@@QAEXPBD@Z
+101840d0 ?vfunc112@VHotkeysUI@@UAEXXZ
 10184260 i10184260/_$E2
 10184270 i10184260/_$E1
 10184350 ?vfunc102@VHotkeysUI@@UAEHXZ
@@ -32447,7 +32448,7 @@
 1026721c ??_R2IClientLeafShadowEnum@@8
 10267224 ??_R3IClientLeafShadowEnum@@8
 10267234 ??_R4IClientLeafShadowEnum@@6B@
-10267248 ??_R4CClientShadowMgr@@6B@
+10267248 ??_R4CClientShadowMgr@@6BIClientShadowMgr@@@
 1026725c ??_R13?0A@A@IClientLeafShadowEnum@@8
 10267274 ??_R1A@?0A@A@IClientShadowMgr@@8
 1026728c ??_R1A@?0A@A@CClientShadowMgr@@8

@@ -1,4 +1,4 @@
-# written by pcdecomp standalone from copy b2bc17ea9a5e; do not edit by hand
+# written by pcdecomp standalone from copy b159bb3bcc7a; do not edit by hand
 101cb0c0 s3tc.lib 1 .\Release\s3_intrf.obj 5
 101cb0f0 s3tc.lib 1 .\Release\s3_intrf.obj 7
 101cb120 s3tc.lib 1 .\Release\s3_intrf.obj 9
