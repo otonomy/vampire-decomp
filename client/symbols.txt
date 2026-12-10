@@ -3543,6 +3543,7 @@
 0x10063980 func   ??_GCTargeted@@UAEPAXI@Z ??_GCTargeted@@UAEPAXI@Z
 0x100639a0 func   ??1CTargeted@@UAE@XZ CTargeted::~CTargeted
 0x10063a70 func   ?sub_10063a70@CTargeted@@QAEXXZ CTargeted::sub_10063a70
+0x10063c80 func   ?ShouldDraw@CTargeted@@UAE_NXZ CTargeted::ShouldDraw
 0x10063c80 func   ?vfunc107@CTargeted@@UAE_NXZ CTargeted::vfunc107
 0x10063d40 func   ?vfunc112@CTargeted@@UAEXXZ CTargeted::vfunc112
 0x10063d70 func   ?vfunc98@CTargeted@@UAEXXZ CTargeted::vfunc98
