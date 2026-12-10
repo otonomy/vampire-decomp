@@ -6443,6 +6443,7 @@
 0x100e5570 func   ?sub_100e5570@@YGMABVVector@@AAV1@M@Z sub_100e5570
 0x100e5720 func   ?sub_100e5720@CExpl_e5720@@QAEXPBVVector@@MPAV2@PAM@Z CExpl_e5720::sub_100e5720
 0x100e5880 func   ?vfunc13@CFleckParticles@@AAEXHHHHHHHH@Z CFleckParticles::vfunc13
+0x100e5880 func   ?vfunc13@CFleckParticles@@EAEXHHHHHHHH@Z CFleckParticles::vfunc13
 0x100e58b0 func   ?vfunc3@CFleckParticles@@UAE_NPAUFleckParticle@@PAUParticleDraw@@AAM@Z CFleckParticles::vfunc3
 0x100e5c70 func   ??0CFXQuad@@QAE@ABUFXQuadData_t@@@Z CFXQuad::CFXQuad
 0x100e5d20 func   ??_GCFXQuad@@UAEPAXI@Z ??_GCFXQuad@@UAEPAXI@Z
