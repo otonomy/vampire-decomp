@@ -5924,6 +5924,7 @@
 0x100d1eb0 func   ?vfunc6@CClientLeafSystem@@QAEXHGG@Z CClientLeafSystem::vfunc6
 0x100d1eb0 func   ?vfunc6@CClientLeafSystem@@UAEXHGG@Z CClientLeafSystem::vfunc6
 0x100d1ee0 func   ?vfunc7@CClientLeafSystem@@QAEXHPAI0@Z CClientLeafSystem::vfunc7
+0x100d1ee0 func   ?vfunc7@CClientLeafSystem@@UAEXHPAI0@Z CClientLeafSystem::vfunc7
 0x100d1f10 func   ?vfunc17@CClientLeafSystem@@QAEGG@Z CClientLeafSystem::vfunc17
 0x100d1f60 func   ?vfunc18@CClientLeafSystem@@QAEXG@Z CClientLeafSystem::vfunc18
 0x100d2010 func   ?sub_100d2010@LeafSysY@@QAEXHG@Z LeafSysY::sub_100d2010
