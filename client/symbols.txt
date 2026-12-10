@@ -3528,6 +3528,7 @@
 0x100624e0 func   ??_GCStealth@@UAEPAXI@Z ??_GCStealth@@UAEPAXI@Z
 0x10062500 func   ??1CStealth@@UAE@XZ CStealth::~CStealth
 0x10062610 func   ?sub_10062610@CStealth@@QAEXXZ CStealth::sub_10062610
+0x10062660 func   ?ShouldDraw@CStealth@@UAE_NXZ CStealth::ShouldDraw
 0x10062660 func   ?vfunc107@CStealth@@UAE_NXZ CStealth::vfunc107
 0x10062690 func   ?vfunc98@CStealth@@UAEXXZ CStealth::vfunc98
 0x10063210 func   ?sub_10063210@CStealth@@QAEXXZ CStealth::sub_10063210
