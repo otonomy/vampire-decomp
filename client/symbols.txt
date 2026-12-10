@@ -8129,7 +8129,6 @@
 0x1012b3f0 func   ?sub_1012b3f0@CSRHandlerView@@QAE_NPAVCSaveRestoreData@@@Z CSRHandlerView::sub_1012b3f0
 0x1012b4f0 func   ?vfunc7@CEntitySaveRestoreBlockHandler@@UAEXPAVCRestore@@HH@Z CEntitySaveRestoreBlockHandler::vfunc7
 0x1012b5f0 func   ?GetBlockName@CEntitySaveRestoreBlockHandler@@UAEPBDXZ CEntitySaveRestoreBlockHandler::GetBlockName
-0x1012b5f0 func   ?vfunc0@CEntitySaveRestoreBlockHandler@@UAEHXZ CEntitySaveRestoreBlockHandler::vfunc0
 0x1012b600 func   ?vfunc1@CEntitySaveRestoreBlockHandler@@UAE_NPAVCUnknown101a2c30@@@Z CEntitySaveRestoreBlockHandler::vfunc1
 0x1012b610 func   ?vfunc2@CEntitySaveRestoreBlockHandler@@UAEXPAVCSave@@@Z CEntitySaveRestoreBlockHandler::vfunc2
 0x1012b6e0 func   ?vfunc3@CEntitySaveRestoreBlockHandler@@UAEXPAVCSave@@@Z CEntitySaveRestoreBlockHandler::vfunc3

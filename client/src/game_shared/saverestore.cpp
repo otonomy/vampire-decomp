@@ -2492,9 +2492,9 @@ CEntitySaveRestoreBlockHandler g_105e54c4;
 namespace lifted {
 extern char g_102c3a04;
 }
-int CEntitySaveRestoreBlockHandler::vfunc0()
+const char *CEntitySaveRestoreBlockHandler::GetBlockName()
 {
-    return (int)&lifted::g_102c3a04;
+    return &lifted::g_102c3a04;
 }
 // END FUNCTION
 

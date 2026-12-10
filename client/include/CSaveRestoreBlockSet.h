@@ -18,9 +18,10 @@ struct SaveRestoreBlockHeader_t	// one block's header record (0x28 bytes), as fi
 
 #ifdef PCD_INITIALIZERS	// the initializer unit: the global 0x1072bae8 (the SDK's g_SaveRestoreBlockSet("Game"))
 extern "C" __declspec(dllimport) char *Q_strncpy(char *, const char *, int);
+#include "ISaveRestoreBlockHandler.h"
 // The SDK form (2004 saverestore.cpp): ISaveRestoreBlockSet's 11 slots, the name, the handlers, two sizes and the
 // headers; built inline by the constructor below, destroyed by the implicit destructor (the two vectors, last first).
-class CSaveRestoreBlockSet
+class CSaveRestoreBlockSet : public ISaveRestoreBlockSet
 {
 public:
 	CSaveRestoreBlockSet(const char *pszName)

@@ -4,9 +4,9 @@
 
 #ifdef PCD_INITIALIZERS	// the initializer unit: the global 0x104a4f18 is an IPredictionSystem (linked into the list by
 				// its constructor) with the game's slots 1-39 (vtable 0x10232afc); destroyed by the implicit destructor
-#include "IPredictionSystem.h"
+#include "ITempEntsSystem.h"
 class Vector;
-class C_TempEntsSystem : public IPredictionSystem
+class C_TempEntsSystem : public ITempEntsSystem
 {
 public:
 	virtual void vfunc1(int, int, int);	// 0x100c6220
