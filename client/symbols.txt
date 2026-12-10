@@ -5861,6 +5861,7 @@
 0x100d09c0 func   ??0CClientEntityList@@QAE@XZ CClientEntityList::CClientEntityList
 0x100d0a40 func   ?sub_100d0a40@CEntListView@@QAEPAXI@Z CEntListView::sub_100d0a40
 0x100d0a70 func   ?vfunc2@CClientEntityList@@QAEPAXD@Z CClientEntityList::vfunc2
+0x100d0a70 func   ?vfunc2@CClientEntityList@@UAEPAXD@Z CClientEntityList::vfunc2
 0x100d0a90 func   ??1CClientEntityList@@QAE@XZ CClientEntityList::~CClientEntityList
 0x100d0b40 func   ?sub_100d0b40@CClientEntityList@@QAEXXZ CClientEntityList::sub_100d0b40
 0x100d0c40 func   ?sub_100d0c40@CView@@QAEHH@Z CView::sub_100d0c40
