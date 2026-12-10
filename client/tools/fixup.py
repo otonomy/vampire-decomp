@@ -5,6 +5,9 @@
 - localize NAME: the object's external definition of NAME becomes static (a block that holds a same-unit copy of
   another block's function: its own calls go to its copy, everyone else's to the real one);
 - promote NAME: the object's static definition of NAME becomes external (a file static other blocks name);
+- extern NAME: the object's external definition of NAME becomes a reference to the one definition the link keeps (a
+  copy of another object's function whose bytes differ from it, or a stand-in no object needs: link.exe would stop
+  with LNK2005); the copy's section keeps its bytes under a static `NAME$copy`, its COMDAT key, that nothing names;
 - inner NAME SECTION SECTION-NAME VALUE: a public symbol NAME inside the object (code addresses a game global that
   lies inside another object, at A + offset);
 - rename OBJ SECTION CURRENT-NAME NAME (bss_layout.txt): a `.bss` section takes a `.bss$<addr>` name, so the linker
@@ -38,6 +41,19 @@ def localize(c: Coff, names: set[str]) -> set[str]:
 
 def promote(c: Coff, names: set[str]) -> set[str]:
     return _set_class(c, names, SYM_CLASS_STATIC, SYM_CLASS_EXTERNAL)
+
+
+def extern(c: Coff, names: set[str]) -> set[str]:
+    """Returns the names it found. A definition with auxiliary records (a function's /Zi record) is left alone:
+    an undefined symbol takes none."""
+    done = set()
+    for s in list(c.symbols):
+        if s.name in names and s.storage_class == SYM_CLASS_EXTERNAL and s.is_defined and not s.aux:
+            section, value = s.section_number, s.value
+            s.section_number, s.value = 0, 0
+            c.add_symbol(f"{s.name}$copy", section, value, SYM_CLASS_STATIC, s.type)
+            done.add(s.name)
+    return done
 
 
 STALE = " (config/ is older than src/: run pcdecomp standalone)"
@@ -80,7 +96,7 @@ def apply(data: bytes, name: str, config: Path) -> bytes:
         if (config / "fixups.txt").exists() else []
     renames = [r for r in read_layout(config / "bss_layout.txt") if r.op == "rename" and r.obj == name] \
         if (config / "bss_layout.txt").exists() else []
-    for op, edit in (("localize", localize), ("promote", promote)):
+    for op, edit in (("localize", localize), ("promote", promote), ("extern", extern)):
         wanted = {f.name for f in fixups if f.op == op}
         if wanted:
             missing = wanted - edit(c, wanted)

@@ -26,7 +26,7 @@ __all__ = [
 LAYOUT = "layout"  # the subfolder of config/ that holds the layout tables
 
 KINDS = ("b", "i")  # function block, initializer
-FIXUP_OPS = ("localize", "promote", "inner")
+FIXUP_OPS = ("localize", "promote", "inner", "extern")
 LAYOUT_OPS = ("rename", "gap")
 DIFFERENCE_KINDS = ("function", "initializer", "data", "vtable", "slot", "xcu-extra", "xcu-order", "xcu-missing",
                     "export-missing", "export-extra", "export-ordinal", "export-target", "import-missing",
@@ -53,7 +53,7 @@ class Block:
 @dataclass(frozen=True)
 class Fixup:
     obj: str  # b<addr8> / i<addr8> / bss_<stem>
-    op: str  # localize / promote / inner
+    op: str  # localize / promote / inner / extern
     name: str
     section: int | None = None  # inner: the section the new symbol lies in
     value: int | None = None  # inner: its offset in that section
